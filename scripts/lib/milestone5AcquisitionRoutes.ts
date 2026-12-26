@@ -1,6 +1,7 @@
 import { PR } from "../../src/domain/ids/prereqIds";
 import type { AcquisitionRoute, SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import type { OfficialRow } from "./officialDropTables";
+import { FERGOLYTE } from "./nokkoBlueprints";
 
 export const MILESTONE5_REVIEW_SCOPES: Record<string, true> = {
     "milestone5-vendor-offering": true,
@@ -122,7 +123,8 @@ export function reconcileMilestone5Routes(
 
         if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/fortuna/nightcap"
             && route.availability === "available"
-            && (route.costsDisposition === "none" || route.costsDisposition === "known")
+            && route.costsDisposition === "known"
+            && route.costs.some(cost => cost.currencyId === FERGOLYTE)
             && route.evidence.some(e => e.dataset === "Warframe Wiki: Nightcap")
             && !route.evidence.some(e => e.dataset === "Warframe Wiki: Vendor identity crosswalk")) {
             const hasNewWar = route.prerequisites.some(p => p.id === PR.NEW_WAR);

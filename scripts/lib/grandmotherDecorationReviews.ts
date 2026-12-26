@@ -6,9 +6,14 @@ import { researchFingerprint } from "./researchFingerprint";
 
 const sourceId = "data:vendor/deimos/grandmother";
 const field = "Daily rotation and randomized Entrati Token prices";
+// Update 40 named these two Necralisk decorations without publishing a daily cadence or 5–20 token price in Module:Vendors/data.
+const UNPRICED_UPDATE_40_DECORATIONS: Readonly<Record<string, true>> = {
+    "items:/Lotus/Types/Items/ShipDecos/Props/LisetPropOrbStone": true,
+    "items:/Lotus/Types/Items/ShipDecos/Props/Nokko/LisetPropOroPlanterSmallNoTree": true,
+};
 
 export function buildGrandmotherDecorationReviews(routes: readonly AcquisitionRoute[]) {
-    return routes.filter(r => r.sourceId === sourceId && r.evidence.some(e =>
+    return routes.filter(r => r.sourceId === sourceId && !UNPRICED_UPDATE_40_DECORATIONS[r.rewardItemId] && r.evidence.some(e =>
         e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Grandmother decorations" && e.field === field))
         .sort((a, b) => a.id.localeCompare(b.id, "en")).map(r => ({
             key: r.rewardItemId + "|" + sourceId + "|grandmother-decoration",
@@ -20,7 +25,7 @@ export function buildGrandmotherDecorationReviews(routes: readonly AcquisitionRo
 
 export function auditGrandmotherDecorationOffers(routes: readonly AcquisitionRoute[]) {
     const reviews = buildGrandmotherDecorationReviews(routes);
-    const expected = Object.entries(offers.items);
+    const expected = Object.entries(offers.items).filter(([, id]) => !UNPRICED_UPDATE_40_DECORATIONS[id]);
     if (reviews.length !== expected.length || new Set(reviews.map(r => r.itemId)).size !== expected.length)
         throw new Error("Grandmother decoration coverage changed.");
     const byId = new Map(routes.map(r => [r.id, r]));

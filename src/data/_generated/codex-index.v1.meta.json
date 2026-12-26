@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
   "releaseCount": 1016,
-  "collectibleCount": 19597,
-  "excludedCount": 4807,
+  "collectibleCount": 19330,
+  "excludedCount": 5034,
   "countsByPrecision": {
-    "exact": 12629,
+    "exact": 12439,
     "family": 0,
-    "interval": 6964,
+    "interval": 6890,
     "date_only": 0,
-    "unverified": 4
+    "unverified": 1
   },
   "countsByCategory": {
     "warframes": 123,
-    "weapons": 721,
+    "weapons": 718,
     "companions": 84,
     "vehicles": 19,
     "mods": 1566,
     "arcanes": 174,
-    "blueprints": 1930,
-    "components": 1404,
+    "blueprints": 1795,
+    "components": 1386,
     "relics": 3361,
-    "resources": 499,
-    "gear": 184,
-    "railjack": 156,
-    "skins": 4995,
-    "glyphs_sigils": 2216,
-    "decorations": 1929,
+    "resources": 495,
+    "gear": 173,
+    "railjack": 154,
+    "skins": 4982,
+    "glyphs_sigils": 2200,
+    "decorations": 1864,
     "honoria": 236
   },
   "familyOnlyCountsByMajor": {},
@@ -33,6 +33,6 @@
     "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionBase": "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA",
     "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma": "items:/Lotus/Types/Items/MiscItems/Forma"
   },
-  "indexUncompressedBytes": 13342421,
-  "indexSha256": "ea5bbf0f70b3a8ab85f9e68aa53045520fecc3b3826323ecb44a5c043262e267"
+  "indexUncompressedBytes": 13152899,
+  "indexSha256": "f52512d61efac060de0c02e4546cd0d5b1235d37c6747d9a2a8ec41eda01737b"
 }

@@ -3,10 +3,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
-import { getNonPlayableRecordInfo, isNonPlayableCatalogRecord } from "../../src/domain/catalog/unreleasedCatalogRecords";
+import { getStandaloneCatalogRedirect } from "../../src/domain/catalog/acquisitionEligibility";
+import {
+    getNonPlayableRecordInfo,
+    isDeclaredQuarantinedHoldPath,
+    isNonPlayableCatalogRecord,
+} from "../../src/domain/catalog/unreleasedCatalogRecords";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import type { ItemAcquisitionDisposition, ItemAcquisitionDispositionStatus } from "../../src/domain/items/itemAcquisitionDispositions";
 import { isRetiredTowerKey } from "../../src/domain/items/internalFarmingRecord";
+import { loadOnlineAcquisitionCorpus } from "./onlineAcquisitionCorpus";
+import { loadPassBReleaseCorroboration, type PassBReleaseCorroboration } from "./passBReleaseCorroboration";
 import {
     getCurated338DispositionOverride,
     isCleanEvidenceUrl,
@@ -105,8 +112,7 @@ function buildRoute(
  * Reconcile verified gameplay items missing from upstream route synthesis:
  * - Official DE drop-table exact matches (Adaptation, Detron BP, Brakk BP)
  * - Curated primary-verified gameplay routes (Arbitration Honors, Thermia Amalgam mods,
- *   Shrine Defense augment, Plague Star Snipetron BP, Invasion Sheev BP, Codex Scanner,
- *   Omni, and recent-update resources)
+ *   Shrine Defense augment and Codex Scanner)
  * - Baro Ki'Teer exclusive Void Relics
  */
 export function reconcileCatalogAcquisitionCoverage(args: {
@@ -132,7 +138,11 @@ export function reconcileCatalogAcquisitionCoverage(args: {
         details: Partial<AcquisitionRoute> = {},
         allowIfAlreadyRouted = false,
     ) => {
-        if (isNonPlayableCatalogRecord(rewardItemId)) return;
+        if (
+            isNonPlayableCatalogRecord(rewardItemId)
+            || isDeclaredQuarantinedHoldPath(rewardItemId)
+            || getStandaloneCatalogRedirect(rewardItemId)
+        ) return;
         if (args.certifiedItems.has(rewardItemId)) return;
         if (!allowIfAlreadyRouted && routedIds.has(rewardItemId)) return;
         const key = `${rewardItemId}|${sourceId}|${details.context?.rotation ?? ""}`;
@@ -259,47 +269,7 @@ export function reconcileCatalogAcquisitionCoverage(args: {
         },
     );
 
-    // Snipetron Blueprint — Plague Star (Operational Supply)
-    add(
-        "items:/Lotus/Types/Recipes/Weapons/EventSnipetronBlueprint",
-        "data:events/plague-star",
-        "event",
-        "Snipetron Blueprint",
-        [
-            wikiEvidence("Snipetron", "Operation: Plague Star Operational Supply offering"),
-            wikiEvidence("Operation:_Plague_Star", "Operational Supply blueprint rewards"),
-        ],
-        {
-            context: { availabilityWindow: "Recurring Operation: Plague Star event" },
-            quantityMin: 1,
-            quantityMax: 1,
-            chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            prerequisitesDisposition: "known",
-            prerequisites: [{ kind: "other", id: "hub_cetus" }],
-        },
-    );
-
-    // Sheev Blueprint — Invasion rewards
-    add(
-        "items:/Lotus/Types/Recipes/Weapons/GrineerCombatKnifeBlueprint",
-        "data:invasion/rewards",
-        "invasion",
-        "Sheev Blueprint",
-        [
-            wikiEvidence("Sheev", "Invasion battle pay blueprint reward"),
-            wikiEvidence("Invasion", "Wraith and Invasion weapon blueprint rotation"),
-        ],
-        {
-            context: { availabilityWindow: "Rotating Star Chart Invasion battle pay" },
-            quantityMin: 1,
-            quantityMax: 1,
-            chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            prerequisitesDisposition: "none",
-            prerequisites: [],
-        },
-    );
-
-    // Codex Scanner & Omni (essential player gear)
+    // Codex Scanner (25 charges per purchase)
     add(
         "items:/Lotus/Types/Restoratives/Consumable/Scanner",
         "data:market/credits",
@@ -315,41 +285,6 @@ export function reconcileCatalogAcquisitionCoverage(args: {
             prerequisitesDisposition: "none",
             prerequisites: [],
         },
-    );
-    add(
-        "items:/Lotus/Types/Restoratives/Consumable/RepairTool",
-        "data:quest/rising-tide",
-        "quest",
-        "Omni",
-        [
-            wikiEvidence("Omni", "Automatically granted upon building the Railjack in Rising Tide"),
-            wikiEvidence("Rising_Tide", "Railjack Omni repair tool unlock"),
-        ],
-        {
-            quantityMin: 1,
-            quantityMax: 1,
-            chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            prerequisitesDisposition: "known",
-            prerequisites: [{ kind: "quest", id: "quest_rising_tide" }],
-        },
-    );
-
-    // Duviri resources (Tasoma Spore, Tertium)
-    add(
-        "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriMushroomSeed",
-        "data:openworld/duviri",
-        "other",
-        "Tasoma Spore",
-        [wikiEvidence("Tasoma_Extract", "Harvested from Tasoma plants inside Duviri caves")],
-        { prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_the_duviri_paradox" }] },
-    );
-    add(
-        "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriEndlessItem",
-        "data:openworld/duviri",
-        "other",
-        "Tertium",
-        [wikiEvidence("Duviri", "Duviri landscape and Undercroft resource")],
-        { prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_the_duviri_paradox" }] },
     );
 
     // 3. Baro Ki'Teer exclusive Void Relics
@@ -451,6 +386,129 @@ const PINNED_FALLBACKS = {
 
 type ConcreteStatus = Exclude<ItemAcquisitionDispositionStatus, "gameplay-unverified" | "recent-update">;
 
+type ReviewedDisposition = {
+    status: ConcreteStatus;
+    label: string;
+    reason: string;
+    /** Use the mechanic's publication when release corroboration pins identity only. */
+    mechanic?: { url: string; locator: string; rev: string };
+};
+
+const REVIEWED_PLAYABLE_DISPOSITIONS: Readonly<Record<string, ReviewedDisposition>> = {
+    "/Lotus/Types/Items/DangerRoom/DangerRoomTileDefault": {
+        status: "inherent", label: "Default Simulacrum Arena",
+        reason: "The Citadel is the default Simulacrum room. You need the Simulacrum Access Key to enter the Simulacrum, but you do not buy or unlock the Citadel separately.",
+        mechanic: { url: `${WIKI}Simulacrum?oldid=2821896`, locator: "Simulacrum#Patch_History", rev: "revid:2821896" },
+    },
+    "/Lotus/Types/Restoratives/ThermianRPGSummon": {
+        status: "inherent", label: "Wakeup Call Gear",
+        reason: "Apply the Wakeup Call Peely Pix to a Temporal Archimedea mission to deploy a Thermian RPG from the Gear Wheel during that mission. This Gear entry is not the launcher that Scaldra paratroopers drop.",
+        mechanic: { url: `${WIKI}Temporal_Archimedea?oldid=2833545`, locator: "Temporal Archimedea#Peely_Pix", rev: "revid:2833545" },
+    },
+    "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingBarrel": {
+        status: "inherent", label: "Built-In Mote Amp Part",
+        reason: "The Mote Prism records Mastery for the starter Mote Amp. It is part of the pre-built Amp you get from Quill Onkko in Cetus, not a separate drop or Foundry recipe.",
+        mechanic: { url: `${WIKI}Mote_Amp?oldid=2798752`, locator: "Mote Amp#Notes", rev: "revid:2798752" },
+    },
+    "/Lotus/Types/Items/FusionTreasures/OroFusexJ": {
+        status: "event-or-promo", label: "Operation / Nightwave Reward",
+        reason: "Awarded through Operation: Orphix Venom and selected Nightwave seasons; availability depends on the event or reward track.",
+    },
+    "/Lotus/Types/Items/InfestedFoundry/HelminthAppetiteCooldownReducer": {
+        status: "inherent", label: "Helminth Metamorphosis Unlock",
+        reason: "Unlocked at Helminth Metamorphosis Rank 8. Feed the Helminth a Sentient Resource to increase its appetite; this is not a separate drop.",
+    },
+    "/Lotus/Types/Items/ShipDecos/LisetPropCleaningDroneDaybreak": {
+        status: "event-or-promo", label: "Dog Days Inbox Reward",
+        reason: "Awarded via the Dog Days 2026 inbox message, not an unrestricted Market purchase.",
+    },
+    "/Lotus/Types/Items/ShipDecos/TeshinBust": {
+        status: "event-or-promo", label: "Blood of Perita Offering",
+        reason: "Roathe offered the Teshin Statue for Marks of Valiance during Operation: Blood of Perita.",
+    },
+    "/Lotus/Types/Items/ShipDecos/NoraSeasonThreeOrnament": {
+        status: "event-or-promo", label: "Nightwave Cred Offering",
+        reason: "The Glassmaker Ornament appears in the rotating Nightwave Cred Offerings.",
+    },
+    "/Lotus/Types/Items/ShipDecos/NoraWolfOrnament": {
+        status: "event-or-promo", label: "Nightwave Cred Offering",
+        reason: "The Saturn Six Ornament appears in the rotating Nightwave Cred Offerings.",
+    },
+    "/Lotus/Types/Items/SongItems/DevourerSongItem": {
+        status: "event-or-promo", label: "Taubound Somachord Tone",
+        reason: "Praghasa offered this Somachord tone for Moonflesh during Epoch Operation: Taubound.",
+    },
+    "/Lotus/Types/Items/SongItems/ProteaPrimeSongItem": {
+        status: "event-or-promo", label: "Varzia Somachord Tone",
+        reason: "Varzia offers this Somachord tone for Aya when it is in stock.",
+    },
+    "/Lotus/Types/Items/SongItems/TheTeacherSongItem": {
+        status: "auto-granted", label: "Steel Path Somachord Tone",
+        reason: "Purchase this tone from Teshin using Steel Essence after unlocking The Steel Path.",
+    },
+    "/Lotus/Objects/Gameplay/InfestedHiveMode/InfestedTumorObjectiveSpawnedDeco": {
+        status: "retired", label: "Retired Jordas Verdict Scan",
+        reason: "This Infested Tumor Codex entry could be scanned in The Jordas Verdict before the Trial was removed. The separate Hive object can still be scanned.",
+    },
+    "/Lotus/Types/Recipes/OperatorArmour/Hood/OperatorWolfHoodBlueprint": {
+        status: "event-or-promo", label: "Historical Nightwave Mis-offer",
+        reason: "The temporary Nightwave listing intended for the Operator Wolf Hood instead awarded this Arcane Scorpion Helmet recipe. The correctly issued Wolf Hood is a separate record.",
+    },
+    "/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeStockBlueprint": {
+        status: "event-or-promo", label: "Historical Duplicate Barrel Blueprint",
+        reason: "The key named Stock Blueprint created a Sagek Prime Barrel. Hotfix 41.0.2 corrected the former duplicate in Roathe’s wares and the Descendia drop tables. See the distinct Sagek Prime Barrel Blueprint for current acquisition.",
+    },
+    "/Lotus/Weapons/Tenno/Melee/Swords/PrimeWar/PrimeWarWeapon": {
+        status: "auto-granted", label: "Craft Hunhow’s Trinket",
+        reason: "Craft Hunhow’s Trinket to receive War Prime. Buy the Trinket from Hunhow at Pontis Tower after Jade Shadows: Constellations.",
+    },
+    "/Lotus/Weapons/CrewShip/ShrapnelShotgun/ShrapnelShotgun": {
+        status: "inherent", label: "Laith Turret Family",
+        reason: "Use the specific Laith tier and House to find its acquisition source. The base family is not a separate research offering.",
+    },
+};
+
+function reviewedPlayableDisposition(rawPath: string): ReviewedDisposition | undefined {
+    if (Object.hasOwn(REVIEWED_PLAYABLE_DISPOSITIONS, rawPath)) return REVIEWED_PLAYABLE_DISPOSITIONS[rawPath];
+    if (rawPath.startsWith("/Lotus/Upgrades/Stickers/")) return {
+        status: "auto-granted", label: "Peely Pak Sticker",
+        reason: "Obtain Peely Paks from Kaya’s introduction or Temporal Archimedea rewards and open them with Kaya. This sticker is not a direct mission payout.",
+    };
+    if (rawPath.startsWith("/Lotus/Types/Gameplay/1999Wf/Gifts/")) return {
+        status: "auto-granted", label: "DIRECTGIFTZ Gift",
+        reason: "Purchase this gift with Höllars via DIRECTGIFTZ in Kinemantik Instant Messenger and send it to a member of the Hex.",
+    };
+    if (/^\/Lotus\/Types\/Items\/MiscItems\/Nora\w*Creds$/.test(rawPath)) return {
+        status: "event-or-promo", label: "Seasonal Nightwave Cred",
+        reason: "Earned by ranking up in this Nightwave season. Each season uses its own Cred currency; unspent Cred cannot buy later seasons’ offerings.",
+    };
+    if (/^\/Lotus\/Types\/Items\/ShipFeatureItems\/Railjack\/DamagedRailjack(?:HoodBrace|Hood|Hull|NacelleLeft|NacelleRight|Tail)FeatureItem$/.test(rawPath)) return {
+        status: "quest-one-time", label: "Rising Tide Repair Stage",
+        reason: "Recover this damaged Railjack component during Rising Tide, then repair it at the Dry Dock. It is not a repeatable drop.",
+    };
+    if (/^\/Lotus\/Types\/Recipes\/Lens\/(?:Attack|Defense|Power|Tactic|Ward)LensOstronConvertBlueprint$/.test(rawPath)) return {
+        status: "retired", label: "Retired Incursion Lens Conversion",
+        reason: "This school-specific conversion blueprint was awarded by Plains of Eidolon Incursions, which were removed. It uses an existing Eidolon Lens, not the Greater Lens required by the current upgrade blueprint.",
+    };
+    if (/^\/Lotus\/Types\/Recipes\/Lens\/(?:Attack|Defense|Power|Tactic|Ward)Lens(?:Lua|Ostron)Blueprint$/.test(rawPath)) return {
+        status: "inherent", label: "School-Specific Focus Lens Recipe",
+        reason: "Use the corresponding school-neutral blueprint and select the required lower-tier Focus Lens of this school in the Foundry. The specific school’s recipe is not itself dropped.",
+    };
+    if (/^\/Lotus\/Types\/Items\/ShipDecos\/StickerPictureFrame(?:Sparkly|Chromatic)$/.test(rawPath)) return {
+        status: "inherent", label: "Configured Peely Pix Display",
+        reason: "Select an upgraded Peely Pix in the display at the Base of Operations. Kaya offers the base display, not a separate copy for this appearance.",
+    };
+    if (/^\/Lotus\/Types\/Items\/ShipDecos\/LisetPropOstRug(?:Blue|Green|Orange|Red|Yellow)$/.test(rawPath)) return {
+        status: "market-cosmetic", label: "Ostron Rug Collection",
+        reason: "This rug is part of the Ostron Rug Collection in the in-game Market; the collection listing does not price it separately.",
+    };
+    if (/^\/Lotus\/Types\/Items\/ShipDecos\/TarotCard202[3-6]Tennotober$/.test(rawPath)) return {
+        status: "event-or-promo", label: "Tennotober Participation Award",
+        reason: "This year’s Prex was awarded for participating in that year’s Tennotober; it is not a standing Market offer.",
+    };
+    return undefined;
+}
+
 type PrimaryCosmeticMeta = {
     platinumCost?: number;
     excludeFromMarket?: boolean;
@@ -492,9 +550,19 @@ const UNRELEASED_HONORIA_PATHS: Readonly<Record<string, string>> = {
     "/Lotus/Types/Items/Titles/RememberTogetherTitle": "Listed in Module:Honorias/data header as an unimplemented / undiscovered Public Export title.",
 };
 
-const INTERNAL_RELIC_TEMPLATE_PATHS: Readonly<Record<string, string>> = {
-    "/Lotus/Types/Game/Projections/T0VoidProjection": "Internal abstract Void Relic projection base template (T0VoidProjection), not an obtainable Relic.",
-    "/Lotus/Types/Game/Projections/T5VoidProjectionImmortalOmni": "Internal abstract Requiem Omni projection template (T5VoidProjectionImmortalOmni), not a collectible Relic.",
+// Explicitly documented vaulted relics not yet mirrored into the static Module:Void/data Vaulted snapshot:
+// https://wiki.warframe.com/w/Epitaph_Prime (Lith E2)
+// https://wiki.warframe.com/w/Vanguard_C1?oldid=2717896 (Vanguard Prime Resurgence Vanguard relics)
+const DOCUMENTED_VAULTED_RELIC_KEYS: Readonly<Record<string, true>> = {
+    "lith e2": true,
+    "vanguard c1": true,
+    "vanguard p1": true,
+    "vanguard m1": true,
+    "vanguard e1": true,
+};
+const MESO_V20_HOTFIX_FALLBACK = {
+    url: "https://www.warframe.com/en/patch-notes/pc/45-0-2",
+    locator: "Hotfix 45.0.2#Meso_V20",
 };
 
 const SYNDICATE_TAG_LABELS: Readonly<Record<string, string>> = {
@@ -755,6 +823,53 @@ export function buildRuntimeAcquisitionDispositions(args: {
         };
     };
 
+    const resolveRelicDisposition = (relicKey: string | null): ItemAcquisitionDisposition => {
+        if (relicKey === "meso v20") {
+            return finalize({
+                status: "retired",
+                label: "Retired Relic",
+                reason: "Retired from all mission drop tables in Hotfix 45.0.2; existing owned copies remain openable in Void Fissures.",
+                fallback: MESO_V20_HOTFIX_FALLBACK,
+                explicitLinks: [{ label: "Official DE Patch Notes (Hotfix 45.0.2)", url: MESO_V20_HOTFIX_FALLBACK.url, locator: MESO_V20_HOTFIX_FALLBACK.locator }],
+                changedIn: "Hotfix 45.0.2",
+                tradableNote: "Existing owned copies remain tradable between players.",
+            });
+        }
+        if (relicKey && baroSet.has(relicKey)) {
+            return finalize({
+                status: "event-or-promo",
+                label: "Baro Ki'Teer Relic",
+                reason: "Void Trader exclusive Void Relic sold by Baro Ki'Teer on rotating biweekly Tenno Relay visits; owned copies remain openable in Void Fissures.",
+                fallback: PINNED_FALLBACKS.baro,
+                tradableNote: "Tradable between players.",
+            });
+        }
+        if (relicKey && (vaultedSet.has(relicKey) || Object.hasOwn(DOCUMENTED_VAULTED_RELIC_KEYS, relicKey))) {
+            return finalize({
+                status: "vaulted",
+                label: "Vaulted Relic",
+                reason: "Vaulted from standard Star Chart drop tables (verified against Module:Void/data and official PC drop tables). Owned copies remain openable in Void Fissures.",
+                fallback: PINNED_FALLBACKS.relic,
+                tradableNote: "Existing owned copies remain tradable between players.",
+            });
+        }
+        if (relicKey && primaryEvidence.activeDropTableRelicKeys.has(relicKey)) {
+            return finalize({
+                status: "auto-granted",
+                label: "Active Void Relic",
+                reason: "Active Void Relic listed in current official PC drop tables; refine Intact copies via the Void Relic Segment.",
+                fallback: PINNED_FALLBACKS.relic,
+                tradableNote: "Tradable between players.",
+            });
+        }
+        return finalize({
+            status: "unresolved",
+            label: "Relic Availability Unverified",
+            reason: "No published mission drop row, Baro Ki'Teer offer, or explicit vault marker was verified in the pinned primary datasets.",
+            fallback: PINNED_FALLBACKS.relic,
+        });
+    };
+
     const byCatalogId: Record<string, ItemAcquisitionDisposition> = {};
     const targetIds = new Set<string>([
         ...args.searchableCatalogIds,
@@ -763,6 +878,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
         ...Object.keys(args.catalog),
     ]);
 
+    let releaseReview: PassBReleaseCorroboration | undefined;
     for (const catalogId of [...targetIds].sort((a, b) => a.localeCompare(b))) {
         const altId = catalogId.startsWith("items:")
             ? `mods:${catalogId.slice("items:".length)}`
@@ -775,7 +891,10 @@ export function buildRuntimeAcquisitionDispositions(args: {
         const record = args.catalog[catalogId] ?? (altId ? args.catalog[altId] : undefined);
         const rawPath = record?.path ?? catalogId.replace(/^[^:]+:/, "");
 
-        // 0. Confirmed non-playable / unreleased / retrieved / internal engine records ALWAYS win FIRST
+        // A hold is not a verified exclusion. The runtime shows the unresolved status without a stale citation.
+        if (isDeclaredQuarantinedHoldPath(catalogId)
+            || isDeclaredQuarantinedHoldPath(rawPath.replace(/^\/Lotus\/StoreItems\//, "/Lotus/"))) continue;
+
         const nonPlayable = getNonPlayableRecordInfo(rawPath);
         if (nonPlayable) {
             const distinctSuffix = nonPlayable.distinctFrom ? ` Distinct from ${nonPlayable.distinctFrom}.` : "";
@@ -786,6 +905,20 @@ export function buildRuntimeAcquisitionDispositions(args: {
                 fallback: { url: nonPlayable.evidenceUrl, locator: nonPlayable.evidenceLabel },
                 explicitLinks: [{ label: nonPlayable.evidenceLabel, url: nonPlayable.evidenceUrl, locator: nonPlayable.evidenceLabel }],
                 ...(nonPlayable.status !== "internal_engine_record" ? { tradableNote: "Untradeable (no verified public release)." } : {}),
+            });
+            continue;
+        }
+
+        // Exact delivery wrappers & Conclave strike redirects emit wrapper-redirect ahead of generic policies.
+        const standaloneRedirect = getStandaloneCatalogRedirect(catalogId) ?? getStandaloneCatalogRedirect(rawPath);
+        if (standaloneRedirect) {
+            byCatalogId[catalogId] = finalize({
+                status: "wrapper-redirect",
+                label: standaloneRedirect.label,
+                reason: standaloneRedirect.reason,
+                fallback: { url: standaloneRedirect.wikiUrl, locator: standaloneRedirect.label },
+                explicitLinks: standaloneRedirect.evidenceLinks,
+                redirectTargetId: standaloneRedirect.redirectTargetId,
             });
             continue;
         }
@@ -802,6 +935,26 @@ export function buildRuntimeAcquisitionDispositions(args: {
                 redirectTargetId: altId,
             });
             continue;
+        }
+
+        // These records have typed, pinned distribution evidence, not just a
+        // plausible category or a price in an excluded Market row.
+        const isArchiveScan = catalogId === "scan:/Lotus/Objects/Gameplay/InfestedHiveMode/InfestedTumorObjectiveSpawnedDeco";
+        const reviewed = (isArchiveScan || record && catalogId.startsWith("items:")) && reviewedPlayableDisposition(rawPath);
+        if (reviewed) {
+            releaseReview ??= loadPassBReleaseCorroboration(REPO_ROOT,
+                loadOnlineAcquisitionCorpus(path.join(REPO_ROOT, ".cache/online-acquisition-corpus")),
+                Object.entries(args.catalog).map(([canonicalId, { path: gamePath, displayName }]) => ({ canonicalId, gamePath, displayName })));
+            const proof = releaseReview.find({ canonicalId: catalogId, gamePath: rawPath, displayName: isArchiveScan ? rawPath : record!.displayName });
+            if (proof.kind === "released") {
+                const { permanentUrl, locator, revision } = proof.record;
+                const { mechanic, ...disposition } = reviewed;
+                const pin = mechanic ?? { url: permanentUrl, locator, rev: revision };
+                byCatalogId[catalogId] = finalize({ ...disposition, fallback: pin,
+                    explicitLinks: [{ label: mechanic ? "Warframe Wiki" : proof.source, url: pin.url, locator: pin.locator, revision: pin.rev }],
+                });
+                continue;
+            }
         }
 
         // 1. Pass A verified re-audit overrides take top precedence over structural rules
@@ -913,34 +1066,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
         }
         if (catalogId.startsWith("relic:")) {
             const relicKey = catalogId.slice("relic:".length).replace(/\//g, " ").toLowerCase();
-            if (relicKey === "meso v20") {
-                byCatalogId[catalogId] = finalize({
-                    status: "retired",
-                    label: "Retired Relic",
-                    reason: "Retired from all mission drop tables in Hotfix 45.0.2; existing owned copies remain openable in Void Fissures.",
-                    fallback: PINNED_FALLBACKS.relic,
-                    changedIn: "Hotfix 45.0.2",
-                    tradableNote: "Existing owned copies remain tradable between players.",
-                });
-                continue;
-            }
-            const isBaro = baroSet.has(relicKey);
-            const isVaulted =
-                !isBaro && (
-                    vaultedSet.has(relicKey)
-                    || (primaryEvidence.activeDropTableRelicKeys.size > 0 && !primaryEvidence.activeDropTableRelicKeys.has(relicKey))
-                );
-            byCatalogId[catalogId] = finalize({
-                status: isBaro ? "event-or-promo" : isVaulted ? "vaulted" : "auto-granted",
-                label: isBaro ? "Baro Ki'Teer Relic" : isVaulted ? "Vaulted Void Relic" : "Active Void Relic",
-                reason: isBaro
-                    ? "Void Relic sold exclusively by Baro Ki'Teer during biweekly Relay visits; owned copies remain openable in Void Fissures."
-                    : isVaulted
-                        ? "Vaulted from active Star Chart mission drop tables (verified against Module:Void/data and official PC drop tables); obtainable via Varzia's Prime Resurgence (1 Aya) when featured, and owned copies remain openable in Void Fissures."
-                        : "Active Void Relic family earned from Star Chart mission drop tables, Syndicate Relic Packs, and bounties, and refined via the Void Relic Segment.",
-                fallback: isBaro ? PINNED_FALLBACKS.baro : PINNED_FALLBACKS.relic,
-                tradableNote: "Tradable between players.",
-            });
+            byCatalogId[catalogId] = resolveRelicDisposition(relicKey);
             continue;
         }
 
@@ -976,58 +1102,11 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
 
-        // 3. Relics (Internal templates / Retired / Baro / Vaulted / Active)
+        // 3. Relics (Retired / Baro / Vaulted / Active / Unverified)
         if (categories.includes("Relics") || rawPath.includes("/Types/Game/Projections/")) {
-            const internalTemplateReason = INTERNAL_RELIC_TEMPLATE_PATHS[rawPath];
-            if (internalTemplateReason) {
-                byCatalogId[catalogId] = finalize({
-                    status: "unreleased",
-                    label: "Internal Relic Template",
-                    reason: internalTemplateReason,
-                    fallback: PINNED_FALLBACKS.relic,
-                });
-                continue;
-            }
             const relicMatch = name.match(RELIC_NAME_RE);
             const relicKey = relicMatch ? `${relicMatch[1]!.toLowerCase()} ${relicMatch[2]!.toLowerCase()}` : null;
-            if (relicKey === "meso v20") {
-                byCatalogId[catalogId] = finalize({
-                    status: "retired",
-                    label: "Retired Relic",
-                    reason: "Retired from all mission drop tables in Hotfix 45.0.2; existing owned copies remain openable in Void Fissures.",
-                    fallback: PINNED_FALLBACKS.relic,
-                    changedIn: "Hotfix 45.0.2",
-                    tradableNote: "Existing owned copies remain tradable between players.",
-                });
-            } else if (relicKey && baroSet.has(relicKey)) {
-                byCatalogId[catalogId] = finalize({
-                    status: "event-or-promo",
-                    label: "Baro Ki'Teer Relic",
-                    reason: "Void Trader exclusive Void Relic sold by Baro Ki'Teer on rotating biweekly Tenno Relay visits.",
-                    fallback: PINNED_FALLBACKS.baro,
-                    tradableNote: "Tradable between players.",
-                });
-            } else if (
-                relicKey
-                && !vaultedSet.has(relicKey)
-                && primaryEvidence.activeDropTableRelicKeys.has(relicKey)
-            ) {
-                byCatalogId[catalogId] = finalize({
-                    status: "auto-granted",
-                    label: "Active Void Relic",
-                    reason: "Active Void Relic dropping in current PC mission/bounty tables and Syndicate Relic Packs; refine via the Void Relic Segment.",
-                    fallback: PINNED_FALLBACKS.relic,
-                    tradableNote: "Tradable between players.",
-                });
-            } else {
-                byCatalogId[catalogId] = finalize({
-                    status: "vaulted",
-                    label: relicKey && vaultedSet.has(relicKey) ? "Vaulted Relic" : "Prime Vault Relic",
-                    reason: "Vaulted Void Relic removed from active Star Chart drop tables (verified against Module:Void/data and official PC drop tables). Owned copies remain openable in Void Fissures and return via Varzia's Prime Resurgence for 1 Aya.",
-                    fallback: PINNED_FALLBACKS.relic,
-                    tradableNote: "Tradable between players.",
-                });
-            }
+            byCatalogId[catalogId] = resolveRelicDisposition(relicKey);
             continue;
         }
 

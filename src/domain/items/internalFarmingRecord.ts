@@ -64,6 +64,7 @@ export function isInternalFarmingRecord(id: string, displayName?: string | null,
 export function isInherentFarmingRecord(id: string): boolean {
     return id === "items:/Lotus/Powersuits/SiriusOrion/OrionSuit"
         || id === "items:/Lotus/Powersuits/Brysko/BryskoRevolver"
+        || id === "items:/Lotus/Weapons/Tenno/Bayonet/TnBayonetMeleeWeapon"
         || id === "items:/Lotus/Types/Items/Ships/DefaultShip"
         || id === "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingChassis"
         || id === "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingGrip";

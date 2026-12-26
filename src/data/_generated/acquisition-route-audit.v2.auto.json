@@ -212,14 +212,14 @@
     {
       "source": "maintainer",
       "dataset": "src/catalog/items/manualAcquisitionByCatalogId.ts",
-      "sha256": "7f30ab94576c7037213e276b28b18aece0d2eddfc181263fc7826634378ed1e1",
+      "sha256": "4550adf313afe4429f5f6b5b7dc818ea050b9f498aacaac3a66e2b86108d62b7",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
     {
       "source": "maintainer",
       "dataset": "src/catalog/sources/curatedSources.ts",
-      "sha256": "1bb6cdea182f7b910e18e9a7ccb741e48483649b239459d7ddae36bd15eb49c2",
+      "sha256": "9f4036356e0f9d93be09aae3ea94b3ed53165df85c21b1e31c7e6778282755c8",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -402,35 +402,35 @@
     "displayableCoverageNote": "The first pass compared all reward IDs to the displayable catalog denominator without checking membership; a comparable subset count is not available."
   },
   "deltaFromBaseline": {
-    "resolvedSourceRows": 16446,
+    "resolvedSourceRows": 16450,
     "unmatchedLabels": -8047,
-    "ambiguousLabels": -8393,
-    "rawDropRouteCount": 23332,
-    "allRouteCount": 24331,
-    "routeRewardCatalogIds": 12272,
+    "ambiguousLabels": -8397,
+    "rawDropRouteCount": 22150,
+    "allRouteCount": 23142,
+    "routeRewardCatalogIds": 11278,
     "displayableCoverage": null
   },
   "current": {
     "rawSourceRows": 55846,
-    "resolvedSourceRows": 51111,
+    "resolvedSourceRows": 51115,
     "unmatchedLabels": 4706,
-    "ambiguousLabels": 29,
+    "ambiguousLabels": 25,
     "addedMarketRoutes": 581,
-    "addedMaintainerRoutes": 418,
+    "addedMaintainerRoutes": 411,
     "duplicateRowsRemoved": 559,
-    "routeCount": 58715,
-    "routeRewardCatalogIds": 14864,
-    "routeRewardCatalogIdsOutsideDisplayable": 10131,
-    "displayableCatalogItems": 6866,
-    "catalogItemsWithRoutes": 4733,
-    "catalogItemsWithoutRoutes": 2133,
-    "explicitlyUnavailableCatalogItems": 99,
-    "catalogItemsWithRetiredRoutes": 922,
+    "routeCount": 57526,
+    "routeRewardCatalogIds": 13870,
+    "routeRewardCatalogIdsOutsideDisplayable": 9402,
+    "displayableCatalogItems": 6867,
+    "catalogItemsWithRoutes": 4468,
+    "catalogItemsWithoutRoutes": 2399,
+    "explicitlyUnavailableCatalogItems": 61,
+    "catalogItemsWithRetiredRoutes": 59,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
-      "internal": 0,
-      "explicitlyUnavailable": 7,
-      "unclassifiedGap": 2126
+      "internal": 4,
+      "explicitlyUnavailable": 13,
+      "unclassifiedGap": 2382
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -459,19 +459,19 @@
         "withoutRoutes": 2
       },
       "blueprint": {
-        "total": 749,
-        "withRoutes": 606,
-        "withoutRoutes": 143
+        "total": 750,
+        "withRoutes": 524,
+        "withoutRoutes": 226
       },
       "component": {
         "total": 1376,
-        "withRoutes": 886,
-        "withoutRoutes": 490
+        "withRoutes": 820,
+        "withoutRoutes": 556
       },
       "Components": {
-        "total": 2120,
-        "withRoutes": 1640,
-        "withoutRoutes": 480
+        "total": 2121,
+        "withRoutes": 1548,
+        "withoutRoutes": 573
       },
       "CrewShipWeapons": {
         "total": 12,
@@ -490,18 +490,18 @@
       },
       "Gear": {
         "total": 184,
-        "withRoutes": 129,
-        "withoutRoutes": 55
+        "withRoutes": 111,
+        "withoutRoutes": 73
       },
       "Glyphs": {
         "total": 36,
-        "withRoutes": 35,
-        "withoutRoutes": 1
+        "withRoutes": 34,
+        "withoutRoutes": 2
       },
       "Honoria": {
         "total": 4,
-        "withRoutes": 0,
-        "withoutRoutes": 4
+        "withRoutes": 4,
+        "withoutRoutes": 0
       },
       "kitgun": {
         "total": 6,
@@ -510,8 +510,8 @@
       },
       "LevelKeys": {
         "total": 513,
-        "withRoutes": 13,
-        "withoutRoutes": 500
+        "withRoutes": 9,
+        "withoutRoutes": 504
       },
       "mech": {
         "total": 2,
@@ -520,13 +520,13 @@
       },
       "melee": {
         "total": 268,
-        "withRoutes": 165,
-        "withoutRoutes": 103
+        "withRoutes": 162,
+        "withoutRoutes": 106
       },
       "Melee": {
         "total": 274,
-        "withRoutes": 159,
-        "withoutRoutes": 115
+        "withRoutes": 153,
+        "withoutRoutes": 121
       },
       "melee-bignikana": {
         "total": 5,
@@ -550,8 +550,8 @@
       },
       "melee-dualdagger": {
         "total": 6,
-        "withRoutes": 4,
-        "withoutRoutes": 2
+        "withRoutes": 3,
+        "withoutRoutes": 3
       },
       "melee-dualsword": {
         "total": 20,
@@ -590,8 +590,8 @@
       },
       "melee-nikana": {
         "total": 6,
-        "withRoutes": 4,
-        "withoutRoutes": 2
+        "withRoutes": 5,
+        "withoutRoutes": 1
       },
       "melee-nunchaku": {
         "total": 4,
@@ -630,13 +630,13 @@
       },
       "melee-swordshield": {
         "total": 9,
-        "withRoutes": 7,
-        "withoutRoutes": 2
+        "withRoutes": 6,
+        "withoutRoutes": 3
       },
       "melee-tonfa": {
         "total": 8,
-        "withRoutes": 6,
-        "withoutRoutes": 2
+        "withRoutes": 5,
+        "withoutRoutes": 3
       },
       "melee-warfan": {
         "total": 6,
@@ -650,8 +650,8 @@
       },
       "Misc": {
         "total": 1318,
-        "withRoutes": 801,
-        "withoutRoutes": 517
+        "withRoutes": 731,
+        "withoutRoutes": 587
       },
       "MiscItems": {
         "total": 1,
@@ -670,8 +670,8 @@
       },
       "Peely Pix": {
         "total": 25,
-        "withRoutes": 25,
-        "withoutRoutes": 0
+        "withRoutes": 0,
+        "withoutRoutes": 25
       },
       "pet": {
         "total": 41,
@@ -740,13 +740,13 @@
       },
       "Railjack": {
         "total": 143,
-        "withRoutes": 143,
-        "withoutRoutes": 0
+        "withRoutes": 140,
+        "withoutRoutes": 3
       },
       "Recipes": {
         "total": 213,
-        "withRoutes": 117,
-        "withoutRoutes": 96
+        "withRoutes": 61,
+        "withoutRoutes": 152
       },
       "Relics": {
         "total": 22,
@@ -755,13 +755,13 @@
       },
       "resource": {
         "total": 323,
-        "withRoutes": 264,
-        "withoutRoutes": 59
+        "withRoutes": 258,
+        "withoutRoutes": 65
       },
       "Resources": {
         "total": 257,
-        "withRoutes": 210,
-        "withoutRoutes": 47
+        "withRoutes": 200,
+        "withoutRoutes": 57
       },
       "secondary": {
         "total": 163,
@@ -770,8 +770,8 @@
       },
       "Secondary": {
         "total": 149,
-        "withRoutes": 107,
-        "withoutRoutes": 42
+        "withRoutes": 106,
+        "withoutRoutes": 43
       },
       "sentinel-weapon": {
         "total": 16,
@@ -790,8 +790,8 @@
       },
       "Skins": {
         "total": 483,
-        "withRoutes": 407,
-        "withoutRoutes": 76
+        "withRoutes": 426,
+        "withoutRoutes": 57
       },
       "speargun": {
         "total": 6,
@@ -805,13 +805,13 @@
       },
       "tome": {
         "total": 2,
-        "withRoutes": 0,
-        "withoutRoutes": 2
+        "withRoutes": 1,
+        "withoutRoutes": 1
       },
       "unclassified": {
         "total": 444,
-        "withRoutes": 443,
-        "withoutRoutes": 1
+        "withRoutes": 441,
+        "withoutRoutes": 3
       },
       "unique": {
         "total": 22,
@@ -830,8 +830,8 @@
       },
       "weapon": {
         "total": 662,
-        "withRoutes": 438,
-        "withoutRoutes": 224
+        "withRoutes": 435,
+        "withoutRoutes": 227
       },
       "WeaponSkins": {
         "total": 20,
@@ -846,42 +846,43 @@
     },
     "bySourceKind": {
       "alert": 2,
-      "circuit": 266,
+      "circuit": 221,
       "clan": 223,
       "crafting": 5034,
-      "enemy": 9007,
-      "event": 210,
-      "invasion": 49,
-      "market": 3613,
-      "mission": 12880,
-      "nightwave": 297,
-      "other": 1943,
-      "quest": 105,
+      "enemy": 9487,
+      "event": 200,
+      "invasion": 47,
+      "market": 3653,
+      "mission": 13003,
+      "nightwave": 234,
+      "other": 1376,
+      "quest": 109,
       "relic": 20144,
-      "vendor": 4942
+      "unknown": 1,
+      "vendor": 3792
     },
     "byChanceKnowledge": {
-      "conditional": 9564,
-      "known": 46467,
-      "unknown": 2684
+      "conditional": 10179,
+      "known": 46485,
+      "unknown": 862
     },
     "byCostKnowledge": {
-      "known": 13074,
-      "none": 44624,
-      "partially-known": 178,
-      "unknown": 839
+      "known": 12446,
+      "none": 44549,
+      "partially-known": 186,
+      "unknown": 345
     },
     "byPrerequisiteKnowledge": {
-      "known": 17234,
-      "none": 5590,
-      "partially-known": 23924,
-      "unknown": 11967
+      "known": 18538,
+      "none": 3488,
+      "partially-known": 23915,
+      "unknown": 11585
     },
     "byAvailability": {
-      "available": 39430,
-      "retired": 933,
-      "temporarily-unavailable": 58,
-      "unknown": 18294
+      "available": 38948,
+      "retired": 74,
+      "temporarily-unavailable": 132,
+      "unknown": 18372
     },
     "maintainerOverrides": {
       "schemaVersion": 1,
@@ -912,9 +913,9 @@
     "unresolvedByDataset": {
       "external/warframe-drop-data/raw/missionRewards.json": {
         "rows": 11186,
-        "resolved": 10008,
+        "resolved": 10012,
         "missing": 1173,
-        "ambiguous": 5,
+        "ambiguous": 1,
         "missingLabelCounts": {
           "2,000 Credits Cache": 38,
           "100 Endo": 132,
@@ -967,8 +968,7 @@
           "5X 5,000 Bits Cache": 3
         },
         "ambiguousLabelCounts": {
-          "Wrath Blade Blueprint": 1,
-          "Sagek Prime Barrel Blueprint": 4
+          "Wrath Blade Blueprint": 1
         }
       },
       "external/warframe-drop-data/raw/transientRewards.json": {

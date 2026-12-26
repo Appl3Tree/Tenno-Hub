@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 0,
   "structuralPaths": {
-    "permanent": 594,
-    "conditional": 361,
-    "unproven": 23595
+    "permanent": 2266,
+    "conditional": 407,
+    "unproven": 21837
   },
   "plannerObtainability": {
     "total": 5998,
@@ -27,9 +27,9 @@
     }
   },
   "routeSnapshotSha256": "2a8e520000c183591c818f17b7c4c9edcb1259bc95776f47c50f7f7147b4f43e",
-  "totalIdentities": 24550,
-  "canonicalCatalog": 24550,
-  "displayableInventory": 5998,
+  "totalIdentities": 24510,
+  "canonicalCatalog": 24510,
+  "displayableInventory": 6869,
   "missingCatalogReferences": [],
   "totalRoutes": 46588,
   "recipeCount": 1829,
@@ -103,7 +103,7 @@
       "unique": 23,
       "archgun": 21,
       "Recipes": 213,
-      "blueprint": 925,
+      "blueprint": 885,
       "pet-kubrow": 9,
       "Primary": 223,
       "sentinel-weapon": 16,
@@ -169,7 +169,7 @@
       "arcane": 140
     },
     "itemRoutePresence": {
-      "neither": 18087,
+      "neither": 18047,
       "direct": 5167,
       "recipe-only": 1296
     }

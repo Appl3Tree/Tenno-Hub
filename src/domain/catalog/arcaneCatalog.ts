@@ -6,6 +6,7 @@
 import ALL_RAW from "../../../external/warframe-items/raw/Arcanes.json";
 import type { ModCompatName, WeaponCategory, WeaponEntry } from "./weaponCatalog";
 import { emptyEffect, type ConditionalEffect, type ConditionalTrigger, type ModEffect } from "./modCatalog";
+import { isNonPlayableCatalogRecord, isRecordUnresolvedReleaseHold } from "./unreleasedCatalogRecords";
 
 const ALL = ALL_RAW as Record<string, unknown>[];
 
@@ -454,6 +455,8 @@ export function getArcaneCatalog(): ArcaneEntry[] {
 
     for (const item of ALL) {
         if (item.category !== "Arcanes") continue;
+        const uniqueName = String(item.uniqueName ?? "");
+        if (isNonPlayableCatalogRecord(uniqueName) || isRecordUnresolvedReleaseHold(uniqueName)) continue;
         const name = String(item.name ?? "");
         const eligibility = getArcaneEligibility(item);
         if (!eligibility) continue;
@@ -464,7 +467,7 @@ export function getArcaneCatalog(): ArcaneEntry[] {
         const parsed = parseArcaneStats(levelStats);
 
         out.push({
-            uniqueName: String(item.uniqueName ?? ""),
+            uniqueName,
             name,
             rarity: String(item.rarity ?? ""),
             weaponType: eligibility.weaponType,

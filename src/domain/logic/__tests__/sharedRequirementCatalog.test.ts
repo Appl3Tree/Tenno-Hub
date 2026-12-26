@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { PR } from "../../ids/prereqIds";
+import { SY } from "../../ids/syndicateIds";
 import { buildCatalogSharedRequirementPlan, getWfcdRequirementRecipes } from "../sharedRequirementCatalog";
 
 const RHINO_PRIME = "items:/Lotus/Powersuits/Rhino/RhinoPrime";
@@ -69,21 +71,31 @@ describe("canonical shared requirement adapter", () => {
         });
         expect(plan.goals.map(goal => goal.itemId)).toEqual([canonical, canonical]);
     });
-    it("applies the tracked vendor rank to the same requirement across goals", () => {
+    it("shows one Holdfasts offer and enforces its documented rank and quest", () => {
         const item = "items:/Lotus/Types/Items/MiscItems/WeaponAmpArcaneUnlocker";
-        const plan = (rank: boolean) => buildCatalogSharedRequirementPlan({
+        const sourceId = "data:vendor/zariman/holdfasts";
+        const vendorSources = (rank?: number, quest = true) => buildCatalogSharedRequirementPlan({
             goals: [{ id: "adapter", type: "item", catalogId: item, qty: 1, isActive: true }],
             inventory: { counts: {}, credits: 0 },
-            completedPrereqs: { hub_zariman: true, syndicate_holdfasts_rank5: rank },
+            completedPrereqs: { [PR.HUB_ZARIMAN]: true, [PR.ANGELS_ZARIMAN]: quest },
+            syndicates: rank === undefined ? undefined : {
+                [SY.THE_HOLDFASTS]: { id: SY.THE_HOLDFASTS, name: "The Holdfasts", rank, standing: 0 },
+            },
+            accessibilityMode: "ignore-prerequisites",
             spoilerProtection: false,
-        });
-        expect(plan(false).goals[0]?.root.sources).toContainEqual(expect.objectContaining({
-            sourceId: "data:vendor/syndicate/the-holdfasts", state: "progression-locked",
-            missingPrereqs: ["syndicate_holdfasts_rank5"],
-        }));
-        expect(plan(true).goals[0]?.root.sources).toContainEqual(expect.objectContaining({
-            sourceId: "data:vendor/syndicate/the-holdfasts", state: "available",
-        }));
+        }).goals[0]!.root.sources.filter((source) => source.sourceId === sourceId
+            || source.sourceId === "data:vendor/syndicate/the-holdfasts");
+
+        expect(vendorSources()).toMatchObject([{
+            sourceId, state: "unknown", unconfirmedPrereqs: [PR.SYNDICATE_HOLDFASTS_RANK5],
+        }]);
+        expect(vendorSources(4)).toMatchObject([{
+            sourceId, state: "progression-locked", missingPrereqs: [PR.SYNDICATE_HOLDFASTS_RANK5],
+        }]);
+        expect(vendorSources(5)).toMatchObject([{ sourceId, state: "available" }]);
+        expect(vendorSources(5, false)).toMatchObject([{
+            sourceId, state: "progression-locked", missingPrereqs: [PR.ANGELS_ZARIMAN],
+        }]);
     });
     it("preserves Rhino Prime output, main blueprint, and all three exact nested part blueprints", () => {
         const recipes = getWfcdRequirementRecipes()[RHINO_PRIME] ?? [];

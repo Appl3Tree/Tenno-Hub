@@ -5776,31 +5776,6 @@
       }
     ]
   },
-  "items:/Lotus/Types/Items/MiscItems/FormaOmega": {
-    "outputCatalogId": "items:/Lotus/Types/Items/MiscItems/FormaOmega",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Components/FormaOmegaBlueprint",
-        "count": 1
-      }
-    ]
-  },
   "items:/Lotus/Types/Items/MiscItems/FormaStance": {
     "outputCatalogId": "items:/Lotus/Types/Items/MiscItems/FormaStance",
     "components": [

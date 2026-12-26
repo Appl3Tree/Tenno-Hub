@@ -1,5 +1,5 @@
 import { eternaEvidence } from "./requiemEterna";
-import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 
 type RelicDefinition = { uniqueName: string; name: string; rewards?: Array<{
@@ -85,6 +85,6 @@ export function reconcileRelicOpeningFacts(routes: readonly AcquisitionRoute[], 
             prerequisitesDisposition: "partially-known" as const, prerequisites, availability: "available" as const, evidence,
             ...(costs[refinement as keyof typeof costs] ? { refinementCostFromIntact: costs[refinement as keyof typeof costs] } : {}) };
     });
-    return { routes: result, report: { schemaVersion: 1, sourceSha256: createHash("sha256").update(bytes).digest("hex"),
+    return { routes: result, report: { schemaVersion: 1, sourceSha256: sha256SourceText(bytes),
         matched, exceptions: exceptions.sort((a, b) => a.routeId.localeCompare(b.routeId)) } };
 }

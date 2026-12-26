@@ -1,49 +1,54 @@
 {
   "schemaVersion": 2,
-  "generatedAtUtc": "2026-12-26T00:19:08.081Z",
+  "generatedAtUtc": "2026-12-26T12:04:12.674Z",
   "passAResearcherId": "AcquisitionBlindResearcher/PassA-v2",
   "passBReviewerId": "IndependentAcquisitionChallenger/PassB-v2",
-  "ruleVersion": "reaudit-pass-b-v2.0.0",
+  "ruleVersion": "reaudit-pass-b-v2.6.0",
   "priorAuditInvalidated": true,
   "baselineCommitSha": "87132c255f4e281829244c729d9f3a34a1b51af2",
   "fingerprints": {
-    "inputFingerprintSha256": "69bf4e57a76ab0d834f6e9f4dc9dc17121e62b3ec74238417c04f2038e0cb44f",
+    "inputFingerprintSha256": "c0e36fa9e12a77a5eeae74b05cf1b91153ab128a990a38a1e924d6aef2e98e2e",
+    "canonicalInventorySha256": "ae74f1ce002de5d3802a845c85d135ab70b8c7ad6a41b04f55044276dd0979a8",
+    "passAFindingsSha256": "71fd354189aebc152236c938d8074d9754a485b8d9818b2fb6784aafb25abe33",
+    "corpusLockSha256": "afb669ee54fca2d836f0973344f689862e44045e9fcb06b5e6449fcf082e2591",
     "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
     "deDropTablesPublishedDate": "16 December, 2026",
     "warframeWikiUniverseSha256": "43f4bd13b0e588b4509a1f7811b1770b4d70e72698e1a258c8a613af85a283f7",
     "fandomWikiUniverseSha256": "74cad2e3269169ce2183637880ed1c658735f3d6267922c564acdf829969f366",
-    "productionRoutesSha256": "8d5e447b546ad91d52ee7e2325ede0ed1765ddcc4d83599fdfa95c6626d3408a",
-    "productionRoutesUncompressedSha256": "88192c86d95ed6ace8e805cf15cd07a51f672d16787a782b4cb5f5ffd99ee5a0",
-    "productionDispositionsSha256": "dd160a777b5e3e39fe02d7e41018ac57dd2159cae4dd108b30fe37877effc77a",
-    "productionDispositionsUncompressedSha256": "0ae1ab9c0e7d39529dd83f9b880e73ba3c35db405e1f3e4432ed3476851bd0bb",
-    "publicExportCommitSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc"
+    "productionRoutesSha256": "514aaf9b3ab96f3c07c299c77c6c1f6ee77b7d8a65913866c9512a135e2d8c7c",
+    "productionRoutesUncompressedSha256": "d0585ae8a00431955a8287c808af28d15f54e1d843372bbf2e9ee037fbda2c00",
+    "productionDispositionsSha256": "393e2b6a0d781649ef358fe274141b9565fb0d9dd7f2764141b613156c092eb9",
+    "productionDispositionsUncompressedSha256": "6ce74c441d4b9279391deb19d9cad344d7c3881e4468861c67c609f8ebd12e90",
+    "publicExportCommitSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc",
+    "corpusMerkleSha256": "66b88554dcb937df4388722686bade5bc888f8fd8217bf15b593a146c6f2ceb5",
+    "ironWakeSupplementSha256": "ee4004fafc90c730acf86cb1399d1d25d2b4938d65e64746c9954471b8ce7feb"
   },
   "denominators": {
     "rawRecords": 32716,
     "aliases": 4988,
-    "canonicalEntities": 25354,
-    "releasedCollectibles": 25354,
-    "unreleasedExcluded": 0,
+    "canonicalEntities": 25280,
+    "releasedCollectibles": 23911,
+    "unreleasedExcluded": 6,
     "internalExcluded": 2253,
-    "methods": 55615,
-    "claims": 57750
+    "methods": 62898,
+    "claims": 57515
   },
   "stageCounters": {
-    "collected": 25354,
-    "parsed": 25354,
-    "exactIdentityMatched": 25354,
-    "claimSubstantiated": 13055,
-    "independentlyChecked": 25354,
+    "collected": 25280,
+    "parsed": 25280,
+    "exactIdentityMatched": 25134,
+    "claimSubstantiated": 12544,
+    "independentlyChecked": 24963,
     "disputed": 0,
-    "fixed": 12,
-    "rendered": 20,
-    "visuallyInspected": 20,
-    "released": 25354
+    "fixed": 108,
+    "rendered": 0,
+    "visuallyInspected": 0,
+    "released": 24916
   },
   "verdictCounts": {
-    "confirmed": 25354,
+    "confirmed": 24963,
     "disputed": 0,
-    "reopened": 0
+    "reopened": 317
   },
   "invariantCounts": {
     "unresolvedDispositionsCount": 0,
@@ -56,17 +61,17 @@
   "beforeAfterVs87132c2": {
     "baselineCommitSha": "87132c255f4e281829244c729d9f3a34a1b51af2",
     "baselineCanonicalEntries": 25475,
-    "afterCanonicalEntries": 25354,
+    "afterCanonicalEntries": 25280,
     "baselineProductionRoutes": 59371,
-    "afterProductionRoutes": 58715,
+    "afterProductionRoutes": 57526,
     "baselineProductionDispositions": 15937,
-    "afterProductionDispositions": 15951,
+    "afterProductionDispositions": 16403,
     "sixteenLiveExamplesMovement": [
       {
         "canonicalId": "items:/Lotus/Types/Friendly/Pets/BeastWeapons/AdarzaPetWeapon",
         "displayName": "Adarza Claws",
         "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Companion Precept)",
-        "afterSummary": "v2: Pass B confirmed (0 route claim(s), disposition=auto-granted, tradable=false)",
+        "afterSummary": "v2: challenged 0 route claim(s) (release=released_active, disposition=auto-granted, tradable=false)",
         "changedFields": [
           "reviewer",
           "acquisitionRoutes",
@@ -78,7 +83,7 @@
         "canonicalId": "mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert",
         "displayName": "Primed Fury",
         "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
-        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+        "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=false)",
         "changedFields": [
           "reviewer",
           "acquisitionRoutes",
@@ -90,7 +95,7 @@
         "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModAgility",
         "displayName": "Agility Drift",
         "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
         "changedFields": [
           "reviewer",
           "acquisitionRoutes",
@@ -102,7 +107,7 @@
         "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCollaboration",
         "displayName": "Coaction Drift",
         "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
         "changedFields": [
           "reviewer",
           "acquisitionRoutes",
@@ -114,7 +119,7 @@
         "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCunning",
         "displayName": "Cunning Drift",
         "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
         "changedFields": [
           "reviewer",
           "acquisitionRoutes",
@@ -126,7 +131,7 @@
         "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModEndurance",
         "displayName": "Endurance Drift",
         "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
         "changedFields": [
           "reviewer",
           "acquisitionRoutes",
@@ -138,7 +143,7 @@
         "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModPower",
         "displayName": "Power Drift",
         "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
         "changedFields": [
           "reviewer",
           "acquisitionRoutes",
@@ -150,7 +155,7 @@
         "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModSpeed",
         "displayName": "Speed Drift",
         "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
         "changedFields": [
           "reviewer",
           "acquisitionRoutes",
@@ -162,7 +167,7 @@
         "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModStealth",
         "displayName": "Stealth Drift",
         "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
         "changedFields": [
           "reviewer",
           "acquisitionRoutes",
@@ -174,7 +179,31 @@
         "canonicalId": "mods:/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod",
         "displayName": "Magnetic Might",
         "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+        "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=false)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/Rifle/Expert/SniperReloadDamageModExpert",
+        "displayName": "Primed Charged Chamber",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
+        "afterSummary": "v2: challenged 0 route claim(s) (release=unresolved_release, disposition=none, tradable=false)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
+        "displayName": "Primed Blunderbuss",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
+        "afterSummary": "v2: challenged 0 route claim(s) (release=unresolved_release, disposition=none, tradable=false)",
         "changedFields": [
           "reviewer",
           "acquisitionRoutes",
@@ -186,7 +215,19 @@
         "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarKnockdownResistanceModExpert",
         "displayName": "Primed Sure Footed",
         "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
-        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+        "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=false)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarShieldRechargeRateModExpert",
+        "displayName": "Primed Fast Deflection",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
+        "afterSummary": "v2: challenged 0 route claim(s) (release=unresolved_release, disposition=none, tradable=false)",
         "changedFields": [
           "reviewer",
           "acquisitionRoutes",
@@ -198,7 +239,7 @@
         "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/VigorModExpert",
         "displayName": "Primed Vigor",
         "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
-        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+        "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=false)",
         "changedFields": [
           "reviewer",
           "acquisitionRoutes",
@@ -209,20 +250,930 @@
     ]
   },
   "validatorSummary": {
-    "passed": true,
-    "failureCount": 0,
-    "countsByCode": {},
-    "failuresPreview": []
+    "passed": false,
+    "failureCount": 676,
+    "countsByCode": {
+      "missing_affirmative_release_evidence": 359,
+      "pass_b_not_confirmed": 317
+    },
+    "failuresPreview": [
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Items/Emotes/LNY2027RamEmote",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Lunar_Renewal?oldid=2825909."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Items/MiscItems/FormaOmega",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Forma?oldid=2830473."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Items/ShipDecos/MasteryTrophies/Rank37Trophy",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Mastery_Rank?oldid=2830371#Mastery_Ranks_Allocation."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027BlackRainPictureFrame",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Star_Days?oldid=2827181."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027CirclePictureFrame",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Star_Days?oldid=2827181."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027EyePictureFrame",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Star_Days?oldid=2827181."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Items/SyndicateDogTags/NoraInfestedDogTag",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Nightwave/Series_2?oldid=2821751#Mechanics."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Recipes/Components/FormaOmegaBlueprint",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Forma?oldid=2830473."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronBarrel",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Snipetron?oldid=2827714."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronReceiver",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Snipetron?oldid=2827714."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronStock",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Snipetron?oldid=2827714."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Restoratives/Consumable/Eidolon/LandscapeTrapLightGear",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://www.warframe.com/droptables."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/Restoratives/Consumable/MacheteWomanBall",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://www.warframe.com/droptables."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumAlbrechtGlyph",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Tennobaum?oldid=2828628#2026."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumBryskoGlyph",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Tennobaum?oldid=2828628#2026."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumFormaGlyph",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Tennobaum?oldid=2828628#2026."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumGiftGlyph",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Tennobaum?oldid=2828628#2026."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumLaryndeGlyph",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Tennobaum?oldid=2828628#2026."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/StoreItems/AvatarImages/LNY2027RamGlyph",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Lunar_Renewal?oldid=2825909."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Squad_Ammo_Restore?oldid=2676685#Small."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Squad_Energy_Restore?oldid=2694628#Small."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Squad_Health_Restore?oldid=2792338#Small."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Squad_Shield_Restore?oldid=2676687#Small."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/CorrosiveProcResist",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Arcane_Enhancement?oldid=2829714#Arcane."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/GasProcResist",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Arcane_Enhancement?oldid=2829714#Arcane."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/ImpactProcResist",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Arcane_Enhancement?oldid=2829714#Arcane."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/PoisonProcResist",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Arcane_Enhancement?oldid=2829714#Arcane."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/PunctureProcResist",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Arcane_Enhancement?oldid=2829714#Arcane."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Upgrades/CosmeticEnhancers/Utility/DamageReductionDuringRevive",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Arcane_Enhancement?oldid=2829714#Arcane."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Upgrades/CosmeticEnhancers/Utility/SlowerBleedOutOnPredeath",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Arcane_Enhancement?oldid=2829714#Arcane."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Upgrades/Skins/Clan/CNY2027RamEmblem",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Lunar_Renewal?oldid=2825909."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Upgrades/Skins/Kahl/KahlBody",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Kahl%27s_Garrison?oldid=2804706#Ranks."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "items:/Lotus/Upgrades/Skins/Sigils/WeGameNewYearRamSigil",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Lunar_Renewal?oldid=2825909."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "mods:/Lotus/Animations/FlightSuit/TestMeleeAttacks/FairyMeleeTree",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Razorwing?oldid=2822521."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/Hoverboard/HBFireWorksMod",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://www.warframe.com/droptables."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSprintEfficiencyMod",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://www.warframe.com/droptables."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/PvPMods/Melee/AirborneMeleeAutoTargetBonus",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://www.warframe.com/droptables."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/PvPMods/Melee/GroundingMeleeMod",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://www.warframe.com/droptables."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/Rifle/Expert/SniperReloadDamageModExpert",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://wiki.warframe.com/w/Primed_Chamber?oldid=2823007."
+      },
+      {
+        "code": "missing_affirmative_release_evidence",
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
+        "claimId": null,
+        "message": "The pinned corpus does not substantiate the exact non-playable record at https://www.warframe.com/en/patch-notes/pc/30-5-0."
+      }
+    ]
   },
   "disputedCanonicalIds": [],
-  "reopenedCanonicalIds": [],
-  "unresolvedCanonicalIds": [],
+  "reopenedCanonicalIds": [
+    "challenge:/Lotus/Types/Challenges/DeathFromAbove",
+    "challenge:/Lotus/Types/Challenges/DedicationToTheCause",
+    "challenge:/Lotus/Types/Challenges/GunningForPromotion",
+    "challenge:/Lotus/Types/Challenges/Mercenary",
+    "challenge:/Lotus/Types/Challenges/NoBrainer",
+    "challenge:/Lotus/Types/Challenges/SevenPrinciples",
+    "challenge:/Lotus/Types/Challenges/StealthyHacking",
+    "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitBBlueprint",
+    "items:/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitBBlueprint",
+    "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriEndlessItem",
+    "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriMushroomSeed",
+    "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceRare",
+    "items:/Lotus/Types/Gameplay/Venus/Resources/OrokinSensorItem",
+    "items:/Lotus/Types/Gameplay/Venus/Resources/VenusMushroomItem",
+    "items:/Lotus/Types/Items/Emotes/LNY2027RamEmote",
+    "items:/Lotus/Types/Items/Fish/Eidolon/HolidayGrineerBootItem",
+    "items:/Lotus/Types/Items/MiscItems/1999FixedStickersPack",
+    "items:/Lotus/Types/Items/MiscItems/1999FreeStickersPack",
+    "items:/Lotus/Types/Items/MiscItems/FormaOmega",
+    "items:/Lotus/Types/Items/MiscItems/UmbraEchoes",
+    "items:/Lotus/Types/Items/ShipDecos/1999OnlyneWallPoster",
+    "items:/Lotus/Types/Items/ShipDecos/7thAnniversaryPoster",
+    "items:/Lotus/Types/Items/ShipDecos/8thAnniversaryPoster",
+    "items:/Lotus/Types/Items/ShipDecos/AmazingEternals/TAExRocketShipTennoBaumToyDeco",
+    "items:/Lotus/Types/Items/ShipDecos/CitrinePrimeBobbleHead",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxGoblet",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabBooksA",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabBooksB",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabBooksC",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabNecracoil",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabProtoRoomBookF",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabProtoRoomBookK",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabProtoRoomPictureB",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxNapkin",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxPot",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxPotLid",
+    "items:/Lotus/Types/Items/ShipDecos/GyrePrimeBobbleHead",
+    "items:/Lotus/Types/Items/ShipDecos/JadeShadows/JadeShadowsDinnerSetting",
+    "items:/Lotus/Types/Items/ShipDecos/KullervoPrimeBobbleHead",
+    "items:/Lotus/Types/Items/ShipDecos/LisetPropGlassTreasureBox",
+    "items:/Lotus/Types/Items/ShipDecos/LisetPropSUPosters",
+    "items:/Lotus/Types/Items/ShipDecos/LisetTickerSign",
+    "items:/Lotus/Types/Items/ShipDecos/MasteryTrophies/Rank37Trophy",
+    "items:/Lotus/Types/Items/ShipDecos/MirageTennobaumBobbleHead",
+    "items:/Lotus/Types/Items/ShipDecos/OSTFruitCNew",
+    "items:/Lotus/Types/Items/ShipDecos/OSTxFishChunkB",
+    "items:/Lotus/Types/Items/ShipDecos/OSTxMeatChunkA",
+    "items:/Lotus/Types/Items/ShipDecos/OSTxMeatChunkC",
+    "items:/Lotus/Types/Items/ShipDecos/OSTxMeatChunkD",
+    "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027BlackRainPictureFrame",
+    "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027CirclePictureFrame",
+    "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027EyePictureFrame",
+    "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/Tennobaum2026OrnamentXenoAceCard",
+    "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/Tennobaum2026OrnamentXenoFlower",
+    "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/Tennobaum2026OrnamentXenoPokerChip",
+    "items:/Lotus/Types/Items/ShipDecos/StyanaxPrimeBobbleHead",
+    "items:/Lotus/Types/Items/ShipDecos/Tau/CommunityFornaxDrownersPoster",
+    "items:/Lotus/Types/Items/ShipDecos/Tau/CommunityTauPremiumPortrait",
+    "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolen",
+    "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileA",
+    "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileB",
+    "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileC",
+    "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileD",
+    "items:/Lotus/Types/Items/ShipDecos/Tennocon2023SoundtrackBDisplay",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/OroMoonIntact",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterA",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterB",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterC",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterD",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterE",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterF",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterG",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterH",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterI",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterJ",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterK",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterL",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterM",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterN",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterO",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterP",
+    "items:/Lotus/Types/Items/ShipDecos/VorunaPrimeBobbleHead",
+    "items:/Lotus/Types/Items/ShipFeatureItems/AlertsFeatureItem",
+    "items:/Lotus/Types/Items/ShipFeatureItems/ClanFeatureItem",
+    "items:/Lotus/Types/Items/ShipFeatureItems/SolarChartFeatureItem",
+    "items:/Lotus/Types/Items/SongItems/DeadlockLoginSongItem",
+    "items:/Lotus/Types/Items/SongItems/DuviriLoginSongItem",
+    "items:/Lotus/Types/Items/SyndicateDogTags/NoraInfestedDogTag",
+    "items:/Lotus/Types/Items/Titles/ConqueraTitle",
+    "items:/Lotus/Types/Items/Titles/IncarnonMasteryTitle",
+    "items:/Lotus/Types/Items/Titles/MoonDevourerTitle",
+    "items:/Lotus/Types/Items/Titles/RailjackAshTitle",
+    "items:/Lotus/Types/Items/Titles/RailjackGarudaTitle",
+    "items:/Lotus/Types/Items/Titles/RailmakerTitle",
+    "items:/Lotus/Types/Items/Titles/RememberTogetherTitle",
+    "items:/Lotus/Types/Items/Titles/RoadToTauTitle",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/DaedelusChestPlateBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/DaedelusLeftLegBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/DaedelusLeftShoulderBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/EdoChestPlateBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/EdoLeftLegBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/EdoLeftShoulderBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/EosChestPlateBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/EosLeftLegBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/EosLeftShoulderBlueprint",
+    "items:/Lotus/Types/Recipes/Components/ControlModuleResourceBlueprint",
+    "items:/Lotus/Types/Recipes/Components/EliteAlertShipDecoBlueprint",
+    "items:/Lotus/Types/Recipes/Components/FormaOmegaBlueprint",
+    "items:/Lotus/Types/Recipes/Components/GalliumResourceBlueprint",
+    "items:/Lotus/Types/Recipes/Components/MorphicsResourceBlueprint",
+    "items:/Lotus/Types/Recipes/Components/UmbraEchoesBlueprint",
+    "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBBlueprint",
+    "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBlueprint",
+    "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserCBlueprint",
+    "items:/Lotus/Types/Recipes/Helmets/BryskoAltHelmetBlueprint",
+    "items:/Lotus/Types/Recipes/Helmets/DuelistAltHelmetBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/AucruxBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/BracoidBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CarbidesBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CopernicsBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CubicsBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/FresnelsBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/GallosBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/IsosBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/KesslersBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/KommsBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/PustrelsBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/TrachonsBlueprint",
+    "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/MiningLaserSolarisBlueprint",
+    "items:/Lotus/Types/Recipes/Syandanas/AsaSyandanaBlueprint",
+    "items:/Lotus/Types/Recipes/Syandanas/UruSyandanaBlueprint",
+    "items:/Lotus/Types/Recipes/Syandanas/YomoSyandanaBlueprint",
+    "items:/Lotus/Types/Recipes/WarframeSkins/EmberImmortalBlueprint",
+    "items:/Lotus/Types/Recipes/WarframeSkins/ExcaliburImmortalBlueprint",
+    "items:/Lotus/Types/Recipes/WarframeSkins/FrostImmortalBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/ForestCamoAkVastoBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/ForestCamoScindoBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/ForestCamoSomaBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/ShockCamoDetronBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/ShockCamoPentaBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/ShockCamoProvaBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/WeaponAttachments/DamanSugatraBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/WeaponAttachments/PazzaSugatraBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/WeaponAttachments/TantuSugatraBlueprint",
+    "items:/Lotus/Types/Recipes/Weapons/EventSnipetronBlueprint",
+    "items:/Lotus/Types/Recipes/Weapons/GrineerCombatKnifeBlueprint",
+    "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronBarrel",
+    "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronReceiver",
+    "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronStock",
+    "items:/Lotus/Types/Restoratives/Consumable/CatbrowVampireDisinfectBlueprint",
+    "items:/Lotus/Types/Restoratives/Consumable/Eidolon/LandscapeTrapLightGear",
+    "items:/Lotus/Types/Restoratives/Consumable/MacheteWomanBall",
+    "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearBBlueprint",
+    "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearCBlueprint",
+    "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBBlueprint",
+    "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBlueprint",
+    "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearCBlueprint",
+    "items:/Lotus/Types/Ship/VoidTraderResourceDrone",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysJeldrinGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysLaryndeGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysZoffGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumAlbrechtGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumBryskoGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumFormaGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumGiftGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumLaryndeGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/LNY2027RamGlyph",
+    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint",
+    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint",
+    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint",
+    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint",
+    "items:/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerItemD",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/CorrosiveProcResist",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/GasProcResist",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/ImpactProcResist",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/PoisonProcResist",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/PunctureProcResist",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Utility/DamageReductionDuringRevive",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Utility/SlowerBleedOutOnPredeath",
+    "items:/Lotus/Upgrades/Skins/Armor/KuvaLichSetA/GrnDesertTiregArmour/GrnDesertTiregArmourA",
+    "items:/Lotus/Upgrades/Skins/Armor/KuvaLichSetA/GrnDesertTiregArmour/GrnDesertTiregArmourC",
+    "items:/Lotus/Upgrades/Skins/Armor/KuvaLichSetA/GrnDesertTiregArmour/GrnDesertTiregArmourL",
+    "items:/Lotus/Upgrades/Skins/Clan/CNY2027RamEmblem",
+    "items:/Lotus/Upgrades/Skins/Kahl/KahlBody",
+    "items:/Lotus/Upgrades/Skins/Sigils/AllianceSigilBasic",
+    "items:/Lotus/Upgrades/Skins/Sigils/FireSigil",
+    "items:/Lotus/Upgrades/Skins/Sigils/FormaSigil",
+    "items:/Lotus/Upgrades/Skins/Sigils/TwoToneSigil",
+    "items:/Lotus/Upgrades/Skins/Sigils/VorDuviriSigil",
+    "items:/Lotus/Upgrades/Skins/Sigils/WeGameNewYearRamSigil",
+    "items:/Lotus/Upgrades/Skins/WinterSolstice/Tennobaum2026DexNouchali",
+    "items:/Lotus/Weapons/CrewShip/Countermeasures/DecoyCountermeasure",
+    "items:/Lotus/Weapons/CrewShip/Countermeasures/SmokeCountermeasure",
+    "mods:/Lotus/Animations/FlightSuit/TestMeleeAttacks/FairyMeleeTree",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OperatorHeavyMeleeDamageOnTransferenceBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ArmourOnOperatorModeBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/DamageReductionOnVoidModeBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnTransferenceInBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnTransferenceOutBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidDashBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidModeBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealthOnOperatorModeBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HeatDamageOnDashBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HeatResistOnBlastBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HoverboardSpeedOnTransferenceInBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ImmunityFallDamageOnVoidDashBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/NoPenaltyOnDeathBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ProcResistOnBlastBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/PullOnTransferenceInBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ReverseOnDashBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/RobotStunOnBlastBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/SpeedOnVoidDashBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/TetherMineOnDashBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/Zariman/EnergyOnGhostDissipateBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnDeathInvulnerabilityBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnEnergyDepletedRegenEnergyBase",
+    "mods:/Lotus/Upgrades/Mods/Hoverboard/HBFireWorksMod",
+    "mods:/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponMeleeChannelingEfficiencyeModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponMeleeFinisherDamageModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponMeleeRangeIncModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponPowerDamageModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponStunChanceModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSprintEfficiencyMod",
+    "mods:/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponDamageAmountModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponPistolConvertAmmoModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponPistolZoomFovModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponRecoilReductionModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponStatusChanceModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/PvPMods/Melee/AirborneMeleeAutoTargetBonus",
+    "mods:/Lotus/Upgrades/Mods/PvPMods/Melee/GroundingMeleeMod",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Expert/SniperReloadDamageModExpert",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/BowExplosionChanceModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/SniperReloadDamageModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponBowConvertAmmoModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponDamageAmountModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponRecoilReductionModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponRifleConvertAmmoModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponSnipersConvertAmmoModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponStatusChanceModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponZoomFovModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
+    "mods:/Lotus/Upgrades/Mods/Shotgun/Intermediate/WeaponShotgunConvertAmmoModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Syndicate/BallisticaMod",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarShieldRechargeRateModExpert",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarArmourModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarChanceToLootIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarDamageReductionInAirIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarDamageResistanceKnockdownIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarDamageToEnergyModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarGroundFireDmgModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarHealthMaxModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarKnockdownRecoveryModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarKnockdownResistanceModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarMissionSpecificResistanceIceIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarParryMeleeModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarRevengeDamageMeleeIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarShieldMaxModIntermediate",
+    "scan:/Lotus/Types/Enemies/Corpus/Disruption/Avatars/LuaDisruptionCarrusPilotAvatar",
+    "scan:/Lotus/Types/Enemies/Corpus/Disruption/LuaDisruptionCarrusPilotAgent",
+    "scan:/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipTurretAgent",
+    "scan:/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipTurretAvatar",
+    "scan:/Lotus/Types/Enemies/Corpus/Narmer/Avatars/PNWNarmerCorpusCarrusPilotAvatar",
+    "scan:/Lotus/Types/Enemies/Corpus/Narmer/PNWNarmerCorpusCarrusPilotAgent",
+    "scan:/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperBroodTurretAgent",
+    "scan:/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperBroodTurretAvatar",
+    "scan:/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperTurretAgent",
+    "scan:/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperTurretAvatar",
+    "scan:/Lotus/Types/Enemies/CorpusChampions/TeamA/HeavySuicideDroneAgent",
+    "scan:/Lotus/Types/Enemies/CorpusChampions/TeamA/HeavySuicideDroneAvatar",
+    "scan:/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/JetpackHeavyMarineAvatarLeader",
+    "scan:/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/JetpackHeavyMarineAvatarRare",
+    "scan:/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/NightWatchShieldLancerAvatarLeader",
+    "scan:/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/NightwatchPowerfistAvatarLeader",
+    "scan:/Lotus/Types/Enemies/Grineer/Ghouls/GhoulCaptureDrone",
+    "scan:/Lotus/Types/Enemies/Grineer/Ghouls/GhoulCaptureDroneAvatar",
+    "scan:/Lotus/Types/Enemies/Grineer/RailJack/Avatars/CarabusPoisonAvatar",
+    "scan:/Lotus/Types/Enemies/Grineer/RailJack/CarabusPoisonAgent",
+    "scan:/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/ChampionDroneBaseAvatar",
+    "scan:/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/ChampionHealerDroneAvatar",
+    "scan:/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/GruntDroneAgent",
+    "scan:/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/HealerDroneAgent",
+    "scan:/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystAvatar",
+    "scan:/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystTauAgent",
+    "scan:/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystTauAvatar",
+    "scan:/Lotus/Types/Enemies/SpaceBattles/Corpus/Turrets/CorpusCargoTurretAgent",
+    "scan:/Lotus/Types/Enemies/SpaceBattles/Corpus/Turrets/CorpusCargoTurretAvatar",
+    "scan:/Lotus/Types/Enemies/SpaceBattles/Infested/InfestedRamSledAgent",
+    "scan:/Lotus/Types/Enemies/SpaceBattles/Infested/InfestedRamSledAvatar",
+    "scan:/Lotus/Types/Enemies/SpaceBattles/Sentient/SentientRamSledAvatar",
+    "scan:/Lotus/Types/Enemies/Stalker/LisetStalkerAgent",
+    "scan:/Lotus/Types/Enemies/Stalker/LisetStalkerAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHAreaCasterAcolyteAgent",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHAreaCasterAcolyteAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHControlAcolyteAgent",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHControlAcolyteAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHDuellistAcolyteAgent",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHDuellistAcolyteAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHHeavyAcolyteAgent",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHHeavyAcolyteAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHRogueAcolyteAgent",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHRogueAcolyteAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHStrikerAcolyteAgent",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHStrikerAcolyteAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/Grineer/Dropship/TauEmpireGrineerDropshipTurretAgent",
+    "scan:/Lotus/Types/Enemies/Tau/Grineer/Dropship/TauEmpireGrineerDropshipTurretAvatar",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/PalladinoDefenseAgent",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/PalladinoDefenseAvatar",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAgentA",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAgentB",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAgentC",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAvatarA",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAvatarB",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAvatarC",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAgentA",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAgentCorrupted",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAvatarA",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAvatarCorrupted"
+  ],
+  "unresolvedCanonicalIds": [
+    "challenge:/Lotus/Types/Challenges/DeathFromAbove",
+    "challenge:/Lotus/Types/Challenges/DedicationToTheCause",
+    "challenge:/Lotus/Types/Challenges/GunningForPromotion",
+    "challenge:/Lotus/Types/Challenges/Mercenary",
+    "challenge:/Lotus/Types/Challenges/NoBrainer",
+    "challenge:/Lotus/Types/Challenges/SevenPrinciples",
+    "challenge:/Lotus/Types/Challenges/StealthyHacking",
+    "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitBBlueprint",
+    "items:/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitBBlueprint",
+    "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriEndlessItem",
+    "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriMushroomSeed",
+    "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceRare",
+    "items:/Lotus/Types/Gameplay/Venus/Resources/OrokinSensorItem",
+    "items:/Lotus/Types/Gameplay/Venus/Resources/VenusMushroomItem",
+    "items:/Lotus/Types/Items/Emotes/LNY2027RamEmote",
+    "items:/Lotus/Types/Items/Fish/Eidolon/HolidayGrineerBootItem",
+    "items:/Lotus/Types/Items/MiscItems/1999FixedStickersPack",
+    "items:/Lotus/Types/Items/MiscItems/1999FreeStickersPack",
+    "items:/Lotus/Types/Items/MiscItems/FormaOmega",
+    "items:/Lotus/Types/Items/MiscItems/UmbraEchoes",
+    "items:/Lotus/Types/Items/ShipDecos/1999OnlyneWallPoster",
+    "items:/Lotus/Types/Items/ShipDecos/7thAnniversaryPoster",
+    "items:/Lotus/Types/Items/ShipDecos/8thAnniversaryPoster",
+    "items:/Lotus/Types/Items/ShipDecos/AmazingEternals/TAExRocketShipTennoBaumToyDeco",
+    "items:/Lotus/Types/Items/ShipDecos/CitrinePrimeBobbleHead",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxGoblet",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabBooksA",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabBooksB",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabBooksC",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabNecracoil",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabProtoRoomBookF",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabProtoRoomBookK",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxLabProtoRoomPictureB",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxNapkin",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxPot",
+    "items:/Lotus/Types/Items/ShipDecos/EntratiLabs/ORKxPotLid",
+    "items:/Lotus/Types/Items/ShipDecos/GyrePrimeBobbleHead",
+    "items:/Lotus/Types/Items/ShipDecos/JadeShadows/JadeShadowsDinnerSetting",
+    "items:/Lotus/Types/Items/ShipDecos/KullervoPrimeBobbleHead",
+    "items:/Lotus/Types/Items/ShipDecos/LisetPropGlassTreasureBox",
+    "items:/Lotus/Types/Items/ShipDecos/LisetPropSUPosters",
+    "items:/Lotus/Types/Items/ShipDecos/LisetTickerSign",
+    "items:/Lotus/Types/Items/ShipDecos/MasteryTrophies/Rank37Trophy",
+    "items:/Lotus/Types/Items/ShipDecos/MirageTennobaumBobbleHead",
+    "items:/Lotus/Types/Items/ShipDecos/OSTFruitCNew",
+    "items:/Lotus/Types/Items/ShipDecos/OSTxFishChunkB",
+    "items:/Lotus/Types/Items/ShipDecos/OSTxMeatChunkA",
+    "items:/Lotus/Types/Items/ShipDecos/OSTxMeatChunkC",
+    "items:/Lotus/Types/Items/ShipDecos/OSTxMeatChunkD",
+    "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027BlackRainPictureFrame",
+    "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027CirclePictureFrame",
+    "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/StarDays2027EyePictureFrame",
+    "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/Tennobaum2026OrnamentXenoAceCard",
+    "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/Tennobaum2026OrnamentXenoFlower",
+    "items:/Lotus/Types/Items/ShipDecos/Props/Seasonal/Tennobaum2026OrnamentXenoPokerChip",
+    "items:/Lotus/Types/Items/ShipDecos/StyanaxPrimeBobbleHead",
+    "items:/Lotus/Types/Items/ShipDecos/Tau/CommunityFornaxDrownersPoster",
+    "items:/Lotus/Types/Items/ShipDecos/Tau/CommunityTauPremiumPortrait",
+    "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolen",
+    "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileA",
+    "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileB",
+    "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileC",
+    "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonStolenPileD",
+    "items:/Lotus/Types/Items/ShipDecos/Tennocon2023SoundtrackBDisplay",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/OroMoonIntact",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterA",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterB",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterC",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterD",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterE",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterF",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterG",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterH",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterI",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterJ",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterK",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterL",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterM",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterN",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterO",
+    "items:/Lotus/Types/Items/ShipDecos/Venus/VentKidPosterP",
+    "items:/Lotus/Types/Items/ShipDecos/VorunaPrimeBobbleHead",
+    "items:/Lotus/Types/Items/ShipFeatureItems/AlertsFeatureItem",
+    "items:/Lotus/Types/Items/ShipFeatureItems/ClanFeatureItem",
+    "items:/Lotus/Types/Items/ShipFeatureItems/SolarChartFeatureItem",
+    "items:/Lotus/Types/Items/SongItems/DeadlockLoginSongItem",
+    "items:/Lotus/Types/Items/SongItems/DuviriLoginSongItem",
+    "items:/Lotus/Types/Items/SyndicateDogTags/NoraInfestedDogTag",
+    "items:/Lotus/Types/Items/Titles/ConqueraTitle",
+    "items:/Lotus/Types/Items/Titles/IncarnonMasteryTitle",
+    "items:/Lotus/Types/Items/Titles/MoonDevourerTitle",
+    "items:/Lotus/Types/Items/Titles/RailjackAshTitle",
+    "items:/Lotus/Types/Items/Titles/RailjackGarudaTitle",
+    "items:/Lotus/Types/Items/Titles/RailmakerTitle",
+    "items:/Lotus/Types/Items/Titles/RememberTogetherTitle",
+    "items:/Lotus/Types/Items/Titles/RoadToTauTitle",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/DaedelusChestPlateBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/DaedelusLeftLegBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/DaedelusLeftShoulderBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/EdoChestPlateBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/EdoLeftLegBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/EdoLeftShoulderBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/EosChestPlateBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/EosLeftLegBlueprint",
+    "items:/Lotus/Types/Recipes/ArmourAttachments/EosLeftShoulderBlueprint",
+    "items:/Lotus/Types/Recipes/Components/ControlModuleResourceBlueprint",
+    "items:/Lotus/Types/Recipes/Components/EliteAlertShipDecoBlueprint",
+    "items:/Lotus/Types/Recipes/Components/FormaOmegaBlueprint",
+    "items:/Lotus/Types/Recipes/Components/GalliumResourceBlueprint",
+    "items:/Lotus/Types/Recipes/Components/MorphicsResourceBlueprint",
+    "items:/Lotus/Types/Recipes/Components/UmbraEchoesBlueprint",
+    "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBBlueprint",
+    "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBlueprint",
+    "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserCBlueprint",
+    "items:/Lotus/Types/Recipes/Helmets/BryskoAltHelmetBlueprint",
+    "items:/Lotus/Types/Recipes/Helmets/DuelistAltHelmetBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/AucruxBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/BracoidBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CarbidesBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CopernicsBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CubicsBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/FresnelsBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/GallosBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/IsosBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/KesslersBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/KommsBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/PustrelsBlueprint",
+    "items:/Lotus/Types/Recipes/RailjackResourceRecipes/TrachonsBlueprint",
+    "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/MiningLaserSolarisBlueprint",
+    "items:/Lotus/Types/Recipes/Syandanas/AsaSyandanaBlueprint",
+    "items:/Lotus/Types/Recipes/Syandanas/UruSyandanaBlueprint",
+    "items:/Lotus/Types/Recipes/Syandanas/YomoSyandanaBlueprint",
+    "items:/Lotus/Types/Recipes/WarframeSkins/EmberImmortalBlueprint",
+    "items:/Lotus/Types/Recipes/WarframeSkins/ExcaliburImmortalBlueprint",
+    "items:/Lotus/Types/Recipes/WarframeSkins/FrostImmortalBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/ForestCamoAkVastoBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/ForestCamoScindoBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/ForestCamoSomaBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/ShockCamoDetronBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/ShockCamoPentaBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/ShockCamoProvaBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/WeaponAttachments/DamanSugatraBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/WeaponAttachments/PazzaSugatraBlueprint",
+    "items:/Lotus/Types/Recipes/WeaponSkins/WeaponAttachments/TantuSugatraBlueprint",
+    "items:/Lotus/Types/Recipes/Weapons/EventSnipetronBlueprint",
+    "items:/Lotus/Types/Recipes/Weapons/GrineerCombatKnifeBlueprint",
+    "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronBarrel",
+    "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronReceiver",
+    "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronStock",
+    "items:/Lotus/Types/Restoratives/Consumable/CatbrowVampireDisinfectBlueprint",
+    "items:/Lotus/Types/Restoratives/Consumable/Eidolon/LandscapeTrapLightGear",
+    "items:/Lotus/Types/Restoratives/Consumable/MacheteWomanBall",
+    "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearBBlueprint",
+    "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearCBlueprint",
+    "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBBlueprint",
+    "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBlueprint",
+    "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearCBlueprint",
+    "items:/Lotus/Types/Ship/VoidTraderResourceDrone",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysJeldrinGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysLaryndeGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageStarDaysZoffGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumAlbrechtGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumBryskoGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumFormaGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumGiftGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageTennobaumLaryndeGlyph",
+    "items:/Lotus/Types/StoreItems/AvatarImages/LNY2027RamGlyph",
+    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint",
+    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint",
+    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint",
+    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint",
+    "items:/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerItemD",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/CorrosiveProcResist",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/GasProcResist",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/ImpactProcResist",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/PoisonProcResist",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Defensive/PunctureProcResist",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Utility/DamageReductionDuringRevive",
+    "items:/Lotus/Upgrades/CosmeticEnhancers/Utility/SlowerBleedOutOnPredeath",
+    "items:/Lotus/Upgrades/Skins/Armor/KuvaLichSetA/GrnDesertTiregArmour/GrnDesertTiregArmourA",
+    "items:/Lotus/Upgrades/Skins/Armor/KuvaLichSetA/GrnDesertTiregArmour/GrnDesertTiregArmourC",
+    "items:/Lotus/Upgrades/Skins/Armor/KuvaLichSetA/GrnDesertTiregArmour/GrnDesertTiregArmourL",
+    "items:/Lotus/Upgrades/Skins/Clan/CNY2027RamEmblem",
+    "items:/Lotus/Upgrades/Skins/Kahl/KahlBody",
+    "items:/Lotus/Upgrades/Skins/Sigils/AllianceSigilBasic",
+    "items:/Lotus/Upgrades/Skins/Sigils/FireSigil",
+    "items:/Lotus/Upgrades/Skins/Sigils/FormaSigil",
+    "items:/Lotus/Upgrades/Skins/Sigils/TwoToneSigil",
+    "items:/Lotus/Upgrades/Skins/Sigils/VorDuviriSigil",
+    "items:/Lotus/Upgrades/Skins/Sigils/WeGameNewYearRamSigil",
+    "items:/Lotus/Upgrades/Skins/WinterSolstice/Tennobaum2026DexNouchali",
+    "items:/Lotus/Weapons/CrewShip/Countermeasures/DecoyCountermeasure",
+    "items:/Lotus/Weapons/CrewShip/Countermeasures/SmokeCountermeasure",
+    "mods:/Lotus/Animations/FlightSuit/TestMeleeAttacks/FairyMeleeTree",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/Offensive/OperatorHeavyMeleeDamageOnTransferenceBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ArmourOnOperatorModeBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/DamageReductionOnVoidModeBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnTransferenceInBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnTransferenceOutBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidDashBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidModeBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealthOnOperatorModeBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HeatDamageOnDashBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HeatResistOnBlastBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HoverboardSpeedOnTransferenceInBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ImmunityFallDamageOnVoidDashBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/NoPenaltyOnDeathBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ProcResistOnBlastBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/PullOnTransferenceInBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ReverseOnDashBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/RobotStunOnBlastBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/SpeedOnVoidDashBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/TetherMineOnDashBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/Zariman/EnergyOnGhostDissipateBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnDeathInvulnerabilityBase",
+    "mods:/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnEnergyDepletedRegenEnergyBase",
+    "mods:/Lotus/Upgrades/Mods/Hoverboard/HBFireWorksMod",
+    "mods:/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponMeleeChannelingEfficiencyeModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponMeleeFinisherDamageModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponMeleeRangeIncModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponPowerDamageModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Melee/Intermediate/WeaponStunChanceModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSprintEfficiencyMod",
+    "mods:/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponDamageAmountModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponPistolConvertAmmoModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponPistolZoomFovModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponRecoilReductionModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Pistol/Intermediate/WeaponStatusChanceModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/PvPMods/Melee/AirborneMeleeAutoTargetBonus",
+    "mods:/Lotus/Upgrades/Mods/PvPMods/Melee/GroundingMeleeMod",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Expert/SniperReloadDamageModExpert",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/BowExplosionChanceModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/SniperReloadDamageModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponBowConvertAmmoModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponDamageAmountModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponRecoilReductionModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponRifleConvertAmmoModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponSnipersConvertAmmoModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponStatusChanceModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Rifle/Intermediate/WeaponZoomFovModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
+    "mods:/Lotus/Upgrades/Mods/Shotgun/Intermediate/WeaponShotgunConvertAmmoModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Syndicate/BallisticaMod",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarShieldRechargeRateModExpert",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarArmourModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarChanceToLootIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarDamageReductionInAirIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarDamageResistanceKnockdownIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarDamageToEnergyModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarGroundFireDmgModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarHealthMaxModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarKnockdownRecoveryModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarKnockdownResistanceModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarMissionSpecificResistanceIceIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarParryMeleeModIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarRevengeDamageMeleeIntermediate",
+    "mods:/Lotus/Upgrades/Mods/Warframe/Intermediate/AvatarShieldMaxModIntermediate",
+    "scan:/Lotus/Types/Enemies/Corpus/Disruption/Avatars/LuaDisruptionCarrusPilotAvatar",
+    "scan:/Lotus/Types/Enemies/Corpus/Disruption/LuaDisruptionCarrusPilotAgent",
+    "scan:/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipTurretAgent",
+    "scan:/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipTurretAvatar",
+    "scan:/Lotus/Types/Enemies/Corpus/Narmer/Avatars/PNWNarmerCorpusCarrusPilotAvatar",
+    "scan:/Lotus/Types/Enemies/Corpus/Narmer/PNWNarmerCorpusCarrusPilotAgent",
+    "scan:/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperBroodTurretAgent",
+    "scan:/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperBroodTurretAvatar",
+    "scan:/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperTurretAgent",
+    "scan:/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperTurretAvatar",
+    "scan:/Lotus/Types/Enemies/CorpusChampions/TeamA/HeavySuicideDroneAgent",
+    "scan:/Lotus/Types/Enemies/CorpusChampions/TeamA/HeavySuicideDroneAvatar",
+    "scan:/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/JetpackHeavyMarineAvatarLeader",
+    "scan:/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/JetpackHeavyMarineAvatarRare",
+    "scan:/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/NightWatchShieldLancerAvatarLeader",
+    "scan:/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/NightwatchPowerfistAvatarLeader",
+    "scan:/Lotus/Types/Enemies/Grineer/Ghouls/GhoulCaptureDrone",
+    "scan:/Lotus/Types/Enemies/Grineer/Ghouls/GhoulCaptureDroneAvatar",
+    "scan:/Lotus/Types/Enemies/Grineer/RailJack/Avatars/CarabusPoisonAvatar",
+    "scan:/Lotus/Types/Enemies/Grineer/RailJack/CarabusPoisonAgent",
+    "scan:/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/ChampionDroneBaseAvatar",
+    "scan:/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/ChampionHealerDroneAvatar",
+    "scan:/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/GruntDroneAgent",
+    "scan:/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/HealerDroneAgent",
+    "scan:/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystAvatar",
+    "scan:/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystTauAgent",
+    "scan:/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystTauAvatar",
+    "scan:/Lotus/Types/Enemies/SpaceBattles/Corpus/Turrets/CorpusCargoTurretAgent",
+    "scan:/Lotus/Types/Enemies/SpaceBattles/Corpus/Turrets/CorpusCargoTurretAvatar",
+    "scan:/Lotus/Types/Enemies/SpaceBattles/Infested/InfestedRamSledAgent",
+    "scan:/Lotus/Types/Enemies/SpaceBattles/Infested/InfestedRamSledAvatar",
+    "scan:/Lotus/Types/Enemies/SpaceBattles/Sentient/SentientRamSledAvatar",
+    "scan:/Lotus/Types/Enemies/Stalker/LisetStalkerAgent",
+    "scan:/Lotus/Types/Enemies/Stalker/LisetStalkerAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHAreaCasterAcolyteAgent",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHAreaCasterAcolyteAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHControlAcolyteAgent",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHControlAcolyteAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHDuellistAcolyteAgent",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHDuellistAcolyteAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHHeavyAcolyteAgent",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHHeavyAcolyteAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHRogueAcolyteAgent",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHRogueAcolyteAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHStrikerAcolyteAgent",
+    "scan:/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHStrikerAcolyteAvatar",
+    "scan:/Lotus/Types/Enemies/Tau/Grineer/Dropship/TauEmpireGrineerDropshipTurretAgent",
+    "scan:/Lotus/Types/Enemies/Tau/Grineer/Dropship/TauEmpireGrineerDropshipTurretAvatar",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/PalladinoDefenseAgent",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/PalladinoDefenseAvatar",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAgentA",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAgentB",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAgentC",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAvatarA",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAvatarB",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAvatarC",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAgentA",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAgentCorrupted",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAvatarA",
+    "scan:/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAvatarCorrupted"
+  ],
   "exactChangeListSample": [
+    {
+      "canonicalId": "items:/Lotus/StoreItems/Types/Items/FusionTreasures/OroFusexF",
+      "displayName": "Ayatan Anasa Sculpture (Store Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Types/Items/FusionTreasures/OroFusexF; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/StoreItems/Types/Recipes/Components/OrokinReactorBlueprint",
+      "displayName": "Orokin Reactor Blueprint (Store Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Types/Recipes/Components/OrokinReactorBlueprint; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/StoreItems/Upgrades/Mods/FusionBundles/RareFusionBundle",
+      "displayName": "Endo (Store Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to currency:endo; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
     {
       "canonicalId": "items:/Lotus/Types/Friendly/Pets/BeastWeapons/AdarzaPetWeapon",
       "displayName": "Adarza Claws",
       "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Companion Precept)",
-      "afterSummary": "v2: Pass B confirmed (0 route claim(s), disposition=auto-granted, tradable=false)",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_active, disposition=auto-granted, tradable=false)",
       "changedFields": [
         "reviewer",
         "acquisitionRoutes",
@@ -231,10 +1182,828 @@
       ]
     },
     {
+      "canonicalId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle240TutorialQuest",
+      "displayName": "Polymer Bundle (Polymer Bundle240 Tutorial Quest)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: excluded (internal_engine_record) from playable Codex, goals, market, and optimizer",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/MiscItems/PolymerBundleRaidTutorial",
+      "displayName": "Polymer Bundle (Polymer Bundle Raid Tutorial)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: excluded (internal_engine_record) from playable Codex, goals, market, and optimizer",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/MiscItems/Salvage1000JunctionReward",
+      "displayName": "Salvage (Salvage1000 Junction Reward)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: excluded (internal_engine_record) from playable Codex, goals, market, and optimizer",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/MiscItems/Salvage450TutorialQuest",
+      "displayName": "Salvage (Salvage450 Tutorial Quest)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: excluded (internal_engine_record) from playable Codex, goals, market, and optimizer",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/MiscItems/Salvage500JunctionReward",
+      "displayName": "Salvage (Salvage500 Junction Reward)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: excluded (internal_engine_record) from playable Codex, goals, market, and optimizer",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/MiscItems/SalvageRaidTutorial",
+      "displayName": "Salvage (Salvage Raid Tutorial)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: excluded (internal_engine_record) from playable Codex, goals, market, and optimizer",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/ShipFeatureItems/CeresNavigationFeatureItem",
+      "displayName": "Ceres Nav Segment",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/ShipFeatureItems/ErisNavigationFeatureItem",
+      "displayName": "Eris Mortem Nav Segment",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/ShipFeatureItems/EuropaNavigationFeatureItem",
+      "displayName": "Europa Nav Segment",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/ShipFeatureItems/JupiterNavigationFeatureItem",
+      "displayName": "Jupiter Nav Segment",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/ShipFeatureItems/MarsNavigationFeatureItem",
+      "displayName": "Mars Nav Segment",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/ShipFeatureItems/NeptuneNavigationFeatureItem",
+      "displayName": "Neptune Nav Segment",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/ShipFeatureItems/PhobosNavigationFeatureItem",
+      "displayName": "Phobos Nav Segment",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/ShipFeatureItems/PlutoNavigationFeatureItem",
+      "displayName": "Pluto Nav Segment",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/ShipFeatureItems/SaturnNavigationFeatureItem",
+      "displayName": "Saturn Nav Segment",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/ShipFeatureItems/SednaNavigationFeatureItem",
+      "displayName": "Sedna Nav Segment",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Items/ShipFeatureItems/VenusNavigationFeatureItem",
+      "displayName": "Venus Nav Segment",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Components/RelayThermicStrutBlueprint",
+      "displayName": "Relay Strut Component Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_retired, disposition=none, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/BansheeAltHelmetBlueprint",
+      "displayName": "Arcane Reverb Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/EmberAltHelmetBlueprint",
+      "displayName": "Arcane Phoenix Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/ExcaliburAltHelmetBlueprint",
+      "displayName": "Arcane Avalon Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/FrostAltHelmetBlueprint",
+      "displayName": "Arcane Aurora Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/LokiAltHelmetBlueprint",
+      "displayName": "Arcane Essence Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/MagAltHelmetBlueprint",
+      "displayName": "Arcane Coil Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/NovaAltHelmetBlueprint",
+      "displayName": "Arcane Flux Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/NyxAltHelmetBlueprint",
+      "displayName": "Arcane Menticide Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/RhinoAltHelmetBlueprint",
+      "displayName": "Arcane Thrak Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/SarynAltHelmetBlueprint",
+      "displayName": "Arcane Hemlock Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/TrinityAltHelmetBlueprint",
+      "displayName": "Arcane Aura Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2AshAltHelmetBlueprint",
+      "displayName": "Arcane Locust Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2BansheeAltHelmetBlueprint",
+      "displayName": "Arcane Chorus Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2EmberAltHelmetBlueprint",
+      "displayName": "Arcane Backdraft Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2ExcaliburAltHelmetBlueprint",
+      "displayName": "Arcane Pendragon Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2FrostAltHelmetBlueprint",
+      "displayName": "Arcane Squall Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2LokiAltHelmetBlueprint",
+      "displayName": "Arcane Swindle Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2MagAltHelmetBlueprint",
+      "displayName": "Arcane Mag Gauss Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2NyxAltHelmetBlueprint",
+      "displayName": "Arcane Vespa Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2RhinoAltHelmetBlueprint",
+      "displayName": "Arcane Vanguard Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2SarynAltHelmetBlueprint",
+      "displayName": "Arcane Chlora Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2TrinityAltHelmetBlueprint",
+      "displayName": "Arcane Meridian Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2VaubanAltHelmetBlueprint",
+      "displayName": "Arcane Gambit Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/V2VoltAltHelmetBlueprint",
+      "displayName": "Arcane Pulse Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/VaubanAltHelmetBlueprint",
+      "displayName": "Arcane Esprit Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Helmets/VoltAltHelmetBlueprint",
+      "displayName": "Arcane Storm Helmet Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=market-cosmetic, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/CrpBigSlashBlueprint",
+      "displayName": "Tenet Exec Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/CrpBriefcase2HKatanaBlueprint",
+      "displayName": "Tenet Livia Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/Melee/CrpBriefcase2HKatana/CrpBriefcase2HKatana; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/CrpHammerShieldBlueprint",
+      "displayName": "Tenet Agendus Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/Melee/ShieldAndSword/CrpHammerShield/CrpHammerShield; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnHeavyGrenadeLauncherBlueprint",
+      "displayName": "Kuva Ayanga Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/HeavyWeapons/GrnHeavyGrenadeLauncher; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnKuvaLichRifleWeaponBlueprint",
+      "displayName": "Kuva Chakkhurr Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/LongGuns/GrnKuvaLichRifle/GrnKuvaLichRifleWeapon; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnKuvaLichScytheBlueprint",
+      "displayName": "Kuva Shildeg Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/Melee/GrnKuvaLichScythe/GrnKuvaLichScytheWeapon; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaBrakkBlueprint",
+      "displayName": "Kuva Brakk Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Brakk/KuvaBrakk; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaDrakgoonBlueprint",
+      "displayName": "Kuva Drakgoon Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Drakgoon/KuvaDrakgoon; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGhoulSawBlueprint",
+      "displayName": "Kuva Ghoulsaw Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/Melee/Ghoulsaw/KuvaGhoulSaw; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGrattlerBlueprint",
+      "displayName": "Kuva Grattler Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/HeavyWeapons/Grattler/KuvaGrattler; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGrnBowBlueprint",
+      "displayName": "Kuva Bramma Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/Bows/GrnBow/GrnBowWeapon; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaHekBlueprint",
+      "displayName": "Kuva Hek Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hek/KuvaHekWeapon; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaHindBlueprint",
+      "displayName": "Kuva Hind Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hind/KuvaHind; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKarakBlueprint",
+      "displayName": "Kuva Karak Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Karak/KuvaKarak; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKohmBlueprint",
+      "displayName": "Kuva Kohm Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Kohm/KuvaKohm; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKrakenBlueprint",
+      "displayName": "Kuva Kraken Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Kraken/KuvaKraken; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaNukorBlueprint",
+      "displayName": "Kuva Nukor Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Nukor/KuvaNukor; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaOgrisBlueprint",
+      "displayName": "Kuva Ogris Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Ogris/KuvaOgris; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaQuartakkBlueprint",
+      "displayName": "Kuva Quartakk Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Quartakk/KuvaQuartakk; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaSeerBlueprint",
+      "displayName": "Kuva Seer Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Seer/KuvaSeer; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaSobekBlueprint",
+      "displayName": "Kuva Sobek Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Sobek/KuvaSobek; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaStubbaBlueprint",
+      "displayName": "Kuva Twin Stubbas Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Stubba/KuvaStubba; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaTonkorBlueprint",
+      "displayName": "Kuva Tonkor Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Tonkor/KuvaTonkor; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaZarrBlueprint",
+      "displayName": "Kuva Zarr Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Zarr/KuvaZarr; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEArcaPlasmorBlueprint",
+      "displayName": "Tenet Arca Plasmor Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEArcaPlasmor/CrpBEArcaPlasmor; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBECycronBlueprint",
+      "displayName": "Tenet Cycron Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBECycron/CrpBECycron; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEDetronBlueprint",
+      "displayName": "Tenet Detron Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEDetron/CrpBEDetron; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEFerroxBlueprint",
+      "displayName": "Tenet Ferrox Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFerrox/CrpBEFerrox; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEFluxRifleBlueprint",
+      "displayName": "Tenet Flux Rifle Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFluxRifle/CrpBEFluxRifle; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEGlaxionBlueprint",
+      "displayName": "Tenet Glaxion Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEGlaxion/CrpBEGlaxion; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEPlinxBlueprint",
+      "displayName": "Tenet Plinx Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEPlinx/CrpBEPlinxWeapon; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEQuantaBlueprint",
+      "displayName": "Tenet Quanta Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEQuanta/CrpBEQuanta; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBETetraBlueprint",
+      "displayName": "Tenet Tetra Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBETetra/CrpBETetra; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseAkimboPistolBlueprint",
+      "displayName": "Tenet Diplos Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/Pistols/CrpBriefcaseAkimbo/CrpBriefcaseAkimboPistol; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseLauncherBlueprint",
+      "displayName": "Tenet Envoy Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/LongGuns/CrpBriefcaseLauncher/CrpBriefcaseLauncher; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseScytheBlueprint",
+      "displayName": "Tenet Grigori Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/Melee/CrpBriefcaseScythe/CrpBriefcaseScythe; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpIgniterPistolBlueprint",
+      "displayName": "Tenet Spirex Blueprint (Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to items:/Lotus/Weapons/Corpus/Pistols/CrpIgniterPistol/CrpIgniterPistol; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Recipes/Weapons/LowKatanaBlueprint",
+      "displayName": "Dragon Nikana Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=wrapper-redirect, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/CreditChipLargeBlueprint",
+      "displayName": "Passionate Void Offering Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_retired, disposition=none, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/CreditChipMediumBlueprint",
+      "displayName": "Faithful Void Offering Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_retired, disposition=none, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/CreditChipSmallBlueprint",
+      "displayName": "Humble Void Offering Blueprint",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_retired, disposition=none, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "items:/Lotus/Upgrades/Mods/FusionBundles/RareFusionBundle",
+      "displayName": "Endo (Store Delivery Wrapper)",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: delivery handle redirects to currency:endo; no independent acquisition",
+      "changedFields": [
+        "inclusionDecision",
+        "releaseStatus"
+      ]
+    },
+    {
       "canonicalId": "mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert",
       "displayName": "Primed Fury",
       "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
-      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=false)",
       "changedFields": [
         "reviewer",
         "acquisitionRoutes",
@@ -246,7 +2015,7 @@
       "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModAgility",
       "displayName": "Agility Drift",
       "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
       "changedFields": [
         "reviewer",
         "acquisitionRoutes",
@@ -258,7 +2027,7 @@
       "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCollaboration",
       "displayName": "Coaction Drift",
       "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
       "changedFields": [
         "reviewer",
         "acquisitionRoutes",
@@ -270,7 +2039,7 @@
       "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCunning",
       "displayName": "Cunning Drift",
       "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
       "changedFields": [
         "reviewer",
         "acquisitionRoutes",
@@ -282,7 +2051,7 @@
       "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModEndurance",
       "displayName": "Endurance Drift",
       "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
       "changedFields": [
         "reviewer",
         "acquisitionRoutes",
@@ -294,7 +2063,7 @@
       "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModPower",
       "displayName": "Power Drift",
       "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
       "changedFields": [
         "reviewer",
         "acquisitionRoutes",
@@ -306,7 +2075,7 @@
       "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModSpeed",
       "displayName": "Speed Drift",
       "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
       "changedFields": [
         "reviewer",
         "acquisitionRoutes",
@@ -318,7 +2087,7 @@
       "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModStealth",
       "displayName": "Stealth Drift",
       "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=true)",
       "changedFields": [
         "reviewer",
         "acquisitionRoutes",
@@ -330,7 +2099,31 @@
       "canonicalId": "mods:/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod",
       "displayName": "Magnetic Might",
       "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
-      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=false)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Rifle/Expert/SniperReloadDamageModExpert",
+      "displayName": "Primed Charged Chamber",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=unresolved_release, disposition=none, tradable=false)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
+      "displayName": "Primed Blunderbuss",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=unresolved_release, disposition=none, tradable=false)",
       "changedFields": [
         "reviewer",
         "acquisitionRoutes",
@@ -342,7 +2135,19 @@
       "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarKnockdownResistanceModExpert",
       "displayName": "Primed Sure Footed",
       "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
-      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=false)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarShieldRechargeRateModExpert",
+      "displayName": "Primed Fast Deflection",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=unresolved_release, disposition=none, tradable=false)",
       "changedFields": [
         "reviewer",
         "acquisitionRoutes",
@@ -354,13 +2159,50 @@
       "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/VigorModExpert",
       "displayName": "Primed Vigor",
       "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
-      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+      "afterSummary": "v2: challenged 1 route claim(s) (release=released_active, disposition=wrapper-redirect, tradable=false)",
       "changedFields": [
         "reviewer",
         "acquisitionRoutes",
         "runtimeDisposition",
         "evidenceLinks"
       ]
+    },
+    {
+      "canonicalId": "scan:/Lotus/Types/Enemies/Grineer/SpecialEvents/ArtificerSuicideDroneAgent",
+      "displayName": "/Lotus/Types/Enemies/Grineer/SpecialEvents/ArtificerSuicideDroneAgent",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "scan:/Lotus/Types/Enemies/Infested/SpecialEvents/ArloZealotDual/ArloZealotDualSwordGunAvatar",
+      "displayName": "/Lotus/Types/Enemies/Infested/SpecialEvents/ArloZealotDual/ArloZealotDualSwordGunAvatar",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "scan:/Lotus/Types/Enemies/Infested/SpecialEvents/ArloZealotGunAvatar",
+      "displayName": "/Lotus/Types/Enemies/Infested/SpecialEvents/ArloZealotGunAvatar",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
+    },
+    {
+      "canonicalId": "scan:/Lotus/Types/Enemies/Infested/SpecialEvents/ArloZealotSwordAvatar",
+      "displayName": "/Lotus/Types/Enemies/Infested/SpecialEvents/ArloZealotSwordAvatar",
+      "beforeSummary": "87132c2: ThreeSourceLedgerEngine/v1 self-certified",
+      "afterSummary": "v2: challenged 0 route claim(s) (release=released_retired, disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "releaseStatus"
+      ]
     }
-  ]
+  ],
+  "receiptsSha256": "b51eee3514b175329f74eaab8c4bcc0daca288224425712d876a336e04e6e332"
 }

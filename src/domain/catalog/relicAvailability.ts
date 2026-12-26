@@ -4,9 +4,9 @@ import vaultStatus from "../../data/_generated/relic-vault-status.v1.auto.json";
 
 export type RelicAvailabilityStatus = "available" | "prime_resurgence" | "baro" | "vaulted" | "retired" | "unknown";
 const vaultedKeys = new Set(vaultStatus.vaulted);
-// The Epitaph Prime page explicitly marks Lith E2 as vaulted.
-// https://wiki.warframe.com/w/Epitaph_Prime (checked 2026-12-16)
-const documentedVaultedKeys = new Set(["lith e2"]);
+// https://wiki.warframe.com/w/Epitaph_Prime (Lith E2)
+// https://wiki.warframe.com/w/Vanguard_C1?oldid=2717896 (Vanguard C1)
+const documentedVaultedKeys = { "lith e2": true, "vanguard c1": true };
 const baroKeys = new Set(vaultStatus.baro);
 
 const RELIC_NAME_RE = /\b(Lith|Meso|Neo|Axi|Vanguard)\s+([A-Za-z0-9]+)\s+Relic\b/i;
@@ -37,6 +37,6 @@ export function getRelicAvailabilityStatus(
     if (vaultedKeys.has(normalizedKey)) return "vaulted";
     if (baroKeys.has(normalizedKey)) return "baro";
     if (hasActiveMissions && !availabilityUnknown) return "available";
-    if (documentedVaultedKeys.has(normalizedKey)) return "vaulted";
+    if (Object.hasOwn(documentedVaultedKeys, normalizedKey)) return "vaulted";
     return "unknown";
 }

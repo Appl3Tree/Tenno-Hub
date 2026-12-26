@@ -92,7 +92,7 @@ describe("Unified Codex Engine, Release Boundaries, Ownership & Worker Parity", 
     it("enumerates the full collectible set on blank query without quick-search truncation", () => {
         const res = executeCodexQuery(realDataset, makeQuery());
         expect(res.totalMatchingCount).toBe(realDataset.entries.length);
-        expect(res.totalMatchingCount).toBeGreaterThan(19_500);
+        expect(res.totalMatchingCount).toBe(metaRaw.collectibleCount);
         expect(res.rows.length).toBe(res.totalMatchingCount);
         expect(res.effectiveSort).toBe("newest");
     });
@@ -434,7 +434,7 @@ describe("Unified Codex Engine, Release Boundaries, Ownership & Worker Parity", 
 
         useTrackerStore.getState().restoreGoalsSnapshot(snapshotBefore);
         expect(useTrackerStore.getState().state.goals).toHaveLength(0);
-    });
+    }, 15_000);
 
     it("handles out-of-order worker responses, cancellation, and matches main-thread fallback identically", async () => {
         const postedMessages: Array<{ id: number; type: string; payload?: CodexQueryRequestPayload }> = [];

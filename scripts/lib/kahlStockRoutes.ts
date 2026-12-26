@@ -1,28 +1,23 @@
 import { PR } from "../../src/domain/ids/prereqIds";
-import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { AcquisitionRouteSchema, type AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
+import { loadOnlineAcquisitionCorpus } from "./onlineAcquisitionCorpus";
+import { readPinnedRouteEvidence } from "./verifiedPrimaryPayoutRoutes";
 
 export const KAHL_STOCK_ID = "items:/Lotus/Types/Items/MiscItems/KahlCreds";
 export const BREAK_NARMER_SOURCE_ID = "data:activity/kahl-garrison/break-narmer";
 
-const official: SourceEvidence = {
-    source: "official",
-    dataset: "Warframe Update 32: Veilbreaker",
-    field: "Weekly Break Narmer missions and challenge Stock payouts (15 Stock per challenge, up to 105 per week)",
-    sourceUrl: "https://www.warframe.com/en/patch-notes/pc/32-0-0",
-    confidence: "verified",
-};
-const wiki: SourceEvidence = {
-    source: "warframe-wiki",
-    dataset: "Warframe Wiki: Stock",
-    field: "Break Narmer weekly mission challenge rewards and Kahl's Garrison access",
-    sourceUrl: "https://wiki.warframe.com/w/Stock",
-    confidence: "verified",
-};
+const WEEKLY_CHALLENGES = /^\*Stock is obtained from completing \[\[Break Narmer\]\]'s bonus challenges\. Rewards are one-time per week, resetting on Monday 00:00 UTC; a total of (\d+) Stock is obtainable per week\.$/m;
+const BREAK_NARMER_ACCESS = "Access to these missions requires completion of the [[Veilbreaker]] quest.";
 
 export function buildKahlStockRoutes(catalog: Readonly<Record<string, unknown>>): AcquisitionRoute[] {
     if (!catalog[KAHL_STOCK_ID]) {
         throw new Error("Missing Kahl Stock catalog identity: " + KAHL_STOCK_ID);
     }
+    const corpus = loadOnlineAcquisitionCorpus();
+    const stock = readPinnedRouteEvidence(corpus, "Stock", "Acquisition", text => WEEKLY_CHALLENGES.exec(text)?.[0]);
+    const access = readPinnedRouteEvidence(corpus, "Break Narmer", "Lead", text => text.split("\n").find(line => line.includes(BREAK_NARMER_ACCESS)));
+    const cap = stock?.field && WEEKLY_CHALLENGES.exec(stock.field)?.[1];
+    if (!stock || !access || !cap) throw new Error("The pinned Break Narmer Stock payout changed.");
     return [
         AcquisitionRouteSchema.parse({
             id: "route:kahl-garrison/break-narmer-stock",
@@ -30,9 +25,9 @@ export function buildKahlStockRoutes(catalog: Readonly<Record<string, unknown>>)
             rewardAlias: {
                 value: "Stock",
                 scope: "exact-source",
-                sourceDataset: official.dataset,
-                rationale: "Weekly Break Narmer mission challenges award Stock for Chipper's Kahl's Garrison offerings.",
-                evidence: official,
+                sourceDataset: stock.dataset,
+                rationale: "The weekly bonus challenges award Stock; the cap is not a per-challenge amount.",
+                evidence: stock,
             },
             sourceId: BREAK_NARMER_SOURCE_ID,
             sourceKind: "mission",
@@ -40,10 +35,12 @@ export function buildKahlStockRoutes(catalog: Readonly<Record<string, unknown>>)
                 gameMode: "Break Narmer",
                 stageLabel: "Complete weekly Break Narmer mission challenges",
                 locationLabel: "Kahl's Garrison, Drifter's Camp",
+                availabilityWindow: `Up to ${cap} Stock across the weekly bonus challenges`,
                 isEvent: false,
             },
-            quantityMin: 15,
-            quantityMax: 105,
+            quantityMin: null,
+            quantityMax: null,
+            repeatability: "weekly",
             chance: { kind: "known", value: 1, semantics: "guaranteed" },
             inputDisposition: "none",
             inputs: [],
@@ -52,7 +49,7 @@ export function buildKahlStockRoutes(catalog: Readonly<Record<string, unknown>>)
             prerequisitesDisposition: "known",
             prerequisites: [{ kind: "quest", id: PR.VEILBREAKER }],
             availability: "available",
-            evidence: [official, wiki],
+            evidence: [stock, access],
         }),
     ];
 }

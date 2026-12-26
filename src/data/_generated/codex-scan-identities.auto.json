@@ -1157,10 +1157,6 @@
     "scans": 20,
     "source": "enemy-avatar"
   },
-  "/Lotus/Types/Enemies/Corpus/Disruption/Avatars/LuaDisruptionCarrusPilotAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/Corpus/Disruption/Avatars/LuaDisruptionHyenaAvatar": {
     "scans": 5,
     "source": "enemy-avatar"
@@ -1197,11 +1193,6 @@
     "scans": 20,
     "source": "agent-avatar",
     "target": "/Lotus/Types/Enemies/Corpus/Disruption/Avatars/DisruptionShieldDroneAvatar"
-  },
-  "/Lotus/Types/Enemies/Corpus/Disruption/LuaDisruptionCarrusPilotAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Corpus/Disruption/Avatars/LuaDisruptionCarrusPilotAvatar"
   },
   "/Lotus/Types/Enemies/Corpus/Disruption/LuaDisruptionHyenaAgent": {
     "scans": 5,
@@ -1396,15 +1387,6 @@
     "target": "/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipAvatar"
   },
   "/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipTurretAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipTurretAvatar"
-  },
-  "/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipTurretAvatar": {
     "scans": 5,
     "source": "enemy-avatar"
   },
@@ -1996,10 +1978,6 @@
     "scans": 3,
     "source": "enemy-avatar"
   },
-  "/Lotus/Types/Enemies/Corpus/Narmer/Avatars/PNWNarmerCorpusCarrusPilotAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/Corpus/Narmer/Avatars/PNWNarmerDeployableFlyingSpacemanAvatar": {
     "scans": 5,
     "source": "enemy-avatar"
@@ -2316,11 +2294,6 @@
     "scans": 5,
     "source": "agent-avatar",
     "target": "/Lotus/Types/Enemies/Corpus/Narmer/Avatars/PNWNarmerAmalgamOspreyAvatar"
-  },
-  "/Lotus/Types/Enemies/Corpus/Narmer/PNWNarmerCorpusCarrusPilotAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Corpus/Narmer/Avatars/PNWNarmerCorpusCarrusPilotAvatar"
   },
   "/Lotus/Types/Enemies/Corpus/Narmer/PNWNarmerDeployableWardenSpacemanAgent": {
     "scans": 5,
@@ -4624,15 +4597,6 @@
     "scans": 5,
     "source": "enemy-avatar"
   },
-  "/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperBroodTurretAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperBroodTurretAvatar"
-  },
-  "/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperBroodTurretAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperTerraAgent": {
     "scans": 5,
     "source": "agent-avatar",
@@ -4657,15 +4621,6 @@
     "target": "/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperTerraUndergroundAvatar"
   },
   "/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperTerraUndergroundAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperTurretAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperTurretAvatar"
-  },
-  "/Lotus/Types/Enemies/Corpus/Vip/Arachnoid/ArachnoidCamperTurretAvatar": {
     "scans": 5,
     "source": "enemy-avatar"
   },
@@ -4918,15 +4873,6 @@
     "target": "/Lotus/Types/Enemies/CorpusChampions/TeamA/CCTeamAZanukaAvatar"
   },
   "/Lotus/Types/Enemies/CorpusChampions/TeamA/CCTeamAZanukaAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/CorpusChampions/TeamA/HeavySuicideDroneAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/CorpusChampions/TeamA/HeavySuicideDroneAvatar"
-  },
-  "/Lotus/Types/Enemies/CorpusChampions/TeamA/HeavySuicideDroneAvatar": {
     "scans": 5,
     "source": "enemy-avatar"
   },
@@ -5636,14 +5582,6 @@
     "scans": 5,
     "source": "enemy-avatar"
   },
-  "/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/JetpackHeavyMarineAvatarLeader": {
-    "scans": 3,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/JetpackHeavyMarineAvatarRare": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/JetpackMarineAvatar": {
     "scans": 5,
     "source": "enemy-avatar"
@@ -5720,20 +5658,12 @@
     "scans": 5,
     "source": "enemy-avatar"
   },
-  "/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/NightwatchPowerfistAvatarLeader": {
-    "scans": 3,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/NightwatchRifleLancerAvatar": {
     "scans": 20,
     "source": "enemy-avatar"
   },
   "/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/NightWatchShieldLancerAvatar": {
     "scans": 20,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/NightWatchShieldLancerAvatarLeader": {
-    "scans": 3,
     "source": "enemy-avatar"
   },
   "/Lotus/Types/Enemies/Grineer/AIWeek/Avatars/PistonSawmanAvatar": {
@@ -7283,15 +7213,6 @@
     "scans": 20,
     "source": "enemy-avatar"
   },
-  "/Lotus/Types/Enemies/Grineer/Ghouls/GhoulCaptureDrone": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Grineer/Ghouls/GhoulCaptureDroneAvatar"
-  },
-  "/Lotus/Types/Enemies/Grineer/Ghouls/GhoulCaptureDroneAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/Grineer/Ghouls/GhoulDevourerAgent": {
     "scans": 20,
     "source": "agent-avatar",
@@ -7977,10 +7898,6 @@
     "scans": 5,
     "source": "enemy-avatar"
   },
-  "/Lotus/Types/Enemies/Grineer/RailJack/Avatars/CarabusPoisonAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/Grineer/RailJack/Avatars/GrineerMissilePlatformBottomTurretAvatar": {
     "scans": 20,
     "source": "enemy-avatar"
@@ -8073,11 +7990,6 @@
     "scans": 5,
     "source": "agent-avatar",
     "target": "/Lotus/Types/Enemies/Grineer/RailJack/Avatars/BaseAdmiralAvatar"
-  },
-  "/Lotus/Types/Enemies/Grineer/RailJack/CarabusPoisonAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Grineer/RailJack/Avatars/CarabusPoisonAvatar"
   },
   "/Lotus/Types/Enemies/Grineer/RailJack/DeepSpace/GrnDSBoardingDemoAgent": {
     "scans": 5,
@@ -8969,14 +8881,6 @@
     "source": "agent-avatar",
     "target": "/Lotus/Types/Enemies/Grineer/Zariman/Avatars/GrnAntiWarframeAvatar"
   },
-  "/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/ChampionDroneBaseAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/ChampionHealerDroneAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/EngineerRollerAutoTurret": {
     "scans": 5,
     "source": "agent-avatar",
@@ -8985,16 +8889,6 @@
   "/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/EngineerRollingDroneTurretAvatar": {
     "scans": 5,
     "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/GruntDroneAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/ChampionDroneBaseAvatar"
-  },
-  "/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/HealerDroneAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/GrineerChampions/ChampionDrones/ChampionHealerDroneAvatar"
   },
   "/Lotus/Types/Enemies/GrineerChampions/Events/WFGrineerChampionBeastmasterAgent": {
     "scans": 5,
@@ -11856,24 +11750,6 @@
     "scans": 20,
     "source": "enemy-avatar"
   },
-  "/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystAvatar"
-  },
-  "/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystTauAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystTauAvatar"
-  },
-  "/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystTauAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/Sentients/Condrix/SentientCondrixAgent": {
     "scans": 20,
     "source": "agent-avatar",
@@ -12790,15 +12666,6 @@
     "source": "agent-avatar",
     "target": "/Lotus/Types/Enemies/SpaceBattles/Corpus/Ships/SwarmShipAvatar"
   },
-  "/Lotus/Types/Enemies/SpaceBattles/Corpus/Turrets/CorpusCargoTurretAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/SpaceBattles/Corpus/Turrets/CorpusCargoTurretAvatar"
-  },
-  "/Lotus/Types/Enemies/SpaceBattles/Corpus/Turrets/CorpusCargoTurretAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/SpaceBattles/Corpus/Turrets/CorpusInfestedSpaceTurretAgent": {
     "scans": 5,
     "source": "agent-avatar",
@@ -13250,15 +13117,6 @@
     "scans": 5,
     "source": "enemy-avatar"
   },
-  "/Lotus/Types/Enemies/SpaceBattles/Infested/InfestedRamSledAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/SpaceBattles/Infested/InfestedRamSledAvatar"
-  },
-  "/Lotus/Types/Enemies/SpaceBattles/Infested/InfestedRamSledAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/SpaceBattles/Infested/LightningCarrierDrone": {
     "scans": 5,
     "source": "agent-avatar",
@@ -13291,30 +13149,12 @@
     "scans": 5,
     "source": "enemy-avatar"
   },
-  "/Lotus/Types/Enemies/SpaceBattles/Sentient/SentientRamSledAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/SpaceBattles/Sentient/SentientRamSledAvatar"
-  },
-  "/Lotus/Types/Enemies/SpaceBattles/Sentient/SentientRamSledAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/Stalker/JadeStalkerAgent": {
     "scans": 5,
     "source": "agent-avatar",
     "target": "/Lotus/Types/Enemies/Stalker/JadeStalkerAvatar"
   },
   "/Lotus/Types/Enemies/Stalker/JadeStalkerAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Stalker/LisetStalkerAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Stalker/LisetStalkerAvatar"
-  },
-  "/Lotus/Types/Enemies/Stalker/LisetStalkerAvatar": {
     "scans": 5,
     "source": "enemy-avatar"
   },
@@ -13343,60 +13183,6 @@
   },
   "/Lotus/Types/Enemies/Stalker/StalkerSpecterAvatar": {
     "scans": 20,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHAreaCasterAcolyteAgent": {
-    "scans": 3,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHAreaCasterAcolyteAvatar"
-  },
-  "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHAreaCasterAcolyteAvatar": {
-    "scans": 3,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHControlAcolyteAgent": {
-    "scans": 3,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHControlAcolyteAvatar"
-  },
-  "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHControlAcolyteAvatar": {
-    "scans": 3,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHDuellistAcolyteAgent": {
-    "scans": 3,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHDuellistAcolyteAvatar"
-  },
-  "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHDuellistAcolyteAvatar": {
-    "scans": 3,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHHeavyAcolyteAgent": {
-    "scans": 3,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHHeavyAcolyteAvatar"
-  },
-  "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHHeavyAcolyteAvatar": {
-    "scans": 3,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHRogueAcolyteAgent": {
-    "scans": 3,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHRogueAcolyteAvatar"
-  },
-  "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHRogueAcolyteAvatar": {
-    "scans": 3,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHStrikerAcolyteAgent": {
-    "scans": 3,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHStrikerAcolyteAvatar"
-  },
-  "/Lotus/Types/Enemies/Tau/CoH/Acolytes/CoHStrikerAcolyteAvatar": {
-    "scans": 3,
     "source": "enemy-avatar"
   },
   "/Lotus/Types/Enemies/Tau/CoH/Bosses/CoHDuviriVorTwoBossAgent": {
@@ -13826,15 +13612,6 @@
     "target": "/Lotus/Types/Enemies/Tau/Grineer/Dropship/TauEmpireGrineerDropshipAvatar"
   },
   "/Lotus/Types/Enemies/Tau/Grineer/Dropship/TauEmpireGrineerDropshipAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/Tau/Grineer/Dropship/TauEmpireGrineerDropshipTurretAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/Tau/Grineer/Dropship/TauEmpireGrineerDropshipTurretAvatar"
-  },
-  "/Lotus/Types/Enemies/Tau/Grineer/Dropship/TauEmpireGrineerDropshipTurretAvatar": {
     "scans": 5,
     "source": "enemy-avatar"
   },
@@ -14768,15 +14545,6 @@
     "scans": 5,
     "source": "enemy-avatar"
   },
-  "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/PalladinoDefenseAgent": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/PalladinoDefenseAvatar"
-  },
-  "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/PalladinoDefenseAvatar": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
   "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/PerrinAgentA": {
     "scans": 5,
     "source": "agent-avatar",
@@ -14795,43 +14563,6 @@
     "scans": 5,
     "source": "enemy-avatar"
   },
-  "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAgentA": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAvatarA"
-  },
-  "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAgentB": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAvatarB"
-  },
-  "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAgentC": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAvatarC"
-  },
-  "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAvatarA": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAvatarB": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilAllyAvatarC": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAgentA": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAvatarA"
-  },
-  "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAgentCorrupted": {
-    "scans": 5,
-    "source": "agent-avatar",
-    "target": "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAvatarCorrupted"
-  },
   "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAgentCorruptedBow": {
     "scans": 5,
     "source": "agent-avatar",
@@ -14841,14 +14572,6 @@
     "scans": 5,
     "source": "agent-avatar",
     "target": "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAvatarCorruptedDagger"
-  },
-  "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAvatarA": {
-    "scans": 5,
-    "source": "enemy-avatar"
-  },
-  "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAvatarCorrupted": {
-    "scans": 5,
-    "source": "enemy-avatar"
   },
   "/Lotus/Types/Enemies/TennoReplicants/SyndicateAllies/RedVeilEnemyAvatarCorruptedBow": {
     "scans": 5,

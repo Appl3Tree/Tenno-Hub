@@ -1,5 +1,8 @@
 import { PR } from "../../src/domain/ids/prereqIds";
 import type { AcquisitionRoute, SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { auditBlueprintRoutes, publishedBlueprintOffer } from "./auditWarframeBlueprintRoutes";
+
+const STOCK = "items:/Lotus/Types/Items/MiscItems/KahlCreds";
 
 export const styanaxBlueprints = [
     { stem: "Styanax", rank: PR.SYNDICATE_KAHL_RANK5, label: "Home", stock: 90 },
@@ -36,11 +39,13 @@ export function reconcileStyanaxBlueprints(routes: readonly AcquisitionRoute[], 
         if (recipe?.resultType !== expected || !recipe.excludeFromMarket || matches.length !== 1
             || matches[0]?.costs[0]?.amount !== entry.stock) throw new Error("Review Styanax blueprint: " + id);
         const route = matches[0]!;
-        updated.set(route.id, { ...route, sourceId: "data:vendor/kahl-garrison/chipper",
+        const label = entry.stem.replace(/(Chassis|Helmet|Systems)$/, (_match, part: string) => ` ${part === "Helmet" ? "Neuroptics" : part}`);
+        updated.set(route.id, { ...route, sourceId: "data:vendor/kahl-garrison/chipper", sourceKind: "vendor",
+            rewardAlias: { ...route.rewardAlias, value: `${label} Blueprint` },
             context: { vendorId: "data:vendor/kahl-garrison/chipper", locationLabel: "Chipper, Kahl's Garrison, Drifter's Camp",
                 variant: entry.label }, quantityMin: 1, quantityMax: 1,
             chance: { kind: "known", value: 1, semantics: "guaranteed" }, inputDisposition: "none", inputs: [],
-            costsDisposition: "known", costs: [{currencyId: "items:/Lotus/Types/Items/MiscItems/KahlCreds", amount: entry.stock}],
+            costsDisposition: "known", costs: [{currencyId: STOCK, amount: entry.stock}],
             prerequisitesDisposition: "known", prerequisites: [{kind: "syndicate-rank", id: entry.rank}],
             availability: "available", evidence: [...route.evidence.filter(e => ![official.dataset, wiki.dataset, crosscheck.dataset, "Warplan: Styanax acquisition"].includes(e.dataset)), official, wiki, crosscheck] });
     }
@@ -48,7 +53,8 @@ export function reconcileStyanaxBlueprints(routes: readonly AcquisitionRoute[], 
 }
 
 export function auditStyanaxBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer) {
-    const actual = new Map(routes.map(r => [r.id, r]));
-    for (const route of reconcileStyanaxBlueprints(routes, recipes))
-        if (JSON.stringify(route) !== JSON.stringify(actual.get(route.id))) throw new Error("Styanax acquisition changed: " + route.rewardItemId);
+    auditBlueprintRoutes("Styanax", routes, styanaxBlueprints.map(({ stem }) => `items:/Lotus/Types/Recipes/WarframeRecipes/${stem}Blueprint`), scoped => {
+        if (scoped.length !== styanaxBlueprints.length) throw new Error("Unexpected Styanax acquisition count.");
+        return reconcileStyanaxBlueprints(scoped, recipes);
+    }, (expected, shipped) => publishedBlueprintOffer(expected, shipped, "Kahl's Garrison", { "Stock (Kahl)": STOCK }));
 }

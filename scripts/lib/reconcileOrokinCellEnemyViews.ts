@@ -1,6 +1,7 @@
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 import type { OfficialRow } from "./officialDropTables";
 import { researchFingerprint } from "./researchFingerprint";
+import { isRegionalBossCellSlot } from "./regionalBossResourceRoutes";
 
 const CELL = "items:/Lotus/Types/Items/MiscItems/OrokinCell";
 
@@ -13,12 +14,15 @@ export function reconcileOrokinCellEnemyViews(routes: readonly AcquisitionRoute[
         const canonicalSourceId = route.sourceId.replace("data:enemydrop/", "data:resourcebyavatar/");
         const published = official.filter(row => row.section === "Resource Drops by Source"
             && row.sourceId === canonicalSourceId && row.label === "Orokin Cell");
-        const targets = routes.filter(candidate => candidate.rewardItemId === CELL && candidate.sourceId === canonicalSourceId);
+        // The old Skins view names the direct drop. A regional selection from
+        // another slot of the same boss table is not a replacement of that view.
+        const targets = routes.filter(candidate => candidate.rewardItemId === CELL && candidate.sourceId === canonicalSourceId
+            && !isRegionalBossCellSlot(candidate));
         const row = published[0];
         if (route.sourceKind !== "enemy" || route.context.enemyId !== route.sourceId || route.context.tableId !== "json/Skins.json"
             || route.chance.kind !== "unknown" || published.length !== 1 || !row || row.trigger == null || !targets.length
             || targets.some(target => target.sourceKind !== "enemy" || target.context.enemyId !== canonicalSourceId
-                || target.chance.kind !== "conditional" || target.chance.value + 1e-10 < row.chance
+                || target.chance.kind !== "conditional" || Math.abs(target.chance.value - row.chance) > 1e-10
                 || target.chance.trigger.kind !== "known" || Math.abs(target.chance.trigger.value - row.trigger!) > 1e-10))
             throw new Error("Review Orokin Cell enemy view: " + route.id);
         crosswalk.push({ originalId: route.id, sourceId: route.sourceId, canonicalSourceId,

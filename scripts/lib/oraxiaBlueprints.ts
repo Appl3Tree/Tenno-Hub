@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { auditBlueprintRoutes, publishedBlueprintOffer } from "./auditWarframeBlueprintRoutes";
 import type { OfficialRow } from "./officialDropTables";
 
 export const oraxiaBlueprints = [
@@ -37,7 +38,9 @@ export function reconcileOraxiaBlueprints(routes: readonly AcquisitionRoute[], r
             if (published.length !== 1 || published[0]?.rotation !== "A" || Math.abs(published[0].chance - .0769) > 1e-9 || matches.length !== 1)
                 throw new Error("Review Oraxia chest: " + id + " " + sourceId);
             const route = matches[0]!;
-            additions.push(AcquisitionRouteSchema.parse({...route, quantityMin: 1, quantityMax: 1,
+            additions.push(AcquisitionRouteSchema.parse({...route, sourceKind: "mission",
+                rewardAlias: { ...route.rewardAlias, value: `${entry.label} Blueprint` },
+                quantityMin: 1, quantityMax: 1,
                 chance: {kind: "known", value: published[0].chance, semantics: "table-slot"},
                 inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [], prerequisitesDisposition: "known",
                 prerequisites: [{kind: "quest", id: PR.THE_HEX}, ...(steel ? [{kind: "steel-path" as const, id: PR.ACTIVITY_STEEL_PATH}] : [])],
@@ -59,7 +62,14 @@ export function reconcileOraxiaBlueprints(routes: readonly AcquisitionRoute[], r
     return [...routes.filter(r => !ids.has(r.rewardItemId)), ...additions];
 }
 export function auditOraxiaBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer, rows: OfficialRow[], officialHash: string) {
-    const actual = new Map(routes.map(r => [r.id, r]));
-    for (const route of reconcileOraxiaBlueprints(routes, recipes, rows, officialHash))
-        if (JSON.stringify(route) !== JSON.stringify(actual.get(route.id))) throw new Error("Oraxia acquisition changed: " + route.rewardItemId);
+    auditBlueprintRoutes("Oraxia", routes, oraxiaBlueprints.map(({ stem }) => `items:/Lotus/Types/Recipes/WarframeRecipes/Oraxia${stem}Blueprint`),
+        scoped => reconcileOraxiaBlueprints(scoped, recipes, rows, officialHash), (expected, shipped) => {
+            if (expected.sourceKind === "vendor") return publishedBlueprintOffer(expected, shipped, "Exchange Scuttler Husks", { "Scuttler Husk": SCUTTLER_HUSK }, "corroboration");
+            const steel = expected.sourceId.endsWith("-steel-path");
+            return { ...expected, context: {
+                tableId: `transientRewards/Duviri Murmur Invasion Rewards${steel ? " (Steel Path)" : ""}/A`,
+                stageLabel: "Open the final chest", difficulty: steel ? "Steel Path" : "Normal",
+                variant: "Open the chest after defeating The Fragmented. This reward is separate from the guaranteed Scuttler Husks.",
+            } };
+        });
 }

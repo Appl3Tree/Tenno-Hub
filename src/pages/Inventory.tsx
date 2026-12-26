@@ -5,7 +5,8 @@ import {
   FULL_CATALOG,
   type CatalogId,
 } from "../domain/catalog/loadFullCatalog";
-import { isNonPlayableCatalogRecord } from "../domain/catalog/unreleasedCatalogRecords";
+import { getStandaloneCatalogRedirect } from "../domain/catalog/acquisitionEligibility";
+import { isNonPlayableCatalogRecord, isRecordUnresolvedReleaseHold } from "../domain/catalog/unreleasedCatalogRecords";
 import { useTrackerStore } from "../store/store";
 import {
   safeInt,
@@ -36,7 +37,7 @@ import {
   type SafeToSellProtectionKey,
 } from "../domain/logic/safeToSell";
 import { WorkspaceCommandBar } from "../components/workspace/WorkspaceChrome";
-import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
+import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
 import {
   COLLECTION_LEDGER_SHELL_CLASS,
@@ -225,6 +226,8 @@ function getBaseInventoryRows(hasMeta: boolean): Row[] {
     if (
       EXCLUDED_INVENTORY_PATHS.has(rawPath) ||
       isNonPlayableCatalogRecord(rawPath) ||
+      isRecordUnresolvedReleaseHold(rawPath) ||
+      getStandaloneCatalogRedirect(rawPath) ||
       isInternalFarmingRecord(String(id), rec.displayName) ||
       isMissionLaunchDescriptor(String(id), categories)
     ) {
@@ -633,7 +636,7 @@ export default function Inventory() {
       kind: "item" as const,
       id: rawId.includes(":") ? rawId.slice(rawId.indexOf(":") + 1) : rawId,
     };
-    window.location.hash = buildSearchDetailHash(ref);
+    openSearchDetailFromWorkspace(ref);
   }, []);
 
   const [wfVehTab, setWfVehTab] = useState<WarframesVehiclesTab>("all");

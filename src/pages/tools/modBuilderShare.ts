@@ -11,6 +11,7 @@ export interface SharedBuildPayloadV1 {
     inc?: Record<string, string>;
     sp?: string[];
     ms: Array<[string, number] | null>;
+    st?: [string, number] | null;
     ex?: [string, number] | null;
     ar?: [string, number] | null;
     f?: string;
@@ -110,6 +111,7 @@ function isPayload(value: unknown): value is SharedBuildPayloadV1 {
         if (incEntries.length > 8 || incEntries.some(([k, v]) => k.length > MAX_STRING_LENGTH || !validShortString(v))) return false;
     }
     if (candidate.sp !== undefined && (!Array.isArray(candidate.sp) || candidate.sp.length > 8 || candidate.sp.some((polarity) => !validShortString(polarity)))) return false;
+    if (candidate.st !== undefined && !validSlot(candidate.st)) return false;
     if (candidate.ex !== undefined && !validSlot(candidate.ex)) return false;
     if (candidate.ar !== undefined && !validSlot(candidate.ar)) return false;
     if (candidate.f !== undefined && !validShortString(candidate.f)) return false;

@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CORPUS_DIR = path.join(ROOT, ".cache/online-acquisition-corpus");
@@ -170,7 +170,7 @@ async function restoreCorpus() {
 
     const { tsImport } = await import("tsx/esm/api");
     const { restoreCorpusFromRelease } = await tsImport(
-        path.join(ROOT, "scripts/lib/onlineAcquisitionCorpus.ts"),
+        pathToFileURL(path.join(ROOT, "scripts/lib/onlineAcquisitionCorpus.ts")).href,
         import.meta.url,
     );
 

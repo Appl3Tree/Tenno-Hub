@@ -120,6 +120,22 @@ describe("official drop reconciliation", () => {
         expect(updated).toMatchObject({ quantityMin: 3, quantityMax: 3 });
         expect(() => applyOfficialDropPatches([{ ...original, quantityMin: 2 }], result.patches, result.verified)).toThrow(/Stale/);
     });
+    it.each([
+        ["data:node/venus/vesper-relay", "Follie's Hunt", "Follie's Hunt Extra", "Nightmare Tatters", 3, 4, 1, 1, false],
+        ["data:node/fornax/lastbloom-lounge-to-manifold-90bf", "Assassination", "Void Cascade", "Chips", 4000, 10000, .1119, .0538, true],
+    ] as const)("fixes legacy quantity labels only in the exact mission mode at %s", (nodeId, gameMode, siblingMode, label, amount, siblingAmount, odds, siblingOdds, isEvent) => {
+        const original = route({ sourceId: nodeId, context: { nodeId, gameMode, rotation: "C", isEvent },
+            quantityMin: siblingAmount, quantityMax: siblingAmount });
+        original.rewardAlias.value = `${siblingAmount}X ${label}`;
+        const sibling = { ...original, id: "route:sibling", context: { ...original.context, gameMode: siblingMode } };
+        const row = { section: "Missions", sourceId: nodeId, gameMode, rotation: "C", isEvent, label: `${amount}X ${label}`, chance: odds };
+        const resolve = (name: string) => name === label ? { status: "resolved" as const, id: original.rewardItemId } : { status: "missing" as const };
+        const { patches, verified } = reconcileOfficialDropTables([original, sibling], [row,
+            { ...row, label: `${siblingAmount}X ${label}`, gameMode: siblingMode, chance: siblingOdds }], resolve);
+        const [actual, neighbor] = applyOfficialDropPatches([original, sibling], patches, verified);
+        expect(actual).toMatchObject({ quantityMin: amount, quantityMax: amount, chance: { value: odds } });
+        expect(neighbor).toMatchObject({ quantityMin: siblingAmount, quantityMax: siblingAmount, chance: { value: siblingOdds } });
+    });
     it("keeps the bounty identity through combined stage headers", () => {
         const parsed = parseOfficialDropTables(`<h2>Cetus Bounty Rewards:</h2><table><tr><th>Level 5 - 15 Cetus Bounty</th></tr><tr><th>Rotation A</th></tr><tr><td></td><th>Stage 2, Stage 3 of 4, and Stage 3 of 5</th></tr><tr><td></td><td>Reward</td><td>Rare (5.00%)</td></tr></table>`);
         expect(parsed.rows[0]).toMatchObject({ sourceId: "data:bounty/cetus/level-5-15-cetus-bounty", rotation: "A", stage: "Stage 2, Stage 3 of 4, and Stage 3 of 5" });

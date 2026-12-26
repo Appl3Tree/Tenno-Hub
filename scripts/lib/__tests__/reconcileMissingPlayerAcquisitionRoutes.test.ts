@@ -19,24 +19,17 @@ describe("reconcileMissingPlayerAcquisitionRoutes", () => {
         }
     });
 
-    it("models Kavat Genetic Code honestly as a non-guaranteed scan with exact Wiki evidence", () => {
-        const kavat = byName("Kavat Genetic Code")[0];
-        expect(kavat).toBeDefined();
-        expect(kavat?.sourceId).toBe("data:activity/deimos/conservation");
-        expect(kavat?.quantityMin).toBe(1);
-        expect(kavat?.quantityMax).toBe(1);
-        expect(kavat?.chance.kind).toBe("unknown");
-        expect(kavat?.evidence[0]?.sourceUrl).toBe("https://wiki.warframe.com/w/Kavat_Genetic_Code");
+    it("gives the published live-Kavat scan chance without extending it to corpses or Vasca Kavats", () => {
+        expect(byName("Kavat Genetic Code")).toEqual([expect.objectContaining({
+            sourceId: "data:activity/deimos/conservation",
+            context: { locationLabel: "Deimos", stageLabel: "Scan a living Feral Kavat" },
+            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 0.25, semantics: "independent-roll" },
+            evidence: [expect.objectContaining({ locator: "Kavat Genetic Code#Acquisition", field: expect.stringContaining("yet this will not award any codes") })],
+        })]);
     });
 
-    it("models Orowyrm Pathos Clamp rewards with exact 10-15 Normal/Steel Path quantities", () => {
-        const pathos = byName("Pathos Clamp")[0];
-        expect(pathos).toBeDefined();
-        expect(pathos?.sourceId).toBe("data:openworld/duviri");
-        expect(pathos?.quantityMin).toBe(10);
-        expect(pathos?.quantityMax).toBe(15);
-        expect(pathos?.chance).toEqual({ kind: "known", value: 1, semantics: "guaranteed" });
-        expect(pathos?.evidence[0]?.sourceUrl).toBe("https://wiki.warframe.com/w/Pathos_Clamp");
+    it("defers Orowyrm Pathos Clamp rewards to the scoped Normal (10) / Steel Path (15) producer instead of a coarse 10-15 range", () => {
+        expect(byName("Pathos Clamp")).toEqual([]);
     });
 
     it("models rotating Baro Ki'Teer weapons with unknown visit chance and unknown Ducat/Credit cost", () => {
@@ -50,18 +43,44 @@ describe("reconcileMissingPlayerAcquisitionRoutes", () => {
         }
     });
 
-    it("keeps variable and unpublished resource drops honestly unknown rather than guaranteed qty 1", () => {
-        for (const name of ["Vestigial Motes", "Beating Heartstrings", "Cryptographic Alu", "Entropic Kuva", "35mm Film", "Argon Burger Meal", "Moonflesh"]) {
+    it("keeps unpublished resource drops honestly unknown, but retains a documented pickup range", () => {
+        for (const name of ["Cryptographic Alu", "35mm Film", "Argon Burger Meal"]) {
             const route = byName(name)[0];
             expect(route, name).toBeDefined();
             expect(route?.quantityMin).toBeNull();
             expect(route?.quantityMax).toBeNull();
             expect(route?.chance.kind).toBe("unknown");
         }
-        const core = byName("Flawless Sentient Core")[0];
-        expect(core?.quantityMin).toBe(1);
-        expect(core?.quantityMax).toBe(4);
-        expect(core?.chance.kind).toBe("unknown");
+        expect(byName("Entropic Kuva")).toEqual([expect.objectContaining({ sourceKind: "enemy", quantityMin: 3, quantityMax: 5,
+            chance: expect.objectContaining({ kind: "unknown" }), context: { stageLabel: "Defeat an Entropic Eximus", locationLabel: "Zariman Ten Zero" },
+        })]);
+    });
+
+    it("does not conflate a Normal Ascension payout with Steel Path or the optional Sister drop", () => {
+        const byDifficulty = new Map(byName("Vestigial Motes").map(route => [route.context.difficulty, [route.quantityMin, route.quantityMax]]));
+        expect(byDifficulty).toEqual(new Map([["Normal", [11, 14]], ["Steel Path", [16, 18]]]));
+        expect(byName("Beating Heartstrings").map(route => [route.quantityMin, route.quantityMax]).sort()).toEqual([[4, 9], [7, 12]]);
+    });
+
+    it("does not add another payout when the pinned Normal and Steel Path methods already ship", () => {
+        const existing = byName("Vestigial Motes");
+        const all = reconcileMissingPlayerAcquisitionRoutes(existing, FULL_CATALOG.recordsById);
+        expect(all.filter(route => route.rewardAlias.value === "Vestigial Motes")).toEqual(existing);
+        expect(all.some(route => route.rewardAlias.value === "Entropic Kuva")).toBe(true);
+    });
+
+    it("preserves Taubound history without making it available again or conflating enemy and alert payouts", () => {
+        const currency = byName("Moonflesh");
+        expect(currency.map(route => [route.quantityMin, route.chance.kind === "known" && route.chance.value]).sort()).toEqual([[2, .02], [3, .02], [50, 1], [75, 1]]);
+        for (const route of currency) expect(route).toMatchObject({ sourceId: "data:events/taubound", availability: "retired", context: { isEvent: true } });
+        expect(byName("Haalvu")).toEqual([expect.objectContaining({ sourceId: "data:vendor/tau/praghasa", availability: "retired", costs: [{ currencyId: currency[0]!.rewardItemId, amount: 150 }] })]);
+        const marks = routes.find(route => route.rewardItemId.endsWith("/TwelveResourceCurrencyItem"));
+        expect(marks).toMatchObject({ sourceId: "data:events/blood-of-perita", availability: "retired", quantityMin: 8, quantityMax: 15 });
+        expect(routes.some(route => route.sourceId === "data:unobtainable/legacy")).toBe(false);
+    });
+
+    it("does not add a second, unscoped Flawless Sentient Core route beside the pinned Eidolon capture payout", () => {
+        expect(routes.filter(route => route.rewardItemId === "items:/Lotus/Types/Gameplay/Eidolon/Resources/QuillsRareDogTag")).toEqual([]);
     });
 
     it("omits excludeFromMarket legacy Braton/Lato Blueprint stubs and covers real gap families", () => {
@@ -70,11 +89,16 @@ describe("reconcileMissingPlayerAcquisitionRoutes", () => {
         expect(byName("Opticor Vandal").some((route) => route.sourceId === "data:events/thermia-fractures" && route.chance.kind === "known")).toBe(true);
         expect(byName("Lato Prime").some((route) => route.availability === "retired" && route.sourceId === "data:unobtainable/founders" && route.chance.kind === "unknown")).toBe(true);
         expect(byName("Rauta Barrel").some((route) => route.costs[0]?.amount === 6 && route.chance.kind === "known")).toBe(true);
-        expect(byName("Haalvu").some((route) => route.sourceId === "data:vendor/tau/praghasa" && route.costs[0]?.amount === 150)).toBe(true);
-        expect(byName("War Prime").some((route) => route.sourceId === "data:vendor/uranus-proxima/hunhow")).toBe(true);
-        expect(byName("Vinquibus (Melee)")[0]?.chance.kind).toBe("unknown");
+        expect(byName("Vinquibus (Melee)")).toEqual([expect.objectContaining({ sourceKind: "other", sourceId: "data:weapon/vinquibus",
+            context: { stageLabel: "Use the melee form of the built Vinquibus" }, chance: { kind: "known", value: 1, semantics: "guaranteed" },
+            evidence: expect.arrayContaining([expect.objectContaining({ field: "*Equipping Vinquibus will occupy both primary and melee weapon slots." })]),
+        })]);
         expect(byName("Laika").some((route) => route.sourceId === "data:companions/precept-tau-pet")).toBe(true);
-        expect(byName("Marks Of Valiance")[0]?.availability).toBe("retired");
+    });
+
+    it("does not offer the built War Prime at Hunhow's vendor", () => {
+        const warPrime = "items:/Lotus/Weapons/Tenno/Melee/Swords/PrimeWar/PrimeWarWeapon";
+        expect(routes.filter(route => route.rewardItemId === warPrime && route.sourceId === "data:vendor/uranus-proxima/hunhow")).toEqual([]);
     });
 
     it("never emits literal Blueprint reward routes for internal Kuva/Tenet Foundry delivery wrappers", () => {

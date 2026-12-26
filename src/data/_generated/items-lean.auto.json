@@ -104648,21 +104648,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Deimos/InfestedCommonDFishItemLargeBlueprint": {
-    "name": "Amniophysi Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/InfestedCommonDFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/InfestedCommonDFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/InfestedCommonDFishItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonDBlueprint": {
     "name": "Amniophysi Trophy Blueprint",
     "path": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonDBlueprint",
@@ -104735,21 +104720,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Deimos/HybridRareAFishItemLargeBlueprint": {
-    "name": "Aquapulmo Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/HybridRareAFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/HybridRareAFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/HybridRareAFishItemLarge",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridRareABlueprint": {
@@ -105539,21 +105509,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Deimos/InfestedCommonBFishItemLargeBlueprint": {
-    "name": "Barbisteo Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/InfestedCommonBFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/InfestedCommonBFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/InfestedCommonBFishItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonBBlueprint": {
     "name": "Barbisteo Trophy Blueprint",
     "path": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonBBlueprint",
@@ -105718,21 +105673,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Eidolon/GrineerBootItemBlueprint": {
-    "name": "Boot Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/GrineerBootItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/GrineerBootItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/GrineerBootItem",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CrewmanBootTrophyBlueprint": {
     "name": "Boot Trophy Blueprint",
     "path": "/Lotus/Types/Items/Fish/Solaris/TrophyBlueprints/CrewmanBootTrophyBlueprint",
@@ -105804,21 +105744,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Solaris/CorpusWarmCommonFishBLargeItemBlueprint": {
-    "name": "Brickie Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/CorpusWarmCommonFishBLargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/CorpusWarmCommonFishBLargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/CorpusWarmCommonFishBLargeItem",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint": {
@@ -106101,21 +106026,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Solaris/OrokinBothRareFishALargeItemBlueprint": {
-    "name": "Charamote Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/OrokinBothRareFishALargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/OrokinBothRareFishALargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/OrokinBothRareFishALargeItem",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishATrophyBlueprint": {
     "name": "Charc Eel Trophy Blueprint",
     "path": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishATrophyBlueprint",
@@ -106143,21 +106053,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Eidolon/BothCommonFishAItemLargeBlueprint": {
-    "name": "Charc Eel Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/BothCommonFishAItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/BothCommonFishAItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/BothCommonFishAItemLarge",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/Components/ChargerBallBlueprint": {
@@ -106217,21 +106112,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Deimos/OrokinUncommonAFishItemLargeBlueprint": {
-    "name": "Chondricord Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/OrokinUncommonAFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/OrokinUncommonAFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/OrokinUncommonAFishItemLarge",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/Helmets/ChromaAltBHelmetBlueprint": {
@@ -106632,21 +106512,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Deimos/InfestedCommonAFishItemLargeBlueprint": {
-    "name": "Cryptosuctus Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/InfestedCommonAFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/InfestedCommonAFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/InfestedCommonAFishItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Recipes/Fishing/FishBaits/NightRareFishBaitBBlueprint": {
     "name": "Cuthol Bait Blueprint",
     "path": "/Lotus/Types/Recipes/Fishing/FishBaits/NightRareFishBaitBBlueprint",
@@ -106689,21 +106554,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Eidolon/NightRareFishBItemLargeBlueprint": {
-    "name": "Cuthol Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/NightRareFishBItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/NightRareFishBItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/NightRareFishBItemLarge",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/Weapons/Skins/CycronSolsticeSkinBlueprint": {
@@ -107181,21 +107031,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Deimos/OrokinRareAFishItemLargeBlueprint": {
-    "name": "Duroid Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/OrokinRareAFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/OrokinRareAFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/OrokinRareAFishItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Recipes/Components/UmbraEchoesBlueprint": {
     "name": "Echoes Of Umbra Blueprint",
     "path": "/Lotus/Types/Recipes/Components/UmbraEchoesBlueprint",
@@ -107238,21 +107073,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Solaris/CorpusWarmCommonFishALargeItemBlueprint": {
-    "name": "Echowinder Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/CorpusWarmCommonFishALargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/CorpusWarmCommonFishALargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/CorpusWarmCommonFishALargeItem",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/ArmourAttachments/EdoChestPlateBlueprint": {
@@ -107934,21 +107754,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Solaris/CorpusCoolUncommonFishALargeItemBlueprint": {
-    "name": "Eye-Eye Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/CorpusCoolUncommonFishALargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/CorpusCoolUncommonFishALargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/CorpusCoolUncommonFishALargeItem",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Items/MushroomJournal/HeatMushroomJournalItem": {
     "name": "Blister Stalk",
     "path": "/Lotus/Types/Items/MushroomJournal/HeatMushroomJournalItem",
@@ -108093,21 +107898,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Deimos/InfestedRareAFishItemLargeBlueprint": {
-    "name": "Flagellocanth Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/InfestedRareAFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/InfestedRareAFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/InfestedRareAFishItemLarge",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusADeckBlueprint": {
@@ -108527,21 +108317,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Eidolon/NightLegendaryFishAItemLargeBlueprint": {
-    "name": "Glappid Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/NightLegendaryFishAItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/NightLegendaryFishAItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/NightLegendaryFishAItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedUncommonABlueprint": {
     "name": "Glutinox Trophy Blueprint",
     "path": "/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedUncommonABlueprint",
@@ -108571,21 +108346,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Deimos/InfestedUncommonAFishItemLargeBlueprint": {
-    "name": "Glutinox Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/InfestedUncommonAFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/InfestedUncommonAFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/InfestedUncommonAFishItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishBTrophyBlueprint": {
     "name": "Goopolla Trophy Blueprint",
     "path": "/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/BothCommonFishBTrophyBlueprint",
@@ -108613,21 +108373,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Eidolon/BothCommonFishBItemLargeBlueprint": {
-    "name": "Goopolla Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/BothCommonFishBItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/BothCommonFishBItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/BothCommonFishBItemLarge",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/Weapons/Skins/GramSolsticeSkinBlueprint": {
@@ -109687,21 +109432,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Eidolon/BothUncommonFishBItemLargeBlueprint": {
-    "name": "Karkina Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/BothUncommonFishBItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/BothUncommonFishBItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/BothUncommonFishBItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Recipes/Kubrow/Collars/PrimeKubrowCollarABlueprint": {
     "name": "Kavasa Prime Kubrow Collar Blueprint",
     "path": "/Lotus/Types/Recipes/Kubrow/Collars/PrimeKubrowCollarABlueprint",
@@ -109759,21 +109489,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Eidolon/DayCommonFishBItemLargeBlueprint": {
-    "name": "Khut-Khut Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/DayCommonFishBItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/DayCommonFishBItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/DayCommonFishBItemLarge",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/Signas/KigahSignaBlueprint": {
@@ -109935,21 +109650,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Solaris/CorpusWarmUncommonFishALargeItemBlueprint": {
-    "name": "Kriller Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/CorpusWarmUncommonFishALargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/CorpusWarmUncommonFishALargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/CorpusWarmUncommonFishALargeItem",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/MoaPetParts/MoaPetEngineKrisysBlueprint": {
@@ -110533,21 +110233,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Deimos/InfestedCommonCFishItemLargeBlueprint": {
-    "name": "Kymaeros Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/InfestedCommonCFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/InfestedCommonCFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/InfestedCommonCFishItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleTwoBlueprint": {
     "name": "Laka Blueprint",
     "path": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleTwoBlueprint",
@@ -110772,21 +110457,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Deimos/InfestedCommonEFishItemLargeBlueprint": {
-    "name": "Lobotriscid Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/InfestedCommonEFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/InfestedCommonEFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/InfestedCommonEFishItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/StoreItems/Consumables/Restoratives/MapMarkerBlueprint": {
     "name": "Loc-Pin Blueprint",
     "path": "/Lotus/Types/StoreItems/Consumables/Restoratives/MapMarkerBlueprint",
@@ -110977,21 +110647,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Solaris/SolarisWarmRareFishALargeItemBlueprint": {
-    "name": "Longwinder Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/SolarisWarmRareFishALargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/SolarisWarmRareFishALargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/SolarisWarmRareFishALargeItem",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlFBlueprint": {
@@ -111360,21 +111015,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Eidolon/DayCommonFishAItemLargeBlueprint": {
-    "name": "Mawfish Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/DayCommonFishAItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/DayCommonFishAItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/DayCommonFishAItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Recipes/Helmets/CowgirlAltHelmetBlueprint": {
     "name": "Mesa Longhorn Helmet Blueprint",
     "path": "/Lotus/Types/Recipes/Helmets/CowgirlAltHelmetBlueprint",
@@ -111464,21 +111104,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Solaris/CorpusBothUncommonFishALargeItemBlueprint": {
-    "name": "Mirewinder Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/CorpusBothUncommonFishALargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/CorpusBothUncommonFishALargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/CorpusBothUncommonFishALargeItem",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Recipes/Components/MoaBallBlueprint": {
     "name": "Moa Specter Blueprint",
     "path": "/Lotus/Types/Recipes/Components/MoaBallBlueprint",
@@ -111536,21 +111161,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Eidolon/DayUncommonFishBItemLargeBlueprint": {
-    "name": "Mortus Lungfish Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/DayUncommonFishBItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/DayUncommonFishBItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/DayUncommonFishBItemLarge",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/MoaPetParts/MoaPetPayloadMunitronBlueprint": {
@@ -111612,21 +111222,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Eidolon/BothRareFishAItemLargeBlueprint": {
-    "name": "Murkray Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/BothRareFishAItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/BothRareFishAItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/BothRareFishAItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Keys/InfestedAladVQuest/InfestedAladKeyBlueprint": {
     "name": "Mutalist Alad V Assassinate Blueprint",
     "path": "/Lotus/Types/Keys/InfestedAladVQuest/InfestedAladKeyBlueprint",
@@ -111669,21 +111264,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Deimos/OrokinLegendaryAFishItemLargeBlueprint": {
-    "name": "Myxostomata Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/OrokinLegendaryAFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/OrokinLegendaryAFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/OrokinLegendaryAFishItemLarge",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/WarframeSkins/AvatarBatBlueprint": {
@@ -112069,21 +111649,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Eidolon/NightRareFishAItemLargeBlueprint": {
-    "name": "Norg Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/NightRareFishAItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/NightRareFishAItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/NightRareFishAItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBlueprint": {
     "name": "Nosam Cutter Blueprint",
     "path": "/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBlueprint",
@@ -112374,21 +111939,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Deimos/HybridUncommonAFishItemLargeBlueprint": {
-    "name": "Ostimyr Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/HybridUncommonAFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/HybridUncommonAFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/HybridUncommonAFishItemLarge",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/OperatorArmour/Solaris/SmelterBodyBlueprint": {
@@ -113443,21 +112993,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Solaris/SolarisCoolUncommonFishALargeItemBlueprint": {
-    "name": "Recaster Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/SolarisCoolUncommonFishALargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/SolarisCoolUncommonFishALargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/SolarisCoolUncommonFishALargeItem",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/CloakingBuffBlueprint": {
     "name": "Refract Stim Blueprint",
     "path": "/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/CloakingBuffBlueprint",
@@ -113695,21 +113230,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Solaris/CorpusCoolCommonFishALargeItemBlueprint": {
-    "name": "Sapcaddy Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/CorpusCoolCommonFishALargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/CorpusCoolCommonFishALargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/CorpusCoolCommonFishALargeItem",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/SarofangPrimeBlade": {
     "name": "Sarofang Prime Blade",
     "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/SarofangPrimeBlade",
@@ -113944,21 +113464,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Solaris/SolarisBothCommonFishALargeItemBlueprint": {
-    "name": "Scrubber Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/SolarisBothCommonFishALargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/SolarisBothCommonFishALargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/SolarisBothCommonFishALargeItem",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Recipes/WarframeSkins/FootstepsPetalsBlueprint": {
     "name": "Seeding Step Ephemera Blueprint",
     "path": "/Lotus/Types/Recipes/WarframeSkins/FootstepsPetalsBlueprint",
@@ -114046,21 +113551,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Eidolon/BothUncommonFishAItemLargeBlueprint": {
-    "name": "Sharrac Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/BothUncommonFishAItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/BothUncommonFishAItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/BothUncommonFishAItemLarge",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/Weapons/GrineerCombatKnifeSortieBlueprint": {
@@ -115174,21 +114664,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Solaris/OrokinBothLegendaryFishALargeItemBlueprint": {
-    "name": "Synathid Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/OrokinBothLegendaryFishALargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/OrokinBothLegendaryFishALargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/OrokinBothLegendaryFishALargeItem",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItemBlueprint": {
     "name": "Tail Section Blueprint",
     "path": "/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItemBlueprint",
@@ -115682,21 +115157,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Solaris/SolarisCoolCommonFishALargeItemBlueprint": {
-    "name": "Tink Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/SolarisCoolCommonFishALargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/SolarisCoolCommonFishALargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/SolarisCoolCommonFishALargeItem",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint": {
     "name": "Titan Extractor Blueprint",
     "path": "/Lotus/Types/Recipes/Drones/BasicResourceDroneBlueprint",
@@ -115816,21 +115276,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Eidolon/DayUncommonFishAItemLargeBlueprint": {
-    "name": "Tralok Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/DayUncommonFishAItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/DayUncommonFishAItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/DayUncommonFishAItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Weapons/SolarisUnited/Primary/SUModularPrimarySet1/Handles/SUModularPrimaryHandleDPartBlueprint": {
     "name": "Tremor Blueprint",
     "path": "/Lotus/Weapons/SolarisUnited/Primary/SUModularPrimarySet1/Handles/SUModularPrimaryHandleDPartBlueprint",
@@ -115931,21 +115376,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Solaris/OrokinCoolRareFishALargeItemBlueprint": {
-    "name": "Tromyzon Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Solaris/OrokinCoolRareFishALargeItemBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Solaris/OrokinCoolRareFishALargeItemBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Solaris/OrokinCoolRareFishALargeItem",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/MoaPetParts/MoaPetPayloadCryoxionBlueprint": {
@@ -116648,21 +116078,6 @@
       "type": "Component"
     }
   },
-  "/Lotus/Types/Items/Fish/Deimos/HybridUncommonBFishItemLargeBlueprint": {
-    "name": "Vitreospina Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Deimos/HybridUncommonBFishItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Deimos/HybridUncommonBFishItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Deimos/HybridUncommonBFishItemLarge",
-      "type": "Skins"
-    }
-  },
   "/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeBlade": {
     "name": "Vitrica Prime Blade",
     "path": "/Lotus/Types/Recipes/Weapons/WeaponParts/VitricaPrimeBlade",
@@ -117204,21 +116619,6 @@
     "data": {
       "ProductCategory": "MiscItems",
       "type": "Component"
-    }
-  },
-  "/Lotus/Types/Items/Fish/Eidolon/DayCommonFishCItemLargeBlueprint": {
-    "name": "Yogwun Trophy Blueprint",
-    "path": "/Lotus/Types/Items/Fish/Eidolon/DayCommonFishCItemLargeBlueprint",
-    "categories": [
-      "blueprint"
-    ],
-    "parent": "/Lotus/Types/Game/RecipeItem",
-    "storeItemType": "/Lotus/StoreItems/Types/Lotus/Types/Items/Fish/Eidolon/DayCommonFishCItemLargeBlueprint",
-    "category": "Skins",
-    "data": {
-      "ProductCategory": "Recipes",
-      "resultItemType": "/Lotus/Types/Items/Fish/Eidolon/DayCommonFishCItemLarge",
-      "type": "Skins"
     }
   },
   "/Lotus/Types/Recipes/Syandanas/YomoSyandanaBlueprint": {

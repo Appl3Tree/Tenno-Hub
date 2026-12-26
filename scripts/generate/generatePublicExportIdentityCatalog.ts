@@ -8,6 +8,10 @@ const ROOT = path.resolve(SCRIPT_DIR, "../..");
 const RAW = path.join(ROOT, "external/warframe-public-export-plus/raw");
 const OUTPUT_ITEMS = path.join(ROOT, "src/data/_generated/public-export-items.auto.json");
 const OUTPUT_MODS = path.join(ROOT, "src/data/_generated/public-export-mods.auto.json");
+const OUTPUT_INTERNAL_INSTALLATION_RECIPES = path.join(
+    ROOT,
+    "src/data/_generated/public-export-internal-installation-recipes.auto.json",
+);
 const PEELY_PIX_SOURCE = path.join(ROOT, "external/cephalon-kronos-peely-pix/raw/peely-pix-names.json");
 const PEELY_PIX_SOURCE_COMMIT_SHA = "08887d766ddfd03c855be200053daa19c4f9705d";
 
@@ -90,10 +94,46 @@ export interface PublicExportIdentityInputs {
     existingItemNames?: ReadonlyMap<string, string>;
 }
 
+export interface InternalInstallationRecipeRecord {
+    resultType: string;
+    resultName: string;
+}
+
 export interface PublicExportIdentityCatalog {
     items: Record<string, IdentityRecord>;
     mods: Record<string, IdentityRecord>;
     rivens: Record<string, IdentityRecord>;
+    internalInstallationRecipes: Record<string, InternalInstallationRecipeRecord>;
+}
+
+/**
+ * ExportRecipes includes instantaneous hidden installation wrappers that consume the exact
+ * finished item they list as resultType (e.g., Cavalero's Incarnon Genesis installation recipes).
+ * Detect them strictly from raw recipe structure, never by path/prefix guessing.
+ */
+function isSelfConsumingInstantHiddenInstallationRecipe(
+    sourceRecord: Record<string, unknown>,
+    resultItemType: string,
+): boolean {
+    if (
+        sourceRecord.hidden !== true
+        || sourceRecord.excludeFromCodex !== true
+        || sourceRecord.buildTime !== 0
+        || sourceRecord.buildPrice !== 0
+        || sourceRecord.skipBuildTimePrice !== 0
+        || sourceRecord.consumeOnUse !== true
+        || sourceRecord.num !== 1
+        || sourceRecord.tradable !== false
+    ) {
+        return false;
+    }
+    const ingredients = sourceRecord.ingredients;
+    if (!Array.isArray(ingredients) || ingredients.length < 2) return false;
+    return ingredients.some((ingredient) => {
+        if (!ingredient || typeof ingredient !== "object" || Array.isArray(ingredient)) return false;
+        const record = ingredient as Record<string, unknown>;
+        return asString(record.ItemType) === resultItemType && record.ItemCount === 1;
+    });
 }
 
 export function buildPublicExportIdentityCatalog(
@@ -102,6 +142,7 @@ export function buildPublicExportIdentityCatalog(
     const items: Record<string, IdentityRecord> = {};
     const mods: Record<string, IdentityRecord> = {};
     const rivens: Record<string, IdentityRecord> = {};
+    const internalInstallationRecipeEntries: Array<[string, InternalInstallationRecipeRecord]> = [];
     const itemNames = new Map<string, string>(input.existingItemNames ?? []);
 
     for (const { file } of ITEM_EXPORTS) {
@@ -123,6 +164,18 @@ export function buildPublicExportIdentityCatalog(
             const sourceRecord = raw as Record<string, unknown>;
             const productCategory = asString(sourceRecord.productCategory) ?? fallbackCategory;
             if (!productCategory || !ITEM_CATEGORIES.has(productCategory)) continue;
+            if (file === "ExportRecipes.json") {
+                const recipeResultType = asString(sourceRecord.resultType);
+                if (recipeResultType && isSelfConsumingInstantHiddenInstallationRecipe(sourceRecord, recipeResultType)) {
+                    internalInstallationRecipeEntries.push([
+                        pathKey,
+                        {
+                            resultType: recipeResultType,
+                            resultName: itemNames.get(recipeResultType) ?? humanizePathLeaf(recipeResultType),
+                        },
+                    ]);
+                }
+            }
             if (input.existingItemPaths.has(pathKey)) continue;
 
             let name = resolveLocalizedName(sourceRecord.name, input.dictionary);
@@ -223,7 +276,10 @@ export function buildPublicExportIdentityCatalog(
         }
     }
 
-    return { items, mods, rivens };
+    internalInstallationRecipeEntries.sort(([a], [b]) => a.localeCompare(b));
+    const internalInstallationRecipes = Object.fromEntries(internalInstallationRecipeEntries);
+
+    return { items, mods, rivens, internalInstallationRecipes };
 }
 
 async function readJson(filePath: string): Promise<unknown> {
@@ -284,7 +340,11 @@ async function main(): Promise<void> {
     });
     await writeFileAtomically(OUTPUT_ITEMS, JSON.stringify(result.items));
     await writeFileAtomically(OUTPUT_MODS, JSON.stringify({ mods: result.mods, rivens: result.rivens }));
-    console.log(`Generated Public Export Plus identity supplements (${Object.keys(result.items).length} items, ${Object.keys(result.mods).length} upgrades, ${Object.keys(result.rivens).length} Riven templates).`);
+    await writeFileAtomically(
+        OUTPUT_INTERNAL_INSTALLATION_RECIPES,
+        `${JSON.stringify(result.internalInstallationRecipes, null, 2)}\n`,
+    );
+    console.log(`Generated Public Export Plus identity supplements (${Object.keys(result.items).length} items, ${Object.keys(result.mods).length} upgrades, ${Object.keys(result.rivens).length} Riven templates, ${Object.keys(result.internalInstallationRecipes).length} internal installation recipes).`);
 }
 
 const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : "";

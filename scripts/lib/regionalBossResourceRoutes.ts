@@ -14,6 +14,8 @@ import {
 import { regionalResourceMissionGates } from "./starChartRegionGates";
 import { sourcePrerequisiteGate } from "./inheritFarmingSourcePrerequisites";
 import { researchFingerprint } from "./researchFingerprint";
+import { bossResourceTableId, DIRECT_BOSS_CELL_SLOT, indexOfficialResourceRows, isUnstagedResourceRow,
+    REGIONAL_BOSS_CELL_SLOT, REGIONAL_BOSS_RESOURCE_ROUTE_PREFIX } from "./regionalResourceDropTables";
 
 // These bosses have documented fixed assassination locations. Other enemy
 // locations and special variants need their own evidence before joining a pool.
@@ -41,11 +43,20 @@ const bosses: Record<string, BossLocation[]> = {
 };
 const names: Record<string, string> = { Alloy: "Alloy Plate", Nano: "Nano Spores", Detonite: "Detonite Ampule",
     Cell: "Orokin Cell", Sensors: "Neural Sensors", Polymer: "Polymer Bundle" };
+const CELL = `items:/Lotus/Types/${pools.ids.Cell}`;
+const BOSS_TABLE = "Resource Drops by Source";
+const BOSS_CELL_SOURCE_SHA256 = "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb";
+
+export function isRegionalBossCellSlot(route: AcquisitionRoute): boolean {
+    return route.rewardItemId === CELL && route.id.startsWith(REGIONAL_BOSS_RESOURCE_ROUTE_PREFIX) && route.id.endsWith("/regional")
+        && route.context.tableId === bossResourceTableId(route.sourceId) && route.context.variant === REGIONAL_BOSS_CELL_SLOT;
+}
 
 export function buildRegionalBossResourceRoutes(rows: OfficialRow[], catalog: Readonly<Record<string, unknown>>) {
     const routes: AcquisitionRoute[] = [];
     const coveredRowIndexes = new Set<number>();
     const seen = new Set<string>();
+    const resourcesBySource = indexOfficialResourceRows(rows);
     const directCells = new Map<string, OfficialRow>();
     for (const [index, row] of rows.entries()) {
         if (!bosses[row.sourceId] || row.section !== "Resource Drops by Source" || row.label !== "Orokin Cell") continue;
@@ -155,8 +166,18 @@ export function buildRegionalBossResourceRoutes(rows: OfficialRow[], catalog: Re
                 if (!path) throw new Error("Missing regional resource identity: " + key);
                 const rewardItemId = "items:/Lotus/Types/" + path;
                 if (!catalog[rewardItemId]) throw new Error("Missing catalog resource: " + rewardItemId);
-                const directChance = key === "Cell" ? direct.chance : 0;
-                const official: SourceEvidence = rathuumCorpus
+                const isCell = key === "Cell";
+                const splitCell = isCell && percent > 0;
+                if (splitCell) {
+                    const table = resourcesBySource.get(row.sourceId)!;
+                    if (table.length !== 2 || rows[index + 1] !== direct || !table.every(isUnstagedResourceRow))
+                        throw new Error("Review the complete boss resource table: " + row.sourceId);
+                }
+                const header = boss.name === "Lieutenant Lech Kril" ? "Lt Lech Kril" : boss.name;
+                const tableId = splitCell ? bossResourceTableId(row.sourceId) : undefined;
+                const official: SourceEvidence = splitCell
+                    ? { ...officialBase, recordKey: BOSS_CELL_SOURCE_SHA256, locator: `${BOSS_TABLE} :: ${header} :: row[1]` }
+                    : rathuumCorpus
                     ? {
                           ...officialBase,
                           locator:
@@ -166,15 +187,21 @@ export function buildRegionalBossResourceRoutes(rows: OfficialRow[], catalog: Re
                       }
                     : officialBase;
                 const hash = createHash("sha256").update(row.sourceId + "|" + boss.node + "|" + rewardItemId).digest("hex").slice(0, 24);
-                routes.push(AcquisitionRouteSchema.parse({
-                    id: "route:regional-boss-resource/" + hash, rewardItemId, sourceId: row.sourceId, sourceKind: "enemy",
-                    rewardAlias: { value: names[key] ?? key, scope: "exact-source", sourceDataset: key === "Cell" ? official.dataset : regional.dataset,
-                        rationale: key === "Cell" ? "The direct and regional cell slots share the boss resource roll." : "The boss rolls the resource pool of its documented assassination region.", evidence: key === "Cell" ? official : regional },
+                const route = AcquisitionRouteSchema.parse({
+                    id: REGIONAL_BOSS_RESOURCE_ROUTE_PREFIX + hash, rewardItemId, sourceId: row.sourceId, sourceKind: "enemy",
+                    rewardAlias: { value: names[key] ?? key, scope: "exact-source", sourceDataset: isCell ? official.dataset : regional.dataset,
+                        rationale: splitCell ? "The published boss resource table has a direct Orokin Cell slot."
+                            : isCell ? "The direct and regional cell slots share the boss resource roll."
+                                : "The boss rolls the resource pool of its documented assassination region.", evidence: isCell ? official : regional },
                     context: { enemyId: row.sourceId, nodeId: boss.node, locationLabel: String(pool[0]),
-                        stageLabel: boss.judgementPoints ? MERROW_STAGE_LABEL : boss.steelPath ? "Activate the Orokin console" : "Regional resource drop", ...(boss.steelPath ? { difficulty: "Steel Path" } : {}) },
-                    quantityMin: min, quantityMax: max,
-                    chance: { kind: "conditional", value: directChance + row.chance * percent / 100, semantics: "table-slot",
-                        condition: key === "Cell" ? "Direct Orokin Cell slot plus any regional Orokin Cell slot" : "Boss resource table selection followed by the regional resource selection",
+                        stageLabel: boss.judgementPoints ? MERROW_STAGE_LABEL : boss.steelPath ? "Activate the Orokin console" : "Regional resource drop",
+                        ...(boss.steelPath ? { difficulty: "Steel Path" } : {}),
+                        ...(splitCell ? { tableId, variant: DIRECT_BOSS_CELL_SLOT } : {}) },
+                    quantityMin: isCell ? 1 : min, quantityMax: isCell ? 1 : max,
+                    chance: { kind: "conditional", value: isCell ? direct.chance : row.chance * percent / 100, semantics: "table-slot",
+                        condition: splitCell ? DIRECT_BOSS_CELL_SLOT
+                            : isCell ? "Direct Orokin Cell slot plus any regional Orokin Cell slot"
+                                : "Boss resource table selection followed by the regional resource selection",
                         trigger: { kind: "known", value: row.trigger, semantics: "independent-roll" } },
                     inputDisposition: boss.judgementPoints ? "known" : "none",
                     inputs: boss.judgementPoints ? [{ itemId: JUDGEMENT_POINTS_ITEM_ID, count: MERROW_NET_CONSUMED_POINTS }] : [],
@@ -184,23 +211,37 @@ export function buildRegionalBossResourceRoutes(rows: OfficialRow[], catalog: Re
                     prerequisites: [...gates.map(sourcePrerequisiteGate),
                         ...(boss.judgementPoints ? [{ kind: "item-balance" as const, id: JUDGEMENT_POINTS_ITEM_ID, minimum: MERROW_ENTRY_BALANCE }] : []),
                         ...(boss.steelPath ? [{ kind: "steel-path" as const, id: PR.ACTIVITY_STEEL_PATH }] : [])],
-                    availability: "available", evidence: [official, location, regional, ...merrowExtraEvidence, ...(key === "Cell" ? [{
+                    availability: "available", evidence: splitCell ? [official, location] : [official, location, regional, ...merrowExtraEvidence, ...(isCell ? [{
                         source: "warframe-wiki" as const, dataset: "Warframe Wiki: Orokin Cell",
                         field: "Orokin Cell pickup quantity", sourceUrl: "https://wiki.warframe.com/w/Orokin_Cell", confidence: "verified" as const,
                     }] : [])],
-                }));
+                });
+                routes.push(route);
+                if (splitCell) {
+                    // This is the other outcome of the same table, not another outer roll.
+                    routes.push(AcquisitionRouteSchema.parse({
+                        ...route, id: route.id + "/regional", context: { ...route.context, variant: REGIONAL_BOSS_CELL_SLOT },
+                        rewardAlias: { ...route.rewardAlias, sourceDataset: regional.dataset,
+                            rationale: "The boss's Region Resource slot selects an Orokin Cell in this region.", evidence: regional },
+                        quantityMin: min, quantityMax: max,
+                        chance: { kind: "conditional", value: row.chance * (percent / 100), semantics: "table-slot",
+                            condition: "Boss resource table selection followed by the regional resource selection",
+                            trigger: { kind: "known", value: row.trigger, semantics: "independent-roll" } },
+                        evidence: [{ ...official, locator: `${BOSS_TABLE} :: ${header} :: row[0]` }, location, regional],
+                    }));
+                }
             }
         }
     }
     return { routes, coveredRowIndexes };
 }
 
-/** Replace the context-free direct cell view with the exact location-specific table outcomes. */
+/** Replace the context-free direct cell view with the exact location-specific direct slots. */
 export function reconcileBossDirectCellViews(routes: readonly AcquisitionRoute[], bossRoutes: readonly AcquisitionRoute[]) {
     const crosswalk: Array<{ originalId: string; sourceId: string; fingerprint: string; canonicalIds: string[] }> = [];
     const kept = routes.filter(route => {
-        if (!bosses[route.sourceId] || route.rewardItemId !== "items:/Lotus/Types/Items/MiscItems/OrokinCell") return true;
-        const matches = bossRoutes.filter(r => r.sourceId === route.sourceId && r.rewardItemId === route.rewardItemId);
+        if (!bosses[route.sourceId] || route.rewardItemId !== CELL) return true;
+        const matches = bossRoutes.filter(r => r.sourceId === route.sourceId && r.rewardItemId === CELL && !isRegionalBossCellSlot(r));
         if (matches.length !== bosses[route.sourceId]!.length || route.chance.kind !== "conditional"
             || Math.abs(route.chance.value - 0.0258) > 1e-10) throw new Error("Review direct cell view: " + route.id);
         crosswalk.push({ originalId: route.id, sourceId: route.sourceId, fingerprint: researchFingerprint(route),
@@ -215,7 +256,7 @@ export function reconcileBossDirectCellViews(routes: readonly AcquisitionRoute[]
 export function auditRegionalBossResourceRoutes(routes: readonly AcquisitionRoute[], rows: OfficialRow[],
     catalog: Readonly<Record<string, unknown>>): void {
     const expected = buildRegionalBossResourceRoutes(rows, catalog).routes;
-    const actual = new Map(routes.filter(route => route.id.startsWith("route:regional-boss-resource/"))
+    const actual = new Map(routes.filter(route => route.id.startsWith(REGIONAL_BOSS_RESOURCE_ROUTE_PREFIX))
         .map(route => [route.id, route]));
     if (actual.size !== expected.length) throw new Error("Regional boss route count changed.");
     for (const route of expected) {

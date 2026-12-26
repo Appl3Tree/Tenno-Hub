@@ -1,6 +1,9 @@
 import { createHash } from "node:crypto";
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { auditBlueprintRoutes, publishedBlueprintOffer } from "./auditWarframeBlueprintRoutes";
+
+const LUA_THRAX_PLASM = "items:/Lotus/Types/Gameplay/Zariman/Resources/EclipseVoidWraithItem";
 
 export const vorunaBlueprints = [
     {stem: "WolfFrame", label: "Voruna", cost: 125},
@@ -41,7 +44,10 @@ export function reconcileVorunaBlueprints(routes: readonly AcquisitionRoute[], r
             if (matches.length !== 1 || published.length !== 1 || Math.abs(published[0]!.chance - chance) > 1e-8)
                 throw new Error("Review Voruna rotation: " + id + " " + sourceId);
             const route = matches[0]!;
-            updates.set(route.id, {...route, quantityMin: 1, quantityMax: 1,
+            updates.set(route.id, {...route, sourceKind: "mission",
+                rewardAlias: { ...route.rewardAlias, value: `${entry.label} Blueprint` },
+                context: { tableId: route.context.tableId, nodeId: sourceId, gameMode: "Survival", rotation: "C", isEvent: false,
+                    locationLabel: route.context.locationLabel }, quantityMin: 1, quantityMax: 1,
                 chance: {kind: "known", value: chance, semantics: "table-slot"},
                 inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
                 prerequisitesDisposition: "known", prerequisites: [{kind: "quest", id: PR.WAR_WITHIN}],
@@ -59,7 +65,7 @@ export function reconcileVorunaBlueprints(routes: readonly AcquisitionRoute[], r
             context: {vendorId: "data:vendor/zariman/yonta", locationLabel: "Archimedean Yonta, Chrysalith, Zariman"},
             quantityMin: 1, quantityMax: 1, chance: {kind: "known", value: 1, semantics: "guaranteed"},
             inputDisposition: "none", inputs: [], costsDisposition: "known",
-            costs: [{currencyId: "items:/Lotus/Types/Gameplay/Zariman/Resources/EclipseVoidWraithItem", amount: entry.cost}],
+            costs: [{currencyId: LUA_THRAX_PLASM, amount: entry.cost}],
             prerequisitesDisposition: "known", prerequisites: [{kind: "quest", id: PR.ANGELS_ZARIMAN}],
             availability: "available", evidence: [official, wiki, crosscheck]}));
     }
@@ -69,7 +75,9 @@ export function reconcileVorunaBlueprints(routes: readonly AcquisitionRoute[], r
 
 export function auditVorunaBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer,
     rows: Parameters<typeof reconcileVorunaBlueprints>[2], officialHash: string) {
-    const actual = new Map(routes.map(r => [r.id, r]));
-    for (const route of reconcileVorunaBlueprints(routes, recipes, rows, officialHash))
-        if (JSON.stringify(route) !== JSON.stringify(actual.get(route.id))) throw new Error("Voruna acquisition changed: " + route.rewardItemId);
+    auditBlueprintRoutes("Voruna", routes, vorunaBlueprints.map(({ stem }) => `items:/Lotus/Types/Recipes/WarframeRecipes/${stem}Blueprint`), scoped => {
+        if (scoped.length !== vorunaBlueprints.length * 3) throw new Error("Unexpected Voruna acquisition count.");
+        return reconcileVorunaBlueprints(scoped, recipes, rows, officialHash);
+    }, (expected, shipped) => expected.sourceKind === "vendor"
+        ? publishedBlueprintOffer(expected, shipped, "Archimedean Yonta", { "Lua Thrax Plasm": LUA_THRAX_PLASM }) : expected);
 }

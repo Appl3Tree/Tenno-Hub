@@ -17,9 +17,14 @@ import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../src/domai
 import { seedLoadedItemAcquisitionDispositions, type ItemAcquisitionDisposition } from "../src/domain/items/itemAcquisitionDispositions";
 import {
     isNonPlayableCatalogRecord,
+    isDeclaredQuarantinedHoldPath,
     resolveVerifiedTradability,
 } from "../src/domain/catalog/unreleasedCatalogRecords";
-import type { ReauditReportV2 } from "./runIndependentPassBReview";
+import type { CanonicalAcquisitionScopeInventory } from "./auditCanonicalAcquisitionScope";
+import { computeCorpusMerkleRoot } from "./lib/onlineAcquisitionCorpus";
+import { buildCanonicalHoldSurfaceIndex, verifyPublishedPassBArtifacts } from "./lib/quarantinedReleaseHoldGate";
+import { PASS_B_RULE_VERSION } from "./runIndependentPassBReview";
+import { CANDIDATE_RECIPE_SNAPSHOT_PATH, candidateSnapshotMismatches, type AcquisitionInputSnapshot } from "./lib/acquisitionCandidateSnapshot";
 
 type CandidateSummary = {
     totalRoutes?: number;
@@ -27,10 +32,13 @@ type CandidateSummary = {
     [key: string]: unknown;
 };
 
-type ObtainabilityAudit = {
+type ObtainabilityAudit = AcquisitionInputSnapshot & {
     total: number;
+    candidateDenominator: number;
+    supported: number;
     byStatus: Record<string, number>;
-    rows: Array<{ id: string; name: string | null; status: string }>;
+    rows: Array<{ id: string; name: string | null; status: string; blockers?: string[];
+        proof?: { kind: "direct" | "craft" | "owned-relic"; id: string; access: number } | null }>;
 };
 
 type RemainingDispositionEntry = {
@@ -87,7 +95,6 @@ const REMAINING_DISPOSITIONS_PATH = "scripts/data/acquisition-overhaul/remaining
 const DISPOSITIONS_PATH = "public/data/acquisition-dispositions.v1.auto.json.gz";
 
 const routesGzippedBytes = await readFile(ROUTES_PATH);
-const actualRouteGzipSha256 = createHash("sha256").update(routesGzippedBytes).digest("hex");
 const routesGunzipped = gunzipSync(routesGzippedBytes);
 const actualRouteSnapshotSha256 = createHash("sha256").update(routesGunzipped).digest("hex");
 const routesData = JSON.parse(routesGunzipped.toString("utf8")) as NormalizedAcquisitionRouteDataset;
@@ -149,11 +156,12 @@ const invalidOfficialLineage = routesData.acquisitionRoutes.flatMap((route) => r
         return !match || !officialRowBySourceAndLabel.has(`${match[1]}|${match[2]}`);
     })
     .map(() => route.id));
-const invalidExportLineage = routesData.acquisitionRoutes.flatMap((route) => route.evidence
-    .filter((evidence) => evidence.source === "public-export" && (evidence.field?.startsWith("Exact mapped vendor favour")
+const invalidExportLineage = routesData.acquisitionRoutes.flatMap((route) => [route.rewardAlias.evidence, ...route.evidence]
+    .filter((evidence) => evidence.source === "public-export" && (evidence.field === "regions[].resources" || evidence.field?.startsWith("Exact mapped vendor favour")
         || evidence.field?.startsWith("Exact creditsCost=") || evidence.field?.startsWith("Exact source-asserted clan/foundry recipe")))
     .filter((evidence) => {
         const path = evidence.recordPath ?? "";
+        if (evidence.field === "regions[].resources") return true;
         if (evidence.dataset.includes("ExportSyndicates.json")) return !syndicateFavoursSet.has(path);
         if (evidence.dataset.includes("ExportWeapons.json")) return typeof exportWeapons[path]?.creditsCost !== "number";
         if (evidence.dataset.includes("ExportRecipes.json")) return exportRecipes[path]?.excludeFromMarket !== true;
@@ -247,13 +255,24 @@ for (const route of routesData.acquisitionRoutes) {
 
 const obtainabilityAudit = JSON.parse(await readFile(OBTAINABILITY_AUDIT_PATH, "utf8")) as ObtainabilityAudit;
 const dispositionsLedger = JSON.parse(await readFile(REMAINING_DISPOSITIONS_PATH, "utf8")) as RemainingDispositionsLedger;
+const obtainabilityRowById = new Map(obtainabilityAudit.rows.map((row) => [row.id, row]));
 const unknownItems = obtainabilityAudit.rows.filter((row) => row.status === "unknown");
 const unknownIds = new Set(unknownItems.map((row) => row.id));
 const ledgerEntries = Array.isArray(dispositionsLedger.entries) ? dispositionsLedger.entries : [];
 
+const dispGzippedBytes = await readFile(DISPOSITIONS_PATH);
+const dispUncompressedBytes = gunzipSync(dispGzippedBytes);
+const dispositionsData = JSON.parse(dispUncompressedBytes.toString("utf8")) as {
+    schemaVersion: number;
+    byCatalogId: Record<string, ItemAcquisitionDisposition>;
+};
+const routedRewardIds = new Set(routesData.acquisitionRoutes.map((route) => route.rewardItemId));
+
 const seenDispositionIds = new Set<string>();
 const duplicateDispositionIds: string[] = [];
 const staleDispositionIds: string[] = [];
+const promotedDispositionIds: string[] = [];
+const heldLegacyDispositionIds: string[] = [];
 const invalidDispositionIds: string[] = [];
 const verifiedUnprovenDispositionIds: string[] = [];
 const validDispositionById = new Map<string, RemainingDispositionEntry>();
@@ -283,25 +302,32 @@ for (const entry of ledgerEntries) {
         continue;
     }
     seenDispositionIds.add(itemId);
+    if (isDeclaredQuarantinedHoldPath(itemId)) {
+        heldLegacyDispositionIds.push(itemId);
+        continue;
+    }
     if (!unknownIds.has(itemId)) {
-        staleDispositionIds.push(itemId);
+        const proof = obtainabilityRowById.get(itemId)?.proof;
+        const hasExactProof = proof?.kind === "craft"
+            ? PRODUCTION_CRAFTING_RECIPES[itemId]?.some(recipe => recipe.id === proof.id)
+            : proof != null && routedRewardIds.has(itemId);
+        if (hasExactProof) promotedDispositionIds.push(itemId);
+        else staleDispositionIds.push(itemId);
         continue;
     }
     validDispositionById.set(itemId, entry);
 }
 
-const dispGzippedBytes = await readFile(DISPOSITIONS_PATH);
-const actualDispositionsGzipSha256 = createHash("sha256").update(dispGzippedBytes).digest("hex");
-const dispUncompressedBytes = gunzipSync(dispGzippedBytes);
-const actualDispositionsUncompressedSha256 = createHash("sha256").update(dispUncompressedBytes).digest("hex");
-const dispositionsData = JSON.parse(dispUncompressedBytes.toString("utf8")) as {
-    schemaVersion: number;
-    byCatalogId: Record<string, ItemAcquisitionDisposition>;
-};
-const routedRewardIds = new Set(routesData.acquisitionRoutes.map((route) => route.rewardItemId));
 let accountedFoundryExclusions = 0;
+let accountedRuntimeDispositions = 0;
+let accountedQuarantinedHolds = 0;
+let accountedNonPlayable = 0;
 const unreviewedUnknownIds: string[] = [];
 for (const row of unknownItems) {
+    if (isDeclaredQuarantinedHoldPath(row.id)) {
+        accountedQuarantinedHolds++;
+        continue;
+    }
     if (validDispositionById.has(row.id)) continue;
     const exclusion = getExcludedBlueprintRecord(row.id);
     const runtime = dispositionsData.byCatalogId[row.id];
@@ -311,16 +337,23 @@ for (const row of unknownItems) {
         && VALID_EVIDENCE_URL_RE.test(exclusion!.evidenceUrl)
         && !routedRewardIds.has(row.id) && getProductionRecipesForBlueprint(row.id).length === 0) {
         accountedFoundryExclusions++;
+    } else if (runtime && runtime.status !== "unresolved" && Boolean(runtime.wikiUrl)) {
+        accountedRuntimeDispositions++;
+    } else if (isNonPlayableCatalogRecord(row.id)) {
+        accountedNonPlayable++;
     } else {
         unreviewedUnknownIds.push(row.id);
     }
 }
+const unresolvedMissingIngredientRows = obtainabilityAudit.rows.filter(row => row.status === "missing-ingredient");
+const unresolvedMissingBlueprintRows = obtainabilityAudit.rows.filter(row => row.status === "missing-blueprint");
 const staleDispositionEntries = staleDispositionIds.length + duplicateDispositionIds.length;
 const invalidDispositionEntries = invalidDispositionIds.length;
-const missingIngredientCount = obtainabilityAudit.byStatus["missing-ingredient"] ?? 0;
-const missingBlueprintCount = obtainabilityAudit.byStatus["missing-blueprint"] ?? 0;
+const missingIngredientCount = unresolvedMissingIngredientRows.length;
+const missingBlueprintCount = unresolvedMissingBlueprintRows.length;
 const totalDisplayableItems = obtainabilityAudit.total;
-const remainingUnknownWithExplicitDisposition = validDispositionById.size + accountedFoundryExclusions;
+const remainingUnknownWithExplicitDisposition =
+    validDispositionById.size + accountedFoundryExclusions + accountedRuntimeDispositions + accountedNonPlayable;
 const supportedOrAccountedItems = totalDisplayableItems - unreviewedUnknownIds.length;
 
 const primaryVerifiedPercent = routesData.acquisitionRoutes.length === 0
@@ -351,27 +384,29 @@ const summary = {
     totalDisplayableItems,
     supportedOrAccountedItems,
     remainingUnknownWithExplicitDisposition,
+    quarantinedUnknownItems: accountedQuarantinedHolds,
+    legacyDispositionsSupersededByExactProof: promotedDispositionIds.length,
+    legacyDispositionsNotCreditedWhileHeld: heldLegacyDispositionIds,
     unreviewedUnknownItems: unreviewedUnknownIds.length,
     staleDispositionEntries,
     invalidDispositionEntries,
     missingIngredientCount,
     missingBlueprintCount,
+    ownedBlueprintRequiredCount: obtainabilityAudit.byStatus["owned-blueprint-required"] ?? 0,
+    retiredEventRequiredCount: obtainabilityAudit.byStatus["retired-event-required"] ?? 0,
 };
 
 console.log(JSON.stringify(summary, null, 2));
 
-const candidateObt = (candidate as { plannerObtainability?: { byStatus?: Record<string, number> } }).plannerObtainability;
-if (
-    candidate.totalRoutes !== routesData.acquisitionRoutes.length
-    || candidate.routeSnapshotSha256 !== actualRouteSnapshotSha256
-    || JSON.stringify(candidateObt?.byStatus ?? null) !== JSON.stringify(obtainabilityAudit.byStatus)
-) {
-    throw new Error(
-        `Stale candidate-summary.v1.json: summary has totalRoutes=${candidate.totalRoutes}, sha256=${candidate.routeSnapshotSha256}, `
-        + `obtainability=${JSON.stringify(candidateObt?.byStatus)}; shipped has totalRoutes=${routesData.acquisitionRoutes.length}, `
-        + `sha256=${actualRouteSnapshotSha256}, obtainability=${JSON.stringify(obtainabilityAudit.byStatus)}. `
-        + `Run 'npm run audit:farming-obtainability && npx tsx scripts/auditAcquisitionOverhaul.ts --candidate' to synchronize.`,
-    );
+const snapshotMismatches = candidateSnapshotMismatches(candidate, {
+    routeSnapshotSha256: actualRouteSnapshotSha256,
+    recipeSnapshotSha256: createHash("sha256").update(await readFile(CANDIDATE_RECIPE_SNAPSHOT_PATH)).digest("hex"),
+}, routesData.acquisitionRoutes,
+Object.values(PRODUCTION_CRAFTING_RECIPES).reduce((sum, recipes) => sum + recipes.length, 0),
+FULL_CATALOG.displayableInventoryItemIds.length, obtainabilityAudit);
+if (snapshotMismatches.length) {
+    throw new Error(`Candidate acquisition artifacts disagree: ${snapshotMismatches.join(", ")}. `
+        + "Run 'npm run audit:farming-obtainability && npx tsx scripts/auditAcquisitionOverhaul.ts --candidate' to synchronize.");
 }
 if (verifiedUnprovenDispositionIds.length > 0) {
     throw new Error(`Forbidden verified-unproven-* disposition entries remain (${verifiedUnprovenDispositionIds.length}): ${verifiedUnprovenDispositionIds.slice(0, 10).join(", ")}`);
@@ -380,13 +415,16 @@ if (unreviewedUnknownIds.length > 0) {
     throw new Error(`Unreviewed unknown obtainability items remain (${unreviewedUnknownIds.length}): ${unreviewedUnknownIds.slice(0, 10).join(", ")}`);
 }
 if (staleDispositionEntries > 0) {
-    throw new Error(`Stale or duplicate disposition entries remain (stale=${staleDispositionIds.length}, duplicate=${duplicateDispositionIds.length}).`);
+    throw new Error(`Stale or duplicate disposition entries remain (stale=${staleDispositionIds.length}, duplicate=${duplicateDispositionIds.length}): `
+        + [...staleDispositionIds, ...duplicateDispositionIds].slice(0, 15).join(", "));
 }
 if (invalidDispositionEntries > 0) {
     throw new Error(`Invalid disposition entries remain (${invalidDispositionEntries}): ${invalidDispositionIds.slice(0, 10).join(", ")}`);
 }
 if (missingIngredientCount > 0 || missingBlueprintCount > 0) {
-    throw new Error(`Unresolved crafting dependencies remain (missing-ingredient=${missingIngredientCount}, missing-blueprint=${missingBlueprintCount}).`);
+    const details = [...unresolvedMissingIngredientRows, ...unresolvedMissingBlueprintRows].slice(0, 10)
+        .map(row => `${row.id} ${row.status}: ${row.blockers?.join(", ") ?? "unknown dependency"}`);
+    throw new Error(`Unresolved crafting dependencies remain (missing-ingredient=${missingIngredientCount}, missing-blueprint=${missingBlueprintCount}): ${details.join("; ")}`);
 }
 
 // Hard gate: 0 searchable Codex items may lack all three of { normalizedRoute, craftingRecipe, runtimeDisposition }.
@@ -498,65 +536,32 @@ if (existsSync(ENTRIES_LEDGER_PATH)) {
     }
 }
 
-const REAUDIT_REPORT_PATH = "scripts/data/acquisition-reaudit/reaudit-report.v2.json";
-if (!existsSync(REAUDIT_REPORT_PATH)) {
-    throw new Error(
-        `Required Pass B report ${REAUDIT_REPORT_PATH} is missing. Run 'npx tsx scripts/runIndependentPassBReview.ts'.`,
-    );
+const CANONICAL_INVENTORY_PATH = "scripts/data/acquisition-verification/canonical-entry-inventory.v1.json.gz";
+if (!existsSync(CANONICAL_INVENTORY_PATH)) {
+    throw new Error(`Required canonical scope inventory ${CANONICAL_INVENTORY_PATH} is missing.`);
 }
-const reauditReport = JSON.parse(await readFile(REAUDIT_REPORT_PATH, "utf8")) as ReauditReportV2;
-if (reauditReport.fingerprints.productionRoutesSha256 !== actualRouteGzipSha256) {
+const canonicalInventory = JSON.parse(gunzipSync(await readFile(CANONICAL_INVENTORY_PATH)).toString("utf8")) as CanonicalAcquisitionScopeInventory;
+const surfaceIndex = buildCanonicalHoldSurfaceIndex({
+    repoRoot: process.cwd(),
+    aliases: canonicalInventory.aliases,
+    routes: routesData.acquisitionRoutes,
+    recipesByOutput: PRODUCTION_CRAFTING_RECIPES,
+    dispositionsById: dispositionsData.byCatalogId,
+});
+const corpusDir = ".cache/online-acquisition-corpus";
+const passBViolations = verifyPublishedPassBArtifacts({
+    repoRoot: process.cwd(),
+    expectedCanonicalIds: canonicalInventory.canonicalEntries.map(({ canonicalId }) => canonicalId),
+    expectedExcludedInternalIds: canonicalInventory.excludedInternal.filter(({ exclusionEvidence }) => exclusionEvidence.sourceProof).map(({ id }) => id),
+    surfaceIndex,
+    allowQuarantinedHolds: true,
+    expectedCorpusMerkleSha256: existsSync(corpusDir) ? computeCorpusMerkleRoot(corpusDir).merkleSha256 : undefined,
+    expectedRuleVersion: PASS_B_RULE_VERSION,
+});
+if (passBViolations.length > 0) {
     throw new Error(
-        `Stale ${REAUDIT_REPORT_PATH}: productionRoutesSha256=${reauditReport.fingerprints.productionRoutesSha256}, shipped=${actualRouteGzipSha256}.`,
-    );
-}
-if (reauditReport.fingerprints.productionDispositionsSha256 !== actualDispositionsGzipSha256) {
-    throw new Error(
-        `Stale ${REAUDIT_REPORT_PATH}: productionDispositionsSha256=${reauditReport.fingerprints.productionDispositionsSha256}, shipped=${actualDispositionsGzipSha256}.`,
-    );
-}
-if (
-    reauditReport.fingerprints.productionDispositionsUncompressedSha256
-    && reauditReport.fingerprints.productionDispositionsUncompressedSha256 !== actualDispositionsUncompressedSha256
-) {
-    throw new Error(
-        `Stale ${REAUDIT_REPORT_PATH}: productionDispositionsUncompressedSha256=${reauditReport.fingerprints.productionDispositionsUncompressedSha256}, shipped=${actualDispositionsUncompressedSha256}.`,
-    );
-}
-if (
-    reauditReport.passAResearcherId === "ThreeSourceLedgerEngine/v1"
-    || reauditReport.passBReviewerId === "ThreeSourceLedgerEngine/v1"
-    || reauditReport.passAResearcherId === reauditReport.passBReviewerId
-    || reauditReport.invariantCounts.threeSourceSelfSignerCount > 0
-) {
-    throw new Error(
-        `Invalid Pass A / Pass B signer independence in ${REAUDIT_REPORT_PATH}: PassA=${reauditReport.passAResearcherId}, PassB=${reauditReport.passBReviewerId}.`,
-    );
-}
-if (reauditReport.invariantCounts.unresolvedDispositionsCount > 0) {
-    throw new Error(`Reaudit report has ${reauditReport.invariantCounts.unresolvedDispositionsCount} unresolved dispositions.`);
-}
-if (reauditReport.verdictCounts.disputed > 0 || reauditReport.verdictCounts.reopened > 0) {
-    throw new Error(
-        `Reaudit report has non-zero disputed (${reauditReport.verdictCounts.disputed}) or reopened (${reauditReport.verdictCounts.reopened}) Pass B receipts.`,
-    );
-}
-if (reauditReport.invariantCounts.bannedStatsOrOverviewSupportCitationsCount > 0) {
-    throw new Error(
-        `Reaudit report has ${reauditReport.invariantCounts.bannedStatsOrOverviewSupportCitationsCount} banned #Stats/Mod#Acquisition support citations.`,
-    );
-}
-if (
-    reauditReport.invariantCounts.unreleasedLeakedToPlayableCodexCount > 0
-    || reauditReport.invariantCounts.unreleasedLeakedToActiveRoutesCount > 0
-) {
-    throw new Error(
-        `Reaudit report detected unreleased record leakage (codex=${reauditReport.invariantCounts.unreleasedLeakedToPlayableCodexCount}, routes=${reauditReport.invariantCounts.unreleasedLeakedToActiveRoutesCount}).`,
-    );
-}
-if (!reauditReport.validatorSummary.passed || reauditReport.validatorSummary.failureCount > 0) {
-    throw new Error(
-        `validateReauditBundle failed in ${REAUDIT_REPORT_PATH} (${reauditReport.validatorSummary.failureCount} failures): ${JSON.stringify(reauditReport.validatorSummary.countsByCode)}.`,
+        `Published Pass B gate failed (${passBViolations.length}): `
+        + passBViolations.slice(0, 10).map(({ code, entityId, message }) => `${code} [${entityId}]: ${message}`).join("; "),
     );
 }
 

@@ -147,7 +147,7 @@ describe("shared Farming Planner integration", () => {
         try {
             const seed = makeDefaultState();
             seed.inventory.counts = { [OROKIN_CELL]: 3 };
-            useTrackerStore.getState().restoreProgressPackJson(JSON.stringify(seed));
+            expect(useTrackerStore.getState().restoreProgressPackJson(JSON.stringify(seed)).ok).toBe(true);
 
             const store = useTrackerStore.getState();
             store.addGoalCatalog(LAVOS, 1, "item");

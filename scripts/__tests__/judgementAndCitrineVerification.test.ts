@@ -11,8 +11,8 @@ import {
     evaluateScopedFarmingPrerequisites,
     formatItemBalanceGateId,
 } from "../../src/domain/logic/sourcePrerequisiteAccess";
-import { auditPlatinumMarket } from "../lib/auditPlatinumMarket";
-import { auditRegionalResourceFacts } from "../lib/auditRegionalResourceFacts";
+import { auditPlatinumMarket, readPinnedPlatinumPrices } from "../lib/auditPlatinumMarket";
+import { auditRegionalResourceFacts, loadIndependentRegionalMissionPickups } from "../lib/auditRegionalResourceFacts";
 import {
     auditCitrineBlueprints,
     BELRIC_CRYSTAL_ITEM_ID,
@@ -77,6 +77,11 @@ const exportRecipesBytes = fs.readFileSync(
     path.join(REPO_ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json"),
 );
 const allItemsBytes = fs.readFileSync(path.join(REPO_ROOT, "external/warframe-items/raw/All.json"));
+const platinumCrosswalk = fs.readFileSync(path.join(REPO_ROOT, "scripts/data/acquisition-overhaul/platinum-market-crosswalk.v1.auto.json"));
+const platinumPrices = readPinnedPlatinumPrices(
+    fs.readFileSync(path.join(REPO_ROOT, "external/warframe-public-export-plus/raw/ExportWeapons.json")),
+    fs.readFileSync(path.join(REPO_ROOT, "external/warframe-public-export-plus/raw/ExportWarframes.json")),
+);
 
 const regionalCatalog = Object.fromEntries(
     Object.values(pools.ids).map((lotusSuffix) => [`items:/Lotus/Types/${lotusSuffix}`, {}]),
@@ -281,11 +286,19 @@ describe("Section 3A: Judgement Points Rathuum arenas and Merrow Kela De Thaym r
         expect(() =>
             auditRegionalBossResourceRoutes(reconciledRathuumSet, officialSnapshot.rows, regionalCatalog),
         ).not.toThrow();
-        expect(() => auditRegionalResourceFacts(reconciledRathuumSet)).not.toThrow();
+        expect(() => auditRegionalResourceFacts(reconciledRathuumSet, { independentPickups: loadIndependentRegionalMissionPickups() })).not.toThrow();
 
         const merrowAndKela = reconciledRathuumSet.filter(isMerrowOrKelaRoute);
-        // 3 Saryn parts + 3 Merrow pickups + Twin Kohmak BP + Kela Sigil + 9 Kela mods + 5 Kela boss resources = 22 routes
-        expect(merrowAndKela.length).toBeGreaterThanOrEqual(22);
+        const merrowPickups = merrowAndKela.filter(r => r.sourceId === MERROW_NODE_ID && r.chance.kind === "conditional");
+        // These are ground pickups, distinct from Kela's own published resource drops.
+        expect(merrowPickups.map(r => r.rewardItemId).sort()).toEqual([
+            "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+            "items:/Lotus/Types/Items/MiscItems/Rubedo",
+            "items:/Lotus/Types/Items/MiscItems/Salvage",
+            "items:/Lotus/Types/Items/Research/ChemFragment",
+        ]);
+        // 3 Saryn parts + 4 Merrow pickups + Twin Kohmak BP + Kela Sigil + 9 Kela mods + 5 Kela boss resources = 23 routes.
+        expect(merrowAndKela.length).toBeGreaterThanOrEqual(23);
 
         const sarynParts = merrowAndKela.filter((r) => r.rewardItemId.includes("Saryn"));
         const twinKohmak = merrowAndKela.filter(
@@ -492,7 +505,7 @@ describe("Section 3B: Citrine blueprints, DE vs Wiki odds disagreements, Otak ex
         expect(bundleAuthorities.has("Fandom archive")).toBe(true);
 
         // Verify global Platinum Market audit remains 100% intact
-        expect(() => auditPlatinumMarket(reconciledCitrineRoutes, allItemsBytes)).not.toThrow();
+        expect(() => auditPlatinumMarket(reconciledCitrineRoutes, allItemsBytes, platinumCrosswalk, platinumPrices)).not.toThrow();
     });
 
     it("verifies Belric and Rania Crystal Fragment Normal vs Steel Path rotation (10/15) and Citrine's Remnants (5/7) routes with all 3 online sources", () => {

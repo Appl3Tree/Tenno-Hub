@@ -2,6 +2,7 @@ import { PR } from "../ids/prereqIds";
 
 /** Main blueprints granted once by these quests. */
 export const QUEST_BLUEPRINT_REWARDS = new Map<string, { sourceId: string; questId: string }>([
+    ["items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint", { sourceId: "data:quest/tau", questId: PR.TAU_QUEST }],
     ["items:/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint", { sourceId: "data:quest/the-jordas-precept", questId: PR.JORDAS_PRECEPT }],
     ["items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint", { sourceId: "data:quest/the-new-strange", questId: PR.NEW_STRANGE }],
     ["items:/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint", { sourceId: "data:quest/sayas-vigil", questId: PR.SAYA_VIGIL }],

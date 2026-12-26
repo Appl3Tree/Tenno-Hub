@@ -105,9 +105,9 @@ export function auditJadeAscension(entries: readonly JadeProjection[], routes: r
 }
 
 const weapons = [
-    { name: "Harmony", id: "TnChoirScytheBlueprint", wikiRev: "2789911", fandomRev: "2655760" },
-    { name: "Cantare", id: "TnChoirKunaiBlueprint", wikiRev: "2797776", fandomRev: "2641021" },
-    { name: "Evensong", id: "TnChoirBowBlueprint", wikiRev: "2835001", fandomRev: "2661040" },
+    { name: "Harmony", id: "TnChoirScytheBlueprint" },
+    { name: "Cantare", id: "TnChoirKunaiBlueprint" },
+    { name: "Evensong", id: "TnChoirBowBlueprint" },
 ] as const;
 const weaponId = (id: string) => "items:/Lotus/Types/Recipes/Weapons/" + id;
 
@@ -117,26 +117,29 @@ export function buildJadeWeaponExchanges(catalog: Readonly<Record<string, unknow
         const itemId = weaponId(w.id);
         if (!catalog[itemId]) throw new Error("Missing Jade weapon blueprint: " + itemId);
         const id = createHash("sha256").update(itemId + "|" + sourceId).digest("hex").slice(0, 24);
+        const listing: SourceEvidence = {
+            source: "warframe-wiki", dataset: "Warframe Wiki: Vestigial Motes", sourceRevision: "revid:2824450",
+            sourceUrl: "https://wiki.warframe.com/w/Vestigial_Motes?oldid=2824450#Usage",
+            locator: `Usage · ${w.name} Blueprint`, field: "300 Vestigial Motes per weapon blueprint",
+            authorityLabel: "Warframe Wiki", confidence: "verified",
+        };
         return AcquisitionRouteSchema.parse({ id: "route:jade-ordis-exchange/" + id, rewardItemId: itemId,
-            rewardAlias: { value: w.name + " Blueprint", scope: "exact-source", sourceDataset: official.dataset,
-                rationale: "Ordis exchanges Vestigial Motes for the named weapon blueprint.", evidence: official },
+            rewardAlias: { value: w.name + " Blueprint", scope: "exact-source", sourceDataset: listing.dataset,
+                rationale: "Ordis exchanges Vestigial Motes for the named weapon blueprint.", evidence: listing },
             sourceId, sourceKind: "vendor", context: { vendorId: sourceId, locationLabel: "Ordis (Drifter's Camp)" },
             quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            inputDisposition: "none", inputs: [], costsDisposition: "known", costs: [{ currencyId: motes, amount: 150 }],
+            inputDisposition: "none", inputs: [], costsDisposition: "known", costs: [{ currencyId: motes, amount: 300 }],
             prerequisitesDisposition: "known", prerequisites: [gate], availability: "available",
-            evidence: [
-                official,
-                { source: "warframe-wiki", dataset: "Warframe Wiki: " + w.name + " exchange price",
-                    recordKey: "revision:" + w.wikiRev, sourceRevision: w.wikiRev, authorityLabel: "Warframe Wiki",
-                    locator: w.name + " > Acquisition (Ordis Vestigial Motes)",
-                    sourceUrl: "https://wiki.warframe.com/w/" + w.name + "?oldid=" + w.wikiRev,
-                    field: "Weapon blueprint exchange cost", confidence: "verified" },
-                { source: "fandom-wiki", dataset: "Fandom archive: " + w.name + " exchange price",
-                    recordKey: "revision:" + w.fandomRev, sourceRevision: w.fandomRev, authorityLabel: "Fandom archive",
-                    locator: w.name + " > Acquisition",
-                    sourceUrl: "https://warframe.fandom.com/wiki/" + w.name + "?oldid=" + w.fandomRev,
-                    field: "Weapon blueprint exchange cost", confidence: "verified" },
-            ] });
+            disagreements: [{
+                field: "costs",
+                acceptedValue: "300 Vestigial Motes",
+                acceptedAuthority: "Warframe Wiki: Vestigial Motes (revid:2824450) and weapon pages",
+                competingValue: "150 Vestigial Motes",
+                competingSources: ["Warframe Wiki: Module:Vendors/data (revid:2834596)"],
+                rationale: "Vestigial Motes#Usage, Ordis (Vendor), and the individual weapon pages all list 300 Vestigial Motes for Harmony, Cantare, and Evensong Blueprints; Module:Vendors/data still lists the component price (150).",
+                reviewedDate: "2026-12-25",
+            }],
+            evidence: [official, listing] });
     });
 }
 
@@ -172,7 +175,7 @@ export function auditJadeWeapons(routes: readonly AcquisitionRoute[], rows: read
         const name = exchange.rewardAlias.value;
         const slots = rows.filter(row => row.section === "Missions" && row.sourceId === nodeId && row.label === name
             && row.gameMode === "Ascension" && row.isEvent === false && Math.abs(row.chance - .0463) < 1e-8);
-        if (matches.length !== 1 || matches[0]!.costs[0]?.amount !== 150 || matches[0]!.costs[0]?.currencyId !== motes
+        if (matches.length !== 1 || matches[0]!.costs[0]?.amount !== 300 || matches[0]!.costs[0]?.currencyId !== motes
             || !matches[0]!.prerequisites.some(p => p.id === gate.id) || mission.length !== 1 || slots.length !== 1
             || mission[0]!.chance.kind !== "known" || mission[0]!.chance.semantics !== "table-slot"
             || Math.abs(mission[0]!.chance.value - .0463) > 1e-8 || mission[0]!.availability !== "available"

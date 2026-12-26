@@ -1,7 +1,9 @@
-import { useSyncExternalStore } from "react";
-import { canRevealSpoilerRegion } from "../logic/spoilerRegionAccess";
-import { PR } from "../ids/prereqIds";
+import { startTransition, useEffect, useSyncExternalStore } from "react";
+import { isSpoilerPrereqConcealed } from "../logic/spoilerRegionAccess";
 import { getCanonicalCatalogId } from "./catalogIdentity";
+import {
+    decodeCatalogMediaManifest, type CatalogMediaManifestDoc, type CatalogMediaManifestMessage, type CatalogMediaManifestPayload,
+} from "./catalogMediaManifestAsset";
 import type { CatalogId } from "./loadFullCatalog";
 import { useTrackerStore } from "../../store/store";
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
@@ -49,16 +51,6 @@ export interface ResolvedCatalogMedia {
     spoilerPrereq?: string;
 }
 
-interface CatalogMediaManifestDoc {
-    schemaVersion: number;
-    assets: string[];
-    spoilerPrereqs: string[];
-    relicEraAssets: Record<string, [number, number, number, number]>;
-    entries: Record<string, [number, number, string?, number?]>;
-    aliases: Record<string, string>;
-    uniqueNames: Record<string, string>;
-}
-
 const TREATMENT_BY_CODE: ReadonlyArray<CatalogMediaTreatment> = [
     "direct",
     "blueprint_product",
@@ -88,15 +80,18 @@ let cachedManifest: CatalogMediaManifestDoc | null = null;
 let manifestGeneration = 0;
 let inflightManifest: Promise<CatalogMediaManifestDoc | null> | null = null;
 let legacyCacheCleanupScheduled = false;
-const listeners = new Set<() => void>();
+const listeners = new Set<(generation: number) => void>();
 const resolvedEntryMemo = new Map<string, ResolvedCatalogMedia>();
 let lastMemoManifestGen = -1;
 let lastMemoCompletedRef: Readonly<Record<string, boolean>> | null | undefined = null;
 
 function notifyListeners(): void {
-    for (const listener of listeners) {
-        listener();
-    }
+    if (listeners.size === 0) return;
+    const generation = manifestGeneration;
+    // Art can render in the background instead of interrupting an input or route change.
+    startTransition(() => {
+        for (const listener of listeners) listener(generation);
+    });
 }
 
 export function getMediaBaseUrl(): string {
@@ -145,6 +140,57 @@ export function clearCatalogMediaManifestCache(): void {
     notifyListeners();
 }
 
+async function fetchCatalogMediaManifest(url: string): Promise<{ response: Response; rawGzip: boolean }> {
+    // Keep the request in the document's network context. The worker only decodes the body.
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Failed to load catalog media manifest (${response.status})`);
+    const encoding = response.headers.get("content-encoding")?.trim().toLowerCase();
+    return { response, rawGzip: !encoding || encoding === "identity" };
+}
+
+function decodeCatalogMediaInWorker(worker: Worker, payload: CatalogMediaManifestPayload): Promise<CatalogMediaManifestDoc | null> {
+    return new Promise<CatalogMediaManifestDoc | null>((resolve, reject) => {
+        let manifest: CatalogMediaManifestDoc | null = null;
+        worker.onmessage = ({ data }: MessageEvent<CatalogMediaManifestMessage>) => {
+            switch (data.type) {
+                case "header":
+                    manifest = { ...data.header, entries: Object.create(null), uniqueNames: Object.create(null) };
+                    break;
+                case "entries":
+                case "uniqueNames":
+                    Object.assign(manifest![data.type], data.rows);
+                    break;
+                case "complete":
+                case "unavailable":
+                    resolve(data.type === "complete" ? manifest : null);
+                    break;
+            }
+        };
+        worker.onerror = worker.onmessageerror = reject;
+        worker.postMessage(payload, [payload.bytes]);
+    });
+}
+
+async function readCatalogMediaManifest(url: string): Promise<CatalogMediaManifestDoc | null> {
+    const { response, rawGzip } = await fetchCatalogMediaManifest(url);
+    if (typeof Worker !== "function") return decodeCatalogMediaManifest(response, rawGzip);
+
+    const bytes = await response.arrayBuffer();
+    const size = bytes.byteLength;
+    let worker: Worker | undefined;
+    try {
+        worker = new Worker(new URL("./catalogMediaManifest.worker.ts", import.meta.url), { type: "module" });
+        return await decodeCatalogMediaInWorker(worker, { bytes, rawGzip });
+    } catch {
+        // If worker startup failed before the transfer, the same bytes are still usable.
+        if (bytes.byteLength === size) return decodeCatalogMediaManifest(bytes, rawGzip);
+        const retry = await fetchCatalogMediaManifest(url);
+        return decodeCatalogMediaManifest(retry.response, retry.rawGzip);
+    } finally {
+        worker?.terminate();
+    }
+}
+
 export async function loadCatalogMediaManifest(): Promise<CatalogMediaManifestDoc | null> {
     if (cachedManifest) return cachedManifest;
     if (inflightManifest) return inflightManifest;
@@ -153,83 +199,42 @@ export async function loadCatalogMediaManifest(): Promise<CatalogMediaManifestDo
     if (typeof fetch !== "function") return null;
     const url = `${getMediaBaseUrl()}${MANIFEST_PATH}`;
 
-    inflightManifest = fetch(url)
-        .then(async (response) => {
-            if (!response.ok) {
-                throw new Error(`Failed to load catalog media manifest (${response.status})`);
-            }
-            const encoding = response.headers.get("content-encoding")?.trim().toLowerCase();
-            if (encoding && encoding !== "identity") {
-                return (await response.json()) as CatalogMediaManifestDoc;
-            }
-            if (!response.body || typeof DecompressionStream === "undefined") {
-                return (await response.json()) as CatalogMediaManifestDoc;
-            }
-            const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
-            return (await new Response(stream).json()) as CatalogMediaManifestDoc;
-        })
+    const pending = readCatalogMediaManifest(url)
         .then((doc) => {
-            if (!doc || typeof doc !== "object" || !Array.isArray(doc.assets) || !doc.entries) {
-                return null;
-            }
-            cachedManifest = doc;
-            manifestGeneration += 1;
-            resolvedEntryMemo.clear();
-            notifyListeners();
-            return cachedManifest;
+            if (inflightManifest !== pending) return cachedManifest;
+            if (!doc) return null;
+            seedCatalogMediaManifest(doc);
+            return doc;
         })
         .catch(() => null)
         .finally(() => {
-            inflightManifest = null;
+            if (inflightManifest === pending) inflightManifest = null;
         });
-
-    return inflightManifest;
+    inflightManifest = pending;
+    return pending;
 }
 
-// Start fetching the compact same-origin media manifest immediately in browser contexts (zero idle wait)
-if (typeof window !== "undefined" && typeof fetch === "function") {
-    void loadCatalogMediaManifest();
-}
 
-function subscribeManifest(listener: () => void): () => void {
+function subscribeCatalogMediaManifest(onStoreChange: () => void): () => void {
+    const listener = () => onStoreChange();
     listeners.add(listener);
-    return () => {
-        listeners.delete(listener);
-    };
+    return () => { listeners.delete(listener); };
 }
 
 export function useCatalogMediaManifestReady(enabled = true): number {
-    const gen = useSyncExternalStore(
-        subscribeManifest,
+    const generation = useSyncExternalStore(
+        subscribeCatalogMediaManifest,
         getCatalogMediaManifestGeneration,
         getCatalogMediaManifestGeneration,
     );
-
-    if (enabled && cachedManifest === null && inflightManifest === null && typeof window !== "undefined") {
-        void loadCatalogMediaManifest();
-    }
-
-    return gen;
+    useEffect(() => {
+        if (enabled && cachedManifest === null && inflightManifest === null) void loadCatalogMediaManifest();
+    }, [enabled]);
+    return generation;
 }
 
 function normalizeNameKey(raw: string): string {
     return raw.trim().toLowerCase().replace(/\s+/g, " ");
-}
-
-function isSpoilerPrereqConcealed(
-    prereqId: string | undefined,
-    spoilerProtection: boolean | undefined,
-    completedPrereqs: Readonly<Record<string, boolean>> | null | undefined,
-): boolean {
-    if (!prereqId || !spoilerProtection) return false;
-    const completed = completedPrereqs ?? {};
-    if (prereqId === PR.DUVIRI_PARADOX) {
-        return !canRevealSpoilerRegion("duviri", completed, true);
-    }
-    if (prereqId === PR.TAU_QUEST) {
-        return !canRevealSpoilerRegion("tau", completed, true);
-    }
-    return !completed[prereqId];
 }
 
 function lookupEntryKey(

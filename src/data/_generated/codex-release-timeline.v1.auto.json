@@ -22,7 +22,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 168
+    "additionCount": 166
   },
   {
     "id": "u1.0",
@@ -2452,7 +2452,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 53
+    "additionCount": 51
   },
   {
     "id": "u13.0.1",
@@ -3628,7 +3628,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": true,
     "isHotfix": false,
-    "additionCount": 14
+    "additionCount": 13
   },
   {
     "id": "u14.8",
@@ -7022,7 +7022,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": true,
     "isHotfix": false,
-    "additionCount": 7
+    "additionCount": 6
   },
   {
     "id": "u19.tsg.2.1",
@@ -9433,7 +9433,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 256
+    "additionCount": 241
   },
   {
     "id": "u22.0.1",
@@ -9735,7 +9735,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": false,
     "isHotfix": true,
-    "additionCount": 3
+    "additionCount": 2
   },
   {
     "id": "u22.2",
@@ -9923,7 +9923,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": true,
     "isHotfix": false,
-    "additionCount": 18
+    "additionCount": 16
   },
   {
     "id": "u22.3.1",
@@ -11658,7 +11658,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 15
+    "additionCount": 14
   },
   {
     "id": "u23.0.1",
@@ -12324,7 +12324,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 386
+    "additionCount": 356
   },
   {
     "id": "u24.0.5",
@@ -13122,7 +13122,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": true,
     "isHotfix": false,
-    "additionCount": 27
+    "additionCount": 26
   },
   {
     "id": "u24.4.1",
@@ -15101,7 +15101,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 154
+    "additionCount": 152
   },
   {
     "id": "u27.0.1",
@@ -16616,7 +16616,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 304
+    "additionCount": 287
   },
   {
     "id": "u29.0.1",
@@ -19843,7 +19843,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 175
+    "additionCount": 133
   },
   {
     "id": "u33.0.10",
@@ -20128,7 +20128,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": true,
     "isHotfix": false,
-    "additionCount": 90
+    "additionCount": 85
   },
   {
     "id": "u33.6.1",
@@ -20581,7 +20581,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 66
+    "additionCount": 65
   },
   {
     "id": "u35.0.3",
@@ -21315,7 +21315,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": false,
     "isHotfix": true,
-    "additionCount": 7
+    "additionCount": 6
   },
   {
     "id": "u37.0.7",
@@ -21386,7 +21386,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": false,
     "isHotfix": true,
-    "additionCount": 111
+    "additionCount": 110
   },
   {
     "id": "u37.0.11",
@@ -21438,7 +21438,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 324
+    "additionCount": 321
   },
   {
     "id": "u38.0.1",
@@ -21722,7 +21722,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": true,
     "isHotfix": false,
-    "additionCount": 293
+    "additionCount": 292
   },
   {
     "id": "u38.5.1",
@@ -21745,7 +21745,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": false,
     "isHotfix": true,
-    "additionCount": 2
+    "additionCount": 1
   },
   {
     "id": "u38.5.2",
@@ -22567,7 +22567,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 521
+    "additionCount": 520
   },
   {
     "id": "u41.0.1",
@@ -23799,7 +23799,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 488
+    "additionCount": 429
   },
   {
     "id": "u45.0.1",

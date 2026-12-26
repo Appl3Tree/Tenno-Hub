@@ -2,6 +2,7 @@ import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } fr
 import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import { PR } from "../../src/domain/ids/prereqIds";
 import type { OfficialRow } from "./officialDropTables";
+import { loadOnlineAcquisitionCorpus } from "./onlineAcquisitionCorpus";
 import { researchFingerprint } from "./researchFingerprint";
 
 export const PROFIT_TAKER_PHASE3 = "data:bounty/solaris/level-40-60-profittaker-phase-3";
@@ -28,6 +29,35 @@ const heist: SourceEvidence = { source: "warframe-wiki", dataset: "Warframe Wiki
 const patch: SourceEvidence = { source: "official", dataset: "Warframe Update 24.2: Profit-Taker",
     sourceUrl: "https://www.warframe.com/en/patch-notes/pc/24-2-0", field: "Phase 3 Gravimag one-time reward", confidence: "verified" };
 
+let publishedPhase3Evidence: ReadonlyMap<string, SourceEvidence> | undefined;
+function phase3EvidenceByItem(): ReadonlyMap<string, SourceEvidence> {
+    if (publishedPhase3Evidence) return publishedPhase3Evidence;
+    const corpus = loadOnlineAcquisitionCorpus();
+    const snapshot = corpus.getDeManifest()?.dropTables;
+    const header = "Level 40 - 60 PROFIT-TAKER - PHASE 3";
+    const printed = corpus.getDeDropRows().filter(row => row.section === "Orb Vallis Bounty Rewards"
+        && row.sourceHeader === header && row.rotationOrStage === "Final Stage");
+    // Both completion tables share a printed header and reset their row indexes.
+    if (!snapshot?.sha256 || printed.length !== specs.length || printed[0]?.rawItemCell !== "Gravimag"
+        || printed[0].rowIndex !== 0 || printed[1]?.rowIndex !== 0) throw new Error("Pinned DE Profit-Taker Phase 3 table changed.");
+    const byItem = new Map<string, SourceEvidence>();
+    for (const [label, itemId, quantity, chance] of specs) {
+        const index = printed.findIndex(row => row.rawItemCell === label);
+        const row = printed[index];
+        if (!row || row.quantity !== quantity || row.chanceFraction !== chance || row.rowIndex !== Math.max(0, index - 1)) {
+            throw new Error("Review printed DE Profit-Taker Phase 3 reward: " + label);
+        }
+        const window = index === 0 ? "First Completion" : "Subsequent Completions";
+        byItem.set(itemId, {
+            ...official,
+            recordKey: snapshot.sha256, sourceRevision: `sha256:${snapshot.sha256}`, locator: row.locator,
+            field: `${header} | ${window} | Final Stage | ${row.rawItemCell} — ${row.rarityAndChanceCell}`,
+            authorityLabel: "DE Official Drop Tables", retrievedAt: snapshot.retrievedAtUtc,
+        });
+    }
+    return publishedPhase3Evidence = byItem;
+}
+
 export function profitTakerPhase3Rows(rows: readonly OfficialRow[], catalog: Readonly<Record<string, unknown>>) {
     const found = rows.map((row, index) => ({ row, index })).filter(({ row }) => row.sourceId === first || row.sourceId === repeat);
     if (found.length !== specs.length || !catalog[deployerId]) throw new Error("Profit-Taker completion table changed.");
@@ -45,6 +75,7 @@ export type ProfitTakerProjection = { removedId: string; itemId: string; fingerp
 export function reconcileProfitTakerPhase3(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[],
     catalog: Readonly<Record<string, unknown>>, record?: (entry: ProfitTakerProjection) => void) {
     profitTakerPhase3Rows(rows, catalog);
+    const printed = phase3EvidenceByItem();
     const replacements = new Map<string, AcquisitionRoute>();
     for (const [label, itemId, quantity, chance] of specs) {
         const stage = label === "Gravimag" ? "First Completion" : "Subsequent Completions";
@@ -62,7 +93,7 @@ export function reconcileProfitTakerPhase3(routes: readonly AcquisitionRoute[], 
                 semantics: stage === "First Completion" ? "guaranteed" : "table-slot" },
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
             prerequisitesDisposition: "partially-known", prerequisites: [{ kind: "syndicate-rank", id: PR.SYNDICATE_SOLARIS_RANK5 }],
-            availability: "available", evidence: [...r.evidence, official, heist, ...(stage === "First Completion" ? [patch] : [])],
+            availability: "available", evidence: [...r.evidence, printed.get(itemId)!, official, heist, ...(stage === "First Completion" ? [patch] : [])],
         }));
     }
     const deployers = routes.filter(r => r.sourceId === deployerSource && r.rewardItemId === deployerId);
@@ -116,19 +147,38 @@ export function auditProfitTakerPhase3(routes: readonly AcquisitionRoute[], rows
     profitTakerPhase3Rows(rows, catalog);
     const reviews = buildProfitTakerPhase3Reviews(routes);
     const deployers = routes.filter(r => r.sourceId === PROFIT_TAKER_PHASE3 && r.rewardItemId === deployerId);
+    if (reviews.length !== specs.length + 1) throw new Error("Incomplete Profit-Taker Phase 3 reviews.");
     const deployer = deployers[0];
-    if (reviews.length !== specs.length + 1 || deployers.length !== 1 || !deployer
+    if (deployers.length !== 1 || !deployer || deployer.sourceKind !== "mission" || deployer.repeatability !== "one-time"
         || deployer.quantityMin !== 1 || deployer.quantityMax !== 1 || deployer.chance.kind !== "known"
-        || deployer.chance.value !== 1 || deployer.context.stageLabel !== "Inbox after first completion"
-        || classifyRouteAvailability(deployer) !== "unknown") throw new Error("Incomplete Profit-Taker Phase 3 reviews.");
+        || deployer.chance.value !== 1 || deployer.chance.semantics !== "guaranteed" || deployer.inputs.length || deployer.costs.length
+        || deployer.context.stageLabel !== "First completion inbox" || deployer.context.availabilityWindow !== "First completion of Phase 3"
+        || !deployer.prerequisites.some(p => p.kind === "syndicate-rank" && p.id === PR.SYNDICATE_SOLARIS_RANK5)
+        || !deployer.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
+            && e.locator === "Archgun Deployer#Acquisition" && e.sourceRevision === "revid:2818330"
+            && e.sourceUrl === "https://wiki.warframe.com/w/Archgun_Deployer?oldid=2818330"
+            && e.field === "The Archgun Deployer is obtained from a player's '''Inbox''' after completing the third phase of the [[Profit-Taker Orb]] [[Heist]].")
+        || classifyRouteAvailability(deployer) !== "unknown") throw new Error("Invalid Profit-Taker Phase 3 inbox reward.");
+    const printed = phase3EvidenceByItem();
+    let missingProofs: string[] | undefined;
     for (const [label, id, quantity, chance] of specs) {
         const matches = routes.filter(r => r.sourceId === PROFIT_TAKER_PHASE3 && r.rewardItemId === id
             && r.evidence.some(e => e.field === official.field));
         const r = matches[0];
+        const firstCompletion = label === "Gravimag";
         if (matches.length !== 1 || !r || r.quantityMin !== quantity || r.quantityMax !== quantity || r.inputs.length
-            || r.costsDisposition !== "none" || r.chance.kind !== "known" || r.chance.value !== chance
-            || !r.prerequisites.some(p => p.id === PR.SYNDICATE_SOLARIS_RANK5)
-            || classifyRouteAvailability(r) !== (label === "Gravimag" ? "unknown" : "permanent"))
+            || r.costsDisposition !== "none" || r.costs.length || r.chance.kind !== "known" || r.chance.value !== chance
+            || r.chance.semantics !== (firstCompletion ? "guaranteed" : "table-slot")
+            || r.context.stageLabel !== (firstCompletion ? "First Completion" : "Subsequent Completions")
+            || r.repeatability !== (firstCompletion ? "one-time" : "repeatable")
+            || r.context.baseRelicId || r.context.refinement !== (label.endsWith("(Radiant)") ? "radiant" : undefined)
+            || !r.prerequisites.some(p => p.kind === "syndicate-rank" && p.id === PR.SYNDICATE_SOLARIS_RANK5)
+            || classifyRouteAvailability(r) !== (firstCompletion ? "unknown" : "permanent"))
             throw new Error("Invalid Profit-Taker Phase 3 reward: " + label);
+        const proof = printed.get(id)!;
+        if (!r.evidence.some(e => e.source === "official" && e.confidence === "verified" && e.dataset === proof.dataset
+            && e.sourceUrl === proof.sourceUrl && e.recordKey === proof.recordKey && e.sourceRevision === proof.sourceRevision
+            && e.locator === proof.locator && e.field === proof.field)) (missingProofs ??= []).push(label);
     }
+    if (missingProofs) throw new Error("Missing exact DE Profit-Taker Phase 3 row evidence: " + missingProofs.join(", "));
 }

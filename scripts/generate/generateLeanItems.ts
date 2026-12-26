@@ -18,7 +18,7 @@
 
 import { readFile } from "fs/promises";
 import path from "path";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 import { writeFileAtomically } from "../lib/warframeItemsData";
 import { ITEMS_LEAN_DATA_FIELDS } from "./leanFieldContracts";
 
@@ -27,9 +27,14 @@ const ROOT = path.resolve(__dirname, "../..");
 
 const INPUT  = path.join(ROOT, "external/overframe-gg/items.json");
 const ALL_INPUT = path.join(ROOT, "external/warframe-items/raw/All.json");
+const EXPORT_RECIPES = path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json");
+const PUBLIC_EXPORT_LEDGER = path.join(ROOT, "scripts/data/codex-releases/public-export-first-seen.v1.json");
 const OUTPUT = path.join(ROOT, "src/data/_generated/items-lean.auto.json");
 
 const DATA_FIELDS: ReadonlySet<string> = new Set(ITEMS_LEAN_DATA_FIELDS);
+
+type ExportRecipes = Readonly<Record<string, { resultType?: string }>>;
+type RecipeOutputs = Readonly<Record<string, string>>;
 
 const GENERIC_COMPONENT_SLOT_NAMES = new Set([
     "barrel",
@@ -74,16 +79,28 @@ function buildSyntheticStoreItemType(pathKey: string): string {
         : pathKey;
 }
 
-function inferSyntheticBlueprintPath(componentPath: string): string {
+function componentBlueprintCandidatePath(componentPath: string): string {
     if (/Component$/i.test(componentPath)) {
         return componentPath.replace(/Component$/i, "Blueprint");
     }
     return `${componentPath}Blueprint`;
 }
 
+function findBlueprintDropName(drops: unknown): string | null {
+    if (!Array.isArray(drops)) return null;
+    for (const drop of drops) {
+        if (!drop || typeof drop !== "object" || Array.isArray(drop)) continue;
+        const name = safeString(drop.type);
+        if (name && /\bblueprint\b/i.test(name)) return name;
+    }
+    return null;
+}
+
 function synthesizeMissingComponentEntries(
     out: Record<string, unknown>,
-    allItems: unknown[],
+    allItems: readonly unknown[],
+    exportRecipes: ExportRecipes,
+    retainedRecipeOutputs: RecipeOutputs,
 ): number {
     let added = 0;
 
@@ -136,43 +153,45 @@ function synthesizeMissingComponentEntries(
             out[componentPath] = lean;
             added++;
 
-            if (!isBlueprint) {
-                const drops = Array.isArray(component.drops) ? component.drops : [];
-                const blueprintDropType = drops
-                    .map((drop) => (drop && typeof drop === "object" && !Array.isArray(drop)) ? safeString((drop as Record<string, unknown>).type) : null)
-                    .find((name) => !!name && /\bblueprint\b/i.test(name));
+            if (isBlueprint) continue; // This WFCD component already specifies the recipe's ID.
+            const blueprintPath = componentBlueprintCandidatePath(componentPath);
+            if (blueprintPath in out) continue;
 
-                if (blueprintDropType) {
-                    const blueprintPath = inferSyntheticBlueprintPath(componentPath);
-                    if (!(blueprintPath in out)) {
-                        out[blueprintPath] = {
-                            name: blueprintDropType,
-                            path: blueprintPath,
-                            categories: ["blueprint"],
-                            parent: "/Lotus/Types/Game/RecipeItem",
-                            storeItemType: buildSyntheticStoreItemType(blueprintPath),
-                            ...(parentCategory ? { category: parentCategory } : {}),
-                            data: {
-                                ProductCategory: "Recipes",
-                                resultItemType: componentPath,
-                                type: parentCategory ?? null,
-                            },
-                        };
-                        added++;
-                    }
-                }
-            }
+            // An ingredient's drop can name the enclosing recipe. Only an exact
+            // recipe path and result link can justify a separate blueprint ID.
+            const resultType = Object.hasOwn(exportRecipes, blueprintPath)
+                ? exportRecipes[blueprintPath]?.resultType
+                : retainedRecipeOutputs[blueprintPath];
+            if (resultType !== componentPath) continue;
+
+            const blueprintName = findBlueprintDropName(component.drops);
+            if (!blueprintName) continue;
+            out[blueprintPath] = {
+                name: blueprintName,
+                path: blueprintPath,
+                categories: ["blueprint"],
+                parent: "/Lotus/Types/Game/RecipeItem",
+                storeItemType: buildSyntheticStoreItemType(blueprintPath),
+                ...(parentCategory ? { category: parentCategory } : {}),
+                data: {
+                    ProductCategory: "Recipes",
+                    resultItemType: componentPath,
+                    type: parentCategory ?? null,
+                },
+            };
+            added++;
         }
     }
 
     return added;
 }
 
-async function main(): Promise<void> {
-    console.log("Reading", INPUT);
-    const raw: Record<string, unknown> = JSON.parse(await readFile(INPUT, "utf-8"));
-    const allItems: unknown[] = JSON.parse(await readFile(ALL_INPUT, "utf-8"));
-
+export function buildLeanItems(
+    raw: Readonly<Record<string, unknown>>,
+    allItems: readonly unknown[],
+    exportRecipes: ExportRecipes,
+    retainedRecipeOutputs: RecipeOutputs,
+): { items: Record<string, unknown>; syntheticCount: number } {
     const out: Record<string, unknown> = {};
 
     for (const [lotusPath, entry] of Object.entries(raw)) {
@@ -198,15 +217,30 @@ async function main(): Promise<void> {
         out[lotusPath] = lean;
     }
 
-    const syntheticCount = synthesizeMissingComponentEntries(out, allItems);
+    const syntheticCount = synthesizeMissingComponentEntries(out, allItems, exportRecipes, retainedRecipeOutputs);
+    return { items: out, syntheticCount };
+}
 
-    const json = JSON.stringify(out, null, 2);
+async function main(): Promise<void> {
+    console.log("Reading", INPUT);
+    const rawText = await readFile(INPUT, "utf-8");
+    const inKB = Math.round(Buffer.byteLength(rawText) / 1024);
+    const raw: Record<string, unknown> = JSON.parse(rawText);
+    const allItems: unknown[] = JSON.parse(await readFile(ALL_INPUT, "utf-8"));
+    const exportRecipes: ExportRecipes = JSON.parse(await readFile(EXPORT_RECIPES, "utf-8"));
+    // The checked-in DE export history retains exact recipe links for releases
+    // not represented in the curated Public Export Plus snapshot.
+    const { recipeOutputs }: { recipeOutputs: RecipeOutputs } = JSON.parse(await readFile(PUBLIC_EXPORT_LEDGER, "utf-8"));
+    const { items, syntheticCount } = buildLeanItems(raw, allItems, exportRecipes, recipeOutputs);
+
+    const json = JSON.stringify(items, null, 2);
     await writeFileAtomically(OUTPUT, json);
 
-    const inKB  = Math.round((await readFile(INPUT)).length / 1024);
     const outKB = Math.round(Buffer.byteLength(json) / 1024);
-    console.log(`Done: ${Object.keys(out).length} entries (${syntheticCount} synthesized), ${inKB} KB → ${outKB} KB`);
+    console.log(`Done: ${Object.keys(items).length} entries (${syntheticCount} synthesized), ${inKB} KB → ${outKB} KB`);
     console.log("Written to", OUTPUT);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    main().catch((e) => { console.error(e); process.exit(1); });
+}

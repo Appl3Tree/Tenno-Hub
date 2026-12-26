@@ -1,418 +1,538 @@
-import salvageRegionalLocations from "../../domain/items/salvageRegionalLocations.v1.json";
-import { VoidSurplusRewards } from "./VoidSurplusRewards";
+import { lazy, memo, Suspense, useEffect, useMemo, useState, type MouseEventHandler, type PointerEventHandler, type ReactNode } from "react";
 import { VOID_SURPLUS_SOURCE } from "../../domain/items/voidSurplus";
-import { groupAcquisitionRoutes, groupRewardQuantityRoutes, isRewardQuantityGroup } from "./groupAcquisitionRoutes";
-import { useMemo, useState } from "react";
-import { InfoHint } from "../../ui/components/InfoHint";
-import { CatalogThumb } from "../media/CatalogThumb";
-import type { RelicRefinementTier } from "../../domain/catalog/catalogMedia";
-
-import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
+import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
+import { useIsMobileViewport } from "../../lib/useIsMobileViewport";
+import { useAcquisitionPlayerProgress } from "./useAcquisitionPlayerProgress";
 import {
+    ACQUISITION_METHOD_NAMES,
     acquisitionRouteGroup,
-    describeAcquisitionChance,
-    describeAcquisitionContext,
-    describeAcquisitionCurrency,
+    compareRecommendedAcquisitionRoutes,
+    describeAcquisitionAction,
+    describeAcquisitionCost,
+    describeAcquisitionDirection,
+    describeAcquisitionGate,
     describeAcquisitionPrerequisite,
     describeAcquisitionRouteTitle,
     describeAcquisitionSource,
-    describeItemBalanceRequirement,
+    evaluateRoutePlayerAccess,
+    getAcquisitionSortRate,
+    isAcquisitionPurchase,
     isItemBalancePrerequisite,
     selectPlayerFacingEvidenceLinks,
+    type AcquisitionAction,
+    type AcquisitionDirection,
+    type AcquisitionMethodFilter,
     type AcquisitionRouteGroup,
+    type AcquisitionSortMode,
+    type RoutePlayerAccess,
+    type RoutePlayerProgress,
 } from "./acquisitionPresentation";
-import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
 
-function toRefinementTier(raw: AcquisitionRoute["context"]["refinement"]): RelicRefinementTier | null {
-    if (raw === "intact") return "Intact";
-    if (raw === "exceptional") return "Exceptional";
-    if (raw === "flawless") return "Flawless";
-    if (raw === "radiant") return "Radiant";
-    return null;
-}
+const LazyVoidSurplusRewards = lazy(() =>
+    import("./VoidSurplusRewards").then((m) => ({ default: m.VoidSurplusRewards })),
+);
+type SalvageRegionalRow = { sourceId: string; context: { locationLabel: string }; prerequisites: readonly { id: string }[] };
+let cachedSalvageLocations: readonly SalvageRegionalRow[] | null = null;
 
-const methodNames: Record<AcquisitionRoute["sourceKind"], string> = {
-    mission: "Missions", enemy: "Enemies and containers", relic: "Relics", vendor: "Vendors", quest: "Quests", clan: "Clan research",
-    market: "Market", invasion: "Invasions", alert: "Alerts", circuit: "Circuit", nightwave: "Nightwave",
-    event: "Events", crafting: "Crafting", other: "Other", unknown: "Other method",
+
+const GROUP_HEADINGS: Record<AcquisitionRouteGroup, string> = {
+    current: "Current methods", owned: "Relic openings", limited: "Time-limited or rotating methods",
+    platform: "Platform-specific methods", unverified: "Needs review", historical: "Unavailable methods",
 };
-type MethodFilter = "all" | AcquisitionRoute["sourceKind"];
-type RouteSort = "source" | "chance";
-const headings = { current: "Current methods", owned: "Owned relic openings", limited: "Time-limited or rotating methods",
-    unverified: "Needs review", historical: "Unavailable methods", platform: "Platform-specific methods" };
-function itemName(id: string | null): string {
-    const currency = describeAcquisitionCurrency(id);
-    if (currency) return currency;
-    if (!id) return "Unspecified item";
-    return FULL_CATALOG.recordsById[id as CatalogId]?.displayName ?? id;
+const GROUP_ORDER: readonly AcquisitionRouteGroup[] = ["current", "owned", "limited", "platform", "unverified", "historical"];
+const INITIAL_ROUTE_LIMIT = 12;
+const MOBILE_INITIAL_ROUTE_LIMIT = 4;
+const ROW_TRIGGER = "flex min-h-11 w-full cursor-pointer touch-manipulation list-none items-center gap-2 px-3 py-1.5 text-xs hover:bg-[color:var(--wf-hover)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-[32px] [&::-webkit-details-marker]:hidden";
+const TEXT_BUTTON = "inline-flex min-h-11 touch-manipulation items-center px-2 font-semibold text-[color:var(--wf-accent-text)] underline underline-offset-2 sm:min-h-[32px]";
+
+
+export type RelicMissionStatus = "available" | "unavailable" | "unknown";
+
+type AcquisitionRouteListProps = {
+    routes: readonly AcquisitionRoute[];
+    query?: string;
+    methodFilter?: AcquisitionMethodFilter;
+    sortMode?: AcquisitionSortMode;
+    relicMissionStatus?: RelicMissionStatus;
+    onResetFilters?: MouseEventHandler<HTMLButtonElement>;
+    onResetFiltersPointerDown?: PointerEventHandler<HTMLButtonElement>;
+    showAll?: boolean;
+    onShowAllChange?: (expanded: boolean) => void;
+    leadRouteId?: string;
+    blueprintRouteIds?: ReadonlySet<string>;
+    playerProgress?: RoutePlayerProgress;
+    toolbar?: { totalRoutes: number; toggle: ReactNode; controls?: ReactNode };
+    children?: ReactNode;
+};
+
+/** Display controlled search results; the dossier owns the only filter/sort toolbar. */
+type PreparedRoute = {
+    route: AcquisitionRoute;
+    source: string;
+    direction?: AcquisitionDirection;
+    action?: AcquisitionAction;
+    searchText?: string;
+    purchaseCondition?: string;
+    rate: number;
+    group: AcquisitionRouteGroup;
+    isBlueprint: boolean;
+    blueprintMeta?: string;
+};
+
+type GroupedRoutes = {
+    lead: PreparedRoute | undefined;
+    direct: Record<AcquisitionRouteGroup, readonly PreparedRoute[]>;
+    blueprint: readonly PreparedRoute[];
+    market: readonly PreparedRoute[];
+    total: number;
+};
+
+type SectionPreview = {
+    key: AcquisitionRouteGroup | "blueprint" | "market";
+    title: string;
+    group?: AcquisitionRouteGroup;
+    totalCount: number;
+    rows: readonly PreparedRoute[];
+};
+
+// All display labels in a prepared row belong to the same loaded snapshot.
+const ROUTE_COLLATOR = new Intl.Collator(undefined);
+const preparedDefaultRoutesCache = new WeakMap<
+    readonly AcquisitionRoute[],
+    { blueprintRouteIds: ReadonlySet<string> | undefined; prepared: PreparedRoute[] }
+>();
+const orderedDefaultRoutesCache = new WeakMap<
+    readonly AcquisitionRoute[],
+    { blueprintRouteIds: ReadonlySet<string> | undefined; leadRouteId: string | undefined; grouped: GroupedRoutes }
+>();
+
+function getRouteDirection(item: PreparedRoute) {
+    return item.direction ??= describeAcquisitionDirection(item.route, item.source);
+}
+
+function getRouteAction(item: PreparedRoute): AcquisitionAction {
+    return item.action ??= describeAcquisitionAction(item.route, getRouteDirection(item));
+}
+
+function matchesRouteQuery(item: PreparedRoute, needle: string): boolean {
+    const { route, source, blueprintMeta } = item;
+    if (item.searchText === undefined) {
+        const { action, destination } = getRouteDirection(item);
+        let text = `${action} ${destination} ${source} ${ACQUISITION_METHOD_NAMES[route.sourceKind]} ${route.rewardAlias.value} ${blueprintMeta ?? ""}`;
+        for (const gate of route.prerequisites) text += ` ${describeAcquisitionGate(gate)}`;
+        item.searchText = `${text} ${route.chance.kind === "conditional" ? route.chance.condition : ""}`.toLowerCase();
+    }
+    return item.searchText.includes(needle) || (isAcquisitionPurchase(route)
+        && (item.purchaseCondition ??= getRouteAction(item).condition.toLowerCase()).includes(needle));
+}
+
+export function AcquisitionRouteList(props: AcquisitionRouteListProps) {
+    if (props.playerProgress) {
+        return <AcquisitionRouteListInner {...props} progress={props.playerProgress} />;
+    }
+    return <AcquisitionRouteListWithStore {...props} />;
+}
+
+function AcquisitionRouteListWithStore(props: AcquisitionRouteListProps) {
+    const progress = useAcquisitionPlayerProgress();
+    return <AcquisitionRouteListInner {...props} progress={progress} />;
+}
+
+function AcquisitionRouteListInner({ routes, query = "", methodFilter = "all", sortMode = "recommended", relicMissionStatus,
+    onResetFilters, onResetFiltersPointerDown, showAll, onShowAllChange, leadRouteId, blueprintRouteIds, progress, toolbar, children }: AcquisitionRouteListProps & { progress: RoutePlayerProgress }) {
+    const [uncontrolledShowAll, setUncontrolledShowAll] = useState(false);
+    const isMobileViewport = useIsMobileViewport();
+    const previewLimit = isMobileViewport ? MOBILE_INITIAL_ROUTE_LIMIT : INITIAL_ROUTE_LIMIT;
+    const expanded = showAll ?? uncontrolledShowAll;
+    const toggleShowAll = () => {
+        const next = !expanded;
+        if (onShowAllChange) onShowAllChange(next);
+        else setUncontrolledShowAll(next);
+    };
+    const prepared = useMemo<PreparedRoute[]>(() => {
+        const canCache = !relicMissionStatus;
+        if (canCache) {
+            const cached = preparedDefaultRoutesCache.get(routes);
+            if (cached && cached.blueprintRouteIds === blueprintRouteIds) return cached.prepared;
+        }
+        const built = routes.map(route => {
+            const isBlueprint = Boolean(blueprintRouteIds?.has(route.id));
+            const blueprintMeta = isBlueprint ? describeAcquisitionPrerequisite(route.rewardItemId) : undefined;
+            const source = describeAcquisitionRouteTitle(route);
+            const group: AcquisitionRouteGroup = route.sourceKind === "mission" && relicMissionStatus && relicMissionStatus !== "available"
+                ? relicMissionStatus === "unavailable" ? "historical" : "unverified"
+                : acquisitionRouteGroup(route);
+            return { route, source, rate: getAcquisitionSortRate(route), group, isBlueprint, blueprintMeta };
+        });
+        if (canCache) preparedDefaultRoutesCache.set(routes, { blueprintRouteIds, prepared: built });
+        return built;
+    }, [routes, blueprintRouteIds, relicMissionStatus]);
+    const ordered = useMemo<GroupedRoutes>(() => {
+        const canCache = sortMode === "recommended" && !relicMissionStatus;
+        if (canCache) {
+            const cached = orderedDefaultRoutesCache.get(routes);
+            if (cached && cached.blueprintRouteIds === blueprintRouteIds && cached.leadRouteId === leadRouteId) return cached.grouped;
+        }
+        const sorted = [...prepared].sort((a, b) => (sortMode === "recommended" ? compareRecommendedAcquisitionRoutes(a.route, b.route, a.rate, b.rate)
+            : sortMode === "chance_desc" ? b.rate - a.rate : 0)
+            || ROUTE_COLLATOR.compare(a.source, b.source) || ROUTE_COLLATOR.compare(a.route.id, b.route.id));
+        const direct: Record<AcquisitionRouteGroup, PreparedRoute[]> = {
+            current: [], owned: [], limited: [], platform: [], unverified: [], historical: [],
+        };
+        const blueprint: PreparedRoute[] = [];
+        const market: PreparedRoute[] = [];
+        let lead: PreparedRoute | undefined;
+        for (const item of sorted) {
+            if (sortMode === "recommended" && item.route.id === leadRouteId) lead = item;
+            else if (item.isBlueprint) blueprint.push(item);
+            else if (item.route.sourceKind === "market") market.push(item);
+            else direct[item.group].push(item);
+        }
+        const grouped: GroupedRoutes = { lead, direct, blueprint, market, total: sorted.length };
+        if (canCache) orderedDefaultRoutesCache.set(routes, { blueprintRouteIds, leadRouteId, grouped });
+        return grouped;
+    }, [prepared, routes, sortMode, leadRouteId, blueprintRouteIds, relicMissionStatus]);
+    const filtered = useMemo<GroupedRoutes>(() => {
+        const needle = query.trim().toLowerCase();
+        if (!needle && methodFilter === "all") return ordered;
+        const matches = (item: PreparedRoute) =>
+            (methodFilter === "all" || item.route.sourceKind === methodFilter)
+            && (!needle || matchesRouteQuery(item, needle));
+        const filterList = (items: readonly PreparedRoute[]) => {
+            if (!items.length) return items;
+            const next: PreparedRoute[] = [];
+            for (const item of items) if (matches(item)) next.push(item);
+            return next;
+        };
+        const lead = ordered.lead && matches(ordered.lead) ? ordered.lead : undefined;
+        const direct: Record<AcquisitionRouteGroup, readonly PreparedRoute[]> = {
+            current: filterList(ordered.direct.current),
+            owned: filterList(ordered.direct.owned),
+            limited: filterList(ordered.direct.limited),
+            platform: filterList(ordered.direct.platform),
+            unverified: filterList(ordered.direct.unverified),
+            historical: filterList(ordered.direct.historical),
+        };
+        const blueprint = filterList(ordered.blueprint);
+        const market = filterList(ordered.market);
+        let total = Number(Boolean(lead)) + blueprint.length + market.length;
+        for (const group of GROUP_ORDER) total += direct[group].length;
+        return { lead, direct, blueprint, market, total };
+    }, [ordered, query, methodFilter]);
+    const { lead, total } = filtered;
+    const windowLimit = typeof window === "undefined" ? Infinity : previewLimit;
+    const canExpand = total - Number(Boolean(lead)) > windowLimit;
+    const defaultPreviews = useMemo(() => buildSectionPreviews(ordered, windowLimit,
+        sortMode === "recommended" ? ordered.lead?.route.sourceId ?? "" : undefined), [ordered, windowLimit, sortMode]);
+    const activePreviews = useMemo(() => {
+        if (total === 0) return [];
+        if (filtered === ordered && !(expanded && canExpand)) return defaultPreviews;
+        return buildSectionPreviews(filtered, canExpand && !expanded ? windowLimit : Infinity,
+            sortMode === "recommended" ? lead?.route.sourceId ?? "" : undefined);
+    }, [filtered, ordered, defaultPreviews, total, canExpand, expanded, windowLimit, sortMode, lead]);
+    // Reuse the bounded preview across queries so clearing a filter doesn't mount rows again.
+    const keepPreview = typeof document !== "undefined";
+    const retainedLead = keepPreview ? ordered.lead : lead;
+    const retainExpandButton = keepPreview && ordered.total - Number(Boolean(ordered.lead)) > windowLimit;
+
+    return <div className="min-w-0">
+        {retainedLead && <RouteRow key={retainedLead.route.id} item={retainedLead} progress={progress} group="current" lead hidden={!lead} />}
+        {toolbar && <div className="border-b border-[color:var(--wf-border-subtle)] text-xs">
+            <div className="flex min-h-11 items-center justify-between gap-2 px-3 text-[color:var(--wf-text-muted)] sm:min-h-[32px]">
+                <span className="tabular-nums" aria-live="polite">
+                    {total === toolbar.totalRoutes ? `${total.toLocaleString()} ${total === 1 ? "route" : "routes"}`
+                        : `${total.toLocaleString()} of ${toolbar.totalRoutes.toLocaleString()} routes`}
+                </span>
+                {toolbar.toggle}
+            </div>
+            {toolbar.controls}
+        </div>}
+        {children}
+        <RoutePreviewSections previews={activePreviews} retained={keepPreview ? defaultPreviews : activePreviews} progress={progress} />
+        {((keepPreview && onResetFilters) || total === 0) && <div hidden={total !== 0}
+            className="flex flex-wrap items-center gap-x-2 border-t border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-xs text-[color:var(--wf-text-muted)]" role="status">
+            <p>No routes match the active filters</p>
+            {onResetFilters && <button type="button" className={TEXT_BUTTON} onPointerDown={onResetFiltersPointerDown} onClick={onResetFilters}>Clear filters</button>}
+        </div>}
+        {(canExpand || retainExpandButton) && (
+            <button type="button" hidden={!canExpand} aria-expanded={expanded} onClick={toggleShowAll} className={TEXT_BUTTON}>
+                {expanded ? "Show fewer methods" : `Show all ${total.toLocaleString()} methods`}
+            </button>
+        )}
+    </div>;
+}
+
+const RoutePreviewSections = memo(function RoutePreviewSections({ previews, retained, progress }: {
+    previews: readonly SectionPreview[]; retained: readonly SectionPreview[]; progress: RoutePlayerProgress;
+}) {
+    return <>{retained.map(section => <RoutePreviewSection key={section.key} section={section} progress={progress}
+        visible={previews === retained ? section : previews.find(preview => preview.key === section.key)} />)}</>;
+});
+
+const RoutePreviewSection = memo(function RoutePreviewSection({ section, visible, progress }: {
+    section: SectionPreview; visible: SectionPreview | undefined; progress: RoutePlayerProgress;
+}) {
+    const { title, group, totalCount } = visible ?? section;
+    const visibleRows = visible?.rows ?? section.rows;
+    const visibleCount = visibleRows.length;
+    // Hiding an entire section and clearing the query reuse the same row elements.
+    const rows = useMemo(() => {
+        const items = visibleRows === section.rows ? visibleRows :
+            [...visibleRows, ...section.rows.filter(item => !visibleRows.includes(item))];
+        return items.map((item, index) => <RouteRow key={item.route.id} item={item} progress={progress} group={group}
+            hidden={index >= visibleCount} divider={index < visibleCount - 1} />);
+    }, [visibleRows, section.rows, visibleCount, group, progress]);
+    return <section className="min-w-0 [contain:layout_style]" hidden={!visible}>
+        <h4 className="border-y border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-text-muted)]">
+            {title} · {totalCount.toLocaleString()}
+            {visibleCount < totalCount && <span className="ml-1.5 font-normal"> (showing {visibleCount})</span>}
+        </h4>
+        {rows}
+    </section>;
+});
+
+function routePreview(items: readonly PreparedRoute[], limit: number, leadSource?: string): readonly PreparedRoute[] {
+    if (items.length <= limit) return items;
+    if (!limit || leadSource === undefined) return items.slice(0, limit);
+
+    // Show distinct sources first so rotating drops or bounty stages don't crowd out other destinations.
+    const seen = new Set([leadSource]);
+    const visible: PreparedRoute[] = [];
+    const repeats: PreparedRoute[] = [];
+    for (const item of items) {
+        if (seen.has(item.route.sourceId)) {
+            if (repeats.length < limit) repeats.push(item);
+        } else {
+            seen.add(item.route.sourceId);
+            visible.push(item);
+            if (visible.length === limit) return visible;
+        }
+    }
+    visible.push(...repeats.slice(0, limit - visible.length));
+    return visible;
+}
+
+function buildSectionPreviews(grouped: GroupedRoutes, limit: number, leadSource?: string): SectionPreview[] {
+    const sections: { key: SectionPreview["key"]; title: string; items: readonly PreparedRoute[]; group?: AcquisitionRouteGroup }[] = [
+        ...GROUP_ORDER.map(group => ({ key: group, group, title: GROUP_HEADINGS[group], items: grouped.direct[group] })),
+        { key: "blueprint", title: "Crafted in Foundry — Blueprint acquisition:", items: grouped.blueprint },
+        { key: "market", title: grouped.market.length && grouped.market.every(item => item.route.costs.some(cost => cost.currencyId === "currency:platinum"))
+            ? "Market / Platinum purchase" : "Market purchases", items: grouped.market },
+    ];
+    let remaining = limit;
+    const previews: SectionPreview[] = [];
+    for (const { key, title, items, group } of sections) {
+        if (!items.length) continue;
+        const rows = routePreview(items, remaining, group === "current" ? leadSource : undefined);
+        remaining -= rows.length;
+        previews.push({ key, title, group, totalCount: items.length, rows });
+    }
+    return previews;
 }
 
 
+const makeMethodIcon = (path: string) => <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2"
+    className="size-4 shrink-0 text-[color:var(--wf-text-muted)]"><path d={path} strokeLinejoin="round" /></svg>;
+const ICON_ENEMY = makeMethodIcon("M8 2v3m0 6v3M2 8h3m6 0h3M8 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z");
+const ICON_RELIC = makeMethodIcon("m8 2 5 3v6l-5 3-5-3V5l5-3Zm0 0v12M3 5l10 6m0-6L3 11");
+const ICON_SHOP = makeMethodIcon("M3 6h10l-1 8H4L3 6Zm3 0V4a2 2 0 1 1 4 0v2");
+const ICON_MISSION = makeMethodIcon("M8 14s4-4.1 4-7a4 4 0 1 0-8 0c0 2.9 4 7 4 7Zm0-8v2");
+const ICON_OTHER = makeMethodIcon("M4 2h6l2 2v10H4V2Zm2.5 5h3m-3 3h3");
+const CHEVRON_EL = <span aria-hidden="true" className="mr-0.5 size-1.5 shrink-0 -rotate-45 border-r border-b border-[color:var(--wf-text-muted)] group-open:rotate-45" />;
 
-const DEFAULT_GROUPED_LIMIT = 12;
+function methodIconEl(kind: AcquisitionRoute["sourceKind"]) {
+    return kind === "enemy" ? ICON_ENEMY
+        : kind === "relic" ? ICON_RELIC
+        : kind === "vendor" || kind === "market" || kind === "clan" ? ICON_SHOP
+        : kind === "mission" ? ICON_MISSION
+        : ICON_OTHER;
+}
+
+function MethodIcon({ kind }: { kind: AcquisitionRoute["sourceKind"] }) {
+    return methodIconEl(kind);
+}
+
+function Chevron() {
+    return CHEVRON_EL;
+}
+
+function ActionLabel({ action, meta, lead }: { action: AcquisitionAction; meta?: string; lead?: boolean }) {
+    return <span className="min-w-0 flex-1 leading-tight">
+        {lead && <span className="block text-[11px] font-medium text-[color:var(--wf-accent-text)]">Lead route</span>}
+        <span className="block break-words font-semibold text-[color:var(--wf-text-strong)]">{action.action}</span>
+        {action.destination && <span className="block break-words text-[11px] text-[color:var(--wf-text-muted)]">{action.destination}</span>}
+        {meta && <span className="block text-[11px] text-[color:var(--wf-text-muted)] [overflow-wrap:anywhere]">{meta}</span>}
+    </span>;
+}
+
+function RouteMetric({ condition }: { condition: string }) {
+    return <span className="max-w-[42%] shrink-0 break-words text-right font-semibold leading-tight tabular-nums text-[color:var(--wf-text-strong)]">{condition}</span>;
+}
+
+const RouteRow = memo(function RouteRow({ item, progress, group, lead = false, hidden = false, divider = false }: {
+    item: PreparedRoute; progress: RoutePlayerProgress; group?: AcquisitionRouteGroup; lead?: boolean; hidden?: boolean; divider?: boolean;
+}) {
+    // Keep evidence in static audits without mounting closed details in the browser.
+    const [opened, setOpened] = useState(typeof window === "undefined");
+    // The summary and evidence are unchanged when a query simply hides this row.
+    const contents = useMemo(() => {
+        const { route, blueprintMeta } = item;
+        const action = getRouteAction(item);
+        const access = opened || progress.hasAccountData || progress.inventoryCounts ? evaluateRoutePlayerAccess(route, progress) : undefined;
+        const gate = lead ? route.prerequisites[0] : undefined;
+        const requirement = access?.status === "locked" ? `Locked · ${access.missingLabels[0]}`
+            : gate ? `Requires ${describeAcquisitionGate(gate)}` : undefined;
+        const meta = blueprintMeta && requirement ? `${blueprintMeta} · ${requirement}` : blueprintMeta ?? requirement;
+        return <>
+            <summary className={lead ? `${ROW_TRIGGER} py-2.5` : ROW_TRIGGER} onClick={opened ? undefined : () => setOpened(true)}>
+                {methodIconEl(route.sourceKind)}
+                <ActionLabel action={action} meta={meta} lead={lead} />
+                <RouteMetric condition={action.condition} />
+                {CHEVRON_EL}
+            </summary>
+            {opened && access && <RouteDetails route={route} action={action} access={access} group={group} />}
+        </>;
+    }, [item, progress, group, lead, opened]);
+    return <details
+        hidden={hidden}
+        open={hidden && opened ? false : undefined}
+        className={lead ? "group min-w-0 border border-[color:var(--wf-border-subtle)] [contain:layout_style]"
+            : divider ? "group min-w-0 border-b border-[color:var(--wf-border-subtle)] [contain:layout_style]" : "group min-w-0 [contain:layout_style]"}
+        onToggle={opened ? undefined : (event) => { if (event.currentTarget.open) setOpened(true); }}
+    >{contents}</details>;
+});
+
+export function AcquisitionPurchaseCard({ route, playerProgress }: { route: AcquisitionRoute; playerProgress?: RoutePlayerProgress }) {
+    const [opened, setOpened] = useState(typeof window === "undefined");
+    const action = useMemo(() => describeAcquisitionAction(route), [route]);
+    const progress = useAcquisitionPlayerProgress(playerProgress);
+    const gate = route.prerequisites[0];
+    const requirement = gate && (isItemBalancePrerequisite(gate) ? describeAcquisitionGate(gate) : `Requires ${describeAcquisitionGate(gate)}`);
+    const otherGates = route.prerequisites.length - 1;
+    const meta = requirement && otherGates > 0 ? `${requirement} + ${otherGates} more` : requirement;
+    return <section aria-label="Purchase route" className="min-w-0 border border-[color:var(--wf-border-subtle)]">
+        <div className="flex items-center gap-2 px-3 py-2.5 text-xs">
+            <MethodIcon kind={route.sourceKind} />
+            <ActionLabel action={action} meta={meta} />
+            <RouteMetric condition={action.condition} />
+        </div>
+        <details
+            className="group border-t border-[color:var(--wf-border-subtle)]"
+            onToggle={(event) => { if (event.currentTarget.open && !opened) setOpened(true); }}
+        >
+            <summary
+                className={`${ROW_TRIGGER} justify-between font-medium text-[color:var(--wf-accent-text)]`}
+                onClick={() => { if (!opened) setOpened(true); }}
+            >
+                Details &amp; sources <Chevron />
+            </summary>
+            {opened && <RouteDetails route={route} action={action} access={evaluateRoutePlayerAccess(route, progress)} />}
+        </details>
+    </section>;
+}
 
 const REPEATABILITY_LABELS: Record<NonNullable<AcquisitionRoute["repeatability"]>, string> = {
-    repeatable: "Repeatable",
-    "one-time": "One-time reward",
-    weekly: "Weekly reset",
-    daily: "Daily reset",
-    "event-limited": "Event-limited",
-    unknown: "",
+    repeatable: "Repeatable", "one-time": "One-time reward", weekly: "Weekly reset", daily: "Daily reset", "event-limited": "Event-limited", unknown: "",
 };
 
 function formatFallbackDropTableLocator(route: AcquisitionRoute): string {
     const title = describeAcquisitionRouteTitle(route);
-    const parts = [title];
-    if (route.context.rotation) {
-        parts.push(route.context.rotation === "Weekly Warframe choice"
-            ? route.context.rotation
-            : `Rotation ${route.context.rotation}`);
-    } else if (route.context.bountyStage !== undefined) {
-        parts.push(`Stage ${route.context.bountyStage}`);
-    }
-    return parts.join(" › ");
-}
-
-function formatCompactChancePercent(chance: AcquisitionRoute["chance"]): string | null {
-    if (chance.kind === "known" && chance.semantics !== "guaranteed") {
-        return `${(chance.value * 100).toLocaleString(undefined, { maximumFractionDigits: 3 })}%`;
-    }
-    if (chance.kind === "conditional" && chance.value < 1) {
-        return `${(chance.value * 100).toLocaleString(undefined, { maximumFractionDigits: 3 })}%`;
-    }
-    return null;
-}
-
-/** Present exact normalized opportunities consistently after the caller loads them. */
-export function AcquisitionRouteList({ routes, relicMissionStatus }: {
-    routes: readonly AcquisitionRoute[];
-    relicMissionStatus?: "available" | "unavailable" | "unknown";
-}) {
-    const [query, setQuery] = useState("");
-    const [showAll, setShowAll] = useState(false);
-    const [method, setMethod] = useState<MethodFilter>("all");
-    const [sort, setSort] = useState<RouteSort>("chance");
-    const methods = useMemo(() => [...new Set(routes.map(r => r.sourceKind))]
-        .sort((a, b) => methodNames[a].localeCompare(methodNames[b])), [routes]);
-    const groups = useMemo(() => {
-        const needle = query.trim().toLowerCase();
-        const result: Record<AcquisitionRouteGroup, AcquisitionRoute[]> = {
-            current: [], owned: [], limited: [], unverified: [], historical: [], platform: [],
-        };
-        const chanceValue = (r: AcquisitionRoute) => (r.chance.kind === "known" || r.chance.kind === "conditional") ? r.chance.value : -1;
-        const titles = new Map(routes.map(r => [r.id, describeAcquisitionRouteTitle(r)]));
-        const ordered = [...routes].sort((a, b) => (sort === "chance" ? chanceValue(b) - chanceValue(a) : 0)
-            || titles.get(a.id)!.localeCompare(titles.get(b.id)!) || a.id.localeCompare(b.id));
-        for (const route of ordered) {
-            if (method !== "all" && route.sourceKind !== method) continue;
-            const labels = [describeAcquisitionRouteTitle(route), ...describeAcquisitionContext(route.context),
-                describeAcquisitionSource(route.sourceId), ...Object.values(route.context), route.sourceKind];
-            if (needle && !labels.join(" ").toLowerCase().includes(needle)) continue;
-            const group = route.sourceKind === "mission" && relicMissionStatus && relicMissionStatus !== "available"
-                ? relicMissionStatus === "unavailable" ? "historical" : "unverified"
-                : acquisitionRouteGroup(route);
-            result[group].push(route);
-        }
-        return result;
-    }, [routes, query, method, sort, relicMissionStatus]);
-    const grouped = useMemo(() => Object.fromEntries(
-        Object.entries(groups).map(([key, rows]) => [key, groupRewardQuantityRoutes(groupAcquisitionRoutes(rows))]),
-    ) as Record<keyof typeof headings, AcquisitionRoute[][]>, [groups]);
-
-    const totalGrouped = useMemo(
-        () => Object.values(grouped).reduce((sum, rows) => sum + rows.length, 0),
-        [grouped],
-    );
-    const activeAlternativeGroups = grouped.current.length + grouped.owned.length + grouped.limited.length;
-    const effectiveLimit = showAll
-        ? totalGrouped
-        : Math.max(DEFAULT_GROUPED_LIMIT, activeAlternativeGroups);
-    const hasHiddenGrouped = totalGrouped > effectiveLimit;
-    let remaining = effectiveLimit;
-
-    return <div className="min-w-0 space-y-3">
-        {(routes.length > 4 || methods.length > 1) && <div className="flex flex-wrap items-end gap-2 text-xs text-[color:var(--wf-text-muted)]">
-            {routes.length > 6 && <label className="block min-w-0 flex-1 sm:flex-initial">
-                Search methods
-                <input value={query} onChange={event => { setQuery(event.target.value); setShowAll(false); }}
-                    className="mt-1 block min-h-[40px] w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2.5 py-1 text-[color:var(--wf-text-strong)] sm:min-h-[32px] sm:w-52"
-                    placeholder="Location or condition" />
-            </label>}
-            {methods.length > 1 && <label className="block">Method
-                <select value={method} onChange={event => { setMethod(event.target.value as MethodFilter); setShowAll(false); }}
-                    className="mt-1 block min-h-[40px] rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1 text-[color:var(--wf-text-strong)] sm:min-h-[32px]">
-                    <option value="all">All methods</option>
-                    {methods.map(m => <option key={m} value={m}>{methodNames[m]}</option>)}
-                </select>
-            </label>}
-            {routes.length > 4 && <label className="block">Sort
-                <select value={sort} onChange={event => { setSort(event.target.value as RouteSort); setShowAll(false); }}
-                    className="mt-1 block min-h-[40px] rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1 text-[color:var(--wf-text-strong)] sm:min-h-[32px]">
-                    <option value="chance">Published chance</option>
-                    <option value="source">Source name</option>
-                </select>
-            </label>}
-        </div>}
-        {(Object.keys(headings) as Array<keyof typeof headings>).map(group => {
-            const rows = grouped[group];
-            if (!rows.length) return null;
-            const visible = rows.slice(0, Math.max(0, remaining));
-            remaining -= visible.length;
-            if (!visible.length) return null;
-            const hiddenInSection = rows.length - visible.length;
-            return <section key={group} className="min-w-0 space-y-2">
-                <h4 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
-                    {headings[group]} · {rows.length}
-                    {hiddenInSection > 0 ? (
-                        <span className="ml-1.5 text-xs font-normal text-[color:var(--wf-text-dim)]">
-                            (showing {visible.length})
-                        </span>
-                    ) : null}
-                </h4>
-                {group === "owned" && <p className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--wf-text-muted)]"><span>Owned relic openings</span><InfoHint label="Relic opening requirements">Equip the listed relic in a matching Void Fissure and collect Reactant.</InfoHint></p>}
-                {group === "historical" && <p className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--wf-text-muted)]"><span>Not currently farmable</span><InfoHint label="Vaulted source details">Owned vaulted relics can still be opened.</InfoHint></p>}
-                {group === "platform" && <p className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--wf-text-muted)]"><span>Platform-specific</span><InfoHint label="Platform details">TennoGen purchases depend on platform and license.</InfoHint></p>}
-                {group === "limited" && <p className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--wf-text-muted)]"><span>Event or rotation</span><InfoHint label="Rotation details">Availability changes with the active event or rotation.</InfoHint></p>}
-                {visible.map(entryRows => entryRows.length === 1 ? <RouteCard key={entryRows[0]!.id} route={entryRows[0]!} /> :
-                    isRewardQuantityGroup(entryRows) ? <QuantityTable key={entryRows[0]!.id} routes={entryRows} /> :
-                    <details key={entryRows[0]!.id} className="min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 text-xs text-[color:var(--wf-text-muted)]">
-                        <summary className="cursor-pointer break-words font-semibold text-[color:var(--wf-text-strong)]">
-                            {entryRows[0]!.context.locationLabel} · {entryRows.length} missions
-                        </summary>
-                        <div className="mt-1 min-w-0 break-words">{describeAcquisitionChance(entryRows[0]!.chance)} · {[...new Set(entryRows.map(row => row.context.gameMode).filter(Boolean))].join(", ")}</div>
-                        <div className="mt-2 space-y-2">{entryRows.map(route => <RouteCard key={route.id} route={route} />)}</div>
-                    </details>)}
-            </section>;
-        })}
-        {!Object.values(groups).some(rows => rows.length) && (
-            <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-3 text-xs text-[color:var(--wf-text-muted)]">
-                No matching methods.{" "}
-                {(query || method !== "all") && (
-                    <button
-                        type="button"
-                        className="font-medium text-[color:var(--wf-accent-text)] underline"
-                        onClick={() => { setQuery(""); setMethod("all"); setShowAll(false); }}
-                    >
-                        Reset filters
-                    </button>
-                )}
-            </div>
-        )}
-        {(hasHiddenGrouped || (showAll && totalGrouped > Math.max(DEFAULT_GROUPED_LIMIT, activeAlternativeGroups))) ? (
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <button
-                    type="button"
-                    aria-expanded={showAll}
-                    onClick={() => setShowAll((prev) => !prev)}
-                    className="inline-flex min-h-[40px] items-center rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-hover)] sm:min-h-[32px]"
-                >
-                    {showAll ? `Show fewer methods` : `Show all ${totalGrouped} methods`}
-                </button>
-                {hasHiddenGrouped && (
-                    <span className="text-[11px] text-[color:var(--wf-text-dim)]">
-                        {totalGrouped - effectiveLimit} additional grouped {totalGrouped - effectiveLimit === 1 ? "method" : "methods"} available
-                    </span>
-                )}
-            </div>
-        ) : null}
-    </div>;
-}
-
-function QuantityTable({ routes }: { routes: readonly AcquisitionRoute[] }) {
-    const first = routes[0]!;
-    const context = describeAcquisitionContext(first.context).filter(part => part !== describeAcquisitionRouteTitle(first)).join(" · ");
-    return <article className="min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 text-xs text-[color:var(--wf-text-muted)]">
-        <h5 className="min-w-0 break-words font-semibold text-[color:var(--wf-text-strong)]">{describeAcquisitionRouteTitle(first)}</h5>
-        {context && <p className="mt-1 min-w-0 break-words">{context}</p>}
-        <table className="mt-2 w-full max-w-sm text-left">
-            <caption className="sr-only">Reward quantities and chances</caption>
-            <thead><tr><th scope="col">Quantity</th><th scope="col">Chance</th></tr></thead>
-            <tbody>{routes.map(r => <tr key={r.id}>
-                <td>{r.quantityMin?.toLocaleString()}</td><td className="break-words">{describeAcquisitionChance(r.chance)}</td>
-            </tr>)}</tbody>
-        </table>
-        <details className="mt-2">
-            <summary className="cursor-pointer font-medium text-[color:var(--wf-text)]">Requirements and evidence</summary>
-            <div className="mt-2 space-y-2">{routes.map(r => <RouteCard key={r.id} route={r} />)}</div>
-        </details>
-    </article>;
+    const { rotation, bountyStage } = route.context;
+    if (rotation) return `${title} › ${rotation === "Weekly Warframe choice" ? rotation : `Rotation ${rotation}`}`;
+    return bountyStage === undefined ? title : `${title} › Stage ${bountyStage}`;
 }
 
 function SalvageRegionalLocations({ route }: { route: AcquisitionRoute }) {
-    if (route.rewardItemId !== "items:/Lotus/Types/Items/MiscItems/Salvage"
-        || !route.evidence.some(e => e.field === "Container Region Resource trigger and table selection")) return null;
-    const locations = salvageRegionalLocations.filter(row => row.context.locationLabel === route.context.locationLabel);
-    if (!locations.length) return null;
-    return <details className="mt-2">
-        <summary className="cursor-pointer font-medium text-[color:var(--wf-text)]">Regional mission locations · {locations.length}</summary>
-        <p className="mt-1">Containers may appear in these missions. Their presence is not guaranteed.</p>
-        <ul className="mt-1 list-disc space-y-0.5 pl-4">{locations.map(row => <li key={row.sourceId} className="min-w-0 break-words">
+    const isSalvage = route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Salvage"
+        && route.evidence.some(e => e.field === "Container Region Resource trigger and table selection");
+    const [rows, setRows] = useState<readonly SalvageRegionalRow[] | null>(cachedSalvageLocations);
+    useEffect(() => {
+        if (!isSalvage || rows) return;
+        let cancelled = false;
+        void import("../../domain/items/salvageRegionalLocations.v1.json").then((mod) => {
+            cachedSalvageLocations = mod.default as readonly SalvageRegionalRow[];
+            if (!cancelled) setRows(cachedSalvageLocations);
+        });
+        return () => { cancelled = true; };
+    }, [isSalvage, rows]);
+    if (!isSalvage || !rows) return null;
+    const locations = rows.filter(row => row.context.locationLabel === route.context.locationLabel);
+    if (locations.length === 0) return null;
+    return <details>
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-[color:var(--wf-accent-text)] underline sm:min-h-[32px]">
+            Regional mission locations · {locations.length}
+        </summary>
+        <p>Containers may appear in these missions. Their presence is not guaranteed.</p>
+        <ul className="mt-1 list-disc space-y-0.5 pl-4">{locations.map(row => <li key={row.sourceId} className="break-words">
             {describeAcquisitionSource(row.sourceId)}
             {row.prerequisites.length > 0 && " · " + row.prerequisites.map(p => describeAcquisitionPrerequisite(p.id)).join(", ")}
         </li>)}</ul>
     </details>;
 }
 
-function RouteCard({ route }: { route: AcquisitionRoute }) {
-    const label = describeAcquisitionRouteTitle(route);
-    const context = describeAcquisitionContext(route.context).filter(part => part !== label).join(" · ");
-    const routeRefinement = toRefinementTier(route.context.refinement);
+function RouteDetails({ route, action, access, group = acquisitionRouteGroup(route) }: {
+    route: AcquisitionRoute; action: AcquisitionAction; access: RoutePlayerAccess; group?: AcquisitionRouteGroup;
+}) {
+    const purchase = isAcquisitionPurchase(route);
+    const basis = purchase ? "per purchase" : "per completion";
+    const quantity = route.quantityMin === null ? null : `Quantity ${route.quantityMin.toLocaleString()}${
+        route.quantityMax !== null && route.quantityMax !== route.quantityMin ? `–${route.quantityMax.toLocaleString()}` : ""}`;
+    const repeatability = route.repeatability ? REPEATABILITY_LABELS[route.repeatability] : "";
     const evidenceLinks = selectPlayerFacingEvidenceLinks(route.evidence);
-    const compactChance = formatCompactChancePercent(route.chance);
-    const balancePrerequisites = route.prerequisites.filter((gate) => isItemBalancePrerequisite(gate));
-    const standardPrerequisites = route.prerequisites.filter((gate) => !isItemBalancePrerequisite(gate));
-    const consumedVerb = route.sourceKind === "vendor" || route.sourceKind === "market" || route.sourceKind === "clan"
-        ? "per purchase"
-        : "per completion";
-    const repeatabilityLabel = route.repeatability ? REPEATABILITY_LABELS[route.repeatability] : "";
-
-    const routeThumbProps =
-        route.sourceKind === "relic" && (route.context.baseRelicId || /\brelic\b/i.test(label))
-            ? { catalogId: route.context.baseRelicId ?? null, name: label, refinement: routeRefinement }
-            : route.sourceKind === "enemy"
-                ? { catalogId: route.context.enemyId ?? null, name: label, entityKind: "enemy" }
-                : route.sourceKind === "quest"
-                    ? { catalogId: null, name: label, entityKind: "quest" }
-                    : route.sourceKind === "vendor"
-                        ? { catalogId: null, name: label, entityKind: "syndicate" }
-                        : route.sourceKind === "market"
-                            ? {
-                                catalogId: route.costs[0]?.currencyId ?? (route.sourceId.includes("platinum") ? "currency:platinum" : "currency:credits"),
-                                name: itemName(route.costs[0]?.currencyId ?? (route.sourceId.includes("platinum") ? "currency:platinum" : "currency:credits")),
-                            }
-                            : null;
-
-    return <article className="min-w-0 space-y-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 text-xs text-[color:var(--wf-text-muted)]">
-        <div className="flex min-w-0 items-start gap-2 font-semibold text-[color:var(--wf-text-strong)]">
-            {routeThumbProps ? <CatalogThumb {...routeThumbProps} size="xs" eager /> : null}
-            <span className="min-w-0 flex-1 break-words">{label}</span>
-        </div>
-        {context && <div className="min-w-0 break-words">{context}</div>}
-        <div className="flex flex-wrap items-center gap-1.5">
-            <span className="max-w-full break-words rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
-                {describeAcquisitionChance(route.chance)}
-            </span>
-            {route.quantityMin !== null && (
-                <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
-                    Quantity {route.quantityMin.toLocaleString()}{route.quantityMax !== null && route.quantityMax !== route.quantityMin ? `–${route.quantityMax.toLocaleString()}` : ""}
-                </span>
-            )}
-            {repeatabilityLabel && (
-                <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text-muted)]">
-                    {repeatabilityLabel}
-                </span>
-            )}
-            {route.sourceKind === "relic" && (
-                <span className="inline-flex rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5">
-                    {route.refinementCostFromIntact != null ? `Radiant · ${route.refinementCostFromIntact.toLocaleString()} Traces` : "Relic opening"}
-                </span>
-            )}
-        </div>
+    const stage = purchase ? route.context.stageLabel : undefined;
+    const knownCondition = route.chance.kind === "conditional" && route.chance.trigger.kind === "known"
+        && !/^(?:the enemy drop-table roll occurs\.|source (?:mod )?drop roll)$/i.test(route.chance.condition)
+        ? route.chance.condition : null;
+    return <div className="min-w-0 space-y-1.5 border-t border-[color:var(--wf-border-subtle)] px-3 py-2 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">
+        {action.rateDetail && <p className="break-words tabular-nums text-[color:var(--wf-text)]">{action.rateDetail}</p>}
+        {knownCondition && <p className="break-words">{knownCondition}</p>}
+        {stage && <p className="break-words">{stage}</p>}
+        {(quantity || repeatability) && <p className="tabular-nums">{[quantity, repeatability].filter(Boolean).join(" · ")}</p>}
+        {group !== "current" && group !== "owned" && <p>{GROUP_HEADINGS[group]}</p>}
+        {route.tradeEligibility === "untradable" && <p>Untradeable.</p>}
+        {route.tradeEligibility === "part-or-bp-only" && <p>Only the blueprint or parts are tradeable.</p>}
+        {group === "owned" && <p>Open an owned relic in a matching Void Fissure and collect Reactant.</p>}
+        {route.refinementCostFromIntact != null && <p className="tabular-nums">{route.refinementCostFromIntact.toLocaleString()} Void Traces from Intact</p>}
+        {route.rewardDurationSeconds !== undefined && <p className="tabular-nums">Applied effect · {route.rewardDurationSeconds % 3600 === 0
+            ? `${(route.rewardDurationSeconds / 3600).toLocaleString()} hours` : `${route.rewardDurationSeconds.toLocaleString()} seconds`}</p>}
+        {route.inputs.map(input => <p key={input.itemId} className="break-words tabular-nums">
+            <span className="font-medium text-[color:var(--wf-text)]">Consumes </span>
+            {input.count.toLocaleString()} × {describeAcquisitionPrerequisite(input.itemId)} {basis}
+        </p>)}
+        {route.costs.map((cost, index) => cost.amount !== null && <p key={index} className="break-words tabular-nums">
+            <span className="font-medium text-[color:var(--wf-text)]">{purchase ? "Price: " : "Consumes "}</span>
+            {describeAcquisitionCost(cost.amount, cost.currencyId)} {basis}
+        </p>)}
+        {access.status !== "no-prerequisites" && <div className="border-t border-[color:var(--wf-border-subtle)] pt-1.5">
+            <p className="font-semibold text-[color:var(--wf-text-strong)]">
+                {access.status === "accessible" ? "Requirements met" : access.status === "locked" ? "Locked" : "Requirements unverified"}
+            </p>
+            <ul>{route.prerequisites.map((gate, index) => {
+                const balance = isItemBalancePrerequisite(gate);
+                return <li key={`${gate.id}-${index}`} className="break-words">
+                    {balance ? <span className="font-medium text-[color:var(--wf-text)]">Entry threshold: </span> : "Requires "}
+                    {describeAcquisitionGate(gate)}
+                </li>;
+            })}</ul>
+        </div>}
         <SalvageRegionalLocations route={route} />
-        {route.rewardDurationSeconds !== undefined && <div className="min-w-0 break-words">Applied effect · {route.rewardDurationSeconds % 3600 === 0
-            ? (route.rewardDurationSeconds / 3600).toLocaleString() + " hours"
-            : route.rewardDurationSeconds.toLocaleString() + " seconds"}</div>}
-
-        {balancePrerequisites.length > 0 && (
-            <div className="space-y-1 rounded-lg border border-[color:var(--wf-info)]/35 bg-[color:var(--wf-info-soft)] px-2.5 py-1.5 text-[color:var(--wf-text)]">
-                {balancePrerequisites.map((gate, index) => (
-                    <div key={`balance-${index}`} className="flex min-w-0 items-start gap-1.5">
-                        {gate.id.startsWith("items:") ? <CatalogThumb catalogId={gate.id} name={itemName(gate.id)} size="xs" eager /> : null}
-                        <span className="min-w-0 flex-1 break-words">
-                            <span className="font-semibold text-[color:var(--wf-info)]">Entry threshold: </span>
-                            {describeItemBalanceRequirement(gate)}
-                        </span>
-                    </div>
-                ))}
-            </div>
-        )}
-
-        {(route.inputs.length > 0 || route.costs.some((cost) => cost.amount !== null)) && (
-            <div className="space-y-1 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5 text-[color:var(--wf-text)]">
-                {route.inputs.map((input, index) => (
-                    <div key={`input-${index}`} className="flex min-w-0 items-start gap-1.5">
-                        <CatalogThumb catalogId={input.itemId} name={itemName(input.itemId)} size="xs" eager />
-                        <span className="min-w-0 flex-1 break-words">
-                            <span className="font-semibold text-[color:var(--wf-warning)]">Consumes </span>
-                            {input.count.toLocaleString()} × {itemName(input.itemId)} {consumedVerb}
-                        </span>
-                    </div>
-                ))}
-                {route.costs.map((cost, index) => cost.amount !== null ? (
-                    <div key={`cost-${index}`} className="flex min-w-0 items-start gap-1.5">
-                        {cost.currencyId ? <CatalogThumb catalogId={cost.currencyId} name={itemName(cost.currencyId)} size="xs" eager /> : null}
-                        <span className="min-w-0 flex-1 break-words">
-                            <span className="font-semibold text-[color:var(--wf-warning)]">Consumes </span>
-                            {cost.amount.toLocaleString()} {itemName(cost.currencyId)} {consumedVerb}
-                        </span>
-                    </div>
-                ) : null)}
-            </div>
-        )}
-
-        {standardPrerequisites.map((gate, index) => (
-            <div key={`prereq-${index}`} className="flex min-w-0 items-start gap-1.5">
-                {gate.id.startsWith("items:") ? <CatalogThumb catalogId={gate.id} name={itemName(gate.id)} size="xs" eager /> : null}
-                <span className="min-w-0 flex-1 break-words">
-                    Requires {gate.id.startsWith("items:") ? itemName(gate.id) : describeAcquisitionPrerequisite(gate.id)}
-                    {gate.minimum != null ? " · minimum " + gate.minimum.toLocaleString() : ""}
-                </span>
-            </div>
-        ))}
-
-        {route.sourceId === VOID_SURPLUS_SOURCE && <VoidSurplusRewards />}
-
-        {route.disagreements && route.disagreements.length > 0 && (
-            <details className="rounded-lg border border-[color:var(--wf-warning)]/35 bg-[color:var(--wf-warning-soft)] px-2.5 py-1.5 text-[11px] text-[color:var(--wf-text)]">
-                <summary className="cursor-pointer font-semibold text-[color:var(--wf-warning)]">
-                    Source note ({route.disagreements.length === 1 ? "competing rate recorded" : `${route.disagreements.length} source notes`})
-                </summary>
-                <ul className="mt-1.5 space-y-1.5">
-                    {route.disagreements.map((disagreement, index) => (
-                        <li key={`${disagreement.field}-${index}`} className="min-w-0 break-words space-y-0.5">
-                            <p className="font-medium text-[color:var(--wf-text-strong)]">
-                                {disagreement.competingSources.join(" & ")} list {disagreement.competingValue}; {disagreement.acceptedAuthority} lists {disagreement.acceptedValue}.
-                            </p>
-                            <p className="text-[color:var(--wf-text-muted)]">
-                                {disagreement.rationale} (Reviewed {disagreement.reviewedDate})
-                            </p>
-                        </li>
-                    ))}
-                </ul>
-            </details>
-        )}
-
-        {evidenceLinks.length > 0 && (
-            <div className="border-t border-[color:var(--wf-border-subtle)] pt-1.5">
-                <ul className="space-y-1 text-[11px]" aria-label="Evidence sources">
-                    {evidenceLinks.map((link, index) => {
-                        const effectiveLocator = link.locator
-                            ?? (link.authorityLabel === "DE drop table" ? formatFallbackDropTableLocator(route) : undefined);
-                        return (
-                            <li key={`${link.authorityLabel}-${link.url}-${index}`} className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                                {effectiveLocator ? (
-                                    <span className="min-w-0 break-words text-[color:var(--wf-text-muted)]">
-                                        {effectiveLocator}
-                                        {link.authorityLabel === "DE drop table" && compactChance ? ` · ${compactChance}` : ""}
-                                        {" · "}
-                                    </span>
-                                ) : null}
-                                <a
-                                    className="font-medium text-[color:var(--wf-accent-text)] underline hover:text-[color:var(--wf-text-strong)]"
-                                    href={link.url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    {link.authorityLabel}
-                                </a>
-                                {link.revision ? (
-                                    <span className="text-[color:var(--wf-text-dim)]">({link.revision})</span>
-                                ) : null}
-                            </li>
-                        );
-                    })}
-                </ul>
-            </div>
-        )}
-    </article>;
+        {route.sourceId === VOID_SURPLUS_SOURCE && <Suspense fallback={null}><LazyVoidSurplusRewards /></Suspense>}
+        {route.disagreements && route.disagreements.length > 0 && <div className="border-t border-[color:var(--wf-border-subtle)] pt-1.5">
+            <p className="font-semibold text-[color:var(--wf-text-strong)]">Source notes</p>
+            <ul className="space-y-1.5">{route.disagreements.map((note, index) => <li key={`${note.field}-${index}`} className="break-words">
+                <p className="text-[color:var(--wf-text)]">{note.competingSources.join(" & ")} list {note.competingValue}; {note.acceptedAuthority} lists {note.acceptedValue}.</p>
+                <p>{note.rationale} (Reviewed {note.reviewedDate})</p>
+            </li>)}</ul>
+        </div>}
+        {evidenceLinks.length > 0 && <ul className="border-t border-[color:var(--wf-border-subtle)]" aria-label="Evidence sources">
+            {evidenceLinks.map(link => {
+                const locator = link.locator ?? (link.authorityLabel === "DE drop table" ? formatFallbackDropTableLocator(route) : undefined);
+                return <li key={link.url} className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-[11px]">
+                    <a href={link.url} target="_blank" rel="noreferrer" className={`${TEXT_BUTTON} px-0`}>{link.authorityLabel}</a>
+                    {locator && <span className="break-words">· {locator}</span>}
+                    {link.revision && <span>({link.revision})</span>}
+                </li>;
+            })}
+        </ul>}
+    </div>;
 }

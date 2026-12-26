@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
-import type { OfficialRow } from "./officialDropTables";
+import { loadOnlineAcquisitionCorpus, type OnlineAcquisitionCorpus, type WikiLuaModuleObservation, type WikiPageObservation } from "./onlineAcquisitionCorpus";
+import { readPinnedRouteEvidence } from "./verifiedPrimaryPayoutRoutes";
 
 const wiki = (page: string, field: string): SourceEvidence => ({
     source: "warframe-wiki", dataset: `Warframe Wiki: ${page}`, sourceUrl: `https://wiki.warframe.com/w/${page}`,
@@ -54,7 +55,7 @@ type Spec = {
     extra?: Extra;
 };
 
-export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows: readonly OfficialRow[]): AcquisitionRoute[] {
+export function buildMilestone4AcquisitionRoutes(catalog: Catalog): AcquisitionRoute[] {
     const routes: AcquisitionRoute[] = [];
     const add = (spec: Spec) => {
         const route = make(catalog, item(spec.path), spec.sourceId, spec.sourceKind, spec.alias, spec.evidence, spec.extra);
@@ -82,23 +83,7 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
         });
     }
 
-    // 2. Railjack Proxima direct resource drops (6)
-    const railjackEvidence = [wiki("Empyrean", "Railjack Proxima mission, asteroid and enemy resource pickups")];
-    for (const name of ["Bracoid", "Copernics", "Fresnels", "Kesslers", "Pustrels", "Trachons"] as const) {
-        add({
-            path: `/Lotus/Types/Items/RailjackMiscItems/${name}RailjackItem`,
-            alias: name,
-            sourceId: "data:railjack/proxima",
-            sourceKind: "mission",
-            evidence: railjackEvidence,
-            extra: {
-                context: { locationLabel: "Railjack Proxima", stageLabel: "Mission, asteroid and enemy pickups" },
-                prerequisites: [{ kind: "other", id: PR.SYSTEM_RAILJACK_OWNED }],
-            },
-        });
-    }
-
-    // 3. Forma variants (Stance Forma & Umbra Forma)
+    // Forma variants (rotating Teshin offers use the exact Steel Path Honors table).
     add({
         path: "/Lotus/Types/Recipes/Components/FormaStanceBlueprint",
         alias: "Stance Forma Blueprint",
@@ -109,32 +94,6 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
             context: { vendorId: "data:vendor/steel-path/teshin", locationLabel: "Teshin, Relay", rotation: "Steel Path Honors" },
             costsDisposition: "known", costs: [{ currencyId: STEEL_ESSENCE_ID, amount: 10 }],
             prerequisites: [{ kind: "steel-path", id: PR.ACTIVITY_STEEL_PATH_HONORS }],
-            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-        },
-    });
-    add({
-        path: "/Lotus/Types/Recipes/Components/UmbraFormaBlueprint",
-        alias: "Umbra Forma Blueprint",
-        sourceId: "data:vendor/steel-path/teshin",
-        sourceKind: "vendor",
-        evidence: [wiki("Umbra_Forma", "Teshin Steel Path Honors 8-week rotating offering for 150 Steel Essence")],
-        extra: {
-            context: { vendorId: "data:vendor/steel-path/teshin", locationLabel: "Teshin, Relay", rotation: "Steel Path Honors",
-                availabilityWindow: "Once during the Umbra Forma week of the 8-week rotation" },
-            costsDisposition: "known", costs: [{ currencyId: STEEL_ESSENCE_ID, amount: 150 }],
-            prerequisites: [{ kind: "steel-path", id: PR.ACTIVITY_STEEL_PATH_HONORS }],
-            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-        },
-    });
-    add({
-        path: "/Lotus/Types/Recipes/Components/UmbraFormaBlueprint",
-        alias: "Umbra Forma Blueprint",
-        sourceId: "data:nightwave/rank-reward",
-        sourceKind: "nightwave",
-        evidence: [wiki("Nightwave", "Nightwave seasonal rank reward")],
-        extra: {
-            context: { locationLabel: "Nightwave", availabilityWindow: "Seasonal Nightwave rank milestone" },
-            prerequisites: [{ kind: "other", id: PR.ACTIVITY_NIGHTWAVE }],
             quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
         },
     });
@@ -237,30 +196,6 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
         });
     }
     add({
-        path: "/Lotus/Types/Recipes/Weapons/UmbraKatanaBlueprint",
-        alias: "Skiajati Blueprint",
-        sourceId: "data:quest/the-sacrifice",
-        sourceKind: "quest",
-        evidence: [wiki("Skiajati", "The Sacrifice quest completion reward")],
-        extra: {
-            context: { locationLabel: "The Sacrifice", availabilityWindow: "One-time quest completion" },
-            prerequisites: [{ kind: "quest", id: PR.SACRIFICE }],
-            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-        },
-    });
-    add({
-        path: "/Lotus/Types/Recipes/Weapons/GrimoireBlueprint",
-        alias: "Grimoire Blueprint",
-        sourceId: "data:quest/whispers-in-the-walls",
-        sourceKind: "quest",
-        evidence: [wiki("Grimoire", "Whispers in the Walls quest reward and Cavia Bird 3 offering")],
-        extra: {
-            context: { locationLabel: "Whispers in the Walls", availabilityWindow: "One-time quest completion" },
-            prerequisites: [{ kind: "quest", id: PR.WHISPERS_WALL }],
-            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-        },
-    });
-    add({
         path: "/Lotus/Types/Recipes/Weapons/GrimoireBlueprint",
         alias: "Grimoire Blueprint",
         sourceId: "data:vendor/syndicate/cavia",
@@ -317,9 +252,14 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
         alias: "Snipetron Vandal Blueprint",
         sourceId: "data:invasion/rewards",
         sourceKind: "invasion",
-        evidence: [wiki("Snipetron_Vandal", "Rotating Corpus/Grineer Invasion battle pay reward")],
+        evidence: [wiki("Snipetron_Vandal", "Rotating Corpus/Grineer Invasion battle pay reward"), {
+            ...wiki("Invasion", "The below table shows the chances that an invasion node may have a particular reward for completing three missions for one side of conflicts. Rotation A corresponds to rewards from siding with the Grineer, rotation B is for siding with the Corpus, and rotation C is for completing any Infestation Outbreaks."),
+            sourceUrl: "https://wiki.warframe.com/w/Invasion?oldid=2659916", sourceRevision: "revid:2659916",
+            recordKey: "ffdfb994663fe21a4083d6b91a5324c47a7b93e0215e09654f04373d168c26c7", locator: "Invasion#Chances",
+        }],
         extra: {
             context: { locationLabel: "Invasion", availabilityWindow: "Active Invasion rotation" },
+            prerequisites: [{ kind: "other", id: PR.ACTIVITY_INVASIONS }],
             quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
         },
     });
@@ -375,37 +315,6 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
             quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
         },
     });
-    add({
-        path: "/Lotus/Types/Recipes/Components/StalkerBallBlueprint",
-        alias: "Stalker Specter Blueprint",
-        sourceId: "data:nightwave/rank-reward",
-        sourceKind: "nightwave",
-        evidence: [wiki("Specter", "Stalker Specter Blueprint from Nightwave rank rewards")],
-        extra: {
-            context: { locationLabel: "Nightwave", availabilityWindow: "Rotating Nightwave rank reward" },
-            prerequisites: [{ kind: "other", id: PR.ACTIVITY_NIGHTWAVE }],
-            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-        },
-    });
-    const falseProfitEvidence = [wiki("Passionate_Void_Offering", "Operation: False Profit retired event blueprint")];
-    for (const [part, name] of [
-        ["CreditChipLargeBlueprint", "Passionate Void Offering Blueprint"],
-        ["CreditChipMediumBlueprint", "Faithful Void Offering Blueprint"],
-        ["CreditChipSmallBlueprint", "Humble Void Offering Blueprint"],
-    ] as const) {
-        add({
-            path: `/Lotus/Types/StoreItems/Consumables/Restoratives/${part}`,
-            alias: name,
-            sourceId: "data:unobtainable/legacy",
-            sourceKind: "event",
-            evidence: falseProfitEvidence,
-            extra: {
-                context: { isEvent: true, availabilityWindow: "Operation: False Profit (retired)" },
-                availability: "retired",
-                quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            },
-        });
-    }
     add({
         path: "/Lotus/Types/Recipes/Components/InfestedIrradiatedBaitBallBlueprint",
         alias: "Potent Pherliac Pods Blueprint",
@@ -496,19 +405,7 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
         });
     }
 
-    // 10. Remaining Blueprints: Jahu Gargoyle, Tau Cosmetics (Chief Neressh), Eidolon Ephemera, Relay Strut Component, Sagek Prime Barrel
-    add({
-        path: "/Lotus/Types/Gameplay/EntratiLab/Quest/GargoyleRecipeItem",
-        alias: "Jahu Gargoyle Blueprint",
-        sourceId: "data:openworld/deimos/entrati-lab",
-        sourceKind: "quest",
-        evidence: [wiki("Jahu_Gargoyle", "Granted via inbox during Whispers in the Walls / Operation: Gargoyle's Cry")],
-        extra: {
-            context: { locationLabel: "Sanctum Anatomica, Deimos" },
-            prerequisites: [{ kind: "quest", id: PR.WHISPERS_WALL }],
-            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-        },
-    });
+    // 10. Tau Cosmetics (Chief Neressh)
     const neresshEvidence = [
         official("Warframe Update 45: Tau", "Chief Neressh wares in Cleaving Glaive", "https://www.warframe.com/en/patch-notes/pc/45-0-0"),
         wiki("Chief_Neressh", "Standing cost and rank requirement in Cleaving Glaive"),
@@ -532,50 +429,6 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
             },
         });
     }
-    add({
-        path: "/Lotus/Types/Recipes/WarframeSkins/FootstepsEidolonBlueprint",
-        alias: "Eidolon Ephemera Blueprint",
-        sourceId: "data:nightwave/rank-reward",
-        sourceKind: "nightwave",
-        evidence: [wiki("Eidolon_Ephemera", "Nightwave rank reward (Intermission I/II Rank 15, Nora's Mix Vol. 5 Rank 17)")],
-        extra: {
-            context: { locationLabel: "Nightwave", availabilityWindow: "Nightwave rank reward (Intermission I/II Rank 15, Nora's Mix Vol. 5 Rank 17)" },
-            costsDisposition: "none", costs: [],
-            prerequisites: [{ kind: "other", id: PR.ACTIVITY_NIGHTWAVE }],
-            availability: "temporarily-unavailable",
-            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-        },
-    });
-    add({
-        path: "/Lotus/Types/Recipes/Components/RelayThermicStrutBlueprint",
-        alias: "Relay Strut Component Blueprint",
-        sourceId: "data:events/pyrus-project",
-        sourceKind: "event",
-        evidence: [wiki("Relay_Strut_Component", "Crafted during The Pyrus Project relay reconstruction event (currently inactive)")],
-        extra: {
-            context: { locationLabel: "The Pyrus Project", isEvent: true, availabilityWindow: "The Pyrus Project (currently inactive)" },
-            availability: "temporarily-unavailable",
-            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-        },
-    });
-    for (const row of officialRows.filter(r => r.label === "Sagek Prime Barrel Blueprint")) {
-        add({
-            path: "/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeBarrelBlueprint",
-            alias: "Sagek Prime Barrel Blueprint",
-            sourceId: row.sourceId,
-            sourceKind: "mission",
-            evidence: [
-                official("Digital Extremes published drop tables", "Sagek Prime Barrel Blueprint mission reward"),
-                wiki("Sagek_Prime", "Sagek Prime Barrel Blueprint from The Perita Rebellion"),
-            ],
-            extra: {
-                context: { nodeId: row.sourceId, rotation: row.rotation, gameMode: row.gameMode, isEvent: row.isEvent },
-                prerequisites: [{ kind: "quest", id: PR.TAU_QUEST }],
-                quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: row.chance, semantics: "table-slot" },
-            },
-        });
-    }
-
     // 11. Baro Ki'Teer exclusive Void Relics (Axi A2 = 50 Ducats / 45,000 Credits; Axi A5/M5/V8 & Neo O1 = 125 Ducats / 55,000 Credits per Module:Baro/data)
     for (const [path, name, ducats, credits] of [
         ["/Lotus/Types/Game/Projections/T3VoidProjectionVoltOdonataPrimeBronze", "Neo O1 Intact", 125, 55000],
@@ -599,6 +452,133 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
     return routes;
 }
 
+type PinnedWikiObservation = (WikiPageObservation | WikiLuaModuleObservation) & {
+    revid: number;
+    permanentUrl: string;
+    sha256: string;
+};
+
+function isPinnedWiki<T extends WikiPageObservation | WikiLuaModuleObservation>(page: T | null, title: string): page is T & PinnedWikiObservation {
+    return page?.resolvedTitle === title && !!page.revid && !!page.permanentUrl && !!page.sha256
+        && (!("fullAcquisitionSections" in page) || (!page.missing && !page.isExternalOrInterwikiRedirect));
+}
+
+function pinnedWikiEvidence(page: PinnedWikiObservation, locator: string, field: string): SourceEvidence {
+    return {
+        source: "warframe-wiki", dataset: `Warframe Wiki: ${page.resolvedTitle}`, sourceUrl: page.permanentUrl,
+        sourceRevision: `revid:${page.revid}`, recordKey: page.sha256, retrievedAt: page.retrievedAtUtc, locator, field, confidence: "verified",
+    };
+}
+
+function pinnedWikiSection(corpus: OnlineAcquisitionCorpus, title: string, heading: string) {
+    const page = corpus.getPageObservation("warframe_wiki", title);
+    if (!isPinnedWiki(page, title)) return;
+    const section = page.fullAcquisitionSections.find(s => s.headingPath === heading);
+    if (section) return { page, locator: section.locator, wikitext: section.wikitext.replace(/<!--[\s\S]*?-->/g, "") };
+}
+
+const EIDOLON_RESOURCE_PATH = "/Lotus/Types/Gameplay/Eidolon/Resources/";
+const CAPTURE_EIDOLON = "Capture the Eidolon with charged Lures";
+const EIDOLON_PAYOUTS: ReadonlyArray<{
+    path: string;
+    alias: string;
+    sourceId: string;
+    stageLabel: string;
+    variant?: string;
+    quantity?: readonly [number, number];
+    page?: string;
+    heading?: string;
+    rule: RegExp;
+}> = [
+    {
+        path: "SentientShards/SentientShardCommonItem", alias: "Eidolon Shard", sourceId: "data:eidolon/hunts",
+        stageLabel: "Defeat or capture the Eidolon", variant: "1 Teralyst / 3 Gantulyst / 5 Hydrolyst", quantity: [1, 5],
+        rule: /will drop one, three, and five Eidolon Shards respectively regardless of whether they are killed or captured\./,
+    },
+    {
+        path: "SentientShards/SentientShardBrilliantItem", alias: "Brilliant Eidolon Shard", sourceId: "data:eidolon/hunts",
+        stageLabel: CAPTURE_EIDOLON, variant: "1 Teralyst / 1 Gantulyst / 2 Hydrolyst", quantity: [1, 2],
+        rule: /Teralyst\]\]s and \[\[Eidolon Gantulyst\]\]s will drop one Brilliant Eidolon Shard when captured[^\n]+\n[\s\S]*?Eidolon Hydrolyst\]\]s will drop two Brilliant Eidolon Shards when captured[^\n]+/,
+    },
+    {
+        path: "SentientShards/SentientShardBrilliantTierTwoItem", alias: "Radiant Eidolon Shard", sourceId: "data:eidolon/tridolon",
+        stageLabel: "Capture Gantulyst or Hydrolyst with charged Lures", variant: "1 Gantulyst / 2 Hydrolyst", quantity: [1, 2],
+        rule: /will drop one Radiant Shard while \[\[Eidolon Hydrolyst\]\]s will drop two Radiant Shards if they are captured with charged \[\[Eidolon Lure\]\]s/,
+    },
+    {
+        path: "SentientSecretItem", alias: "Riven Transmuter", sourceId: "data:eidolon/tridolon",
+        stageLabel: "Capture the Hydrolyst", quantity: [2, 2],
+        rule: /Two transmuters are guaranteed to drop upon capturing an \{\{E\|Eidolon Hydrolyst\}\}[^\n]+Killing the Hydrolyst will not drop Riven transmuters\./,
+    },
+    {
+        path: "QuillsRareDogTag", alias: "Flawless Sentient Core", sourceId: "data:eidolon/tridolon",
+        stageLabel: CAPTURE_EIDOLON, page: "Sentient Core", heading: "Lead",
+        rule: /A \{\{Resource\|Flawless Sentient Core\}\} is dropped upon successfully capturing \(not defeating\) an Eidolon through having them '''fully''' tethered by allied \{\{E\|Eidolon Lure\|Eidolon Lures\}\}/,
+    },
+];
+
+function appendEidolonHuntRoutes(routes: AcquisitionRoute[], catalog: Catalog, corpus: OnlineAcquisitionCorpus): void {
+    if (!EIDOLON_PAYOUTS.some(payout => catalog[item(EIDOLON_RESOURCE_PATH + payout.path)])) return;
+    const teralyst = pinnedWikiSection(corpus, "Eidolon Teralyst", "Lead");
+    const window = teralyst?.wikitext.match(/^The '''Eidolon Teralyst''' [^\n]+can be found aimlessly roaming around the \[\[Plains of Eidolon\]\] at night[^\n]+$/m)?.[0];
+    if (!teralyst || !window) return;
+    const nightEvidence = pinnedWikiEvidence(teralyst.page, teralyst.locator, window);
+    for (const payout of EIDOLON_PAYOUTS) {
+        const id = item(EIDOLON_RESOURCE_PATH + payout.path);
+        if (!catalog[id]) continue;
+        const source = pinnedWikiSection(corpus, payout.page ?? payout.alias, payout.heading ?? "Acquisition");
+        const excerpt = source?.wikitext.match(payout.rule)?.[0];
+        if (!source || !excerpt) continue;
+        const route = make(catalog, id, payout.sourceId, "other", payout.alias,
+            [pinnedWikiEvidence(source.page, source.locator, excerpt), nightEvidence], {
+                context: { locationLabel: "Plains of Eidolon", stageLabel: payout.stageLabel,
+                    variant: payout.variant, availabilityWindow: "Nighttime on Plains of Eidolon" },
+                prerequisites: [{ kind: "other", id: PR.HUB_CETUS }],
+                quantityMin: payout.quantity?.[0] ?? null, quantityMax: payout.quantity?.[1] ?? null,
+                chance: { kind: "known", value: 1, semantics: "guaranteed" },
+            });
+        if (route) routes.push(route);
+    }
+}
+
+const mushroomPath = (kind: string) => `/Lotus/Types/Items/MushroomJournal/${kind}MushroomJournalItem`;
+const DEEPMINES_HARVESTS = [
+    ["Cold", "Winter Spear"], ["Heat", "Blister Stalk"], ["Impact", "Ironwood"], ["Plain", "Dull Button"],
+    ["Puncture", "Thorn Tooth"], ["Slash", "Devil's Cap"], ["Tau", "Vomval Trumpet"], ["Toxin", "Muck Bonnet"], ["Void", "Nonono"],
+] as const;
+
+function appendDeepminesHarvestRoutes(routes: AcquisitionRoute[], catalog: Catalog, corpus: OnlineAcquisitionCorpus): void {
+    if (!DEEPMINES_HARVESTS.some(([kind]) => catalog[item(mushroomPath(kind))])) return;
+    const lead = pinnedWikiSection(corpus, "Deepmines", "Lead");
+    const access = lead?.wikitext.match(/^Players can enter the Deepmines through [^\n]+Bounties\]\] from \{\{Faction\|Nightcap\}\} in \[\[Fortuna\]\], which requires completion of \[\[The New War\]\]\.$/m)?.[0];
+    const harvest = pinnedWikiSection(corpus, "Deepmines", "Features > Mushroom Harvest");
+    const gather = harvest?.wikitext.match(/^\*Mushrooms can be harvested to provide both a buff and an acquired resource\.[^\n]*$/m)?.[0];
+    const resourcesTitle = "Module:Resources/data";
+    const module = corpus.getLuaModule("warframe_wiki", resourcesTitle);
+    if (!lead || !access || !harvest || !gather || !isPinnedWiki(module, resourcesTitle)) return;
+    const data = corpus.getParsedLuaModule<{ Resources?: Record<string, {
+        InternalName?: string; Description?: string; Type?: string; Name?: string;
+    }> }>("warframe_wiki", resourcesTitle);
+    const accessEvidence = pinnedWikiEvidence(lead.page, lead.locator, access);
+    for (const [kind, name] of DEEPMINES_HARVESTS) {
+        const path = mushroomPath(kind);
+        const species = data?.Resources?.[name];
+        const cell = `| {{Resource|${name}}}`;
+        if (species?.InternalName !== path || species.Name !== name || species.Type !== "Resource"
+            || !species.Description?.endsWith("Location: Deepmines Bounties on Venus") || !harvest.wikitext.includes(`\n${cell}\n`)) continue;
+        const route = make(catalog, item(path), "data:activity/souterrains/bounties", "other", name, [
+            { ...pinnedWikiEvidence(module, `${resourcesTitle}#Resources[${name}]`, `${name}\n${species.Description}`), recordPath: path },
+            pinnedWikiEvidence(harvest.page, harvest.locator, `${gather}\n${cell}`),
+            accessEvidence,
+        ], {
+            context: { locationLabel: "Deepmines, Venus", stageLabel: "Harvest mushrooms" },
+            prerequisites: [{ kind: "other", id: PR.HUB_FORTUNA }, { kind: "quest", id: PR.NEW_WAR }],
+            chance: { kind: "unknown", reason: "The Deepmines harvest source does not publish species spawn odds or yields.", reasonCode: "not-published" },
+        });
+        if (route) routes.push(route);
+    }
+}
+
 export function buildMilestone4IngredientRoutes(catalog: Catalog): AcquisitionRoute[] {
     const routes: AcquisitionRoute[] = [];
     const add = (reward: string, source: string, kind: AcquisitionRoute["sourceKind"], alias: string, ev: SourceEvidence[], extra: Extra = {}) => {
@@ -606,19 +586,32 @@ export function buildMilestone4IngredientRoutes(catalog: Catalog): AcquisitionRo
         if (route) routes.push(route);
     };
 
-    const tokenEvidence = [wiki("Entrati", "Entrati family tokens are traded at their Necralisk vendors")];
-    for (const [suffix, source, name] of [
-        ["CommonA", "data:vendor/deimos/otak", "Otak Token"],
-        ["CommonB", "data:vendor/deimos/son", "Son Token"],
-        ["CommonC", "data:vendor/deimos/daughter", "Daughter Token"],
-        ["UncommonA", "data:vendor/deimos/father", "Father Token"],
-    ] as const) {
-        add(item(`/Lotus/Types/Items/Deimos/EntratiFragment${suffix}`), source, "vendor", name, tokenEvidence, {
-            context: { vendorId: source, locationLabel: "Necralisk, Deimos" },
-            costsDisposition: "unknown",
-            prerequisites: [{ kind: "other", id: PR.HUB_NECRALISK }],
-            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-        });
+    const tokens = [
+        ["CommonA", "Otak", "[[Mining]] resources"],
+        ["CommonB", "Son", "[[Conservation]] tags"],
+        ["CommonC", "Daughter", "[[Fishing|Fish]] parts"],
+        ["UncommonA", "Father", "[[Cambion Drift]] resources"],
+    ] as const;
+    const tokenPrefix = "items:/Lotus/Types/Items/Deimos/EntratiFragment";
+    const availableTokens = tokens.filter(([suffix]) => catalog[tokenPrefix + suffix]);
+    if (availableTokens.length) {
+        const corpus = loadOnlineAcquisitionCorpus();
+        const accessRule = "To fully access this Syndicate, the player must complete the [[Heart of Deimos]] quest.";
+        const access = readPinnedRouteEvidence(corpus, "Entrati", "Lead", text => text.split("\n").find(line => line === accessRule));
+        if (!access) throw new Error("No pinned Entrati access rule for token trades.");
+        for (const [suffix, vendor, inputs] of availableTokens) {
+            const name = `${vendor} Token`;
+            const source = `data:vendor/deimos/${vendor.toLowerCase()}`;
+            const row = `*{{Resource|${name}|${name}s}} are earned by trading in ${inputs} to [[${vendor}]].`;
+            const trade = readPinnedRouteEvidence(corpus, "Entrati Family Tokens", "Acquisition", text => text.split("\n").find(line => line === row));
+            if (!trade) throw new Error(`No pinned trade row for ${name}.`);
+            add(tokenPrefix + suffix, source, "vendor", name, [trade, access], {
+                context: { vendorId: source, locationLabel: "Necralisk, Deimos" },
+                costsDisposition: "unknown",
+                prerequisites: [{ kind: "quest", id: PR.HEART_OF_DEIMOS }],
+                chance: { kind: "known", value: 1, semantics: "guaranteed" },
+            });
+        }
     }
 
     const fishId = item("/Lotus/Types/Items/Fish/Deimos/InfestedCommonEFishItem");
@@ -627,13 +620,6 @@ export function buildMilestone4IngredientRoutes(catalog: Catalog): AcquisitionRo
         prerequisites: [{ kind: "other", id: PR.HUB_NECRALISK }],
         quantityMin: 1, quantityMax: 1,
     });
-    add(item("/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishGPartItem"), "data:fishing/deimos/processing", "other", "Parasitic Tethermaw",
-        [wiki("Parasitic_Tethermaw", "Cut from Lobotriscid fish via Daughter in the Necralisk")], {
-            context: { stageLabel: "Process Lobotriscid with Daughter", locationLabel: "Necralisk, Deimos" },
-            prerequisites: [{ kind: "other", id: PR.HUB_NECRALISK }],
-            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            inputDisposition: "known", inputs: [{ itemId: fishId, count: 1 }],
-        });
 
     const conservationEvidence = [wiki("Conservation", "Deimos conservation captures award species tags")];
     add(item("/Lotus/Types/Items/Deimos/AnimalTagInfestedKdriveCommon"), "data:activity/deimos/conservation", "other", "Purple Velocipod Tag", conservationEvidence, {
@@ -653,17 +639,9 @@ export function buildMilestone4IngredientRoutes(catalog: Catalog): AcquisitionRo
         prerequisites: [],
     });
 
-    const eidolonEvidence = [wiki("Eidolon_Shard", "Guaranteed drop from capturing or killing an Eidolon on the Plains of Eidolon at night")];
-    add(item("/Lotus/Types/Gameplay/Eidolon/Resources/SentientShards/SentientShardBrilliantItem"), "data:eidolon/hunts", "other", "Brilliant Eidolon Shard", eidolonEvidence, {
-        context: { locationLabel: "Plains of Eidolon", stageLabel: "Teralyst, Gantulyst or Hydrolyst hunt", availabilityWindow: "Nighttime on Plains of Eidolon" },
-        prerequisites: [{ kind: "other", id: PR.HUB_CETUS }],
-        quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-    });
-    add(item("/Lotus/Types/Gameplay/Eidolon/Resources/SentientShards/SentientShardCommonItem"), "data:eidolon/hunts", "other", "Eidolon Shard", eidolonEvidence, {
-        context: { locationLabel: "Plains of Eidolon", stageLabel: "Teralyst, Gantulyst or Hydrolyst hunt", availabilityWindow: "Nighttime on Plains of Eidolon" },
-        prerequisites: [{ kind: "other", id: PR.HUB_CETUS }],
-        quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-    });
+    const corpus = loadOnlineAcquisitionCorpus();
+    appendEidolonHuntRoutes(routes, catalog, corpus);
+    appendDeepminesHarvestRoutes(routes, catalog, corpus);
 
     const duviriFishEvidence = [wiki("Maw_Feeding", "Maw Feeding in The Duviri Experience yields Ariette Scale and Maw Fang")];
     for (const [path, name] of [
@@ -676,11 +654,6 @@ export function buildMilestone4IngredientRoutes(catalog: Catalog): AcquisitionRo
             quantityMin: 1, quantityMax: 1, chance: { kind: "unknown", reason: "Maw Feeding yield selection is not published.", reasonCode: "not-published" },
         });
     }
-    add(item("/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishFPartItem"), "data:fishing/deimos/processing", "other", "Ocular Stem-Root", [wiki("Ocular_Stem-Root", "Cut from Flagellocanth fish via Daughter in the Necralisk")], {
-        context: { locationLabel: "Necralisk, Deimos", stageLabel: "Process Flagellocanth with Daughter" },
-        prerequisites: [{ kind: "other", id: PR.HUB_NECRALISK }],
-        quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-    });
 
     return routes;
 }

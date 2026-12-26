@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 import { researchFingerprint } from "./researchFingerprint";
 
@@ -70,6 +70,6 @@ export function reconcileLegacyRelicViews(routes: readonly AcquisitionRoute[], b
             refinement: donor.context.refinement!, chance: donor.chance.value });
     }
     return { routes: routes.filter(r => !removed.has(r.id)).map(r => replacements.get(r.id) ?? r),
-        report: { schemaVersion: 1, sourceSha256: createHash("sha256").update(bytes).digest("hex"),
+        report: { schemaVersion: 1, sourceSha256: sha256SourceText(bytes),
             entries: entries.sort((a, b) => a.originalId.localeCompare(b.originalId)) } };
 }

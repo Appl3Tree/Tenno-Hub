@@ -671,6 +671,7 @@ function publicExportEvidence(route: AcquisitionRoute, indexes: ExportIndexes): 
             source: "public-export",
             dataset: "Warframe Public Export: ExportSyndicates.json",
             recordPath: favour.storeItem,
+            locator: `ExportSyndicates.json#${synKey}.favours[${favour.storeItem}]`,
             field: `Exact mapped vendor favour storeItem=${favour.storeItem}; standingCost=${favour.standingCost ?? 0}; creditsCost=${favour.creditsCost ?? 0}; requiredLevel=${favour.requiredLevel ?? 0}`,
             sourceUrl: PUBLIC_EXPORT_URL,
             confidence: "verified",

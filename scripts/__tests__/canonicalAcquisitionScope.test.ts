@@ -49,6 +49,21 @@ describe("canonical acquisition scope inventory (Section 4)", () => {
         expect(inventory.rawInputIds.length).toBeGreaterThan(30_000);
     });
 
+    it("archives the exact weapon base with the pinned inheritance proof and keeps its playable child", () => {
+        const base = "/Lotus/Weapons/Tenno/Akimbo/LotusAkimboOther";
+        const entry = inventory.excludedInternal.find(({ id }) => id === `items:${base}`);
+        expect(entry?.exclusionEvidence).toMatchObject({
+            ruleId: "internal_engine_record",
+            sourceProof: {
+                locator: `ExportVirtuals.json#${base}`,
+                excerpt: expect.stringContaining(`"parentName": "${base}"`),
+                contentSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
+            },
+        });
+        expect(byId.has(`items:${base}`)).toBe(false);
+        expect(byId.get("items:/Lotus/Weapons/Tenno/ThrowingWeapons/TnOraxiaFlechette/TnOraxiaFlechette")?.displayName).toBe("Scyotid");
+    });
+
     it("preserves separate acquisition_bearing identities for Citrine, Citrine Blueprint, and all three component pairs", () => {
         const expectedCitrineRecords: ReadonlyArray<readonly [string, string]> = [
             ["items:/Lotus/Powersuits/Geode/Geode", "Citrine"],

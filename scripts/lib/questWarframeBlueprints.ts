@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import snapshot from "../data/acquisition-overhaul/quest-warframe-blueprints.v1.json";
+import { auditBlueprintRoutes, blueprintAuditCorpus, publishedBlueprintOffer, publishedQuestBlueprint, withBlueprintReceipt } from "./auditWarframeBlueprintRoutes";
+import { readPinnedRouteEvidence } from "./verifiedPrimaryPayoutRoutes";
 
 const wiki = (dataset: string, page: string, revision: number, field: string): SourceEvidence => ({
     source: "warframe-wiki", dataset, field, recordKey: "revision:" + revision,
@@ -72,8 +74,18 @@ export function reconcileQuestWarframeBlueprints(routes: readonly AcquisitionRou
 }
 
 export function auditQuestWarframeBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer) {
-    const expected = reconcileQuestWarframeBlueprints(routes, recipes);
-    const actual = new Map(routes.map(r => [r.id, r]));
-    for (const route of expected) if (JSON.stringify(route) !== JSON.stringify(actual.get(route.id)))
-        throw new Error("Quest blueprint acquisition changed: " + route.rewardItemId);
+    const byId = new Map(snapshot.entries.map(entry => [entry.itemId, entry]));
+    auditBlueprintRoutes("Quest blueprint", routes, byId.keys(), scoped => reconcileQuestWarframeBlueprints(scoped, recipes), (expected, shipped) => {
+        const entry = byId.get(expected.rewardItemId)!;
+        if (expected.sourceKind === "quest") {
+            return publishedQuestBlueprint(expected, entry.questPage.replaceAll("_", " "), entry.questRevision);
+        }
+        if (expected.sourceKind !== "vendor") return expected;
+        const offer = publishedBlueprintOffer(expected, shipped, "Cephalon Simaris", { Standing: "currency:standing/cephalon-simaris" });
+        if (entry.prerequisite !== "OCTAVIA_ANTHEM") return offer;
+        const proof = readPinnedRouteEvidence(blueprintAuditCorpus, "Cephalon Simaris", "Offerings", text =>
+            /^\{\{SynOfferBox\|Octavia_Thumb\.png\|Octavia\|Octavia Blueprint\|50,000\|Complete Octavia's Anthem\|blueprint = t\}\}$/m.exec(text)?.[0]);
+        if (!proof || proof.sourceRevision !== `revid:${snapshot.simarisRevision}`) throw new Error("Review pinned Simaris Octavia replacement.");
+        return withBlueprintReceipt({ ...offer, prerequisites: [{ kind: "other", id: PR.HUB_RELAY }, ...offer.prerequisites] }, proof);
+    });
 }

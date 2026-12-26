@@ -53,3 +53,15 @@ for (const rows of Object.values(PRODUCTION_CRAFTING_RECIPES)) {
 export const getProductionRecipesForOutput = (id: string) => byOutput.get(id) ?? [];
 export const getProductionRecipesForBlueprint = (id: string) => byBlueprint.get(id) ?? [];
 export const getProductionCraftingUses = (id: string): readonly ProductionCraftingUse[] => reverse.get(id) ?? [];
+
+/** An ambiguous blueprint must not borrow the inputs or quantity of a different recipe. */
+export function getExactProductionRecipeForBlueprint(id: string): RequirementRecipe | undefined {
+    let recipe: RequirementRecipe | undefined;
+    for (const use of getProductionCraftingUses(id)) {
+        if (use.kind !== "blueprint") continue;
+        const match = PRODUCTION_CRAFTING_RECIPES[use.outputItemId]?.find(row => row.id === use.recipeId);
+        if (recipe && match !== recipe) return undefined;
+        recipe = match;
+    }
+    return recipe;
+}

@@ -1,5 +1,5 @@
 import type { RequirementRecipe } from "../logic/sharedRequirementEngine";
-import { isNonPlayableCatalogRecord } from "../catalog/unreleasedCatalogRecords";
+import { isNonPlayableCatalogRecord, isRecordUnresolvedReleaseHold } from "../catalog/unreleasedCatalogRecords";
 import { isExcludedFoundryBlueprintId, isExcludedFoundryRecipe } from "./foundryRecipePolicy";
 
 export type FoundryGraphViolation = {
@@ -128,8 +128,9 @@ export function validateFoundryRecipeGraphInvariants(args: {
             if (
                 isExcludedFoundryRecipe(recipe)
                 || isNonPlayableCatalogRecord(outputId)
-                || recipe.blueprints.some((bp) => isNonPlayableCatalogRecord(bp.itemId))
-                || recipe.ingredients.some((ing) => isNonPlayableCatalogRecord(ing.itemId))
+                || isRecordUnresolvedReleaseHold(outputId)
+                || recipe.blueprints.some((bp) => isNonPlayableCatalogRecord(bp.itemId) || isRecordUnresolvedReleaseHold(bp.itemId))
+                || recipe.ingredients.some((ing) => isNonPlayableCatalogRecord(ing.itemId) || isRecordUnresolvedReleaseHold(ing.itemId))
             ) {
                 violations.push({
                     code: "EXCLUDED_OR_WRAPPER_RECIPE",

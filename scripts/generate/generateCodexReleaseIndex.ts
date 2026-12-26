@@ -7,6 +7,7 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import inventoryMetaJson from "../../src/data/_generated/inventory-item-meta.auto.json";
 import { MANUAL_RELEASE_DATES_BY_UNIQUE_NAME } from "../../src/catalog/items/manualReleaseDates";
 import { PR } from "../../src/domain/ids/prereqIds";
+import { getStandaloneCatalogRedirect, isImmediatelyAppliedFoundryResult } from "../../src/domain/catalog/acquisitionEligibility";
 import { isAdversaryBlueprintWrapperId } from "../../src/domain/catalog/adversaryBlueprintWrappers";
 import { seedInventoryMeta, type InventoryMetaRecord } from "../../src/domain/catalog/inventoryMetaLoader";
 import RELICS_RAW from "../../src/data/_generated/relics-lean.auto.json";
@@ -16,7 +17,7 @@ import { getEquipmentMasteryScale } from "../../src/domain/catalog/masteryEquipm
 import { getPrimeAvailabilityStatus, isItemPrime } from "../../src/domain/catalog/primeAvailability";
 import { getResourceRewardInventoryId } from "../../src/domain/catalog/resourceRewardRecords";
 import { PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH } from "../../src/domain/catalog/primeInheritedParents";
-import { getNonPlayableRecordInfo, isNonPlayableCatalogRecord } from "../../src/domain/catalog/unreleasedCatalogRecords";
+import { getNonPlayableRecordInfo, isNonPlayableCatalogRecord, isRecordUnresolvedReleaseHold } from "../../src/domain/catalog/unreleasedCatalogRecords";
 import type {
     CodexCategoryKey,
     CodexIndexEntry,
@@ -306,6 +307,8 @@ export function classifyExclusionReason(
     if (rawCategory === "Quests" || categories.includes("Quests") || /QuestKeyChain|QuestBaseKey|QuestHubKey/i.test(pathStr)) return "quest_record";
     if (rawCategory === "LevelKeys" || categories.includes("LevelKeys") || pathStr === "/Lotus/Types/Keys/DevilTower/DevilTowerKey") return "level_key_wrapper";
     if (TIMED_BOOSTER_EFFECT_IDS.includes(cid as never) || rawCategory === "Timed effects") return "timed_booster_effect";
+    // Hotfix 32.2.9 confirms that crafting the release removes the bolt immediately. Only its blueprint is collectible.
+    if (isImmediatelyAppliedFoundryResult(pathStr)) return "immediately_applied_foundry_result";
     if (pathStr.startsWith("/Lotus/StoreItems/") || /StoreItem$/i.test(pathStr)) return "store_wrapper";
     if (EXCLUDED_INVENTORY_PATHS.has(pathStr)) return "excluded_internal_feature";
     if (UI_SLOT_UNLOCKER_PATHS.has(pathStr)) return "ui_slot_unlocker";
@@ -1488,7 +1491,10 @@ export async function generateCodexReleaseArtifacts(options?: {
         const searchEntry = searchByPath.get(pathStr);
         let name = (searchEntry?.name ?? rec.displayName ?? String(rawRow?.name ?? "")).trim();
 
-        const exclReason = classifyExclusionReason(cid, pathStr, name, rawCat, rec.categories);
+        // A release hold is not an internal-record exclusion in Pass A scope.
+        const exclReason = isRecordUnresolvedReleaseHold(pathStr) ? "unresolved_release_hold"
+            : getStandaloneCatalogRedirect(pathStr) ? "redirected_wrapper"
+                : classifyExclusionReason(cid, pathStr, name, rawCat, rec.categories);
         if (exclReason) {
             excludedByReason[exclReason] = (excludedByReason[exclReason] ?? 0) + 1;
             continue;

@@ -1,3 +1,4 @@
+import { PR } from "../../src/domain/ids/prereqIds";
 import { TIMED_BOOSTER_EFFECTS } from "../../src/domain/items/timedBoosterEffects";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import type { OfficialRow } from "./officialDropTables";
@@ -9,8 +10,15 @@ const tracks = [
     { sourceId: "data:transient/the-descendia-uncommon-rewards-steel-path",
         section: "Dynamic Location Rewards", tier: 0, chance: .0714, circuit: false },
 ] as const;
-const effects = TIMED_BOOSTER_EFFECTS.filter(e =>
-    ["Affinity Booster", "Resource Drop Chance Booster", "Mod Drop Chance Booster"].includes(e.label));
+const circuitRows: Readonly<Record<string, number>> = {"Affinity Booster": 0, "Resource Drop Chance Booster": 1, "Mod Drop Chance Booster": 2};
+const effects = TIMED_BOOSTER_EFFECTS.filter(e => Object.hasOwn(circuitRows, e.label));
+const circuitWiki: SourceEvidence = {source: "warframe-wiki", dataset: "Warframe Wiki: The Circuit",
+    sourceUrl: "https://wiki.warframe.com/w/The_Circuit?oldid=2832575", sourceRevision: "revid:2832575",
+    recordKey: "b47c7b97a9ba3c1e7440878937672f09af66dceefc54126323270e6183866745", confidence: "verified"};
+const circuitBooster: SourceEvidence = {...circuitWiki, locator: "The Circuit#The_Steel_Path_Circuit", field: "*3-day Booster"};
+const circuitCadence: SourceEvidence = {...circuitWiki, locator: "The Circuit#Tiers_and_Weekly_Rewards",
+    field: "Tier rewards can only be claimed once per week. Weekly reward pools [[reset]] on Monday 0:00 UTC."};
+const circuitSnapshot = "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb";
 const isTrackBooster = (r: OfficialRow) => tracks.some(t => t.sourceId === r.sourceId)
     && effects.some(e => r.label === "3 Day " + e.label);
 
@@ -37,6 +45,9 @@ export function buildWeeklyTrackBoosters(rows: readonly OfficialRow[], catalog: 
             : { source: "official", dataset: "Warframe Update 41: The Old Peace",
                 sourceUrl: "https://www.warframe.com/en/patch-notes/pc/41-0-0",
                 field: "Steel Path uncommon rewards at Infernums 4 and 11, once per week", confidence: "verified" };
+        const header = `Duviri/Endless: Tier ${track.tier} (Hard)`;
+        const printed = track.circuit ? {...official, recordKey: circuitSnapshot,
+            locator: `Missions :: ${header} :: row[${circuitRows[effect.label]}]`, field: `${header} | ${label} — Rare (8.00%)`} : undefined;
         result.push(AcquisitionRouteSchema.parse({
             id: "route:weekly-track-booster/" + (track.circuit ? "circuit-" + track.tier : "descendia")
                 + "/" + effect.path.split("/").at(-1)!.toLowerCase(),
@@ -45,7 +56,7 @@ export function buildWeeklyTrackBoosters(rows: readonly OfficialRow[], catalog: 
                 rationale: "The published reward specifies a three-day applied booster.", evidence: official },
             sourceId: track.sourceId, sourceKind: track.circuit ? "mission" : "other",
             context: track.circuit
-                ? { nodeId: track.sourceId, gameMode: "Hard", isEvent: false, locationLabel: "Steel Path Circuit",
+                ? { nodeId: track.sourceId, gameMode: "Hard", isEvent: false, difficulty: "Steel Path", locationLabel: "Steel Path Circuit",
                     stageLabel: "Weekly reward tier " + track.tier, variant: "Weekly reward track" }
                 : { tableId: "descendia/steel-path/uncommon", gameMode: "Hard", locationLabel: "The Descendia",
                     stageLabel: "Infernums 4 and 11", variant: "Steel Path weekly uncommon rewards" },
@@ -53,9 +64,10 @@ export function buildWeeklyTrackBoosters(rows: readonly OfficialRow[], catalog: 
             chance: { kind: "known", value: track.chance, semantics: "table-slot" },
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
             prerequisitesDisposition: "partially-known", prerequisites: track.circuit
-                ? [{ kind: "quest", id: "quest_the_duviri_paradox" }, { kind: "other", id: "activity_circuit_steel_path" }]
+                ? [{ kind: "quest", id: PR.DUVIRI_PARADOX }, { kind: "steel-path", id: PR.ACTIVITY_CIRCUIT_STEEL_PATH }]
                 : [{ kind: "quest", id: "quest_the_old_peace" }, { kind: "other", id: "activity_steel_path" }],
-            availability: "available", evidence: [official, patch],
+            ...(track.circuit ? { repeatability: "weekly" } : {}),
+            availability: "available", evidence: printed ? [printed, circuitBooster, circuitCadence, official, patch] : [official, patch],
         }));
     }
     return result;

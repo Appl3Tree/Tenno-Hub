@@ -15,6 +15,9 @@ import {
 } from "../releaseVersion";
 import { auditCodexDataset } from "../../../../scripts/auditCodexReleases";
 import type { CodexIndexEntry } from "../../../../scripts/generate/generateCodexReleaseIndex";
+import { getStandaloneCatalogRedirect } from "../../catalog/acquisitionEligibility";
+import { isNonPlayableCatalogRecord, isRecordUnresolvedReleaseHold } from "../../catalog/unreleasedCatalogRecords";
+import { getExactProductionRecipeForBlueprint } from "../../items/productionFarmingRecipes";
 
 const timeline = JSON.parse(
     fs.readFileSync(path.resolve("src/data/_generated/codex-release-timeline.v1.auto.json"), "utf8"),
@@ -43,6 +46,27 @@ describe("Unified Codex releaseVersion & full historical dataset audit", () => {
 
     it("passes the full bidirectional identity reconciliation and primary regression audit", () => {
         expect(auditCodexDataset(timeline, entries)).toEqual([]);
+    });
+
+    it("keeps held, non-playable, and redirected identities out of the published collectibles", () => {
+        const leaked = entries.filter(({ path }) => isRecordUnresolvedReleaseHold(path)
+            || isNonPlayableCatalogRecord(path) || getStandaloneCatalogRedirect(path));
+        expect(leaked.map(({ cid }) => cid)).toEqual([]);
+    });
+
+    it("publishes the Grustrag Bolt Release blueprint but not its automatically applied result", () => {
+        const blueprintId = "items:/Lotus/Types/Recipes/Components/BrandRemovalBlueprint";
+        const appliedEffectId = "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem";
+        const recipe = getExactProductionRecipeForBlueprint(blueprintId);
+        expect(recipe).toMatchObject({
+            outputItemId: appliedEffectId,
+            outputQuantity: 1,
+            buildCredits: 5000,
+            buildTimeSeconds: 60,
+            blueprints: [{ itemId: blueprintId, count: 1, consumption: "consumed" }],
+        });
+        expect(byCid.get(blueprintId)).toMatchObject({ ownMode: "stock_balance" });
+        expect(byCid.has(appliedEffectId)).toBe(false);
     });
 
     it("catches injected missing collectibles and injected wrong patch classifications with remediation steps", () => {

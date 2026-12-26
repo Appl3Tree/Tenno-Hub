@@ -173,7 +173,7 @@ export const MANUAL_ACQUISITION_BY_CATALOG_ID: Record<string, string[]> = {
     "items:/Lotus/Types/Restoratives/LoadoutTechSummon": ["data:necramech/first-claim"],
     "items:/Lotus/Types/Restoratives/Consumable/CrewmateBall": ["data:railjack/intrinsics/command-9"],
     "items:/Lotus/Types/Restoratives/Consumable/MapMarker": ["data:clan/tenno-lab", "data:crafting"],
-    "items:/Lotus/Types/Gameplay/Eidolon/Resources/SentientSecretItem": ["data:eidolon/tridolon", "data:vendor/sanctum/loid"],
+    "items:/Lotus/Types/Gameplay/Eidolon/Resources/SentientSecretItem": ["data:vendor/sanctum/loid"],
     "items:/Lotus/Types/Restoratives/Consumable/NemesisBait": ["data:lich/kuva", "data:lich/tenet", "data:lich/infested-coda"],
     "items:/Lotus/Types/Items/Events/AmbulasDataFragment": ["data:enemy/ambulas-units"],
     "items:/Lotus/Types/Restoratives/Consumable/FomorianNegator": ["data:market/credits", "data:crafting"],
@@ -233,7 +233,6 @@ export const MANUAL_ACQUISITION_BY_CATALOG_ID: Record<string, string[]> = {
     "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardBlueprint": ["data:quest/veilbreaker"],
     "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardFeatureItem": ["data:quest/veilbreaker"],
     "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardUpgradeFeatureBlueprint": ["data:vendor/sanctum/bird-3/researcher"],
-    "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardUpgradeFeatureItem": ["data:vendor/sanctum/bird-3/researcher"],
     "items:/Lotus/Types/Items/Eidolon/InfestedEventIngredient": ["data:events/plague-star"],
     "items:/Lotus/Types/Recipes/EidolonRecipes/InfestedEventIngredientBlueprint": ["data:vendor/cetus/nakak/operational-supply"],
     "items:/Lotus/Types/Recipes/Lens/AttackLensOstronBlueprint": ["data:bounty/cetus/level-40-60-cetus-bounty"],
@@ -595,7 +594,6 @@ export const MANUAL_ACQUISITION_BY_CATALOG_ID: Record<string, string[]> = {
         "data:activity/deepmines/bounties",
         "data:vendor/fortuna/nightcap"
     ],
-    "items:/Lotus/Types/Items/MushroomJournal/PlainMushroomJournalItem": ["data:deepmines/gathering"],
 
     // ----------------------------
     // The Old Peace / The Descendia: Vinquibus

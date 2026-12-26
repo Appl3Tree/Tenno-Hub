@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 
 type CatalogRecord = { displayName?: string | null; isInventoryItem?: boolean; raw?: unknown };
@@ -30,7 +30,7 @@ export function buildSentinelMarketAliases(catalog: Readonly<Record<string, Cata
 export function reconcileWikiMarketEvidence(routes: readonly AcquisitionRoute[], catalog: Readonly<Record<string, CatalogRecord>>,
     aliases: Readonly<Record<string, string>>, bytes: Buffer) {
     const snapshot = JSON.parse(bytes.toString("utf8")) as Snapshot;
-    const sha = createHash("sha256").update(bytes).digest("hex");
+    const sha = sha256SourceText(bytes);
     if (snapshot.schemaVersion !== 1 || snapshot.facts.length !== 560 || snapshot.unresolved.length
         || new Set(snapshot.facts.map(f => f.routeId)).size !== snapshot.facts.length) throw new Error("Wiki Market snapshot changed.");
     const byId = new Map(routes.map(r => [r.id, r]));

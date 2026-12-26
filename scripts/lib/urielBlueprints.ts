@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { auditBlueprintRoutes, blueprintAuditCorpus, publishedBlueprintOffer, withBlueprintReceipt } from "./auditWarframeBlueprintRoutes";
+import { readPinnedRouteEvidence } from "./verifiedPrimaryPayoutRoutes";
 import type { OfficialRow } from "./officialDropTables";
 
 export const urielBlueprints = [
@@ -88,6 +90,7 @@ export function reconcileUrielBlueprints(
             additions.push(AcquisitionRouteSchema.parse({
                 ...route,
                 sourceKind: "mission",
+                rewardAlias: { ...route.rewardAlias, value: `${entry.label} Blueprint` },
                 context: {
                     ...route.context,
                     gameMode: "The Descendia",
@@ -166,10 +169,16 @@ export function auditUrielBlueprints(
     rows: readonly OfficialRow[],
     officialHash: string,
 ) {
-    const actual = new Map(routes.map((r) => [r.id, r]));
-    for (const route of reconcileUrielBlueprints(routes, recipes, rows, officialHash)) {
-        if (JSON.stringify(route) !== JSON.stringify(actual.get(route.id))) {
-            throw new Error("Uriel acquisition changed: " + route.rewardItemId);
-        }
-    }
+    auditBlueprintRoutes("Uriel", routes, urielBlueprints.map(({ stem }) => `items:/Lotus/Types/Recipes/WarframeRecipes/Uriel${stem}Blueprint`),
+        scoped => reconcileUrielBlueprints(scoped, recipes, rows, officialHash), (expected, shipped) => {
+            if (expected.sourceKind === "vendor") return publishedBlueprintOffer(expected, shipped, "Roathe", { Maphica: MAPHICA });
+            if (expected.sourceKind === "mission") return { ...expected, repeatability: "repeatable", context: {
+                tableId: "transientRewards/The Descendia: Roathe/flat", gameMode: "The Descendia",
+                stageLabel: "Defeat Roathe on Infernium 21", isEvent: false,
+            } };
+            const proof = readPinnedRouteEvidence(blueprintAuditCorpus, "The Old Peace", "Walkthrough > Retribution", text =>
+                /^The quest concludes with an inbox message from the Lotus, which awards the \{\{WF\|Uriel\}\} main blueprint,[^\n]+$/m.exec(text)?.[0]);
+            if (!proof || proof.sourceRevision !== "revid:2826665") throw new Error("Review pinned Old Peace blueprint reward.");
+            return withBlueprintReceipt({ ...expected, context: { ...expected.context, stageLabel: "Quest completion inbox" }, repeatability: "one-time" }, proof);
+        });
 }

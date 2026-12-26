@@ -1,4 +1,10 @@
+import { PR } from "../ids/prereqIds";
 import type { AcquisitionRoute } from "./normalizedFarmingData";
+import { classifyVerifiedWikiVendorStock } from "./wikiVendorOfferFacts";
+import { matchesPixChipPayoutSlot, PIX_CHIP_ID, PIX_CHIP_WIKI_REVISION, pixChipPayoutSlot } from "./pixChipPayoutScope";
+import { hasVerifiedCorpusTicorPlateScope } from "./railjackTicorPlateScope";
+import { CETUS_DAYLIGHT_WINDOW, getThumperResourceFaction, isTuskThumperDaylightProof,
+    NARMER_BOUNTIES_ALL_DAY, NARMER_THUMPER_ENCOUNTER } from "./thumperResourceAccess";
 
 export type AcquisitionAvailability = "permanent" | "vaulted" | "retired" | "event-limited" | "rotational" | "currently-inaccessible" | "unknown";
 export type FarmingRouteAccess = {
@@ -37,13 +43,178 @@ function hasVerifiedOfficialDropTable(route: AcquisitionRoute): boolean {
         && evidence.confidence === "verified");
 }
 
+export type PublishedDropAvailabilityFact = readonly [
+    availability: "permanent" | "rotational",
+    wikiTitle: string,
+    revision: number,
+    locator: string,
+];
+
+const DESCENDIA_WEEKLY = ["rotational", "The Descendia", 2831439, "The Descendia#Rewards"] as const;
+const INVASION_ALERT = ["rotational", "Invasion", 2659916, "Invasion#Construction_Status"] as const;
+const CIRCUIT_WEEKLY = ["rotational", "The Circuit", 2832575, "The Circuit#Tiers_and_Weekly_Rewards"] as const;
+const DEEPMINES_STEEL_PATH = ["rotational", "Bounty", 2836910, "Bounty#Mission_Bounties"] as const;
+const RAPTOR_ENCOUNTER = ["permanent", "Raptors", 2799201, "Raptors#Lead"] as const;
+// The Alpha variants are Cetus bounty encounters in Module:Enemies/data/grineer, not the Olympus enemies.
+const GHOUL_PURGE_ENCOUNTER = ["rotational", "Ghoul Purge", 2814396, "Ghoul Purge#Lead"] as const;
+// Update 31 documents the day/night handoff between Cetus and Orb Vallis.
+// The pinned enemy sources below identify exactly which encounters use those bounties.
+const NARMER_RAKNOID_ENCOUNTER = ["rotational", "Narmer Raknoid", 2796621, "Narmer Raknoid#Lead"] as const;
+
+const VERIFIED_PUBLISHED_DROP_AVAILABILITY: Readonly<Record<string, PublishedDropAvailabilityFact | undefined>> = {
+    "data:transient/the-descendia-infernum-20-triple-arcane-rewards": DESCENDIA_WEEKLY,
+    "data:transient/the-descendia-infernum-20-triple-arcane-rewards-steel-path": DESCENDIA_WEEKLY,
+    "data:transient/the-descendia-infernum-6-and-13-arcane-rewards-steel-path": DESCENDIA_WEEKLY,
+    "data:transient/the-descendia-common-rewards-steel-path": DESCENDIA_WEEKLY,
+    "data:transient/the-descendia-uncommon-rewards-steel-path": DESCENDIA_WEEKLY,
+    "data:transient/the-descendia-rare-rewards-steel-path": DESCENDIA_WEEKLY,
+    "data:transient/the-descendia-steel-essence-rewards-steel-path": DESCENDIA_WEEKLY,
+    // Roathe's Infernum 21 parts can be farmed again after clearing the floor, even after the weekly payout.
+    "data:transient/the-descendia-roathe": ["permanent", "The Descendia", 2831439, "The Descendia#Rewards"],
+    "data:transient/razorback": INVASION_ALERT,
+    "data:transient/fomorian-sabotage": INVASION_ALERT,
+    // DE's exact "Duviri Circuit" transient table is the per-stage resource roll, not a tier reward.
+    "data:transient/duviri-circuit": ["permanent", "The Circuit", 2832575, "The Circuit#Resources"],
+    "data:node/duviri/endless-tier-4": CIRCUIT_WEEKLY,
+    "data:node/duviri/endless-tier-6": CIRCUIT_WEEKLY,
+    "data:transient/nokko-critter-liberation-rewards-steel-path": DEEPMINES_STEEL_PATH,
+    "data:transient/nokko-corporate-restructuring-steel-path": DEEPMINES_STEEL_PATH,
+    "data:transient/nokko-weed-the-gardens-rewards-steel-path": DEEPMINES_STEEL_PATH,
+    "data:resourcebyavatar/eidolon-vomvalyst": ["rotational", "Eidolon Vomvalyst", 2742163, "Eidolon Vomvalyst#Lead"],
+    "data:resourcebyavatar/narmer-scyto-raknoid": NARMER_RAKNOID_ENCOUNTER,
+    "data:resourcebyavatar/narmer-mite": NARMER_RAKNOID_ENCOUNTER,
+    "data:enemydrop/narmer-raknoid": NARMER_RAKNOID_ENCOUNTER,
+    "data:enemydrop/narmer-heavy-gunner": ["rotational", "Module:Enemies/data/narmer", 2799973, "Module:Enemies/data/narmer :: Narmer Heavy Gunner :: General"],
+    "data:enemydrop/narmer-thumper-doma": ["rotational", "Module:Enemies/data/narmer", 2799973, "Module:Enemies/data/narmer :: Narmer Thumper Doma :: General"],
+    "data:resourcebyavatar/raptor-mt": RAPTOR_ENCOUNTER,
+    "data:resourcebyavatar/raptor-rv": RAPTOR_ENCOUNTER,
+    "data:resourcebyavatar/raptor-ns": RAPTOR_ENCOUNTER,
+    "data:enemydrop/ghoul-auger-alpha": GHOUL_PURGE_ENCOUNTER,
+    "data:enemydrop/ghoul-rictus-alpha": GHOUL_PURGE_ENCOUNTER,
+    "data:enemydrop/tusk-thumper-bull": ["rotational", "Tusk Thumper Bull", 2815862, "Tusk Thumper Bull#Lead"],
+    "data:enemydrop/tusk-thumper-doma": ["rotational", "Tusk Thumper Doma", 2815863, "Tusk Thumper Doma#Lead"],
+    "data:enemydrop/zealoid-prelate": ["permanent", "Module:Missions/data", 2834962, "Module:Missions/data :: MissionDetails (SolNode713)"],
+};
+
+export function verifiedPublishedDropAvailabilityFact(sourceId: string): PublishedDropAvailabilityFact | undefined {
+    return Object.hasOwn(VERIFIED_PUBLISHED_DROP_AVAILABILITY, sourceId) ? VERIFIED_PUBLISHED_DROP_AVAILABILITY[sourceId] : undefined;
+}
+
 function hasVerifiedPrimary(route: AcquisitionRoute): boolean {
     return route.evidence.some((evidence) => (evidence.source === "official"
         || evidence.source === "public-export" || evidence.source === "warframe-wiki")
         && evidence.confidence === "verified");
 }
 
+const VERIFIED_SALVAGE_CONTAINERS: Readonly<Record<string, readonly [string, string, string] | undefined>> = {
+    "data:resourcebyavatar/dusty-storage-container": ["Dusty Storage Container", "Mars", PR.JUNCTION_EARTH_MARS],
+    "data:resourcebyavatar/dusty-storage-crate": ["Dusty Storage Crate", "Mars", PR.JUNCTION_EARTH_MARS],
+    "data:resourcebyavatar/polished-storage-container": ["Polished Storage Container", "Kuva Fortress", PR.WAR_WITHIN],
+    "data:resourcebyavatar/polished-storage-crate": ["Polished Storage Crate", "Kuva Fortress", PR.WAR_WITHIN],
+};
+
+const RAILJACK_CONTAINER_OFFICIAL_SHA = "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb";
+const RAILJACK_CONTAINER_DROP_MODULE_SHA = "751bf67fb12eaa121705bd038b9a7d33e631e90991ca4c92e978890203fe73b1";
+const RAILJACK_CONTAINER_RESOURCE_MODULE_SHA = "416c427acd1bedb2c4fc30f0816f2fac9e4964de09599b11b431bd4f90fa428d";
+const RAILJACK_CONTAINER_TABLE_ID_RE = /^resourceByAvatar\/(.+)\/rolls-([2-9]\d*)\/[0-9a-f]{24}$/;
+
+function hasVerifiedRailjackStorageContainerScope(route: AcquisitionRoute): boolean {
+    if (route.sourceKind !== "enemy" || route.availability !== "available"
+        || route.context.enemyId !== route.sourceId || route.context.rotation || route.context.nodeId
+        || route.context.isEvent || route.costs.length || route.inputs.length
+        || !route.rewardItemId.startsWith("items:/Lotus/")
+        || !route.prerequisites.some((gate) => gate.kind === "other" && gate.id === PR.SYSTEM_PROXIMA_ACCESS)) {
+        return false;
+    }
+    const tableMatch = route.context.tableId?.match(RAILJACK_CONTAINER_TABLE_ID_RE);
+    if (!tableMatch) return false;
+    const [, variant, count] = tableMatch;
+    if (route.context.variant !== variant || !route.context.stageLabel?.startsWith(`${count} resource rolls · `)) return false;
+    const internalPath = route.rewardItemId.slice("items:".length);
+    return route.evidence.some((e) => e.source === "official" && e.confidence === "verified"
+            && e.dataset === "Digital Extremes published drop tables"
+            && e.sourceRevision === `sha256:${RAILJACK_CONTAINER_OFFICIAL_SHA}`
+            && e.recordKey === RAILJACK_CONTAINER_OFFICIAL_SHA
+            && e.locator?.startsWith("Resource Drops by Source :: "))
+        && route.evidence.some((e) => e.source === "warframe-wiki" && e.confidence === "verified"
+            && e.dataset === "Module:DropTables/data"
+            && e.sourceRevision === "revid:2834966"
+            && e.recordKey === RAILJACK_CONTAINER_DROP_MODULE_SHA
+            && e.locator === `Module:DropTables/data#Containers[${variant}].Resources`)
+        && route.evidence.some((e) => e.source === "warframe-wiki" && e.confidence === "verified"
+            && e.dataset === "Module:Resources/data"
+            && e.sourceRevision === "revid:2836811"
+            && e.recordKey === RAILJACK_CONTAINER_RESOURCE_MODULE_SHA
+            && e.recordPath === internalPath
+            && e.locator === `Module:Resources/data#Resources[${route.rewardAlias.value}].InternalName`);
+}
+
+function hasVerifiedPlainsDargynScope(route: AcquisitionRoute): boolean {
+    const isTuskDargyn = route.sourceId === "data:resourcebyavatar/tusk-dargyn";
+    if (!isTuskDargyn && route.sourceId !== "data:resourcebyavatar/tusk-shield-dargyn") return false;
+    const variant = isTuskDargyn ? "Tusk Dargyn" : "Tusk Shield Dargyn";
+    return route.context.locationLabel === "Plains of Eidolon"
+        && route.context.stageLabel === (isTuskDargyn ? "Defeat the enemy during the day" : "Defeat the enemy where it spawns")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
+            && e.locator === `Module:Enemies/data/grineer :: ${variant} :: General`)
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
+            && e.locator === "Module:Missions/data :: MissionDetails (SolNode228) / RegionResources.Earth")
+        && (!isTuskDargyn || route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
+            && e.locator === "Dargyn (Enemy)#Trivia" && e.field === "Daytime Tusk Dargyn occurrence in the Plains of Eidolon"));
+}
+
 const WAVE2_PERMANENT_BOUNTY_RE = /^(?:data:bounty\/(?:cetus|solaris)\/level-(?:5-15|10-30|20-40|30-50|40-50|40-60|50-60|50-70|100-100)-(?:cetus-bounty|orb-vallis-bounty)|data:bounty\/deimos\/level-(?:5-15|15-25|25-30|30-40|40-60|100-100)-cambion-drift-bounty|data:bounty\/deimos\/level-(?:30-40|40-50|50-60)-(?:isolation-vault|arcana-isolation-vault)|data:bounty\/entratilab\/level-(?:55-60|65-70|75-80|95-100|115-120)-entrati-lab-bounty|data:bounty\/hex\/level-(?:55-60|65-70|75-80|85-90|95-100|105-110|115-120)-wf1999-bounty|data:bounty\/zariman\/level-(?:50-55|60-65|70-75|90-95|110-115)-zariman-bounty)$/;
+
+/**
+ * Verified classification of DE / WFCD `keyRewards.json` (`data:key/*`) mission tables.
+ * Story-quest reward decks (`The Archwing`, `Howl of the Kubrow`, `The New War` P2/P3,
+ * `The Deadlock Protocol`) are intentionally NOT promoted to `"permanent"` here: published
+ * `ExportKeys.json` / drop tables only confirm a shared deck, not repeatable quest-replay
+ * payout per slot, so they remain `"unknown"` until per-slot payout evidence exists.
+ */
+const VERIFIED_KEY_REWARD_AVAILABILITY: Readonly<Record<string, AcquisitionAvailability>> = {
+    // Permanent key-gated missions
+    "data:key/mutalist-alad-v-assassinate": "permanent",
+    "data:key/jordas-golem-assassinate": "permanent",
+    "data:key/abyssal-beacon": "permanent",
+    "data:key/enter-nihils-oubliette": "permanent",
+    // Weekly / biweekly / Duviri-spiral rotational missions
+    "data:key/help-clem-retrieve-the-relic": "rotational",
+    "data:key/archon-amar": "rotational",
+    "data:key/archon-boreal": "rotational",
+    "data:key/archon-nira": "rotational",
+    "data:key/baro-void-signal": "rotational",
+    "data:key/baro-voidsignal": "rotational",
+    "data:key/kullervos-hold": "rotational",
+    // Returning limited-time tactical alerts
+    "data:key/galleon-of-ghouls": "event-limited",
+    // Ended operations & retired pre-Star-Chart-3.0 / pre-Deimos keys
+    "data:key/operation-orphix-venom": "retired",
+    "data:key/orokin-derelict-assassinate": "retired",
+    "data:key/vay-hek-frequency-triangulator": "retired",
+};
+
+/**
+ * Active permanent Star Chart nodes in DE `ExportRegions.json` (`SolNode761/762/763`)
+ * whose DE drop-table / WFCD `missionRewards.json` headings still carry the legacy
+ * `Event:` (`isEvent: true`) prefix from *The Index Preview* — distinct from retired
+ * Star Chart 2.0 / non-active `Event:` tables such as `Saturn/Aegaeon` and `Phobos/Opik`.
+ */
+const ACTIVE_INDEX_ENDURANCE_NODE_RE = /^data:node\/neptune\/the-index-endurance(?:-(?:low|medium|high)-risk)?$/;
+
+// Published Event: tables without a current Star Chart node or verified event schedule.
+export const UNVERIFIED_EVENT_NODE_IDS: Readonly<Partial<Record<string, true>>> = {
+    "data:node/saturn/aegaeon": true,
+    "data:node/phobos/opik": true,
+};
+
+function isActivePermanentIndexEnduranceRoute(route: AcquisitionRoute): boolean {
+    if (route.sourceKind !== "mission" || !hasVerifiedPrimary(route)) return false;
+    const sourceId = route.sourceId.toLowerCase();
+    if (!ACTIVE_INDEX_ENDURANCE_NODE_RE.test(sourceId)) return false;
+    if (route.context.nodeId && !ACTIVE_INDEX_ENDURANCE_NODE_RE.test(route.context.nodeId.toLowerCase())) return false;
+    return !route.context.gameMode || route.context.gameMode === "Arena";
+}
 
 const WAVE2_EVENT_ENEMY_RE = /hemocyte|fomorian|razorback|dog[- ]?days|nightwatch|zealoid-prelate|saturn-six-fugitive|wolf-of-saturn-six|hallowed-flame|scarlet-spear|orphix-venom|thermic-raknoid/;
 const WAVE2_ACOLYTE_ENEMY_RE = /^data:(?:enemydrop|enemymod|resourcebyavatar|additionalitembyavatar)\/(?:angst|malice|mania|misery|torment|violence)(?:-level-0-100)?$/;
@@ -87,9 +258,11 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
         }
         // Only classify resourcebyavatar / additionalitembyavatar when
         // route.availability === "unknown" so excluded core-resource reviews
-        // with availability === "available" preserve their bounded ledger.
+        // with availability === "available" preserve their bounded ledger;
+        // never promote an explicitly unresolved payout.
         if (/^data:(?:resourcebyavatar|additionalitembyavatar)\//.test(sourceId)
             && route.availability === "unknown"
+            && !(route.chance.kind === "unknown" && route.chance.reasonCode === "unresolved")
             && hasVerifiedOfficialDropTable(route)
             && !WAVE2_EXCLUDED_PERMANENT_ENEMY_RE.test(sourceId)) {
             return "permanent";
@@ -101,16 +274,9 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
         if (/^data:bounty\/.*plague-star/.test(sourceId)) return hasVerifiedPrimary(route) ? "event-limited" : undefined;
         if (/^data:bounty\/.*ghoul/.test(sourceId)) return hasVerifiedPrimary(route) ? "rotational" : undefined;
         if (WAVE2_PERMANENT_BOUNTY_RE.test(sourceId) && hasVerifiedOfficialDropTable(route)) return "permanent";
-        if (sourceId === "data:key/orokin-derelict-assassinate" || sourceId === "data:key/vay-hek-frequency-triangulator") {
-            return hasVerifiedPrimary(route) ? "retired" : undefined;
-        }
-        if ((sourceId === "data:key/baro-voidsignal" || sourceId === "data:key/help-clem-retrieve-the-relic"
-            || /^data:key\/archon-(?:amar|boreal|nira)$/.test(sourceId)) && hasVerifiedPrimary(route)) {
-            return "rotational";
-        }
-        if (["data:key/the-xoris", "data:key/mutalist-alad-v-assassinate", "data:key/jordas-golem-assassinate", "data:key/enter-nihils-oubliette"].includes(sourceId)
-            && hasVerifiedOfficialDropTable(route)) {
-            return "permanent";
+        const keyAvailability = VERIFIED_KEY_REWARD_AVAILABILITY[sourceId];
+        if (keyAvailability) {
+            return hasVerifiedPrimary(route) ? keyAvailability : undefined;
         }
         if ((/^data:transient\/(?:arbitrations|temporal-archimedea-|deep-archimedea-|void-storm-)/.test(sourceId)
             || sourceId === "data:transient/phorid-assassination") && hasVerifiedOfficialDropTable(route)) {
@@ -153,7 +319,12 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
         if (sourceId === "data:vendor/fortuna/ticker" && hasVerifiedPrimary(route)) {
             return route.context.isEvent || route.repeatability === "event-limited" ? "event-limited" : "permanent";
         }
-        if (sourceId === "data:vendor/relay/varzia" && hasVerifiedPrimary(route)) return "rotational";
+        if (sourceId === "data:vendor/relay/varzia" && hasVerifiedPrimary(route)) {
+            return route.context.variant === "Prime Legends"
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified" && e.locator === "Prime Legends#Varzia")
+                && route.evidence.some(e => e.source === "official" && e.confidence === "verified" && e.locator === "Update 45: Tau#Prime Legends")
+                ? "permanent" : "rotational";
+        }
         if (sourceId === "data:vendor/steel-path/teshin" && hasVerifiedPrimary(route)) {
             return route.context.rotation || /Cipher|Umbra/i.test(route.rewardAlias.value) ? "rotational" : "permanent";
         }
@@ -162,7 +333,8 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
             "data:vendor/deimos/necraloid", "data:vendor/zariman/cephalon-melica", "data:vendor/syndicate/cephalon-simaris",
             "data:vendor/simaris", "data:vendor/roathe/la-cathedrale", "data:vendor/duviri/teshins-cave",
             "data:vendor/duviri/acrithis", "data:vendor/tau/vyathan", "data:vendor/tau/chief-neressh",
-            "data:vendor/tau/catulast/arcanes", "data:vendor/tau/catulast/offerings", "data:vendor/tau/takkatamma", "data:vendor/tau/praghasa",
+            "data:vendor/tau/catulast/arcanes", "data:vendor/tau/catulast/offerings", "data:vendor/tau/takkatamma", "data:vendor/tau/helamek", "data:vendor/tau/praghasa",
+            "data:vendor/hollvania/directgiftz",
             "data:vendor/hollvania/the-hex", "data:vendor/hollvania/flare", "data:vendor/hollvania/kaya", "data:vendor/hollvania/peely-pak",
             "data:vendor/arbitrations/galatea", "data:vendor/iron-wake/palladino", "data:vendor/iron-wake/steel-meridian-surplus",
             "data:vendor/relay/aspirant-zorba", "data:vendor/cetus/teasonai", "data:vendor/fortuna/business", "data:vendor/fortuna/smokefinger",
@@ -188,22 +360,22 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
         if ([
             "data:duviri/kullervo", "data:eidolon/hunts", "data:eidolon/tridolon",
             "data:openworld/deimos/fass-residue", "data:fishing/deimos/surface",
-            "data:transient/arbitrations", "data:transient/the-descendia-uncommon-rewards-steel-path",
+            "data:transient/arbitrations",
             "data:activity/the-icebind",
         ].includes(sourceId) && hasVerifiedPrimary(route)) {
             return "rotational";
         }
         if (([
             "data:system/helminth", "data:lich/infested-coda", "data:pets/kubrow",
-            "data:pets/kavat", "data:pets/helminth-charger", "data:pets/moa", "data:conclave/tempest",
+            "data:pets/kavat", "data:pets/helminth-charger", "data:pets/moa",
             "data:openworld/deimos/mining", "data:openworld/fortuna/mining", "data:openworld/deimos/orokin-vault",
             "data:openworld/duviri", "data:openworld/cetus/vasca", "data:activity/deimos/conservation",
             "data:activity/deepmines/bounties", "data:activity/souterrains/bounties",
             "data:activity/hollvania/scaldra-paratroopers", "data:activity/the-descendia/oblivion-on-infernium-21",
             "data:duviri/enigma", "data:duviri/tasoma-caves", "data:duviri/sun-silph",
             "data:bounty/cetus/level-40-60-cetus-bounty", "data:bounty/solaris-united",
-            "data:necramech/arquebex-archgun", "data:necramech/first-claim", "data:operator/amp-starter", "data:inbox/grustrag-bolt",
-            "data:foundry/air-support-blueprint", "data:fishing/deimos/processing", "data:1999/resources",
+            "data:necramech/arquebex-archgun", "data:necramech/first-claim", "data:operator/amp-starter",
+            "data:foundry/air-support-blueprint", "data:fishing/deimos/processing", "data:fishing/fortuna/processing", "data:1999/resources",
             "data:deepmines/gathering", "data:zariman/dormant-void-angel", "data:heist/profit-taker",
             "data:enemy-item/prosecutors", "data:companions/precept-tau-pet",
             "data:system/daily-tribute", "data:junction/venus-mercury", "data:fishing/cetus/processing",
@@ -219,7 +391,8 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
         && hasVerifiedPrimary(route)) {
         return "permanent";
     }
-    if (route.sourceKind === "quest" && (sourceId.startsWith("data:quest/") || sourceId === "data:openworld/deimos/entrati-lab")
+    if (route.sourceKind === "quest" && !(route.availability === "unknown" && route.context.availabilityWindow)
+        && (sourceId.startsWith("data:quest/") || sourceId === "data:openworld/deimos/entrati-lab")
         && hasVerifiedPrimary(route)) {
         return "permanent";
     }
@@ -235,6 +408,20 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
 
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
+    if (route.rewardItemId === PIX_CHIP_ID) {
+        const slot = pixChipPayoutSlot(route.context.tableId);
+        if (slot?.sourceKind === "mission" && matchesPixChipPayoutSlot(route, slot) && route.evidence.some(e => e.source === "warframe-wiki"
+            && e.confidence === "verified" && e.locator === "Pix Chip#Acquisition" && e.sourceRevision === `revid:${PIX_CHIP_WIKI_REVISION}`)) {
+            return "rotational";
+        }
+        return "unknown";
+    }
+    // DE retains some Under Review slots at an explicit zero. Keep the published
+    // value as evidence, but a reachable enemy does not make that payout farmable.
+    const { chance } = route;
+    if (chance.kind !== "unknown" && (chance.value === 0
+        || (chance.kind === "conditional" && chance.trigger.kind === "known" && chance.trigger.value === 0))) return "unknown";
+    if (route.sourceKind === "mission" && Object.hasOwn(UNVERIFIED_EVENT_NODE_IDS, route.sourceId)) return "unknown";
     if (route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified")) {
         if (route.sourceKind === "quest" && route.sourceId.startsWith("data:quest/")
             && route.evidence.some(e => e.dataset === "Warframe Wiki: Warframe quest blueprint")) return "permanent";
@@ -258,7 +445,9 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.availability === "available" && route.evidence.some(e => e.dataset === "Warframe Wiki: Prime Syandana acquisition" && e.confidence === "verified")) {
         return route.context.availabilityWindow ? "rotational" : "permanent";
     }
-    if (route.sourceKind === "enemy" && route.rewardItemId.startsWith("mods:/Lotus/Upgrades/Mods/Railjack/Abilities/")
+    if (route.sourceKind === "enemy" && route.sourceId === "data:enemymod/orm-basilisk"
+        && route.context.tableId === "enemyModTables/Orm Basilisk/2e00dbf5da87f8b283c07b1c4e895d59") return "unknown";
+    if (route.sourceKind === "enemy" && route.rewardItemId.startsWith("mods:/Lotus/Upgrades/Mods/Railjack/")
         && route.evidence.some(e => e.source === "official" && e.field === "Railjack Battle mod enemy table and independent mod-drop trigger"))
         return route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki"
             && e.field === "Railjack Battle mod enemy source corroboration" && e.confidence === "verified") ? "permanent" : "unknown";
@@ -358,7 +547,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && e.field === "Refinement costs and segment" && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "enemy" && route.availability === "available"
         && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/OrokinCell"
-        && /^data:resourcebyavatar\/(jackal|hyena-(th|ng|pb|ln2)|ambulas|councilor-vay-hek|jordas-golem)$/.test(route.sourceId)
+        && /^data:resourcebyavatar\/(jackal|hyena-(th|ng|pb|ln2)|ambulas|councilor-vay-hek|jordas-golem|mutalist-alad-v)$/.test(route.sourceId)
         && route.context.locationLabel && route.prerequisites.length
         && route.evidence.some(e => e.source === "official" && e.field === "Orokin Cell resource slot and trigger" && e.confidence === "verified")
         && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
@@ -377,6 +566,26 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "warframe-wiki" && e.field === "Landing craft blueprint acquisition and access" && e.confidence === "verified")
         && route.evidence.some(e => e.source === "official" && e.recordKey === "Blueprint/Item Drops by Source")) return "permanent";
     if (route.availability === "temporarily-unavailable") return "currently-inaccessible";
+    if (hasVerifiedCorpusTicorPlateScope(route)) return "permanent";
+    if (hasVerifiedRailjackStorageContainerScope(route)) return "permanent";
+    if (route.sourceKind === "enemy" && route.availability === "available") {
+        const faction = getThumperResourceFaction(route.sourceId);
+        if (faction && route.context.enemyId === route.sourceId && route.context.tableId
+            && route.evidence.some(e => e.source === "official" && e.dataset === "Digital Extremes published drop tables" && e.confidence === "verified"
+                && e.locator === route.context.tableId)
+            && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Module:DropTables/data" && e.confidence === "verified")) {
+            if (faction === "tusk") return route.context.availabilityWindow === CETUS_DAYLIGHT_WINDOW
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
+                    && /^Tusk Thumper(?: Bull| Doma)?#Lead$/.test(e.locator ?? "")
+                    && isTuskThumperDaylightProof(e.locator!.slice(0, -"#Lead".length), e.field ?? "")) ? "rotational" : "unknown";
+            return !route.context.availabilityWindow && route.prerequisites.some(gate => gate.kind === "quest" && gate.id === PR.NEW_WAR)
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified" && e.field === NARMER_THUMPER_ENCOUNTER)
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified" && e.field === NARMER_BOUNTIES_ALL_DAY)
+                ? "permanent" : "unknown";
+        }
+    }
+    const publishedAvailability = verifiedPublishedDropAvailabilityFact(route.sourceId);
+    if (publishedAvailability && hasVerifiedOfficialDropTable(route)) return publishedAvailability[0];
     if (route.sourceKind === "other" && route.sourceId === "data:key/kullervos-hold" && route.availability === "available"
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 33.5: The Seven Crimes of Kullervo"))
         return "rotational";
@@ -408,19 +617,17 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "wfcd" && e.dataset === "WFCD: Plains resource gathering"
             && e.confidence === "verified" && e.recordPath === route.rewardItemId.slice("items:".length)))
         return "permanent";
-    if (route.sourceKind === "enemy" && route.availability === "available"
-        && /^data:resourcebyavatar\/(?:tusk|narmer)-thumper(?:-bull|-doma)?$/.test(route.sourceId)
+    if (route.sourceKind === "enemy" && route.availability === "available" && route.sourceId.startsWith("data:resourcebyavatar/")
+        && getThumperResourceFaction(route.sourceId)
         && route.evidence.some(e => e.source === "maintainer" && e.dataset === "Thumper resource identity crosswalk"
             && e.confidence === "verified" && e.recordPath === route.rewardItemId.slice("items:".length))
-        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Rebalance: Open World Economies")) {
-        if (route.sourceId.includes("/narmer-") && route.evidence.some(e => e.dataset === "Warframe Update 31: The New War"))
-            return "rotational";
-        if (route.sourceId.includes("/tusk-") && route.evidence.some(e => e.dataset === "Warframe Update 24.6: Plains of Eidolon Remaster"))
-            return "permanent";
-    }
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Rebalance: Open World Economies")) return "rotational";
     if (route.id?.startsWith("route:seasonal-vendor-cosmetic/") && route.sourceId === "data:baro/void-trader"
         && route.availability === "available" && route.evidence.some(e => e.dataset === "Warframe Wiki: Seasonal vendor cosmetics"
             && e.confidence === "verified")) return "rotational";
+    if (isActivePermanentIndexEnduranceRoute(route)) return "permanent";
+    const verifiedVendorStock = classifyVerifiedWikiVendorStock(route);
+    if (verifiedVendorStock) return verifiedVendorStock;
     if (route.context.isEvent === true) return "event-limited";
     if (route.sourceKind === "vendor" && route.availability === "available"
         && route.rewardItemId.startsWith("mods:/Lotus/Powersuits/")
@@ -486,10 +693,24 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         return "permanent";
     if (route.sourceKind === "enemy" && route.id?.startsWith("route:regional-enemy-resource/")
         && route.availability === "available" && route.context.enemyId === route.sourceId
-        && route.evidence.some(e => e.source === "official" && (e.field === "Enemy Region Resource roll" || (route.sourceId === "data:resourcebyavatar/tusk-hellion"
-            && e.field === "Enemy Region Resource roll (identical published rows consolidated)")) && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "official" && e.confidence === "verified" && (e.field === "Enemy Region Resource roll"
+            || (e.field === "Enemy Region Resource roll (identical published rows consolidated)"
+                && (route.sourceId === "data:resourcebyavatar/tusk-hellion" || hasVerifiedPlainsDargynScope(route)))))
         && route.evidence.some(e => e.source === "warframe-wiki" && e.field === "Regional enemy list" && e.confidence === "verified"))
         return "permanent";
+    if (route.sourceKind === "enemy" && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Salvage"
+        && route.availability === "available" && route.context.enemyId === route.sourceId
+        && route.context.stageLabel === "Break the storage container" && chance.kind === "conditional"
+        && chance.semantics === "table-slot" && chance.trigger.kind === "known"
+        && chance.trigger.semantics === "independent-roll" && chance.trigger.value === .25) {
+        const named = VERIFIED_SALVAGE_CONTAINERS[route.sourceId];
+        if (named && route.context.locationLabel === named[1] && route.prerequisites.some(gate => gate.id === named[2])
+            && route.evidence.some(e => e.source === "official" && e.dataset === "Digital Extremes published drop tables"
+                && e.field === "Container Region Resource trigger and table selection" && e.confidence === "verified"
+                && e.locator === `Resource Drops by Source :: ${named[0]} :: row[0]`)
+            && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Storage Container"
+                && e.sourceUrl === "https://wiki.warframe.com/w/Storage_Container?oldid=2827721" && e.confidence === "verified")) return "permanent";
+    }
     if (route.sourceKind === "enemy" && route.id?.startsWith("route:regional-boss-resource/")
         && route.availability === "available" && route.context.nodeId
         && route.evidence.some(e => e.source === "official" && e.confidence === "verified")
@@ -500,14 +721,18 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.rewardItemId === "items:/Lotus/Types/Game/Projections/T5VoidProjectionImmortalOmniA"
         && route.evidence.some(e => e.dataset === "Warframe Wiki: Requiem Eterna")) return "rotational";
     if (route.rewardItemId === "items:/Lotus/Types/Game/Projections/T5VoidProjectionImmortalOmniA"
-        && route.evidence.some(e => e.dataset === "Warframe Wiki: Requiem Eterna")
+        && route.evidence.some(e => e.dataset === "Warframe Wiki: Requiem Eterna"
+            || e.source === "warframe-wiki" && e.confidence === "verified" && e.locator === "Void Relic#Acquisition")
         && ["data:activity/requiem/thralls", "data:activity/requiem/hounds", "data:market/platinum", "data:relic/requiem/eterna"].includes(route.sourceId)) return "permanent";
     if (route.sourceKind === "relic" && /^data:relic\/requiem\/(i|ii|iii|iv)$/i.test(route.sourceId)
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 42")) return "permanent";
     if (route.sourceKind === "other" && route.sourceId === "data:additionalitembyavatar/entrati-netracell-coffer"
-        && route.id === "route:netracell-lanthorn/coffer" && route.availability === "available"
-        && route.evidence.some(e => e.source === "official" && e.field === "Netracell coffer guaranteed Lanthorn"
-            && e.confidence === "verified")) return "permanent";
+        && route.rewardItemId === "items:/Lotus/Types/Gameplay/Zariman/Resources/ZarimanMiscItemB"
+        && route.context.stageLabel === "Open the Netracell coffer" && route.availability === "available"
+        && route.prerequisites.some(p => p.kind === "quest" && p.id === PR.WHISPERS_WALL)
+        && route.evidence.some(e => e.source === "official" && e.confidence === "verified"
+            && e.locator === "Additional Item Drops by Source :: Entrati Netracell Coffer :: row[0]"
+            && e.field === "Entrati Netracell Coffer | Additional Item Drop Chance: 100.00% | Entrati Lanthorn — Very Common (100.00%)")) return "permanent";
     if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/fortuna/nightcap"
         && route.availability === "available"
         && ((route.evidence.some(e => e.source === "warframe-wiki"
@@ -553,10 +778,9 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     if (route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/SteelEssence"
         && route.availability === "available" && route.evidence.some(e => e.source === "official" || e.source === "warframe-wiki")
         && (route.sourceId.startsWith("data:activity/steel-path/") || route.sourceId === "data:node/duviri/endless-tier-9"
-            || route.sourceId === "data:transient/the-descendia-steel-essence-rewards-steel-path"
             || route.sourceKind === "enemy")) {
-        // One-time and weekly rewards need a claim-state check before recommendation.
-        if (["data:activity/steel-path/planet-completion", "data:transient/the-descendia-steel-essence-rewards-steel-path"].includes(route.sourceId)) return "unknown";
+        // Planet completion is a one-time, account-specific reward.
+        if (route.sourceId === "data:activity/steel-path/planet-completion") return "unknown";
         if (route.sourceId === "data:activity/steel-path/incursions") return "rotational";
         return "permanent";
     }
@@ -591,11 +815,23 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "official" && e.confidence === "verified")
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Bounty" && e.confidence === "verified"))
         return "permanent";
+    if (route.sourceKind === "enemy" && route.sourceId === "data:node/eris-mortem/oestrus"
+        && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/SyringeComponent" && route.availability === "available"
+        && route.context.nodeId === route.sourceId && route.context.gameMode === "Infested Salvage" && route.repeatability === "repeatable"
+        && route.prerequisites.some(p => p.id === PR.JUNCTION_PLUTO_SEDNA)
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.locator === "Antiserum Injector Fragment#Farming_Locations"
+            && e.confidence === "verified" && e.field?.includes("{{MissionTable|Oestrus}}"))) return "permanent";
     if (route.sourceKind === "enemy" && route.sourceId === "data:resourcebyavatar/sandstorm-commander"
         && route.rewardItemId === "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA"
         && route.availability === "available" && route.prerequisites.some(p => p.id === "quest_tau")
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 45: Tau" && e.confidence === "verified"))
         return "permanent";
+    if (route.sourceKind === "mission" && route.sourceId === "data:activity/fables-frontiers/weekly-exterminate"
+        && route.rewardItemId === "items:/Lotus/Types/Recipes/Components/SurgeEximusBallBlueprint" && route.availability === "available"
+        && route.repeatability === "weekly" && route.prerequisitesDisposition === "partially-known"
+        && route.prerequisites.some(p => p.id === PR.THE_HEX_FINALE) && route.prerequisites.some(p => p.id === PR.SYNDICATE_HEX_RANK5)
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
+            && e.locator === "Fables & Frontiers#Oops!_All_Eximus!" && e.field?.includes("[[Reset|once per week]]"))) return "rotational";
     if (route.sourceKind === "mission" && route.sourceId === "data:node/perita/garnet"
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 45: Tau")) return "permanent";
     if (route.sourceKind === "mission" && route.sourceId.startsWith("data:bounty/tau/")
@@ -637,7 +873,6 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.availability === "available") {
         if (route.evidence.some(e => e.dataset === "Official Omni Forma rewards" && e.confidence === "verified")
             && (route.sourceId === "data:transient/arbitrations" || route.sourceId.startsWith("data:transient/temporal-archimedea-")
-                || route.sourceId === "data:transient/the-descendia-rare-rewards-steel-path"
                 || route.sourceId === "data:transient/the-icebind-crested-frozen-chests"
                 || route.sourceId === "data:vendor/baro-ki-teer/void-surplus")) return "rotational";
         if (route.id?.startsWith("route:omni-forma/") && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified")
@@ -762,10 +997,12 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 43: Jade Shadows: Constellations"))
         return "permanent";
     if (route.sourceKind === "mission" && route.sourceId === "data:activity/kahl-garrison/break-narmer" && route.availability === "available"
-        && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/KahlCreds"
-        && route.prerequisites.some(p => p.id === "quest_veilbreaker")
-        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 32: Veilbreaker" && e.confidence === "verified"))
-        return "permanent";
+        && route.rewardItemId === "items:/Lotus/Types/Items/MiscItems/KahlCreds" && route.context.gameMode === "Break Narmer"
+        && route.context.stageLabel === "Complete weekly Break Narmer mission challenges"
+        && route.prerequisites.some(p => p.kind === "quest" && p.id === PR.VEILBREAKER)
+        && route.repeatability === "weekly" && route.quantityMin === null && route.quantityMax === null
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified" && e.locator === "Stock#Acquisition")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified" && e.locator === "Break Narmer#Lead")) return "rotational";
     if (route.sourceKind === "quest" && route.sourceId === "data:quest/jade-shadows-constellations" && route.availability === "available"
         && route.rewardItemId === "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionBlueprint"
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 43: Jade Shadows: Constellations" && e.confidence === "verified"))
@@ -816,7 +1053,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/fortuna/nightcap"
                 && route.prerequisites.some(p => p.id === "syndicate_nightcap" && p.minimum === 4)
                 && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Nokko acquisition" && e.confidence === "verified"))))
-        return "permanent";
+        return route.sourceKind === "mission" && route.context.difficulty === "Steel Path" ? "rotational" : "permanent";
     if (route.sourceKind === "mission" && route.availability === "available"
         && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Narin(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
         && ["halako-perimeter", "the-greenway", "everview-arc", "tuvul-commons", "oro-works"].some(n => route.sourceId === "data:node/zariman/" + n)
@@ -888,7 +1125,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     if (route.sourceKind === "mission" && route.context.nodeId && route.context.isEvent === false
         && route.evidence.some((e) => e.source === "official" && e.recordKey === "Missions")) return "permanent";
 
-    if (route.sourceKind === "mission" && route.context.nodeId && route.context.isEvent === false
+    if (route.sourceKind === "mission" && route.availability === "available" && route.context.nodeId && route.context.isEvent === false
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Region Resource")) return "permanent";
     if (route.sourceKind === "vendor" && route.availability === "available"
         && STABLE_EXPORT_SYNDICATE_SOURCES.has(route.sourceId)
@@ -898,9 +1135,47 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.prerequisites.some((p) => p.id === "system_clan_dojo_access")
         && route.evidence.some((e) => e.source === "public-export"
             && e.dataset === "Warframe Public Export: ExportRecipes.json" && e.confidence === "verified")) return "permanent";
-    if (route.sourceKind === "other" && route.sourceId === "data:sentinel/inherent"
-        && route.availability === "available" && route.inputDisposition === "known" && route.inputs.length === 1
-        && route.evidence.some((e) => e.source === "public-export"
-            && e.dataset === "Warframe Public Export: ExportSentinels.json" && e.confidence === "verified")) return "permanent";
+    if (route.availability === "available") {
+        if (!route.context.isEvent && route.context.stageLabel === "Final stage"
+            && route.evidence.some(e => e.source === "official" && e.dataset === "Digital Extremes published drop tables"
+                && e.confidence === "verified" && e.locator?.startsWith(`Tau Fornax Bounty Rewards :: ${route.context.bountyTier} :: Final stage :: `))) {
+            const isTutorialWindow = route.context.availabilityWindow?.startsWith("Tau quest — ") === true;
+            if (route.sourceKind === "mission" && !isTutorialWindow && route.repeatability !== "one-time"
+                && /^data:bounty\/fornax\/level-(?:55-60|65-70|75-80|85-90)-tau-fornax-(?:docks|junkyard|casino)-bounty$/.test(route.sourceId)
+                && route.prerequisites.some(p => p.kind === "quest" && p.id === PR.TAU_QUEST)) {
+                return "permanent";
+            }
+            if (route.sourceKind === "quest" && route.sourceId === "data:quest/tau" && isTutorialWindow && route.repeatability === "one-time"
+                && !route.prerequisites.some(p => p.id === PR.TAU_QUEST)
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Tau (Quest)" && e.confidence === "verified")) {
+                return "permanent";
+            }
+            return "unknown";
+        }
+        if (route.sourceKind === "clan" && route.sourceId === "data:dojo/dry-dock" && route.context.variant === "Sigma"
+            && route.prerequisites.some(p => p.id === PR.CLAN_DRY_DOCK)
+            && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Railjack/Armaments"
+                && e.confidence === "verified" && e.locator === "Railjack/Armaments#Lead")) {
+            return "permanent";
+        }
+        if (route.sourceKind === "other" && route.context.stageLabel === "Loved" && route.repeatability === "one-time") {
+            if (/^data:kim\/date-scene\/(?:amir|aoi|arthur|eleanor|lettie|quincy)$/.test(route.sourceId)
+                && route.prerequisites.some(p => p.kind === "quest" && p.id === PR.THE_HEX)
+                && route.evidence.some(e => e.source === "official" && e.dataset === "Update 45: Tau"
+                    && e.confidence === "verified" && e.locator === "Update 45: Tau#The Hex Captura Scene Dates")) return "permanent";
+            if (/^data:kim\/date-scene\/(?:lyon|marie|roathe)$/.test(route.sourceId)
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Kinemantik Instant Messenger"
+                    && e.confidence === "verified" && e.locator?.startsWith("Kinemantik Instant Messenger#"))) return "permanent";
+        }
+        if (route.sourceKind === "other" && route.sourceId === "data:sentinel/inherent" && route.inputDisposition === "none"
+            && (route.rewardItemId.startsWith("items:/Lotus/Types/Sentinels/SentinelWeapons/")
+                || route.rewardItemId === "items:/Lotus/Types/Friendly/Pets/MoaPets/MoaPetComponents/HextraWeapon")) {
+            const parent = route.prerequisites.find(p => p.kind === "item-balance" && p.minimum === 1
+                && p.id.startsWith("items:/Lotus/Types/Sentinels/SentinelPowersuits/"));
+            if (parent && route.evidence.some(e => e.source === "public-export" && e.dataset === "Warframe Public Export: ExportSentinels.json"
+                && e.confidence === "verified" && e.locator === `ExportSentinels.json#${parent.id.slice("items:".length)}.defaultWeapon`
+                && e.field === `defaultWeapon: ${route.rewardItemId.slice("items:".length)}`)) return "permanent";
+        }
+    }
     return classifyWave2Family(route) ?? "unknown";
 }

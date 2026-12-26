@@ -12,7 +12,7 @@ import {
   WorkspacePillButton,
   WorkspaceStat,
 } from "../components/workspace/WorkspaceChrome";
-import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
+import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import {
   getHighestOwnedArcaneRank,
   getHighestOwnedArcaneRankWithFallback,
@@ -417,7 +417,7 @@ function CatalogControlBand({
 }
 
 function openArcaneDossier(entry: ModEntry) {
-  window.location.hash = buildSearchDetailHash({ kind: "arcane", id: entry.path });
+  openSearchDetailFromWorkspace({ kind: "arcane", id: entry.path });
 }
 
 export default function ArcanesPage() {

@@ -11,7 +11,7 @@ const official = JSON.parse(gunzipSync(readFileSync("scripts/data/official-drop-
 const recipes = readFileSync("external/warframe-public-export-plus/raw/ExportRecipes.json");
 describe("Oraxia acquisition", () => {
     it("keeps chest chances separate from the guaranteed exchange", () => {
-        expect(() => auditOraxiaBlueprints(routes, recipes, official.rows, official.sha256)).not.toThrow();
+        auditOraxiaBlueprints(routes, recipes, official.rows, official.sha256);
         const offers = routes.filter(r => r.id.startsWith("route:oraxia-husk-exchange/"));
         expect(offers.map(r => r.inputs[0]?.count).sort((a,b) => (a ?? 0) - (b ?? 0))).toEqual([20,20,20,60]);
         expect(offers.every(r => r.inputs[0]?.itemId === SCUTTLER_HUSK && classifyRouteAvailability(r) === "permanent")).toBe(true);
@@ -22,7 +22,8 @@ describe("Oraxia acquisition", () => {
     it("rejects altered chest rates and prices", () => {
         const changed = official.rows.map(r => r.label === "Oraxia Blueprint" ? {...r, chance: .1} : r);
         expect(() => auditOraxiaBlueprints(routes, recipes, changed, official.sha256)).toThrow("chest");
-        const priceChanged = routes.map(r => r.id.startsWith("route:oraxia-husk-exchange/") ? {...r, inputs: []} : r);
-        expect(() => auditOraxiaBlueprints(priceChanged, recipes, official.rows, official.sha256)).toThrow();
+        const priceChanged = routes.map(r => r.id.startsWith("route:oraxia-husk-exchange/") && r.rewardAlias.value === "Oraxia Blueprint"
+            ? { ...r, inputs: [{ itemId: SCUTTLER_HUSK, count: 59 }] } : r);
+        expect(() => auditOraxiaBlueprints(priceChanged, recipes, official.rows, official.sha256)).toThrow(/Oraxia acquisition changed: .*OraxiaBlueprint.*inputs/);
     });
 });

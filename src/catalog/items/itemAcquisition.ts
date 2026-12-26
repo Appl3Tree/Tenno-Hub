@@ -2,20 +2,29 @@ import { SYNDICATE_VENDOR_CATALOG, type SyndicateCostLine } from "../../domain/c
 import { exactOfferingIdentity } from "../../domain/syndicates/offeringIdentityCandidates";
 import { canonicalizeVendorSourceId, getSyndicateAcquisitionRoutes, type SyndicateAcquisitionRoute } from "../../domain/syndicates/vendorAcquisition";
 
+import {
+    evaluateCatalogRecordEligibility,
+    formatPlayerAuthoritativeDisposition,
+    type CatalogRecordEligibility,
+} from "../../domain/catalog/acquisitionEligibility";
 import { getCanonicalCatalogId } from "../../domain/catalog/catalogIdentity";
 import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
+import { fetchAcquisitionAssetJson, getActiveAcquisitionManifest } from "../../domain/items/acquisitionAssetManifest";
+import {
+    loadVerifiedAcquisitionBucket,
+    normalizeAcquisitionRouteVendorIds,
+} from "../../domain/items/acquisitionBucketLoader";
+import { alternateCatalogPrefixId } from "../../domain/items/acquisitionDispositionSnapshot";
 import type { AcquisitionRoute, NormalizedAcquisitionRouteDataset } from "../../domain/items/normalizedFarmingData";
 import ROUTE_SOURCE_INDEX_JSON from "../../data/_generated/acquisition-route-sources.v2.auto.json";
-import { acquisitionBucketForId, acquisitionBucketPath } from "../../domain/items/acquisitionRouteBuckets";
+import { acquisitionBucketForId } from "../../domain/items/acquisitionRouteBuckets";
 
 export type AcquisitionDef = {
     sources: string[];
     routes: AcquisitionRoute[];
 };
 
-let normalizedRouteDatasetPromise: Promise<NormalizedAcquisitionRouteDataset> | null = null;
-const bucketCache = new Map<number, Promise<Map<string, AcquisitionRoute[]>>>();
-const MAX_CACHED_BUCKETS = 8;
+const normalizedRouteDatasetPromiseByVersion = new Map<string, Promise<NormalizedAcquisitionRouteDataset>>();
 
 function normalizeSources(rawSources: unknown): string[] {
     const sources = Array.isArray(rawSources) ? rawSources : [];
@@ -26,6 +35,7 @@ function normalizeSources(rawSources: unknown): string[] {
     return Array.from(new Set(normalized)).sort((a, b) => a.localeCompare(b));
 }
 
+// The compact index and its derived lookups are bundled JS, not fetched manifest assets.
 const ACQUISITION_BY_CATALOG_ID: Record<string, AcquisitionDef | null> = Object.create(null);
 const routeIndex = ROUTE_SOURCE_INDEX_JSON as {
     sourcePool: string[];
@@ -78,33 +88,12 @@ function getLazyAcquisitionDef(canonicalId: string): AcquisitionDef | null {
     return def;
 }
 
-async function fetchRouteJson(assetPath: string): Promise<unknown> {
-            const rawBaseUrl = import.meta.env?.BASE_URL ?? "/";
-            const baseUrl = rawBaseUrl.endsWith("/") ? rawBaseUrl : `${rawBaseUrl}/`;
-            const response = await fetch(`${baseUrl}${assetPath}`);
-            if (!response.ok) throw new Error(`Failed to load normalized acquisition routes (${response.status}).`);
-            const body = response.body;
-            if (!body) throw new Error("Normalized acquisition route snapshot has no response body.");
-
-            // Fetch transparently decodes HTTP Content-Encoding. Some static hosts serve the
-            // .gz asset as an opaque file instead, so only inflate when the response has no
-            // transport encoding and the body is still the raw gzip payload.
-            const contentEncoding = response.headers.get("content-encoding")?.trim().toLowerCase();
-            return contentEncoding && contentEncoding !== "identity"
-                ? await response.json()
-                : await (async () => {
-                    if (typeof DecompressionStream === "undefined") {
-                        throw new Error("This browser cannot decompress the normalized acquisition data snapshot.");
-                    }
-                    const decompressed = body.pipeThrough(new DecompressionStream("gzip"));
-                    return new Response(decompressed).json();
-                })();
-}
-
 export function loadNormalizedAcquisitionRouteDataset(): Promise<NormalizedAcquisitionRouteDataset> {
-    if (!normalizedRouteDatasetPromise) {
-        normalizedRouteDatasetPromise = (async () => {
-            const payload = await fetchRouteJson("data/acquisition-routes.v2.auto.json.gz");
+    const manifest = getActiveAcquisitionManifest();
+    const version = manifest.manifestVersion;
+    let pending = normalizedRouteDatasetPromiseByVersion.get(version);
+    if (!pending) {
+        pending = fetchAcquisitionAssetJson("routes", undefined, manifest).then((payload) => {
             if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
                 throw new Error("Normalized acquisition route snapshot has an invalid root.");
             }
@@ -113,41 +102,12 @@ export function loadNormalizedAcquisitionRouteDataset(): Promise<NormalizedAcqui
                 throw new Error("Normalized acquisition route snapshot has an unsupported schema.");
             }
             return payload as NormalizedAcquisitionRouteDataset;
-        })().catch((error: unknown) => {
-            normalizedRouteDatasetPromise = null;
-            throw error;
-        });
-    }
-    return normalizedRouteDatasetPromise;
-}
-
-async function loadAcquisitionBucket(bucket: number): Promise<Map<string, AcquisitionRoute[]>> {
-    let pending = bucketCache.get(bucket);
-    if (pending) {
-        bucketCache.delete(bucket);
-        bucketCache.set(bucket, pending);
-        return pending;
-    }
-    pending = fetchRouteJson(acquisitionBucketPath(bucket)).then((payload) => {
-            if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("Invalid acquisition bucket.");
-            const data = payload as { schemaVersion?: unknown; bucket?: unknown; routes?: unknown };
-            if (data.schemaVersion !== 1 || data.bucket !== bucket || !Array.isArray(data.routes)) throw new Error("Unsupported acquisition bucket.");
-            const acquisitionRoutes = data.routes as AcquisitionRoute[];
-            const byCatalogId = new Map<string, AcquisitionRoute[]>();
-            for (const route of acquisitionRoutes) {
-                if (acquisitionBucketForId(route.rewardItemId) !== bucket) throw new Error("Acquisition route is in the wrong bucket.");
-                const routes = byCatalogId.get(route.rewardItemId) ?? [];
-                routes.push(route);
-                byCatalogId.set(route.rewardItemId, routes);
-            }
-            for (const routes of byCatalogId.values()) routes.sort((a, b) => a.id.localeCompare(b.id));
-            return byCatalogId;
         }).catch((error: unknown) => {
-            bucketCache.delete(bucket);
+            normalizedRouteDatasetPromiseByVersion.delete(version);
             throw error;
         });
-    bucketCache.set(bucket, pending);
-    while (bucketCache.size > MAX_CACHED_BUCKETS) bucketCache.delete(bucketCache.keys().next().value!);
+        normalizedRouteDatasetPromiseByVersion.set(version, pending);
+    }
     return pending;
 }
 
@@ -155,11 +115,7 @@ function canonicalSourceId(sourceId: string): string {
     return canonicalizeVendorSourceId(sourceId);
 }
 
-export function alternatePrefixCatalogId(id: string): string | null {
-    if (id.startsWith("items:")) return `mods:${id.slice("items:".length)}`;
-    if (id.startsWith("mods:")) return `items:${id.slice("mods:".length)}`;
-    return null;
-}
+export const alternatePrefixCatalogId = alternateCatalogPrefixId;
 
 function hasCatalogAcquisition(canonicalId: string, requestedId: string): boolean {
     return Boolean(
@@ -170,20 +126,38 @@ function hasCatalogAcquisition(canonicalId: string, requestedId: string): boolea
     );
 }
 
-/** Resolve aliases and the parallel items:/mods: namespace used by WFCD exports. */
-export function resolveAcquisitionCatalogId(requested: string): string {
-    const canonical = getCanonicalCatalogId(routeIndex.canonicalByCatalogId?.[requested] ?? requested);
+/** A verified route alias can share routes without sharing crafting or disposition identity. */
+function resolveAcquisitionCatalogId(requested: string, exactId: string): string {
+    const mapped = routeIndex.canonicalByCatalogId?.[requested] ?? routeIndex.canonicalByCatalogId?.[exactId];
+    const canonical = mapped ? getCanonicalCatalogId(mapped) : exactId;
     if (hasCatalogAcquisition(canonical, requested)) return canonical;
-    const alternate = alternatePrefixCatalogId(requested);
+    const alternate = alternatePrefixCatalogId(exactId);
     if (!alternate) return canonical;
     const alternateCanonical = getCanonicalCatalogId(routeIndex.canonicalByCatalogId?.[alternate] ?? alternate);
     return hasCatalogAcquisition(alternateCanonical, alternate) ? alternateCanonical : canonical;
 }
 
-function normalizeAcquisitionRoute(route: AcquisitionRoute): AcquisitionRoute {
-    const sourceId = canonicalSourceId(route.sourceId);
-    return sourceId === route.sourceId ? route : { ...route, sourceId, context: { ...route.context, vendorId: route.context.vendorId ? canonicalSourceId(route.context.vendorId) : undefined } };
+type AcquisitionIdentity = Pick<CatalogRecordEligibility, "canShowAcquisitionRoutes" | "authoritativeDisposition"> & {
+    catalogId: string;
+    routeCatalogId: string;
+};
+
+
+export function resolveAcquisitionIdentity(catalogId: string): AcquisitionIdentity {
+    const requested = catalogId.trim();
+    const exact = evaluateCatalogRecordEligibility(requested);
+    const routeCatalogId = exact.canShowAcquisitionRoutes
+        ? resolveAcquisitionCatalogId(requested, exact.canonicalId)
+        : exact.canonicalId;
+    const eligibility = routeCatalogId === exact.canonicalId ? exact : evaluateCatalogRecordEligibility(routeCatalogId);
+    return {
+        catalogId: exact.canonicalId,
+        routeCatalogId,
+        canShowAcquisitionRoutes: eligibility.canShowAcquisitionRoutes,
+        authoritativeDisposition: formatPlayerAuthoritativeDisposition(eligibility),
+    };
 }
+
 
 function vendorCurrencyId(route: SyndicateAcquisitionRoute): string {
     return `currency:standing/${route.syndicateId.replace(/^syndicate_/, "").replaceAll("_", "-")}`;
@@ -406,8 +380,9 @@ export function synthesizeVendorRoute(catalogId: string, route: SyndicateAcquisi
 }
 
 export function getAcquisitionByCatalogId(catalogId: CatalogId): AcquisitionDef | null {
-    const requested = String(catalogId);
-    const canonical = resolveAcquisitionCatalogId(requested);
+    const requested = catalogId.trim();
+    const { routeCatalogId: canonical, canShowAcquisitionRoutes } = resolveAcquisitionIdentity(requested);
+    if (!canShowAcquisitionRoutes) return null;
     const existing = getLazyAcquisitionDef(canonical) ?? getLazyAcquisitionDef(requested);
     const sources = normalizeSources([
         ...(existing?.sources ?? []).map(canonicalSourceId),
@@ -416,14 +391,8 @@ export function getAcquisitionByCatalogId(catalogId: CatalogId): AcquisitionDef 
     return sources.length ? { sources, routes: existing?.routes ?? [] } : null;
 }
 
-export async function getAcquisitionRoutesByCatalogId(catalogId: CatalogId): Promise<readonly AcquisitionRoute[]> {
-    const requested = String(catalogId);
-    const canonical = resolveAcquisitionCatalogId(requested);
-    const hasBucketRoutes = Boolean(
-        getLazyAcquisitionDef(canonical) || routeIndex.byCatalogId[canonical] || routeIndex.byCatalogId[requested],
-    );
-    const bucketRoutes = hasBucketRoutes ? await loadAcquisitionBucket(acquisitionBucketForId(canonical)) : null;
-    const normalizedRoutes = (bucketRoutes?.get(canonical) ?? []).map(normalizeAcquisitionRoute);
+/** Match supplemented offers against the same authoritative route snapshot served to the browser. */
+export function getVendorAcquisitionSupplements(canonical: string, normalizedRoutes: readonly AcquisitionRoute[]): AcquisitionRoute[] {
     const vendorRoutes = getSyndicateAcquisitionRoutes(canonical);
 
     const offerCountByVendorSource = new Map<string, number>();
@@ -452,5 +421,18 @@ export async function getAcquisitionRoutesByCatalogId(catalogId: CatalogId): Pro
         seenSynthesizedOffers.add(offerSig);
         synthesized.push(candidate);
     }
-    return [...normalizedRoutes, ...synthesized];
+    return synthesized;
+}
+
+export async function getAcquisitionRoutesByCatalogId(catalogId: CatalogId, manifest = getActiveAcquisitionManifest()): Promise<readonly AcquisitionRoute[]> {
+    const requested = catalogId.trim();
+    const { routeCatalogId: canonical, canShowAcquisitionRoutes } = resolveAcquisitionIdentity(requested);
+    if (!canShowAcquisitionRoutes) return [];
+    const hasBucketRoutes = Boolean(
+        getLazyAcquisitionDef(canonical) || routeIndex.byCatalogId[canonical] || routeIndex.byCatalogId[requested],
+    );
+    const bucketRoutes = hasBucketRoutes ? await loadVerifiedAcquisitionBucket(acquisitionBucketForId(canonical), manifest) : null;
+    const routes = bucketRoutes?.get(canonical)?.map(normalizeAcquisitionRouteVendorIds) ?? [];
+    const vendorRoutes = getVendorAcquisitionSupplements(canonical, routes);
+    return vendorRoutes.length ? routes.concat(vendorRoutes) : routes;
 }

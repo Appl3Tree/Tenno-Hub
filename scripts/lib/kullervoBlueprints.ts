@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { auditBlueprintRoutes, publishedBlueprintOffer } from "./auditWarframeBlueprintRoutes";
 import { KULLERVO_BANE } from "./kullervoBane";
 
 export const kullervoBlueprints = [
@@ -34,7 +35,8 @@ export function reconcileKullervoBlueprints(routes: readonly AcquisitionRoute[],
     return [...routes.filter(r => !ids.has(r.rewardItemId)), ...additions];
 }
 export function auditKullervoBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer) {
-    const actual = new Map(routes.map(r => [r.id, r]));
-    for (const route of reconcileKullervoBlueprints(routes, recipes))
-        if (JSON.stringify(route) !== JSON.stringify(actual.get(route.id))) throw new Error("Kullervo acquisition changed: " + route.rewardItemId);
+    auditBlueprintRoutes("Kullervo", routes, kullervoBlueprints.map(({ stem }) =>
+        `items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricus${stem}Blueprint`),
+        scoped => reconcileKullervoBlueprints(scoped, recipes),
+        (expected, shipped) => publishedBlueprintOffer(expected, shipped, "Kullervo's Archive", { "Kullervo's Bane": KULLERVO_BANE }, "corroboration"));
 }

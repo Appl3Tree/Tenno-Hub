@@ -223,8 +223,8 @@ export function auditConclaveVariantResourceSlots(routes: readonly AcquisitionRo
     }
 }
 
-// These three published B slots already have exact corrected variant routes.
-// Link the original diagnostics to those routes after validating their facts.
+// These slots have corrected pre-publication routes. The published table is
+// forensic evidence, not proof that the variant is a distinct playable farm.
 const resolvedVariantSlots: Record<string, string> = {
     "10X Alloy Plate": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
     "10X Cryotic": "items:/Lotus/Types/Items/MiscItems/Cryotic",
@@ -237,17 +237,54 @@ function isResolvedVariantSlot(row: OfficialRow) {
 export function normalizeResolvedConclaveVariantSlots(rows: OfficialRow[]) {
     return rows.map(row => isResolvedVariantSlot(row) ? { ...row, handledCurated: true as const } : row);
 }
-export function buildConclaveVariantSlotCrosswalk(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
+
+export interface ConclaveVariantSlotCrosswalkEntry {
+    sourceId: string;
+    label: string;
+    rotation: string | undefined;
+    chance: number;
+    sourceFingerprint: string;
+    routeId: string;
+    routeFingerprint: string;
+}
+
+function resolvedVariantSlotRows(rows: readonly OfficialRow[]) {
     const slots = rows.filter(isResolvedVariantSlot);
     if (slots.length !== 3 || new Set(slots.map(r => r.label)).size !== 3)
         throw new Error("Review Conclave variant B source slots.");
-    return slots.map(row => {
+    return slots;
+}
+
+function variantSlotFacts(row: OfficialRow) {
+    return { sourceId: row.sourceId, label: row.label, rotation: row.rotation, chance: row.chance,
+        sourceFingerprint: researchFingerprint({ section: row.section, sourceId: row.sourceId, label: row.label,
+            rotation: row.rotation, gameMode: row.gameMode, isEvent: row.isEvent, chance: row.chance }) };
+}
+
+export function buildConclaveVariantSlotCrosswalk(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]): ConclaveVariantSlotCrosswalkEntry[] {
+    return resolvedVariantSlotRows(rows).map(row => {
         const matches = routes.filter(r => r.sourceId === variantSource && r.rewardItemId === resolvedVariantSlots[row.label]
             && r.context.rotation === "B" && r.context.gameMode === "Conclave" && r.quantityMin === 10 && r.quantityMax === 10
             && r.chance.kind === "known" && Math.abs(r.chance.value - row.chance) < 1e-9);
         if (matches.length !== 1 || !matches[0]) throw new Error("Missing Conclave variant B route: " + row.label);
-        return { sourceId: row.sourceId, label: row.label, rotation: row.rotation, chance: row.chance,
-            sourceFingerprint: researchFingerprint({ section: row.section, sourceId: row.sourceId, label: row.label,
-                rotation: row.rotation, gameMode: row.gameMode, isEvent: row.isEvent, chance: row.chance }), routeId: matches[0].id, routeFingerprint: researchFingerprint(matches[0]) };
+        return { ...variantSlotFacts(row), routeId: matches[0].id, routeFingerprint: researchFingerprint(matches[0]) };
     }).sort((a, b) => a.label.localeCompare(b.label, "en"));
+}
+
+export function auditConclaveVariantSlotCrosswalk(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[],
+    entries: readonly ConclaveVariantSlotCrosswalkEntry[]): void {
+    const slots = resolvedVariantSlotRows(rows);
+    const routeIds = new Set(entries.map(entry => entry.routeId));
+    if (entries.length !== slots.length || routeIds.size !== slots.length)
+        throw new Error("Incomplete Conclave variant slot crosswalk.");
+    for (const row of slots) {
+        const entry = entries.find(e => e.label === row.label);
+        if (!entry || entry.sourceId !== row.sourceId || entry.rotation !== row.rotation || entry.chance !== row.chance
+            || entry.sourceFingerprint !== variantSlotFacts(row).sourceFingerprint || !entry.routeId
+            || !/^[a-f0-9]{64}$/.test(entry.routeFingerprint))
+            throw new Error("Invalid Conclave variant slot crosswalk: " + row.label);
+    }
+    if (routes.some(r => routeIds.has(r.id) || (!r.rewardItemId.startsWith("mods:")
+        && (r.sourceId === variantSource || r.sourceId === variantSource + "-extra"))))
+        throw new Error("Leaked Conclave variant PvP non-mod route.");
 }

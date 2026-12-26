@@ -27,6 +27,9 @@ describe("Corpus Ramsled resource tables", () => {
     });
     it("fails closed when a published counterpart changes", () => {
         expect(() => normalizeCorpusRamsledRows(rows.slice(0, -1))).toThrow();
+        const reordered = [...rows];
+        [reordered[4], reordered[5]] = [reordered[5]!, reordered[4]!];
+        expect(() => normalizeCorpusRamsledRows(reordered)).toThrow("published tables changed");
         expect(() => reconcileCorpusRamsled(routes.slice(0, -1))).toThrow();
     });
 });

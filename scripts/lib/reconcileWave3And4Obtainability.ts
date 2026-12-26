@@ -1,9 +1,36 @@
 import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import {
+    CINTA_ENIGMA_SOURCE, CINTA_ENIGMA_STAGE, readAridFearBlueprintOffer, readCintaEnigmaPayouts, readCompanionPayouts,
+    readFlareTourPosterOffer, readGrustragBoltPayout, readHemocyteCystolithPayout, readKroniaPrexPickups, readNihilKeyOffer, readRetiredPlayerPayouts,
+} from "../buildIndependentSourcesToItemsInventory";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { loadOnlineAcquisitionCorpus, type WikiLuaModuleObservation, type WikiPageObservation } from "./onlineAcquisitionCorpus";
+import { readNightwaveBlueprintOffers, type PassBPrimarySourceRef } from "./passBRouteOpportunityBridge";
+import { PR } from "../../src/domain/ids/prereqIds";
+import { sourcePrerequisiteGate } from "./inheritFarmingSourcePrerequisites";
 
 const WIKI = "https://wiki.warframe.com/w/";
 const FOUNDERS_SOURCE = "data:unobtainable/founders";
-const CIRCUIT_SOURCE = "data:duviri/circuit/steel-path";
+const GLYPH_PRISM = /^items:\/Lotus\/Types\/Restoratives\/Consumable\/GlyphConsumable(?:NoCharges)?$/;
+const SPECTER_REGIMENT = "items:/Lotus/Types/Game/SpectreArmies/";
+const TETHRA_BUILT_KEY = "items:/Lotus/Types/Keys/NightmareKeyShipyardsRetrieval";
+const CETUS_BAIT_SOURCE = "data:vendor/cetus/hai-luk";
+const CETUS_BAIT_RETIREMENT: SourceEvidence = {
+    source: "official",
+    dataset: "Digital Extremes: Plains of Eidolon Remaster (Update 24.6.0)",
+    sourceUrl: "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+    locator: "POE / CETUS ECONOMY REMASTER LITE",
+    field: "Replaced Bait Blueprints with Baits in Fisher Hai-Luk's Offerings.",
+    confidence: "verified",
+};
+const CORPUS_DIRECTORY = fileURLToPath(new URL("../../.cache/online-acquisition-corpus/", import.meta.url));
+const CONSERVATION_REGIONS = {
+    "Plains of Eidolon": ["cetus", "hub_cetus"],
+    "Orb Vallis": ["fortuna", "hub_fortuna"],
+    "Cambion Drift": ["deimos", "hub_necralisk"],
+} as const;
 
 function wiki(page: string, field: string): SourceEvidence {
     return {
@@ -19,8 +46,9 @@ function questStageGrantEvidence(recordPath: string, stageIndex: number): Source
     return {
         source: "public-export",
         dataset: "Warframe Public Export Plus: ExportKeys.json",
-        sourceUrl: "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/8ca032d0c3379476c8623d7361ad057a569d0ecc/ExportKeys.json",
+        sourceRevision: "8ca032d0c3379476c8623d7361ad057a569d0ecc",
         recordPath,
+        locator: `ExportKeys.json#${recordPath}.chainStages[${stageIndex}].itemsToGiveWhenTriggered`,
         field: `chainStages[${stageIndex}].itemsToGiveWhenTriggered`,
         confidence: "verified",
     };
@@ -75,6 +103,204 @@ function makeRoute(
     });
 }
 
+function wikiObservationEvidence(
+    observation: WikiLuaModuleObservation | WikiPageObservation, locator: string, field: string,
+): SourceEvidence {
+    return { ...wiki(observation.resolvedTitle, field), sourceUrl: observation.permanentUrl!,
+        sourceRevision: `revid:${observation.revid}`, retrievedAt: observation.retrievedAtUtc, locator, recordKey: observation.sha256! };
+}
+
+function pinnedWikiEvidence(proof: PassBPrimarySourceRef): SourceEvidence {
+    return { ...wiki(proof.locator.split("#", 1)[0]!, proof.excerpt!), sourceUrl: proof.url,
+        sourceRevision: `revid:${proof.revision}`, locator: proof.locator, recordKey: proof.sha256, retrievedAt: proof.retrievedAtUtc };
+}
+
+function reconcileConservationTags(
+    routes: AcquisitionRoute[], catalog: Readonly<Record<string, unknown>>, protectedItems: ReadonlySet<string>,
+): void {
+    if (!Object.keys(catalog).some(id => /^items:\/Lotus\/Types\/Items\/(?:Eidolon|Solaris|Deimos)\/AnimalTag/.test(id))
+        || !existsSync(`${CORPUS_DIRECTORY}/corpus-manifest.v1.json`)) return;
+    const corpus = loadOnlineAcquisitionCorpus(CORPUS_DIRECTORY);
+    const animalsTitle = "Module:Conservation/data", itemsTitle = "Module:Resources/data";
+    const animalsPage = corpus.getLuaModule("warframe_wiki", animalsTitle);
+    const itemsPage = corpus.getLuaModule("warframe_wiki", itemsTitle);
+    const page = corpus.getPageObservation("warframe_wiki", "Conservation");
+    const pinned = (observation: WikiLuaModuleObservation | WikiPageObservation | null, title: string): boolean =>
+        observation?.resolvedTitle === title && !!observation.permanentUrl && !!observation.revid && !!observation.sha256;
+    if (!animalsPage || !itemsPage || !page || !pinned(animalsPage, animalsTitle) || !pinned(itemsPage, itemsTitle)
+        || !pinned(page, "Conservation") || page.missing || page.isExternalOrInterwikiRedirect) return;
+    const rewards = page.fullAcquisitionSections.find(section => section.headingPath === "Mechanics > Tranq Rifle > Rewards");
+    const history = page.fullAcquisitionSections.find(section => section.headingPath === "Patch History");
+    const rule = rewards?.wikitext.split("\n").find(line => line.includes("is awarded [[Standing]] (if applicable) and species-specific tags"));
+    const counts = history?.wikitext.split("\n").find(line => line.includes("provide 2 animal capture Tags instead of 1") && line.includes("captures will award 3 Tags"));
+    if (!rewards || !history || !rule || !counts) return;
+    const payout = wikiObservationEvidence(page, rewards.locator, rule);
+    const quantities = wikiObservationEvidence(page, history.locator, counts);
+    const animals = corpus.getParsedLuaModule<{ Animals?: Record<string, { Origin?: string }> }>("warframe_wiki", animalsTitle)?.Animals;
+    const resources = corpus.getParsedLuaModule<{ Resources?: Record<string, { Type?: string; InternalName?: string }> }>("warframe_wiki", itemsTitle)?.Resources;
+    const routesByCapture = Map.groupBy(routes.filter(route => route.sourceKind === "other" && route.sourceId.endsWith("/conservation")),
+        route => `${route.rewardItemId}|${route.sourceId}`);
+    for (const [animal, { Origin: origin }] of Object.entries(animals ?? {})) {
+        if (!origin || !Object.hasOwn(CONSERVATION_REGIONS, origin)) continue;
+        const [region, hub] = CONSERVATION_REGIONS[origin as keyof typeof CONSERVATION_REGIONS];
+        const tag = `${animal} Tag`;
+        const resource = resources?.[tag];
+        if (resource?.Type !== "Conservation" || !resource.InternalName) continue;
+        const id = `items:${resource.InternalName}`;
+        if (!catalog[id] || protectedItems.has(id)) continue;
+        const source = `data:activity/${region}/conservation`;
+        const stageLabel = `Capture a ${animal}`;
+        const existing = routesByCapture.get(`${id}|${source}`);
+        const prior = existing?.[0];
+        if (prior && (existing?.length !== 1 || prior.inputs.length || prior.costs.length || prior.context.rotation || prior.context.isEvent
+            || (prior.availability !== "available" && prior.availability !== "unknown")
+            || (prior.context.stageLabel !== undefined && prior.context.stageLabel !== stageLabel)
+            || (prior.chance.kind !== "unknown" && (prior.chance.kind !== "known" || prior.chance.value !== 1 || prior.chance.semantics !== "guaranteed"))
+            || (prior.quantityMin !== null && prior.quantityMin !== 1) || (prior.quantityMax !== null && prior.quantityMax !== 1 && prior.quantityMax !== 3))) continue;
+        const evidence = [wikiObservationEvidence(animalsPage, `${animalsTitle}#Animals[${animal}].Origin`, `${animal} — ${origin}`),
+            wikiObservationEvidence(itemsPage, `${itemsTitle}#Resources[${tag}].InternalName`, `${tag} — ${resource.InternalName}`), payout, quantities];
+        const prerequisites = prior?.prerequisites ?? [];
+        const route = makeRoute(catalog, id, source, "other", tag, evidence, {
+            ...(prior ? { id: prior.id } : {}),
+            context: { ...prior?.context, stageLabel, locationLabel: origin }, quantityMin: 1, quantityMax: 3,
+            chance: { kind: "known", value: 1, semantics: "guaranteed" },
+            prerequisitesDisposition: "known", prerequisites: prerequisites.some(gate => gate.kind === "other" && gate.id === hub)
+                ? prerequisites : [...prerequisites, { kind: "other", id: hub }],
+        });
+        if (!route) continue;
+        if (prior) routes[routes.indexOf(prior)] = route;
+        else routes.push(route);
+    }
+}
+
+function unsupportedLegacyProjection(route: AcquisitionRoute): boolean {
+    const { sourceId, sourceKind, rewardItemId, context } = route;
+    const manual = route.rewardAlias.sourceDataset === "src/catalog/items/manualAcquisitionByCatalogId.ts";
+    if (manual && (
+        sourceId === "data:pets/moa" && rewardItemId === "items:/Lotus/Types/Friendly/Pets/MoaPets/MoaPetComponents/HextraWeapon"
+        || sourceId === "data:openworld/cetus/vasca" && rewardItemId === "items:/Lotus/Types/Game/CatbrowPet/VampireCatbrowPetPowerSuit"
+        || sourceId === "data:junction/earth-mars" && (rewardItemId === "items:/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryFeatureItem"
+            || rewardItemId === "items:/Lotus/Types/Items/ShipFeatureItems/VoidProjectionFeatureItem")
+        || sourceId === "data:nightwave/glassmaker" && (rewardItemId === "items:/Lotus/Types/Items/SyndicateDogTags/NoraGlassmakerDogTag"
+            || rewardItemId === "items:/Lotus/Types/PickUps/Nightwave/CephalonFissureTimePointItem")
+        || sourceId === "data:vendor/relay/varzia" && (rewardItemId === "items:/Lotus/Types/Recipes/Drones/AdvancedResourceDroneBlueprint"
+            || rewardItemId === "items:/Lotus/Types/Recipes/Drones/AdvancedUcResourceDroneBlueprint")
+        || sourceId === "data:activity/hollvania/scaldra-paratroopers" && rewardItemId === "items:/Lotus/Types/Restoratives/ThermianRPGSummon"
+        || sourceId === "data:operator/amp-starter" && rewardItemId === "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingBarrel"
+    )) return true;
+    // The DE table triggers a regional resource selection, not a faction-wide Salvage payout.
+    if (rewardItemId === "items:/Lotus/Types/Items/MiscItems/Salvage" && sourceKind === "enemy"
+        && route.rewardAlias.sourceDataset === "Warframe Wiki: Region Resource" && !context.nodeId && !context.locationLabel
+        && /^data:resourcebyavatar\/(?:common|uncommon)-(?:grineer|corpus)-storage-container$/.test(sourceId)) return true;
+    // Minerva sells these three recipes, not the completed weapon parts.
+    if (manual && sourceId === "data:vendor/hollvania/the-hex"
+        && /^items:\/Lotus\/Types\/Recipes\/Weapons\/WeaponParts\/LasrianNoxPlayerWeapon(?:Barrel|Receiver|Stock)$/.test(rewardItemId)) return true;
+    if (manual && sourceId === "data:events/plague-star"
+        && (rewardItemId === "items:/Lotus/Types/Items/Eidolon/InfestedEventIngredient"
+            || /^items:\/Lotus\/Weapons\/Ostron\/Melee\/ModularMeleeInfested\/Tips\/PvPVariantInfestedTip(?:One|Two)$/.test(rewardItemId))) return true;
+    // These are clan assets and crafting outputs, not personal event grants.
+    if (route.id.startsWith("route:wave3-4/") && sourceId === "data:unobtainable/legacy"
+        && (rewardItemId.startsWith(SPECTER_REGIMENT) || rewardItemId === TETHRA_BUILT_KEY)) return true;
+    // Two excluded Public Export records share the name; neither is a live Platinum listing.
+    if (route.id.startsWith("route:wave3-4/") && sourceId === "data:market/platinum" && GLYPH_PRISM.test(rewardItemId)) return true;
+    // These are Foundry outputs. The cited quest or fight awards only the
+    // blueprint (and Yareli's component blueprints come from Dojo research).
+    if (manual && (sourceId === "data:quest/the-old-peace" && rewardItemId === "items:/Lotus/Powersuits/DemonFrame/DemonFrame"
+        || sourceId === "data:quest/the-waverider" && /^items:\/Lotus\/(?:Powersuits\/Yareli\/Yareli|Types\/Recipes\/WarframeRecipes\/Yareli(?:Chassis|Helmet|Systems)Component)$/.test(rewardItemId)
+        || sourceId === "data:duviri/kullervo" && /^items:\/Lotus\/(?:Powersuits\/PaxDuviricus\/PaxDuviricus|Types\/Recipes\/WarframeRecipes\/PaxDuviricus(?:Chassis|Helmet|Systems)Component)$/.test(rewardItemId))) return true;
+    if (manual && sourceId === "data:quest/rising-tide"
+        && /^items:\/Lotus\/Types\/Items\/ShipFeatureItems\/Railjack\/(?:DamagedRailjack(?:HoodBrace|Hood|Hull|NacelleLeft|NacelleRight|Tail)FeatureItem|Railjack(?:HoodBrace|Hood|Hull|NacelleLeft|NacelleRight|Tail)FeatureItemBlueprint)$/.test(rewardItemId)) return true;
+    if (manual && sourceId === "data:quest/vors-prize"
+        && /^items:\/Lotus\/Types\/Items\/ShipFeatureItems\/(?:Alerts|ModsFusion|ModsTransmute|Mods|EarthNavigation|Clan|SolarChart)FeatureItem$/.test(rewardItemId)) return true;
+    // These quests, events and Invasions award recipes, not the crafted outputs.
+    if (manual && (
+        sourceId === "data:quest/veilbreaker" && rewardItemId === "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardFeatureItem"
+        || sourceId === "data:quest/the-war-within" && rewardItemId === "items:/Lotus/Types/Items/ShipFeatureItems/PersonalQuartersFeatureItem"
+        || sourceId === "data:events/razorback-armada" && rewardItemId === "items:/Lotus/Types/Restoratives/Consumable/RazorbackCipher"
+        || sourceId === "data:invasion/rewards" && rewardItemId === "items:/Lotus/Weapons/Grineer/Pistols/WraithTwinVipers/WraithTwinVipers"
+        || sourceId === "data:eidolon/hunts" && rewardItemId === "items:/Lotus/Types/Recipes/EidolonRecipes/SentientCoreConversionABlueprint"
+    )) return true;
+    // Air Support Charges are crafted; being granted the reusable recipe does
+    // not also place built charges in the inventory.
+    if (manual && sourceId === "data:foundry/air-support-blueprint" && rewardItemId === "items:/Lotus/Types/Restoratives/LisetAirSupport") return true;
+    // Nightwave reputation is tracked as season progress; these two internal
+    // counters are not a separately awarded inventory item.
+    if (manual && sourceId === "data:nightwave/standing"
+        && /^items:\/Lotus\/Types\/Items\/SyndicateDogTags\/Nora(?:Infested|Wolf)DogTag$/.test(rewardItemId)) return true;
+    // Helminth#Metamorphosis identifies Sentient Appetite as a rank 8 feeding mechanic, not a resource award.
+    if (manual && sourceId === "data:system/helminth"
+        && rewardItemId === "items:/Lotus/Types/Items/InfestedFoundry/HelminthAppetiteCooldownReducer") return true;
+    // The current DE Cetus tables award the generic Eidolon Lens Blueprint, not these school recipes.
+    if (manual && route.availability === "unknown" && sourceId === "data:bounty/cetus/level-40-60-cetus-bounty"
+        && /^items:\/Lotus\/Types\/Recipes\/Lens\/(?:Attack|Defense|Power|Tactic|Ward)LensOstronBlueprint$/.test(rewardItemId)) return true;
+    if (manual && sourceId === "data:unobtainable/shelved"
+        && /^items:\/Lotus\/Types\/(?:Items\/MiscItems\/UmbraEchoes|Recipes\/Components\/UmbraEchoesBlueprint)$/.test(rewardItemId)) return true;
+    // Update 29.10 retired these resources; the historical record is a disposition,
+    // not a generic route. The internal recipes were never separately awarded.
+    if (/^data:legacy\/railjack-resource\/(?:general|copernics|pustrels)$/.test(sourceId)
+        && /^items:\/Lotus\/Types\/(?:Items\/RailjackMiscItems\/(?:Bracoid|Copernics|Fresnels|Kesslers|Pustrels|Trachons)RailjackItem|Recipes\/RailjackResourceRecipes\/(?:Bracoid|Copernics|Fresnels|Kesslers|Pustrels|Trachons)Blueprint)$/.test(rewardItemId)) return true;
+    if (sourceId === "data:unobtainable/legacy" && route.availability === "retired"
+        && /^items:\/Lotus\/Types\/Items\/Fish\/Eidolon\/Boosters\/(?:AnglerVision|SoftTouch)Blueprint$/.test(rewardItemId)) return true;
+    if (sourceKind === "nightwave") {
+        // A general label cannot distinguish a priced offer from a rank in a specific series.
+        if (sourceId === "data:nightwave/general") return true;
+        if (sourceId === "data:nightwave/rank-reward" && !context.stageLabel
+            && (route.id.startsWith("route:wave3-4/") || route.rewardAlias.sourceDataset === "src/catalog/items/manualAcquisitionByCatalogId.ts")) return true;
+        if (sourceId === "data:nightwave/cred-offerings" && (rewardItemId === "items:/Lotus/Powersuits/Trapper/Trapper"
+            || /^items:\/Lotus\/Types\/Recipes\/(?:WarframeRecipes\/Trapper(?:Chassis|Helmet|Systems)Component|Helmets\/(?:MonkeyKing|Wukong)AltBHelmetBlueprint)$/.test(rewardItemId))) return true;
+    }
+    if (sourceId.startsWith("data:junction/") && /\/ShipFeatureItems\/[^/]+NavigationFeatureItem$/.test(rewardItemId)
+        && route.rewardAlias.sourceDataset === "src/catalog/items/manualAcquisitionByCatalogId.ts") return true;
+    if (sourceId === "data:legacy/railjack-resource/general" && route.availability === "retired"
+        && /^items:\/Lotus\/Types\/Recipes\/RailjackResourceRecipes\/(?:Aucrux|Carbides|Cubics|Gallos|Isos|Komms)Blueprint$/.test(rewardItemId)) return true;
+    if (sourceId === "data:node/jupiter/amalthea" && route.id.startsWith("route:verified-338/")
+        && route.evidence.some(e => e.locator === "Corpus Gas City#Secret_Laboratories")) return true;
+    if (sourceKind !== "mission" || route.rewardAlias.sourceDataset !== "Warframe Wiki: Region Resource") return false;
+    // Do not substitute a different node's cache table for a pickup or an encounter.
+    if (context.stageLabel !== "Regional enemy and container pickups" && sourceId !== "data:node/sedna/merrow") return false;
+    const leaf = rewardItemId.split("/").at(-1);
+    switch (sourceId) {
+        case "data:node/eris-mortem/jordas-golem":
+        case "data:node/eris-mortem/mutalist-alad-v":
+        case "data:node/eris-mortem/naeglar":
+            return leaf === "Nanospores" || leaf === "Neurode" || leaf === "Plastids" || leaf === "BioFragment";
+        // In Archwing the regional Rare slot is Tellurium, not the planet's usual Rare.
+        case "data:node/jupiter/galilea": return leaf === "NeuralSensor";
+        case "data:node/neptune/salacia": return leaf === "ControlModule";
+        case "data:node/mars/syrtis":
+        case "data:node/uranus/caelus": return leaf === "Gallium";
+        case "data:node/earth/erpo": return leaf === "Neurode";
+        // Neither the region selector nor the boss's own pool proves generic arena pickups.
+        case "data:node/jupiter/the-ropalolyst": return leaf === "ConcentratedGas" || leaf === "AlloyPlate" || leaf === "NeuralSensor";
+        case "data:node/pluto/hades": return leaf === "Plastids" || leaf === "Rubedo" || leaf === "AlloyPlate" || leaf === "Morphic" || leaf === "EnergyFragment";
+        case "data:node/sedna/merrow":
+        case "data:node/sedna/tikoloshe": return leaf === "Rubedo" || leaf === "AlloyPlate" || leaf === "ChemFragment";
+        case "data:node/uranus/trinculo": return leaf === "Gallium" || leaf === "Plastids" || leaf === "PolymerBundle" || leaf === "ChemFragment";
+        default: return false;
+    }
+}
+
+function nightwaveSkinBlueprints(catalog: Readonly<Record<string, unknown>>) {
+    const prefix = "items:/Lotus/Types/Recipes/Weapons/Skins/";
+    if (!Object.keys(catalog).some(id => id.startsWith(prefix)) || !existsSync(`${CORPUS_DIRECTORY}/corpus-manifest.v1.json`)) return [];
+    const raw = new URL("../../external/warframe-public-export-plus/raw/", import.meta.url);
+    const recipes = JSON.parse(readFileSync(new URL("ExportRecipes.json", raw), "utf8")) as Record<string, { resultType?: string; excludeFromMarket?: boolean }>;
+    const customs = JSON.parse(readFileSync(new URL("ExportCustoms.json", raw), "utf8")) as Record<string, { name?: string }>;
+    const dict = JSON.parse(readFileSync(new URL("dict.en.json", raw), "utf8")) as Record<string, string>;
+    const byName = new Map<string, string | null>();
+    for (const [path, recipe] of Object.entries(recipes)) {
+        if (!recipe.excludeFromMarket || !recipe.resultType) continue;
+        const key = customs[recipe.resultType]?.name;
+        const name = key && (dict[key] ?? (!key.startsWith("/Lotus/") ? key : undefined));
+        if (name) byName.set(`${name} Blueprint`, byName.has(`${name} Blueprint`) ? null : `items:${path}`);
+    }
+    const corpus = loadOnlineAcquisitionCorpus(CORPUS_DIRECTORY);
+    return Array.from(readNightwaveBlueprintOffers(corpus.getPageObservation("warframe_wiki", "Nightwave/Offerings"))).flatMap(offer => {
+        const itemId = byName.get(offer.label);
+        return itemId?.startsWith(prefix) && catalog[itemId] ? [{ ...offer, itemId }] : [];
+    });
+}
+
 /**
  * Wave 3/4 exact-identity reconciliation. This intentionally handles only
  * families whose player-facing acquisition is established by a primary page;
@@ -86,8 +312,83 @@ export function reconcileWave3And4Obtainability(
     catalog: Readonly<Record<string, unknown>>,
     protectedItems: ReadonlySet<string> = new Set(),
 ): AcquisitionRoute[] {
-    const result = [...routes];
-    const initiallyRouted = new Set(routes.map((route) => route.rewardItemId));
+    const conclaveRanks = ["mistral", "whirlwind", "tempest", "hurricane", "typhoon"];
+    const verifiedConclave = new Set<string>();
+    for (const route of routes) {
+        if (route.sourceId !== "data:vendor/syndicate/conclave" || route.sourceKind !== "vendor"
+            || route.costs.length !== 1 || route.costs[0]?.currencyId !== "currency:standing/conclave"
+            || !route.evidence.some(e => e.confidence === "verified" && (e.source === "public-export" && /ExportSyndicates\.json/.test(e.dataset)
+                || e.source === "warframe-wiki" && e.locator?.startsWith("Module:Vendors/data#Vendors[Conclave].Offerings[")))) continue;
+        for (const gate of route.prerequisites) {
+            if (gate.kind !== "syndicate-rank") continue;
+            const rank = gate.id === "syndicate_conclave" ? gate.minimum : Number(/^syndicate_conclave_rank([1-5])$/.exec(gate.id)?.[1]);
+            const name = rank && conclaveRanks[rank - 1];
+            if (name) verifiedConclave.add(`data:conclave/${name}|${route.rewardItemId}`);
+        }
+    }
+    const needsPinnedPayouts = Object.keys(catalog).some(id => /\/(?:LoreCardItem\/|DaxDuviriAsymmetricalLongBow|BrandRemovalBlueprint|GlassmakerBossFightKey|RelayRebuild\/PhaseOne(?:FireElement|ClanItemBlueprint)|EntratiEvent(?:CurseItem[ABC]|OctopedeItem)|DataFragment$|NightmareRetrievalKeyBlueprint$|CreditChip(?:Large|Medium|Small)$|KubrowPet\/|CatbrowPet\/|Khora\/Kavat\/|ZanukaPetMeleeWeapon|ExaltedArtilleryWeapon$|ThanoTechLongGun$|LephantisShardItem$|1999FlareBandPoster$|KelaEventDogTag$)/.test(id));
+    const corpus = needsPinnedPayouts && existsSync(`${CORPUS_DIRECTORY}/corpus-manifest.v1.json`)
+        ? loadOnlineAcquisitionCorpus(CORPUS_DIRECTORY) : null;
+    const prex = readKroniaPrexPickups(corpus);
+    const prexIds = new Set(prex.map(pickup => `items:${pickup.path}`).filter(id => !protectedItems.has(id)));
+    const bolt = readGrustragBoltPayout(corpus);
+    const nihilsKey = readNihilKeyOffer(corpus);
+    const hemocyte = readHemocyteCystolithPayout(corpus);
+    const poster = readFlareTourPosterOffer(corpus);
+    const cinta = readCintaEnigmaPayouts(corpus).filter(payout => catalog[`items:${payout.path}`] && !protectedItems.has(`items:${payout.path}`));
+    const cintaIds = new Set(cinta.map(payout => `items:${payout.path}`));
+    const retired = readRetiredPlayerPayouts(corpus).filter(payout => catalog[`items:${payout.path}`] && !protectedItems.has(`items:${payout.path}`));
+    const retiredIds = new Set(retired.map(payout => `items:${payout.path}`));
+    const pets = readCompanionPayouts(corpus).filter(payout => catalog[`items:${payout.path}`] && !protectedItems.has(`items:${payout.path}`));
+    const petSources = new Map(pets.map(payout => [`items:${payout.path}`, payout.sourceId]));
+    const result = routes.filter(route => !unsupportedLegacyProjection(route)
+        && !(route.id.startsWith("route:wave3-4/") && route.sourceId === "data:unobtainable/legacy" && retiredIds.has(route.rewardItemId))
+        && !(route.sourceKind === "other" && route.chance.kind === "unknown" && !route.context.stageLabel && !route.costs.length && !route.inputs.length
+            && route.rewardAlias.sourceDataset === "src/catalog/items/manualAcquisitionByCatalogId.ts" && petSources.has(route.rewardItemId)
+            && (route.sourceId === petSources.get(route.rewardItemId) || route.sourceId === "data:companions/hound-bhaira"
+                || route.sourceId === "data:necramech/arquebex-archgun"))
+        && !(route.sourceId === CINTA_ENIGMA_SOURCE && cintaIds.has(route.rewardItemId) && route.chance.kind === "unknown"
+            && !route.context.variant && !route.costs.length && !route.inputs.length && route.evidence.some(e =>
+                e.dataset === "src/catalog/items/manualAcquisitionByCatalogId.ts" || e.dataset === "Warframe Wiki: Enigma_Puzzles"
+                    || e.dataset === "Warframe Wiki: Cinta"))
+        && !(route.availability === "unknown" && route.chance.kind === "unknown" && !route.inputs.length && !route.costs.length
+            && route.context.tableId?.startsWith("json/") && verifiedConclave.has(`${route.sourceId}|${route.rewardItemId}`))
+        && !(route.id.startsWith("route:wave3-4/") && route.sourceId === "data:vendor/syndicate/cephalon-simaris" && prexIds.has(route.rewardItemId))
+        && !(route.id.startsWith("route:wave3-4/") && !protectedItems.has(route.rewardItemId)
+            && (bolt && route.sourceId === bolt.sourceId && route.rewardItemId === `items:${bolt.path}`
+                || hemocyte && route.sourceId === hemocyte.sourceId && route.rewardItemId === `items:${hemocyte.path}`
+                || poster && route.sourceId === poster.sourceId && route.rewardItemId === `items:${poster.path}`
+                || nihilsKey && route.sourceId === "data:key/enter-nihils-oubliette" && route.rewardItemId === `items:${nihilsKey.path}`)));
+    for (const payout of cinta) {
+        const id = `items:${payout.path}`;
+        if (result.some(route => route.rewardItemId === id && route.sourceId === CINTA_ENIGMA_SOURCE
+            && route.context.variant === payout.sourceVariant)) continue;
+        const route = makeRoute(catalog, id, CINTA_ENIGMA_SOURCE, "other", payout.rawReward, payout.primarySources.map(pinnedWikiEvidence), {
+            id: `route:wave3-4/${routeId(id, CINTA_ENIGMA_SOURCE, payout.sourceVariant)}`,
+            context: { locationLabel: "Duviri", stageLabel: CINTA_ENIGMA_STAGE, variant: payout.sourceVariant },
+            quantityMin: 1, quantityMax: 1, chance: { kind: "conditional", value: payout.chance, semantics: "table-slot",
+                condition: "The Enigma puzzle rolls a Cinta blueprint", trigger: { kind: "known", value: payout.triggerChance, semantics: "independent-roll" } },
+            prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: PR.DUVIRI_PARADOX }],
+        });
+        if (route) result.push(route);
+    }
+    for (const payout of pets) {
+        const id = `items:${payout.path}`;
+        if (result.some(route => route.rewardItemId === id && route.sourceId === payout.sourceId && route.context.stageLabel === payout.stage)) continue;
+        const inputs = (payout.costs ?? []).map(cost => ({ itemId: cost.currencyOrItemId!, count: cost.amount! }));
+        const route = makeRoute(catalog, id, payout.sourceId, payout.sourceKind, payout.rawReward, payout.primarySources.map(pinnedWikiEvidence), {
+            id: `route:wave3-4/${routeId(id, payout.sourceId, payout.stage)}`,
+            context: { stageLabel: payout.stage, locationLabel: payout.sourceLocation }, quantityMin: 1, quantityMax: 1,
+            chance: payout.chance === null ? { kind: "unknown", reasonCode: "not-published", reason: "Random incubation does not publish odds for this breed." }
+                : payout.chance === 1 ? { kind: "known", value: 1, semantics: "guaranteed" }
+                : { kind: "known", value: payout.chance, semantics: "table-slot" },
+            inputDisposition: inputs.length ? "known" : "none", inputs,
+            prerequisitesDisposition: payout.prerequisiteIds?.length ? "known" : "none",
+            prerequisites: (payout.prerequisiteIds ?? []).map(sourcePrerequisiteGate),
+        });
+        if (route) result.push(route);
+    }
+    const initiallyRouted = new Set(result.map((route) => route.rewardItemId));
     const seen = new Set(result.map((route) => `${route.rewardItemId}|${route.sourceId}`));
     const add = (
         rewardItemId: string,
@@ -106,21 +407,6 @@ export function reconcileWave3And4Obtainability(
         seen.add(key);
     };
 
-    // Seram Beetle Shell is cut from Glappid by Fisher Hai-Luk. It is not an
-    // official drop-table quantity, so retain unknown quantity/chance semantics.
-    add(
-        "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightLegendaryFishAPartItem",
-        "data:fishing/cetus/processing",
-        "other",
-        "Seram Beetle Shell",
-        [
-            wiki("Seram_Beetle_Shell", "Cut from Glappid by Fisher Hai-Luk"),
-            wiki("Glappid", "Glappid source and fishing location"),
-            wiki("Fisher_Hai-Luk", "Fish processing vendor"),
-        ],
-        { prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: "hub_cetus" }] },
-    );
-
     // Duviri fish are fed to the Golden Maw; each exact fish identity shares
     // the same documented activity but receives its own exact route identity.
     const duviriFish: Array<[string, string, string]> = [
@@ -135,22 +421,8 @@ export function reconcileWave3And4Obtainability(
             { prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_the_duviri_paradox" }] });
     }
 
-    // Incarnon Genesis blueprints are weekly Steel Path Circuit offerings, not
-    // permanent Foundry blueprints. The exact catalog path is authoritative.
-    for (const [id, record] of Object.entries(catalog)) {
-        if (!id.includes("/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/") || !id.endsWith("IncarnonBlueprint")) continue;
-        const alias = displayName(record, "Incarnon Genesis Blueprint");
-        add(id, CIRCUIT_SOURCE, "circuit", alias,
-            [wiki("The_Circuit", "Steel Path Circuit weekly Incarnon Genesis rotation"), wiki("Incarnon", "Incarnon Genesis weekly offerings")],
-            {
-                context: { difficulty: "Steel Path", availabilityWindow: "Weekly Circuit rotation" },
-                quantityMin: 1,
-                quantityMax: 1,
-                chance: { kind: "known", value: 1, semantics: "guaranteed" },
-                prerequisitesDisposition: "known",
-                prerequisites: [{ kind: "quest", id: "quest_the_duviri_paradox" }, { kind: "steel-path", id: "activity_steel_path" }],
-            });
-    }
+    // The weekly Circuit table awards the actual adapters, not their internal
+    // UnlockerBlueprints records. The pinned weekly adapter builder owns those routes.
 
     // Founders exclusives are permanently retired. Keep an explicit exact page
     // plus the Founders overview as lineage, never an available route.
@@ -162,38 +434,41 @@ export function reconcileWave3And4Obtainability(
         [wiki(alias.replace(/ /g, "_"), "Founders Program exclusive (retired)"), wiki("Founders", "Founders-exclusive unobtainable item")],
         { availability: "retired", chance: { kind: "unknown", reason: "Founders-exclusive item; retired and no longer obtainable." } });
 
-    // Retired Void Offerings, retired Railjack resource blueprints, and retired event items.
-    const retiredFalseProfit: Array<[string, string]> = [
-        ["items:/Lotus/Types/Restoratives/Consumable/CreditChipSmall", "Humble Void Offering"],
-        ["items:/Lotus/Types/Restoratives/Consumable/CreditChipMedium", "Faithful Void Offering"],
-        ["items:/Lotus/Types/Restoratives/Consumable/CreditChipLarge", "Passionate Void Offering"],
-    ];
-    for (const [id, alias] of retiredFalseProfit) add(id, "data:unobtainable/legacy", "event", alias,
-        [wiki("Operation:_False_Profit", "Operation: False Profit retired Void Offering consumable")],
-        { context: { isEvent: true, availabilityWindow: "Operation: False Profit (retired)" }, availability: "retired",
-            chance: { kind: "unknown", reason: "Operation: False Profit event consumable; retired." } });
-
-    for (const rjResource of ["AucruxBlueprint", "CarbidesBlueprint", "CubicsBlueprint", "GallosBlueprint", "IsosBlueprint", "KommsBlueprint"]) {
-        const id = `items:/Lotus/Types/Recipes/RailjackResourceRecipes/${rjResource}`;
-        add(id, "data:legacy/railjack-resource/general", "other", displayName(catalog[id], rjResource),
-            [wiki("Railjack/Main", "Legacy Empyrean resource blueprint retired in Update 29.10")],
-            { availability: "retired", prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_rising_tide" }],
-                chance: { kind: "unknown", reason: "Retired in Update 29.10 Railjack resource consolidation." } });
+    for (const payout of retired) {
+        const id = `items:${payout.path}`;
+        if (protectedItems.has(id) || initiallyRouted.has(id)) continue;
+        const route = makeRoute(catalog, id, payout.sourceId, payout.sourceKind, payout.rawReward, payout.primarySources.map(pinnedWikiEvidence), {
+            id: `route:wave3-4/${routeId(id, payout.sourceId, payout.stage)}`, availability: "retired",
+            context: { stageLabel: payout.stage, isEvent: payout.isEvent },
+            quantityMin: payout.quantity, quantityMax: payout.quantityMax ?? payout.quantity,
+            chance: { kind: "known", value: 1, semantics: "guaranteed" }, costsDisposition: payout.costs?.length ? "known" : "none",
+            costs: (payout.costs ?? []).map(cost => ({ currencyId: cost.currencyOrItemId!, amount: cost.amount })),
+        });
+        if (route) result.push(route);
     }
 
     const retiredEventItems: Array<[string, string, string, string]> = [
-        ["items:/Lotus/Types/Keys/CorpusCaptureKey", "data:events/arid-fear", "Corpus Void Key", "Corpus_Void_Key"],
-        ["items:/Lotus/Types/Items/Research/CaptureKeyBlueprint", "data:events/arid-fear", "Corpus Void Key Blueprint", "Corpus_Void_Key"],
         ["items:/Lotus/Types/Items/Research/DataMassPlus", "data:events/arid-fear", "Corpus Datamass", "Corpus_Datamass"],
-        ["items:/Lotus/Types/Keys/NightmareKeyShipyardsRetrieval", "data:unobtainable/legacy", "Tethra Shield Cipher", "Tethra_Shield_Cipher"],
-        ["items:/Lotus/Types/Keys/NightmareRetrievalKeyBlueprint", "data:unobtainable/legacy", "Tethra Shield Cipher Blueprint", "Tethra_Shield_Cipher"],
-        ["items:/Lotus/Types/Items/MiscItems/DataFragment", "data:unobtainable/legacy", "Tethra Data Fragments", "Tethra_Data_Fragments"],
         ["items:/Lotus/Types/Items/Events/OperationsCredits", "data:events/scarlet-spear", "Scarlet Credits", "Operation:_Scarlet_Spear"],
     ];
     for (const [id, sourceId, alias, page] of retiredEventItems) {
         add(id, sourceId, "event", alias, [wiki(page, "Retired historical event item")],
             { context: { isEvent: true }, availability: "retired",
                 chance: { kind: "unknown", reason: "Retired event item; no longer obtainable." } });
+    }
+
+    const voidKeyBp = "items:/Lotus/Types/Items/Research/CaptureKeyBlueprint";
+    if (catalog[voidKeyBp] && existsSync(`${CORPUS_DIRECTORY}/corpus-manifest.v1.json`)) {
+        const offer = readAridFearBlueprintOffer(loadOnlineAcquisitionCorpus(CORPUS_DIRECTORY));
+        if (offer) {
+            const { proof, amount } = offer;
+            const evidence: SourceEvidence = { ...wiki("Corpus_Void_Key", proof.excerpt!), sourceUrl: proof.url,
+                sourceRevision: `revid:${proof.revision}`, recordKey: proof.sha256, locator: proof.locator, retrievedAt: proof.retrievedAtUtc };
+            add(voidKeyBp, "data:events/arid-fear", "market", "Corpus Void Key Blueprint", [evidence], {
+                availability: "retired", context: { isEvent: true }, quantityMin: 1, quantityMax: 1,
+                chance: { kind: "known", value: 1, semantics: "guaranteed" }, costsDisposition: "known", costs: [{ currencyId: "currency:credits", amount }],
+            });
+        }
     }
 
     // Verified permanent gameplay families.
@@ -235,46 +510,11 @@ export function reconcileWave3And4Obtainability(
                 { kind: "quest", id: "quest_the_war_within" }, { kind: "other", id: "hub_cetus" },
             ] });
 
-    // Railjack quest & Sigma/Proxima armaments.
+    // Railjack quest unlocks. Armaments have distinct Dry Dock and salvage payouts.
     add("items:/Lotus/Types/Game/CrewShip/Ships/RailJack", "data:quest/rising-tide", "quest", "Railjack",
         [wiki("Railjack", "Unlocked by completing Rising Tide"), wiki("Rising_Tide", "Quest completion")],
         { quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
             prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_rising_tide" }] });
-    add("items:/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem", "data:quest/rising-tide", "quest", "Railjack Cephalon",
-        [wiki("Cephalon_Cy", "Blueprint granted in Rising Tide"), wiki("Rising_Tide", "Quest reward")],
-        { quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_rising_tide" }] });
-    for (const [id, record] of Object.entries(catalog)) {
-        if (!id.startsWith("items:/Lotus/Weapons/CrewShip/")) continue;
-        add(id, "data:railjack/armaments", "other", displayName(record, "Railjack Armament"),
-            [wiki("Railjack/Armaments", "Dry Dock Sigma research and Proxima salvage"), wiki("Dry_Dock", "Clan Dojo Dry Dock")],
-            { prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_rising_tide" }] });
-    }
-
-    // Open-world vendor tool, bait, and curative blueprints.
-    const vendorBlueprints: Array<[string, string, string, string, string]> = [
-        ["items:/Lotus/Types/Restoratives/Consumable/CatbrowVampireDisinfectBlueprint", "data:vendor/cetus/teasonai", "Vasca Curative Blueprint", "Vasca_Virus", "Master_Teasonai"],
-        ["items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBlueprint", "data:vendor/cetus/suumbaat", "Nosam Cutter Blueprint", "Old_Man_Suumbaat", "Mining"],
-        ["items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBBlueprint", "data:vendor/cetus/suumbaat", "Focused Nosam Cutter Blueprint", "Old_Man_Suumbaat", "Mining"],
-        ["items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserCBlueprint", "data:vendor/cetus/suumbaat", "Advanced Nosam Cutter Blueprint", "Old_Man_Suumbaat", "Mining"],
-        ["items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/MiningLaserSolarisBlueprint", "data:vendor/fortuna/smokefinger", "Sunpoint Plasma Drill Blueprint", "Smokefinger", "Mining"],
-        ["items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBlueprint", "data:vendor/cetus/hai-luk", "Lanzo Fishing Spear Blueprint", "Fisher_Hai-Luk", "Fishing"],
-        ["items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBBlueprint", "data:vendor/cetus/hai-luk", "Tulok Fishing Spear Blueprint", "Fisher_Hai-Luk", "Fishing"],
-        ["items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearCBlueprint", "data:vendor/cetus/hai-luk", "Peram Fishing Spear Blueprint", "Fisher_Hai-Luk", "Fishing"],
-        ["items:/Lotus/Types/Restoratives/Consumable/RobofishSpearBBlueprint", "data:vendor/fortuna/business", "Shockprod Fishing Spear Blueprint", "Shockprod_Fishing_Spear", "The_Business"],
-        ["items:/Lotus/Types/Restoratives/Consumable/RobofishSpearCBlueprint", "data:vendor/fortuna/business", "Stunna Fishing Spear Blueprint", "Stunna_Fishing_Spear", "The_Business"],
-        ["items:/Lotus/Types/Recipes/Fishing/FishBaits/GenericFishBaitBlueprint", "data:vendor/cetus/hai-luk", "Peppered Bait Blueprint", "Fisher_Hai-Luk", "Fishing"],
-        ["items:/Lotus/Types/Recipes/Fishing/FishBaits/BothUncommonFishBaitBlueprint", "data:vendor/cetus/hai-luk", "Twilight Bait Blueprint", "Fisher_Hai-Luk", "Fishing"],
-        ["items:/Lotus/Types/Recipes/Fishing/FishBaits/BothRareFishBaitABlueprint", "data:vendor/cetus/hai-luk", "Murkray Bait Blueprint", "Fisher_Hai-Luk", "Fishing"],
-        ["items:/Lotus/Types/Recipes/Fishing/FishBaits/NightRareFishBaitABlueprint", "data:vendor/cetus/hai-luk", "Norg Bait Blueprint", "Fisher_Hai-Luk", "Fishing"],
-        ["items:/Lotus/Types/Recipes/Fishing/FishBaits/NightRareFishBaitBBlueprint", "data:vendor/cetus/hai-luk", "Cuthol Bait Blueprint", "Fisher_Hai-Luk", "Fishing"],
-        ["items:/Lotus/Types/Recipes/Fishing/FishBaits/NightLegendaryFishBaitBlueprint", "data:vendor/cetus/hai-luk", "Glappid Bait Blueprint", "Fisher_Hai-Luk", "Fishing"],
-        ["items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitBBlueprint", "data:vendor/deimos/daughter", "Processed Fass Residue Blueprint", "Processed_Fass_Residue", "Daughter"],
-        ["items:/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitBBlueprint", "data:vendor/deimos/daughter", "Processed Vome Residue Blueprint", "Processed_Vome_Residue", "Daughter"],
-    ];
-    for (const [id, sourceId, alias, p1, p2] of vendorBlueprints) {
-        add(id, sourceId, "vendor", alias, [wiki(p1, "Vendor blueprint offering"), wiki(p2, "Open-world vendor")]);
-    }
 
     // Verified weapon & part blueprint families.
     for (const bp of ["TnDagathBladeWhipBlueprint", "TnDagathBladeWhipBladeBlueprint", "TnDagathBladeWhipHiltBlueprint", "TnDagathBladeWhipHookBlueprint", "TnDagathBladeWhipStringBlueprint"]) {
@@ -282,18 +522,6 @@ export function reconcileWave3And4Obtainability(
         add(id, "data:dojo/dagaths-hollow", "clan", displayName(catalog[id], bp),
             [wiki("Dorrclave", "Researched in Dagath's Hollow")],
             { prerequisitesDisposition: "known", prerequisites: [{ kind: "clan-research", id: "clan_room_dagaths_hollow" }] });
-    }
-    const melicaBps = [
-        ["DuelistBowGripBlueprint", "Nunchasa"], ["DuelistBowLowerLimbBlueprint", "Nunchasa"],
-        ["DuelistBowStringBlueprint", "Nunchasa"], ["DuelistBowUpperLimbBlueprint", "Nunchasa"],
-        ["DuelistPistolsBarrelBlueprint", "Aksondol"], ["DuelistPistolsLinkBlueprint", "Aksondol"],
-        ["DuelistPistolsReceiverBlueprint", "Aksondol"],
-    ];
-    for (const [bp, page] of melicaBps) {
-        const id = `items:/Lotus/Types/Recipes/Weapons/WeaponParts/${bp}`;
-        add(id, "data:vendor/zariman/cephalon-melica", "vendor", displayName(catalog[id], bp),
-            [wiki(page, "Blueprint sold by Cephalon Melica"), wiki("Cephalon_Melica", "Vendor offering")],
-            { prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_angels_of_the_zariman" }] });
     }
     const hexWeapons: Array<[string, string]> = [
         ["items:/Lotus/Types/Recipes/Weapons/LasGooAKPlayerWeaponBlueprint", "EFV-5_Jupiter"],
@@ -310,142 +538,34 @@ export function reconcileWave3And4Obtainability(
             { prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_the_hex" }] });
     }
 
-    // Nightwave Cred Offerings blueprints and rotating cosmetics.
-    const nightwaveCredBps: Array<[string, string]> = [
-        ["items:/Lotus/Types/Recipes/WarframeRecipes/TrapperChassisBlueprint", "Vauban"],
-        ["items:/Lotus/Types/Recipes/WarframeRecipes/TrapperHelmetBlueprint", "Vauban"],
-        ["items:/Lotus/Types/Recipes/WarframeRecipes/TrapperSystemsBlueprint", "Vauban"],
-        ["items:/Lotus/Types/Recipes/Weapons/HeatDaggerBlueprint", "Heat_Dagger"],
-        ["items:/Lotus/Types/Recipes/Helmets/WukongAltBHelmetBlueprint", "Wukong_Macak_Helmet"],
-    ];
-    for (const [id, page] of nightwaveCredBps) {
-        add(id, "data:nightwave/cred-offerings", "nightwave", displayName(catalog[id], page),
-            [wiki("Nightwave/Offerings", "Nightwave Cred Offerings rotating blueprint"), wiki(page, "Blueprint acquisition")],
-            { prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: "activity_nightwave" }] });
-    }
-    for (const [id, record] of Object.entries(catalog)) {
-        if (!id.startsWith("items:/Lotus/Types/Recipes/Weapons/Skins/")) continue;
-        add(id, "data:nightwave/cred-offerings", "nightwave", displayName(record, "Weapon Skin Blueprint"),
-            [wiki("Nightwave/Offerings", "Nightwave Cred Offerings rotating weapon skin blueprint")],
-            { prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: "activity_nightwave" }] });
-    }
-    const nightwaveCosmetics: Array<[string, string]> = [
-        ["items:/Lotus/Types/Items/Emotes/DaybreakEmote", "Daybreak_Armor_Bundle"],
-        ["items:/Lotus/Types/Items/Emotes/LegionSaluteEmote", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/Items/Emotes/WolfRageEmote", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/Items/ShipDecos/Duviri/NightwaveDuviriHeroDisplay", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/Items/ShipDecos/LisetPropNoraNightShip", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/Items/ShipDecos/Nightwave/GlassmakerShipDeco", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/Items/ShipDecos/NoraNightBobbleHead", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/Items/ShipDecos/NoraSeasonFourOrnament", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/Items/ShipDecos/NoraSeasonThreeOrnament", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/Items/ShipDecos/NoraSeasonTwoOrnament", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/Items/ShipDecos/NoraWolfOrnament", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/Items/ShipDecos/WolfBobbleHead", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageNightwaveAmirHijackGlyph", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/StoreItems/AvatarImages/ImageWolfBright", "Nightwave/Offerings"],
-        ["items:/Lotus/Types/StoreItems/AvatarImages/ImageWolfDark", "Nightwave/Offerings"],
-        ["items:/Lotus/Upgrades/Skins/Armor/Daybreak/DaybreakArmourA", "Daybreak_Armor_Bundle"],
-        ["items:/Lotus/Upgrades/Skins/Armor/Daybreak/DaybreakArmourC", "Daybreak_Armor_Bundle"],
-        ["items:/Lotus/Upgrades/Skins/Armor/Daybreak/DaybreakArmourL", "Daybreak_Armor_Bundle"],
-        ["items:/Lotus/Upgrades/Skins/Armor/NWIIIBossArmor/NWIIIBossAArmor", "Frakta_Shoulder_Guard"],
-        ["items:/Lotus/Upgrades/Skins/Armor/Wolf/TennoWolfAArmor", "Saturn_Six_Armor_Bundle"],
-        ["items:/Lotus/Upgrades/Skins/Armor/Wolf/TennoWolfCArmor", "Saturn_Six_Armor_Bundle"],
-        ["items:/Lotus/Upgrades/Skins/Armor/Wolf/TennoWolfLArmor", "Saturn_Six_Armor_Bundle"],
-        ["items:/Lotus/Upgrades/Skins/Clan/GlassmakerEmblemItem", "Nightwave/Series_3"],
-        ["items:/Lotus/Upgrades/Skins/Clan/NoraSeasonTwoBadgeItem", "Nightwave"],
-        ["items:/Lotus/Upgrades/Skins/Clan/RadioLegionBadgeItem", "Nightwave"],
-        ["items:/Lotus/Upgrades/Skins/Clan/WolfBadgeItem", "Nightwave"],
-        ["items:/Lotus/Upgrades/Skins/Hoverboard/HoverboardStickerWolf", "Nightwave"],
-        ["items:/Lotus/Upgrades/Skins/MeleeDangles/CephalonSugatraDangle", "Nightwave/Series_3"],
-        ["items:/Lotus/Upgrades/Skins/Nightwave/CephPolearmSkin", "Heuris_Polearm_Skin"],
-        ["items:/Lotus/Upgrades/Skins/Nightwave/DayBreakGlaiveSkin", "Nightwave"],
-        ["items:/Lotus/Upgrades/Skins/Nightwave/DaybreakCedoSkin", "Cedo_Daybreak_Skin"],
-        ["items:/Lotus/Upgrades/Skins/Nightwave/DaybreakNukorSkin", "Nightwave/Offerings"],
-        ["items:/Lotus/Upgrades/Skins/Operator/Accessories/NoraEarpiece", "Nightwave"],
-        ["items:/Lotus/Upgrades/Skins/Operator/BodySuits/BodySuitAdultDrifterB", "Drifter_Keeler_Suit_Collection"],
-        ["items:/Lotus/Upgrades/Skins/Operator/Hoods/HoodAdultDrifterB", "Drifter_Keeler_Suit_Collection"],
-        ["items:/Lotus/Upgrades/Skins/Operator/Leggings/LeggingsAdultDrifterB", "Drifter_Keeler_Suit_Collection"],
-        ["items:/Lotus/Upgrades/Skins/Operator/Sleeves/SleevesAdultDrifterB", "Drifter_Keeler_Suit_Collection"],
-        ["items:/Lotus/Upgrades/Skins/Scarves/CephSyandana", "Boolean_Syandana"],
-        ["items:/Lotus/Upgrades/Skins/Scarves/TennoWolfBackpack", "Saturn_Six_Armor_Bundle"],
-        ["items:/Lotus/Upgrades/Skins/Sigils/GlassmakerSigil", "Nightwave/Series_3"],
-        ["items:/Lotus/Upgrades/Skins/Sigils/NightwaveAmirSigil", "Nightwave"],
-        ["items:/Lotus/Upgrades/Skins/Sigils/NoraSeasonTwoSigil", "Nightwave"],
-        ["items:/Lotus/Upgrades/Skins/Sigils/RadioLegionSigil", "Nightwave"],
-        ["items:/Lotus/Upgrades/Skins/Sigils/WolfSigil", "Nightwave"],
-    ];
-    for (const [id, page] of nightwaveCosmetics) {
-        add(id, "data:nightwave/general", "nightwave", displayName(catalog[id], page),
-            [wiki(page, "Nightwave reward or Cred Offering"), wiki("Nightwave/Offerings", "Nightwave store rotation")],
-            { prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: "activity_nightwave" }] });
+    // A recipe's exact exported result identifies the skin; the pinned gallery prices the blueprint, not that result.
+    for (const { label, itemId, ref, amount, evergreen } of nightwaveSkinBlueprints(catalog)) {
+        add(itemId, "data:nightwave/cred-offerings", "nightwave", label, [{
+            ...wiki("Nightwave/Offerings", ref.excerpt!), sourceUrl: ref.url, sourceRevision: `revid:${ref.revision}`,
+            locator: ref.locator, recordKey: ref.sha256, retrievedAt: ref.retrievedAtUtc,
+        }], {
+            context: { vendorId: "data:nightwave/cred-offerings", stageLabel: evergreen ? "Always available" : undefined,
+                availabilityWindow: evergreen ? undefined : "Weekly Cred Offerings rotation" },
+            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
+            costsDisposition: "known", costs: [{ currencyId: "currency:nightwave-cred", amount }],
+            prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: PR.ACTIVITY_NIGHTWAVE }],
+        });
     }
 
-    // The Hex's KIM date scenes and Höllvania vendor decorations / Peely Pix.
+    // Höllvania decorations. KIM scenes are inbox rewards, and Kaya sells Peely Paks, not individual stickers.
     for (const [id, record] of Object.entries(catalog)) {
-        if (id.includes("/Types/Items/MiscItems/CapturaDates/Hex/PhotoboothTileDate")) {
-            add(id, "data:vendor/syndicate/the-hex", "vendor", displayName(record, "Hex Date Captura Scene"),
-                [wiki("K.I.M", "Hex KIM romance date Captura scenes"), wiki("The_Hex_(Quest)", "The Hex Captura offerings")],
-                { prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_the_hex" }] });
-        } else if (id.startsWith("items:/Lotus/Types/Items/ShipDecos/Hollvania/LASx")) {
-            const isFlare = id.includes("LASxStadium");
-            add(id, isFlare ? "data:vendor/hollvania/flare" : "data:vendor/hollvania/the-hex", "vendor", displayName(record, "Höllvania Decoration"),
-                [wiki(isFlare ? "Flare" : "Velimir", "Höllvania Central Mall vendor decoration"), wiki("The_Hex_(Syndicate)", "The Hex vendor")],
-                { prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_the_hex" }] });
-        } else if (id.startsWith("items:/Lotus/Upgrades/Stickers/") || id === "items:/Lotus/Types/Items/ShipDecos/StickerPictureFrame") {
-            add(id, "data:vendor/hollvania/the-hex", "vendor", displayName(record, "Peely Pix"),
-                [wiki("Temporal_Archimedea", "Temporal Archimedea / Kaya Velasco Peely Pix offerings"), wiki("Pix_Chip", "Kaya Velasco Peely Pak and Display exchange")],
-                { prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_the_hex" }] });
-        }
+        if (!id.startsWith("items:/Lotus/Types/Items/ShipDecos/Hollvania/LASx")) continue;
+        const isFlare = id.includes("LASxStadium");
+        add(id, isFlare ? "data:vendor/hollvania/flare" : "data:vendor/hollvania/the-hex", "vendor", displayName(record, "Höllvania Decoration"),
+            [wiki(isFlare ? "Flare" : "Velimir", "Höllvania Central Mall vendor decoration"), wiki("The_Hex_(Syndicate)", "The Hex vendor")],
+            { prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_the_hex" }] });
     }
-    add("items:/Lotus/Types/Items/ShipDecos/1999FlareBandPoster", "data:vendor/hollvania/flare", "vendor", "Temple And The Rippers Tour Poster",
-        [wiki("Flare", "Sold by Flare Varleon in Höllvania Central Mall"), wiki("The_Hex_(Syndicate)", "The Hex vendor")],
-        { prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_the_hex" }] });
+    if (poster) add(`items:${poster.path}`, poster.sourceId, "vendor", poster.rawReward, [pinnedWikiEvidence(poster.proof)], {
+        ...oneTimeGrant, repeatability: "repeatable", context: { vendorId: poster.sourceId, stageLabel: poster.stage }, costsDisposition: "unknown",
+        prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: PR.THE_HEX }],
+    });
 
-    // Glyph Prism is a gear consumable, sold as a Market gear item; the two
-    // charge variants are separate catalog identities.
-    for (const id of [
-        "items:/Lotus/Types/Restoratives/Consumable/GlyphConsumable",
-        "items:/Lotus/Types/Restoratives/Consumable/GlyphConsumableNoCharges",
-    ]) add(id, "data:market/platinum", "market", "Glyph Prism",
-        [wiki("Glyph_Prism", "Market gear item")],
-        { quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" }, costsDisposition: "unknown" });
-
-    // Conservation tags, wounded Deimos companions, and syndicate medallions.
-    const medallionSourceByPrefix: Array<[string, string]> = [
-        ["Arbiters", "data:syndicate/arbiters-medallions"],
-        ["Cephalon", "data:syndicate/cephalon-suda-medallions"],
-        ["NewLoka", "data:syndicate/new-loka-medallions"],
-        ["Perrin", "data:syndicate/perrin-sequence-medallions"],
-        ["RedVeil", "data:syndicate/red-veil-medallions"],
-        ["SteelMeridian", "data:syndicate/steel-meridian-medallions"],
-    ];
-    for (const [id, record] of Object.entries(catalog)) {
-        if (id.includes("/Types/Items/Eidolon/AnimalTag")) {
-            add(id, "data:activity/cetus/conservation", "other", displayName(record, "Conservation Tag"),
-                [wiki("Conservation", "Plains of Eidolon conservation capture tag")],
-                { prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: "hub_cetus" }] });
-        } else if (id.includes("/Types/Items/Solaris/AnimalTag")) {
-            add(id, "data:activity/fortuna/conservation", "other", displayName(record, "Conservation Tag"),
-                [wiki("Conservation", "Orb Vallis conservation capture tag")],
-                { prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: "hub_fortuna" }] });
-        } else if (id.includes("/Types/Items/Deimos/AnimalTag")) {
-            add(id, "data:activity/deimos/conservation", "other", displayName(record, "Conservation Tag"),
-                [wiki("Conservation", "Cambion Drift conservation capture tag")],
-                { prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: "hub_necralisk" }] });
-        } else if (id.startsWith("items:/Lotus/Types/Items/Deimos/WoundedInfested")) {
-            const page = id.includes("Critter") ? "Vulpaphyla" : "Predasite";
-            add(id, "data:activity/deimos/conservation", "other", displayName(record, page),
-                [wiki(page, "Captured weakened companion in Cambion Drift"), wiki("Conservation", "Cambion Drift conservation")],
-                { prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: "hub_necralisk" }] });
-        } else if (id.startsWith("items:/Lotus/Types/Items/SyndicateDogTags/") && /(?:Uncommon|Rare)DogTag$/.test(id)) {
-            const match = medallionSourceByPrefix.find(([prefix]) => id.includes(`/${prefix}`));
-            if (!match) continue;
-            add(id, match[1], "other", displayName(record, "Syndicate Medallion"),
-                [wiki("Syndicate_Medallions", "Found in Syndicate alert missions")],
-                { prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: "hub_relay" }] });
-        }
-    }
+    reconcileConservationTags(result, catalog, protectedItems);
 
     // Exact gameplay identities whose primary pages document the activity but
     // do not publish a single roll probability or quantity.
@@ -453,22 +573,20 @@ export function reconcileWave3And4Obtainability(
         add(id, sourceId, sourceKind, alias, pages.map((page) => wiki(page, "Exact item acquisition and activity identity")),
             { prerequisitesDisposition: prerequisites.length ? "known" : "none", prerequisites });
     addWikiActivity("items:/Lotus/Types/Gameplay/Eidolon/Resources/SentientShards/SentientShardBrilliantTierTwoItem", "data:eidolon/tridolon", "other", "Radiant Eidolon Shard", ["Radiant_Eidolon_Shard", "Eidolon_Hunt"], [{ kind: "other", id: "hub_cetus" }]);
-    addWikiActivity("items:/Lotus/Types/Gameplay/Eidolon/Resources/SentientShards/LephantisShardItem", "data:events/plague-star", "event", "Hemocyte Cystolith", ["Hemocyte_Cystolith", "Operation:_Plague_Star"], [{ kind: "other", id: "hub_cetus" }]);
+    if (hemocyte) add(`items:${hemocyte.path}`, hemocyte.sourceId, "event", hemocyte.rawReward, hemocyte.primarySources.map(pinnedWikiEvidence), {
+        quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
+        context: { isEvent: true, stageLabel: hemocyte.stage }, prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: PR.HUB_CETUS }],
+    });
     for (const id of ["items:/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystal", "items:/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystalMythic"]) {
         addWikiActivity(id, "data:activity/archon-hunt", "mission", "Archon Shard", ["Archon_Shard", "Archon_Hunt"], [{ kind: "other", id: "activity_archon_hunt" }]);
     }
-    addWikiActivity("items:/Lotus/Types/Items/MiscItems/1999ConquestBucks", "data:transient/temporal-archimedea-gold-rewards", "mission", "Pix Chip", ["Temporal_Archimedea", "Pix_Chip"], [{ kind: "quest", id: "quest_the_hex" }]);
-    for (const [id, alias] of [
-        ["items:/Lotus/Types/Recipes/Lens/AttackLensOstronConvertBlueprint", "Eidolon Madurai Lens Blueprint"],
-        ["items:/Lotus/Types/Recipes/Lens/DefenseLensOstronConvertBlueprint", "Eidolon Vazarin Lens Blueprint"],
-        ["items:/Lotus/Types/Recipes/Lens/PowerLensOstronConvertBlueprint", "Eidolon Zenurik Lens Blueprint"],
-        ["items:/Lotus/Types/Recipes/Lens/TacticLensOstronConvertBlueprint", "Eidolon Naramon Lens Blueprint"],
-        ["items:/Lotus/Types/Recipes/Lens/WardLensOstronConvertBlueprint", "Eidolon Unairu Lens Blueprint"],
-    ] as const) addWikiActivity(id, "data:eidolon/tridolon", "other", alias, ["Eidolon_Lens", "Eidolon_Hunt"], [{ kind: "other", id: "hub_cetus" }]);
     addWikiActivity("items:/Lotus/Types/Game/KubrowPet/KubrowPetCollarItem", "data:pets/kubrow", "other", "Nai-Zhen Kubrow Collar", ["Howl_of_the_Kubrow", "Kubrow"], [{ kind: "quest", id: "quest_howl_of_the_kubrow" }]);
     addWikiActivity("items:/Lotus/Types/Keys/MummyQuest/MummyArtifact01GearItem", "data:quest/sands-of-inaros", "quest", "Sacred Vessel", ["Sands_of_Inaros"], [{ kind: "quest", id: "quest_sands_of_inaros" }]);
-    addWikiActivity("items:/Lotus/Types/Keys/Nightwave/GlassmakerBossFightKey", "data:key/enter-nihils-oubliette", "mission", "Enter Nihil's Oubliette", ["Nihil", "Nightwave"], [{ kind: "other", id: "activity_nightwave" }]);
-    addWikiActivity("items:/Lotus/Types/Restoratives/Consumable/Synthetics/FlareDemo", "data:vendor/cetus/nakak/synthicator-blueprints", "vendor", "Fosfor Rahd", ["Fosfor", "Fosfor_Rahd"], [{ kind: "other", id: "hub_cetus" }]);
+    if (nihilsKey) add(`items:${nihilsKey.path}`, nihilsKey.sourceId, "nightwave", nihilsKey.rawReward, [pinnedWikiEvidence(nihilsKey.proof)], {
+        context: { stageLabel: nihilsKey.stage, vendorId: nihilsKey.sourceId }, quantityMin: 1, quantityMax: 1, costsDisposition: "unknown",
+        chance: { kind: "known", value: 1, semantics: "guaranteed" }, prerequisitesDisposition: "known",
+        prerequisites: [{ kind: "other", id: PR.ACTIVITY_NIGHTWAVE }],
+    });
     addWikiActivity("items:/Lotus/Types/Restoratives/Consumable/CameraConsumable", "data:market/credits", "market", "Remote Observer", ["Remote_Observer"]);
     addWikiActivity("items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportHundredBlueprint", "data:clan/tenno-lab", "clan", "Air Support Charges x100 Blueprint", ["Air_Support_Charges"], [{ kind: "clan-research", id: "clan_room_tenno_lab" }]);
     const dojoBlueprints: Array<[string, string]> = [
@@ -478,11 +596,6 @@ export function reconcileWave3And4Obtainability(
         ["items:/Lotus/Types/StoreItems/Consumables/Restoratives/SpeedDebuffKeyBlueprint", "Hobbled Dragon Key Blueprint"],
     ];
     for (const [id, alias] of dojoBlueprints) addWikiActivity(id, "data:dojo/orokin-lab", "clan", alias, ["Research", "Clan"], [{ kind: "clan-research", id: "clan_room_orokin_lab" }]);
-    for (const [id, alias] of [
-        ["items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadABlueprint", "Hound Blueprint"],
-        ["items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadBBlueprint", "Hound Blueprint"],
-        ["items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadCBlueprint", "Hound Blueprint"],
-    ] as const) addWikiActivity(id, "data:lich/tenet", "other", alias, ["Hound_(Companion)", "Sister_of_Parvos"], [{ kind: "other", id: "activity_sister_of_parvos" }]);
     add(
         "items:/Lotus/Types/Items/FusionTreasures/OroFusexH",
         "data:vendor/arbitrations/galatea",
@@ -500,59 +613,41 @@ export function reconcileWave3And4Obtainability(
             prerequisites: [{ kind: "other", id: "activity_arbitrations" }],
         },
     );
-    add(
-        "items:/Lotus/Types/Items/FusionTreasures/OroFusexJ",
-        "data:nightwave/rank-reward",
-        "nightwave",
-        "Ayatan Hemakara Sculpture",
-        [wiki("Ayatan_Treasures", "Operation: Orphix Venom (1,000 points) and Nightwave Intermission III Rank 22 reward")],
-        {
-            context: { locationLabel: "Nightwave", availabilityWindow: "Operation: Orphix Venom / Nightwave Intermission III Rank 22" },
-            costsDisposition: "none",
-            costs: [],
-            availability: "temporarily-unavailable",
-        },
-    );
-    for (const [id, alias] of Object.entries(catalog)) {
-        if (id.startsWith("items:/Lotus/Types/Gameplay/1999Wf/Gifts/")) addWikiActivity(id, "data:1999/resources", "other", displayName(catalog[id], alias), ["Kinemantik_Instant_Messenger"]);
-        else if (id.startsWith("items:/Lotus/Types/Items/SongItems/")) addWikiActivity(id, "data:system/daily-tribute", "other", displayName(catalog[id], alias), ["Somachord", "Daily_Tribute"]);
-        else if (id.startsWith("items:/Lotus/Types/PickUps/LoreCards/LoreCardItem/")) addWikiActivity(id, "data:vendor/syndicate/cephalon-simaris", "vendor", displayName(catalog[id], alias), ["Prex", "Cephalon_Simaris"]);
-    }
-    add("items:/Lotus/Types/Recipes/Components/BrandRemovalBlueprint", "data:inbox/grustrag-bolt", "other", "Grustrag Bolt Release Blueprint",
-        [wiki("The_Grustrag_Three?oldid=2797414#Defeat", "The Lotus mails the blueprint to the player whose Warframe was captured and bolted"),
-            { source: "official", dataset: "Warframe Hotfix 32.2.9", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/32-2-9",
-                field: "Crafting the Grustrag Bolt Release removes the bolt", confidence: "verified" }],
-        {
-            context: { stageLabel: "Lotus inbox on return to the Orbiter" },
-            quantityMin: 1, quantityMax: 1,
-            chance: {
-                kind: "conditional", value: 1, semantics: "table-slot",
-                condition: "The Grustrag Three capture you and attach a Grustrag Bolt to your Warframe",
-                trigger: { kind: "unknown", reason: "Only marked players can be captured; capture is not an enemy drop roll." },
-            },
-        });
-    addWikiActivity("items:/Lotus/Types/Ship/LandscapeTrapLight", "data:extractor/earth", "other", "Titan Extractor", ["Extractor"]);
-    addWikiActivity("items:/Lotus/Types/Ship/VoidTraderResourceDrone", "data:baro/void-trader", "vendor", "Prisma Niroda Extractor", ["Baro_Ki%27Teer", "Extractor"]);
+    for (const pickup of prex) add(`items:${pickup.path}`, pickup.sourceId, "other", pickup.rawReward, [pinnedWikiEvidence(pickup.proof)],
+        { ...oneTimeGrant, context: { locationLabel: pickup.sourceLocation, stageLabel: pickup.stage }, prerequisitesDisposition: "none" });
+    if (bolt) add(`items:${bolt.path}`, bolt.sourceId, "other", bolt.rawReward,
+        [pinnedWikiEvidence(bolt.proof), {
+            source: "official", dataset: "Warframe Hotfix 32.2.9", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/32-2-9",
+            field: "Crafting the Grustrag Bolt Release removes the bolt", confidence: "verified",
+        }], { context: { stageLabel: bolt.stage }, quantityMin: 1, quantityMax: 1,
+            chance: { kind: "known", value: 1, semantics: "guaranteed" } });
 
-    const retired: Array<[string, string, string]> = [
+    // Update 24.6 confirms the retired storefront, not the blueprints' former sale prices.
+    for (const [recipe, name] of [
+        ["GenericFishBaitBlueprint", "Peppered Bait"],
+        ["BothUncommonFishBaitBlueprint", "Twilight Bait"],
+        ["BothRareFishBaitABlueprint", "Murkray Bait"],
+        ["NightRareFishBaitABlueprint", "Norg Bait"],
+        ["NightRareFishBaitBBlueprint", "Cuthol Bait"],
+        ["NightLegendaryFishBaitBlueprint", "Glappid Bait"],
+    ] as const) {
+        const id = `items:/Lotus/Types/Recipes/Fishing/FishBaits/${recipe}`;
+        if (!catalog[id] || initiallyRouted.has(id) || protectedItems.has(id)) continue;
+        add(id, CETUS_BAIT_SOURCE, "vendor", `${name} Blueprint`, [CETUS_BAIT_RETIREMENT], {
+            availability: "retired", context: { vendorId: CETUS_BAIT_SOURCE, availabilityWindow: "Before Update 24.6" },
+            costsDisposition: "unknown", costs: [],
+        });
+    }
+
+    const legacyPayouts: Array<[string, string, string]> = [
         ["items:/Lotus/Types/Restoratives/Consumable/AlphaCorruptor", "Alpha Corruptor", "Operation_Sling-Stone"],
         ["items:/Lotus/Types/Restoratives/Consumable/BetaCorruptor", "Beta Corruptor", "Operation_Sling-Stone"],
         ["items:/Lotus/Types/Keys/ColonistRescueBonusKey", "THE PACIFISM DEFECT", "Operation:_The_Pacifism_Defect"],
         ["items:/Lotus/Types/Keys/ColonistRescueEasyKey", "THE PACIFISM DEFECT", "Operation:_The_Pacifism_Defect"],
         ["items:/Lotus/Types/Keys/ColonistRescueHardKey", "THE PACIFISM DEFECT", "Operation:_The_Pacifism_Defect"],
         ["items:/Lotus/Types/Keys/ColonistRescueMediumKey", "THE PACIFISM DEFECT", "Operation:_The_Pacifism_Defect"],
-        ["items:/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventCurseItemA", "Curse Of Knowing", "Operation:_Gargoyle%27s_Cry"],
-        ["items:/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventCurseItemB", "Curse Of Hearing", "Operation:_Gargoyle%27s_Cry"],
-        ["items:/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventCurseItemC", "Curse Of Seeing", "Operation:_Gargoyle%27s_Cry"],
-        ["items:/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiEventOctopedeItem", "Grotesque Splinter", "Operation:_Gargoyle%27s_Cry"],
-        ["items:/Lotus/Types/Items/RelayRebuild/PhaseOneFireElement", "Pyrus Essence", "The_Pyrus_Project"],
-        ["items:/Lotus/Types/Items/RelayRebuild/PhaseOneClanItemBlueprint", "Relay Strut Component Blueprint", "The_Pyrus_Project"],
-        ["items:/Lotus/Types/Items/SyndicateDogTags/KelaEventDogTag", "Rathuum Prisoner Coordinates", "Operation:_Rathuum"],
-        ["items:/Lotus/Types/Game/KubrowPet/KubrowPetFood", "DNA Stabilizers", "DNA_Stabilizer"],
-        ["items:/Lotus/Types/Recipes/OperatorArmour/Hood/OperatorWolfHoodBlueprint", "Arcane Scorpion Helmet Blueprint", "Arcane_Helmet"],
     ];
-    for (const [id, alias, page] of retired) add(id, "data:unobtainable/legacy", "other", alias, [wiki(page, "Retired or historical item; no current acquisition")], { availability: "retired", chance: { kind: "unknown", reason: "Retired item; no current acquisition route." } });
-    for (const [id, record] of Object.entries(catalog)) if (id.startsWith("items:/Lotus/Types/Game/SpectreArmies/")) add(id, "data:unobtainable/legacy", "other", displayName(record, "Spectre Regiment"), [wiki("Solar_Rail", "Retired Solar Rail regiment item")], { availability: "retired", chance: { kind: "unknown", reason: "Solar Rail regiment item retired with Solar Rails." } });
+    for (const [id, alias, page] of legacyPayouts) add(id, "data:unobtainable/legacy", "other", alias, [wiki(page, "Retired or historical item; no current acquisition")], { availability: "retired", chance: { kind: "unknown", reason: "Retired item; no current acquisition route." } });
 
     return result;
 }

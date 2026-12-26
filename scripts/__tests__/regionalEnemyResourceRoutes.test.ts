@@ -14,7 +14,10 @@ const catalog = Object.fromEntries(Object.values(pools.ids).map(path => ["items:
 describe("regional enemy resource rolls", () => {
     it("uses the exact enemy roll and regional selection separately", () => {
         const routes = buildRegionalEnemyResourceRoutes(official.rows, catalog, SOURCE_INDEX_BASE, official.sha256);
-        expect(routes).toHaveLength(942);
+        const machinist = routes.find(r => r.sourceId === "data:resourcebyavatar/machinist" && r.rewardItemId.endsWith("/ConcentratedGas"));
+        expect(machinist).toMatchObject({ quantityMin: 5, quantityMax: 10, context: { locationLabel: "Jupiter" },
+            chance: { kind: "conditional", trigger: { kind: "known", value: 0.07 } } });
+        expect(machinist?.chance.kind === "conditional" ? machinist.chance.value : 0).toBeCloseTo(0.1106);
         const drekar = routes.find(r => r.sourceId === "data:resourcebyavatar/drekar-lancer" && r.rewardItemId.endsWith("/PolymerBundle"));
         const kuva = routes.find(r => r.sourceId === "data:resourcebyavatar/kuva-heavy-gunner" && r.rewardItemId.endsWith("/Salvage"));
         expect(drekar?.context.locationLabel).toBe("Uranus");
@@ -56,6 +59,26 @@ describe("regional enemy resource rolls", () => {
         auditRegionalEnemyResourceRoutes(routes, official.rows, catalog, SOURCE_INDEX_BASE, official.sha256);
         expect(() => auditRegionalEnemyResourceRoutes(routes.slice(1), official.rows, catalog, SOURCE_INDEX_BASE, official.sha256)).toThrow();
     });
+    it.each([
+        ["tusk-elite-lancer", "Defeat the enemy where it spawns"],
+        ["tusk-mortar-bombard", "Defeat the enemy where it spawns"],
+        ["tusk-predator", "Defeat the enemy where it spawns"],
+        ["tusk-roller", "Defeat the enemy where it spawns"],
+        ["tusk-shield-dargyn", "Defeat the enemy where it spawns"],
+        ["tusk-dargyn", "Defeat the enemy during the day"],
+    ])("requires the exact Plains encounter for %s", (enemy, stageLabel) => {
+        const routes = buildRegionalEnemyResourceRoutes(official.rows, catalog, SOURCE_INDEX_BASE, official.sha256)
+            .filter(r => r.sourceId === `data:resourcebyavatar/${enemy}`);
+        expect(routes.map(r => r.rewardItemId).sort()).toEqual([
+            "items:/Lotus/Types/Items/MiscItems/Ferrite", "items:/Lotus/Types/Items/MiscItems/Neurode",
+            "items:/Lotus/Types/Items/MiscItems/Rubedo", "items:/Lotus/Types/Items/Research/ChemFragment",
+        ]);
+        const ferrite = routes.find(r => r.rewardItemId.endsWith("/Ferrite"));
+        expect(ferrite).toMatchObject({ quantityMin: 50, quantityMax: 100,
+            context: { locationLabel: "Plains of Eidolon", stageLabel }, chance: { kind: "conditional",
+                trigger: { kind: "known", value: .07 } } });
+        expect(ferrite?.chance.kind === "conditional" && ferrite.chance.value).toBeCloseTo(.3794, 12);
+    });
     it("rejects a refreshed official snapshot until the native lists are reviewed", () => {
         expect(() => buildRegionalEnemyResourceRoutes(official.rows, catalog, SOURCE_INDEX_BASE, "changed")).toThrow();
     });
@@ -69,5 +92,11 @@ describe("regional enemy resource rolls", () => {
         const changedRanger = official.rows.map(r => r.sourceId === "data:resourcebyavatar/vapos-tech-ranger"
             && r.section === "Resource Drops by Source" ? { ...r, trigger: 0.07 } : r);
         expect(() => buildRegionalEnemyResourceRoutes(changedRanger, catalog, SOURCE_INDEX_BASE, official.sha256)).toThrow();
+        const differentTable = [...official.rows, {
+            section: "Resource Drops by Source", sourceId: "data:resourcebyavatar/butcher",
+            label: "Orokin Cell", chance: .0258, trigger: .07,
+        }];
+        expect(() => buildRegionalEnemyResourceRoutes(differentTable, catalog, SOURCE_INDEX_BASE, official.sha256))
+            .toThrow("Review regional enemy table: data:resourcebyavatar/butcher");
     });
 });

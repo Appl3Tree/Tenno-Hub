@@ -1,11 +1,11 @@
-import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 
 /** Check every crosswalk against the pinned recipe export and the published route. */
 export function auditMarketBlueprints(routes: readonly AcquisitionRoute[], bytes: Buffer) {
     const recipes = JSON.parse(bytes.toString("utf8")) as Record<string, { creditsCost?: number; excludeFromMarket?: boolean }>;
-    const sha = createHash("sha256").update(bytes).digest("hex");
+    const sha = sha256SourceText(bytes);
     const matches = routes.filter(r => r.evidence.some(e => e.dataset === "Warframe Public Export: ExportRecipes"));
     let added = 0;
     for (const route of matches) {

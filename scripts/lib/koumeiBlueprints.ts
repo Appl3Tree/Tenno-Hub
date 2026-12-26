@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { auditBlueprintRoutes, publishedBlueprintOffer } from "./auditWarframeBlueprintRoutes";
 import type { OfficialRow } from "./officialDropTables";
 
 export const koumeiBlueprints = [
@@ -59,7 +60,8 @@ export function reconcileKoumeiBlueprints(
         }
         const published = rows.filter((r) => r.sourceId === "data:node/earth/sayas-visions" && r.label === entry.label + " Blueprint");
         const mission = current.filter((r) => r.sourceId === "data:node/earth/sayas-visions");
-        if (published.length !== 1 || Math.abs(published[0]!.chance - 0.0409) > 1e-9 || mission.length !== 1) {
+        if (published.length !== 1 || published[0]?.gameMode !== "Shrine Defense" || published[0].rotation !== undefined
+            || Math.abs(published[0].chance - 0.0409) > 1e-9 || mission.length !== 1) {
             throw new Error("Review Koumei mission drop: " + id);
         }
         ids.add(id);
@@ -74,7 +76,9 @@ export function reconcileKoumeiBlueprints(
         };
         additions.push(AcquisitionRouteSchema.parse({
             ...route,
-            context: { ...route.context, nodeId: "data:node/earth/sayas-visions", gameMode: "Shrine Defense", isEvent: false, locationLabel: "Saya's Visions, Earth" },
+            sourceKind: "mission",
+            rewardAlias: { ...route.rewardAlias, value: `${entry.label} Blueprint` },
+            context: { tableId: route.context.tableId, nodeId: route.sourceId, gameMode: "Shrine Defense", isEvent: false, locationLabel: "Saya's Visions, Earth" },
             quantityMin: 1,
             quantityMax: 1,
             chance: { kind: "known", value: published[0]!.chance, semantics: "table-slot" },
@@ -131,10 +135,8 @@ export function auditKoumeiBlueprints(
     rows: readonly OfficialRow[],
     officialHash: string,
 ) {
-    const actual = new Map(routes.map((r) => [r.id, r]));
-    for (const route of reconcileKoumeiBlueprints(routes, recipes, rows, officialHash)) {
-        if (JSON.stringify(route) !== JSON.stringify(actual.get(route.id))) {
-            throw new Error("Koumei acquisition changed: " + route.rewardItemId);
-        }
-    }
+    auditBlueprintRoutes("Koumei", routes, koumeiBlueprints.map(({ stem }) => `items:/Lotus/Types/Recipes/WarframeRecipes/Koumei${stem}Blueprint`),
+        scoped => reconcileKoumeiBlueprints(scoped, recipes, rows, officialHash),
+        (expected, shipped) => expected.sourceKind === "vendor"
+            ? publishedBlueprintOffer(expected, shipped, "Koumei's Shrine", { "Fate Pearl": FATE_PEARL }) : expected);
 }

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "generatedBy": "reconcileWave1SecondaryRoutes",
-  "totalQuarantined": 541,
+  "totalQuarantined": 583,
   "countsByReason": {
-    "uncorroborated-secondary": 0,
+    "uncorroborated-secondary": 42,
     "invalid-source": 80,
     "retired-replaced": 15,
     "retired-obsolete": 0,
@@ -255,6 +255,24 @@
       "originalTableId": "json/Resources.json"
     },
     {
+      "routeId": "local-route:08833070ccba36d5a2c0aa37",
+      "rewardItemId": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageBonewidowAction",
+      "rewardName": "Bonewidow In Action Glyph",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "alecaframe",
+        "json/Glyphs.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Glyphs.json"
+    },
+    {
       "routeId": "local-route:08f2b6d12d58f63d98021b42",
       "rewardItemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/BothRareFishAPartItem",
       "rewardName": "Murkray Liver",
@@ -464,6 +482,24 @@
       "originalTableId": "json/Resources.json"
     },
     {
+      "routeId": "local-route:0fddf232c6da8c2eddcf77a3",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechAbilityStrengthMod",
+      "rewardName": "Necramech Intensify",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Mods.json"
+    },
+    {
       "routeId": "local-route:103169928c31f97a1d1e089f",
       "rewardItemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/DayCommonFishAPartItem",
       "rewardName": "Mawfish Bones",
@@ -632,6 +668,42 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "json/Fish.json"
+    },
+    {
+      "routeId": "local-route:143e3f7c004522b8944a7c71",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/ThanotechArchGunBlueprint",
+      "rewardName": "Cortege Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
+      "routeId": "local-route:14ec56942e3da5c345b2cacb",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponReceiverItem",
+      "rewardName": "Damaged Necramech Weapon Receiver",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Resources.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Resources.json"
     },
     {
       "routeId": "local-route:15412286f7cb8b27926aa924",
@@ -954,6 +1026,24 @@
       "originalTableId": "json/Resources.json"
     },
     {
+      "routeId": "local-route:20f42a7a020488a42c6f8914",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechArchGunStockBlueprint",
+      "rewardName": "Cortege Stock Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
       "routeId": "local-route:21612f1017bd8356e7c9f678",
       "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FrostChassisBlueprint",
       "rewardName": "Frost Chassis Blueprint",
@@ -1103,6 +1193,24 @@
       "originalTableId": "json/Components.json"
     },
     {
+      "routeId": "local-route:27a9bb1619e9904171ce6eb3",
+      "rewardItemId": "items:/Lotus/Types/Items/FusionTreasures/OroFusexEntrati",
+      "rewardName": "Ayatan Kitha Sculpture",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Misc.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Misc.json"
+    },
+    {
       "routeId": "local-route:27b824f82a23b3e52053aa71",
       "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
       "rewardName": "Nullstones",
@@ -1159,6 +1267,24 @@
       "originalAvailability": "unknown",
       "replacementSourceId": "data:conclave",
       "originalTableId": "json/Mods.json"
+    },
+    {
+      "routeId": "local-route:295b3d7a196be82ab672e51a",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/ThanotechGrenadeLauncherBlueprint",
+      "rewardName": "Morgha Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
     },
     {
       "routeId": "local-route:2968bf993da619bd0aaf5a7e",
@@ -1570,6 +1696,24 @@
       "originalTableId": "json/Resources.json"
     },
     {
+      "routeId": "local-route:3440e42f48e3be5321686a32",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechHealthMaxMod",
+      "rewardName": "Necramech Vitality",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Mods.json"
+    },
+    {
       "routeId": "local-route:34c5065d24bdc4e3dbfe1ca1",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/PvPMods/Warframe/MoreEnergyLessHealthMod",
       "rewardName": "Adrenaline Boost",
@@ -1664,6 +1808,24 @@
       "originalTableId": "json/Resources.json"
     },
     {
+      "routeId": "local-route:391f469605c86142baf13503",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechPowerMaxMod",
+      "rewardName": "Necramech Flow",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Mods.json"
+    },
+    {
       "routeId": "local-route:3a41a0a7bf9069d7344ae319",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/DataSpike/Potency/GainAntivirusOnUseMod",
       "rewardName": "Immuno Shield",
@@ -1698,6 +1860,42 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "json/Misc.json"
+    },
+    {
+      "routeId": "local-route:3aa3fd9abd12be2bc4e54820",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartWeaponPodBlueprint",
+      "rewardName": "Voidrig Weapon Pod Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
+      "routeId": "local-route:3bb8581a66ce8464ce80699a",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechPartWeaponPodBlueprint",
+      "rewardName": "Bonewidow Weapon Pod Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
     },
     {
       "routeId": "local-route:3bf01452adc6373f8fa16db7",
@@ -1737,6 +1935,24 @@
       "originalTableId": "json/Resources.json"
     },
     {
+      "routeId": "local-route:3e4bec2a5e86c826c29cf19c",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartSystemsBlueprint",
+      "rewardName": "Voidrig Capsule Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
       "routeId": "local-route:3e4e52670897c42df7e5542e",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Tellurium",
       "rewardName": "Tellurium",
@@ -1753,6 +1969,24 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "json/Misc.json"
+    },
+    {
+      "routeId": "local-route:3ecf8362e91ff8e4474a7601",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartChassisBlueprint",
+      "rewardName": "Voidrig Casing Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
     },
     {
       "routeId": "local-route:3f494b85d60f032254339df2",
@@ -1866,6 +2100,61 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "json/Misc.json"
+    },
+    {
+      "routeId": "local-route:47bb0f77557d297b2a777bf2",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfSniperRifleStock",
+      "rewardName": "Sporothrix Stock",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json",
+        "json/Misc.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Misc.json"
+    },
+    {
+      "routeId": "local-route:494f1f27589e1efaa4f37d14",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechBoostEfficiencyMod",
+      "rewardName": "Necramech Efficiency",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Mods.json"
+    },
+    {
+      "routeId": "local-route:497535e132d47f6275b2eeb3",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechBoostRechargeMod",
+      "rewardName": "Necramech Refuel",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Mods.json"
     },
     {
       "routeId": "local-route:49e2e66d13c19b7b2f0f6e10",
@@ -2168,6 +2457,24 @@
       "originalTableId": "json/Mods.json"
     },
     {
+      "routeId": "local-route:57901d56c64b617ff6e24dd9",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfSniperRifleReceiver",
+      "rewardName": "Sporothrix Receiver",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
       "routeId": "local-route:57ad1bf82adc365725c1d115",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/Warframe/WarframeCatMod",
       "rewardName": "Kavat's Grace",
@@ -2263,6 +2570,24 @@
       "originalAvailability": "unknown",
       "replacementSourceId": "data:conclave",
       "originalTableId": "json/Mods.json"
+    },
+    {
+      "routeId": "local-route:5959eace87998c923cbd41d5",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechGrenadeLauncherReceiverBlueprint",
+      "rewardName": "Morgha Receiver Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
     },
     {
       "routeId": "local-route:5970bedd710d4fa1ba63e27e",
@@ -2432,6 +2757,42 @@
       "originalTableId": "json/Resources.json"
     },
     {
+      "routeId": "local-route:60531d5520f25f28d5786750",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechSlideEfficiencyMod",
+      "rewardName": "Necramech Friction",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Mods.json"
+    },
+    {
+      "routeId": "local-route:60726be08c4465742cfd2d06",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechGrenadeLauncherBarrelBlueprint",
+      "rewardName": "Morgha Barrel Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
       "routeId": "local-route:607b19b6bc3da95abb08c324",
       "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
       "rewardName": "200X Titanium",
@@ -2467,6 +2828,24 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "json/Skins.json"
+    },
+    {
+      "routeId": "local-route:6190d24f130fe7c018ae078a",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfSniperRifleBarrel",
+      "rewardName": "Sporothrix Barrel",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
     },
     {
       "routeId": "local-route:61be500da4b276be51a59060",
@@ -2692,6 +3071,24 @@
       "originalTableId": "json/Mods.json"
     },
     {
+      "routeId": "local-route:6887820652db005c14a76865",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechArchGunBarrelBlueprint",
+      "rewardName": "Cortege Barrel Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
       "routeId": "local-route:68b08307f82f5895bdcf7199",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/PvPMods/Rifle/FasterReloadOnKillSniperMod",
       "rewardName": "Emergent Aftermath",
@@ -2841,6 +3238,24 @@
       "originalTableId": "json/Arcanes.json"
     },
     {
+      "routeId": "local-route:6f97502415af5f54ff254130",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechHoverEfficiencyMod",
+      "rewardName": "Necramech Drift",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Mods.json"
+    },
+    {
       "routeId": "local-route:6fbce81eb0a679e938b9daa9",
       "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
       "rewardName": "5X Asterite",
@@ -2879,6 +3294,24 @@
       "originalTableId": "json/Resources.json"
     },
     {
+      "routeId": "local-route:70561be9b7391f97b7be0147",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechPartSystemsBlueprint",
+      "rewardName": "Bonewidow Capsule Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
       "routeId": "local-route:71069d1cdb8654a2b7660ba4",
       "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
       "rewardName": "200X Titanium",
@@ -2896,6 +3329,24 @@
       "originalAvailability": "unknown",
       "replacementSourceId": "data:node/earth/bendar-cluster-extra",
       "originalTableId": "json/Resources.json"
+    },
+    {
+      "routeId": "local-route:7143ef21b532665b609f5870",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechArchGunReceiverBlueprint",
+      "rewardName": "Cortege Receiver Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
     },
     {
       "routeId": "local-route:714a4f66d20746e351476aa7",
@@ -3085,6 +3536,24 @@
       "originalTableId": "json/Resources.json"
     },
     {
+      "routeId": "local-route:7a708d7bb97d3a7bb2a9b2c0",
+      "rewardItemId": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageVoidrigAction",
+      "rewardName": "Voidrig In Action Glyph",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "alecaframe",
+        "json/Glyphs.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Glyphs.json"
+    },
+    {
       "routeId": "local-route:7b7e8d35487d7f0be20072f2",
       "rewardItemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/DayCommonFishBPartItem",
       "rewardName": "Khut-Khut Venom Sac",
@@ -3235,6 +3704,24 @@
       "originalTableId": "json/Resources.json"
     },
     {
+      "routeId": "local-route:8489c5c019f4cb1590f9afbf",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Necromech/NecromechMeleeDamageMod",
+      "rewardName": "Necramech Pressure Point",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Mods.json"
+    },
+    {
       "routeId": "local-route:84d1e6153776f6e22dcc7668",
       "rewardItemId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/QuillsDogTag",
       "rewardName": "Intact Sentient Core",
@@ -3288,6 +3775,25 @@
       "originalAvailability": "unknown",
       "replacementSourceId": "data:conclave",
       "originalTableId": "json/Mods.json"
+    },
+    {
+      "routeId": "local-route:8764e2cc2e3143819842aee7",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponStockItem",
+      "rewardName": "Damaged Necramech Weapon Stock",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Misc.json",
+        "json/Resources.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Misc.json"
     },
     {
       "routeId": "local-route:8815304f43b377aa1bcdbf6d",
@@ -3534,6 +4040,42 @@
       "originalTableId": "json/Misc.json"
     },
     {
+      "routeId": "local-route:8ebb408f180a4fed67613b2f",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechGrenadeLauncherStockBlueprint",
+      "rewardName": "Morgha Stock Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
+      "routeId": "local-route:8f822e21bb4e94e80f80af6c",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfWarFanRivet",
+      "rewardName": "Arum Spinosa Rivet",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
       "routeId": "local-route:90da61a2108d0739458715cd",
       "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
       "rewardName": "5X Asterite",
@@ -3572,6 +4114,24 @@
       "originalTableId": "json/Mods.json"
     },
     {
+      "routeId": "local-route:91e1a3d1473ddbb5c8b11663",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfWarFanGuard",
+      "rewardName": "Arum Spinosa Guard",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
       "routeId": "local-route:92df3fea72860cf03f179f97",
       "rewardItemId": "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityStatusProcsGiveAbilityStrengthAndEfficiency",
       "rewardName": "Arcane Impetus",
@@ -3588,6 +4148,24 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "json/Arcanes.json"
+    },
+    {
+      "routeId": "local-route:946734b4882cf8eb996ce147",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechWeaponBarrelItem",
+      "rewardName": "Damaged Necramech Weapon Barrel",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Resources.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Resources.json"
     },
     {
       "routeId": "local-route:949ec57a7aaa66734beea38e",
@@ -3835,6 +4413,24 @@
       "originalTableId": "json/Resources.json"
     },
     {
+      "routeId": "local-route:9d5f980528ab98cae63396b5",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/InfWarFanBlueprint",
+      "rewardName": "Arum Spinosa Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
       "routeId": "local-route:9e1baf15ce6b1912d73b2fa1",
       "rewardItemId": "items:/Lotus/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint",
       "rewardName": "Exilus Weapon Adapter Blueprint",
@@ -4022,6 +4618,24 @@
       "originalTableId": "json/Resources.json"
     },
     {
+      "routeId": "local-route:a558aa1c7356540ba7ef439b",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechBlueprint",
+      "rewardName": "Bonewidow Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
       "routeId": "local-route:a63aebdf0e82991f5f92d788",
       "rewardItemId": "items:/Lotus/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint",
       "rewardName": "Exilus Weapon Adapter Blueprint",
@@ -4185,6 +4799,42 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "json/Misc.json"
+    },
+    {
+      "routeId": "local-route:b10febfe266c8c6527f415a6",
+      "rewardItemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosTomb",
+      "rewardName": "Deimos Chamber Scene",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Misc.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Misc.json"
+    },
+    {
+      "routeId": "local-route:b1ce5586b43bf5663f18c7cb",
+      "rewardItemId": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/NecraloidRankThree",
+      "rewardName": "Necraloid Odima Sigil",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "alecaframe",
+        "json/Sigils.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Sigils.json"
     },
     {
       "routeId": "local-route:b23ffeb08579e7b60f8bab9d",
@@ -4485,6 +5135,24 @@
       "originalAvailability": "unknown",
       "replacementSourceId": "data:node/lua/yuvarium-extra",
       "originalTableId": "json/Resources.json"
+    },
+    {
+      "routeId": "local-route:bbbadba8504ca2bd1c060939",
+      "rewardItemId": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/NecraloidRankTwo",
+      "rewardName": "Necraloid Modus Sigil",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "alecaframe",
+        "json/Sigils.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Sigils.json"
     },
     {
       "routeId": "local-route:bc5ca0e63a7084e9e8ba911b",
@@ -4879,6 +5547,24 @@
       "originalTableId": "json/Mods.json"
     },
     {
+      "routeId": "local-route:c7b4bc8f3c247476e7933460",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechPartEngineBlueprint",
+      "rewardName": "Voidrig Engine Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
       "routeId": "local-route:c7d8270b8950fe02806df31c",
       "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
       "rewardName": "5X Asterite",
@@ -4972,6 +5658,24 @@
       "originalAvailability": "unknown",
       "replacementSourceId": "data:node/lua/yuvarium-extra",
       "originalTableId": "json/Resources.json"
+    },
+    {
+      "routeId": "local-route:cc3cd765adf4a12c3aadba10",
+      "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/InfSniperRifleBlueprint",
+      "rewardName": "Sporothrix Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
     },
     {
       "routeId": "local-route:ce85c569469458da85e04d6f",
@@ -5936,6 +6640,24 @@
       "originalTableId": "json/Mods.json"
     },
     {
+      "routeId": "local-route:f78b4ff9160e272e91ca5a84",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechPartEngineBlueprint",
+      "rewardName": "Bonewidow Engine Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
+    },
+    {
       "routeId": "local-route:fa6d80270d5e615cb8ab07d5",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/JuggernautPartA",
       "rewardName": "Pulsating Tubercles",
@@ -5988,6 +6710,42 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "json/Mods.json"
+    },
+    {
+      "routeId": "local-route:fbd10622fa4afbfe00c15493",
+      "rewardItemId": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/NecraloidRankOne",
+      "rewardName": "Necraloid Agnesis Sigil",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "alecaframe",
+        "json/Sigils.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Sigils.json"
+    },
+    {
+      "routeId": "local-route:fc3d025c0d94f3bc8382ae67",
+      "rewardItemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/ThanotechPartChassisBlueprint",
+      "rewardName": "Bonewidow Casing Blueprint",
+      "sourceId": "data:vendor/sanctum/loid",
+      "sourceKind": "vendor",
+      "reason": "uncorroborated-secondary",
+      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "originalSources": [
+        "alecaframe"
+      ],
+      "originalDatasets": [
+        "custom/basic.json",
+        "json/Components.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "json/Components.json"
     },
     {
       "routeId": "local-route:fcaea07d253498d76cac21d0",

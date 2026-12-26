@@ -1,4 +1,19 @@
+import { spawnSync } from "node:child_process";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import zlib from "node:zlib";
 import { describe, expect, it } from "vitest";
+import { FULL_CATALOG } from "../../src/domain/catalog/loadFullCatalog";
+import { getNonPlayableRecordInfo, isRecordUnresolvedReleaseHold } from "../../src/domain/catalog/unreleasedCatalogRecords";
+import { PR } from "../../src/domain/ids/prereqIds";
+import { acquisitionBucketForId, acquisitionBucketPath } from "../../src/domain/items/acquisitionRouteBuckets";
+import type { ItemAcquisitionDisposition } from "../../src/domain/items/itemAcquisitionDispositions";
+import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
+import type { CanonicalAcquisitionScopeInventory, CanonicalEntryRecord } from "../auditCanonicalAcquisitionScope";
+import { ACQUISITION_FINGERPRINT_DIR, type AcquisitionAssetDescriptor } from "../build/acquisitionPublicAssets";
+import { verifyCanonicalAndOpportunityCompleteness, type AcquisitionVerificationCandidateBundle } from "../auditCompleteAcquisitionVerification";
 import {
     ReauditStageCountersSchema,
     computeReauditReceiptSha256,
@@ -7,6 +22,11 @@ import {
     type ReauditReceiptRecord,
     type ScopedAcquisitionClaim,
 } from "../lib/acquisitionReauditSchema.ts";
+import { linkOfficialModTables } from "../lib/officialModTableCrosswalk";
+import { quotePassBOfficialRow } from "../lib/passBRetiredAndExcerpts";
+import { buildCanonicalHoldSurfaceIndex, evaluatePassBAcceptance } from "../lib/quarantinedReleaseHoldGate";
+import { readCompleteOfficialCategoricalPools } from "../lib/passBRouteOpportunityBridge";
+import { buildRuntimeAcquisitionDispositions } from "../lib/reconcileCatalogAcquisitionCoverage";
 import {
     validateReauditBundle,
     type ReauditShippedEntitySnapshot,
@@ -14,6 +34,25 @@ import {
     type ReauditValidationFailure,
     type ReauditValidationFailureCode,
 } from "../lib/validateReauditReceipts.ts";
+import { computeCorpusMerkleRoot, OnlineAcquisitionCorpus, parseDeDropTablesHtml } from "../lib/onlineAcquisitionCorpus";
+import { bindIndependentRouteClaims, buildAcquisitionVerificationLedgers, type OpportunityRecord } from "../buildAcquisitionVerificationLedgers";
+import {
+    createCatalogResolverContext,
+    enumerateIndependentRegionalEnemyResourceOccurrences,
+    type IndependentOpportunityOccurrence,
+} from "../buildIndependentSourcesToItemsInventory";
+import type { OfficialRow } from "../lib/officialDropTables";
+import { REAUDIT_SOURCE_IDS, buildVerifiedReauditAcquisitionRoutes } from "../lib/verifiedReauditAcquisitionRoutes";
+import {
+    extractClaimChanceFields,
+    mapRouteToAvailability,
+    matchExactConditionalDeDropRow,
+    matchRepeatedDeCategoricalPayout,
+    parsePassBCliArgs,
+    REPO_ROOT,
+    runIndependentPassBReview,
+} from "../runIndependentPassBReview";
+import { auditRawDeFornaxTableCoverage } from "../lib/auditRawDeFornaxTableCoverage";
 
 const PRIMED_BLUNDERBUSS_ID = "mods:/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert";
 const PRIMED_FURY_ID = "mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert";
@@ -539,6 +578,16 @@ function buildCleanBaselineBundle(): ReauditValidationBundleInput {
                 evidenceRole: "missing_article",
                 queryTerms: ["Primed Blunderbuss"],
             }),
+            makeEvidence({
+                evidenceId: "ev:primed-blunderbuss:de-patch",
+                provider: "de_patch_notes",
+                url: "https://www.warframe.com/en/patch-notes/pc/30-5-0",
+                locator: "Update 30.5#Critical Deceleration",
+                matchedEntityName: "Primed Blunderbuss",
+                excerpt: "can no longer stack with Blunderbuss/Primed Blunderbuss*** If we release that.... ;) Maybe.",
+                evidenceRole: "supports_identity_only",
+                queryTerms: ["Primed Blunderbuss"],
+            }),
         ],
         claims: [],
         passA: {
@@ -635,6 +684,15 @@ function buildCleanBaselineBundle(): ReauditValidationBundleInput {
                 matchedEntityName: null,
                 excerpt: "No released Primed Charged Chamber record on Fandom archive.",
                 evidenceRole: "missing_article",
+                queryTerms: ["Primed Charged Chamber"],
+            }),
+            makeEvidence({
+                evidenceId: "ev:primed-charged-chamber:export",
+                provider: "public_export",
+                locator: `ExportUpgrades.json#${PRIMED_CHARGED_CHAMBER_ID.slice("mods:".length)}`,
+                matchedEntityName: "Primed Charged Chamber",
+                excerpt: `Primed Charged Chamber: ${PRIMED_CHARGED_CHAMBER_ID.slice("mods:".length)} (distinct upgrade record).`,
+                evidenceRole: "supports_identity_only",
                 queryTerms: ["Primed Charged Chamber"],
             }),
         ],
@@ -1569,6 +1627,40 @@ describe("Acquisition Re-Audit v2 Schema & Baseline Validation", () => {
         expect(result.stageCounters.visuallyInspected).toBe(bundle.expectedCanonicalIds.length);
         expect(result.stageCounters.released).toBe(10);
         expect(ReauditStageCountersSchema.safeParse(result.stageCounters).success).toBe(true);
+    });
+
+    it.each([
+        ["no supporting check", { evidenceRole: "outside_scope" }],
+        ["no pinned digest", { contentSha256: null }],
+        ["a blank excerpt", { excerpt: " \t" }],
+        ["another entity's excerpt", { matchedEntityName: "Blunderbuss", excerpt: "Blunderbuss drops from enemies." }],
+    ] as const)("rejects a catalog exclusion backed by %s even without consumer leaks", (_fault, patch) => {
+        const bundle = buildCleanBaselineBundle();
+        const base = bundle.receiptsByCanonicalId[PRIMED_BLUNDERBUSS_ID]!;
+        expect(getNonPlayableRecordInfo(base.canonicalId)?.status).toBe("unreleased_unverified");
+        bundle.receiptsByCanonicalId[base.canonicalId] = signReceipt({
+            ...base,
+            providerChecks: base.providerChecks.map((check) => check.evidenceRole === "supports_identity_only" ? { ...check, ...patch } : check),
+        });
+
+        const result = validateReauditBundle(bundle);
+        expect(result.passed).toBe(false);
+        expectFailure(result.failures, { code: "missing_affirmative_release_evidence", canonicalId: base.canonicalId });
+        expect(result.reopenedCanonicalIds).toContain(base.canonicalId);
+    });
+
+    it("rejects a confirmed engine record whose Pass A decision calls it playable", () => {
+        const bundle = buildCleanBaselineBundle();
+        const base = bundle.receiptsByCanonicalId[PRIMED_BLUNDERBUSS_ID]!;
+        bundle.receiptsByCanonicalId[base.canonicalId] = signReceipt({
+            ...base,
+            passA: { ...base.passA, releaseStatus: "internal_engine_record", inclusionDecision: "playable_collectible" },
+        });
+
+        const result = validateReauditBundle(bundle);
+        expect(result.passed).toBe(false);
+        expectFailure(result.failures, { code: "entity_classification_mismatch", canonicalId: base.canonicalId });
+        expect(result.reopenedCanonicalIds).toContain(base.canonicalId);
     });
 
     it("computes deterministic receipt SHA-256 hashes independent of key order", () => {
@@ -2870,5 +2962,1293 @@ describe("Scenario 10 — Mismatched release artifact, stale browser result, and
             canonicalId: null,
             claimId: null,
         });
+    });
+});
+
+const VISUAL_BUILD_SHA = "9".repeat(40);
+const VISUAL_BUILD_ARTIFACT_SHA = "a".repeat(64);
+const VISUAL_DATA_SHA = "c".repeat(64);
+const VISUAL_DISPOSITIONS_SHA = "d".repeat(64);
+const VISUAL_CODEX_SHA = "f".repeat(64);
+const VISUAL_CASES = [PRIMED_FURY_ID, POWER_DRIFT_ID, CITRINE_BP_ID];
+const VISUAL_CASE_IDS = VISUAL_CASES.map((id) => `${id}|chromium|1366x768|dark`);
+const VISUAL_PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64");
+const VISUAL_PNG_SHA = "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460";
+
+describe("Scenario 11 — Visual QA receipt tampering", () => {
+    it.each([
+        { attack: "batch-credit from one sheet", cases: VISUAL_CASE_IDS, omitCapture: null, buildSha: VISUAL_BUILD_SHA, artifactSha: VISUAL_BUILD_ARTIFACT_SHA, error: /No supplied contact sheet covers/ },
+        { attack: "a missing capture behind a valid sheet", cases: [VISUAL_CASE_IDS[0]], omitCapture: VISUAL_CASES[0], buildSha: VISUAL_BUILD_SHA, artifactSha: VISUAL_BUILD_ARTIFACT_SHA, error: /Missing PNG/ },
+        { attack: "visual evidence from a stale build", cases: [VISUAL_CASE_IDS[0]], omitCapture: null, buildSha: "e".repeat(40), artifactSha: VISUAL_BUILD_ARTIFACT_SHA, error: /Build SHA does not match/ },
+        { attack: "visual evidence from a mismatched build artifact digest", cases: [VISUAL_CASE_IDS[0]], omitCapture: null, buildSha: VISUAL_BUILD_SHA, artifactSha: "b".repeat(64), error: /Build artifact SHA-256 does not match/ },
+    ])("rejects $attack through the recorder CLI without rewriting receipts", ({ cases, omitCapture, buildSha, artifactSha, error }) => {
+        const dir = fs.mkdtempSync(fileURLToPath(new URL("./.reaudit-visual-", import.meta.url)));
+        try {
+            const receiptsPath = path.join(dir, "receipts.json");
+            const sheetPath = path.join(dir, "contact-sheet.png");
+            fs.writeFileSync(sheetPath, VISUAL_PNG);
+            const visualCases = VISUAL_CASES.map((canonicalId, index) => {
+                const capturePath = path.join(dir, `capture-${index}.png`);
+                if (canonicalId !== omitCapture) fs.writeFileSync(capturePath, VISUAL_PNG);
+                return {
+                    caseId: VISUAL_CASE_IDS[index],
+                    canonicalId,
+                    engine: "chromium",
+                    viewport: "1366x768",
+                    theme: "dark",
+                    buildSha: VISUAL_BUILD_SHA,
+                    buildArtifactSha256: VISUAL_BUILD_ARTIFACT_SHA,
+                    dataFingerprintSha256: VISUAL_DATA_SHA,
+                    dispositionsSha256: VISUAL_DISPOSITIONS_SHA,
+                    codexIndexSha256: VISUAL_CODEX_SHA,
+                    capturePath,
+                    captureSha256: VISUAL_PNG_SHA,
+                    capturedAtUtc: "2026-12-23T12:00:00.000Z",
+                    renderedPassed: true,
+                    visuallyInspectedPassed: false,
+                };
+            });
+            const before = JSON.stringify({
+                buildSha: VISUAL_BUILD_SHA,
+                buildArtifactSha256: VISUAL_BUILD_ARTIFACT_SHA,
+                dataFingerprintSha256: VISUAL_DATA_SHA,
+                dispositionsSha256: VISUAL_DISPOSITIONS_SHA,
+                codexIndexSha256: VISUAL_CODEX_SHA,
+                records: visualCases,
+                visualCases,
+                contactSheets: [{
+                    path: sheetPath,
+                    caseIds: VISUAL_CASE_IDS.slice(0, 2),
+                    cases: VISUAL_CASE_IDS.slice(0, 2).map((caseId) => ({ caseId, captureSha256: VISUAL_PNG_SHA })),
+                    sha256: VISUAL_PNG_SHA,
+                }],
+            });
+            fs.writeFileSync(receiptsPath, before);
+
+            const recorder = fileURLToPath(new URL("../e2e/recordAcquisitionVisualInspection.mjs", import.meta.url));
+            const result = spawnSync(process.execPath, [
+                recorder,
+                "--inspector=independent-visual-qa",
+                `--build-sha=${buildSha}`,
+                `--build-artifact-sha256=${artifactSha}`,
+                `--sheet=${sheetPath}`,
+                ...cases.map((id) => `--case=${id}:passed:Checked title, source and expansion controls.`),
+            ], { encoding: "utf8", env: { ...process.env, ACQ_MANIFEST_SUMMARY_OUT: receiptsPath } });
+            expect(result.status).toBe(1);
+            expect(result.stderr).toMatch(error);
+            expect(fs.readFileSync(receiptsPath, "utf8")).toBe(before);
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+});
+
+describe("Scenario 12 — Material data identity and eligibility regressions", () => {
+    it("rejects dropping the known Iron Wake Credit price from Flawed Antitoxin", () => {
+        const rawPath = "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarDamageResistancePoisonBeginner";
+        const canonicalId = `mods:${rawPath}`;
+        const displayName = "Flawed Antitoxin";
+        const sourceId = REAUDIT_SOURCE_IDS.VENDOR_IRON_WAKE_SURPLUS;
+        const opportunityId = "opp:flawed-antitoxin:iron-wake";
+        // The expected price is independent of the generated route (DE Hotfix 34.0.1).
+        const costs = [{ currencyId: "currency:credits", amount: 10_000 }];
+        const [generated] = buildVerifiedReauditAcquisitionRoutes({
+            existingRoutes: [],
+            catalog: { [canonicalId]: { path: rawPath, displayName, categories: ["Mods"] } },
+            sourceIndex: { [sourceId]: true },
+        });
+        expect(generated).toMatchObject({ rewardItemId: canonicalId, sourceId });
+        const route = { ...generated!, costsDisposition: "known" as const, costs: structuredClone(costs) };
+        const clean: AcquisitionVerificationCandidateBundle = {
+            canonicalEntries: [{ canonicalId, displayName, scopeDecision: "acquisition_bearing" }],
+            independentOpportunities: [{
+                opportunityId, canonicalId, sourceId, costs,
+                dataset: "DE Hotfix 34.0.1", section: "Fixes", resolutionStatus: "resolved_exact", chance: 1,
+            }],
+            entryLedger: [{ canonicalId, scopeDecision: "acquisition_bearing" }],
+            verificationLedger: [{ entryId: canonicalId }],
+            opportunityLedger: [{ opportunityId, canonicalId, sourceId, routeId: route.id, outcome: "accepted_current" }],
+            decisionLedger: [], sourceCheckLedger: [], recipesByOutput: {}, bucketsByShard: {},
+            normalizedRoutes: [route],
+        };
+        expect(verifyCanonicalAndOpportunityCompleteness(clean)).toEqual([]);
+        const faults = verifyCanonicalAndOpportunityCompleteness({
+            ...clean, normalizedRoutes: [{ ...route, costsDisposition: "unknown", costs: [] }],
+        });
+        expect(faults).toEqual([expect.objectContaining({
+            code: "missing_or_mismatched_payment_route", entityId: canonicalId, routeOrRowId: route.id,
+        })]);
+    });
+
+    it("rebinds swapped Jackal IDs by full table fingerprint, never by the duplicate enemy name", () => {
+        const twentyPercentId = "557274f8f67ba26958ca2a839c21264c";
+        const guaranteedId = "9fd531ec185b75e7b4f91700eef72478";
+        const { enemyModTables } = JSON.parse(fs.readFileSync(
+            new URL("../../external/warframe-drop-data/raw/enemyModTables.json", import.meta.url), "utf8",
+        )) as { enemyModTables: Array<{ _id: string; enemyName: string }> };
+        const jackalTables = enemyModTables.filter((table) => table.enemyName === "Jackal");
+        const source = { section: "Mod Drops by Source", sourceId: "data:enemymod/jackal" };
+        const tampered = [
+            {
+                ...source, label: "Organ Shatter", chance: .3794, trigger: .2, sourceTableId: guaranteedId,
+                tableFingerprint: "a2f280dc9c0cb6b8033d1249de21e660c8f0fb0816a1304a64711d4f0e4608a4",
+            },
+            {
+                ...source, label: "Blunderbuss", chance: .7588, trigger: 1, sourceTableId: twentyPercentId,
+                tableFingerprint: "723cc282c6adb89edcc686b3d5f9058c5c0608f890e881a4a132ce102579daf6",
+            },
+        ];
+        const rebound = linkOfficialModTables(tampered, { enemyModTables: jackalTables });
+        expect(rebound.map((row) => row.sourceTableId)).toEqual([twentyPercentId, guaranteedId]);
+
+        const onlySibling = jackalTables.filter((table) => table._id === guaranteedId);
+        expect(linkOfficialModTables(tampered, { enemyModTables: onlySibling }).map((row) => row.sourceTableId))
+            .toEqual([undefined, guaranteedId]);
+    });
+
+    it.each([PRIMED_BLUNDERBUSS_ID, PRIMED_BLUNDERBUSS_ID.replace("/Lotus/", "/Lotus/StoreItems/")])("does not publish stale trade or release claims for held variant %s", (canonicalId) => {
+        const path = canonicalId.slice("mods:".length);
+        const displayName = "Primed Blunderbuss";
+        const stale = {
+            itemId: canonicalId,
+            name: displayName,
+            disposition: "trade-only",
+            reason: "Released copies can be traded between players.",
+            evidenceUrl: "https://wiki.warframe.com/w/Primed_Blunderbuss",
+        };
+        const result = buildRuntimeAcquisitionDispositions({
+            catalog: { [canonicalId]: { path, displayName, categories: ["Mods"] } },
+            searchableCatalogIds: [canonicalId],
+            remainingDispositions: [stale],
+            routedCatalogIds: new Set([canonicalId]),
+            recipeOutputIds: new Set(), vaultedRelicKeys: [], baroRelicKeys: [],
+            marketMetaByPath: new Map(), exportCustomsPaths: new Set(), exportFlavourPaths: new Set(),
+        });
+        expect(result.byCatalogId[canonicalId]).toBeUndefined();
+    });
+});
+
+const IRON_WAKE_DETAILS = "Following Update 34.0 (2023-10-18), they were made untransmutable and are sold from the mod storage box near Cressa Tal in Iron Wake for 10,000 Credits for common rarity, 20,000 Credits for uncommon and 30,000 Credits for rare.";
+const ANTITOXIN_HOTFIX = "Fixed the Flawed Antitoxin Mod being 10k Platinum instead of 10k Credits in the Steel Meridian Surplus.";
+
+const OFFICIAL_ROUTE_EVIDENCE = {
+    source: "official", confidence: "verified", dataset: "Digital Extremes published drop tables",
+} as const;
+
+function makeReviewRoute(overrides: Pick<AcquisitionRoute, "sourceId" | "sourceKind"> & Partial<AcquisitionRoute>): AcquisitionRoute {
+    return {
+        id: "route:fixture", rewardItemId: MAGNETIC_MIGHT_ID,
+        rewardAlias: { value: "Magnetic Might", scope: "exact-source", sourceDataset: "DE", rationale: "Exact item", evidence: OFFICIAL_ROUTE_EVIDENCE },
+        context: {}, chance: { kind: "known", value: 1, semantics: "guaranteed" }, quantityMin: 1, quantityMax: 1,
+        inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
+        prerequisitesDisposition: "none", prerequisites: [], availability: "unknown", evidence: [OFFICIAL_ROUTE_EVIDENCE],
+        ...overrides,
+    };
+}
+
+describe("Scenario 13 — Independent Pass B replay", () => {
+    it("keeps story-key and legacy event rows unverified without discarding their slot odds", () => {
+        const chance = { kind: "known", value: 0.0843, semantics: "table-slot" } as const;
+        const key = makeReviewRoute({ sourceId: "data:key/times-up", sourceKind: "mission", chance, context: { rotation: "B" } });
+        expect(mapRouteToAvailability(key)).toBe("unknown");
+        expect(mapRouteToAvailability({ ...key, sourceId: "data:node/phobos/opik" })).toBe("unknown");
+        expect(mapRouteToAvailability({ ...key, sourceId: "data:key/vay-hek-frequency-triangulator" })).toBe("retired");
+        expect(mapRouteToAvailability({ ...key, sourceId: "data:enemymod/jackal", sourceKind: "enemy" })).toBe("current");
+        expect(extractClaimChanceFields(key.chance, null)).toMatchObject({ chance: 0.0843, chanceSemantics: "table-slot" });
+    });
+
+    it.each([
+        ["Jackal", 1, 0.7588, "Mod Drops by Source | Jackal | Mod Drop Chance: 100.00% | Blunderbuss — Very Common (75.88%)", 0.7588],
+        ["Arid Butcher", 0.03, 0.3794, "Mod Drops by Source | Arid Butcher | Mod Drop Chance: 3.00% | Blunderbuss — Common (37.94%)", 0.011382],
+    ] as const)("verifies separate %s trigger and slot, not a pre-multiplied number", (sourceName, trigger, slot, quote, effective) => {
+        const chance = extractClaimChanceFields({ kind: "conditional", value: slot, semantics: "table-slot",
+            condition: "Source drop roll", trigger: { kind: "known", semantics: "independent-roll", value: trigger } }, quote);
+        expect(chance.conditionalChance?.effectiveChance).toBeCloseTo(effective, 9);
+        expect(chance.chance).toBeNull();
+        const bundle = buildCleanBaselineBundle();
+        const receipt = bundle.receiptsByCanonicalId[CITRINE_BP_ID] as ReauditReceiptRecord;
+        const claim = receipt.claims[0]!;
+        // Reuse the schema fixture's exact item, with the numeric factors taken from the two DE cells above.
+        const evidenceId = `ev:conditional:${sourceName}`;
+        Object.assign(claim, chance, { sourceName, evidenceIds: [...claim.evidenceIds, evidenceId] });
+        receipt.providerChecks.push(makeEvidence({ evidenceId, provider: "de_official", locator: `modByAvatar#${sourceName}`,
+            matchedEntityName: receipt.displayName, excerpt: quote.replace("Blunderbuss", receipt.displayName) }));
+        bundle.shippedByCanonicalId[CITRINE_BP_ID]!.claims[0] = structuredClone(claim);
+        bundle.receiptsByCanonicalId[CITRINE_BP_ID] = signReceipt(receipt);
+        expect(validateReauditBundle(bundle).failures).toEqual([]);
+        receipt.providerChecks.at(-1)!.excerpt = `Mod Drops by Source | ${sourceName} | Citrine Blueprint — Common (${effective * 100}%)`;
+        bundle.receiptsByCanonicalId[CITRINE_BP_ID] = signReceipt(receipt);
+        expectFailure(validateReauditBundle(bundle).failures, { code: "evidence_excerpt_omits_material_value", claimId: claim.claimId });
+    });
+
+    it.each(["Keys", "Mod Drops by Source"])("replays complete %s blocks without combining across parents or certifying stale quotes", section => {
+        const mods = section === "Mod Drops by Source";
+        const sourceName = mods ? "Fixture Enemy" : "Fixture Quest Key";
+        const sourceId = mods ? "data:enemymod/fixture-enemy" : "data:key/fixture-quest-key";
+        const title = mods ? `<th>${sourceName}</th><th>Mod Drop Chance: 20.00%</th>` : `<th>${sourceName}</th>`;
+        const html = `<h2>${section}:</h2><table><tr>${title}</tr>${mods ? "" : "<tr><th>Rotation A</th></tr>"}
+            <tr><td>Magnetic Might</td><td>Uncommon (5.00%)</td></tr>
+            <tr><td>Serration</td><td>Common (85.00%)</td></tr>
+            <tr><td>Magnetic Might</td><td>Uncommon (10.00%)</td></tr></table>`;
+        const { rows } = parseDeDropTablesHtml(html);
+        const sha = crypto.createHash("sha256").update(html).digest("hex");
+        const [pool] = [...readCompleteOfficialCategoricalPools(rows)];
+        const payoutSlot = mods ? `enemyModTables/${sourceName}/exact-parent` : `keyRewards/${sourceName}/exact-parent/A`;
+        const chance: AcquisitionRoute["chance"] = mods ? { kind: "conditional", value: .15, semantics: "table-slot", condition: "Mod roll",
+            trigger: { kind: "known", value: .2, semantics: "independent-roll" } } : { kind: "known", value: .15, semantics: "table-slot" };
+        const route = makeReviewRoute({ sourceId, sourceKind: mods ? "enemy" : "mission", availability: "available", chance,
+            context: { tableId: payoutSlot, ...(mods ? { enemyId: sourceId } : { rotation: "A" }) },
+            evidence: rows.filter(row => row.itemName === "Magnetic Might").map(row => ({ ...OFFICIAL_ROUTE_EVIDENCE,
+                recordKey: sha, locator: row.locator, field: quotePassBOfficialRow(row) })),
+        });
+        const idx: Parameters<typeof matchRepeatedDeCategoricalPayout>[1] = {
+            deCategoricalBySource: new Map([[sourceId, [pool!]]]),
+            deModRows: new WeakMap(rows.map(row => [row, { section, sourceId, label: row.rawItemCell, chance: row.chanceFraction!, sourceTableId: "exact-parent" }])),
+            deKeyParentsById: new Map([["exact-parent", { _id: "exact-parent", keyName: sourceName,
+                rewards: { A: rows.map(row => ({ itemName: row.rawItemCell, chance: row.chancePercent! })) } }]]),
+        };
+        const matched = matchRepeatedDeCategoricalPayout(route, idx, sha);
+        expect(matched?.proof.excerpt).toBe(rows.map(quotePassBOfficialRow).join("\n"));
+        expect(matched?.proof.slotChance).toBeCloseTo(.15);
+        expect(matched?.proof.triggerChance).toBe(mods ? .2 : null);
+        expect(matchRepeatedDeCategoricalPayout({ ...route, evidence: route.evidence.slice(0, 1) }, idx, sha)).toBeNull();
+        expect(matchRepeatedDeCategoricalPayout({ ...route, context: { ...route.context, tableId: payoutSlot.replace("exact-parent", "sibling-parent") } }, idx, sha)).toBeNull();
+        expect(matchRepeatedDeCategoricalPayout(route, { ...idx,
+            deCategoricalBySource: new Map([[sourceId, [...readCompleteOfficialCategoricalPools(rows.slice(0, -1))]]]) }, sha)).toBeNull();
+
+        const bundle = buildCleanBaselineBundle();
+        const receipt = bundle.receiptsByCanonicalId[MAGNETIC_MIGHT_ID] as ReauditReceiptRecord;
+        const claim = receipt.claims[0]!;
+        const proof = matched!.proof;
+        const evidence = makeEvidence({ evidenceId: proof.evidenceId, provider: "de_official", section, locator: proof.locator,
+            matchedEntityName: receipt.displayName, excerpt: proof.excerpt, revision: `sha256:${sha}`, contentSha256: sha });
+        receipt.providerChecks.push(evidence);
+        Object.assign(claim, extractClaimChanceFields(chance, null), { sourceName, sourceId, payoutSlot, quantityMin: 1, quantityMax: 1,
+            evidenceIds: [...claim.evidenceIds, evidence.evidenceId] });
+        if (claim.conditionalChance) claim.conditionalChance.effectiveChance = proof.slotChance * proof.triggerChance!;
+        bundle.shippedByCanonicalId[MAGNETIC_MIGHT_ID]!.claims[0] = structuredClone(claim);
+        const replay = (deCategoricalPayout: typeof proof | null) => {
+            bundle.receiptsByCanonicalId[MAGNETIC_MIGHT_ID] = signReceipt(receipt);
+            bundle.independentClaimBindingsByCanonicalId = new Map([[MAGNETIC_MIGHT_ID, [{ claimId: claim.claimId,
+                opportunityIds: receipt.passA.expectedClaimIds, deCategoricalPayout }]]]);
+            return validateReauditBundle(bundle).failures.filter(({ claimId }) => claimId === claim.claimId);
+        };
+        expect(replay(proof)).toEqual([]);
+        expectFailure(replay(null), { code: "evidence_excerpt_omits_material_value", claimId: claim.claimId });
+        evidence.excerpt = quotePassBOfficialRow(rows[0]!);
+        expectFailure(replay(proof), { code: "evidence_excerpt_omits_material_value", claimId: claim.claimId });
+    });
+
+    it("replays a pinned DE table without losing zero-chance Under Review slots to a stale parsed cache", () => {
+        const dir = fs.mkdtempSync(path.join(path.dirname(fileURLToPath(import.meta.url)), ".reaudit-de-"));
+        try {
+            const deDir = path.join(dir, "de_official");
+            fs.mkdirSync(deDir);
+            const html = `<h2>Mod Drops by Source:</h2><table>
+                <tr><th>Elite Exo Cutter</th><th>Mod Drop Chance: 15.00%</th></tr>
+                <tr><td>Void Hole</td><td>Uncommon (20.00%)</td></tr>
+                <tr><td>Seeker Volley</td><td>Beyond Legendary (Under Review) (0.00%)</td></tr>
+                </table>`;
+            const sha = crypto.createHash("sha256").update(html).digest("hex");
+            fs.writeFileSync(path.join(deDir, "manifest.v1.json"), JSON.stringify({ dropTables: { status: "ok", sha256: sha } }));
+            const rawPath = path.join(deDir, "droptables.raw.html.gz");
+            fs.writeFileSync(rawPath, zlib.gzipSync(html));
+            fs.writeFileSync(path.join(deDir, "droptables.parsed.v1.json.gz"), zlib.gzipSync(JSON.stringify({ rows: [] })));
+            const rows = new OnlineAcquisitionCorpus(dir).getDeDropRows();
+            expect(rows.map(({ itemName, chanceFraction, rowIndex }) => [itemName, chanceFraction, rowIndex]))
+                .toEqual([["Void Hole", 0.2, 0], ["Seeker Volley", 0, 1]]);
+            fs.writeFileSync(rawPath, zlib.gzipSync(html.replace("0.00%", "0.10%")));
+            expect(() => new OnlineAcquisitionCorpus(dir).getDeDropRows()).toThrow(/SHA-256 mismatch/);
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it("binds the exact Vomvalyst additional-item roll, not the guaranteed drop or a sibling enemy", () => {
+        const html = `<h2>Blueprint/Item Drops by Source:</h2><table>
+            <tr><th>Vomvalyst</th><th>Blueprint/Item Drop Chance: 100.00%</th></tr>
+            <tr><td>Intact Sentient Core</td><td>Very Common (100.00%)</td></tr>
+            </table><h2>Additional Item Drops by Source:</h2><table>
+            <tr><th>Vomvalyst</th><th>Additional Item Drop Chance: 5.00%</th></tr>
+            <tr><td>Intact Sentient Core</td><td>Very Common (100.00%)</td></tr>
+            <tr><th>Terra Vomvalyst</th><th>Additional Item Drop Chance: 5.00%</th></tr>
+            <tr><td>Intact Sentient Core</td><td>Very Common (100.00%)</td></tr>
+            </table>`;
+        const { rows } = parseDeDropTablesHtml(html);
+        const route = makeReviewRoute({ sourceId: "data:additionalitembyavatar/vomvalyst", sourceKind: "enemy",
+            chance: { kind: "conditional", value: 1, semantics: "table-slot", condition: "Source drop roll",
+                trigger: { kind: "known", value: 0.05, semantics: "independent-roll" } } });
+        route.rewardAlias.value = "Intact Sentient Core";
+        expect(matchExactConditionalDeDropRow(route, rows)).toMatchObject({ section: "Additional Item Drops by Source",
+            sourceHeader: "Vomvalyst", chanceFraction: 1, sourceDropChanceText: "Additional Item Drop Chance: 5.00%" });
+        expect(matchExactConditionalDeDropRow(route, [rows[0]!, rows[2]!])).toBeNull();
+        expect(matchExactConditionalDeDropRow(route, rows.map(row => ({ ...row, quantity: 2 })))).toBeNull();
+        expect(matchExactConditionalDeDropRow(route, rows.map(row => ({ ...row, itemName: "Exceptional Sentient Core", rawItemCell: "Exceptional Sentient Core" })))).toBeNull();
+    });
+
+    it("requires the correct enemy table and exact quantities in the regional payout cell", () => {
+        const bundle = buildCleanBaselineBundle();
+        const receipt = bundle.receiptsByCanonicalId[CITRINE_BP_ID] as ReauditReceiptRecord;
+        const claim = receipt.claims[0]!;
+        const text = "Resource Drops by Source | Fusion Moa | Resource Drop Chance: 7.00% | Region Resource — Very Common (100.00%)";
+        const outer = makeEvidence({ evidenceId: "ev:resource-roll", provider: "de_official",
+            evidenceRole: "supports_table_trigger", section: "Resource Drops by Source", locator: "Resource Drops by Source :: Fusion Moa :: row[0]",
+            exactEntityMatched: false, matchedEntityName: null, excerpt: text });
+        const fixedQuote = `| Pluto || {{Resource|${receipt.displayName}}} || 1x || Uncommon || {{Math|22.11% / 2|p=y|round=0.01}}`;
+        const rangeQuote = fixedQuote.replace(" || 1x || ", " || 75-150x || ");
+        const inner = makeEvidence({ evidenceId: "ev:region-slot", provider: "warframe_wiki", locator: "Region Resource#Calculated_Drop_Chances",
+            matchedEntityName: receipt.displayName, excerpt: fixedQuote });
+        receipt.providerChecks.push(outer, inner);
+        Object.assign(claim, { sourceId: "data:resourcebyavatar/fusion-moa", sourceName: "Pluto", location: "Pluto",
+            chance: null, chanceBasis: null, evidenceIds: [...claim.evidenceIds, outer.evidenceId, inner.evidenceId],
+            conditionalChance: { slotChance: .1106, slotSemantics: "table-slot", condition: "Regional resource selection",
+                trigger: { kind: "known", value: .07, semantics: "independent-roll" }, effectiveChance: .1106 * .07 } });
+        const validate = (quantityMin: number, quantityMax: number | null, quote: string) => {
+            inner.excerpt = quote;
+            Object.assign(claim, { quantityMin, quantityMax });
+            // Alter both views so only the quoted cell, not receipt-to-shipped equality, can veto this payout.
+            bundle.shippedByCanonicalId[CITRINE_BP_ID]!.claims[0] = structuredClone(claim);
+            bundle.receiptsByCanonicalId[CITRINE_BP_ID] = signReceipt(receipt);
+            return validateReauditBundle(bundle).failures;
+        };
+        const missing = { code: "evidence_excerpt_omits_material_value", claimId: claim.claimId } as const;
+        expect(validate(1, 1, fixedQuote)).toEqual([]);
+        expect(validate(75, 150, rangeQuote)).toEqual([]);
+        for (const [min, max] of [[76, 150], [75, 151], [75, 75], [75, null]] as const) {
+            expectFailure(validate(min, max, rangeQuote), missing);
+        }
+        expectFailure(validate(75, 150, rangeQuote.replace("75-150x", "75x")), missing);
+        outer.excerpt = text.replace("Fusion Moa", "Shockwave Moa");
+        expectFailure(validate(75, 150, rangeQuote), missing);
+    });
+
+    it.each([
+        { tag: "ConclaveSyndicate", slug: "conclave", rankId: "syndicate_conclave", shippedCurrency: "conclave", standing: 60_000 },
+        { tag: "ZarimanSyndicate", slug: "the-holdfasts", rankId: "syndicate_holdfasts", shippedCurrency: "holdfasts", standing: 20_000 },
+        { tag: "EntratiLabSyndicate", slug: "cavia", rankId: "syndicate_cavia", shippedCurrency: "cavia", standing: 50_000, vendor: "Bird 3" },
+    ])("binds an exact $tag vendor offer without losing its rank or standing requirement", ({ tag, slug, rankId, shippedCurrency, standing, vendor }) => {
+        const sourceId = `data:vendor/syndicate/${slug}`;
+        const route = makeReviewRoute({ sourceId, sourceKind: "vendor", availability: "available",
+            costs: [{ currencyId: `currency:standing/${shippedCurrency}`, amount: standing }], costsDisposition: "known",
+            prerequisites: [{ kind: "syndicate-rank", id: `${rankId}_rank5` }], prerequisitesDisposition: "known" });
+        const canonicalId = route.rewardItemId;
+        const occurrence: IndependentOpportunityOccurrence = {
+            occurrenceId: `export-syndicates:favour:${tag}:0`, dataset: "public_export_syndicates", section: "SyndicateFavours",
+            rawSection: "ExportSyndicates.json#favours", rowIndex: 0, sourceId: tag, sourceLabel: vendor ? `${slug} (${vendor})` : slug,
+            rawReward: canonicalId.slice("mods:".length), parsed: { quantity: 1, baseLabel: "Magnetic Might" },
+            chance: null, chanceSemantics: "vendor_offer", rankRequired: 5, poolKey: tag, slotIndex: 0, slotCount: 1,
+            costs: [{ kind: "standing", currencyOrItemId: `currency:standing/${slug}`, rawLabel: "Standing", amount: standing, consumed: true }],
+            resolutionStatus: "resolved_exact", canonicalId, candidateIds: [canonicalId], resolutionNote: "Exact item path",
+        };
+        const opportunity: OpportunityRecord = {
+            opportunityId: `opp:${occurrence.occurrenceId}`, entryId: canonicalId, dataset: occurrence.dataset, context: occurrence,
+            sourceFamily: "shops_vendors_syndicates", discoveryOrigin: "sources_to_items", sourceId, sourceLabel: slug,
+            rewardLabel: occurrence.rawReward, quantityMin: 1, quantityMax: 1, chance: null, triggerChance: null, effectiveChance: null,
+            chanceSemantics: "vendor_offer", availability: "current", costs: occurrence.costs!,
+            prerequisites: [{ kind: "syndicate_rank", targetId: tag, minimum: 5, consumed: false, note: "Requires Rank 5." }],
+            sourceConflictIds: [], evidenceRefsByField: { identity: [], sourceAndContext: [] },
+            derivedFromProduction: false, matchedProductionRouteIds: [route.id],
+        };
+        const occurrences = new Map([[occurrence.occurrenceId, occurrence]]);
+        const bind = (candidate: AcquisitionRoute, opp = opportunity) => bindIndependentRouteClaims(canonicalId, [opp], occurrences, [candidate], (id) => id);
+        expect(bind(route)).toEqual([{ routeId: route.id, opportunityIds: [opportunity.opportunityId], kind: "single" }]);
+        expect(bind({ ...route, prerequisites: [{ kind: "syndicate-rank", id: rankId, minimum: 5 }] })).toHaveLength(1);
+        expect(bind({ ...route, prerequisites: [{ kind: "syndicate-rank", id: `${rankId}_rank4` }] })).toEqual([]);
+        expect(bind({ ...route, prerequisites: [{ kind: "syndicate-rank", id: "syndicate_red_veil_rank5" }] })).toEqual([]);
+        expect(bind({ ...route, prerequisites: [] })).toEqual([]);
+        expect(bind({ ...route, costs: [{ currencyId: "currency:standing/red-veil", amount: standing }] })).toEqual([]);
+        expect(bind({ ...route, costs: [{ currencyId: route.costs[0]!.currencyId, amount: standing / 2 }] })).toEqual([]);
+        expect(bind(route, { ...opportunity, prerequisites: [] })).toEqual([]);
+        expect(bind({ ...route, prerequisites: [{ kind: "quest", id: tag }] })).toEqual([]);
+    });
+
+    it("binds the Crystal Bastion Collection offer strictly to its bundle route and price", () => {
+        const canonicalId = "items:/Lotus/Powersuits/Geode/Geode";
+        const standalone = makeReviewRoute({
+            id: "route:citrine-standalone", rewardItemId: canonicalId, sourceId: "data:market/platinum", sourceKind: "market",
+            availability: "available", context: { locationLabel: "In-Game Market", variant: "Individual Warframe purchase" },
+            costs: [{ currencyId: "currency:platinum", amount: 325 }], costsDisposition: "known",
+        });
+        const bundle = makeReviewRoute({
+            id: "route:market-bundle/crystal-bastion-collection-citrine", rewardItemId: canonicalId, sourceId: "data:market/platinum",
+            sourceKind: "market", availability: "available",
+            context: { locationLabel: "In-Game Market (Bundles)", variant: "Crystal Bastion Collection — paid Market bundle (740 Platinum)" },
+            costs: [{ currencyId: "currency:platinum", amount: 740 }], costsDisposition: "known",
+        });
+        const occurrence: IndependentOpportunityOccurrence = {
+            occurrenceId: "wiki-bundle:crystal-bastion-collection-citrine", dataset: "wiki_primary_mechanics", section: "MarketBundle",
+            rawSection: "Crystal Bastion Collection#Acquisition", rowIndex: 0, sourceId: "data:market/platinum",
+            sourceLabel: "In-Game Market — Crystal Bastion Collection", marketBundleTitle: "Crystal Bastion Collection",
+            rawReward: "Citrine", unwrappedPath: "/Lotus/Powersuits/Geode/Geode", parsed: { quantity: 1, baseLabel: "Citrine" },
+            chance: 1, chanceSemantics: "market_offer", poolKey: '["MarketBundle","Crystal Bastion Collection"]', slotIndex: 0, slotCount: 1,
+            costs: [{ kind: "platinum", currencyOrItemId: "currency:platinum", rawLabel: "Platinum", amount: 740, consumed: true }],
+            resolutionStatus: "resolved_exact", canonicalId, candidateIds: [canonicalId], resolutionNote: "Exact bundle offer",
+        };
+        const opp: OpportunityRecord = {
+            opportunityId: `opp:${occurrence.occurrenceId}`, entryId: canonicalId, dataset: occurrence.dataset, context: occurrence,
+            sourceFamily: "market_cosmetics_bundles_promos", discoveryOrigin: "item_to_sources_wiki", sourceId: occurrence.sourceId,
+            sourceLabel: occurrence.sourceLabel!, rewardLabel: "Citrine (via Crystal Bastion Collection)", quantityMin: 1, quantityMax: 1,
+            chance: 1, triggerChance: null, effectiveChance: 1, chanceSemantics: "market_offer", availability: "current",
+            costs: occurrence.costs!, prerequisites: [], sourceConflictIds: [], evidenceRefsByField: { identity: [], sourceAndContext: [] },
+            derivedFromProduction: false, matchedProductionRouteIds: [bundle.id],
+        };
+        const occurrences = new Map([[occurrence.occurrenceId, occurrence]]);
+        const bind = (routes: AcquisitionRoute[]) => bindIndependentRouteClaims(canonicalId, [opp], occurrences, routes, (id) => id);
+        expect(bind([standalone, bundle])).toEqual([{ routeId: bundle.id, opportunityIds: [opp.opportunityId], kind: "single" }]);
+        expect(bind([standalone, { ...bundle, costs: [{ currencyId: "currency:platinum", amount: 700 }] }])).toEqual([]);
+        expect(bind([standalone, { ...bundle, context: { ...bundle.context, variant: "Other Collection — paid Market bundle" } }])).toEqual([]);
+    });
+
+    it("binds a complete published slot sum and refuses a missing slot or duplicate route", () => {
+        const base = makeReviewRoute({ sourceId: "data:node/mercury/caduceus", sourceKind: "mission", availability: "available",
+            context: { nodeId: "data:node/mercury/caduceus", gameMode: "Exterminate", rotation: "A", isEvent: false },
+            quantityMin: null, quantityMax: null, chance: { kind: "known", value: .12, semantics: "table-slot" } });
+        const canonicalId = base.rewardItemId;
+        const occurrences = new Map<string, IndependentOpportunityOccurrence>();
+        const opportunities: OpportunityRecord[] = [];
+        for (const [i, chance] of [.05, .07].entries()) {
+            const occurrenceId = `drop:${i}`;
+            const occurrence: IndependentOpportunityOccurrence = {
+                occurrenceId, dataset: "official_drop_tables", section: "Missions", rawSection: "Missions", rowIndex: i,
+                sourceId: base.sourceId, rawReward: "Magnetic Might", parsed: { quantity: 1, baseLabel: "Magnetic Might" },
+                rotation: "A", gameMode: "Exterminate", isEvent: false, chance, chanceSemantics: "table_slot", combinedSlotChances: [.05, .07],
+                poolKey: "caduceus:exterminate:A", slotIndex: i, slotCount: 2,
+                resolutionStatus: "resolved_exact", canonicalId, candidateIds: [canonicalId], resolutionNote: "Exact label",
+            };
+            occurrences.set(occurrenceId, occurrence);
+            opportunities.push({
+                opportunityId: `opp:${occurrenceId}`, entryId: canonicalId, dataset: occurrence.dataset, context: occurrence,
+                sourceFamily: "missions", discoveryOrigin: "sources_to_items", sourceId: base.sourceId, sourceLabel: "Mercury / Caduceus",
+                rewardLabel: occurrence.rawReward, quantityMin: 1, quantityMax: 1, chance, triggerChance: null, effectiveChance: chance,
+                chanceSemantics: occurrence.chanceSemantics, availability: "current", costs: [], prerequisites: [], sourceConflictIds: [],
+                evidenceRefsByField: { identity: [], sourceAndContext: [] }, derivedFromProduction: false, matchedProductionRouteIds: [base.id],
+            });
+        }
+        const bind = (opps: OpportunityRecord[], routes: AcquisitionRoute[]) => bindIndependentRouteClaims(canonicalId, opps, occurrences, routes, (id) => id);
+        expect(bind(opportunities, [base])).toEqual([{ routeId: base.id, opportunityIds: ["opp:drop:0", "opp:drop:1"], kind: "combined_slots" }]);
+        expect(bind(opportunities.slice(0, 1), [base])).toEqual([]);
+        const duplicate = { ...base, id: "route:duplicate" };
+        expect(bind(opportunities, [base, duplicate])).toEqual([]); // The ledger cannot hide the second exact candidate.
+    });
+
+    it.each([
+        { offer: "rarity tier", amount: 20_000, hotfix: false, details: true, passes: true },
+        { offer: "wrong tier", amount: 30_000, hotfix: false, details: true, passes: false },
+        { offer: "corrected price", amount: 10_000, hotfix: true, details: true, passes: true },
+        { offer: "overridden tier", amount: 20_000, hotfix: true, details: true, passes: false },
+        { offer: "vague lead", amount: 20_000, hotfix: false, details: false, passes: false },
+    ])("checks the $offer against only applicable Iron Wake price evidence", ({ amount, hotfix, details, passes }) => {
+        const bundle = buildCleanBaselineBundle();
+        const receipt = bundle.receiptsByCanonicalId[MAGNETIC_MIGHT_ID] as ReauditReceiptRecord;
+        const modName = hotfix ? "Flawed Antitoxin" : "Flawed Shotgun Savvy";
+        receipt.displayName = receipt.passA.exactEntity.displayName = modName;
+        const claim = receipt.claims[0]!;
+        for (const record of receipt.providerChecks) {
+            if (!record.exactEntityMatched) continue;
+            record.matchedEntityName = modName;
+            record.excerpt = record.excerpt.replace(/Magnetic Might/g, modName);
+        }
+        const priceRecord = makeEvidence({ evidenceId: "ev:iron-wake", provider: "warframe_wiki", matchedEntityName: modName,
+            url: "https://wiki.warframe.com/w/Flawed_Mods", permanentUrl: "https://wiki.warframe.com/w/Flawed_Mods?oldid=2794394",
+            locator: details ? "Flawed Mods#Details" : "Flawed Mods#Lead",
+            excerpt: details ? `${modName} (Mod); Rarity = "Uncommon" | ${IRON_WAKE_DETAILS}` : `${modName} can be bought at Iron Wake for a few thousand Credits.` });
+        receipt.providerChecks.push(priceRecord);
+        claim.evidenceIds.push(priceRecord.evidenceId);
+        if (hotfix) {
+            const correction = makeEvidence({ evidenceId: "ev:hotfix", provider: "de_patch_notes", matchedEntityName: modName,
+                url: "https://www.warframe.com/en/patch-notes/pc/34-0-1", excerpt: ANTITOXIN_HOTFIX });
+            receipt.providerChecks.push(correction);
+            claim.evidenceIds.push(correction.evidenceId);
+        }
+        Object.assign(claim, { methodKind: "vendor_purchase", sourceId: REAUDIT_SOURCE_IDS.VENDOR_IRON_WAKE_SURPLUS,
+            sourceName: "Iron Wake", costs: [{ currency: "Credits", amount }] });
+        bundle.shippedByCanonicalId[MAGNETIC_MIGHT_ID]!.claims[0] = structuredClone(claim);
+        bundle.receiptsByCanonicalId[MAGNETIC_MIGHT_ID] = signReceipt(receipt);
+        const result = validateReauditBundle(bundle);
+        if (passes) expect(result.failures).toEqual([]);
+        else expectFailure(result.failures, { code: "evidence_excerpt_omits_material_value", claimId: claim.claimId });
+    });
+
+    function preparePassBFixture(
+        dir: string,
+        canonicalIds: readonly string[],
+        acquisitionRoutes: readonly AcquisitionRoute[] = [],
+        occurrences: readonly IndependentOpportunityOccurrence[] = [],
+        fixture: {
+            canonicalEntries?: readonly Pick<CanonicalEntryRecord, "canonicalId" | "gamePath" | "scopeDecision" | "redirectTargetId">[];
+            dispositions?: Record<string, ItemAcquisitionDisposition>;
+        } = {},
+    ) {
+        const write = (relative: string, bytes: Buffer | string) => {
+            const file = path.join(dir, relative);
+            fs.mkdirSync(path.dirname(file), { recursive: true });
+            fs.writeFileSync(file, bytes);
+        };
+        const digest = (bytes: Buffer | string) => crypto.createHash("sha256").update(bytes).digest("hex");
+        const gzip = (relative: string, data: unknown) => {
+            const json = JSON.stringify(data);
+            const bytes = zlib.gzipSync(json);
+            write(relative, bytes);
+            return { sha256: digest(bytes), uncompressedSha256: digest(json) };
+        };
+        const cache = ".cache/online-acquisition-corpus";
+        const deHtml = "<html><body>No fixture drop rows.</body></html>";
+        const deDropTablesSha256 = digest(deHtml);
+        const deDropTablesPublishedDate = "16 December, 2026";
+        const warframeWikiUniverseSha256 = "a".repeat(64);
+        const fandomWikiUniverseSha256 = "b".repeat(64);
+        write(`${cache}/de_official/droptables.raw.html.gz`, zlib.gzipSync(deHtml));
+        write(`${cache}/de_official/manifest.v1.json`, JSON.stringify({ dropTables: { sha256: deDropTablesSha256, publishedDateHeader: deDropTablesPublishedDate } }));
+        write(`${cache}/warframe_wiki/manifest.v1.json`, JSON.stringify({ ns0UniverseSha256: warframeWikiUniverseSha256 }));
+        write(`${cache}/fandom_wiki/manifest.v1.json`, JSON.stringify({ ns0UniverseSha256: fandomWikiUniverseSha256 }));
+        const corpusDir = path.join(dir, cache);
+        write("scripts/data/acquisition-verification-corpus-lock.v1.json", JSON.stringify(computeCorpusMerkleRoot(corpusDir)));
+
+        const verification = "scripts/data/acquisition-verification";
+        const reaudit = "scripts/data/acquisition-reaudit";
+        const publicExportPlus = "b".repeat(40);
+        write("external/warframe-public-export-plus/raw/.last-sync.json", JSON.stringify({ sourceCommitSha: publicExportPlus }));
+        const canonicalInventorySha256 = gzip(`${verification}/canonical-entry-inventory.v1.json.gz`, {
+            canonicalEntries: fixture.canonicalEntries ?? canonicalIds.map((canonicalId) => ({ canonicalId })), aliases: {}, upstreamCommits: { publicExportPlus },
+        }).sha256;
+        const independentInventorySha256 = gzip(`${verification}/independent-sources-to-items.v1.json.gz`, { occurrences }).sha256;
+        const routes = gzip("public/data/acquisition-routes.v2.auto.json.gz", { acquisitionRoutes });
+        const dispositions = gzip("public/data/acquisition-dispositions.v1.auto.json.gz", { byCatalogId: fixture.dispositions ?? {} });
+        write("src/data/_generated/acquisition-asset-manifest.v1.auto.json", JSON.stringify({ assets: { routes, dispositions } }));
+        const upstream = { canonicalInventorySha256, independentInventorySha256, deDropTablesSha256, warframeWikiUniverseSha256, fandomWikiUniverseSha256 };
+        const inputFingerprintSha256 = digest(JSON.stringify(upstream));
+        const fingerprints = { ...upstream, deDropTablesPublishedDate, productionRoutesSha256: routes.sha256,
+            productionDispositionsSha256: dispositions.sha256, productionDispositionsUncompressedSha256: dispositions.uncompressedSha256 };
+        return { write, gzip, corpusDir, verification, reaudit, inputFingerprintSha256, fingerprints };
+    }
+
+    it("rejects a self-consistent fingerprinted bucket that substitutes a held route input", () => {
+        const repoRoot = fs.mkdtempSync(fileURLToPath(new URL("./.reaudit-bucket-", import.meta.url)));
+        try {
+            const write = (relative: string, bytes: string | Buffer) => {
+                const target = path.join(repoRoot, relative);
+                fs.mkdirSync(path.dirname(target), { recursive: true });
+                fs.writeFileSync(target, bytes);
+            };
+            const publish = (stem: string, raw: string): AcquisitionAssetDescriptor => {
+                const compressed = zlib.gzipSync(raw);
+                const sha256 = crypto.createHash("sha256").update(compressed).digest("hex");
+                const uncompressedSha256 = crypto.createHash("sha256").update(raw).digest("hex");
+                const target = `${ACQUISITION_FINGERPRINT_DIR}/${stem}.${sha256.slice(0, 12)}.json.gz`;
+                write(`public/${target}`, compressed);
+                return { path: target, sha256, uncompressedSha256, bytes: compressed.length };
+            };
+            const route = makeReviewRoute({ sourceId: "data:quest/the-hex", sourceKind: "quest", availability: "available" });
+            const heldPath = "/Lotus/Types/Items/SongItems/DeadlockLoginSongItem";
+            const bucket = acquisitionBucketForId(route.rewardItemId);
+            const key = String(bucket).padStart(3, "0");
+            const clean = { schemaVersion: 1, bucket, routes: [route] };
+            const cleanJson = JSON.stringify(clean);
+            const legacy = `public/${acquisitionBucketPath(bucket)}`;
+            write(legacy, zlib.gzipSync(cleanJson));
+            const dispositions = publish("dispositions", JSON.stringify({ byCatalogId: {} }));
+            const routes = publish("routes", JSON.stringify({ acquisitionRoutes: [] }));
+            const quarantine = publish("quarantine", JSON.stringify({ totalQuarantined: 0 }));
+            const writeManifest = (asset: AcquisitionAssetDescriptor) => {
+                const version = crypto.createHash("sha256");
+                for (const descriptor of [dispositions, routes, quarantine, asset]) {
+                    version.update(descriptor.sha256).update(descriptor.uncompressedSha256);
+                }
+                write("src/data/_generated/acquisition-asset-manifest.v1.auto.json", JSON.stringify({
+                    schemaVersion: 1, manifestVersion: version.digest("hex").slice(0, 16),
+                    assets: { dispositions, routes, quarantine, buckets: { [key]: asset }, currencyRewards: {} },
+                }));
+            };
+            const index = () => buildCanonicalHoldSurfaceIndex({
+                repoRoot, routes: [], dispositionsById: {},
+                consumerMembership: { playable: new Set(), goals: new Set(), optimizer: new Set() },
+            });
+            writeManifest(publish(`buckets/${key}`, cleanJson));
+            const cleanIndex = index();
+            expect(cleanIndex.routedIds.has(route.rewardItemId.slice("mods:".length))).toBe(true);
+            expect(cleanIndex.routedIds.has(heldPath)).toBe(false);
+
+            const substituted = JSON.stringify({ ...clean, routes: [{ ...route, inputDisposition: "known",
+                inputs: [{ itemId: `items:/Lotus/StoreItems/${heldPath.slice("/Lotus/".length)}`, count: 1 }] }] });
+            writeManifest(publish(`buckets/${key}`, substituted));
+            expect(index).toThrow(/does not match its audited source/);
+
+            write(legacy, zlib.gzipSync(substituted));
+            expect(index().routedIds.has(heldPath)).toBe(true);
+        } finally {
+            fs.rmSync(repoRoot, { recursive: true, force: true });
+        }
+    });
+    it("rejects a delivery recipe's direct route and Codex goal even when the shipped redirect is correct", () => {
+        const gamePath = "/Lotus/Types/Recipes/Weapons/CrpBigSlashBlueprint";
+        const resultPath = "/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash";
+        const canonicalId = `items:${gamePath}`;
+        const redirectTargetId = `items:${resultPath}`;
+        const unsupportedPath = "/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGrnBowBlueprint";
+        const unsupportedId = `items:${unsupportedPath}`;
+        const unsupportedTargetId = "items:/Lotus/Weapons/Grineer/Bows/GrnBow/GrnBowWeapon";
+        const canonicalEntries = [
+            { canonicalId, gamePath, scopeDecision: "redirected_wrapper" as const, redirectTargetId },
+            { canonicalId: unsupportedId, gamePath: unsupportedPath, scopeDecision: "redirected_wrapper" as const, redirectTargetId: unsupportedTargetId },
+        ];
+        const route = makeReviewRoute({ id: "route:fixture/wrapper-payout", sourceId: "data:vendor/ergo-glast",
+            sourceKind: "vendor", availability: "available", rewardItemId: canonicalId });
+        const dir = fs.mkdtempSync(fileURLToPath(new URL("./.reaudit-delivery-", import.meta.url)));
+        try {
+            const { write, gzip, corpusDir, verification, reaudit, inputFingerprintSha256, fingerprints } =
+                preparePassBFixture(dir, [canonicalId, unsupportedId], [route], [], { canonicalEntries,
+                    dispositions: Object.fromEntries(canonicalEntries.map(entry => [entry.canonicalId, { status: "wrapper-redirect" as const,
+                        redirectTargetId: entry.redirectTargetId, label: "Delivery Wrapper", reason: "The key is a delivery handle.",
+                        wikiUrl: "https://wiki.warframe.com/w/Ergo_Glast" }])),
+                });
+            const rawExport = "external/warframe-public-export-plus/raw";
+            write(`${rawExport}/ExportRecipes.json`, JSON.stringify({
+                [gamePath]: { resultType: resultPath, excludeFromMarket: true, num: 1, ingredients: [] },
+                [unsupportedPath]: { resultType: resultPath, excludeFromMarket: true, num: 1, ingredients: [] },
+            }, null, 4));
+            write(`${rawExport}/ExportWeapons.json`, JSON.stringify({ [resultPath]: { name: "Tenet Exec" },
+                [unsupportedTargetId.slice("items:".length)]: { name: "Kuva Bramma" } }, null, 4));
+            gzip("public/data/codex-index.v1.auto.json.gz", { entries: [{ cid: canonicalId, goalEligible: true, ownMode: "stock_balance" }] });
+            gzip(`${verification}/opportunities.v1.json.gz`, { count: 0, fingerprints, opportunities: [] });
+            const fixture = buildCleanBaselineBundle().receiptsByCanonicalId[MAGNETIC_MIGHT_ID]!.passA;
+            const findings = canonicalEntries.map((entry, i) => {
+                const displayName = i === 0 ? "Tenet Exec Blueprint (Delivery Wrapper)" : "Kuva Bramma Blueprint (Delivery Wrapper)";
+                const sourceChecks = Object.fromEntries((["de_official", "warframe_wiki", "fandom_wiki"] as const).map(provider => {
+                    const check = makeEvidence({ provider, evidenceId: `ev:${provider}:${entry.canonicalId}`, evidenceRole: "outside_scope",
+                        exactEntityMatched: false, matchedEntityName: null, excerpt: "This provider does not list a separate reward for the fixture recipe." });
+                    return [provider, { ...check, checkId: check.evidenceId, sourceRevision: check.revision,
+                        sha256: check.contentSha256, extractedFacts: [], searchedLabels: [displayName] }];
+                }));
+                return { canonicalId: entry.canonicalId, gamePath: entry.gamePath, displayName, entityKind: "item", category: "wrappers",
+                    variant: "standard", rawIds: [entry.canonicalId], aliases: [], verifiedTradable: true, sourceChecks,
+                    queueState: "pass_a_researched", independentOpportunityIds: [], routeCrosswalk: [],
+                    passA: { ...fixture, rawIds: [entry.canonicalId], aliases: [], expectedClaimIds: [], inclusionDecision: "redirected_wrapper",
+                        exactEntity: { canonicalId: entry.canonicalId, displayName, entityKind: "item", rewardForm: "other", variant: "standard" } },
+                };
+            });
+            gzip(`${reaudit}/pass-a-findings.v2.json.gz`, { schemaVersion: 2, count: findings.length, fingerprints,
+                researcherId: fixture.researcherId, inputFingerprintSha256, findings });
+
+            const result = runIndependentPassBReview({ repoRoot: dir, corpusDir });
+            const [leaked, unresolved] = result.receipts;
+            expect(leaked?.passA.releaseStatus).toBe("internal_engine_record");
+            expect(leaked?.claims).toEqual([]);
+            expect(leaked?.passB.verdict).toBe("disputed");
+            expectFailure(result.validationFailures, { code: "unreleased_item_has_active_route", canonicalId, claimId: `claim:${route.id}` });
+            expect(result.validationFailures.find(failure => failure.code === "unreleased_item_in_shipped_surface" && failure.canonicalId === canonicalId)?.message)
+                .toMatch(/shippedPlayableIds, shippedGoalEligibleIds/);
+            expect(unresolved?.passA.releaseStatus).toBe("unresolved_release");
+            expect(unresolved?.passA.firstDistribution.evidenceIds).toEqual([]);
+            expect(unresolved?.passB.verdict).toBe("disputed");
+            expect(result.report.unresolvedCanonicalIds).toContain(unsupportedId);
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it("replays an exact independent binding but never overwrites approved files on filtered, stale, or ambiguous runs", () => {
+        expect(parsePassBCliArgs(["--check"], "/repo").checkOnly).toBe(true);
+        expect(() => parsePassBCliArgs(["--force"], "/repo")).toThrow(/Unknown CLI argument/);
+        const dir = fs.mkdtempSync(fileURLToPath(new URL("./.reaudit-passb-", import.meta.url)));
+        try {
+            const canonicalId = MAGNETIC_MIGHT_ID;
+            const proof = {
+                url: "https://wiki.warframe.com/w/The_Hex?oldid=1234", revision: 1234, sha256: "e".repeat(64),
+                locator: "The Hex#Rewards", excerpt: "Magnetic Might is awarded on completion of The Hex.",
+            };
+            const route = makeReviewRoute({ sourceId: "data:quest/the-hex", sourceKind: "quest", availability: "available",
+                repeatability: "one-time", evidence: [{ source: "warframe-wiki", confidence: "verified", dataset: "Warframe Wiki: The Hex",
+                    sourceUrl: proof.url, sourceRevision: `revid:${proof.revision}`, recordKey: proof.sha256, locator: proof.locator, field: proof.excerpt }],
+            });
+            const occurrenceId = "quest:hex:0";
+            const opportunityId = `opp:${occurrenceId}`;
+            const occurrence: IndependentOpportunityOccurrence = { occurrenceId, dataset: "wiki_primary_mechanics", sourceId: route.sourceId,
+                section: "QuestRewards", rawSection: "QuestRewards", rowIndex: 0, canonicalId, candidateIds: [canonicalId],
+                rawReward: "Magnetic Might", resolutionNote: "Exact quest reward", resolutionStatus: "resolved_exact",
+                parsed: { quantity: 1, baseLabel: "Magnetic Might" }, poolKey: "quest:hex", slotIndex: 0, slotCount: 1,
+                chance: 1, chanceSemantics: "deterministic", costs: [], primarySources: [proof] };
+            const { write, gzip, corpusDir, verification, reaudit, inputFingerprintSha256, fingerprints: currentFingerprints } =
+                preparePassBFixture(dir, [canonicalId], [route], [occurrence]);
+            const fixture = buildCleanBaselineBundle().receiptsByCanonicalId[canonicalId] as ReauditReceiptRecord;
+            const sourceChecks = Object.fromEntries(fixture.providerChecks.filter(({ provider }) => provider !== "de_patch_notes").map((e) => [e.provider, {
+                ...e, checkId: e.evidenceId, entryId: canonicalId, sourceRevision: e.revision, sha256: e.contentSha256,
+                locator: e.locator, extractedFacts: [{ summary: e.excerpt }], searchedLabels: e.queryTerms, derivedFromProduction: false,
+            }]));
+            const run = (routeIds: string[], productionRoutesSha256 = currentFingerprints.productionRoutesSha256, entryIdFilter?: ReadonlySet<string>, dataset = occurrence.dataset) => {
+                const fingerprints = { ...currentFingerprints, productionRoutesSha256 };
+                gzip(`${verification}/opportunities.v1.json.gz`, { count: 1, fingerprints, opportunities: [{
+                    opportunityId, entryId: canonicalId, dataset, sourceId: occurrence.sourceId, context: occurrence,
+                    availability: "current", prerequisites: [], derivedFromProduction: false, matchedProductionRouteIds: routeIds,
+                }] });
+                gzip(`${reaudit}/pass-a-findings.v2.json.gz`, { schemaVersion: 2, count: 1, fingerprints,
+                    researcherId: fixture.passA.researcherId, inputFingerprintSha256, findings: [{ ...fixture,
+                        gamePath: canonicalId.slice("mods:".length), sourceChecks, queueState: "pass_a_researched",
+                        independentOpportunityIds: [opportunityId],
+                        routeCrosswalk: [{ routeId: route.id, opportunityIds: [opportunityId], kind: "single" }],
+                        passA: { ...fixture.passA, expectedClaimIds: [opportunityId] },
+                    }],
+                });
+                return runIndependentPassBReview({ repoRoot: dir, corpusDir, writeFiles: true, entryIdFilter });
+            };
+            const acceptedPaths = [`${reaudit}/receipts.v2.json.gz`, `${reaudit}/reaudit-report.v2.json`,
+                `${verification}/entries.v1.json.gz`, "src/dev/acquisitionVerificationSummary.dev.json"];
+            for (const file of acceptedPaths) write(file, `accepted:${file}`);
+
+            const filtered = run([route.id], currentFingerprints.productionRoutesSha256, new Set([canonicalId]));
+            expect(filtered.validationFailures).toEqual([]);
+            expect(filtered.receipts[0]?.passA.expectedClaimIds).toEqual([opportunityId]);
+            expect(filtered.publishedFiles).toBe(false);
+            const stale = run([route.id], "f".repeat(64));
+            expectFailure(stale.validationFailures, { code: "artifact_sha256_mismatch", canonicalId: null });
+            expect(stale.publishedFiles).toBe(false);
+            const ambiguous = run([route.id, "route:ambiguous"]);
+            expectFailure(ambiguous.validationFailures, { code: "pass_a_opportunity_unmapped", canonicalId, claimId: opportunityId });
+            expect(ambiguous.receipts[0]?.passA.expectedClaimIds).toEqual([opportunityId]);
+            expect(ambiguous.report.verdictCounts.disputed).toBe(1);
+            expect(ambiguous.publishedFiles).toBe(false);
+            const misclassified = run([route.id], currentFingerprints.productionRoutesSha256, undefined, "public_export_recipes");
+            expectFailure(misclassified.validationFailures, { code: "pass_a_opportunity_unmapped", canonicalId, claimId: opportunityId });
+            expect(misclassified.publishedFiles).toBe(false);
+            for (const file of acceptedPaths) expect(fs.readFileSync(path.join(dir, file), "utf8")).toBe(`accepted:${file}`);
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it("replays the pinned Mars Salvage range through the ledger and Pass B", () => {
+        const corpusDir = path.join(REPO_ROOT, ".cache/online-acquisition-corpus");
+        const corpus = new OnlineAcquisitionCorpus(corpusDir);
+        const readFromRepo = <T,>(relative: string): T => JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(REPO_ROOT, relative))).toString("utf8"));
+        const official = readFromRepo<{ sha256: string; rows: OfficialRow[] }>("scripts/data/official-drop-rows.current.v1.json.gz");
+        const resolver = createCatalogResolverContext({
+            catalog: FULL_CATALOG, dict: {}, exportRecipes: {}, exportBoosterPacks: {},
+            exportCustoms: {}, exportFlavour: {}, publicExportItemMaps: [], namedMods: new Map(),
+        });
+        const canonicalId = "items:/Lotus/Types/Items/MiscItems/Salvage";
+        const sourceId = "data:resourcebyavatar/arid-lancer";
+        const routeId = "route:regional-enemy-resource/734fc697c2f3f438b47d1f93";
+        const occurrence = enumerateIndependentRegionalEnemyResourceOccurrences({
+            corpus, officialRows: official.rows, officialSha256: official.sha256, resolver,
+        }).find((row) => row.sourceId === sourceId && row.canonicalId === canonicalId)!;
+        const routePath = "public/data/acquisition-routes.v2.auto.json.gz";
+        const route = readFromRepo<{ acquisitionRoutes: AcquisitionRoute[] }>(routePath)
+            .acquisitionRoutes.find((candidate) => candidate.id === routeId)!;
+        const canonicalPath = "scripts/data/acquisition-verification/canonical-entry-inventory.v1.json.gz";
+        const { canonicalEntries, upstreamCommits } = readFromRepo<CanonicalAcquisitionScopeInventory>(canonicalPath);
+
+        const dir = fs.mkdtempSync(fileURLToPath(new URL("./.reaudit-regional-range-", import.meta.url)));
+        try {
+            const write = (relative: string, bytes: Buffer | string) => {
+                const file = path.join(dir, relative);
+                fs.mkdirSync(path.dirname(file), { recursive: true });
+                fs.writeFileSync(file, bytes);
+            };
+            const digest = (bytes: Buffer | string) => crypto.createHash("sha256").update(bytes).digest("hex");
+            const gzip = (relative: string, data: unknown) => {
+                const json = JSON.stringify(data);
+                const bytes = zlib.gzipSync(json);
+                write(relative, bytes);
+                return { sha256: digest(bytes), uncompressedSha256: digest(json) };
+            };
+            // Stage just this payout and its candidate; both passes read the unmodified pinned corpus.
+            for (const relative of [
+                "scripts/data/acquisition-verification-corpus-lock.v1.json",
+                "external/warframe-public-export-plus/raw/.last-sync.json",
+                "external/warframe-public-export-plus/raw/dict.en.json",
+                "external/warframe-public-export-plus/raw/ExportResources.json",
+            ]) write(relative, fs.readFileSync(path.join(REPO_ROOT, relative)));
+            gzip(canonicalPath, {
+                canonicalEntries: canonicalEntries.filter((entry) => entry.canonicalId === canonicalId),
+                aliases: {}, excludedInternal: [], upstreamCommits,
+            });
+            gzip("scripts/data/acquisition-verification/independent-sources-to-items.v1.json.gz", { occurrences: [occurrence] });
+            const dispositions = gzip("public/data/acquisition-dispositions.v1.auto.json.gz", { byCatalogId: {} });
+            const routes = gzip(routePath, { acquisitionRoutes: [route] });
+            write("src/data/_generated/acquisition-asset-manifest.v1.auto.json", JSON.stringify({ assets: { routes, dispositions } }));
+            const entryIdFilter = new Set([canonicalId]);
+            const opportunityId = `opp:${occurrence.occurrenceId}`;
+            const ledger = buildAcquisitionVerificationLedgers({ repoRoot: dir, corpusDir, writeFiles: true, entryIdFilter });
+            expect(ledger.opportunities.find((slot) => slot.opportunityId === opportunityId)).toMatchObject({
+                entryId: canonicalId, sourceId, quantityMin: 75, quantityMax: 150,
+                prerequisites: [{ targetId: PR.JUNCTION_EARTH_MARS }],
+            });
+
+            const passB = runIndependentPassBReview({ repoRoot: dir, corpusDir, entryIdFilter });
+            const claimId = `claim:${routeId}`;
+            const receipt = passB.receipts.find((entry) => entry.canonicalId === canonicalId)!;
+            expect(receipt.passA.expectedClaimIds).toContain(opportunityId);
+            expect(receipt.claims.find((claim) => claim.claimId === claimId)).toMatchObject({ quantityMin: 75, quantityMax: 150 });
+            expect(passB.validationFailures.filter((failure) => failure.claimId === claimId || failure.claimId === opportunityId)).toEqual([]);
+            expect(passB.validationFailures.filter((failure) => failure.code === "stale_upstream_snapshot_fingerprint"
+                || failure.code === "artifact_sha256_mismatch")).toEqual([]);
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    }, 15_000);
+
+    it("binds only exact primary challenge release records and disputes stale or historical-only active claims", () => {
+        const prefix = "/Lotus/Types/Challenges/";
+        const rows = [
+            { key: "Craft1Item", name: "Weaponsmith", objective: "Build an item in the Foundry.", role: "supports_release" },
+            { key: "DarkSectors", name: "Dark Sectors", objective: "Complete 5 Dark Sector missions", role: "supports_release" },
+            { key: "BountyHunter", name: "Bounty Hunter", objective: "Complete 6 Bounties within 60 minutes while in Orb Vallis.", role: "supports_release" },
+            { key: "MoneyCantBuyHappiness", name: "Money Can't Buy Happiness", objective: "Reach top standing with Solaris United.", role: "supports_release" },
+            { key: "BurnInfestedPod", name: "Kill It With Fire", objective: "Burn 100 Infested pods.", role: "historical_only" },
+            { key: "ChainsOfHarrow", name: "Chains of Harrow", objective: "Complete Quest: Chains of Harrow", role: "historical_only" },
+            { key: "DedicationToTheCause", name: "Dedication to the Cause", objective: "Reach the highest rank of any Syndicate", role: "historical_only" },
+            { key: "GunningForPromotion", name: "Gunning For Promotion", objective: "Complete 10 Syndicate missions", role: null },
+            { key: "Seasons/Weekly/SeasonWeeklyOrbVallisBounties", name: "Bounty Hunter", objective: "Complete 6 Bounties within 60 minutes while in Orb Vallis.", role: null },
+        ] as const;
+        const canonicalIds = rows.map(({ key }) => `challenge:${prefix}${key}`);
+        const dir = fs.mkdtempSync(fileURLToPath(new URL("./.reaudit-challenge-", import.meta.url)));
+        try {
+            const { write, gzip, corpusDir, verification, reaudit, inputFingerprintSha256, fingerprints } = preparePassBFixture(dir, canonicalIds);
+            const fixture = buildCleanBaselineBundle().receiptsByCanonicalId[MAGNETIC_MIGHT_ID]!.passA;
+            const dictionary: Record<string, string> = {};
+            const exported = Object.fromEntries(rows.map(({ key, name, objective }) => {
+                const nameKey = `/Lotus/Language/Challenges/${key}_Name`;
+                const objectiveKey = `/Lotus/Language/Challenges/${key}_Description`;
+                dictionary[nameKey] = name;
+                dictionary[objectiveKey] = objective;
+                return [key, { uniqueName: `${prefix}${key}`, name: nameKey, description: objectiveKey }];
+            }));
+            write("external/browse-wf/challenges.json", JSON.stringify(exported));
+            const dictPath = "external/warframe-public-export-plus/raw/dict.en.json";
+            write(dictPath, JSON.stringify(dictionary));
+            gzip(`${verification}/opportunities.v1.json.gz`, { count: 0, fingerprints, opportunities: [] });
+            const findings = rows.map(({ key, name: displayName, role }, i) => {
+                const canonicalId = canonicalIds[i]!;
+                const wrongReleaseId = `ev:wiki-title-only:${key}`;
+                const hasTitleOnlyMatch = role !== null || key.startsWith("Seasons/");
+                const sourceChecks = Object.fromEntries((["de_official", "warframe_wiki", "fandom_wiki"] as const).map((provider) => {
+                    // A title-only match contradicted by the exact export objective must not be reused.
+                    const wikiTitleOnly = provider === "warframe_wiki" && hasTitleOnlyMatch;
+                    const check = makeEvidence({ provider, evidenceId: wikiTitleOnly ? wrongReleaseId : `ev:${provider}:${key}`,
+                        exactEntityMatched: wikiTitleOnly, matchedEntityName: wikiTitleOnly ? displayName : null,
+                        evidenceRole: wikiTitleOnly ? "supports_acquisition" : "no_matching_record",
+                        excerpt: wikiTitleOnly ? `${displayName} appears in the article.` : `No record matched ${displayName}.` });
+                    return [provider, { ...check, checkId: check.evidenceId, entryId: canonicalId, sourceRevision: check.revision,
+                        sha256: check.contentSha256, extractedFacts: [{ summary: check.excerpt }], searchedLabels: [displayName],
+                        derivedFromProduction: false }];
+                }));
+                return { canonicalId, gamePath: `${prefix}${key}`, displayName, entityKind: "challenge", category: "Challenges",
+                    variant: "standard", rawIds: [canonicalId], aliases: [], verifiedTradable: false,
+                    sourceChecks, queueState: "pass_a_researched", independentOpportunityIds: [], routeCrosswalk: [],
+                    passA: { ...fixture, rawIds: [canonicalId], aliases: [], expectedClaimIds: [],
+                        exactEntity: { canonicalId, displayName, entityKind: "challenge", rewardForm: "other", variant: "standard" },
+                        firstDistribution: { ...fixture.firstDistribution, updateName: hasTitleOnlyMatch ? "16" : null,
+                            evidenceIds: hasTitleOnlyMatch ? [wrongReleaseId] : [] },
+                    },
+                };
+            });
+            gzip(`${reaudit}/pass-a-findings.v2.json.gz`, { schemaVersion: 2, count: findings.length, fingerprints,
+                researcherId: fixture.researcherId, inputFingerprintSha256, findings });
+
+            const result = runIndependentPassBReview({ repoRoot: dir, corpusDir });
+            for (const [i, { role }] of rows.entries()) {
+                const receipt = result.receipts[i]!;
+                const evidence = receipt.providerChecks.filter((record) => receipt.passA.firstDistribution.evidenceIds.includes(record.evidenceId));
+                expect(receipt.passA.firstDistribution.updateName).toBeNull();
+                if (role === null) {
+                    expect(evidence).toEqual([]);
+                    expectFailure(result.validationFailures, { code: "missing_affirmative_release_evidence", canonicalId: canonicalIds[i] });
+                } else {
+                    expect(evidence).toContainEqual(expect.objectContaining({ evidenceRole: role, matchedEntityName: rows[i]!.name }));
+                    expect(evidence.every((record) => record.provider === "corroborating" || record.provider === "de_official" || record.provider === "de_patch_notes")).toBe(true);
+                    expect(result.validationFailures.some((failure) => failure.canonicalId === canonicalIds[i]
+                        && failure.code === "missing_affirmative_release_evidence")).toBe(false);
+                }
+                expect(receipt.passB.verdict).toBe(role === "supports_release" ? "confirmed" : "disputed");
+            }
+
+            dictionary[exported.DarkSectors!.description] = "Complete 5 missions for a Clan contesting a Dark Sector.";
+            write(dictPath, JSON.stringify(dictionary));
+            const stale = runIndependentPassBReview({ repoRoot: dir, corpusDir, entryIdFilter: new Set([canonicalIds[1]!]) });
+            expectFailure(stale.validationFailures, { code: "missing_affirmative_release_evidence", canonicalId: canonicalIds[1] });
+            expect(stale.receipts[0]?.passA.firstDistribution.evidenceIds).toEqual([]);
+            expect(stale.receipts[0]?.passB.verdict).toBe("disputed");
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
+    });
+
+    it("rejects shared parser omissions against the locked raw Fornax table", () => {
+        const html = `<h3 id="tauRewards">Tau Fornax Bounty Rewards:</h3><table>
+            <tr><th colspan="3">Level  55 - 60 Tau Fornax Docks Bounty</th></tr>
+            <tr><td class="pad-cell"></td><th colspan="2">Final stage</th></tr>
+            <tr><td></td><td>1500 Endo</td><td>Uncommon (21.05%)</td></tr>
+            <tr><td></td><td>10X Universal Amniotika</td><td>Uncommon (21.05%)</td></tr>
+            <tr class="blank-row"><td class="blank-row" colspan="3"></td></tr>
+            <tr><th colspan="3">Level  65 - 70 Tau Fornax Docks Bounty</th></tr>
+            <tr><td class="pad-cell"></td><th colspan="2">Final stage</th></tr>
+            <tr><td></td><td>1800 Endo</td><td>Uncommon (21.05%)</td></tr>
+            <tr><td></td><td>15X Universal Amniotika</td><td>Uncommon (21.05%)</td></tr>
+            <tr class="blank-row"><td class="blank-row" colspan="3"></td></tr>
+            <tr><th colspan="3">Level  55 - 60 Tau Fornax Docks Bounty</th></tr>
+            <tr><td class="pad-cell"></td><th colspan="2">Final stage</th></tr>
+            <tr><td></td><td>270000X Chips</td><td>Very Common (100.00%)</td></tr>
+            <tr class="blank-row"><td class="blank-row" colspan="3"></td></tr>
+            <tr><th colspan="3">Level  55 - 60 Tau Fornax Docks Bounty</th></tr>
+            <tr><td class="pad-cell"></td><th colspan="2">Final stage</th></tr>
+            <tr><td></td><td>270000X Chips</td><td>Very Common (100.00%)</td></tr>
+            </table><h3 id="nextSection">Next</h3>`;
+        const sha = crypto.createHash("sha256").update(html).digest("hex");
+        const low = "Level 55 - 60 Tau Fornax Docks Bounty", high = "Level 65 - 70 Tau Fornax Docks Bounty";
+        const amniotika = "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceUniversalAmniotika";
+        const chips = "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips";
+        const evidence = (tier: string, index: number, payout: string) => ({
+            locator: `Tau Fornax Bounty Rewards :: ${tier} :: Final stage :: row[${index}]`, excerpt: `${tier} | Final stage | ${payout}`,
+        });
+        const observations = [
+            { canonicalId: null, row: evidence(low, 0, "1500 Endo — Uncommon (21.05%)"), tier: low },
+            { canonicalId: amniotika, row: evidence(low, 1, "10X Universal Amniotika — Uncommon (21.05%)"), tier: low },
+            { canonicalId: null, row: evidence(high, 0, "1800 Endo — Uncommon (21.05%)"), tier: high },
+            { canonicalId: amniotika, row: evidence(high, 1, "15X Universal Amniotika — Uncommon (21.05%)"), tier: high },
+            { canonicalId: chips, row: evidence(low, 0, "270000X Chips — Very Common (100.00%)"), tier: low },
+            { canonicalId: chips, row: evidence(low, 0, "270000X Chips — Very Common (100.00%)"), tier: low },
+        ].map(({ canonicalId, row, tier }, index) => ({ tier, canonicalId, occurrenceId: `print-${index}`,
+            section: "TauFornaxBounties", dataset: "official_drop_tables", publishedRows: [row] }));
+        const route = (idx: number, quantity: number, value: number): Parameters<typeof auditRawDeFornaxTableCoverage>[2][number] => {
+            const { canonicalId, tier, publishedRows } = observations[idx]!;
+            const { locator, excerpt } = publishedRows[0]!;
+            return { rewardItemId: canonicalId!, quantityMin: quantity, quantityMax: quantity,
+                chance: { kind: "known", value, semantics: "table-slot" }, context: { tableId: locator, bountyTier: tier, stageLabel: "Final stage" },
+                evidence: [{ source: "official", dataset: "Digital Extremes published drop tables", locator, field: excerpt,
+                    sourceRevision: `sha256:${sha}`, confidence: "verified" }] };
+        };
+        const routes = [route(1, 10, .2105), route(3, 15, .2105), route(4, 270000, 1)];
+        const root = fs.mkdtempSync(fileURLToPath(new URL("./.reaudit-fornax-", import.meta.url)));
+        const rawPath = path.join(root, ".cache/online-acquisition-corpus/de_official/droptables.raw.html.gz");
+        const ledger = path.join(root, "scripts/data/acquisition-verification/independent-sources-to-items.v1.json.gz");
+        const saveObservations = (rows: typeof observations) => fs.writeFileSync(ledger, zlib.gzipSync(JSON.stringify({ occurrences: rows })));
+        try {
+            fs.mkdirSync(path.dirname(rawPath), { recursive: true });
+            fs.mkdirSync(path.dirname(ledger), { recursive: true });
+            saveObservations(observations);
+            expect(auditRawDeFornaxTableCoverage(root, sha, routes).map(v => v.code)).toEqual(["raw_de_fornax_missing_input"]);
+            fs.writeFileSync(rawPath, zlib.gzipSync(html));
+            expect(auditRawDeFornaxTableCoverage(root, sha, routes)).toEqual([]);
+
+            // Omit one entire bounty table from both outputs, without touching the raw reference.
+            saveObservations(observations.filter(row => row.tier !== high));
+            expect(auditRawDeFornaxTableCoverage(root, sha, [routes[0]!, routes[2]!])).toMatchObject([0, 1].map(index => ({
+                code: "raw_de_fornax_pass_a_print_count", routeOrRowId: `Tau Fornax Bounty Rewards :: ${high} :: Final stage :: row[${index}]`,
+            })));
+
+            // The two tutorial prints share a locator and one shipped route. Both observations are still required.
+            saveObservations(observations.slice(0, -1));
+            expect(auditRawDeFornaxTableCoverage(root, sha, routes)).toMatchObject([{
+                code: "raw_de_fornax_pass_a_print_count", message: expect.stringContaining("expected 2 printed observation(s) in Pass A, got 1"),
+            }]);
+            saveObservations(observations);
+            expect(auditRawDeFornaxTableCoverage(root, sha, [routes[0]!, { ...routes[1]!, quantityMax: 10 }, routes[2]!])).toMatchObject([{
+                code: "raw_de_fornax_missing_from_shipped", entityId: amniotika,
+            }]);
+
+            const malformed = html.replace("<td>1800 Endo</td>", "<td><span>1800 Endo</span></td>");
+            fs.writeFileSync(rawPath, zlib.gzipSync(malformed));
+            expect(auditRawDeFornaxTableCoverage(root, sha, routes).map(v => v.code)).toEqual(["raw_de_fornax_stale_pin"]);
+            const malformedSha = crypto.createHash("sha256").update(malformed).digest("hex");
+            expect(auditRawDeFornaxTableCoverage(root, malformedSha, routes).map(v => v.code)).toEqual(["raw_de_fornax_parse_failure"]);
+        } finally {
+            fs.rmSync(root, { recursive: true, force: true });
+        }
+    });
+
+    it("keeps an unresolved-release hold non-confirming and failing certification even with zero routes, dispositions, or surface leaks", () => {
+        const heldPath = "/Lotus/Types/Items/SongItems/DeadlockLoginSongItem";
+        const heldId = `items:${heldPath}`;
+        expect(isRecordUnresolvedReleaseHold(heldId)).toBe(true);
+        expect(getNonPlayableRecordInfo(heldId)).toBeNull();
+
+        // Runtime disposition generation omits exact holds (no stale fallback disposition)
+        const dispSnapshot = buildRuntimeAcquisitionDispositions({
+            catalog: { [heldId]: { path: heldPath, displayName: "Deadlock Protocol Login Music", categories: ["Misc"] } },
+            searchableCatalogIds: [heldId],
+            remainingDispositions: [],
+            routedCatalogIds: new Set(),
+            recipeOutputIds: new Set(),
+            vaultedRelicKeys: [],
+            baroRelicKeys: [],
+            marketMetaByPath: new Map(),
+            exportCustomsPaths: new Set(),
+            exportFlavourPaths: new Set(),
+        });
+        expect(dispSnapshot.byCatalogId[heldId]).toBeUndefined();
+
+        // 1. Even a tampered receipt claiming verdict="confirmed" on an unresolved_release with 0 routes & 0 surface leaks must fail certification
+        const bundle = buildCleanBaselineBundle();
+        const baseReceipt = bundle.receiptsByCanonicalId[PRIMED_BLUNDERBUSS_ID]!;
+        const tamperedReceipt = signReceipt({
+            ...baseReceipt,
+            canonicalId: heldId,
+            variant: "standard",
+            entityKind: "item",
+            category: "Misc",
+            displayName: "Deadlock Protocol Login Music",
+            rawIds: [heldId],
+            aliases: [],
+            verifiedTradable: false,
+            passA: {
+                ...baseReceipt.passA,
+                rawIds: [heldId],
+                aliases: [],
+                exactEntity: {
+                    canonicalId: heldId,
+                    displayName: "Deadlock Protocol Login Music",
+                    entityKind: "item",
+                    rewardForm: "other",
+                    variant: "standard",
+                },
+                releaseStatus: "unresolved_release",
+                inclusionDecision: "playable_collectible",
+                expectedClaimIds: [],
+                rejectedAlternatives: [],
+                firstDistribution: {
+                    date: null,
+                    updateName: null,
+                    methodSummary: null,
+                    evidenceIds: [],
+                    corroboratedByItemMention: false,
+                },
+            },
+            passB: {
+                ...baseReceipt.passB,
+                verdict: "confirmed",
+                discrepancyNotes: [],
+            },
+            providerChecks: baseReceipt.providerChecks.map((check) => ({
+                ...check,
+                evidenceId: `${check.evidenceId}:held`,
+                evidenceRole: "no_matching_record",
+                exactEntityMatched: false,
+                matchedEntityName: null,
+                excerpt: "No affirmative distribution or non-release record matched Deadlock Protocol Login Music.",
+            })),
+            claims: [],
+            remainingIssue: null,
+        });
+        const heldBundle: ReauditValidationBundleInput = {
+            ...bundle,
+            expectedCanonicalIds: [...bundle.expectedCanonicalIds, heldId],
+            receiptsByCanonicalId: { ...bundle.receiptsByCanonicalId, [heldId]: tamperedReceipt },
+            shippedByCanonicalId: {
+                ...bundle.shippedByCanonicalId,
+                [heldId]: {
+                    canonicalId: heldId,
+                    displayName: "Deadlock Protocol Login Music",
+                    entityKind: "item",
+                    category: "Misc",
+                    rewardForm: "other",
+                    releaseStatus: "unresolved_release",
+                    tradableBadge: false,
+                    releaseDate: null,
+                    claims: [],
+                    evidenceLinks: [],
+                },
+            },
+            // Zero leaks into any shipped consumer surface:
+            shippedPlayableIds: bundle.shippedPlayableIds.filter((id) => id !== heldId),
+            shippedGoalEligibleIds: bundle.shippedGoalEligibleIds.filter((id) => id !== heldId),
+            shippedMarketLinkIds: bundle.shippedMarketLinkIds.filter((id) => id !== heldId),
+            shippedOptimizerIds: bundle.shippedOptimizerIds.filter((id) => id !== heldId),
+            artifactManifest: {
+                ...bundle.artifactManifest,
+                reportedAggregateCount: bundle.expectedCanonicalIds.length + 1,
+                aggregateCanonicalIds: [...bundle.artifactManifest.aggregateCanonicalIds, heldId],
+            },
+        };
+        const validated = validateReauditBundle(heldBundle);
+        expect(validated.passed).toBe(false);
+        expectFailure(validated.failures, { code: "missing_affirmative_release_evidence", canonicalId: heldId });
+        expect(validated.failures.some((f) => f.canonicalId === heldId && f.code === "unreleased_item_in_shipped_surface")).toBe(false);
+
+        // 2. End-to-end runIndependentPassBReview: held unresolved_release fails strict certification WITHOUT reopening an unrelated confirmed sibling
+        const siblingPath = "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarAbilityEfficiencyModExpert";
+        const siblingId = `mods:${siblingPath}`;
+        const trackName = "Deadlock Protocol Login Music";
+        const trackIdentity = { canonicalId: heldId, gamePath: heldPath, displayName: trackName, scopeDecision: "acquisition_bearing" as const };
+        const dir = fs.mkdtempSync(fileURLToPath(new URL("./.reaudit-held-", import.meta.url)));
+        try {
+            const { write, gzip, corpusDir, verification, reaudit, inputFingerprintSha256, fingerprints } = preparePassBFixture(
+                dir,
+                [heldId, siblingId],
+                [],
+                [],
+                {
+                    canonicalEntries: [trackIdentity, { canonicalId: siblingId, gamePath: siblingPath, scopeDecision: "acquisition_bearing" }],
+                    dispositions: {
+                        [siblingId]: {
+                            status: "unreleased",
+                            label: "No Public Release Verified",
+                            reason: "Never publicly released.",
+                            wikiUrl: "https://wiki.warframe.com/w/Streamline?oldid=2760412#Notes",
+                            evidenceLinks: [{ label: "Warframe Wiki (Streamline Notes)", url: "https://wiki.warframe.com/w/Streamline?oldid=2760412#Notes" }],
+                        },
+                    },
+                },
+            );
+            const streamlineNotes = "*There is an unreleased Primed version that increases Ability Efficiency up to 55%.";
+            const streamlineSha = crypto.createHash("sha256").update(streamlineNotes).digest("hex");
+            gzip(".cache/online-acquisition-corpus/warframe_wiki/pages/shard-000.v1.json.gz", {
+                pages: [{
+                    title: "Streamline",
+                    resolvedTitle: "Streamline",
+                    revid: 2760412,
+                    permanentUrl: "https://wiki.warframe.com/w/Streamline?oldid=2760412",
+                    url: "https://wiki.warframe.com/w/Streamline",
+                    retrievedAtUtc: "2026-12-22T23:43:00.000Z",
+                    sha256: streamlineSha,
+                    status: "ok",
+                    fullAcquisitionSections: [{ heading: "Notes", locator: "Streamline#Notes", wikitext: streamlineNotes }],
+                }],
+            });
+            gzip(".cache/online-acquisition-corpus/warframe_wiki/page-index.v1.json.gz", {
+                redirectsToResolved: {},
+                byNormalizedTitle: { streamline: "Streamline" },
+                byResolvedTitle: {
+                    Streamline: { shardFile: "shard-000.v1.json.gz", indexInShard: 0, revid: 2760412 },
+                },
+            });
+            write("scripts/data/acquisition-verification-corpus-lock.v1.json", JSON.stringify(computeCorpusMerkleRoot(corpusDir)));
+            const rawExport = "external/warframe-public-export-plus/raw";
+            const primedNameKey = "/Lotus/Language/Items/PrimedWarframeModEfficiency";
+            write(`${rawExport}/.last-sync.json`, JSON.stringify({
+                sourceCommitSha: "b".repeat(40), syncedAt: "2026-12-22T23:43:00.000Z",
+            }));
+            write(`${rawExport}/ExportUpgrades.json`, JSON.stringify({
+                [siblingPath]: { name: primedNameKey, codexSecret: true, tradable: false },
+            }, null, 4));
+            const heldNameKey = "/Lotus/Language/Items/DeadlockLoginSongName";
+            const trackRow = { name: heldNameKey, codexSecret: false, tradable: false };
+            write(`${rawExport}/ExportResources.json`, JSON.stringify({ [heldPath]: trackRow }, null, 4));
+            write(`${rawExport}/dict.en.json`, JSON.stringify({ [primedNameKey]: "Primed Streamline", [heldNameKey]: trackName }));
+            gzip(`${verification}/opportunities.v1.json.gz`, { count: 0, fingerprints, opportunities: [] });
+            const makeFinding = (cid: string, gamePath: string, displayName: string, entityKind: "item" | "mod", category: string, variant: "standard" | "primed", releaseStatus: "released_active" | "unreleased_unverified", inclusionDecision: "playable_collectible" | "excluded_unreleased") => {
+                const sourceChecks = Object.fromEntries((["de_official", "warframe_wiki", "fandom_wiki"] as const).map((provider) => {
+                    const check = makeEvidence({
+                        provider,
+                        evidenceId: `ev:${provider}:${cid}`,
+                        evidenceRole: "no_matching_record",
+                        exactEntityMatched: false,
+                        matchedEntityName: null,
+                        excerpt: `No record matched ${displayName}.`,
+                    });
+                    return [provider, { ...check, checkId: check.evidenceId, entryId: cid, sourceRevision: check.revision, sha256: check.contentSha256, extractedFacts: [], searchedLabels: [displayName], derivedFromProduction: false }];
+                }));
+                return {
+                    canonicalId: cid, gamePath, displayName, entityKind, category, variant,
+                    rawIds: [cid], aliases: [], verifiedTradable: false, sourceChecks,
+                    queueState: "pass_a_researched", independentOpportunityIds: [], routeCrosswalk: [],
+                    passA: {
+                        ...baseReceipt.passA,
+                        rawIds: [cid], aliases: [], expectedClaimIds: [], rejectedAlternatives: [],
+                        exactEntity: { canonicalId: cid, displayName, entityKind, rewardForm: entityKind === "mod" ? "mod" : "other", variant },
+                        releaseStatus, inclusionDecision,
+                        firstDistribution: { date: null, updateName: null, methodSummary: null, evidenceIds: [], corroboratedByItemMention: false },
+                    },
+                };
+            };
+            const findings = [
+                makeFinding(heldId, heldPath, trackName, "item", "Misc", "standard", "released_active", "playable_collectible"),
+                makeFinding(siblingId, siblingPath, "Primed Streamline", "mod", "Mods", "primed", "unreleased_unverified", "excluded_unreleased"),
+            ];
+            gzip(`${reaudit}/pass-a-findings.v2.json.gz`, {
+                schemaVersion: 2, count: findings.length, fingerprints,
+                researcherId: baseReceipt.passA.researcherId, inputFingerprintSha256, findings,
+            });
+            const passB = runIndependentPassBReview({ repoRoot: dir, corpusDir, writeFiles: true });
+            const heldReceipt = passB.receipts.find((r) => r.canonicalId === heldId);
+            const siblingReceipt = passB.receipts.find((r) => r.canonicalId === siblingId);
+            expect(passB.validatorPassed).toBe(false);
+            expect(passB.publishedFiles).toBe(false);
+            expect(heldReceipt?.passA.releaseStatus).toBe("unresolved_release");
+            expect(heldReceipt?.passB.verdict).toBe("reopened");
+            expectFailure(passB.validationFailures, { code: "missing_affirmative_release_evidence", canonicalId: heldId });
+            expect(passB.validationFailures.some((f) => f.canonicalId === heldId && f.code === "unreleased_item_in_shipped_surface")).toBe(false);
+            expect(passB.validationFailures.filter((failure) => failure.canonicalId !== heldId)).toEqual([]);
+            expect(siblingReceipt?.passB.verdict).toBe("confirmed");
+
+            // 3. Under allowQuarantinedHolds, the strictly quarantined hold permits publishing while remaining honestly reopened
+            const passBQuarantined = runIndependentPassBReview({ repoRoot: dir, corpusDir, writeFiles: true, allowQuarantinedHolds: true });
+            expect(passBQuarantined.publishedFiles).toBe(true);
+            expect(passBQuarantined.report.unresolvedCanonicalIds).toEqual([heldId]);
+            expect(passBQuarantined.receipts.find((r) => r.canonicalId === heldId)?.passB.verdict).toBe("reopened");
+            expect(passBQuarantined.receipts.find((r) => r.canonicalId === siblingId)?.passB.verdict).toBe("confirmed");
+
+            const hold = passBQuarantined.receipts.find((r) => r.canonicalId === heldId)!;
+            const historical = [
+                makeEvidence({ evidenceId: "ev:historical-wiki", provider: "warframe_wiki", evidenceRole: "historical_only",
+                    permanentUrl: "https://wiki.warframe.com/w/Deadlock_Protocol?oldid=1234", revision: "revid:1234",
+                    matchedEntityName: hold.displayName, excerpt: `${hold.displayName} was distributed at the original launch.` }),
+                makeEvidence({ evidenceId: "ev:historical-de", provider: "de_official", evidenceRole: "historical_only",
+                    permanentUrl: "https://www.warframe.com/en/news/archived-launch",
+                    matchedEntityName: hold.displayName, excerpt: `The original launch included ${hold.displayName}.` }),
+            ] as const;
+            const gateInput = {
+                report: passBQuarantined.report, validationFailures: passBQuarantined.validationFailures, allowQuarantinedHolds: true,
+                surfaceIndex: buildCanonicalHoldSurfaceIndex({ repoRoot: dir,
+                    consumerMembership: { playable: new Set(), goals: new Set(), optimizer: new Set() } }),
+            };
+            const withHistory = (checks: readonly ProviderEvidenceRecord[]) => {
+                const retained = signReceipt({ ...hold, providerChecks: [...hold.providerChecks, ...checks], passA: { ...hold.passA,
+                    firstDistribution: { ...hold.passA.firstDistribution, corroboratedByItemMention: true,
+                        evidenceIds: historical.map(check => check.evidenceId) },
+                } });
+                return evaluatePassBAcceptance({ ...gateInput,
+                    receipts: passBQuarantined.receipts.map(receipt => receipt.canonicalId === heldId ? retained : receipt),
+                });
+            };
+            expect(withHistory(historical).acceptedWithQuarantinedHolds).toBe(true);
+            const [wiki, official] = historical;
+            for (const mutation of [
+                { evidenceRole: "supports_release" }, { exactEntityMatched: false }, { contentSha256: null },
+                { permanentUrl: wiki.url }, { matchedEntityName: "Different launch track" },
+                { excerpt: "The archive discusses a different launch track." },
+            ] as const) {
+                expect(withHistory([{ ...wiki, ...mutation }, official]).blockingReasons)
+                    .toContainEqual(expect.stringContaining("only pinned historical distribution evidence"));
+            }
+            expect(withHistory([official]).accepted).toBe(false);
+
+            // The catalog match appears earlier in the corroborator than the exact vendor offer.
+            // Reject the weak candidate inside the search, without skipping the later payout.
+            const vendorRow = `{ "${trackName}", "Item", 1500, 1 }`;
+            const modules = Object.entries({
+                "Module:Resources/data": `return {
+    ["${trackName}"] = { Name = "${trackName}", InternalName = "${heldPath}", Introduced = "28" },
+}`,
+                "Module:Vendors/data": `return {
+    Vendors = {
+        FixtureVendor = {
+            Name = "Fixture Vendor",
+            Currency = "Credits",
+            Offerings = {
+                ${vendorRow},
+            },
+        },
+    },
+}`,
+            }).map(([title, content], index) => {
+                const url = `https://wiki.warframe.com/w/${title}`;
+                const revid = 12345 + index;
+                return { title, resolvedTitle: title, content, url, revid, permanentUrl: `${url}?oldid=${revid}`,
+                    retrievedAtUtc: "2026-12-22T23:43:00.000Z", sha256: crypto.createHash("sha256").update(content).digest("hex"), status: "ok" };
+            });
+            gzip(".cache/online-acquisition-corpus/warframe_wiki/lua-modules.v1.json.gz", { modules });
+            write("scripts/data/acquisition-verification-corpus-lock.v1.json", JSON.stringify(computeCorpusMerkleRoot(corpusDir)));
+            const conflict = runIndependentPassBReview({ repoRoot: dir, corpusDir, writeFiles: true, allowQuarantinedHolds: true });
+            expect(conflict.publishedFiles).toBe(false);
+            const conflictReceipt = conflict.receipts.find(r => r.canonicalId === heldId)!;
+            expect(conflictReceipt.passA.releaseStatus).toBe("released_active");
+            expect(conflictReceipt.passB.verdict).toBe("disputed");
+            expect(conflictReceipt.passB.discrepancyNotes).toContainEqual(expect.stringContaining("Declared release hold conflicts with exact evidence"));
+            expect(conflictReceipt.providerChecks).toContainEqual(expect.objectContaining({
+                evidenceRole: "supports_release", permanentUrl: modules[1]!.permanentUrl, contentSha256: modules[1]!.sha256,
+                locator: expect.stringContaining("FixtureVendor.Offerings"), excerpt: expect.stringContaining(vendorRow),
+            }));
+        } finally {
+            fs.rmSync(dir, { recursive: true, force: true });
+        }
     });
 });

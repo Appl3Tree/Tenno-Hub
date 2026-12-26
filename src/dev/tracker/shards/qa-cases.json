@@ -1453,7 +1453,7 @@
       "dark",
       "light"
     ],
-    "status": "passed",
+    "status": "stale",
     "artifactRefs": [
       "docs/product/evidence/acquisition-reaudit-browser-receipts.v2.json",
       "docs/product/evidence/acquisition-verification-e2e.json",

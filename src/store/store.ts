@@ -9,7 +9,7 @@
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { scopedStorage } from "./scopedStorage";
+import { scopedStorage } from "./scopedStorageCore";
 import { toYMD } from "../domain/ymd";
 import type {
     AlecaFrameProgressSnapshot,
@@ -29,7 +29,9 @@ import { applyProfileQuantities, markQuantitySource, setManualQuantity } from ".
 import { reconcileSyndicatePatch, validSyndicateRank } from "../domain/account/standingReconciliation";
 
 import { SY } from "../domain/ids/syndicateIds";
-import { isNonPlayableCatalogRecord } from "../domain/catalog/unreleasedCatalogRecords";
+import { isRecordGoalEligible, isRecordOwnable } from "../domain/catalog/acquisitionEligibility";
+import { getCanonicalCatalogId, getCatalogIdentityIds } from "../domain/catalog/catalogIdentity";
+import { registerTrackerStore } from "./storeBridge";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { PERSIST_KEY, PERSIST_VERSION } from "./persistence";
 import { resetFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
@@ -180,6 +182,77 @@ export interface TrackerStore {
  */
 const MAX_PACK_IMPORT_BYTES = 25 * 1024 * 1024;
 const packEncoder = new TextEncoder();
+
+const UPGRADE_RANK_FIELDS = [
+    "modRanks", "modRankCounts", "modUnknownRankCounts",
+    "arcaneRanks", "arcaneRankCounts", "arcaneUnknownRankCounts",
+] as const;
+
+function getLegacyUpgradeCountKey(inventory: Inventory, path: string): string {
+    const modKey = `mods:${path}`;
+    if (inventory.counts[modKey] !== undefined) return modKey;
+    if (inventory.counts[path] !== undefined) return path;
+    const itemKey = `items:${path}`;
+    return inventory.counts[itemKey] !== undefined ? itemKey : modKey;
+}
+
+/** A clear removes saved keys for this exact record, including legacy prefix aliases. */
+function clearNonOwnableInventory(state: UserStateV2, path: string, requestedKey = path): void {
+    const inventory = state.inventory;
+    let changed = false;
+    for (const key of [requestedKey, path, `items:${path}`, `mods:${path}`]) {
+        if (inventory.counts[key] === undefined && inventory.quantitySources?.[key] === undefined) continue;
+        delete inventory.counts[key];
+        delete inventory.quantitySources?.[key];
+        changed = true;
+    }
+    for (const field of UPGRADE_RANK_FIELDS) {
+        if (inventory[field]?.[path] === undefined) continue;
+        delete inventory[field]?.[path];
+        changed = true;
+    }
+    if (changed) state.meta.updatedAtIso = nowIso();
+}
+
+function normalizeRankCounts(rankCounts: Record<string, number>): Record<string, number> {
+    const normalized: Record<string, number> = {};
+    for (const [rawRank, rawCount] of Object.entries(rankCounts)) {
+        const rank = Number(rawRank);
+        const count = Number.isFinite(rawCount) ? Math.max(0, Math.floor(rawCount)) : 0;
+        if (Number.isInteger(rank) && rank >= 0 && count > 0) normalized[String(rank)] = count;
+    }
+    return normalized;
+}
+
+/** Legacy copies may be removed, not moved into a different rank bucket. */
+function canReduceSavedRanks(
+    inventory: Inventory,
+    path: string,
+    countKey: string,
+    kind: "mod" | "arcane",
+    nextRankCounts: Record<string, number>,
+    nextUnknownCount: number,
+    nextTotal: number,
+): boolean {
+    const previousTotal = inventory.counts[countKey] ?? 0;
+    if (nextTotal >= previousTotal) return false;
+    const isArcane = kind === "arcane";
+    const previousRankCounts = isArcane
+        ? inventory.arcaneRankCounts?.[path] ?? inventory.arcaneRanks?.[path]
+        : inventory.modRankCounts?.[path];
+    const previousModRank = !isArcane && !previousRankCounts ? inventory.modRanks?.[path] : undefined;
+    const previousUnknownCount = (isArcane ? inventory.arcaneUnknownRankCounts : inventory.modUnknownRankCounts)?.[path]
+        ?? (previousModRank === undefined
+            ? Math.max(0, previousTotal - Object.values(previousRankCounts ?? {}).reduce((sum, count) => sum + count, 0))
+            : 0);
+    if (nextUnknownCount > previousUnknownCount) return false;
+    for (const [rank, count] of Object.entries(nextRankCounts)) {
+        const previousCount = previousRankCounts?.[rank]
+            ?? (previousModRank !== undefined && rank === String(previousModRank) ? previousTotal - previousUnknownCount : 0);
+        if (count > previousCount) return false;
+    }
+    return true;
+}
 
 function normalizeGoalPrioritiesIfNeeded(goals: UserGoalV1[]): UserGoalV1[] {
     if (!goals.some((g) => g && typeof g.priority === "number")) {
@@ -361,44 +434,71 @@ export const useTrackerStore = create<TrackerStore>()(
             },
 
             setCount: (key, count) => {
+                if (!Number.isSafeInteger(count) || count < 0) return;
+                const ownable = isRecordOwnable(key);
+                if (!ownable && count > 0 && count >= (get().state.inventory.counts[key] ?? 0)) return;
                 set((s) => {
-                    if (!s.state.inventory.counts) {
-                        s.state.inventory.counts = {};
+                    const inventory = s.state.inventory;
+                    if (!ownable) {
+                        const path = key.slice(key.indexOf(":") + 1);
+                        if (count === 0) {
+                            clearNonOwnableInventory(s.state, path, key);
+                            return;
+                        }
+                        // A raw quantity edit cannot preserve a precise rank distribution.
+                        for (const field of UPGRADE_RANK_FIELDS) delete inventory[field]?.[path];
                     }
-                    setManualQuantity(s.state.inventory, key, count);
+                    inventory.counts ??= {};
+                    const countKey = ownable ? getCanonicalCatalogId(key) : key;
+                    if (ownable) {
+                        for (const alias of getCatalogIdentityIds(countKey)) {
+                            if (alias === countKey) continue;
+                            delete inventory.counts[alias];
+                            delete inventory.quantitySources?.[alias];
+                        }
+                    }
+                    setManualQuantity(inventory, countKey, count);
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },
 
             setModCount: (path, count, rankForNewCopies) => {
                 if (!Number.isSafeInteger(count) || count < 0) return;
+                const ownable = isRecordOwnable(path);
+                const previous = get().state.inventory;
+                const countKey = ownable ? `mods:${path}` : getLegacyUpgradeCountKey(previous, path);
+                const previousTotal = Math.max(0, Math.floor(previous.counts[countKey] ?? previous.counts[path] ?? 0));
+                if (!ownable && count > 0 && count >= previousTotal) return;
                 set((s) => {
+                    if (!ownable && count === 0) {
+                        clearNonOwnableInventory(s.state, path);
+                        return;
+                    }
                     const inventory = s.state.inventory;
-                    if (!inventory.counts) inventory.counts = {};
-                    if (!inventory.modRanks) inventory.modRanks = {};
-                    if (!inventory.modRankCounts) inventory.modRankCounts = {};
-                    if (!inventory.modUnknownRankCounts) inventory.modUnknownRankCounts = {};
-                    const countKey = `mods:${path}`;
-                    const previousTotal = Math.max(0, Math.floor(Number(inventory.counts[countKey] ?? inventory.counts[path] ?? 0) || 0));
-                    const nextTotal = Math.max(0, Math.floor(Number.isFinite(count) ? count : 0));
-                    const rankHint = Number.isFinite(rankForNewCopies) ? Math.max(0, Math.floor(rankForNewCopies ?? 0)) : undefined;
+                    inventory.counts ??= {};
+                    inventory.modRanks ??= {};
+                    inventory.modRankCounts ??= {};
+                    inventory.modUnknownRankCounts ??= {};
+                    const rankHint = ownable && Number.isFinite(rankForNewCopies) ? Math.max(0, Math.floor(rankForNewCopies ?? 0)) : undefined;
                     const legacyRank = inventory.modRanks[path] ?? rankHint;
-                    const snapshot = getModRankInventorySnapshot(
-                        path,
-                        previousTotal,
-                        Math.max(0, Math.floor(legacyRank ?? 0)),
-                        legacyRank,
-                        inventory.modRankCounts,
-                        inventory.modUnknownRankCounts,
-                    );
-                    const rankCounts = { ...snapshot.rankCounts };
-                    let unknownCount = snapshot.unknownCount;
+                    const snapshot = !ownable && legacyRank === undefined && inventory.modRankCounts[path] === undefined
+                        ? null
+                        : getModRankInventorySnapshot(
+                            path,
+                            previousTotal,
+                            ownable ? Math.max(0, Math.floor(legacyRank ?? 0)) : Number.MAX_SAFE_INTEGER,
+                            legacyRank,
+                            inventory.modRankCounts,
+                            inventory.modUnknownRankCounts,
+                        );
+                    const rankCounts = snapshot?.rankCounts ?? {};
+                    let unknownCount = snapshot?.unknownCount ?? previousTotal;
 
-                    if (nextTotal > previousTotal) {
-                        const rank = rankHint ?? snapshot.highestOwnedRank ?? inventory.modRanks[path] ?? 0;
-                        rankCounts[String(rank)] = (rankCounts[String(rank)] ?? 0) + nextTotal - previousTotal;
-                    } else if (nextTotal < previousTotal) {
-                        let removeCount = previousTotal - nextTotal;
+                    if (count > previousTotal) {
+                        const rank = rankHint ?? snapshot?.highestOwnedRank ?? inventory.modRanks[path] ?? 0;
+                        rankCounts[String(rank)] = (rankCounts[String(rank)] ?? 0) + count - previousTotal;
+                    } else if (count < previousTotal) {
+                        let removeCount = previousTotal - count;
                         const fromUnknown = Math.min(unknownCount, removeCount);
                         unknownCount -= fromUnknown;
                         removeCount -= fromUnknown;
@@ -412,97 +512,111 @@ export const useTrackerStore = create<TrackerStore>()(
                         }
                     }
 
-                    inventory.counts[countKey] = nextTotal;
+                    inventory.counts[countKey] = count;
                     markQuantitySource(inventory, countKey, "manual");
                     inventory.modRankCounts[path] = rankCounts;
                     if (unknownCount > 0) inventory.modUnknownRankCounts[path] = unknownCount;
                     else delete inventory.modUnknownRankCounts[path];
-                    const knownRanks = Object.keys(rankCounts).map(Number).filter((rank) => (rankCounts[String(rank)] ?? 0) > 0);
-                    inventory.modRanks[path] = knownRanks.length > 0 ? Math.max(...knownRanks) : 0;
+                    const knownRanks = Object.keys(rankCounts).map(Number);
+                    if (knownRanks.length > 0 || ownable) inventory.modRanks[path] = Math.max(0, ...knownRanks);
+                    else delete inventory.modRanks[path];
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },
 
             setModRank: (path, rank) => {
+                const safeRank = Math.max(0, Number.isFinite(rank) ? Math.floor(rank) : 0);
+                const ownable = isRecordOwnable(path);
+                if (!ownable && safeRank > 0) return;
                 set((s) => {
                     const inventory = s.state.inventory;
-                    if (!inventory.modRanks) inventory.modRanks = {};
-                    if (!inventory.modRankCounts) inventory.modRankCounts = {};
-                    const safeRank = Math.max(0, Number.isFinite(rank) ? Math.floor(rank) : 0);
-                    const totalCount = Math.max(0, Math.floor(Number(inventory.counts?.[`mods:${path}`] ?? inventory.counts?.[path] ?? 0) || 0));
+                    if (!ownable) {
+                        if (inventory.modRanks?.[path] === undefined && inventory.modRankCounts?.[path] === undefined) return;
+                        delete inventory.modRanks?.[path];
+                        const savedCopies = inventory.counts[getLegacyUpgradeCountKey(inventory, path)] ?? 0;
+                        if (savedCopies > 0) {
+                            // Keep the copies, but no longer claim any known rank.
+                            inventory.modRankCounts ??= {};
+                            inventory.modRankCounts[path] = {};
+                            inventory.modUnknownRankCounts ??= {};
+                            inventory.modUnknownRankCounts[path] = savedCopies;
+                        } else {
+                            delete inventory.modRankCounts?.[path];
+                        }
+                        s.state.meta.updatedAtIso = nowIso();
+                        return;
+                    }
+                    inventory.modRanks ??= {};
+                    inventory.modRankCounts ??= {};
+                    const key = `mods:${path}`;
+                    const totalCount = Math.max(0, Math.floor(Number(inventory.counts?.[key] ?? inventory.counts?.[path] ?? 0) || 0));
                     inventory.modRanks[path] = safeRank;
-                    if (Object.hasOwn(inventory.counts ?? {}, `mods:${path}`) || totalCount > 0) markQuantitySource(inventory, `mods:${path}`, "manual");
+                    if (Object.hasOwn(inventory.counts ?? {}, key) || totalCount > 0) markQuantitySource(inventory, key, "manual");
                     inventory.modRankCounts[path] = totalCount > 0 ? { [String(safeRank)]: totalCount } : {};
-                    if (inventory.modUnknownRankCounts) delete inventory.modUnknownRankCounts[path];
+                    delete inventory.modUnknownRankCounts?.[path];
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },
 
             setModRankInventory: (path, rankCounts, unknownCount = 0) => {
+                const normalized = normalizeRankCounts(rankCounts);
+                const unrankedCopies = Number.isFinite(unknownCount) ? Math.max(0, Math.floor(unknownCount)) : 0;
+                const totalCount = Object.values(normalized).reduce((sum, value) => sum + value, 0) + unrankedCopies;
+                const ownable = isRecordOwnable(path);
+                const previous = get().state.inventory;
+                const countKey = ownable ? `mods:${path}` : getLegacyUpgradeCountKey(previous, path);
+                if (!ownable && totalCount > 0 && !canReduceSavedRanks(previous, path, countKey, "mod", normalized, unrankedCopies, totalCount)) return;
                 set((s) => {
-                    const inventory = s.state.inventory;
-                    if (!inventory.counts) inventory.counts = {};
-                    if (!inventory.modRanks) inventory.modRanks = {};
-                    if (!inventory.modRankCounts) inventory.modRankCounts = {};
-                    if (!inventory.modUnknownRankCounts) inventory.modUnknownRankCounts = {};
-                    const normalized: Record<string, number> = {};
-                    for (const [rawRank, rawCount] of Object.entries(rankCounts)) {
-                        const rank = Number(rawRank);
-                        const copyCount = Number.isFinite(rawCount) ? Math.max(0, Math.floor(rawCount)) : 0;
-                        if (!Number.isInteger(rank) || rank < 0 || copyCount <= 0) continue;
-                        normalized[String(rank)] = copyCount;
+                    if (!ownable && totalCount === 0) {
+                        clearNonOwnableInventory(s.state, path);
+                        return;
                     }
-                    const unrankedCopies = Number.isFinite(unknownCount) ? Math.max(0, Math.floor(unknownCount)) : 0;
-                    const totalCount = Object.values(normalized).reduce((sum, value) => sum + value, 0) + unrankedCopies;
+                    const inventory = s.state.inventory;
+                    inventory.counts ??= {};
+                    inventory.modRanks ??= {};
+                    inventory.modRankCounts ??= {};
+                    inventory.modUnknownRankCounts ??= {};
                     inventory.modRankCounts[path] = normalized;
                     if (unrankedCopies > 0) inventory.modUnknownRankCounts[path] = unrankedCopies;
                     else delete inventory.modUnknownRankCounts[path];
-                    inventory.counts[`mods:${path}`] = totalCount;
-                    markQuantitySource(inventory, `mods:${path}`, "manual");
-                    inventory.modRanks[path] = Math.max(0, ...Object.keys(normalized).map(Number));
+                    inventory.counts[countKey] = totalCount;
+                    markQuantitySource(inventory, countKey, "manual");
+                    const highestRank = Math.max(-1, ...Object.keys(normalized).map(Number));
+                    if (highestRank >= 0 || ownable) inventory.modRanks[path] = Math.max(0, highestRank);
+                    else delete inventory.modRanks[path];
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },
 
             setArcaneRankCount: (path, rank, count) => {
                 if (!Number.isSafeInteger(count) || count < 0) return;
-                set((s) => {
-                    const safeCount = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
-                    const safeRank = Math.max(0, Number.isFinite(rank) ? Math.floor(rank) : 0);
-                    const rankCounts = safeCount > 0 ? { [String(safeRank)]: safeCount } : {};
-                    if (!s.state.inventory.counts) s.state.inventory.counts = {};
-                    if (!s.state.inventory.arcaneRanks) s.state.inventory.arcaneRanks = {};
-                    if (!s.state.inventory.arcaneRankCounts) s.state.inventory.arcaneRankCounts = {};
-                    if (s.state.inventory.arcaneUnknownRankCounts) delete s.state.inventory.arcaneUnknownRankCounts[path];
-                    s.state.inventory.arcaneRankCounts[path] = rankCounts;
-                    s.state.inventory.counts[`mods:${path}`] = safeCount;
-                    markQuantitySource(s.state.inventory, `mods:${path}`, "manual");
-                    s.state.inventory.arcaneRanks[path] = setHighestOwnedArcaneRank(safeCount > 0 ? safeRank : null);
-                    s.state.meta.updatedAtIso = nowIso();
-                });
+                const safeRank = Math.max(0, Number.isFinite(rank) ? Math.floor(rank) : 0);
+                get().setArcaneRankInventory(path, count > 0 ? { [String(safeRank)]: count } : {});
             },
 
             setArcaneRankInventory: (path, rankCounts, unknownCount = 0) => {
+                const normalized = normalizeRankCounts(rankCounts);
+                const unrankedCopies = Number.isFinite(unknownCount) ? Math.max(0, Math.floor(unknownCount)) : 0;
+                const totalCount = Object.values(normalized).reduce((sum, value) => sum + value, 0) + unrankedCopies;
+                const ownable = isRecordOwnable(path);
+                const previous = get().state.inventory;
+                const countKey = ownable ? `mods:${path}` : getLegacyUpgradeCountKey(previous, path);
+                if (!ownable && totalCount > 0 && !canReduceSavedRanks(previous, path, countKey, "arcane", normalized, unrankedCopies, totalCount)) return;
                 set((s) => {
-                    const inventory = s.state.inventory;
-                    if (!inventory.counts) inventory.counts = {};
-                    if (!inventory.arcaneRanks) inventory.arcaneRanks = {};
-                    if (!inventory.arcaneRankCounts) inventory.arcaneRankCounts = {};
-                    if (!inventory.arcaneUnknownRankCounts) inventory.arcaneUnknownRankCounts = {};
-                    const normalized: Record<string, number> = {};
-                    for (const [rawRank, rawCount] of Object.entries(rankCounts)) {
-                        const rank = Number(rawRank);
-                        const copyCount = Number.isFinite(rawCount) ? Math.max(0, Math.floor(rawCount)) : 0;
-                        if (!Number.isInteger(rank) || rank < 0 || copyCount <= 0) continue;
-                        normalized[String(rank)] = copyCount;
+                    if (!ownable && totalCount === 0) {
+                        clearNonOwnableInventory(s.state, path);
+                        return;
                     }
-                    const unrankedCopies = Number.isFinite(unknownCount) ? Math.max(0, Math.floor(unknownCount)) : 0;
-                    const totalCount = Object.values(normalized).reduce((sum, value) => sum + value, 0) + unrankedCopies;
+                    const inventory = s.state.inventory;
+                    inventory.counts ??= {};
+                    inventory.arcaneRanks ??= {};
+                    inventory.arcaneRankCounts ??= {};
+                    inventory.arcaneUnknownRankCounts ??= {};
                     inventory.arcaneRankCounts[path] = normalized;
                     if (unrankedCopies > 0) inventory.arcaneUnknownRankCounts[path] = unrankedCopies;
                     else delete inventory.arcaneUnknownRankCounts[path];
-                    inventory.counts[`mods:${path}`] = totalCount;
-                    markQuantitySource(inventory, `mods:${path}`, "manual");
+                    inventory.counts[countKey] = totalCount;
+                    markQuantitySource(inventory, countKey, "manual");
                     const highestRank = Math.max(-1, ...Object.keys(normalized).map(Number));
                     inventory.arcaneRanks[path] = setHighestOwnedArcaneRank(highestRank >= 0 ? highestRank : null);
                     s.state.meta.updatedAtIso = nowIso();
@@ -528,6 +642,7 @@ export const useTrackerStore = create<TrackerStore>()(
             },
 
             setMastered: (key, val) => {
+                if (val && !isRecordOwnable(key)) return;
                 set((s) => {
                     if (!s.state.mastery) s.state.mastery = { xpByItem: {}, mastered: {}, overLevelMastered: {} };
                     if (!s.state.mastery.mastered) s.state.mastery.mastered = {};
@@ -541,6 +656,7 @@ export const useTrackerStore = create<TrackerStore>()(
             },
 
             setOverLevelMastered: (key, val) => {
+                if (val && !isRecordOwnable(key)) return;
                 set((s) => {
                     if (!s.state.mastery) s.state.mastery = { xpByItem: {}, mastered: {}, overLevelMastered: {} };
                     if (!s.state.mastery.overLevelMastered) s.state.mastery.overLevelMastered = {};
@@ -1008,7 +1124,7 @@ export const useTrackerStore = create<TrackerStore>()(
 
             addGoalCatalog: (catalogId, qty, goalType = "item") => {
                 const cid = String(catalogId ?? "").trim();
-                if (!cid || isNonPlayableCatalogRecord(cid)) return;
+                if (!cid || !isRecordGoalEligible(cid)) return;
 
                 const q = Number.isFinite(Number(qty)) ? Math.max(1, Math.floor(Number(qty))) : 1;
 
@@ -1057,13 +1173,16 @@ export const useTrackerStore = create<TrackerStore>()(
                     ...g,
                     completedComponents: g.completedComponents ? { ...g.completedComponents } : undefined,
                 }));
-                const validEntries = entries
-                    .map((e) => ({
-                        cid: String(e.catalogId ?? "").trim(),
-                        qty: Number.isFinite(Number(e.qty)) ? Math.max(1, Math.floor(Number(e.qty))) : 1,
-                        goalType: (e.goalType ?? "item") as "item" | "mod" | "arcane",
-                    }))
-                    .filter((e) => e.cid.length > 0);
+                const validEntries: { cid: string; qty: number; goalType: UserGoalV1["type"] }[] = [];
+                for (const entry of entries) {
+                    const cid = String(entry.catalogId ?? "").trim();
+                    if (!cid || !isRecordGoalEligible(cid)) continue;
+                    validEntries.push({
+                        cid,
+                        qty: Number.isFinite(Number(entry.qty)) ? Math.max(1, Math.floor(Number(entry.qty))) : 1,
+                        goalType: entry.goalType ?? "item",
+                    });
+                }
                 if (validEntries.length === 0) return priorSnapshot;
 
                 set((s) => {
@@ -1189,11 +1308,10 @@ export const useTrackerStore = create<TrackerStore>()(
             setGoalQty: (goalId, qty) => {
                 const q = Number.isFinite(Number(qty)) ? Math.max(1, Math.floor(Number(qty))) : 1;
                 set((s) => {
-                    ensureGoalsArray(s.state);
+                    const g = s.state.goals.find((x) => x.id === goalId);
+                    if (!g || (q > g.qty && !isRecordGoalEligible(g.catalogId))) return;
                     ensureUiExpansion(s.state);
                     ensureResetChecklistState(s.state);
-                    const g = s.state.goals.find((x) => x.id === goalId);
-                    if (!g) return;
                     g.qty = q;
                     g.updatedAtIso = nowIso();
                     s.state.meta.updatedAtIso = nowIso();
@@ -1215,11 +1333,10 @@ export const useTrackerStore = create<TrackerStore>()(
 
             toggleGoalActive: (goalId) => {
                 set((s) => {
-                    ensureGoalsArray(s.state);
+                    const g = s.state.goals.find((x) => x.id === goalId);
+                    if (!g || (!g.isActive && !isRecordGoalEligible(g.catalogId))) return;
                     ensureUiExpansion(s.state);
                     ensureResetChecklistState(s.state);
-                    const g = s.state.goals.find((x) => x.id === goalId);
-                    if (!g) return;
                     g.isActive = !g.isActive;
                     g.updatedAtIso = nowIso();
                     s.state.meta.updatedAtIso = nowIso();
@@ -1542,3 +1659,5 @@ export const useTrackerStore = create<TrackerStore>()(
         }
     )
 );
+
+registerTrackerStore(useTrackerStore);

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogSha256": "afabf8200cb77ddb8d356cbe61bf84401f3230d1cf8a26dd35d74e0bef63d855",
-  "officialSnapshotSha256": "f8dffbae1742110ae3a40141a7418ca010943daee3642292bbdde96d255186c2",
+  "officialSnapshotSha256": "8c45320ac2173f98a6fd6c63841f446411dc50c7e27080744d58073c987d7aba",
   "regionalPoolSha256": "f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6",
   "sourceCount": 710,
   "candidateSourceCount": 217,

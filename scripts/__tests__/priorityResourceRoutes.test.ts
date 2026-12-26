@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildPriorityResourceRoutes } from "../lib/priorityResourceRoutes";
+import { buildFishProcessingRoutes } from "../lib/fishProcessingRoutes";
 
 const deimos = "items:/Lotus/Types/Items/Fish/Deimos/";
 const fortuna = "items:/Lotus/Types/Items/Fish/Solaris/";
@@ -17,16 +18,21 @@ const ids = [
 
 describe("priority resource routes", () => {
     it("preserves species, processing quantities and warm weather", () => {
-        const routes = buildPriorityResourceRoutes(Object.fromEntries(ids.map((id) => [id, true])));
-        const spinal = routes.filter((route) => route.rewardItemId.endsWith("DeimosOrokinFishBPartItem"));
-        expect(spinal).toHaveLength(6);
-        expect(spinal.filter((route) => route.quantityMin === 2)).toHaveLength(3);
-        expect(spinal.every((route) => route.inputs.length === 1)).toBe(true);
+        const catalog = Object.fromEntries(ids.map((id) => [id, true]));
+        const routes = buildPriorityResourceRoutes(catalog);
+        const processing = buildFishProcessingRoutes(catalog);
+        const spinal = processing.filter(route => route.rewardItemId.endsWith("DeimosOrokinFishBPartItem"));
+        for (const [fish, quantity] of [["OrokinUncommonAFishItem", 2], ["HybridUncommonBFishItem", 1]] as const) {
+            for (const [suffix, variant] of [["", "Basic"], ["Medium", "Adorned"], ["Large", "Magnificent"]] as const) {
+                expect(spinal).toContainEqual(expect.objectContaining({ context: expect.objectContaining({ variant }),
+                    quantityMin: quantity, inputs: [{ itemId: deimos + fish + suffix, count: 1 }] }));
+            }
+        }
         const brickie = routes.filter((route) => route.rewardItemId.endsWith("CorpusWarmCommonFishBItem"));
         expect(brickie[0]?.context.availabilityWindow).toBe("Warm weather");
         const tink = routes.find((route) => route.rewardItemId.endsWith("SolarisCoolCommonFishAItem"));
         expect(tink?.context.availabilityWindow).toBe("Cold weather");
-        expect(routes.filter((route) => route.rewardItemId.endsWith("DeimosInfestedFishBPartItem"))).toHaveLength(3);
+        expect(processing.filter((route) => route.rewardItemId.endsWith("DeimosInfestedFishBPartItem"))).toHaveLength(3);
         expect(routes.find((route) => route.rewardItemId.endsWith("ShrineFragment"))?.quantityMin).toBe(14);
         const residue = routes.find((route) => route.rewardItemId.endsWith("InfestedFishBaitA"));
         expect(residue?.context.availabilityWindow).toBe("Vome cycle");
@@ -47,8 +53,11 @@ describe("priority resource evidence", () => {
         const thermia = "items:/Lotus/Types/Items/MiscItems/Fissureum";
         const catalog = Object.fromEntries([...fish, nodule, blueprint, toroid, thermia].map((id) => [id, {}]));
         const routes = buildPriorityResourceRoutes(catalog);
-        expect(routes.filter((route) => route.rewardItemId === nodule).map((route) => [route.inputs[0]?.itemId, route.quantityMin]))
-            .toEqual(fish.map((id, index) => [id, index === 2 ? 2 : 1]));
+        const cut = buildFishProcessingRoutes(catalog).filter(route => route.rewardItemId === nodule);
+        expect(cut).toHaveLength(3);
+        for (const [index, id] of fish.entries()) {
+            expect(cut).toContainEqual(expect.objectContaining({ inputs: [{ itemId: id, count: 1 }], quantityMin: index === 2 ? 2 : 1 }));
+        }
         expect(routes.find((route) => route.rewardItemId === blueprint)?.prerequisites)
             .toContainEqual({ kind: "syndicate-rank", id: "syndicate_ostron_rank3" });
         expect(routes.find((route) => route.rewardItemId === toroid)).toMatchObject({

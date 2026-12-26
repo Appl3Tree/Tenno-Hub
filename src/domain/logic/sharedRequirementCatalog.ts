@@ -1,7 +1,9 @@
 import { FACTION_INITIATIONS, FACTION_OFFER_RANK_IDS } from "../catalog/syndicates/factionAugmentRanks";
 import { getRelicRefinementInputOptions } from "../items/relicRefinementInputs";
 import { canonicalizeCatalogCounts, getCanonicalCatalogId } from "../catalog/catalogIdentity";
+import { isRecordPlannerEligible, isRecordRecipeOutputEligible } from "../catalog/acquisitionEligibility";
 import { getSyndicateAcquisitionRoutes, getSyndicateSourcePrerequisites, evaluateSyndicateAcquisitionRoute } from "../syndicates/vendorAcquisition";
+import { canonicalizeVendorSourceId } from "../syndicates/vendorSourceCanonical";
 import type { SyndicateState } from "../types";
 import acquisitionRouteSourcesJson from "../../data/_generated/acquisition-route-sources.v2.auto.json";
 import routeAccessJson from "../../data/_generated/farming-route-access.v2.auto.json";
@@ -84,14 +86,28 @@ type CatalogRecipeIndex = {
 
 let catalogRecipeIndex: CatalogRecipeIndex | null = null;
 const internalRecordIds = new Set(internalFarmingRecords.ids);
-const routeAccess = routeAccessJson as unknown as CompactFarmingRouteAccess;
-const acquisitionInputs = acquisitionInputsJson as unknown as Record<string, Record<string, import("./sharedRequirementEngine").AcquisitionInputOption[]>>;
+// The compact projections may still use a vendor's legacy source ID. Keep
+// its access and input data attached when coalescing equivalent offers.
+const sourceAliases = new Map<string, string[]>();
+const routeAccess: CompactFarmingRouteAccess = {
+    ...routeAccessJson as unknown as CompactFarmingRouteAccess,
+    sources: routeAccessJson.sources.map((sourceId) => {
+        const canonical = canonicalizeVendorSourceId(sourceId);
+        if (canonical !== sourceId) {
+            const aliases = sourceAliases.get(canonical);
+            if (aliases) aliases.push(sourceId);
+            else sourceAliases.set(canonical, [sourceId]);
+        }
+        return canonical;
+    }),
+};
+const acquisitionInputs = acquisitionInputsJson as Record<string, Record<string, AcquisitionInputOption[]>>;
 const trackedPrerequisites = new Set<string>([...Object.values(PR), ...PERITA_GARNET_PRECEDING_NODES, ...FACTION_OFFER_RANK_IDS, ...FACTION_INITIATIONS.flatMap(f => [f.initiationId, f.firstInitiationId, f.disfavorId])]);
 
 type CompactRouteSourceIndex = { sourcePool?: unknown; byCatalogId?: unknown; canonicalByCatalogId?: unknown };
 const COMPACT_ROUTE_SOURCE_INDEX = acquisitionRouteSourcesJson as CompactRouteSourceIndex;
 const ROUTE_SOURCE_POOL = Array.isArray(COMPACT_ROUTE_SOURCE_INDEX.sourcePool)
-    ? COMPACT_ROUTE_SOURCE_INDEX.sourcePool.filter((value): value is string => typeof value === "string")
+    ? COMPACT_ROUTE_SOURCE_INDEX.sourcePool.map((value) => typeof value === "string" ? canonicalizeVendorSourceId(value) : "")
     : [];
 const ROUTE_SOURCE_IDS_BY_CATALOG_ID = COMPACT_ROUTE_SOURCE_INDEX.byCatalogId && typeof COMPACT_ROUTE_SOURCE_INDEX.byCatalogId === "object" && !Array.isArray(COMPACT_ROUTE_SOURCE_INDEX.byCatalogId)
     ? COMPACT_ROUTE_SOURCE_INDEX.byCatalogId as Record<string, unknown>
@@ -159,6 +175,21 @@ function extractScopedBalanceRequirements(
     return shared.sort((a, b) => a.itemId.localeCompare(b.itemId));
 }
 
+function getAcquisitionInputOptions(catalogId: string | null | undefined, sourceId: string): AcquisitionInputOption[] | undefined {
+    const inputs = catalogId ? acquisitionInputs[catalogId] : undefined;
+    if (!inputs) return undefined;
+    const direct = inputs[sourceId];
+    if (direct) return direct;
+    const aliases = sourceAliases.get(sourceId);
+    if (aliases) {
+        for (const alias of aliases) {
+            const options = inputs[alias];
+            if (options) return options;
+        }
+    }
+    return undefined;
+}
+
 function normalizeAcquisitionInputOptions(
     rawOptions: readonly AcquisitionInputOption[] | undefined,
 ): AcquisitionInputOption[] | undefined {
@@ -191,6 +222,7 @@ function sourceOptionsForCatalogId(
     syndicates?: Record<string, SyndicateState>,
     hasInventorySnapshot = false,
 ): { options: RequirementAcquisitionOption[]; hiddenBySpoiler: boolean } {
+    if (!isRecordPlannerEligible(catalogId)) return { options: [], hiddenBySpoiler: false };
     if (!canShowFarmingCatalogItem(catalogId, explicitCompletedPrereqs, spoilerProtection)) {
         return { options: [], hiddenBySpoiler: true };
     }
@@ -205,7 +237,7 @@ function sourceOptionsForCatalogId(
         ...getSyndicateAcquisitionRoutes(catalogId),
         ...(altId ? getSyndicateAcquisitionRoutes(altId) : []),
     ];
-    const sourceIds = [...new Set([...publicSourceIds, ...vendorRoutes.map(route => route.sourceId)])];
+    const sourceIds = new Set([...publicSourceIds, ...vendorRoutes.map(route => canonicalizeVendorSourceId(route.sourceId))]);
     const output: RequirementAcquisitionOption[] = [];
     let spoilerHiddenSourceCount = 0;
     let nonSpoilerSourceCount = 0;
@@ -237,8 +269,9 @@ function sourceOptionsForCatalogId(
             const knownWindows = scoped.map((row) => row.availability).filter((value) => value !== "unknown");
             const restricted = scoped.length > 0 && scoped.every((row) => row.availability === scoped[0]!.availability)
                 && ["retired", "currently-inaccessible", "event-limited"].includes(scoped[0]!.availability) ? scoped[0]!.availability : null;
-            const vendorRoute = vendorRoutes.find(route => route.sourceId === sourceId);
-            const availability = vendorRoute ? (vendorRoute.rotating ? "rotational" as const : "permanent" as const) : restricted ?? (globalAvailability !== "unknown" ? globalAvailability
+            const vendorRoute = vendorRoutes.find(route => canonicalizeVendorSourceId(route.sourceId) === sourceId);
+            const availability = restricted ?? (vendorRoute ? (vendorRoute.rotating ? "rotational" : "permanent")
+                : globalAvailability !== "unknown" ? globalAvailability
                 : knownWindows.includes("permanent") ? "permanent"
                 : knownWindows.length && knownWindows.every((value) => value === knownWindows[0]) ? knownWindows[0]!
                 : "unknown");
@@ -248,21 +281,24 @@ function sourceOptionsForCatalogId(
                 scoped,
                 completedPrereqs,
                 trackedPrerequisites,
-                counts,
-                hasInventorySnapshot,
+                { inventoryCounts: counts, hasInventorySnapshot, syndicates },
             );
             const balanceRequirements = extractScopedBalanceRequirements(scoped);
             const missingPrereqs = [...new Set(access.missing)];
             const ownedRelic = relicIds.some((id) => (counts[id] ?? 0) > 0) ? true
                 : relicIds.length && relicIds.every((id) => Object.prototype.hasOwnProperty.call(counts, id)) ? false : undefined;
             let state: RequirementAcquisitionOption["state"] = access.state;
-            const vendor = vendorRoute;
-            if (vendor) {
+            if (vendorRoute) {
                 const prereq = getSyndicateSourcePrerequisites(catalogId, sourceId, completedPrereqs);
-                const rank = evaluateSyndicateAcquisitionRoute(vendor, syndicates ?? {}, { counts }, catalogId).rank;
+                const rank = evaluateSyndicateAcquisitionRoute(vendorRoute, syndicates ?? {}, { counts }, catalogId).rank;
                 missingPrereqs.push(...prereq.missing);
-                state = state === "progression-locked" || !prereq.accessible && !prereq.unknown || rank === "locked" ? "progression-locked"
-                    : prereq.unknown || rank === "unknown" ? "unknown" : "available";
+                if (state === "progression-locked" || (!prereq.accessible && !prereq.unknown) || rank === "locked") {
+                    state = "progression-locked";
+                } else if (prereq.unknown || access.unconfirmed?.length || (rank === "unknown" && (!scoped.length || state !== "available"))) {
+                    state = "unknown";
+                } else {
+                    state = "available";
+                }
             }
             if (relic && relic[1]?.toLowerCase() !== "requiem"
                 && (ownedRelic || availability === "permanent" || availability === "vaulted" || isActiveRelicOffer(sourceId, vaultTrader))) {
@@ -290,9 +326,9 @@ function sourceOptionsForCatalogId(
             accessCache.set(accessKey, sourceAccess);
         }
         const ownedRelicId = relicIds.find((id) => (counts[id] ?? 0) > 0);
-        const rawInputOptions = acquisitionInputs[catalogId]?.[sourceId]
-            ?? (mappedId ? acquisitionInputs[mappedId]?.[sourceId] : undefined)
-            ?? (altId ? acquisitionInputs[altId]?.[sourceId] : undefined)
+        const rawInputOptions = getAcquisitionInputOptions(catalogId, sourceId)
+            ?? getAcquisitionInputOptions(mappedId, sourceId)
+            ?? getAcquisitionInputOptions(altId, sourceId)
             ?? (sourceId === "data:resourcebyavatar/kela-de-thaym"
                 ? [{ outputQuantity: 1, inputs: [{ itemId: JUDGEMENT_POINTS_ITEM_ID, count: 12 }] }]
                 : undefined);
@@ -458,6 +494,7 @@ export function createCatalogSourceAccessEvaluator(args: {
     };
 
     const evaluateRecursive = (canonical: string, visited: Set<string>, depth: number): CatalogSourceAccessSummary => {
+        if (!isRecordRecipeOutputEligible(canonical)) return { state: "retired", missing: [] };
         const cached = summaries.get(canonical);
         if (cached) return cached;
         if (visited.has(canonical) || depth > 4) {
@@ -494,6 +531,7 @@ export function createCatalogSourceAccessEvaluator(args: {
                 if (!requirements.length) continue;
 
                 const partSummaries: CatalogSourceAccessSummary[] = requirements.map((part) => {
+                    if (!isRecordPlannerEligible(part.itemId)) return { state: "retired", missing: [] };
                     const partCanonical = getCanonicalCatalogId(part.itemId);
                     const owned = counts[partCanonical] ?? counts[part.itemId] ?? 0;
                     if (owned >= part.count) {
@@ -641,6 +679,11 @@ export function createCatalogSourceAccessEvaluator(args: {
                                 "market-cosmetic": "market",
                                 "achievement-title": "blocked",
                                 "recent-update": "available",
+                                "auto-granted": "available",
+                                inherent: "available",
+                                "quest-one-time": "blocked",
+                                "trade-only": "limited",
+                                entitlement: "limited",
                             };
                             const mappedState = stateMap[loadedDisp.status];
                             if (mappedState) {
@@ -682,14 +725,21 @@ function buildCatalogRecipeIndex(): CatalogRecipeIndex {
     if (catalogRecipeIndex) return catalogRecipeIndex;
     const blueprintIds = new Set<string>();
     const itemIds = new Set<string>();
-    for (const recipes of Object.values(PRODUCTION_CRAFTING_RECIPES)) {
-        for (const recipe of recipes) {
+    const recipesByOutput: Record<string, RequirementRecipe[]> = {};
+    for (const [id, recipes] of Object.entries(PRODUCTION_CRAFTING_RECIPES)) {
+        if (!isRecordRecipeOutputEligible(id)) continue;
+        const playable = recipes.filter((recipe) => isRecordRecipeOutputEligible(recipe.outputItemId)
+            && recipe.ingredients.every((part) => isRecordPlannerEligible(part.itemId))
+            && recipe.blueprints.every((part) => isRecordPlannerEligible(part.itemId)));
+        if (!playable.length) continue;
+        recipesByOutput[id] = playable.length === recipes.length ? recipes : playable;
+        for (const recipe of playable) {
             itemIds.add(recipe.outputItemId);
             for (const part of recipe.ingredients) itemIds.add(part.itemId);
             for (const part of recipe.blueprints) { itemIds.add(part.itemId); blueprintIds.add(part.itemId); }
         }
     }
-    catalogRecipeIndex = { recipesByOutput: PRODUCTION_CRAFTING_RECIPES, blueprintIds, itemIds, revision: 0 };
+    catalogRecipeIndex = { recipesByOutput, blueprintIds, itemIds, revision: 0 };
     return catalogRecipeIndex;
 }
 
@@ -846,7 +896,6 @@ function computeSharedPlanCacheKey(args: SharedCatalogPlanArgs): string {
             : "=";
     const craftsKey = args.pendingCrafts?.length ? JSON.stringify(args.pendingCrafts) : "";
     const prefsKey = stableRecordSignature(args.planPreferenceByItem);
-    const pinnedRecipesKey = stableRecordSignature(args.preferredRecipeIdByItem);
     const vaultKey = args.vaultTrader
         ? `${args.vaultTrader.activation ?? ""}|${args.vaultTrader.expiry ?? ""}|${args.vaultTrader.inventory?.length ?? 0}`
         : "";
@@ -860,7 +909,7 @@ function computeSharedPlanCacheKey(args: SharedCatalogPlanArgs): string {
         explicitPrereqKey,
         craftsKey,
         prefsKey,
-        pinnedRecipesKey,
+        stableRecordSignature(args.preferredRecipeIdByItem),
         args.accessibilityMode ?? "",
         args.spoilerProtection !== false ? "1" : "0",
         String(args.maxDepth ?? ""),
@@ -871,6 +920,11 @@ function computeSharedPlanCacheKey(args: SharedCatalogPlanArgs): string {
 }
 
 export function buildCatalogSharedRequirementPlan(args: SharedCatalogPlanArgs): SharedRequirementPlan {
+    const goals = args.goals.filter((goal) => isRecordPlannerEligible(goal.catalogId));
+    const pendingCrafts = args.pendingCrafts?.filter((craft) => isRecordPlannerEligible(craft.itemId));
+    if (goals.length !== args.goals.length || pendingCrafts?.length !== args.pendingCrafts?.length) {
+        args = { ...args, goals, pendingCrafts };
+    }
     const hasActiveGoal = args.goals.some((g) => g.isActive);
     if (!hasActiveGoal && (!args.pendingCrafts || args.pendingCrafts.length === 0)) {
         const cacheKey = `empty#${args.goals.map((g) => `${g.id}:${g.catalogId}:${g.qty}`).join(",")}`;

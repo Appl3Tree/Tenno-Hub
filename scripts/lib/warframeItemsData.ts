@@ -331,6 +331,13 @@ export function buildWfcdCraftingProducts(files: WarframeItemsFileMap): WfcdCraf
 }
 
 export async function writeFileAtomically(targetPath: string, contents: string | Uint8Array): Promise<void> {
+    try {
+        const unchanged = typeof contents === "string" ? (await readFile(targetPath, "utf8")) === contents
+            : (await readFile(targetPath)).equals(contents);
+        if (unchanged) return;
+    } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    }
     await mkdir(path.dirname(targetPath), { recursive: true });
     const tempPath = `${targetPath}.${process.pid}.${randomUUID()}.tmp`;
     try {

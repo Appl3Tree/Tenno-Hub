@@ -1,13 +1,16 @@
 import { buildAcquisitionQuarantineLedger, reconcileWave1SecondaryRoutes } from "../lib/reconcileWave1SecondaryRoutes";
+import { collapseDuplicateStructuralOffers } from "../lib/normalizedAcquisitionRoutes";
 import { reconcileWave3And4Obtainability } from "../lib/reconcileWave3And4Obtainability";
 import { buildRuntimeAcquisitionDispositions, reconcileCatalogAcquisitionCoverage } from "../lib/reconcileCatalogAcquisitionCoverage";
-import { buildJudgementPointsAndMerrowRoutes } from "../lib/judgementPointsAcquisition";
+import { buildJudgementPointsAndMerrowRoutes, reconcileMerrowJudgementPointGates } from "../lib/judgementPointsAcquisition";
 import {
     buildVerifiedCatalogSupplementRoutes,
     enrichPrimaryVendorAndBaroRouteCosts,
 } from "../lib/verified338CatalogResolutions";
 import { buildVerifiedReauditAcquisitionRoutes } from "../lib/verifiedReauditAcquisitionRoutes";
-import { isNonPlayableCatalogRecord } from "../../src/domain/catalog/unreleasedCatalogRecords";
+import { getStandaloneCatalogRedirect } from "../../src/domain/catalog/acquisitionEligibility";
+import { isNonPlayableCatalogRecord, isRecordUnresolvedReleaseHold } from "../../src/domain/catalog/unreleasedCatalogRecords";
+import { PR } from "../../src/domain/ids/prereqIds";
 import relicVaultStatusJson from "../../src/data/_generated/relic-vault-status.v1.auto.json";
 import inventoryMetaJson from "../../src/data/_generated/inventory-item-meta.auto.json";
 import { seedInventoryMeta, type InventoryMetaRecord } from "../../src/domain/catalog/inventoryMetaLoader";
@@ -20,7 +23,7 @@ import { reconcileSiriusOrionBlueprints } from "../lib/siriusOrionBlueprints";
 import { reconcileTempleBlueprints } from "../lib/templeBlueprints";
 import { reconcileUrielBlueprints } from "../lib/urielBlueprints";
 import { buildKahlStockRoutes } from "../lib/kahlStockRoutes";
-import { reconcileNokkoBlueprints } from "../lib/nokkoBlueprints";
+import { nokkoBlueprints, reconcileNokkoBlueprints } from "../lib/nokkoBlueprints";
 import { reconcileNarinBlueprints } from "../lib/narinBlueprints";
 import { reconcileLavosBlueprints } from "../lib/lavosBlueprints";
 import { reconcileKullervoBlueprints } from "../lib/kullervoBlueprints";
@@ -52,15 +55,16 @@ import { buildExpandedSyandanaRoutes, type ExpandedSyandanaResearch } from "../l
 import { buildSeasonalSyandanaRoutes, type SeasonalSyandanaResearch } from "../lib/seasonalSyandanaResearch";
 import { buildTennoGenSyandanaRoutes, type TennoGenSyandanaResearch } from "../lib/tennogenSyandanaResearch";
 import { buildSyandanaMarketRoutes, type SyandanaMarketResearch } from "../lib/syandanaMarketResearch";
-import { reconcileRailjackBattleEnemyDrops, type RailjackBattleWiki } from "../lib/railjackBattleModEnemyDrops";
+import { reconcileRailjackBattleEnemyDrops, reconcileScopedOrmBasiliskSupportMods, type RailjackBattleWiki } from "../lib/railjackBattleModEnemyDrops";
 import { reconcileRailjackPointOfInterestCaches } from "../lib/railjackPointOfInterestCaches";
 import { buildRegionalPlantGathering } from "../lib/regionalPlantGathering";
 import { buildEarthPlantGathering } from "../lib/earthPlantGathering";
-import { buildSalvageContainerRoutes } from "../lib/salvageContainers";
+import { buildSalvageContainerRoutes, reconcileRailjackStorageContainerRoutes } from "../lib/salvageContainers";
+import { loadOnlineAcquisitionCorpus } from "../lib/onlineAcquisitionCorpus";
 import { reconcileSalvageExtractors } from "../lib/salvageExtractors";
 import { reconcileConclaveTempest } from "../lib/conclaveTempest";
 import { buildNormalCircuitAugments, normalCircuitAugmentIdentities } from "../lib/normalCircuitAugments";
-import { reconcileDistinctEnemyModTables } from "../lib/distinctEnemyModTables";
+import { reconcileDistinctEnemyModTables, reconcileReviewedBossModPools } from "../lib/distinctEnemyModTables";
 import { reconcileLinkedEnemyMods, reviewedLinkedSources } from "../lib/linkedEnemyModBatches";
 import { reconcileSyzygyTables } from "../lib/syzygyModTables";
 import { reconcileHydrolystFury } from "../lib/hydrolystFury";
@@ -91,10 +95,11 @@ import { normalizeOrphixRows, reconcileOrphix, buildOrphixReviews } from "../lib
 import { reconcileGhoulWeaponDrops, buildGhoulWeaponReviews } from "../lib/ghoulWeaponDrops";
 import { normalizeGalleonRows, reconcileGalleon, buildGalleonReviews } from "../lib/galleonOfGhouls";
 import { applyHallowedFlameAccess } from "../lib/hallowedFlameAccess";
-import { normalizeCannonBatteryResourceRows, reconcileCannonBatteryResources } from "../lib/cannonBatteryResources";
+import { normalizeCannonBatteryResourceRows, reconcileCannonBatteryResources, reconcileScopedTicorPlate } from "../lib/cannonBatteryResources";
 import { reconcileProfitTakerPhases124, buildProfitTakerPhases124Reviews, type HeistProjection } from "../lib/profitTakerPhases124";
 import { profitTakerPhase3Rows, reconcileProfitTakerPhase3, buildProfitTakerPhase3Reviews, type ProfitTakerProjection } from "../lib/profitTakerPhase3";
 import { researchFingerprint } from "../lib/researchFingerprint";
+import { auditRareResourceBlueprints, migrateRemovedRareResourceRecipeFingerprint } from "../lib/auditRareResourceBlueprints";
 import { buildVoidSurplusReport, reconcileVoidSurplus, buildVoidSurplusReviews } from "../lib/voidSurplus";
 import { buildNetracellLanthorn, buildNetracellLanthornReviews } from "../lib/netracellLanthorn";
 import { buildVendorIdentityReviews } from "../lib/vendorIdentityReviews";
@@ -132,7 +137,6 @@ import { reconcileOperationalSupply } from "../lib/reconcileOperationalSupply";
 import { reconcileFormaMarket } from "../lib/reconcileFormaMarket";
 import { buildClanRestoreResearchRoutes, buildClanRestoreReviews } from "../lib/clanRestoreResearch";
 import { buildCipherResearchRoute } from "../lib/cipherResearch";
-import { buildNitainHistoricalSources } from "../lib/nitainHistoricalSources";
 import { reconcileNitainMissionSources } from "../lib/reconcileNitainMissionSources";
 import { reconcileFixedOrokinCellSources } from "../lib/reconcileFixedOrokinCellSources";
 import { reconcileOrokinCellEnemyViews } from "../lib/reconcileOrokinCellEnemyViews";
@@ -197,7 +201,8 @@ import { buildCuratedMarketBlueprintRoutes } from "../lib/curatedMarketBlueprint
 import { buildCuratedGrendelRoutes } from "../lib/curatedGrendelRoutes";
 import { buildOfficialRelicAcquisitionRoutes, reconcileOfficialRelicLocations, officialRelicRowKey, officialRelicRouteKey, removeCircularRelicMissionInputs } from "../lib/officialRelicAcquisition";
 import { buildNamedModIndex, resolveNamedModIdentity, resolveVerifiedOfficialIdentity } from "../lib/officialRewardIdentityOverrides";
-import { buildCetusFishProcessingRoutes, buildFortunaFishProcessingRoutes, buildOpenWorldMiningRoutes } from "../lib/openWorldResourceRoutes";
+import { buildCetusFishCatchRoutes, buildFortunaFishCatchRoutes, buildOpenWorldMiningRoutes } from "../lib/openWorldResourceRoutes";
+import { buildFishProcessingRoutes } from "../lib/fishProcessingRoutes";
 import { buildAcquisitionInputIndex } from "../lib/buildAcquisitionInputIndex";
 import { buildPlanetaryResourceRoutes } from "../lib/planetaryResourceRoutes";
 import { buildZarimanAndDeimosResourceRoutes } from "../lib/zarimanAndDeimosResourceRoutes";
@@ -215,20 +220,19 @@ import { sha256SourceText } from "../lib/sourceTextHash";
 import { buildPriorityResourceRoutes } from "../lib/priorityResourceRoutes";
 import { buildAdversaryWeaponRoutes } from "../lib/adversaryWeaponRoutes";
 import { reconcileMissingPlayerAcquisitionRoutes } from "../lib/reconcileMissingPlayerAcquisitionRoutes";
+import { reconcileVerifiedPrimaryPayoutRoutes } from "../lib/verifiedPrimaryPayoutRoutes";
 import { buildCatulastAyaRoutes } from "../lib/catulastAyaRoutes";
 import { buildPeritaThumperRoutes } from "../lib/peritaThumperRoutes";
 import { buildSalvageExtractorRoutes } from "../lib/salvageRoutes";
 import { preserveCorrectedMissionRouteIds } from "../lib/preserveCorrectedMissionRouteIds";
 import { buildRegionalEnemyResourceRoutes } from "../lib/regionalEnemyResourceRoutes";
 import { correctResourceMarketPurchase } from "../lib/resourceMarketBundles";
-import { buildSalvageJunctionTaskRoute } from "../lib/salvageJunctionTaskRoute";
 import { buildRetiredRelicOpeningRoutes } from "../lib/retiredRelicOpeningRoutes";
 import relicVaultStatus from "../../src/data/_generated/relic-vault-status.v1.auto.json";
 import { buildFarmingRouteAccess } from "../lib/buildFarmingRouteAccess";
 import { packFarmingRouteAccess } from "../../src/domain/items/compactFarmingRouteAccess";
 import { applyOfficialDropPatches, buildOfficialRouteAdditionReport, combineHallowedFlameItemSlots, combineVerifiedMissionSlots, normalizeOfficialMissionRows, reconcileOfficialDropTables, type OfficialRow } from "../lib/officialDropTables";
-import { ACQUISITION_BUCKET_COUNT, acquisitionBucketForId, legacyAcquisitionBucketPath } from "../../src/domain/items/acquisitionRouteBuckets";
-import { emitAcquisitionAssetManifest } from "./generateAcquisitionAssetManifest";
+import { ACQUISITION_BUCKET_COUNT, acquisitionBucketForId, acquisitionBucketPath } from "../../src/domain/items/acquisitionRouteBuckets";
 import { classifyRouteAvailability, type AcquisitionAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import { writeFileAtomically } from "../lib/warframeItemsData";
 import {
@@ -238,6 +242,7 @@ import {
 } from "../lib/farmingPlannerOverrides";
 import {
     buildExactCatalogAliasIndex,
+    isFalseDerivedCatalogAlias,
     resolveExactCatalogAlias,
     buildNormalizedMarketRoutes,
     buildNormalizedResearchRoutes,
@@ -686,8 +691,9 @@ async function main(): Promise<void> {
         ...miningRoutes,
         ...buildEarthPlantGathering(resourceRows, effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
         ...buildRegionalPlantGathering(resourceRows, effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
-        ...buildCetusFishProcessingRoutes(effectiveCatalog.recordsById),
-        ...buildFortunaFishProcessingRoutes(effectiveCatalog.recordsById),
+        ...buildCetusFishCatchRoutes(effectiveCatalog.recordsById),
+        ...buildFortunaFishCatchRoutes(effectiveCatalog.recordsById),
+        ...buildFishProcessingRoutes(effectiveCatalog.recordsById),
         ...buildPlanetaryResourceRoutes(effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
         ...buildZarimanAndDeimosResourceRoutes(effectiveCatalog.recordsById),
         ...buildDeimosSurfaceResourceRoutes(effectiveCatalog.recordsById),
@@ -699,11 +705,10 @@ async function main(): Promise<void> {
         ...buildConstellationTalentRoutes(effectiveCatalog.recordsById),
         ...buildHighImpactResourceRoutes(effectiveCatalog.recordsById),
         ...buildPriorityResourceRoutes(effectiveCatalog.recordsById),
-        ...buildMilestone4AcquisitionRoutes(effectiveCatalog.recordsById, officialRows),
+        ...buildMilestone4AcquisitionRoutes(effectiveCatalog.recordsById),
         ...buildMilestone4IngredientRoutes(effectiveCatalog.recordsById),
         ...buildCatulastAyaRoutes(effectiveCatalog.recordsById),
         ...buildPeritaThumperRoutes(effectiveCatalog.recordsById),
-        buildSalvageJunctionTaskRoute(),
         ...buildSalvageContainerRoutes(officialRows, officialSnapshot.sha256, effectiveCatalog.recordsById, SOURCE_INDEX_BASE),
         ...buildSalvageExtractorRoutes(effectiveCatalog.recordsById),
         ...buildJunctionResourceTaskRoutes(effectiveCatalog.recordsById),
@@ -821,6 +826,7 @@ async function main(): Promise<void> {
     const names = new Map<string, Map<string, typeof effectiveCatalog.recordsById[string]>>();
     for (const record of Object.values(effectiveCatalog.recordsById)) {
         if (!record.isDisplayable || !["items", "mods"].includes(record.source) || record.path.startsWith("/Lotus/StoreItems/") || record.categories.includes("Timed effects")) continue;
+        if (isFalseDerivedCatalogAlias(record.id, record.displayName)) continue;
         const name = record.displayName.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
         const paths = names.get(name) ?? new Map();
         if (!paths.has(record.path) || record.source === "mods") paths.set(record.path, record);
@@ -1047,7 +1053,7 @@ async function main(): Promise<void> {
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/nitain-enemy-crosswalk.v1.auto.json"),
         JSON.stringify(nitain.report, null, 2) + "\n");
     const nitainMissions = reconcileNitainMissionSources(nitain.routes, officialSnapshot.rows, officialSnapshot.sha256);
-    const legacyRelics = reconcileLegacyRelicViews([...nitainMissions.routes, ...buildNitainHistoricalSources(nitainMissions.routes, effectiveCatalog.recordsById)], relicBytes, effectiveCatalog.recordsById);
+    const legacyRelics = reconcileLegacyRelicViews(nitainMissions.routes, relicBytes, effectiveCatalog.recordsById);
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/legacy-relic-crosswalk.v1.auto.json"),
         JSON.stringify(legacyRelics.report, null, 2) + "\n");
     const g12 = reconcileLithG12Views(legacyRelics.routes, relicBytes, effectiveCatalog.recordsById);
@@ -1194,10 +1200,6 @@ async function main(): Promise<void> {
             reviews: buildFactionCosmeticReviews(factionCosmetics) }), 9);
     const initialSigils = reconcileInitialFactionSigils(factionCosmetics, JSON.parse(factionOffersBytes.toString("utf8")),
         JSON.parse(sigilItemsBytes.toString("utf8")), factionProtectedItems, dropSync.sourceCommitSha, wfcdSync.sourceCommitSha);
-    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/initial-faction-sigil-reviews.v1.auto.json.gz"),
-        JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha, itemCommit: wfcdSync.sourceCommitSha,
-            dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), itemsSha256: sha256SourceText(sigilItemsBytes.toString("utf8")),
-            removed: initialSigils.removed, reviews: buildInitialFactionSigilReviews(initialSigils.routes) }), 9);
     const factionSpecters = reconcileFactionSpecters(initialSigils.routes, JSON.parse(factionOffersBytes.toString("utf8")),
         JSON.parse(restoreRecipeBytes.toString("utf8")), protectedItems, dropSync.sourceCommitSha, restoreRecipeSha);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/faction-specter-reviews.v1.auto.json.gz"),
@@ -1217,7 +1219,8 @@ async function main(): Promise<void> {
     const icebind = reconcileIcebind(applyHallowedFlameAccess(arcaneProjections.routes), officialRows, effectiveCatalog.recordsById);
     const kullervo = reconcileKullervoBane(icebind.routes, officialRows);
     const beforeRamsled = reconcileTauSpecimen(reconcileScuttler(reconcileFergolyte(reconcileEterna(reconcileIdentifiedModRewards(reconcileSortie(reconcileAbyssalVainthorn(kullervo.routes, officialRows), officialRows), officialRows), officialRows), officialRows), officialRows));
-    const ramsled = reconcileCorpusRamsled(beforeRamsled);
+    const exactTicor = reconcileScopedTicorPlate(beforeRamsled, officialSnapshot.rows, officialSnapshot.sha256, rawFiles["resourceByAvatar.json"]);
+    const ramsled = reconcileCorpusRamsled(exactTicor);
     const thumperResources = reconcileThumperResourceTables(ramsled.routes);
     if (officialSnapshot.sha256 !== PERITA_OFFICIAL_SHA256) throw new Error("Review Perita projections after official table refresh.");
     const linked = reconcileLinkedEnemyMods(thumperResources.routes, officialRows);
@@ -1252,7 +1255,7 @@ async function main(): Promise<void> {
     });
     const bountyCrosswalkStageIds = new Set(bountyCrosswalk.flatMap((entry) => entry.stageRouteIds));
     const milestone6Routes = reconcileMilestone6Routes(milestone5Routes, officialRows, protectedItems, bountyCrosswalkStageIds);
-    const publishableRoutes = [...annotateConflictingTables(reconcileDistinctEnemyModTables(milestone6Routes, officialRows), officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
+    const publishableRoutes = [...annotateConflictingTables(reconcileReviewedBossModPools(reconcileDistinctEnemyModTables(milestone6Routes, officialRows), officialSnapshot.rows, officialSnapshot.sha256), officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
         ...buildWeeklyTrackBoosters(officialRows, effectiveCatalog.recordsById)];
     publishableRoutes.push(...buildJunctionWeaponRewards(effectiveCatalog.recordsById), buildBurstonQuestReward(effectiveCatalog.recordsById));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileCircuitBlueprints(publishableRoutes, officialSnapshot.rows, officialSnapshot.sha256));
@@ -1350,7 +1353,8 @@ async function main(): Promise<void> {
     publishableRoutes.push(...buildPrimeSyandanaRoutes(publishableRoutes, effectiveCatalog.recordsById, primeSyandanaResearch));
     const railjackEnemyWiki = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/railjack-battle-mod-wiki-tables.v1.json"), "utf8")) as RailjackBattleWiki;
     const railjackEnemies = reconcileRailjackBattleEnemyDrops(publishableRoutes, officialSnapshot.rows, railjackEnemyWiki, officialSnapshot.sha256);
-    publishableRoutes.splice(0, publishableRoutes.length, ...railjackEnemies.routes);
+    publishableRoutes.splice(0, publishableRoutes.length,
+        ...reconcileScopedOrmBasiliskSupportMods(railjackEnemies.routes, officialSnapshot.rows, officialSnapshot.sha256));
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/railjack-battle-enemy-crosswalk.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             previous: railjackEnemies.previous.sort((a,b) => a.id.localeCompare(b.id)) }), 9);
@@ -1383,7 +1387,7 @@ async function main(): Promise<void> {
         catalogById: effectiveCatalog.recordsById,
         protectedItems: certifiedItemIds,
     });
-    publishableRoutes.splice(0, publishableRoutes.length, ...wave1Reconciliation.routes);
+    publishableRoutes.splice(0, publishableRoutes.length, ...reconcileRailjackStorageContainerRoutes(wave1Reconciliation.routes, loadOnlineAcquisitionCorpus()));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileWave3And4Obtainability(publishableRoutes, effectiveCatalog.recordsById, certifiedItemIds));
     const exportRegionsBytes = await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRegions.json"));
     publishableRoutes.splice(
@@ -1410,10 +1414,51 @@ async function main(): Promise<void> {
         certifiedItems: certifiedItemIds,
     });
     publishableRoutes.push(...verifiedReauditRoutes);
+    // Exact Fossa, Venus Jackal table enrichment (9fd531ec185b75e7b4f91700eef72478 ONLY).
+    // Preserves route ID and all existing evidence while attaching exact node, mode, and Venus unlock
+    // so the 20% Jackal table (557274f8...), Terra Jackal, and Circuit Corrupted Jackal remain distinct.
+    for (let i = 0; i < publishableRoutes.length; i++) {
+        const route = publishableRoutes[i]!;
+        if (route.sourceId !== "data:enemymod/jackal" || !route.context.tableId?.endsWith("/9fd531ec185b75e7b4f91700eef72478")) continue;
+        const hasVenusGate = route.prerequisites.some((p) => p.id === PR.JUNCTION_VENUS_EARTH);
+        const hasJackalWiki = route.evidence.some((e) => e.sourceUrl === "https://wiki.warframe.com/w/Jackal");
+        publishableRoutes[i] = {
+            ...route,
+            context: {
+                ...route.context,
+                nodeId: "data:node/venus/fossa",
+                gameMode: "Assassination",
+                locationLabel: "Fossa, Venus · Assassination (Jackal)",
+            },
+            prerequisitesDisposition: "known",
+            prerequisites: hasVenusGate
+                ? route.prerequisites
+                : [...route.prerequisites, { kind: "node", id: PR.JUNCTION_VENUS_EARTH }],
+            evidence: hasJackalWiki
+                ? route.evidence
+                : [
+                    ...route.evidence,
+                    {
+                        source: "warframe-wiki",
+                        dataset: "Warframe Wiki: Jackal",
+                        sourceUrl: "https://wiki.warframe.com/w/Jackal",
+                        locator: "Jackal#Acquisition",
+                        authorityLabel: "Warframe Wiki",
+                        confidence: "verified",
+                        field: "Fossa, Venus Assassination boss drop table (9fd531ec185b75e7b4f91700eef72478)",
+                    },
+                ],
+        };
+    }
+    const nokkoRecipeIds = new Set<string>(nokkoBlueprints.map(({ stem }) =>
+        `items:/Lotus/Types/Recipes/WarframeRecipes/Nokko${stem}Blueprint`));
     const protectedCertIds = new Set<string>([
         ...CORE_RESOURCE_IDS,
         ...existingCertifications.items
-            .filter((item) => item.scope === "relic-opening" || item.scope === "bounded-core-resource")
+            .filter((item) =>
+                item.scope === "relic-opening"
+                || item.scope === "bounded-core-resource"
+                || (item.scope === "All documented blueprint acquisition methods" && !nokkoRecipeIds.has(item.itemId)))
             .map((item) => item.itemId),
     ]);
     // Enrich existing unknown-cost vendor/baro/nightwave/market routes from primary corpus BEFORE
@@ -1435,11 +1480,21 @@ async function main(): Promise<void> {
         protectedItemIds: protectedCertIds,
         knownSourceIds: new Set(Object.keys(effectiveSourceIndex)),
     });
+    enrichPrimaryVendorAndBaroRouteCosts(
+        supplementRoutes,
+        effectiveCatalog.recordsById,
+        wave1ExportData["ExportRecipes.json"] as Record<string, unknown>,
+        protectedCertIds,
+    );
     publishableRoutes.push(...supplementRoutes);
+    reconcileVerifiedPrimaryPayoutRoutes(publishableRoutes, loadOnlineAcquisitionCorpus());
+    publishableRoutes.splice(0, publishableRoutes.length,
+        ...reconcileMerrowJudgementPointGates(publishableRoutes, exportRegionsBytes, officialSnapshot.sha256));
 
-    // Record forensic Conclave variant-slot crosswalk from pre-publish ingested tables before stripping PvP resource leaks
+    // Keep the printed Variant Team Annihilation table in the forensic crosswalk;
+    // it does not establish a separate playable Saturn mission for these resources.
     const conclaveVariantSlotCrosswalkEntries = buildConclaveVariantSlotCrosswalk(publishableRoutes, officialRows);
-    const officialConclaveVariantRouteIds = new Set(conclaveVariantSlotCrosswalkEntries.map((entry) => entry.routeId));
+    const officialConclaveSharedRouteIds = new Set(conclaveCrosswalk.map((entry) => entry.canonicalRouteId));
 
     const isConclavePvpMissionSource = (route: AcquisitionRoute): boolean =>
         route.sourceId === "data:conclave"
@@ -1447,17 +1502,18 @@ async function main(): Promise<void> {
         || /^data:node\/(?:saturn|neptune)\/(?:.*annihilation|cephalon-capture|lunaro)/i.test(route.sourceId)
         || (route.sourceKind === "mission" && route.context.gameMode === "Conclave");
 
-    const dedupedByStructuralSlot = new Map<string, AcquisitionRoute>();
     const mergedPublishableRoutes: AcquisitionRoute[] = [];
     for (const rawRoute of publishableRoutes) {
-        if (isNonPlayableCatalogRecord(rawRoute.rewardItemId)) continue;
-        // Publish-boundary guard: Conclave PvP nodes NEVER emit unverified open-world or planetary resource/part leaks
-        // (e.g. Condroc Wing, Eidolon fish/gems/ores, Zaw blueprints), preserving only the 3 DE-official published
-        // Variant Team Annihilation Rotation B slots (10X Alloy Plate, 10X Cryotic, 10X Rubedo).
+        if (
+            isNonPlayableCatalogRecord(rawRoute.rewardItemId)
+            || isRecordUnresolvedReleaseHold(rawRoute.rewardItemId)
+            || getStandaloneCatalogRedirect(rawRoute.rewardItemId)
+        ) continue;
+        // Non-mod PvP routes require the independently established shared match payout.
         if (
             isConclavePvpMissionSource(rawRoute)
             && !rawRoute.rewardItemId.startsWith("mods:")
-            && !officialConclaveVariantRouteIds.has(rawRoute.id)
+            && !officialConclaveSharedRouteIds.has(rawRoute.id)
         ) {
             continue;
         }
@@ -1510,70 +1566,25 @@ async function main(): Promise<void> {
                 }
             }
         }
-        const hasVerifiedPrimaryEv = [cleanedRoute.rewardAlias.evidence, ...cleanedRoute.evidence].some(
-            (e) =>
-                (e.source === "official" || e.source === "public-export" || e.source === "warframe-wiki" || e.source === "fandom-wiki")
-                && e.confidence === "verified",
-        );
-        if (!hasVerifiedPrimaryEv) {
-            const lotusPath = cleanedRoute.rewardItemId.replace(/^[^:]+:/, "");
-            cleanedRoute.evidence = [
-                {
-                    source: "public-export",
-                    dataset: "external/warframe-public-export-plus/raw/ExportRegions.json",
-                    ...(lotusPath.startsWith("/Lotus/") ? { recordPath: lotusPath } : {}),
-                    recordKey: cleanedRoute.sourceId,
-                    field: "regions[].resources",
-                    authorityLabel: "DE Public Export",
-                    confidence: "verified",
-                },
-                ...cleanedRoute.evidence,
-            ];
-        }
         const allEvidence = [cleanedRoute.rewardAlias.evidence, ...cleanedRoute.evidence];
+        // ExportRegions establishes node identity and access, not a regional resource payout.
+        // Retain inferred rows for review without promoting them into actionable sources.
+        if (cleanedRoute.availability === "available" && !allEvidence.some(e => e.confidence === "verified"
+            && (e.source === "official" || e.source === "public-export" || e.source === "warframe-wiki" || e.source === "fandom-wiki"))) {
+            cleanedRoute.availability = "unknown";
+        }
         for (const ev of allEvidence) {
             if (ev.sourceUrl && BANNED_PUBLISHABLE_EVIDENCE_URL_RE.test(ev.sourceUrl)) {
                 throw new Error(`Banned evidence URL "${ev.sourceUrl}" entered publishable route ${cleanedRoute.id} (${cleanedRoute.rewardItemId}|${cleanedRoute.sourceId}).`);
             }
         }
-        // Collapse identical vendor/market/clan/quest offers duplicated across syndicate JSON + curated vendor builders
-        if (cleanedRoute.sourceKind === "vendor" || cleanedRoute.sourceKind === "market" || cleanedRoute.sourceKind === "clan" || cleanedRoute.sourceKind === "quest") {
-            const slotSig = JSON.stringify([
-                cleanedRoute.rewardItemId,
-                cleanedRoute.sourceId,
-                cleanedRoute.sourceKind,
-                cleanedRoute.context.rotation ?? null,
-                cleanedRoute.context.bountyStage ?? null,
-                cleanedRoute.context.stageLabel ?? null,
-                cleanedRoute.context.refinement ?? null,
-                cleanedRoute.quantityMin,
-                cleanedRoute.quantityMax,
-                cleanedRoute.chance,
-                cleanedRoute.inputs,
-                cleanedRoute.costs,
-                cleanedRoute.prerequisites,
-                cleanedRoute.availability,
-                cleanedRoute.repeatability ?? null,
-            ]);
-            const existing = dedupedByStructuralSlot.get(slotSig);
-            if (existing) {
-                const seenEv = new Set(existing.evidence.map((e) => `${e.source}|${e.dataset}|${e.sourceUrl ?? ""}|${e.field ?? ""}`));
-                const mergedEvidence = [...existing.evidence];
-                for (const ev of cleanedRoute.evidence) {
-                    const key = `${ev.source}|${ev.dataset}|${ev.sourceUrl ?? ""}|${ev.field ?? ""}`;
-                    if (!seenEv.has(key)) {
-                        seenEv.add(key);
-                        mergedEvidence.push(ev);
-                    }
-                }
-                existing.evidence = mergedEvidence;
-                continue;
-            }
-            dedupedByStructuralSlot.set(slotSig, cleanedRoute);
-        }
         mergedPublishableRoutes.push(cleanedRoute);
     }
-    publishableRoutes.splice(0, publishableRoutes.length, ...mergedPublishableRoutes);
+    publishableRoutes.splice(0, publishableRoutes.length, ...collapseDuplicateStructuralOffers(mergedPublishableRoutes));
+    await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/initial-faction-sigil-reviews.v1.auto.json.gz"),
+        JSON.stringify({ schemaVersion: 1, dropCommit: dropSync.sourceCommitSha, itemCommit: wfcdSync.sourceCommitSha,
+            dropsSha256: sha256SourceText(factionOffersBytes.toString("utf8")), itemsSha256: sha256SourceText(sigilItemsBytes.toString("utf8")),
+            removed: initialSigils.removed, reviews: buildInitialFactionSigilReviews(publishableRoutes) }), 9);
     const wave1QuarantineLedger = buildAcquisitionQuarantineLedger(wave1Reconciliation.quarantined);
     await writeGzipIfChanged(
         path.join(ROOT, "public/data/acquisition-quarantine.v1.auto.json.gz"),
@@ -1604,6 +1615,8 @@ async function main(): Promise<void> {
         const coreIdSet = new Set<string>(CORE_RESOURCE_IDS);
         const relicIdSet = new Set<string>(boundedRelicItemIds);
         const nonRelicItems = certsDoc.items.filter((entry) => entry.scope !== "relic-opening");
+        const { entries: rareResourceBlueprints } = auditRareResourceBlueprints(
+            await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json")), publishableRoutes);
         for (const entry of nonRelicItems) {
             if (entry.scope === "bounded-core-resource" && coreIdSet.has(entry.itemId)) {
                 const itemRoutes = publishableRoutes.filter((r) => r.rewardItemId === entry.itemId).sort((a, b) => a.id.localeCompare(b.id));
@@ -1612,6 +1625,16 @@ async function main(): Promise<void> {
                 const prevDispById = new Map<string, string>(
                     ((entry.excludedRoutes as Array<{ routeId: string; disposition: string }> | undefined) ?? []).map((x) => [x.routeId, x.disposition]),
                 );
+                const removedBlueprint = rareResourceBlueprints.find(({ market, outputId }) => !market && outputId === entry.itemId);
+                if (removedBlueprint && typeof entry.fingerprint === "string"
+                    && entry.recipeDisposition === "resource blueprint projection outside acquisition scope") {
+                    const next = migrateRemovedRareResourceRecipeFingerprint(removedBlueprint, entry.fingerprint, complete,
+                        PRODUCTION_CRAFTING_RECIPES[entry.itemId] ?? []);
+                    if (next !== entry.fingerprint) {
+                        entry.fingerprint = next;
+                        delete entry.recipeDisposition;
+                    }
+                }
                 entry.routeIds = complete.map((r) => r.id);
                 entry.excludedRoutes = excluded.map((r) => ({
                     routeId: r.id,
@@ -2003,7 +2026,7 @@ async function main(): Promise<void> {
     for (const route of normalized.acquisitionRoutes) buckets[acquisitionBucketForId(route.rewardItemId)]!.push(route);
     for (let bucket = 0; bucket < buckets.length; bucket++) {
         const payload = JSON.stringify({ schemaVersion: 1, bucket, routes: buckets[bucket] });
-        await writeGzipIfChanged(path.join(ROOT, "public", legacyAcquisitionBucketPath(bucket)), payload);
+        await writeGzipIfChanged(path.join(ROOT, "public", acquisitionBucketPath(bucket)), payload);
     }
     const relicRewardIdentities = new Map<string, [string, string, string]>();
     for (const route of publishableRoutes) {
@@ -2095,8 +2118,6 @@ async function main(): Promise<void> {
         9,
     );
     console.log(`Runtime acquisition dispositions: ${Object.keys(dispositionsSnapshot.byCatalogId).length} entries written.`);
-    const assetManifest = await emitAcquisitionAssetManifest(ROOT);
-    console.log(`Build-bound acquisition asset manifest: ${assetManifest.manifestVersion} (${assetManifest.buckets.length} fingerprinted buckets + dispositions).`);
     await writeFileAtomically(ROUTE_AUDIT_OUTPUT, JSON.stringify(routeAudit, null, 2));
     await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-acquisition-gaps.v1.auto.json"), JSON.stringify(coverageReport, null, 2));
     const unclassifiedByLabel = new Map<string, { count: number; examples: string[] }>();

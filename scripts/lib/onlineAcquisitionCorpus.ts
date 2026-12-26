@@ -525,14 +525,14 @@ export function parseDeDropTablesHtml(html: string): {
                 }
             }
 
-            const chanceMatch = rarityAndChanceCell.match(/^(?:([A-Za-z ]+?)\s*\(\s*([\d.]+)%\s*\)|([\d.]+)%)$/);
+            const chanceMatch = rarityAndChanceCell.match(/^(?:(.+?)\s*\(\s*(\d+(?:\.\d+)?)%\s*\)|(\d+(?:\.\d+)?)%)$/);
             const rarity = chanceMatch?.[1]?.trim() || null;
             const chanceStr = chanceMatch?.[2] ?? chanceMatch?.[3] ?? null;
-            const chancePercent = chanceStr !== null ? Number(chanceStr) : null;
-            const chanceFraction =
-                chancePercent !== null && Number.isFinite(chancePercent)
-                    ? Number((chancePercent / 100).toFixed(8))
-                    : null;
+            const parsedPercent = chanceStr !== null ? Number(chanceStr) : null;
+            const chancePercent = parsedPercent !== null && Number.isFinite(parsedPercent) && parsedPercent >= 0 && parsedPercent <= 100
+                ? parsedPercent
+                : null;
+            const chanceFraction = chancePercent !== null ? chancePercent / 100 : null;
 
             const rotationOrStage = [currentPool, currentStage].filter(Boolean).join(" / ") || null;
             const locator = [
@@ -1839,6 +1839,16 @@ export class OnlineAcquisitionCorpus {
 
     getDeDropRows(): DeOfficialDropRowObservation[] {
         if (!this.deDropRowsCache) {
+            const rawPath = path.join(this.outDir, "de_official/droptables.raw.html.gz");
+            if (fs.existsSync(rawPath)) {
+                const html = zlib.gunzipSync(fs.readFileSync(rawPath)).toString("utf8");
+                const expectedSha = this.getDeManifest()?.dropTables?.sha256;
+                if (expectedSha && sha256Hex(html) !== expectedSha) {
+                    throw new Error(`DE drop table HTML SHA-256 mismatch at ${rawPath}.`);
+                }
+                this.deDropRowsCache = parseDeDropTablesHtml(html).rows;
+                return this.deDropRowsCache;
+            }
             const p = path.join(this.outDir, "de_official/droptables.parsed.v1.json.gz");
             if (!fs.existsSync(p)) return [];
             const doc = readGzipJsonFile<{ rows: DeOfficialDropRowObservation[] }>(p);

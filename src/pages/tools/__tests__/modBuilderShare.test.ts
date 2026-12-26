@@ -62,6 +62,16 @@ describe("mod builder share codec", () => {
         await expect(decodeSharedBuild(await encodeSharedBuild(minimal))).resolves.toEqual(minimal);
     });
 
+    it("round-trips optional melee stance slot st and accepts null", async () => {
+        const withStance: SharedBuildPayloadV1 = {
+            ...payload,
+            st: ["/Lotus/Weapons/Tenno/Melee/MeleeTrees/CrimsonDervishMeleeTree", 3],
+        };
+        await expect(decodeSharedBuild(await encodeSharedBuild(withStance))).resolves.toEqual(withStance);
+        const withNullStance: SharedBuildPayloadV1 = { ...payload, st: null };
+        await expect(decodeSharedBuild(await encodeSharedBuild(withNullStance))).resolves.toEqual(withNullStance);
+    });
+
     it("rejects malformed, corrupted, and unknown-version codes safely", async () => {
         await expect(decodeSharedBuild("not-a-code")).resolves.toBeNull();
         await expect(decodeSharedBuild("x1.aGVsbG8")).resolves.toBeNull();
@@ -124,6 +134,8 @@ describe("mod builder share codec", () => {
         const longStr = "x".repeat(257);
         const invalidPayloads: unknown[] = [
             { ...payload, ms: [["/Mods/Serration", 21]] },
+            { ...payload, st: ["/Mods/Crimson Dervish", 21] },
+            { ...payload, st: [longStr, 3] },
             { ...payload, ex: ["/Mods/Exilus", 21] },
             { ...payload, ar: ["/Arcane/Merciless", 21] },
             { ...payload, vb: 1e308 },

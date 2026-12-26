@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import pools from "../data/region-resource-pools.v1.json";
 import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import { buildRegionalBossResourceRoutes as buildBossRoutes } from "../lib/regionalBossResourceRoutes";
+import { routeSemanticMatchKey } from "../lib/normalizedAcquisitionRoutes";
 import type { OfficialRow } from "../lib/officialDropTables";
 
 const catalog = Object.fromEntries(Object.values(pools.ids).map(path => ["items:/Lotus/Types/" + path, {}]));
@@ -9,10 +10,11 @@ const row: OfficialRow = { section: "Resource Drops by Source", sourceId: "data:
     label: "Region Resource", trigger: 1, chance: 0.9742 };
 
 function buildRegionalBossResourceRoutes(rows: OfficialRow[], records: Readonly<Record<string, unknown>>) {
-    const direct = [...new Set(rows.map(row => row.sourceId))].map(sourceId => ({
-        ...row, sourceId, label: "Orokin Cell", chance: 0.0258,
-    }));
-    return buildBossRoutes([...rows, ...direct], records);
+    const pairs = [...new Set(rows.map(row => row.sourceId))].flatMap(sourceId => [
+        ...rows.filter(row => row.sourceId === sourceId),
+        { ...row, sourceId, label: "Orokin Cell", chance: 0.0258 },
+    ]);
+    return buildBossRoutes(pairs, records);
 }
 
 describe("documented boss regional resource drops", () => {
@@ -57,12 +59,31 @@ describe("documented boss regional resource drops", () => {
         expect(classifyRouteAvailability({ ...route, evidence: [] })).toBe("unknown");
         expect(classifyRouteAvailability({ ...route, availability: "retired" })).toBe("retired");
     });
-    it("combines mutually exclusive direct and regional cell slots", () => {
-        const result = buildRegionalBossResourceRoutes([{ ...row, sourceId: "data:resourcebyavatar/lephantis" }], catalog);
-        const cells = result.routes.filter(r => r.rewardItemId.endsWith("/OrokinCell"));
-        expect(cells).toHaveLength(1);
-        expect(cells[0]?.chance.kind === "conditional" && cells[0].chance.value).toBeCloseTo(0.0258 + 0.9742 * 0.01);
-        expect(cells[0]?.quantityMin).toBe(1);
+    it.each([
+        ["lt-lech-kril", "data:node/ceres/exta", "5aa868a1fe7f23f2c415ff71", .0201],
+        ["captain-vor", "data:node/ceres/exta", "f2c4fa95e4bdd3937d7eb2c3", .0201],
+        ["general-sargas-ruk", "data:node/saturn/tethys", "aa5b8c7ae64d74389eb54156", .0201],
+        ["lephantis", "data:node/deimos/magnacidium", "90cff5e564c25d257bd3338e", .01],
+    ] as const)("ships separate exact slots for %s at the same encounter", (enemy, nodeId, baseId, regionSlot) => {
+        const sourceId = `data:resourcebyavatar/${enemy}`;
+        const { routes } = buildRegionalBossResourceRoutes([{ ...row, sourceId }], catalog);
+        const cells = routes.filter(r => r.rewardItemId.endsWith("/OrokinCell") && r.context.nodeId === nodeId);
+        const [direct, region] = cells;
+        expect(cells).toHaveLength(2);
+        const id = `route:regional-boss-resource/${baseId}`;
+        expect(direct).toMatchObject({ id, quantityMin: 1, quantityMax: 1, context: { nodeId, variant: "Direct Orokin Cell slot" },
+            chance: { kind: "conditional", value: .0258, trigger: { kind: "known", value: 1 } } });
+        expect(region).toMatchObject({ id: `${id}/regional`, quantityMin: 1, quantityMax: 1,
+            context: { nodeId, variant: "Regional Orokin Cell slot", tableId: direct!.context.tableId },
+            chance: { kind: "conditional", trigger: { kind: "known", value: 1 } } });
+        expect(region?.chance.kind === "conditional" && region.chance.value).toBeCloseTo(.9742 * regionSlot, 12);
+        expect(routeSemanticMatchKey(direct!)).not.toBe(routeSemanticMatchKey(region!));
+    });
+    it("rejects partial or repeated source tables for the two-slot Cell cases", () => {
+        const lephantis = { ...row, sourceId: "data:resourcebyavatar/lephantis" };
+        const direct = { ...lephantis, label: "Orokin Cell", chance: .0258 };
+        expect(() => buildBossRoutes([lephantis, row, direct], catalog)).toThrow("Review the complete boss resource table");
+        expect(() => buildBossRoutes([lephantis, direct, lephantis, direct], catalog)).toThrow("Review the complete boss resource table");
     });
     it("preserves the hardmode gate for Janus Vor", () => {
         const result = buildRegionalBossResourceRoutes([{ ...row, sourceId: "data:resourcebyavatar/janus-captain-vor" }], catalog);

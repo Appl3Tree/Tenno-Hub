@@ -1,18 +1,15 @@
-import { LITH_G12_PAIRS, canonicalLithG12Id } from "../items/lithG12Identity";
-import { getCatalogIdentityIds } from "../catalog/catalogIdentity";
+import { getRecordedOwnedStock } from "../catalog/catalogIdentity";
 import { getHighestOwnedArcaneRankWithFallback } from "../logic/arcaneInventory";
 import type { CatalogId } from "../catalog/loadFullCatalog";
 import { FULL_CATALOG } from "../catalog/loadFullCatalog";
 import type { UserGoalV1 } from "../models/userState";
+import type { Inventory } from "../types";
 
 export type GoalCatalogKind = "item" | "mod" | "arcane";
 
-type InventoryLike = {
-    counts?: Record<string, number>;
-    arcaneRanks?: Record<string, Record<string, number>>;
-    arcaneRankCounts?: Record<string, Record<string, number>>;
-    arcaneUnknownRankCounts?: Record<string, number>;
-} | null | undefined;
+type InventoryLike = (Partial<Pick<Inventory,
+    "counts" | "quantitySources" | "arcaneRanks" | "arcaneRankCounts" | "arcaneUnknownRankCounts"
+>> & { hasInventorySnapshot?: boolean }) | null | undefined;
 
 function safeInt(v: unknown, fallback = 0): number {
     const n = typeof v === "number" ? v : Number(v);
@@ -38,16 +35,10 @@ export function getGoalCatalogKind(goal: Pick<UserGoalV1, "type" | "catalogId">)
 }
 
 export function getOwnedCountForCatalogId(catalogId: CatalogId | string, inventory: InventoryLike): number {
-    const key = String(catalogId);
-    const relicCanonical = canonicalLithG12Id(key) ?? key;
-    const relicPair = LITH_G12_PAIRS.find(pair => pair.primary === relicCanonical);
-    const flatCount = relicPair
-        ? safeInt(inventory?.counts?.[relicPair.primary] ?? 0, 0) + safeInt(inventory?.counts?.[relicPair.alternate] ?? 0, 0)
-        : Math.max(...getCatalogIdentityIds(key).map(id => safeInt(inventory?.counts?.[id] ?? 0, 0)));
-
-    if (getGoalCatalogKindForCatalogId(key) !== "arcane") return flatCount;
-    const rawPath = key.startsWith("mods:") ? key.slice("mods:".length) : key;
-    if (inventory?.counts?.[key] !== undefined) return flatCount;
+    const flatCount = getRecordedOwnedStock(catalogId, inventory) ?? 0;
+    if (getGoalCatalogKindForCatalogId(catalogId) !== "arcane") return flatCount;
+    const rawPath = catalogId.startsWith("mods:") ? catalogId.slice("mods:".length) : catalogId;
+    if (inventory?.counts?.[catalogId] !== undefined) return flatCount;
     const rankCounts = inventory?.arcaneRankCounts?.[rawPath];
     const unknownCount = safeInt(inventory?.arcaneUnknownRankCounts?.[rawPath] ?? 0);
     if (rankCounts || unknownCount) {

@@ -1367,6 +1367,24 @@ async function run() {
       return { overflowX: metrics.overflowX, returnedTo: "#/goals" };
     });
 
+    await recordCheck("goals.adversary_delivery_identity", async () => {
+      await navigateDesktop(page, "Progression", "Goals");
+      await assertPageHealthy(page, /Goals/i);
+      await page.getByRole("button", { name: "Add goal", exact: true }).click();
+      const picker = page.getByRole("dialog", { name: "Add goal from catalog" });
+      const search = picker.getByRole("searchbox", { name: "Search catalog to add a goal" });
+      await search.fill("Kuva Nukor");
+      await picker.getByText("Kuva Nukor", { exact: true }).waitFor({ state: "visible" });
+      if (await picker.getByText("Kuva Nukor Blueprint", { exact: true }).count()) {
+        throw new Error("The Kuva Nukor Foundry delivery alias is exposed as a separate goal.");
+      }
+      await search.fill("Kuva Nukor Blueprint");
+      await picker.getByText("No catalog entries match.", { exact: true }).waitFor({ state: "visible" });
+      await search.press("Escape");
+      await picker.waitFor({ state: "hidden" });
+      return { builtWeaponSelectable: true, deliveryAliasSelectable: false };
+    });
+
     await desktopCtx.close();
 
     await recordCheck("topbar.notification_bell_drawer", async () => {

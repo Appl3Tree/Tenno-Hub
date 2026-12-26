@@ -8,25 +8,26 @@ import { auditDeimosSurfaceResources, buildDeimosSurfaceResourceReviews, buildDe
 
 describe("Deimos surface resources", () => {
     const catalog = Object.fromEntries(DEIMOS_SURFACE_RESOURCES.map(r => [r.id, {}]));
-    it("keeps each breakable and the shared container as distinct sources", () => {
+    it.each([
+        ["Ganglion", "Break a Haptic Frond", "Ganglion?oldid=2805285"],
+        ["Lucent Teroglobe", "Break a Vitrific Outcrop", "Lucent_Teroglobe?oldid=2711767"],
+        ["Pustulite", "Break a Gravid Blastema", "Pustulite?oldid=2711766"],
+    ])("publishes one scoped Cambion Drift pickup for %s", (name, stageLabel, article) => {
         const routes = buildDeimosSurfaceResourceRoutes(catalog);
-        expect(routes).toHaveLength(6);
         auditDeimosSurfaceResources(routes);
-        for (const resource of DEIMOS_SURFACE_RESOURCES) {
-            const matches = routes.filter(r => r.rewardItemId === resource.id);
-            expect(matches.map(r => r.sourceId)).toEqual([resource.source, "data:container/deimos/cambion-drift"]);
-            for (const route of matches) {
-                expect(CURATED_SOURCES.find(s => s.id === route.sourceId)?.prereqIds).toEqual([PR.HUB_NECRALISK]);
-                expect(route).toMatchObject({ quantityMin: null, quantityMax: null, chance: { kind: "unknown", reasonCode: "unresolved" },
-                    prerequisites: [{ kind: "quest", id: PR.HEART_OF_DEIMOS }] });
-                expect(route.evidence.some(e => e.sourceUrl === "https://wiki.warframe.com/w/Cambion_Drift?oldid=2825349")).toBe(true);
-                expect(route.evidence.some(e => e.sourceUrl === "https://warframe.fandom.com/wiki/Cambion_Drift?oldid=2641832")).toBe(true);
-                expect(classifyRouteAvailability(route)).toBe("permanent");
-                expect(classifyRouteAvailability({ ...route, rewardItemId: "items:/Lotus/Unrelated" })).toBe("unknown");
-            }
-        }
-        expect(buildDeimosSurfaceResourceReviews(routes)).toHaveLength(6);
-        expect(() => auditDeimosSurfaceResources(routes.slice(1))).toThrow();
+        const matches = routes.filter(r => r.rewardAlias.value === name);
+        expect(matches).toEqual([expect.objectContaining({ sourceId: "data:container/deimos/cambion-drift", sourceKind: "other",
+            context: { locationLabel: "Cambion Drift, Deimos", stageLabel },
+            quantityMin: null, quantityMax: null, chance: { kind: "unknown", reason: expect.any(String), reasonCode: "not-published" },
+            prerequisites: [{ kind: "quest", id: PR.HEART_OF_DEIMOS }],
+            evidence: expect.arrayContaining([expect.objectContaining({ sourceUrl: `https://wiki.warframe.com/w/${article}`, locator: `${name}#Lead` })]),
+        })]);
+        const [route] = matches;
+        expect(CURATED_SOURCES.find(s => s.id === route!.sourceId)?.prereqIds).toEqual([PR.HEART_OF_DEIMOS]);
+        expect(classifyRouteAvailability(route!)).toBe("permanent");
+        expect(classifyRouteAvailability({ ...route!, rewardItemId: "items:/Lotus/Unrelated" })).toBe("unknown");
+        expect(buildDeimosSurfaceResourceReviews(routes).filter(review => review.itemId === route!.rewardItemId).map(review => review.routeIds)).toEqual([[route!.id]]);
+        expect(() => auditDeimosSurfaceResources(routes.filter(r => r !== route))).toThrow(/Incomplete Deimos surface resources/);
     });
     it("uses generated availability and progression in the shared planner", () => {
         for (const resource of DEIMOS_SURFACE_RESOURCES) {
@@ -38,7 +39,6 @@ describe("Deimos surface resources", () => {
             const unlocked = plan({ [PR.HUB_NECRALISK]: true, [PR.HEART_OF_DEIMOS]: true });
             expect(unlocked.action).toBe("acquire");
             expect(unlocked.sources).toEqual(expect.arrayContaining([
-                expect.objectContaining({ sourceId: resource.source, state: "available", availability: "permanent" }),
                 expect.objectContaining({ sourceId: "data:container/deimos/cambion-drift", state: "available", availability: "permanent" }),
             ]));
         }

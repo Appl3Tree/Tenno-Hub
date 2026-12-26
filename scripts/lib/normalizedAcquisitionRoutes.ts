@@ -381,12 +381,12 @@ export function reconcileSemanticRouteDuplicates(routes: AcquisitionRoute[]): Ro
             prerequisitesDisposition,
             prerequisites,
             availability,
-            evidence: [...evidence.values()].sort((a, b) =>
-                a.dataset.localeCompare(b.dataset)
-                || (a.recordKey ?? a.recordPath ?? "").localeCompare(b.recordKey ?? b.recordPath ?? "")
-                || (a.field ?? "").localeCompare(b.field ?? "")),
-        });
-    }
+        evidence: [...evidence.values()].sort((a, b) =>
+            a.dataset.localeCompare(b.dataset)
+            || (a.recordKey ?? a.recordPath ?? "").localeCompare(b.recordKey ?? b.recordPath ?? "")
+            || (a.field ?? "").localeCompare(b.field ?? "")),
+    });
+}
 
     result.sort((a, b) => a.id.localeCompare(b.id));
     return {
@@ -403,12 +403,76 @@ export function reconcileSemanticRouteDuplicates(routes: AcquisitionRoute[]): Ro
     };
 }
 
+/** Collapse identical vendor/market/clan/quest offers without merging distinct site-scoped payouts. */
+export function collapseDuplicateStructuralOffers(routes: readonly AcquisitionRoute[]): AcquisitionRoute[] {
+    const dedupedByStructuralSlot = new Map<string, AcquisitionRoute>();
+    const out: AcquisitionRoute[] = [];
+    for (const route of routes) {
+        if (route.sourceKind === "vendor" || route.sourceKind === "market" || route.sourceKind === "clan" || route.sourceKind === "quest") {
+            const slotSig = JSON.stringify([
+                route.rewardItemId,
+                route.sourceId,
+                route.sourceKind,
+                route.context.rotation ?? null,
+                route.context.bountyStage ?? null,
+                route.context.bountyTier ?? null,
+                route.context.stageLabel ?? null,
+                route.context.tableId ?? null,
+                route.context.availabilityWindow ?? null,
+                route.context.refinement ?? null,
+                route.quantityMin,
+                route.quantityMax,
+                route.chance,
+                route.inputs,
+                route.costs,
+                route.prerequisites,
+                route.availability,
+                route.repeatability ?? null,
+            ]);
+            const existing = dedupedByStructuralSlot.get(slotSig);
+            if (existing) {
+                const seenEv = new Set(existing.evidence.map((e) => `${e.source}|${e.dataset}|${e.sourceUrl ?? ""}|${e.field ?? ""}`));
+                const mergedEvidence = [...existing.evidence];
+                for (const ev of route.evidence) {
+                    const key = `${ev.source}|${ev.dataset}|${ev.sourceUrl ?? ""}|${ev.field ?? ""}`;
+                    if (!seenEv.has(key)) {
+                        seenEv.add(key);
+                        mergedEvidence.push(ev);
+                    }
+                }
+                existing.evidence = mergedEvidence;
+                continue;
+            }
+            const copy = { ...route };
+            dedupedByStructuralSlot.set(slotSig, copy);
+            out.push(copy);
+            continue;
+        }
+        out.push(route);
+    }
+    return out;
+}
+
+/**
+ * DE's ExportRecipes.json erroneously sets SagekPrimeStockBlueprint.resultType
+ * to SagekPrimeBarrel, causing public-export-result name derivation to label
+ * SagekPrimeStockBlueprint as "Sagek Prime Barrel Blueprint". Exclude only that
+ * false derived alias so the printed label resolves uniquely to
+ * SagekPrimeBarrelBlueprint without touching Stock's legitimate routes or
+ * general same-name component/mod families.
+ */
+export function isFalseDerivedCatalogAlias(catalogId: string, alias: string): boolean {
+    return catalogId === "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeStockBlueprint"
+        && normalizeAlias(alias) === "sagek prime barrel blueprint";
+}
+
 export function buildExactCatalogAliasIndex(
     candidates: CatalogAliasCandidate[],
 ): Map<string, CatalogAliasCandidate[]> {
     const byAlias = new Map<string, Map<string, CatalogAliasCandidate>>();
     for (const candidate of candidates) {
         if (!candidate.alias.trim() || !candidate.catalogId || !candidate.lotusPath) continue;
+        if (isFalseDerivedCatalogAlias(candidate.catalogId, candidate.alias)) continue;
         const aliasKey = normalizeAlias(candidate.alias);
         const byCatalogId = byAlias.get(aliasKey) ?? new Map<string, CatalogAliasCandidate>();
         const previous = byCatalogId.get(candidate.catalogId);
@@ -1604,6 +1668,7 @@ export function buildMaintainerSourceRoutes(
         "data:blueprint/unclassified",
         "data:market/",
         "data:system/set-bonus-record",
+        "data:unobtainable/dev-only",
         "data:variants/",
     ];
 

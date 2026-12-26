@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { AcquisitionRouteSchema, type AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 
-/** Documented activities and processing yields, with exact inventory identities. */
+/** Documented Quill activities and Duroid catches, with exact inventory identities. */
 export function buildZarimanAndDeimosResourceRoutes(catalog: Readonly<Record<string, unknown>>): AcquisitionRoute[] {
     const routes: AcquisitionRoute[] = [];
     const add = (key: string, route: Omit<AcquisitionRoute, "id">) => {
@@ -24,28 +24,15 @@ export function buildZarimanAndDeimosResourceRoutes(catalog: Readonly<Record<str
         chance: { kind: "known", value: 1, semantics: "guaranteed" }, inputDisposition: "none", inputs: [],
         costsDisposition: "none", costs: [], prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [evidence] });
 
-    const fishEvidence = make("warframe-wiki", "Warframe Wiki: Fishing", "https://wiki.warframe.com/w/Fishing", "Cambion Drift fish locations and processing yields");
+    const fishEvidence = make("warframe-wiki", "Warframe Wiki: Fishing", "https://wiki.warframe.com/w/Fishing?oldid=2822651#Fishing_Locations_and_Biomes", "Duroid catch locations");
     const prefix = "items:/Lotus/Types/Items/Fish/Deimos/";
-    const products = [
-        { id: "FishParts/DeimosGenericSharedFishPartItem", name: "Benign Infested Tumor" },
-        { id: "FishParts/DeimosOrokinFishAPartItem", name: "Biotic Filter" },
-        { id: "FishParts/DeimosInfestedFishCPartItem", name: "Tubercular Gill System" },
-    ];
-    for (const [index, suffix] of ["", "Medium", "Large"].entries()) {
+    for (const suffix of ["", "Medium", "Large"]) {
         const fishId = `${prefix}OrokinRareAFishItem${suffix}`;
         add(fishId, { rewardItemId: fishId, rewardAlias: fishEvidence.alias("Duroid"), sourceId: "data:fishing/deimos/caves",
             sourceKind: "other", context: { stageLabel: "Duroid in cave hotspots during Fass or Vome", variant: suffix || "Basic" },
             quantityMin: 1, quantityMax: 1, chance: { kind: "unknown", reason: "Fish spawn and catch rates vary." },
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [], prerequisitesDisposition: "known", prerequisites: [],
             availability: "available", evidence: [fishEvidence.evidence] });
-        for (const [productIndex, product] of products.entries()) {
-            const quantity = productIndex === 1 ? 2 : [2, 4, 6][index]!;
-            add(`${fishId}/${product.id}`, { rewardItemId: prefix + product.id, rewardAlias: fishEvidence.alias(product.name),
-                sourceId: "data:fishing/deimos/processing", sourceKind: "other", context: { stageLabel: "Process Duroid with Daughter", variant: suffix || "Basic" },
-                quantityMin: quantity, quantityMax: quantity, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-                inputDisposition: "known", inputs: [{ itemId: fishId, count: 1 }], costsDisposition: "none", costs: [],
-                prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [fishEvidence.evidence] });
-        }
     }
     return routes;
 }

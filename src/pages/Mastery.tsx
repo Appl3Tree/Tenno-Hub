@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { WorkspaceAction, WorkspaceHero, WorkspacePanel, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { InfoHint } from "../ui/components/InfoHint";
-import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
+import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
 import { isOverLevelWeaponPath } from "./inventory/inventoryClassification";
 import { computeMasteryPlannerSummary, type MasteryPlannerCategory } from "../domain/logic/masteryPlanner";
@@ -186,7 +186,7 @@ export default function Mastery() {
                                                     type="button"
                                                     className="min-h-11 w-full text-left font-medium text-[color:var(--wf-text-strong)] hover:text-[color:var(--wf-accent-primary)]"
                                                     onClick={() => {
-                                                        window.location.hash = buildSearchDetailHash({ kind: "item", id: item.catalogId });
+                                                        openSearchDetailFromWorkspace({ kind: "item", id: item.catalogId });
                                                     }}
                                                 >
                                                     {item.name}

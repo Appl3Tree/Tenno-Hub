@@ -62,4 +62,5 @@ for (const [id, entry] of Object.entries(wikiStanding)) {
     boundaries[id] = { source: entry.source, titles };
 }
 writeFileSync("src/data/_generated/syndicate-export-evidence.auto.json", JSON.stringify({ boundaries, gates }, null, 2) + "\n");
+writeFileSync("src/data/_generated/syndicate-standing-boundaries.auto.json", JSON.stringify(boundaries, null, 2) + "\n");
 console.log(`Export evidence: ${Object.keys(boundaries).length} syndicates, ${Object.keys(gates).length} exact offering gates.`);

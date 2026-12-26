@@ -18,7 +18,7 @@ import {
 } from "../../lib/warframeMarket";
 import { getGoalCatalogKindForCatalogId } from "../../domain/goals/catalogGoals";
 import { SY } from "../../domain/ids/syndicateIds";
-import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
+import { openSearchDetailFromWorkspace } from "../../domain/search/searchDetailNavigation";
 import { getOfferingOwnership, type OfferingOwnership } from "../../domain/syndicates/offeringOwnership";
 import { getOfferingRankGate, type OfferingRankGate } from "../../domain/syndicates/offeringRankGate";
 import { offeringKey as buildVendorOfferingKey } from "../../domain/syndicates/ownedOfferings";
@@ -1461,7 +1461,7 @@ function SyndicateDetailsDialog(props: SyndicateDetailsModalProps) {
                                                             onInspectDossier={
                                                                 catalogId && goalKind
                                                                     ? () => {
-                                                                          window.location.hash = buildSearchDetailHash({
+                                                                          openSearchDetailFromWorkspace({
                                                                               kind: goalKind,
                                                                               id: catalogId,
                                                                           });

@@ -1,10 +1,25 @@
-import { getCanonicalCatalogId } from "../catalog/catalogIdentity";
 import { QUEST_BLUEPRINT_REWARDS } from "../items/questWarframeBlueprintRewards";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
+import { PREREQ_REGISTRY } from "../../catalog/prereqs/prereqRegistry";
+import { FACTION_SIGIL_RANKS } from "../catalog/syndicates/factionAugmentRanks";
+import type { SyndicateState } from "../types";
 import type { SourceId } from "../ids/sourceIds";
 import type { FarmingRouteAccess } from "../items/routeAvailabilityClassification";
+import {
+    describeItemBalanceGate,
+    formatItemBalanceGateId,
+    JUDGEMENT_POINTS_ITEM_ID,
+    parseItemBalanceGateId,
+    resolveItemBalanceGate,
+} from "./itemBalanceGate";
 
-export const JUDGEMENT_POINTS_ITEM_ID = "items:/Lotus/Types/Items/MiscItems/KelaArenaToken";
+export {
+    describeItemBalanceGate,
+    formatItemBalanceGateId,
+    JUDGEMENT_POINTS_ITEM_ID,
+    parseItemBalanceGateId,
+    resolveItemBalanceGate,
+};
 
 export type FarmingInventoryAccessOptions = {
     inventoryCounts?: Readonly<Record<string, number>>;
@@ -12,37 +27,31 @@ export type FarmingInventoryAccessOptions = {
     hasInventorySnapshot?: boolean;
 };
 
-export function formatItemBalanceGateId(itemId: string, minimum: number): string {
-    const canonicalItemId = itemId === "currency:judgement-points" ? JUDGEMENT_POINTS_ITEM_ID : getCanonicalCatalogId(itemId);
-    return `item-balance:${canonicalItemId}:${minimum}`;
-}
+type FarmingRouteAccessOptions = FarmingInventoryAccessOptions & {
+    syndicates?: Readonly<Record<string, Pick<SyndicateState, "rank">>>;
+};
 
-export function parseItemBalanceGateId(gateId: string): { itemId: string; minimum: number } | null {
-    const match = gateId.match(/^item-balance:(.+):(\d+(?:\.\d+)?)$/);
-    if (!match) return null;
-    const minimum = Number(match[2]);
-    if (!Number.isFinite(minimum) || minimum < 0) return null;
-    return { itemId: match[1]!, minimum };
+const rankPrerequisiteByThreshold = new Map<string, string>();
+for (const { syndicateId, rank, rankId } of FACTION_SIGIL_RANKS) {
+    rankPrerequisiteByThreshold.set(`${syndicateId}:${rank}`, rankId);
 }
-
-export function describeItemBalanceGate(minimum: number, balance: number): string {
-    return `Requires at least ${minimum} held (you have ${balance}; not consumed)`;
-}
-
-export function resolveItemBalanceGate(
-    gate: { kind: string; id: string; minimum?: number | null },
-): { itemId: string; minimum: number } | null {
-    if (gate.kind === "item-balance" && gate.minimum != null && Number.isFinite(gate.minimum) && gate.minimum >= 0) {
-        const itemId = gate.id === "currency:judgement-points" ? JUDGEMENT_POINTS_ITEM_ID : getCanonicalCatalogId(gate.id);
-        return { itemId, minimum: gate.minimum };
+for (const { id, validatedBySyndicate } of PREREQ_REGISTRY) {
+    if (validatedBySyndicate) {
+        rankPrerequisiteByThreshold.set(`${validatedBySyndicate.syndicateId}:${validatedBySyndicate.rank}`, id);
     }
-    if (gate.kind === "other" && gate.id === "currency:judgement-points" && gate.minimum != null && Number.isFinite(gate.minimum) && gate.minimum > 0) {
-        return { itemId: JUDGEMENT_POINTS_ITEM_ID, minimum: gate.minimum };
-    }
-    return null;
+}
+
+function syndicateRankPrerequisiteId(gate: FarmingRouteAccess["prerequisites"][number]): string | undefined {
+    return gate.kind === "syndicate-rank" && gate.minimum != null
+        ? rankPrerequisiteByThreshold.get(`${gate.id}:${gate.minimum}`)
+        : undefined;
 }
 
 export function isTrackedFarmingGate(gate: FarmingRouteAccess["prerequisites"][number], tracked: ReadonlySet<string>): boolean {
+    if (gate.kind === "syndicate-rank" && gate.minimum != null) {
+        const id = syndicateRankPrerequisiteId(gate);
+        return id !== undefined && tracked.has(id);
+    }
     if (gate.kind === "item-balance") {
         return gate.minimum != null && Number.isFinite(gate.minimum) && gate.minimum >= 0;
     }
@@ -83,21 +92,23 @@ export function evaluateSourcePrerequisiteAccess(
 }
 
 function normalizeInventoryAccessArgs(
-    inventoryCountsOrOptions?: Readonly<Record<string, number>> | FarmingInventoryAccessOptions,
+    inventoryCountsOrOptions?: Readonly<Record<string, number>> | FarmingRouteAccessOptions,
     inventoryRecordedOrSnapshot?: ReadonlySet<string> | boolean,
     hasInventorySnapshotParam?: boolean,
-): FarmingInventoryAccessOptions {
+): FarmingRouteAccessOptions {
     if (
         inventoryCountsOrOptions
         && ("inventoryCounts" in inventoryCountsOrOptions
             || "inventoryRecorded" in inventoryCountsOrOptions
-            || "hasInventorySnapshot" in inventoryCountsOrOptions)
+            || "hasInventorySnapshot" in inventoryCountsOrOptions
+            || "syndicates" in inventoryCountsOrOptions)
     ) {
-        const opts = inventoryCountsOrOptions as FarmingInventoryAccessOptions;
+        const opts = inventoryCountsOrOptions as FarmingRouteAccessOptions;
         return {
             inventoryCounts: opts.inventoryCounts,
             inventoryRecorded: opts.inventoryRecorded,
             hasInventorySnapshot: Boolean(opts.hasInventorySnapshot),
+            syndicates: opts.syndicates,
         };
     }
     const inventoryCounts = inventoryCountsOrOptions as Readonly<Record<string, number>> | undefined;
@@ -111,7 +122,7 @@ function normalizeInventoryAccessArgs(
 function evaluateSingleSupportedGate(
     gate: FarmingRouteAccess["prerequisites"][number],
     completed: Record<string, boolean>,
-    inventory: FarmingInventoryAccessOptions,
+    inventory: FarmingRouteAccessOptions,
 ): { status: "satisfied" | "missing" | "unconfirmed"; gateId: string; explanation?: string } {
     const balanceGate = resolveItemBalanceGate(gate);
     if (balanceGate !== null) {
@@ -146,10 +157,13 @@ function evaluateSingleSupportedGate(
             explanation: describeItemBalanceGate(minimum, balance),
         };
     }
-    const flag = completed[gate.id];
-    if (flag === true) return { status: "satisfied", gateId: gate.id };
-    if (flag === false) return { status: "missing", gateId: gate.id };
-    return { status: "unconfirmed", gateId: gate.id };
+    const gateId = syndicateRankPrerequisiteId(gate) ?? gate.id;
+    const minimum = gate.minimum;
+    const rank = gate.kind === "syndicate-rank" && minimum != null ? inventory.syndicates?.[gate.id]?.rank : undefined;
+    const flag = rank !== undefined && minimum != null ? rank >= minimum : completed[gateId];
+    if (flag === true) return { status: "satisfied", gateId };
+    if (flag === false) return { status: "missing", gateId };
+    return { status: "unconfirmed", gateId };
 }
 
 function commonMissingGates(missingSets: readonly string[][]): string[] {
@@ -218,7 +232,7 @@ export function evaluateFarmingRouteAccess(
     rows: FarmingRouteAccess[],
     completed: Record<string, boolean>,
     tracked: ReadonlySet<string>,
-    inventoryCountsOrOptions?: Readonly<Record<string, number>> | FarmingInventoryAccessOptions,
+    inventoryCountsOrOptions?: Readonly<Record<string, number>> | FarmingRouteAccessOptions,
     inventoryRecordedOrSnapshot?: ReadonlySet<string> | boolean,
     hasInventorySnapshotParam?: boolean,
 ): {

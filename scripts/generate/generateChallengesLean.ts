@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isRecordUnresolvedReleaseHold } from "../../src/domain/catalog/unreleasedCatalogRecords";
 
 type Challenge = {
     uniqueName?: unknown;
@@ -33,7 +34,7 @@ function compactChallenge(entry: Challenge, dict: Record<string, unknown>): Reco
         icon: typeof entry.icon === "string" ? entry.icon : undefined,
     };
     if (typeof entry.requiredCount === "number") result.requiredCount = entry.requiredCount;
-    if (entry.hidden === true) result.hidden = true;
+    if (entry.hidden === true || isRecordUnresolvedReleaseHold(uniqueName)) result.hidden = true;
     return result;
 }
 

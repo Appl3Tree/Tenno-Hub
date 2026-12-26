@@ -5,17 +5,17 @@ import legacyUpgrades from "../../../data/_generated/legacy-upgrades.auto.json";
 import { FULL_CATALOG } from "../loadFullCatalog";
 
 describe("Public Export Plus catalog integration", () => {
-    it("loads every generated item identity into the inventory catalog", () => {
-        const entries = Object.entries(publicItems);
-        expect(entries.length).toBeGreaterThan(0);
-        for (const [path] of entries) {
-            expect(FULL_CATALOG.recordsById[`items:${path}`]).toMatchObject({
-                source: "items",
-                path,
-                isDisplayable: true,
-            });
-            expect(FULL_CATALOG.inventoryItemIds).toContain(`items:${path}`);
+    it("keeps every generated item identity but excludes the immediately applied Bolt Release from Inventory", () => {
+        const boltReleaseId = "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem";
+        const inventoryIds = new Set(FULL_CATALOG.inventoryItemIds);
+        const paths = Object.keys(publicItems);
+        expect(paths.length).toBeGreaterThan(0);
+        for (const path of paths) {
+            const id = `items:${path}` as const;
+            expect(FULL_CATALOG.recordsById[id], id).toMatchObject({ source: "items", path, isDisplayable: true });
+            expect(inventoryIds.has(id), id).toBe(id !== boltReleaseId);
         }
+        expect(FULL_CATALOG.recordsById[boltReleaseId]).toMatchObject({ displayName: "Grustrag Bolt Release", isInventoryItem: false });
     });
 
     it("loads Zanuka companion identities needed by the AlecaFrame MoaPets section", () => {

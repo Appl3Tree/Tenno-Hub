@@ -24,6 +24,7 @@ export type ReleaseStatus = z.infer<typeof ReleaseStatusSchema>;
 
 export const EVIDENCE_ROLES = [
     "supports_acquisition",
+    "supports_table_trigger",
     "supports_release",
     "supports_identity_only",
     "descriptive_stats_only",
@@ -103,6 +104,7 @@ export const CLAIM_AVAILABILITIES = [
     "rotating_inactive",
     "vaulted_usable_relic",
     "retired",
+    "unknown",
     "unreleased",
 ] as const;
 
@@ -175,6 +177,30 @@ export const ClaimEffectiveDatesSchema = z.object({
 
 export type ClaimEffectiveDates = z.infer<typeof ClaimEffectiveDatesSchema>;
 
+const ChanceSemanticsSchema = z.enum(["independent-roll", "table-slot", "guaranteed"]);
+
+const ConditionalClaimTriggerSchema = z.discriminatedUnion("kind", [
+    z.object({
+        kind: z.literal("known"),
+        value: z.number().min(0).max(1),
+        semantics: ChanceSemanticsSchema,
+    }).strict(),
+    z.object({
+        kind: z.literal("unknown"),
+        reason: z.string().min(1),
+    }).strict(),
+]);
+
+const ConditionalClaimChanceSchema = z.object({
+    slotChance: z.number().min(0).max(1),
+    slotSemantics: z.enum(["independent-roll", "table-slot"]),
+    condition: z.string().min(1),
+    trigger: ConditionalClaimTriggerSchema,
+    effectiveChance: z.number().min(0).max(1).nullable(),
+}).strict();
+
+export type ConditionalClaimChance = z.infer<typeof ConditionalClaimChanceSchema>;
+
 export const ScopedAcquisitionClaimSchema = z.object({
     claimId: z.string().min(1),
     canonicalId: z.string().min(1),
@@ -188,6 +214,8 @@ export const ScopedAcquisitionClaimSchema = z.object({
     costs: z.array(ClaimCostSchema),
     chance: z.number().min(0).max(1).nullable().optional(),
     chanceBasis: ChanceBasisSchema.nullable().optional(),
+    chanceSemantics: ChanceSemanticsSchema.optional(),
+    conditionalChance: ConditionalClaimChanceSchema.optional(),
     quantityMin: z.number().int().positive().nullable().optional(),
     quantityMax: z.number().int().positive().nullable().optional(),
     payoutSlot: z.string().min(1).nullable().optional(),

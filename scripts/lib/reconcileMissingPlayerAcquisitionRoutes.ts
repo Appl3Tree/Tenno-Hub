@@ -1,10 +1,14 @@
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { loadOnlineAcquisitionCorpus } from "./onlineAcquisitionCorpus";
+import { readKavatScanPayout, readLaikaGrant, readResourceAndOperationPayouts } from "../buildIndependentSourcesToItemsInventory";
+import { sourcePrerequisiteGate } from "./inheritFarmingSourcePrerequisites";
 
 const BARO = "data:baro/void-trader";
 const ANNIVERSARY = "data:events/anniversary";
 const CURRENCY_KULLERVO = "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriKullervoDropItem";
-const CURRENCY_MOONFLESH = "items:/Lotus/Types/Gameplay/Events/RoadToTauEvent/RoadToTauEventResource";
 
 function wikiPage(slug: string, field: string, label?: string): SourceEvidence {
     const cleanSlug = slug.replace(/^\/+|\/+$/g, "");
@@ -95,11 +99,11 @@ export function reconcileMissingPlayerAcquisitionRoutes(
         details: Partial<AcquisitionRoute> = {},
     ) => {
         const route = makeRoute(catalog, rewardItemId, sourceId, alias, sourceKind, evidence, details);
-        if (route
-            && !routes.some((candidate) => candidate.rewardItemId === rewardItemId && candidate.sourceId === sourceId)
-            && !additions.some((candidate) => candidate.rewardItemId === rewardItemId && candidate.sourceId === sourceId)) {
-            additions.push(route);
-        }
+        if (!route) return;
+        const samePayout = (candidate: AcquisitionRoute) => candidate.rewardItemId === rewardItemId && candidate.sourceId === sourceId
+            && (!details.id || candidate.id === details.id || !candidate.id.startsWith("route:missing-player/")
+                && candidate.context.stageLabel === route.context.stageLabel && candidate.context.variant === route.context.variant);
+        if (!routes.some(samePayout) && !additions.some(samePayout)) additions.push(route);
     };
     const byName = (name: string) => namedCatalogId(catalog, name);
 
@@ -214,73 +218,8 @@ export function reconcileMissingPlayerAcquisitionRoutes(
         });
     }
 
-    // 6. Pathos Clamp — guaranteed Orowyrm defeat reward (10 Normal / 15 Steel Path)
-    const pathosClamp = byName("Pathos Clamp");
-    if (pathosClamp) {
-        add(pathosClamp, "data:openworld/duviri", "Pathos Clamp", "enemy", [
-            wikiPage("Pathos_Clamp", "Orowyrm defeat reward (10 Normal / 15 Steel Path)"),
-            wikiPage("Orowyrm", "Pathos Clamp chest reward on defeat"),
-        ], {
-            context: { locationLabel: "Duviri", stageLabel: "Defeat the Orowyrm (10 Normal / 15 Steel Path)" },
-            quantityMin: 10,
-            quantityMax: 15,
-            chance: guaranteedChance(),
-            prerequisites: [{ kind: "quest", id: "quest_the_duviri_paradox" }],
-            prerequisitesDisposition: "known",
-        });
-    }
-
-    // 7. Flawless Sentient Core — Eidolon capture drop (1 Teralyst / 2 Gantulyst / 4 Hydrolyst; not on kill)
-    const flawlessCore = byName("Flawless Sentient Core");
-    if (flawlessCore) {
-        add(flawlessCore, "data:eidolon/tridolon", "Flawless Sentient Core", "enemy", [
-            wikiPage("Flawless_Sentient_Core", "Eidolon capture drop quantity (1 Teralyst / 2 Gantulyst / 4 Hydrolyst)"),
-        ], {
-            context: { locationLabel: "Plains of Eidolon", stageLabel: "Capture an Eidolon (1 Teralyst / 2 Gantulyst / 4 Hydrolyst)" },
-            quantityMin: 1,
-            quantityMax: 4,
-            chance: unknownChance("Guaranteed on Eidolon capture (1/2/4 by tier), not on kill; combined Tridolon source does not separate capture vs kill."),
-        });
-    }
-
-    // 8. Live resources with variable or unpublished drop-table quantities/probabilities
+    // Hex Treasures do not publish per-pickup probability.
     const variableResources: Array<[string, string, string, string, AcquisitionRoute["sourceKind"], string, string]> = [
-        [
-            "Vestigial Motes",
-            "data:node/uranus/brutus",
-            "Brutus, Uranus",
-            "Ascension mission reward (varies by difficulty and Sister bonus)",
-            "mission",
-            "Vestigial_Motes",
-            "Ascension reward quantity varies by Normal vs Steel Path and optional Sister of Parvos bonus; not published as a single drop-table row.",
-        ],
-        [
-            "Beating Heartstrings",
-            "data:node/hollvania/solstice-square",
-            "Solstice Square, Höllvania",
-            "Stage Defense rotation reward (varies by Normal vs Steel Path)",
-            "mission",
-            "Beating_Heartstrings",
-            "Stage Defense rotation reward quantity varies by Normal vs Steel Path difficulty.",
-        ],
-        [
-            "Cryptographic Alu",
-            "data:events/razorback-armada",
-            "Corpus Archwing missions",
-            "Enemy drop during Razorback Armada",
-            "event",
-            "Cryptographic_ALU",
-            "Corpus Archwing enemy drop chance during Razorback Armada is not published in the official drop tables.",
-        ],
-        [
-            "Entropic Kuva",
-            "data:openworld/zariman",
-            "Zariman Ten Zero",
-            "Entropic Eximus drop in Zariman missions",
-            "enemy",
-            "Entropic_Kuva",
-            "Enemy drop probability and quantity are not published in the official drop tables.",
-        ],
         [
             "35mm Film",
             "data:1999/resources",
@@ -313,23 +252,36 @@ export function reconcileMissingPlayerAcquisitionRoutes(
         });
     }
 
-    // 9. Retired event-only currencies
-    const retiredEventCurrencies: Array<[string, string, string]> = [
-        ["Marks Of Valiance", "Operation: Blood of Perita (concluded)", "Marks_of_Valiance"],
-        ["Volatile Motes", "Operation: Belly of the Beast (concluded)", "Volatile_Motes"],
-        ["Dominus Aureus", "Operation: Eight Claw / Isleweaver (concluded)", "Dominus_Aureus"],
-    ];
-    for (const [name, stageLabel, slug] of retiredEventCurrencies) {
-        const id = byName(name);
-        if (!id) continue;
-        add(id, "data:unobtainable/legacy", name, "other", [
-            wikiPage(slug, stageLabel),
-        ], {
-            context: { stageLabel },
-            availability: "retired",
-            quantityMin: null,
-            quantityMax: null,
-            chance: unknownChance("Retired event-only currency; no current acquisition probability applies."),
+    const corpusDir = fileURLToPath(new URL("../../.cache/online-acquisition-corpus/", import.meta.url));
+    const kavatPath = "/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature";
+    const laikaId = "items:/Lotus/Powersuits/Brysko/Hound/BryskoHoundSuit";
+    const corpus = existsSync(`${corpusDir}/corpus-manifest.v1.json`) ? loadOnlineAcquisitionCorpus(corpusDir) : null;
+    const scopedPayouts = readResourceAndOperationPayouts(corpus);
+    const replaced = new Set<string>();
+    const scopedIds = new Set<string>();
+    for (const payout of scopedPayouts) {
+        const { path, sourceId, rawReward, sourceKind, sourceLocation, stage, difficulty, primarySources } = payout;
+        const id = `items:${path}`;
+        if (!catalog[id]) continue;
+        const scopedId = `route:missing-player/${routeId(id, `${sourceId}|${stage}|${difficulty ?? ""}`)}`;
+        replaced.add(id);
+        scopedIds.add(scopedId);
+        add(id, sourceId, rawReward, sourceKind, primarySources.map(proof => ({
+            ...wikiPage(proof.locator.split("#", 1)[0]!, proof.excerpt!), sourceUrl: proof.url,
+            sourceRevision: `revid:${proof.revision}`, recordKey: proof.sha256, locator: proof.locator, retrievedAt: proof.retrievedAtUtc,
+        })), {
+            id: scopedId,
+            context: { stageLabel: stage, locationLabel: sourceLocation, difficulty, variant: difficulty, isEvent: sourceKind === "mission" ? false : payout.isEvent,
+                ...(sourceKind === "mission" ? { nodeId: sourceId } : {}), ...(sourceKind === "vendor" ? { vendorId: sourceId } : {}) },
+            availability: payout.availability === "retired" ? "retired"
+                : payout.availability === "unknown" ? "unknown" : sourceId === "data:events/belly-of-the-beast" ? "temporarily-unavailable" : "available",
+            quantityMin: payout.quantity ?? null, quantityMax: payout.quantityMax ?? payout.quantity ?? null,
+            chance: payout.chance === null ? unknownChance("The source does not publish the pickup probability.", "not-published")
+                : payout.chanceSemantics === "independent_roll" ? { kind: "known", value: payout.chance, semantics: "independent-roll" } : guaranteedChance(),
+            costs: (payout.costs ?? []).map(cost => ({ currencyId: cost.currencyOrItemId!, amount: cost.amount })),
+            costsDisposition: payout.costs?.length ? "known" : "none",
+            prerequisites: (payout.prerequisiteIds ?? []).map(sourcePrerequisiteGate),
+            prerequisitesDisposition: payout.prerequisiteIds?.length ? "known" : "none",
         });
     }
 
@@ -354,83 +306,31 @@ export function reconcileMissingPlayerAcquisitionRoutes(
         });
     }
 
-    // 11. Kavat Genetic Code — Feral Kavat scan on Deimos (non-guaranteed scan chance; unpublished in official DE drop tables)
-    add("items:/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature", "data:activity/deimos/conservation", "Kavat Genetic Code", "other", [
-        wikiPage("Kavat_Genetic_Code", "Scanning Feral Kavats on Deimos (non-guaranteed scan drop)"),
-    ], {
-        context: { locationLabel: "Deimos", stageLabel: "Scan Feral Kavats" },
-        quantityMin: 1,
-        quantityMax: 1,
-        chance: unknownChance("Feral Kavat scan drop chance is not guaranteed and is not published in the official DE drop tables."),
-    });
-
-    // 12. War Prime — Hunhow vendor blueprint purchase
-    const warPrime = byName("War Prime");
-    if (warPrime) {
-        add(warPrime, "data:vendor/uranus-proxima/hunhow", "War Prime", "vendor", [
-            wikiPage("War_Prime", "Hunhow vendor offering at Pontis Tower"),
-        ], {
-            context: { vendorId: "data:vendor/uranus-proxima/hunhow", locationLabel: "Hunhow, Pontis Tower", variant: "Hunhow's Trinket Blueprint" },
-            quantityMin: 1,
-            quantityMax: 1,
-            chance: guaranteedChance(),
-            costsDisposition: "known",
-            costs: [
-                { currencyId: "items:/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/AshFavor", amount: 12 },
-                { currencyId: "items:/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/GarudaFavor", amount: 12 },
-            ],
-            prerequisitesDisposition: "known",
-            prerequisites: [{ kind: "quest", id: "quest_jade_shadows_constellations" }],
-        });
+    const scan = catalog[`items:${kavatPath}`] ? readKavatScanPayout(corpus) : undefined;
+    if (scan) {
+        const [proof] = scan.primarySources;
+        add(`items:${kavatPath}`, scan.sourceId, scan.rawReward, "other", [{
+            ...wikiPage("Kavat_Genetic_Code", proof.excerpt!, "Kavat Genetic Code"), sourceUrl: proof.url,
+            sourceRevision: `revid:${proof.revision}`, recordKey: proof.sha256, locator: proof.locator, retrievedAt: proof.retrievedAtUtc,
+        }], { context: { locationLabel: scan.sourceLocation, stageLabel: scan.stage }, quantityMin: scan.quantity,
+            quantityMax: scan.quantity, chance: { kind: "known", value: scan.chance, semantics: "independent-roll" } });
     }
 
-    // 13. Vinquibus (Melee) — dual-mode bayonet paired with Vinquibus primary
-    add("items:/Lotus/Weapons/Tenno/Bayonet/TnBayonetMeleeWeapon", "data:activity/the-descendia/oblivion-on-infernium-21", "Vinquibus (Melee)", "mission", [
-        wikiPage("Vinquibus", "Dual-mode bayonet melee component unlocked with Vinquibus"),
-    ], {
-        context: { locationLabel: "The Descendia", stageLabel: "Unlocked together with the Vinquibus primary weapon" },
-        quantityMin: 1,
-        quantityMax: 1,
-        chance: unknownChance("Granted alongside the Vinquibus primary weapon; separate melee drop probability is not applicable."),
-    });
+    // Hunhow sells the Trinket Blueprint, not the War Prime granted upon crafting it.
 
-    // 14. Laika — companion hound granted with Brysko
-    add("items:/Lotus/Powersuits/Brysko/Hound/BryskoHoundSuit", "data:companions/precept-tau-pet", "Laika", "other", [
-        wikiPage("Brysko", "Paired companion hound granted with Brysko"),
-    ], {
-        context: { stageLabel: "Granted with Brysko" },
-        quantityMin: 1,
-        quantityMax: 1,
-        chance: guaranteedChance(),
-    });
-
-    // 15. Moonflesh & Haalvu (Epoch Operation: Taubound)
-    add(CURRENCY_MOONFLESH, "data:events/taubound", "Moonflesh", "event", [
-        wikiPage("Moonflesh", "Epoch Operation: Taubound mission currency drop"),
-    ], {
-        context: { locationLabel: "Eris (Epoch Operation: Taubound)", stageLabel: "Complete Infested nodes on Eris during Epoch Operation: Taubound" },
-        quantityMin: null,
-        quantityMax: null,
-        chance: unknownChance("Event currency drop quantity and probability are not published in the official drop tables."),
-        prerequisitesDisposition: "known",
-        prerequisites: [{ kind: "quest", id: "quest_vors_prize" }],
-    });
-    add("items:/Lotus/Weapons/Sentients/SentOctaMiniGun/SentOctaMiniGun", "data:vendor/tau/praghasa", "Haalvu", "vendor", [
-        wikiPage("Haalvu", "Praghasa vendor offering during Epoch Operation: Taubound (150 Moonflesh)"),
-    ], {
-        context: { vendorId: "data:vendor/tau/praghasa", locationLabel: "Praghasa, Epoch Operation: Taubound" },
-        quantityMin: 1,
-        quantityMax: 1,
-        chance: guaranteedChance(),
-        costsDisposition: "known",
-        costs: [{ currencyId: CURRENCY_MOONFLESH, amount: 150 }],
-        prerequisitesDisposition: "known",
-        prerequisites: [{ kind: "quest", id: "quest_tau" }],
-    });
+    const laika = catalog[laikaId] ? readLaikaGrant(corpus) : undefined;
+    if (laika) {
+        const [proof] = laika.primarySources;
+        add(laikaId, laika.sourceId, laika.rawReward, "other", [{
+            ...wikiPage("Brysko/Abilities/Passive", proof.excerpt!, "Brysko's passive"), sourceUrl: proof.url,
+            sourceRevision: `revid:${proof.revision}`, recordKey: proof.sha256, locator: proof.locator, retrievedAt: proof.retrievedAtUtc,
+        }], { context: { stageLabel: laika.stage }, quantityMin: 1, quantityMax: 1, chance: guaranteedChance() });
+    }
 
     // Kuva & Tenet internal ExportRecipes "*Blueprint" wrappers are deliberately
     // NOT emitted as literal blueprint reward routes: vanquishing a Kuva Lich or
     // Sister of Parvos delivers the built weapon to the Foundry, and Ergo Glast
     // sells the built weapon directly (see src/domain/catalog/adversaryBlueprintWrappers.ts).
-    return [...routes, ...additions].sort((a, b) => a.id.localeCompare(b.id));
+    const retained = routes.filter(route => !route.id.startsWith("route:missing-player/") || !replaced.has(route.rewardItemId) || scopedIds.has(route.id));
+    return [...retained, ...additions].sort((a, b) => a.id.localeCompare(b.id));
 }

@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { isRecordUnresolvedReleaseHold } from "../../src/domain/catalog/unreleasedCatalogRecords";
 
 type EnemyExport = {
     agents: Record<string, { avatarTypes?: Record<string, string> }>;
@@ -11,15 +12,20 @@ type ScanIdentity = { scans: number; source: "enemy-avatar" | "codex-object" | "
 const identities: Record<string, ScanIdentity> = {};
 const valid = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n > 0;
 for (const [path, avatar] of Object.entries(enemies.avatars)) {
-    if (valid(avatar.codexScansRequired)) identities[path] = { scans: avatar.codexScansRequired, source: "enemy-avatar" };
+    if (valid(avatar.codexScansRequired) && !isRecordUnresolvedReleaseHold(path)) {
+        identities[path] = { scans: avatar.codexScansRequired, source: "enemy-avatar" };
+    }
 }
 for (const group of Object.values(codex)) for (const [path, entry] of Object.entries(group)) {
-    if (valid(entry.reqScans) && !identities[path]) identities[path] = { scans: entry.reqScans, source: "codex-object" };
+    if (valid(entry.reqScans) && !identities[path] && !isRecordUnresolvedReleaseHold(path)) {
+        identities[path] = { scans: entry.reqScans, source: "codex-object" };
+    }
 }
 for (const [path, agent] of Object.entries(enemies.agents)) {
     const target = agent.avatarTypes?.STANDARD;
-    const avatar = target && identities[target];
-    if (!identities[path] && target && avatar?.source === "enemy-avatar") {
+    if (!target || identities[path] || isRecordUnresolvedReleaseHold(path)) continue;
+    const avatar = identities[target];
+    if (avatar?.source === "enemy-avatar") {
         identities[path] = { scans: avatar.scans, source: "agent-avatar", target };
     }
 }

@@ -1,15 +1,11 @@
 import type { AcquisitionRoute, SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import type { OfficialRow } from "./officialDropTables";
 import { researchFingerprint } from "./researchFingerprint";
+import { CORPUS_RESOURCE_SLOTS, GRINEER_RESOURCE_SLOTS, matchesOrderedResourceSlots } from "./cannonBatteryResources";
 
 const corpus = "data:resourcebyavatar/corpus-ramsled";
 const bloodfrenzy = "data:resourcebyavatar/bloodfrenzy-ramsled";
 const section = "Resource Drops by Source";
-const corpusTable = [["Cubic Diodes", .3794], ["Ticor Plate", .3794], ["Isos", .2211], ["Aucrux Capacitors", .0201]] as const;
-const grineerTable = [["Carbides", .3794], ["Ticor Plate", .3794], ["Gallos Rods", .2211], ["Komms", .0201]] as const;
-const key = (label: string, chance: number, trigger: number) => JSON.stringify([label, Math.round(chance * 10000), Math.round(trigger * 10000)]);
-const rowKey = (r: OfficialRow) => key(r.label, r.chance, r.trigger ?? -1);
-const signature = (table: readonly (readonly [string, number])[], trigger: number) => table.map(([label, chance]) => key(label, chance, trigger)).sort();
 
 /** The Corpus Ramsled heading repeats a Bloodfrenzy table. Its named counterpart
  * publishes that entire table separately. Retain the Corpus resource roll. */
@@ -17,16 +13,11 @@ export function normalizeCorpusRamsledRows(rows: OfficialRow[]): OfficialRow[] {
     const select = (id: string) => rows.filter(r => r.section === section && r.sourceId === id);
     const original = select(corpus);
     const counterpart = select(bloodfrenzy);
-    const corpusKeys = signature(corpusTable, 1);
-    const wrongKeys = signature(grineerTable, .75);
-    const sorted = (group: OfficialRow[]) => group.map(rowKey).sort();
-    const matches = (a: string[], b: string[]) => JSON.stringify(a) === JSON.stringify(b);
-    const correct = original.filter(r => corpusKeys.includes(rowKey(r)));
-    const wrong = original.filter(r => wrongKeys.includes(rowKey(r)));
-    if (original.length !== 8 || correct.length !== 4 || wrong.length !== 4
-        || !matches(sorted(correct), corpusKeys) || !matches(sorted(wrong), wrongKeys)
-        || !matches(sorted(counterpart), wrongKeys)) throw new Error("Corpus Ramsled published tables changed.");
-    const excluded = new Set(wrong);
+    const repeated = original.slice(CORPUS_RESOURCE_SLOTS.length);
+    if (!matchesOrderedResourceSlots(original.slice(0, CORPUS_RESOURCE_SLOTS.length), CORPUS_RESOURCE_SLOTS, 1)
+        || !matchesOrderedResourceSlots(repeated, GRINEER_RESOURCE_SLOTS, .75)
+        || !matchesOrderedResourceSlots(counterpart, GRINEER_RESOURCE_SLOTS, .75)) throw new Error("Corpus Ramsled published tables changed.");
+    const excluded = new Set(repeated);
     return rows.map(r => excluded.has(r) ? { ...r, suppressedDuplicate: true } : r);
 }
 
@@ -49,7 +40,7 @@ export function reconcileCorpusRamsled(routes: readonly AcquisitionRoute[]) {
     const removedIds = new Set(removed.map(r => r.removedId));
     const result = routes.filter(r => !removedIds.has(r.id)).map(r => {
         if (r.sourceId !== corpus) return r;
-        const spec = corpusTable.find(([label]) => label === r.rewardAlias.value);
+        const spec = CORPUS_RESOURCE_SLOTS.find(([label]) => label === r.rewardAlias.value);
         if (!spec) throw new Error("Unexpected Corpus Ramsled resource: " + r.rewardAlias.value);
         return { ...r, chance: { kind: "conditional" as const, value: spec[1], semantics: "table-slot" as const,
             condition: "Source drop roll", trigger: { kind: "known" as const, value: 1, semantics: "independent-roll" as const } },
@@ -61,7 +52,7 @@ export function reconcileCorpusRamsled(routes: readonly AcquisitionRoute[]) {
 export function auditCorpusRamsled(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[], removed: readonly RamsledProjection[]) {
     normalizeCorpusRamsledRows([...rows]);
     const actual = routes.filter(r => r.sourceId === corpus);
-    if (actual.length !== 4 || corpusTable.some(([label, value]) => actual.filter(r => r.rewardAlias.value === label
+    if (actual.length !== CORPUS_RESOURCE_SLOTS.length || CORPUS_RESOURCE_SLOTS.some(([label, value]) => actual.filter(r => r.rewardAlias.value === label
         && r.chance.kind === "conditional" && Math.abs(r.chance.value - value) < 1e-8
         && r.chance.trigger.kind === "known" && r.chance.trigger.value === 1
         && r.evidence.some(e => e.dataset === official.dataset && e.field === official.field)).length !== 1))

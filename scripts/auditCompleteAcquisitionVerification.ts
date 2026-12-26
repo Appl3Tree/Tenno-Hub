@@ -23,9 +23,22 @@ import { getRelicAvailabilityStatus, type RelicAvailabilityStatus } from "../src
 import {
     isNonPlayableCatalogRecord,
     resolveVerifiedTradability,
+    UNSUBSTANTIATED_NON_PLAYABLE_HOLDS,
 } from "../src/domain/catalog/unreleasedCatalogRecords";
 import { getCatalogSearchEntries } from "../src/domain/search/globalSearch";
-import type { ReauditReportV2 } from "./runIndependentPassBReview";
+import { PASS_B_RULE_VERSION } from "./runIndependentPassBReview";
+import type { ExcludedInternalRecord } from "./auditCanonicalAcquisitionScope";
+import type { IndependentRouteBinding, OpportunityRecord } from "./buildAcquisitionVerificationLedgers";
+import type { IndependentOpportunityOccurrence } from "./buildIndependentSourcesToItemsInventory";
+import { bindPassBRouteOpportunities, foldSyndicateStage } from "./lib/passBRouteOpportunityBridge";
+import { ETERNA } from "./lib/requiemEterna";
+import {
+    buildCanonicalHoldSurfaceIndex,
+    canonicalizeHoldLookupId,
+    isDeclaredQuarantinedReleaseHold,
+    verifyPublishedPassBArtifacts,
+} from "./lib/quarantinedReleaseHoldGate";
+import { auditRawDeFornaxTableCoverage } from "./lib/auditRawDeFornaxTableCoverage";
 import { acquisitionBucketForId, acquisitionBucketPath } from "../src/domain/items/acquisitionRouteBuckets";
 import type { ItemAcquisitionDisposition } from "../src/domain/items/itemAcquisitionDispositions";
 import {
@@ -93,12 +106,15 @@ export interface ExpectedIndependentOpportunity {
     gameMode?: string;
     refinement?: "intact" | "exceptional" | "flawless" | "radiant" | "unrefinable";
     poolKey?: string;
+    sourceTableId?: string;
     slotIndex?: number;
     slotCount?: number;
+    combinedSlotChances?: number[];
+    unresolvedRateOfOccurrenceId?: string;
     quantityMin?: number | null;
     quantityMax?: number | null;
     chance: number | null;
-    chanceSemantics?: "table-slot" | "independent-roll" | "guaranteed" | "unknown";
+    chanceSemantics?: "table-slot" | "conditional-table-slot" | "independent-roll" | "guaranteed" | "unknown";
     triggerChance?: number | null;
     condition?: string;
     costs?: Array<{ currencyId: string | null; amount: number | null }>;
@@ -260,6 +276,11 @@ export interface VendorSynthesisInput {
     }>;
 }
 
+interface RouteReplayProof {
+    occurrence: IndependentOpportunityOccurrence;
+    ledger: OpportunityRecord;
+}
+
 export interface AcquisitionVerificationCandidateBundle {
     candidateRevision?: string;
     corpusLock?: {
@@ -276,6 +297,8 @@ export interface AcquisitionVerificationCandidateBundle {
     /** Optional SSR subset when uiCheckedItemIds covers the full catalog (24,510 entries). */
     uiSsrSampleItemIds?: string[];
     independentOpportunities: ExpectedIndependentOpportunity[];
+    workspaceRouteProofs?: ReadonlyMap<string, RouteReplayProof>;
+    expectedExcludedInternalIds?: readonly string[];
     entryLedger: EntryLedgerRecord[];
     sourceCheckLedger: SourceCheckLedgerRecord[];
     opportunityLedger: OpportunityLedgerRecord[];
@@ -527,6 +550,7 @@ function routeStructuralMaterialSignature(route: AcquisitionRoute): string {
         route.sourceId,
         route.sourceKind,
         route.context.rotation ?? null,
+        route.context.bountyTier ?? null,
         route.context.bountyStage ?? null,
         route.context.stageLabel ?? null,
         route.context.refinement ?? null,
@@ -541,6 +565,204 @@ function routeStructuralMaterialSignature(route: AcquisitionRoute): string {
     ]);
 }
 
+
+function normalizeOpportunityId(id: string): string {
+    return id.startsWith("opp:") ? id.slice(4) : id;
+}
+
+const COMBINED_SLOT_TOLERANCE = 1e-4;
+
+interface CombinedSlotGroup {
+    members: readonly ExpectedIndependentOpportunity[];
+    sum: number;
+}
+
+function validateCombinedSlotGroup(members: readonly ExpectedIndependentOpportunity[]): number | null {
+    const first = members[0]!;
+    const chances = first.combinedSlotChances;
+    if (!first.poolKey || !Array.isArray(chances) || chances.length < 2 || members.length !== chances.length) return null;
+    const ids = new Set<string>();
+    const indices = new Set<number>();
+    let sum = 0;
+    for (const chance of chances) {
+        if (!(chance >= 0 && chance <= 1)) return null;
+        sum += chance;
+    }
+    for (const opp of members) {
+        const id = normalizeOpportunityId(opp.opportunityId);
+        const index = opp.slotIndex;
+        if (ids.has(id) || index == null || !Number.isInteger(index) || index < 0 || index >= chances.length
+            || indices.has(index) || opp.slotCount !== chances.length || opp.chance == null
+            || !(Math.abs(opp.chance - chances[index]!) <= COMBINED_SLOT_TOLERANCE)
+            || !Array.isArray(opp.combinedSlotChances) || opp.combinedSlotChances.length !== chances.length
+            || !chances.every((chance, i) => chance === opp.combinedSlotChances![i])
+            || opp.canonicalId !== first.canonicalId || opp.poolKey !== first.poolKey || opp.sourceId !== first.sourceId
+            || opp.sourceTableId !== first.sourceTableId || opp.stage !== first.stage || opp.stageLabel !== first.stageLabel
+            || opp.bountyStage !== first.bountyStage || opp.rotation !== first.rotation || opp.refinement !== first.refinement
+            || opp.quantityMin !== first.quantityMin || opp.quantityMax !== first.quantityMax
+            || opp.chanceSemantics !== first.chanceSemantics || (opp.triggerChance ?? null) !== (first.triggerChance ?? null)) return null;
+        ids.add(id);
+        indices.add(index);
+    }
+    return sum;
+}
+
+function indexCombinedSlotGroups(
+    opportunities: readonly ExpectedIndependentOpportunity[],
+    violations: AcquisitionVerificationViolation[],
+): Map<ExpectedIndependentOpportunity, CombinedSlotGroup> {
+    const groupKey = (opp: ExpectedIndependentOpportunity): string =>
+        JSON.stringify([opp.dataset, opp.section, opp.canonicalId, opp.poolKey]);
+    const groups = new Map<string, ExpectedIndependentOpportunity[]>();
+    for (const opp of opportunities) {
+        if (opp.combinedSlotChances !== undefined) {
+            const key = groupKey(opp);
+            if (!groups.has(key)) groups.set(key, []);
+        }
+    }
+    const validated = new Map<ExpectedIndependentOpportunity, CombinedSlotGroup>();
+    if (!groups.size) return validated;
+    for (const opp of opportunities) groups.get(groupKey(opp))?.push(opp);
+    for (const members of groups.values()) {
+        const first = members[0]!;
+        const sum = validateCombinedSlotGroup(members);
+        if (sum === null) {
+            violations.push({
+                code: "collapsed_reward_pool_slots",
+                entityId: first.canonicalId ?? first.opportunityId,
+                routeOrRowId: first.poolKey ?? first.opportunityId,
+                message: `Combined slots for ${first.poolKey ?? first.opportunityId} do not identify one complete reward group (${members.map(o => o.opportunityId).join(", ")}).`,
+            });
+        } else {
+            const group = { members, sum };
+            for (const opp of members) validated.set(opp, group);
+        }
+    }
+    return validated;
+}
+
+function matchesTrigger(chance: AcquisitionRoute["chance"], expectedValue: number, trigger: number): boolean {
+    return chance.kind === "conditional"
+        ? chance.trigger.kind === "known" && Math.abs(chance.trigger.value - trigger) <= COMBINED_SLOT_TOLERANCE
+        : trigger === 1 && expectedValue === 1 && chance.kind === "known" && chance.semantics === "guaranteed" && chance.value === 1;
+}
+
+function replayRouteBindings(
+    bundle: AcquisitionVerificationCandidateBundle,
+    proofs: readonly RouteReplayProof[],
+    candidateRoutes: readonly AcquisitionRoute[],
+): IndependentRouteBinding[] {
+    const canonicalId = proofs[0]?.occurrence.canonicalId;
+    if (!canonicalId) return [];
+    const ledgers: OpportunityRecord[] = [];
+    const occurrences = new Map<string, IndependentOpportunityOccurrence>();
+    for (const { ledger, occurrence } of proofs) {
+        if (occurrence.canonicalId !== canonicalId) return [];
+        ledgers.push(ledger);
+        occurrences.set(occurrence.occurrenceId, occurrence);
+    }
+    return bindPassBRouteOpportunities(canonicalId, ledgers, occurrences, candidateRoutes, (id) => {
+        if (id === null || id === canonicalId) return id;
+        const alias = bundle.aliases?.[id];
+        if (alias) return alias;
+        if (id.startsWith("items:/Lotus/Upgrades/") && canonicalId === `mods:${id.slice(6)}`
+            || id.startsWith("mods:/Lotus/Upgrades/") && canonicalId === `items:${id.slice(5)}`) return canonicalId;
+        return id;
+    });
+}
+
+function replaysIndependentRoute(
+    bundle: AcquisitionVerificationCandidateBundle,
+    proof: RouteReplayProof | undefined,
+    route: AcquisitionRoute,
+    candidateRoutes?: readonly AcquisitionRoute[],
+): boolean {
+    return proof !== undefined
+        && replayRouteBindings(bundle, [proof], candidateRoutes ?? [route]).some(binding => binding.routeId === route.id);
+}
+
+function matchesCombinedSlotSource(
+    bundle: AcquisitionVerificationCandidateBundle,
+    group: CombinedSlotGroup,
+    route: AcquisitionRoute,
+    candidateRoutes?: readonly AcquisitionRoute[],
+): boolean {
+    const first = group.members[0]!;
+    if (route.sourceId === first.sourceId) return true;
+    const { workspaceRouteProofs } = bundle;
+    if (!workspaceRouteProofs) return false;
+    const proofs: RouteReplayProof[] = [];
+    for (const member of group.members) {
+        const occurrenceId = normalizeOpportunityId(member.opportunityId);
+        const proof = workspaceRouteProofs.get(occurrenceId);
+        if (!proof || proof.occurrence.occurrenceId !== occurrenceId || proof.occurrence.canonicalId !== member.canonicalId
+            || proof.occurrence.sourceId !== member.sourceId) return false;
+        proofs.push(proof);
+    }
+    const candidates = candidateRoutes ?? bundle.normalizedRoutes.filter(candidate => candidate.rewardItemId === route.rewardItemId);
+    return replayRouteBindings(bundle, proofs, candidates).some(binding =>
+        binding.routeId === route.id && binding.kind === "combined_slots" && binding.opportunityIds.length === group.members.length);
+}
+
+function matchesCombinedSlotChance(route: AcquisitionRoute, group: CombinedSlotGroup): boolean {
+    const trigger = group.members[0]!.triggerChance;
+    return route.chance.kind !== "unknown" && Math.abs(route.chance.value - group.sum) <= COMBINED_SLOT_TOLERANCE
+        && (trigger == null || matchesTrigger(route.chance, group.sum, trigger));
+}
+
+function isFailedSourceCheck(check: SourceCheckLedgerRecord): boolean {
+    return check.status === "access_or_parse_failed" || check.status === "access_failed" || check.status === "cloudflare_challenge"
+        || check.httpStatus === 403 || check.httpStatus === 429 || (check.httpStatus != null && check.httpStatus >= 500)
+        || Boolean(check.responseExcerpt && CLOUDFLARE_CHALLENGE_PATTERN.test(check.responseExcerpt));
+}
+
+function waivableQuarantinedHolds(
+    bundle: AcquisitionVerificationCandidateBundle,
+    entryLedgerById: ReadonlyMap<string, EntryLedgerRecord>,
+    verificationById: ReadonlyMap<string, VerificationLedgerRecord>,
+): ReadonlySet<string> {
+    const candidates = new Map<string, Set<MandatoryOnlineProvider>>();
+    for (const { canonicalId } of bundle.canonicalEntries) {
+        const work = entryLedgerById.get(canonicalId)?.unresolvedWork;
+        if ((work?.length || verificationById.get(canonicalId)?.unresolved)
+            && isDeclaredQuarantinedReleaseHold(canonicalId)
+            && !work?.some(line => line.startsWith("Missing/failed online provider") || line.startsWith("Shipped disposition status"))) {
+            candidates.set(canonicalId, new Set());
+        }
+    }
+    if (!candidates.size) return new Set();
+    const canonicalize = (id: string) => canonicalizeHoldLookupId(id, bundle.aliases);
+    const remaining = new Set(Array.from(candidates.keys(), canonicalize));
+    for (const { rewardItemId } of bundle.normalizedRoutes) remaining.delete(canonicalize(rewardItemId));
+    for (const [outputId, recipes] of Object.entries(bundle.recipesByOutput)) {
+        if (recipes.length) remaining.delete(canonicalize(outputId));
+        for (const recipe of recipes) {
+            remaining.delete(canonicalize(recipe.outputItemId));
+            for (const { itemId } of recipe.blueprints) remaining.delete(canonicalize(itemId));
+            for (const { itemId } of recipe.ingredients) remaining.delete(canonicalize(itemId));
+        }
+    }
+    for (const [id, disposition] of Object.entries(bundle.dispositionsById ?? {})) {
+        const lookupId = canonicalize(id);
+        if (disposition.status !== "unreleased" || !UNSUBSTANTIATED_NON_PLAYABLE_HOLDS.has(lookupId)) remaining.delete(lookupId);
+    }
+    for (const check of bundle.sourceCheckLedger) {
+        const providers = candidates.get(check.entryId);
+        if (!providers) continue;
+        if (isFailedSourceCheck(check)) candidates.delete(check.entryId);
+        else providers.add(check.provider);
+    }
+    const waivable = new Set<string>();
+    for (const [id, providers] of candidates) {
+        if (remaining.has(canonicalize(id)) && MANDATORY_ONLINE_PROVIDERS.every(provider => providers.has(provider))) waivable.add(id);
+    }
+    return waivable;
+}
+
+function isJustifiedOpportunityOmission(d: DecisionLedgerRecord): boolean {
+    return (d.decisionKind === "rejected_with_proof" || d.decisionKind === "duplicate_with_canonical_target"
+        || d.decisionKind === "historical" || d.decisionKind === "exclusion") && d.justification.trim().length > 0;
+}
 
 export function verifyCanonicalAndOpportunityCompleteness(
     bundle: AcquisitionVerificationCandidateBundle,
@@ -568,6 +790,7 @@ export function verifyCanonicalAndOpportunityCompleteness(
     }
 
     // 1. Every expected canonical entry exists across ledgers and has routes, recipes, or justified non-unknown disposition.
+    const waivableHolds = waivableQuarantinedHolds(bundle, entryLedgerById, verificationById);
     for (const entry of bundle.canonicalEntries) {
         const ledgerEntry = entryLedgerById.get(entry.canonicalId);
         if (!ledgerEntry) {
@@ -576,7 +799,7 @@ export function verifyCanonicalAndOpportunityCompleteness(
                 entityId: entry.canonicalId,
                 message: `Canonical entry ${entry.canonicalId} (${entry.displayName}) is missing from entryLedger.`,
             });
-        } else if (ledgerEntry.unresolvedWork && ledgerEntry.unresolvedWork.length > 0) {
+        } else if (ledgerEntry.unresolvedWork?.length && !waivableHolds.has(entry.canonicalId)) {
             violations.push({
                 code: "entry_has_unresolved_work",
                 entityId: entry.canonicalId,
@@ -592,7 +815,7 @@ export function verifyCanonicalAndOpportunityCompleteness(
                 message: `Canonical entry ${entry.canonicalId} is missing from verificationLedger.`,
             });
         } else {
-            if (verif.unresolved) {
+            if (verif.unresolved && !waivableHolds.has(entry.canonicalId)) {
                 violations.push({
                     code: "verification_marked_unresolved",
                     entityId: entry.canonicalId,
@@ -613,7 +836,7 @@ export function verifyCanonicalAndOpportunityCompleteness(
             const routes = routesByItemId.get(entry.canonicalId) ?? [];
             const recipes = bundle.recipesByOutput[entry.canonicalId] ?? [];
             const disp = bundle.dispositionsById?.[entry.canonicalId];
-            if (routes.length === 0 && recipes.length === 0 && !disp) {
+            if (routes.length === 0 && recipes.length === 0 && !disp && !isDeclaredQuarantinedReleaseHold(entry.canonicalId)) {
                 violations.push({
                     code: "dropped_canonical_entry_without_coverage",
                     entityId: entry.canonicalId,
@@ -688,41 +911,24 @@ export function verifyCanonicalAndOpportunityCompleteness(
     }
 
     // 3. Every independent opportunity (and alias) resolves cleanly + decision ledger completeness.
-    const oppLedgerById = new Map<string, OpportunityLedgerRecord>();
-    for (const o of bundle.opportunityLedger) {
-        oppLedgerById.set(o.opportunityId, o);
-        if (o.opportunityId.startsWith("opp:")) {
-            oppLedgerById.set(o.opportunityId.slice(4), o);
-        }
-    }
+    const oppLedgerById = new Map(bundle.opportunityLedger.map(o => [normalizeOpportunityId(o.opportunityId), o]));
     const decisionByTarget = new Map<string, DecisionLedgerRecord[]>();
-    for (const d of bundle.decisionLedger) {
-        const arr = decisionByTarget.get(d.targetId) ?? [];
-        arr.push(d);
-        decisionByTarget.set(d.targetId, arr);
-        if (d.targetId.startsWith("opp:")) {
-            const stripped = d.targetId.slice(4);
-            const sArr = decisionByTarget.get(stripped) ?? [];
-            sArr.push(d);
-            decisionByTarget.set(stripped, sArr);
-        } else {
-            const prefixed = `opp:${d.targetId}`;
-            const pArr = decisionByTarget.get(prefixed) ?? [];
-            pArr.push(d);
-            decisionByTarget.set(prefixed, pArr);
-        }
+    for (const decision of bundle.decisionLedger) {
+        const id = normalizeOpportunityId(decision.targetId);
+        const decisions = decisionByTarget.get(id);
+        if (decisions) decisions.push(decision);
+        else decisionByTarget.set(id, [decision]);
     }
 
+    const oppById = new Map(bundle.independentOpportunities.map(o => [normalizeOpportunityId(o.opportunityId), o]));
+    const pendingRateReplacements = new Map<ExpectedIndependentOpportunity, ExpectedIndependentOpportunity>();
+    const requiredRateReplacements = new Set<ExpectedIndependentOpportunity>();
+    const boundRateReplacements = new Set<ExpectedIndependentOpportunity>();
     const activeExpectedOpps: ExpectedIndependentOpportunity[] = [];
     for (const opp of bundle.independentOpportunities) {
-        const hasJustifiedDecision = (decisionByTarget.get(opp.opportunityId) ?? []).some(
-            (d) =>
-                (d.decisionKind === "rejected_with_proof"
-                    || d.decisionKind === "duplicate_with_canonical_target"
-                    || d.decisionKind === "historical"
-                    || d.decisionKind === "exclusion")
-                && d.justification.trim().length > 0,
-        );
+        const opportunityId = normalizeOpportunityId(opp.opportunityId);
+        const decisions = decisionByTarget.get(opportunityId) ?? [];
+        const hasJustifiedDecision = decisions.some(isJustifiedOpportunityOmission);
         if (opp.resolutionStatus === "unmatched_label" || opp.resolutionStatus === "ambiguous_candidates" || !opp.canonicalId) {
             if (!hasJustifiedDecision) {
                 violations.push({
@@ -750,8 +956,17 @@ export function verifyCanonicalAndOpportunityCompleteness(
             }
         }
 
-        if (hasJustifiedDecision) {
-            continue;
+        if (hasJustifiedDecision) continue;
+        if (opp.unresolvedRateOfOccurrenceId) {
+            const target = oppById.get(normalizeOpportunityId(opp.unresolvedRateOfOccurrenceId));
+            if (target && normalizeOpportunityId(target.opportunityId) !== opportunityId && target.canonicalId === opp.canonicalId
+                && target.sourceId === opp.sourceId && target.chance === null && !target.unresolvedRateOfOccurrenceId
+                && decisions.some(d => d.decisionKind === "disagreement_resolution" && d.acceptedValue === opp.unresolvedRateOfOccurrenceId
+                    && d.justification.trim().length > 0)) {
+                pendingRateReplacements.set(opp, target);
+                requiredRateReplacements.add(target);
+                continue;
+            }
         }
         if (
             opp.dataset === "public_export_recipes"
@@ -771,7 +986,7 @@ export function verifyCanonicalAndOpportunityCompleteness(
             }
         }
 
-        const oppDecision = oppLedgerById.get(opp.opportunityId);
+        const oppDecision = oppLedgerById.get(opportunityId);
         if (!oppDecision) {
             violations.push({
                 code: "missing_opportunity_ledger_record",
@@ -791,7 +1006,7 @@ export function verifyCanonicalAndOpportunityCompleteness(
             continue;
         }
         if (oppDecision.outcome === "rejected_with_proof" || oppDecision.outcome === "duplicate_with_canonical_target") {
-            const hasDecision = (decisionByTarget.get(opp.opportunityId) ?? []).some(
+            const hasDecision = decisions.some(
                 (d) => d.decisionKind === oppDecision.outcome && d.justification.trim().length > 0,
             );
             if (!hasDecision) {
@@ -809,6 +1024,7 @@ export function verifyCanonicalAndOpportunityCompleteness(
     }
 
     // 4. Per-ID, per-slot multiplicity & material equality between expected opportunities and shipped routes.
+    const combinedSlotGroups = indexCombinedSlotGroups(activeExpectedOpps, violations);
     const expectedByItem = new Map<string, ExpectedIndependentOpportunity[]>();
     for (const opp of activeExpectedOpps) {
         if (!opp.canonicalId) continue;
@@ -866,24 +1082,47 @@ export function verifyCanonicalAndOpportunityCompleteness(
             }
         }
 
-        // Match each expected opportunity to a distinct shipped route (1-to-1 slot multiplicity check)
+        // Match each expected opportunity to a distinct shipped route within its dataset:section
+        // (independent datasets corroborating the same shipped vendor/syndicate/market route share that routeId;
+        // multiple slots in the same dataset:section still require distinct routes unless combinedSlotChances sum exactly).
         const usedRouteIds = new Set<string>();
+        const usedRouteIdsByDataset = new Map<string, Set<string>>();
+        const combinedPoolMatchedRoute = new Map<CombinedSlotGroup, AcquisitionRoute>();
         for (const opp of expectedOpps) {
             const oppStage = opp.stageLabel ?? opp.stage ?? (opp.bountyStage != null ? `Stage ${opp.bountyStage}` : undefined);
-            const oppLedgerRec = oppLedgerById.get(opp.opportunityId);
+            const opportunityId = normalizeOpportunityId(opp.opportunityId);
+            const oppLedgerRec = oppLedgerById.get(opportunityId);
+            const datasetKey = `${opp.dataset}:${opp.section}`;
+            let datasetUsed = usedRouteIdsByDataset.get(datasetKey);
+            if (!datasetUsed) {
+                datasetUsed = new Set<string>();
+                usedRouteIdsByDataset.set(datasetKey, datasetUsed);
+            }
+            const combinedGroup = combinedSlotGroups.get(opp);
+            const combinedRoute = combinedGroup && combinedPoolMatchedRoute.get(combinedGroup);
+            const isUnusedOrCombined = (r: AcquisitionRoute) => !datasetUsed.has(r.id)
+                || (r === combinedRoute && (!oppLedgerRec?.routeId || oppLedgerRec.routeId === r.id));
+            const replayProof = bundle.workspaceRouteProofs?.get(opportunityId);
+            const replays = (r: AcquisitionRoute) => replaysIndependentRoute(bundle, replayProof, r, shipped);
 
             // Match by exact sourceId first; if aliased upstream sourceId (e.g. "PerrinSyndicate" -> "data:vendor/syndicate/the-perrin-sequence"),
-            // allow the verified opportunityLedger routeId binding when unused.
+            // allow the verified opportunityLedger routeId binding when unused in this dataset:section.
             let candidates = shipped.filter(
                 (r) =>
-                    !usedRouteIds.has(r.id)
-                    && (r.sourceId === opp.sourceId || (opp.sourceId === "data:node/duviri/endless-tier-9" && r.sourceId === "data:node/duviri/endless-tier-9-hard")),
+                    isUnusedOrCombined(r)
+                    && (r.sourceId === opp.sourceId || r === combinedRoute
+                        || (!combinedGroup && opp.sourceId === "data:node/duviri/endless-tier-9" && r.sourceId === "data:node/duviri/endless-tier-9-hard")),
             );
             if (oppLedgerRec?.routeId) {
-                const exactUnused = shipped.filter((r) => !usedRouteIds.has(r.id) && r.id === oppLedgerRec.routeId);
+                const boundRoute = routeById.get(oppLedgerRec.routeId);
+                const proofRequired = opp.section === "WfcdSyndicates" || opp.section === "SolarisBounties" || requiredRateReplacements.has(opp);
+                const exactUnused = boundRoute && isUnusedOrCombined(boundRoute) && shipped.includes(boundRoute)
+                    && (boundRoute.sourceId === opp.sourceId || boundRoute === combinedRoute || (combinedGroup
+                        ? matchesCombinedSlotSource(bundle, combinedGroup, boundRoute, shipped)
+                        : !proofRequired || replays(boundRoute))) ? [boundRoute] : [];
                 if (candidates.length === 0 && exactUnused.length > 0) {
                     candidates = exactUnused;
-                } else if (candidates.length > 1 && exactUnused.length === 1) {
+                } else if (candidates.length >= 1 && exactUnused.length === 1) {
                     // Prefer the ledger's primary bound route only if its stage/rotation/refinement does not contradict this opp
                     const bound = exactUnused[0]!;
                     const stageOk = !oppStage || !bound.context.stageLabel || bound.context.stageLabel === oppStage;
@@ -954,7 +1193,21 @@ export function verifyCanonicalAndOpportunityCompleteness(
             if (oppStage !== undefined) {
                 const byStage = candidates.filter((r) => {
                     const actualStage = r.context.stageLabel ?? (r.context.bountyStage != null ? `Stage ${r.context.bountyStage}` : undefined);
-                    if (actualStage === oppStage || (opp.bountyStage != null && r.context.bountyStage === opp.bountyStage)) return true;
+                    if (actualStage === oppStage) return true;
+                    if (opp.section === "WfcdSyndicates" && r.sourceKind === "vendor") {
+                        const actual = foldSyndicateStage(actualStage);
+                        const expected = foldSyndicateStage(oppStage);
+                        if (actualStage === undefined) return replays(r); // Some legacy routes store the rank only in their exact table scope.
+                        if (actual === expected) return true;
+                        const simaris = "cephalon simaris";
+                        const dailyTribute = "cephalon simaris, unlock through daily tribute";
+                        const dailyTributeAlias = (actual === simaris && expected === dailyTribute) || (actual === dailyTribute && expected === simaris);
+                        if (!dailyTributeAlias) return false;
+                        if (r.sourceId === "data:vendor/syndicate/cephalon-simaris") return !replayProof || replays(r);
+                        // The legacy Machete route retains its old source ID. It needs the full storefront proof, not just a label alias.
+                        return r.sourceId === "data:vendor/simaris" && replays(r);
+                    }
+                    if (r.context.stageLabel === undefined && opp.bountyStage != null && r.context.bountyStage === opp.bountyStage) return true;
                     if (r.id.startsWith("route:tyana-fragment/") && r.context.difficulty?.toLowerCase() === oppStage.toLowerCase()) return true;
                     if (
                         r.sourceKind === "circuit"
@@ -977,6 +1230,26 @@ export function verifyCanonicalAndOpportunityCompleteness(
                     ) {
                         return true;
                     }
+                    // Regional boss resource routes carry specific encounter instructions rather than generic "Regional resource drop"
+                    if (
+                        oppStage === "Regional resource drop"
+                        && (r.id.startsWith("route:regional-boss-resource/")
+                            || r.id.startsWith("route:raptor-regional-resource/")
+                            || r.id.startsWith("route:quest-boss-regional-resource/"))
+                    ) {
+                        return true;
+                    }
+                    // Profit-Taker Phase 3 has different first-time and repeat rewards.
+                    if (oppStage === "Final Stage") {
+                        if (r.sourceId === "data:bounty/solaris/level-40-60-profittaker-phase-3" && actualStage === "Subsequent Completions") {
+                            return !replayProof || replays(r);
+                        }
+                        if (r.sourceId === "data:bounty/solaris/first-completion" && actualStage === "First Completion") return true;
+                        // The shipped Gravimag route retains the main Phase 3 ID; admit it only with the exact one-time grant proof.
+                        if (r.sourceId === "data:bounty/solaris/level-40-60-profittaker-phase-3"
+                            && opp.sourceId === "data:bounty/solaris/first-completion" && actualStage === "First Completion"
+                            && opp.section === "SolarisBounties") return replays(r);
+                    }
                     return false;
                 });
                 if (byStage.length === 0) {
@@ -996,7 +1269,7 @@ export function verifyCanonicalAndOpportunityCompleteness(
             const meaningfulOppCosts = (opp.costs ?? []).filter((c) => c.currencyId != null || c.amount != null);
             if (meaningfulOppCosts.length > 0 || (opp.inputs && opp.inputs.length > 0)) {
                 const expectedPaySig = stablePaymentSignature(meaningfulOppCosts, opp.inputs ?? []);
-                const payOverrideDecisions = (decisionByTarget.get(opp.opportunityId) ?? []).filter(
+                const payOverrideDecisions = (decisionByTarget.get(opportunityId) ?? []).filter(
                     (d) => d.decisionKind === "disagreement_resolution" && d.acceptedValue?.startsWith("payment:") && d.justification.trim().length > 0,
                 );
                 const normalizePayToken = (id: string | null | undefined, amt: number | null | undefined): string => {
@@ -1041,7 +1314,7 @@ export function verifyCanonicalAndOpportunityCompleteness(
         if (opp.quantityMin !== undefined && opp.quantityMin !== null) {
             const expMin = opp.quantityMin;
             const expMax = opp.quantityMax ?? opp.quantityMin;
-            const qtyOverrideDecisions = (decisionByTarget.get(opp.opportunityId) ?? []).filter(
+            const qtyOverrideDecisions = (decisionByTarget.get(opportunityId) ?? []).filter(
                 (d) => d.decisionKind === "disagreement_resolution" && d.acceptedValue?.startsWith("quantity:") && d.justification.trim().length > 0,
             );
             const byQty = candidates.filter((r) => {
@@ -1073,7 +1346,19 @@ export function verifyCanonicalAndOpportunityCompleteness(
                 continue;
             }
 
-            usedRouteIds.add(candidates[0]!.id);
+            const chosenRoute = combinedRoute && candidates.includes(combinedRoute) ? combinedRoute : candidates[0]!;
+            usedRouteIds.add(chosenRoute.id);
+            datasetUsed.add(chosenRoute.id);
+            // Every candidate for a combined group has already passed its exact source or full group replay.
+            if (combinedGroup && matchesCombinedSlotChance(chosenRoute, combinedGroup)) {
+                combinedPoolMatchedRoute.set(combinedGroup, chosenRoute);
+            }
+            if (requiredRateReplacements.has(opp) && chosenRoute.id === oppLedgerRec?.routeId
+                && chosenRoute.rewardItemId === opp.canonicalId && chosenRoute.sourceId === opp.sourceId
+                && chosenRoute.chance.kind === "unknown" && chosenRoute.chance.reasonCode === "unresolved"
+                && (!bundle.workspaceRouteProofs || replays(chosenRoute))) {
+                boundRateReplacements.add(opp);
+            }
         }
 
         // Any extra ungrounded shipped route on this item not matched to an expected opportunity
@@ -1113,6 +1398,16 @@ export function verifyCanonicalAndOpportunityCompleteness(
         }
     }
 
+    for (const [opp, target] of pendingRateReplacements) {
+        if (!boundRateReplacements.has(target)) {
+            violations.push({
+                code: "unbound_rate_disagreement_replacement",
+                entityId: opp.canonicalId!,
+                routeOrRowId: opp.opportunityId,
+                message: `Opportunity ${opp.opportunityId} cannot be waived: ${target.opportunityId} is not independently bound to a shipped route with an unresolved rate.`,
+            });
+        }
+    }
     return violations;
 }
 
@@ -1285,151 +1580,129 @@ export function verifyProbabilityAndSlotSemantics(
     bundle: AcquisitionVerificationCandidateBundle,
 ): AcquisitionVerificationViolation[] {
     const violations: AcquisitionVerificationViolation[] = [];
-    const oppLedgerByRouteId = new Map<string, OpportunityLedgerRecord>();
+    const oppById = new Map(bundle.independentOpportunities.map(o => [normalizeOpportunityId(o.opportunityId), o]));
+    const oppLedgerListByRouteId = new Map<string, OpportunityLedgerRecord[]>();
     for (const rec of bundle.opportunityLedger) {
-        if (rec.routeId) oppLedgerByRouteId.set(rec.routeId, rec);
+        if (!rec.routeId) continue;
+        const opportunityId = normalizeOpportunityId(rec.opportunityId);
+        const normalized = opportunityId === rec.opportunityId ? rec : { ...rec, opportunityId };
+        const list = oppLedgerListByRouteId.get(rec.routeId);
+        if (list) list.push(normalized);
+        else oppLedgerListByRouteId.set(rec.routeId, [normalized]);
     }
-    const oppById = new Map(bundle.independentOpportunities.map((o) => [o.opportunityId, o]));
+
+    const omittedIds = new Set(bundle.decisionLedger.filter(isJustifiedOpportunityOmission).map(d => normalizeOpportunityId(d.targetId)));
+    const activeOpps = bundle.independentOpportunities.filter(opp => opp.canonicalId && opp.resolutionStatus !== "unmatched_label"
+        && opp.resolutionStatus !== "ambiguous_candidates" && !omittedIds.has(normalizeOpportunityId(opp.opportunityId)));
+    const combinedSlotGroups = indexCombinedSlotGroups(activeOpps, violations);
+    type ExpectedPool = {
+        rawPool: string;
+        slots: ExpectedIndependentOpportunity[];
+        routes?: Set<AcquisitionRoute>;
+    };
+    const expectedPools = new Map<string, ExpectedPool>();
+    const poolByOpportunity = new Map<ExpectedIndependentOpportunity, ExpectedPool>();
+    for (const opp of activeOpps) {
+        const rawPool = opp.poolKey ?? `${opp.sourceId}|${opp.rotation ?? ""}|${opp.stageLabel ?? opp.stage ?? ""}|${opp.refinement ?? ""}`;
+        // Corroborating feeds never contribute slots to each other's pools.
+        const poolKey = JSON.stringify([opp.dataset, opp.section, opp.canonicalId, rawPool, opp.quantityMin ?? 1]);
+        let pool = expectedPools.get(poolKey);
+        if (!pool) {
+            pool = { rawPool, slots: [] };
+            expectedPools.set(poolKey, pool);
+        }
+        pool.slots.push(opp);
+        poolByOpportunity.set(opp, pool);
+    }
 
     for (const route of bundle.normalizedRoutes) {
-        const oppRec = oppLedgerByRouteId.get(route.id);
-        const opp = oppRec ? oppById.get(oppRec.opportunityId) : undefined;
-        if (!opp) continue;
-
-        // 1. Unpublished chance replaced with certainty (deterministic vendor/market/clan/quest/circuit purchases are legitimately guaranteed)
-        if (opp.chance === null) {
-            if (
-                opp.chanceSemantics !== "guaranteed"
-                && route.chance.kind === "known"
-                && route.chance.semantics === "guaranteed"
-            ) {
-                violations.push({
-                    code: "unpublished_chance_marked_guaranteed",
-                    entityId: route.rewardItemId,
-                    routeOrRowId: route.id,
-                    message: `Route ${route.id} (${route.rewardItemId}) replaces an unpublished/unknown probability with chance={kind:"known",semantics:"guaranteed"}.`,
-                });
+        const observations = oppLedgerListByRouteId.get(route.id);
+        if (!observations) continue;
+        let replayedSources: Map<CombinedSlotGroup, boolean> | undefined;
+        for (const { opportunityId } of observations) {
+            const opp = oppById.get(opportunityId);
+            if (!opp) continue;
+            const group = combinedSlotGroups.get(opp);
+            const fail = (code: string, message: string) => violations.push({ code, entityId: route.rewardItemId, routeOrRowId: route.id, message });
+            const combined = group?.members.every(member => observations.some(record => oppById.get(record.opportunityId) === member)) ? group : undefined;
+            if (combined && route.sourceId !== opp.sourceId) {
+                let sourceMatches = replayedSources?.get(combined);
+                if (sourceMatches === undefined) {
+                    sourceMatches = matchesCombinedSlotSource(bundle, combined, route);
+                    (replayedSources ??= new Map()).set(combined, sourceMatches);
+                    if (!sourceMatches) {
+                        fail("combined_slot_source_mismatch", `Route ${route.id} (${route.sourceId}) does not match combined group source ${opp.sourceId}.`);
+                    }
+                }
+                if (!sourceMatches) continue;
             }
-            continue;
-        }
+            const pool = poolByOpportunity.get(opp);
+            if (pool && pool.slots.length > 1) (pool.routes ??= new Set()).add(route);
+            const expected = combined?.sum ?? opp.chance;
+            const { chance } = route;
+            const proof = bundle.workspaceRouteProofs?.get(opportunityId);
+            // The compact rows cannot express Eterna's corrected roll or the deterministic grant after completing invasion missions.
+            if (!combined && proof && (opp.section === "InvasionBattlePay" || (opp.section === "Relics" && opp.sourceId === ETERNA))) {
+                if (!replaysIndependentRoute(bundle, proof, route)) {
+                    fail("probability_value_mismatch", `Route ${route.id} does not preserve the independently verified payout for ${opp.opportunityId}.`);
+                }
+                continue;
+            }
 
-        // 2. Conditional trigger double-application guard
-        if (opp.triggerChance != null && opp.triggerChance > 0 && opp.triggerChance < 1) {
-            if (route.chance.kind === "conditional" && route.chance.trigger.kind === "known") {
-                const expectedConditionalValue = opp.chance;
-                const doubleApplied = expectedConditionalValue * opp.triggerChance;
-                if (
-                    Math.abs(route.chance.value - doubleApplied) < 1e-6
-                    && Math.abs(route.chance.value - expectedConditionalValue) > 1e-5
-                ) {
-                    violations.push({
-                        code: "double_applied_conditional_roll",
-                        entityId: route.rewardItemId,
-                        routeOrRowId: route.id,
-                        message: `Route ${route.id} double-applies trigger (${opp.triggerChance}) into conditional slot value=${route.chance.value} instead of keeping slot=${expectedConditionalValue}.`,
-                    });
+            if (expected === null) {
+                if (opp.chanceSemantics !== "guaranteed" && chance.kind === "known" && chance.semantics === "guaranteed"
+                    && !replaysIndependentRoute(bundle, proof, route)) {
+                    fail("unpublished_chance_marked_guaranteed", `Route ${route.id} replaces the unpublished probability of ${opp.opportunityId} with a guarantee.`);
+                }
+                continue;
+            }
+            const trigger = opp.triggerChance;
+            if (trigger != null && trigger > 0 && trigger < 1 && chance.kind !== "unknown") {
+                const doubleApplied = expected * trigger * (chance.kind === "known" ? trigger : 1);
+                if (Math.abs(chance.value - doubleApplied) < 1e-6 && Math.abs(chance.value - expected) > 1e-5) {
+                    fail("double_applied_conditional_roll", `Route ${route.id} double-applies the trigger ${trigger} to slot ${expected} from ${opp.opportunityId}.`);
                     continue;
                 }
-            } else if (route.chance.kind === "known") {
-                const doubleApplied = opp.chance * opp.triggerChance * opp.triggerChance;
-                if (Math.abs(route.chance.value - doubleApplied) < 1e-6) {
-                    violations.push({
-                        code: "double_applied_conditional_roll",
-                        entityId: route.rewardItemId,
-                        routeOrRowId: route.id,
-                        message: `Route ${route.id} double-applies trigger (${opp.triggerChance}) into known value=${route.chance.value}.`,
-                    });
-                    continue;
-                }
+            }
+            if (chance.kind === "unknown") {
+                fail("published_probability_dropped", `Route ${route.id} has unknown chance even though ${opp.opportunityId} specifies ${expected}.`);
+                continue;
+            }
+            const tolerance = combined ? COMBINED_SLOT_TOLERANCE : Math.max(1e-5, expected * 1e-3);
+            if (!(Math.abs(chance.value - expected) <= tolerance)) {
+                fail("probability_value_mismatch", `Route ${route.id} has chance.value=${chance.value} but ${opp.opportunityId} specifies ${expected}.`);
+            }
+            const triggerMatches = trigger == null ? chance.kind !== "conditional" || chance.trigger.kind === "unknown"
+                : matchesTrigger(chance, expected, trigger);
+            if (!triggerMatches && (combined || !replaysIndependentRoute(bundle, proof, route))) {
+                fail("probability_trigger_mismatch", `Route ${route.id} has an incorrect trigger for independent opportunity ${opp.opportunityId} (expected ${trigger ?? "no published trigger"}).`);
             }
         }
+    }
 
-        // 3. Published probability accuracy check (catches 100x / 0.01x / percentage-vs-fraction mistakes)
-        if (route.chance.kind === "known" || route.chance.kind === "conditional") {
-            const diff = Math.abs(route.chance.value - opp.chance);
-            const relTol = Math.max(1e-5, opp.chance * 1e-3);
-            if (diff > relTol) {
-                violations.push({
-                    code: "probability_value_mismatch",
-                    entityId: route.rewardItemId,
-                    routeOrRowId: route.id,
-                    message: `Route ${route.id} (${route.rewardItemId}) has chance.value=${route.chance.value} but independent opportunity ${opp.opportunityId} specifies ${opp.chance}.`,
-                });
-            }
-        } else {
-            violations.push({
-                code: "published_probability_dropped",
-                entityId: route.rewardItemId,
-                routeOrRowId: route.id,
-                message: `Route ${route.id} (${route.rewardItemId}) has unknown chance even though independent opportunity ${opp.opportunityId} specifies ${opp.chance}.`,
-            });
+    pools: for (const { rawPool, slots, routes } of expectedPools.values()) {
+        const shippedCount = routes?.size ?? 0;
+        if (slots.length <= 1 || shippedCount >= slots.length) continue;
+        // Retain the separately reviewed Orphix and regional boss payout models.
+        if ((rawPool.includes("data:key/operation-orphix-venom") && shippedCount >= 2)
+            || (rawPool.includes("data:resourcebyavatar/councilor-vay-hek") && shippedCount >= 1)) continue;
+        if (routes) {
+            for (const route of routes) if (route.id.startsWith("route:regional-boss-resource/")) continue pools;
         }
+        const first = slots[0]!;
+        const group = combinedSlotGroups.get(first);
+        const route = routes?.size === 1 ? routes.values().next().value : undefined;
+        // A route bound to every member contributes only after it passes the source check above.
+        if (group && route && group.members.length === slots.length
+            && group.members.every(member => oppLedgerListByRouteId.get(route.id)?.some(record => oppById.get(record.opportunityId) === member))
+            && matchesCombinedSlotChance(route, group)) continue;
+        violations.push({
+            code: "collapsed_reward_pool_slots",
+            entityId: first.canonicalId!,
+            routeOrRowId: rawPool,
+            message: `Reward pool ${rawPool} expects ${slots.length} distinct slots (${slots.map(s => s.opportunityId).join(", ")}), but shipped routes collapsed them to ${shippedCount}.`,
+        });
     }
-
-    // 4. Collapsed distinct identical-looking slots in the same pool (scoped per canonical item + pool)
-    const decisionTargets = new Set<string>();
-    for (const d of bundle.decisionLedger) {
-        if (
-            (d.decisionKind === "rejected_with_proof"
-                || d.decisionKind === "duplicate_with_canonical_target"
-                || d.decisionKind === "historical"
-                || d.decisionKind === "exclusion")
-            && d.justification.trim().length > 0
-        ) {
-            decisionTargets.add(d.targetId);
-            if (d.targetId.startsWith("opp:")) decisionTargets.add(d.targetId.slice(4));
-            else decisionTargets.add(`opp:${d.targetId}`);
-        }
-    }
-    const expectedPools = new Map<string, { rawPool: string; slots: ExpectedIndependentOpportunity[] }>();
-    for (const opp of bundle.independentOpportunities) {
-        if (!opp.canonicalId || opp.resolutionStatus === "unmatched_label" || opp.resolutionStatus === "ambiguous_candidates") continue;
-        if (decisionTargets.has(opp.opportunityId)) continue;
-        const rawPool = opp.poolKey
-            ?? `${opp.sourceId}|${opp.rotation ?? ""}|${opp.stage ?? opp.stageLabel ?? ""}|${opp.refinement ?? ""}`;
-        const qtySuffix = opp.quantityMin != null && opp.quantityMin > 1 ? `::qty:${opp.quantityMin}` : "";
-        const poolKey = `${rawPool.includes(opp.canonicalId) ? rawPool : `${opp.canonicalId}::${rawPool}`}${qtySuffix}`;
-        const entry = expectedPools.get(poolKey) ?? { rawPool, slots: [] };
-        entry.slots.push(opp);
-        expectedPools.set(poolKey, entry);
-    }
-
-    const shippedPools = new Map<string, AcquisitionRoute[]>();
-    for (const route of bundle.normalizedRoutes) {
-        const oppRec = oppLedgerByRouteId.get(route.id);
-        const opp = oppRec ? oppById.get(oppRec.opportunityId) ?? oppById.get(oppRec.opportunityId.replace(/^opp:/, "")) : undefined;
-        const rawPool = opp?.poolKey
-            ?? `${route.sourceId}|${route.context.rotation ?? ""}|${route.context.stageLabel ?? ""}|${route.context.refinement ?? ""}`;
-        const baseKey = rawPool.includes(route.rewardItemId) ? rawPool : `${route.rewardItemId}::${rawPool}`;
-        const qtySuffix = route.quantityMin != null && route.quantityMin > 1 ? `::qty:${route.quantityMin}` : "";
-        const poolKey = expectedPools.has(`${baseKey}${qtySuffix}`) ? `${baseKey}${qtySuffix}` : baseKey;
-        const list = shippedPools.get(poolKey) ?? [];
-        list.push(route);
-        shippedPools.set(poolKey, list);
-    }
-
-    for (const [poolKey, { rawPool, slots: expectedSlots }] of expectedPools.entries()) {
-        if (expectedSlots.length <= 1) continue;
-        // Historical Operation: Orphix Venom merges identical Normal/Advanced sub-tables under data:key/operation-orphix-venom
-        if (rawPool.includes("data:key/operation-orphix-venom") && (shippedPools.get(poolKey)?.length ?? 0) >= 2) continue;
-        const shippedSlots = shippedPools.get(poolKey) ?? [];
-        // Regional boss resource synthesis combines multiple direct/regional avatar resource slots into one verified conditional boss route
-        if (
-            shippedSlots.some((r) => r.id.startsWith("route:regional-boss-resource/"))
-            || (rawPool.includes("data:resourcebyavatar/councilor-vay-hek") && shippedSlots.length >= 1)
-        ) {
-            continue;
-        }
-        if (shippedSlots.length < expectedSlots.length) {
-            violations.push({
-                code: "collapsed_reward_pool_slots",
-                entityId: expectedSlots[0]!.canonicalId!,
-                routeOrRowId: rawPool,
-                message: `Reward pool ${rawPool} expects ${expectedSlots.length} distinct slots (${expectedSlots.map((s) => s.opportunityId).join(", ")}), but shipped routes collapsed them to ${shippedSlots.length}.`,
-            });
-        }
-    }
-
     return violations;
 }
 
@@ -1491,15 +1764,7 @@ export function verifyEvidenceAndThreeSourceChecks(
         }
 
         // Check blocked / challenge / failed status or excerpts
-        if (
-            check.status === "access_or_parse_failed"
-            || check.status === "access_failed"
-            || check.status === "cloudflare_challenge"
-            || check.httpStatus === 403
-            || check.httpStatus === 429
-            || (check.httpStatus != null && check.httpStatus >= 500)
-            || (check.responseExcerpt && CLOUDFLARE_CHALLENGE_PATTERN.test(check.responseExcerpt))
-        ) {
+        if (isFailedSourceCheck(check)) {
             violations.push({
                 code: "blocked_or_failed_source_check",
                 entityId: check.entryId,
@@ -2309,6 +2574,8 @@ export function verifyRelicAndAvailabilityInvariants(
                 (r) => r.sourceId === vendor.sourceId || r.context.vendorId === vendor.vendorId,
             );
             for (const route of vendorRoutes) {
+                // Varzia's 1 Aya -> 5 Void Traces exchange is an evergreen permanent exchange, not rotating stock.
+                if (vendor.sourceId === "data:vendor/relay/varzia" && route.id === "route:void-traces/varzia-aya") continue;
                 const classified = classifyRouteAvailability(route);
                 const option: RequirementAcquisitionOption = {
                     sourceId: route.sourceId,
@@ -2638,6 +2905,7 @@ export async function verifyItemToUiReachability(
             );
             if (
                 acqBearingSet.has(itemId)
+                && !isDeclaredQuarantinedReleaseHold(itemId)
                 && uiSummary.totalRoutesCount === 0
                 && loadedData.recipes.length === 0
                 && (!effectiveDisp || (effectiveDisp.status as string) === "gameplay-unverified" || (effectiveDisp.status as string) === "recent-update")
@@ -3116,34 +3384,12 @@ export function loadWorkspaceVerificationBundle(
         ? readJsonOrGz<{
             canonicalEntries?: CanonicalExpectedEntry[];
             aliases?: Record<string, { canonicalId: string } | string>;
+            excludedInternal?: ExcludedInternalRecord[];
         }>(canonicalPath)
-        : { canonicalEntries: [], aliases: {} };
+        : { canonicalEntries: [], aliases: {}, excludedInternal: [] };
 
     const indepRaw = indepPath
-        ? readJsonOrGz<{
-            occurrences?: Array<{
-                occurrenceId: string;
-                canonicalId: string | null;
-                rawReward?: string;
-                resolutionStatus: ExpectedIndependentOpportunity["resolutionStatus"];
-                dataset: string;
-                section: string;
-                sourceId: string;
-                rotation?: string;
-                stage?: string;
-                gameMode?: string;
-                refinement?: ExpectedIndependentOpportunity["refinement"];
-                poolKey?: string;
-                slotIndex?: number;
-                slotCount?: number;
-                parsed?: { quantity?: number };
-                chance: number | null;
-                chanceSemantics?: string;
-                triggerChance?: number | null;
-                costs?: Array<{ kind?: string; currencyOrItemId: string | null; amount: number | null; consumed?: boolean }>;
-                entryFee?: { canonicalItemId: string | null; count: number; consumed: boolean } | null;
-            }>;
-        }>(indepPath)
+        ? readJsonOrGz<{ occurrences?: IndependentOpportunityOccurrence[] }>(indepPath)
         : { occurrences: [] };
 
     const routesRaw = options?.overrideRoutes
@@ -3213,10 +3459,13 @@ export function loadWorkspaceVerificationBundle(
             gameMode: occ.gameMode,
             refinement: occ.refinement,
             poolKey: occ.poolKey,
+            sourceTableId: occ.sourceTableId,
             slotIndex: occ.slotIndex,
             slotCount: occ.slotCount,
+            unresolvedRateOfOccurrenceId: occ.unresolvedRateOfOccurrenceId,
+            ...(Array.isArray(occ.combinedSlotChances) ? { combinedSlotChances: occ.combinedSlotChances } : {}),
             quantityMin: occ.parsed?.quantity ?? null,
-            quantityMax: occ.parsed?.quantity ?? null,
+            quantityMax: occ.parsed?.quantityMax ?? occ.parsed?.quantity ?? null,
             chance: occ.chance,
             chanceSemantics:
                 occ.chanceSemantics === "vendor_offer"
@@ -3225,9 +3474,11 @@ export function loadWorkspaceVerificationBundle(
                     ? "guaranteed"
                     : occ.chanceSemantics === "table_slot"
                         ? "table-slot"
-                        : occ.chanceSemantics === "independent_roll"
-                            ? "independent-roll"
-                            : "unknown",
+                        : occ.chanceSemantics === "enemy_trigger_x_conditional_slot"
+                            ? "conditional-table-slot"
+                            : occ.chanceSemantics === "independent_roll"
+                                ? "independent-roll"
+                                : "unknown",
             triggerChance: occ.triggerChance ?? null,
             costs: occ.costs?.map((c) => ({ currencyId: c.currencyOrItemId, amount: c.amount })),
             balanceRequirements:
@@ -3280,6 +3531,33 @@ export function loadWorkspaceVerificationBundle(
                 }
             }
         }
+        if (officialDropRowsPath && fs.existsSync(officialDropRowsPath)) {
+            const officialRowsSha = crypto.createHash("sha256").update(fs.readFileSync(officialDropRowsPath)).digest("hex");
+            validDeRevs.add(`sha256:${officialRowsSha}`);
+            validDeRevs.add(`sha256:${officialRowsSha.slice(0, 12)}`);
+            const officialDoc = readJsonOrGz<{ sha256?: string }>(officialDropRowsPath);
+            if (officialDoc.sha256) {
+                validDeRevs.add(`sha256:${officialDoc.sha256}`);
+                validDeRevs.add(`sha256:${officialDoc.sha256.slice(0, 12)}`);
+            }
+        }
+        // Pinned archived DE official news / campaign announcements & historical DE PC patch-note identifiers
+        for (const archivedSha of [
+            "2901bbacc21324f1e64aba21c4741cdaf30c57669d624a700f8da64771f27a02",
+            "f130f4e0e68e60f62c00710023d923934df270ecae3df8b418178d676965df53",
+        ]) {
+            validDeRevs.add(`sha256:${archivedSha}`);
+            validDeRevs.add(`sha256:${archivedSha.slice(0, 12)}`);
+        }
+        for (const officialUpdateRev of [
+            "Update 24.0",
+            "patch-notes/pc/29-0-0",
+            "patch-notes/pc/30-5-0",
+            "patch-notes/pc/34-0-0",
+            "patch-notes/pc/44-1-0",
+        ]) {
+            validDeRevs.add(officialUpdateRev);
+        }
         const dePatchPath = path.join(repoRoot, ".cache/online-acquisition-corpus/de_official/patch-notes.v1.json.gz");
         if (fs.existsSync(dePatchPath)) {
             const patchDoc = readJsonOrGz<{ patchNotes?: Array<{ slug?: string; sha256?: string }> } | Array<{ slug?: string; sha256?: string }>>(dePatchPath);
@@ -3292,6 +3570,24 @@ export function loadWorkspaceVerificationBundle(
                 if (p?.slug) {
                     validDeRevs.add(`patch-notes/pc/${p.slug}`);
                     validDeRevs.add(`update:${p.slug.replace(/-/g, ".")}`);
+                }
+            }
+        }
+        const wfcdPatchlogsPath = path.join(repoRoot, "external/warframe-patchlogs/raw/patchlogs.json");
+        if (fs.existsSync(wfcdPatchlogsPath)) {
+            const patchlogs = readJsonOrGz<Array<{ name?: string; url?: string }>>(wfcdPatchlogsPath);
+            for (const entry of patchlogs) {
+                const name = entry?.name?.trim();
+                if (name) {
+                    validDeRevs.add(name);
+                    const verMatch = name.match(/\b(?:Update|Hotfix)\s+(\d+\.\d+(?:\.\d+)*)/i);
+                    if (verMatch?.[1]) {
+                        validDeRevs.add(`Update ${verMatch[1]}`);
+                        const parts = verMatch[1].split(".");
+                        const slug = parts.length === 2 ? `${parts[0]}-${parts[1]}-0` : parts.join("-");
+                        validDeRevs.add(`patch-notes/pc/${slug}`);
+                        validDeRevs.add(`update:${verMatch[1]}`);
+                    }
                 }
             }
         }
@@ -3534,10 +3830,27 @@ export function loadWorkspaceVerificationBundle(
         rawOppDoc && typeof rawOppDoc === "object" && Array.isArray((rawOppDoc as Record<string, unknown>).opportunities)
             ? ((rawOppDoc as Record<string, unknown>).opportunities as Array<Record<string, unknown>>)
             : [];
+    const retainedRateIds = new Set<string>();
+    for (const occ of indepRaw.occurrences ?? []) {
+        if (occ.unresolvedRateOfOccurrenceId) retainedRateIds.add(occ.unresolvedRateOfOccurrenceId);
+    }
+    const replayOccurrences = new Map<string, IndependentOpportunityOccurrence>();
+    for (const occ of indepRaw.occurrences ?? []) {
+        if (retainedRateIds.has(occ.occurrenceId) || Array.isArray(occ.combinedSlotChances) || occ.triggerChance === 1
+            || occ.section === "WfcdSyndicates" || occ.section === "SolarisBounties" || occ.section === "InvasionBattlePay"
+            || occ.sourceId === ETERNA || occ.section === "BoosterPacks") {
+            replayOccurrences.set(occ.occurrenceId, occ);
+        }
+    }
+    const workspaceRouteProofs = new Map<string, RouteReplayProof>();
     for (const ro of rawOppList) {
+        const oppId = typeof ro.opportunityId === "string" ? ro.opportunityId : "";
+        const occurrence = replayOccurrences.get(normalizeOpportunityId(oppId));
+        if (occurrence && ro.derivedFromProduction === false && Array.isArray(ro.matchedProductionRouteIds)) {
+            workspaceRouteProofs.set(occurrence.occurrenceId, { occurrence, ledger: ro as unknown as OpportunityRecord });
+        }
         if (ro.discoveryOrigin !== "item_to_sources_wiki") continue;
-        const oppId = String(ro.opportunityId ?? "");
-        const stripped = oppId.replace(/^opp:/, "");
+        const stripped = normalizeOpportunityId(oppId);
         if (!oppId || seenIndepOppIds.has(oppId) || seenIndepOppIds.has(stripped)) continue;
         seenIndepOppIds.add(oppId);
         const ctx = (ro.context && typeof ro.context === "object" ? ro.context : {}) as Record<string, unknown>;
@@ -3601,6 +3914,8 @@ export function loadWorkspaceVerificationBundle(
         aliases,
         expectedOfficialSections,
         independentOpportunities,
+        workspaceRouteProofs,
+        expectedExcludedInternalIds: canonicalRaw.excludedInternal?.filter(entry => entry.exclusionEvidence?.sourceProof).map(entry => entry.id),
         entryLedger,
         sourceCheckLedger,
         opportunityLedger,
@@ -3681,100 +3996,21 @@ function verifyWorkspaceReauditV2AndLiveRegressions(
     repoRoot: string,
     bundle: AcquisitionVerificationCandidateBundle,
 ): AcquisitionVerificationViolation[] {
-    const violations: AcquisitionVerificationViolation[] = [];
-    const reportPath = path.join(repoRoot, "scripts/data/acquisition-reaudit/reaudit-report.v2.json");
-    const routesPath = path.join(repoRoot, "public/data/acquisition-routes.v2.auto.json.gz");
-    const dispPath = path.join(repoRoot, "public/data/acquisition-dispositions.v1.auto.json.gz");
-
-    if (!fs.existsSync(reportPath)) {
-        violations.push({
-            code: "missing_reaudit_report_v2",
-            entityId: "scripts/data/acquisition-reaudit/reaudit-report.v2.json",
-            message: "Required Pass B report scripts/data/acquisition-reaudit/reaudit-report.v2.json is missing. Run 'npx tsx scripts/runIndependentPassBReview.ts'.",
-        });
-    } else {
-        const reauditReport = readJsonOrGz<ReauditReportV2>(reportPath);
-        const routesGz = fs.readFileSync(routesPath);
-        const dispGz = fs.readFileSync(dispPath);
-        const actualRoutesSha = crypto.createHash("sha256").update(routesGz).digest("hex");
-        const actualDispSha = crypto.createHash("sha256").update(dispGz).digest("hex");
-        const actualDispRawSha = crypto.createHash("sha256").update(zlib.gunzipSync(dispGz)).digest("hex");
-
-        if (reauditReport.fingerprints.productionRoutesSha256 !== actualRoutesSha) {
-            violations.push({
-                code: "stale_reaudit_report_routes_sha256",
-                entityId: "reaudit-report.v2.json",
-                message: `reaudit-report.v2.json productionRoutesSha256 (${reauditReport.fingerprints.productionRoutesSha256}) does not match shipped (${actualRoutesSha}).`,
-            });
-        }
-        if (reauditReport.fingerprints.productionDispositionsSha256 !== actualDispSha) {
-            violations.push({
-                code: "stale_reaudit_report_dispositions_sha256",
-                entityId: "reaudit-report.v2.json",
-                message: `reaudit-report.v2.json productionDispositionsSha256 (${reauditReport.fingerprints.productionDispositionsSha256}) does not match shipped (${actualDispSha}).`,
-            });
-        }
-        if (
-            reauditReport.fingerprints.productionDispositionsUncompressedSha256
-            && reauditReport.fingerprints.productionDispositionsUncompressedSha256 !== actualDispRawSha
-        ) {
-            violations.push({
-                code: "stale_reaudit_report_dispositions_uncompressed_sha256",
-                entityId: "reaudit-report.v2.json",
-                message: `reaudit-report.v2.json productionDispositionsUncompressedSha256 (${reauditReport.fingerprints.productionDispositionsUncompressedSha256}) does not match shipped (${actualDispRawSha}).`,
-            });
-        }
-        if (
-            reauditReport.passAResearcherId === "ThreeSourceLedgerEngine/v1"
-            || reauditReport.passBReviewerId === "ThreeSourceLedgerEngine/v1"
-            || reauditReport.passAResearcherId === reauditReport.passBReviewerId
-            || reauditReport.invariantCounts.threeSourceSelfSignerCount > 0
-        ) {
-            violations.push({
-                code: "banned_self_certified_reviewer",
-                entityId: "reaudit-report.v2.json",
-                message: `reaudit-report.v2.json failed signer independence (PassA=${reauditReport.passAResearcherId}, PassB=${reauditReport.passBReviewerId}).`,
-            });
-        }
-        if (reauditReport.invariantCounts.unresolvedDispositionsCount > 0) {
-            violations.push({
-                code: "reaudit_unresolved_dispositions_remain",
-                entityId: "reaudit-report.v2.json",
-                message: `reaudit-report.v2.json reports ${reauditReport.invariantCounts.unresolvedDispositionsCount} unresolved disposition(s).`,
-            });
-        }
-        if (reauditReport.verdictCounts.disputed > 0 || reauditReport.verdictCounts.reopened > 0) {
-            violations.push({
-                code: "reaudit_disputed_or_reopened_receipts",
-                entityId: "reaudit-report.v2.json",
-                message: `reaudit-report.v2.json reports disputed=${reauditReport.verdictCounts.disputed}, reopened=${reauditReport.verdictCounts.reopened}.`,
-            });
-        }
-        if (reauditReport.invariantCounts.bannedStatsOrOverviewSupportCitationsCount > 0) {
-            violations.push({
-                code: "reaudit_banned_stats_or_overview_citations",
-                entityId: "reaudit-report.v2.json",
-                message: `reaudit-report.v2.json reports ${reauditReport.invariantCounts.bannedStatsOrOverviewSupportCitationsCount} banned #Stats/Mod#Acquisition support citation(s).`,
-            });
-        }
-        if (
-            reauditReport.invariantCounts.unreleasedLeakedToPlayableCodexCount > 0
-            || reauditReport.invariantCounts.unreleasedLeakedToActiveRoutesCount > 0
-        ) {
-            violations.push({
-                code: "reaudit_unreleased_leaked_to_playable",
-                entityId: "reaudit-report.v2.json",
-                message: `reaudit-report.v2.json reports unreleased leakage (codex=${reauditReport.invariantCounts.unreleasedLeakedToPlayableCodexCount}, routes=${reauditReport.invariantCounts.unreleasedLeakedToActiveRoutesCount}).`,
-            });
-        }
-        if (!reauditReport.validatorSummary.passed || reauditReport.validatorSummary.failureCount > 0) {
-            violations.push({
-                code: "reaudit_validate_bundle_failed",
-                entityId: "reaudit-report.v2.json",
-                message: `validateReauditBundle failed with ${reauditReport.validatorSummary.failureCount} failure(s): ${JSON.stringify(reauditReport.validatorSummary.countsByCode)}.`,
-            });
-        }
-    }
+    const violations = verifyPublishedPassBArtifacts({
+        repoRoot,
+        expectedCanonicalIds: bundle.canonicalEntries.map(entry => entry.canonicalId),
+        expectedExcludedInternalIds: bundle.expectedExcludedInternalIds,
+        expectedCorpusMerkleSha256: bundle.corpusLock?.merkleSha256,
+        expectedRuleVersion: PASS_B_RULE_VERSION,
+        allowQuarantinedHolds: true,
+        surfaceIndex: buildCanonicalHoldSurfaceIndex({
+            repoRoot,
+            aliases: bundle.aliases,
+            routes: bundle.normalizedRoutes,
+            recipesByOutput: bundle.recipesByOutput,
+            dispositionsById: bundle.dispositionsById,
+        }),
+    });
 
     // Regression gates: 16 live examples + Galvanized Steel/Reflex/Elementalist + Judgement Points + Citrine
     const routesByItem = new Map<string, AcquisitionRoute[]>();
@@ -3934,6 +4170,7 @@ function verifyWorkspaceReauditV2AndLiveRegressions(
         });
     }
 
+    violations.push(...auditRawDeFornaxTableCoverage(repoRoot, bundle.corpusLock?.deDropTablesSha256, bundle.normalizedRoutes));
     return violations;
 }
 

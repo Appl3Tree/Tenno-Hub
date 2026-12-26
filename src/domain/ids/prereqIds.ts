@@ -26,6 +26,18 @@
 //   wiki.warframe.com/w/Sortie | wiki.warframe.com/w/Arbitrations
 //   wiki.warframe.com/w/Archon_Hunt | wiki.warframe.com/w/Helminth
 
+import {
+    PR_AWAKENING,
+    PR_DUVIRI_PARADOX,
+    PR_JUNCTION_SATURN_URANUS,
+    PR_TAU_PROLOGUE,
+    PR_TAU_PROLOGUE_ERIS_MORTEM,
+    PR_TAU_PROLOGUE_LUA,
+    PR_TAU_PROLOGUE_VESSEL,
+    PR_TAU_QUEST,
+    PR_VORS_PRIZE,
+} from "./spoilerPrereqIds";
+
 export const PR = {
 
     // =========================================================================
@@ -35,8 +47,8 @@ export const PR = {
     // -------------------------------------------------------------------------
     // Arc 1 — The Awakening (tutorial + early game)
     // -------------------------------------------------------------------------
-    AWAKENING:              "quest_awakening",             // Canonical name: Awakening; direct predecessor to Vor's Prize
-    VORS_PRIZE:             "quest_vors_prize",             // Forced tutorial after Awakening; installs base Orbiter segments
+    AWAKENING:              PR_AWAKENING,                  // Canonical name: Awakening; direct predecessor to Vor's Prize
+    VORS_PRIZE:             PR_VORS_PRIZE,                  // Forced tutorial after Awakening; installs base Orbiter segments
     THE_TEACHER:            "quest_the_teacher",            // Modding tutorial (Update 40, Oct 2025)
     ONCE_AWAKE:             "quest_once_awake",             // Mercury Grineer arc; req. Mercury Junction
     ARCHWING:               "quest_the_archwing",           // Unlocks Archwing gear + missions; current wiki page lists Mars Junction
@@ -71,7 +83,7 @@ export const PR = {
     // Current Codex unlock is the Saturn → Uranus Junction reward; completion is
     // REQUIRED for The Hex even though it is not part of the main quest spine.
     // -------------------------------------------------------------------------
-    DUVIRI_PARADOX:         "quest_the_duviri_paradox",     // Unlocks The Circuit, Drifter Intrinsics, Incarnon Genesis adapters;
+    DUVIRI_PARADOX:         PR_DUVIRI_PARADOX,              // Unlocks The Circuit, Drifter Intrinsics, Incarnon Genesis adapters;
                                                             //   required prerequisite for The Hex
 
     // -------------------------------------------------------------------------
@@ -88,11 +100,11 @@ export const PR = {
     THE_OLD_PEACE:          "quest_the_old_peace",          // Dark Refractory / Descendia content; req. The Lotus Eaters
     JADE_SHADOWS_CONSTELLATIONS: "quest_jade_shadows_constellations", // Update 43; requires Jade Shadows
     THE_HEX_FINALE:         "quest_the_hex_finale",         // Update 38 epilogue; all Hex members Liked at rank 3
-    TAU_PROLOGUE:           "quest_tau_prologue_series",    // Legacy series-completion key, migrated to the released chapters below
-    TAU_PROLOGUE_LUA:       "quest_tau_prologue_lua",       // First released Prologue to Tau quest; requires The Hex and The Old Peace
-    TAU_PROLOGUE_VESSEL:    "quest_tau_prologue_vessel",    // Second released Prologue to Tau quest; requires Lua
-    TAU_PROLOGUE_ERIS_MORTEM: "quest_tau_prologue_eris_mortem", // Third released Prologue to Tau quest; requires Vessel
-    TAU_QUEST:              "quest_tau",                      // Unlocks access to the Tau System; req. Prologue to Tau chapters
+    TAU_PROLOGUE:           PR_TAU_PROLOGUE,                // Legacy series-completion key, migrated to the released chapters below
+    TAU_PROLOGUE_LUA:       PR_TAU_PROLOGUE_LUA,            // First released Prologue to Tau quest; requires The Hex and The Old Peace
+    TAU_PROLOGUE_VESSEL:    PR_TAU_PROLOGUE_VESSEL,         // Second released Prologue to Tau quest; requires Lua
+    TAU_PROLOGUE_ERIS_MORTEM: PR_TAU_PROLOGUE_ERIS_MORTEM,  // Third released Prologue to Tau quest; requires Vessel
+    TAU_QUEST:              PR_TAU_QUEST,                   // Unlocks access to the Tau System; req. Prologue to Tau chapters
 
     // =========================================================================
     // SIDE QUESTS — Feature Gates
@@ -142,7 +154,7 @@ export const PR = {
     JUNCTION_CERES_JUPITER:         "junction_ceres_jupiter",        // Stable legacy key for the current Deimos-located Jupiter Junction
     JUNCTION_JUPITER_EUROPA:        "junction_jupiter_europa",
     JUNCTION_EUROPA_SATURN:         "junction_europa_saturn",
-    JUNCTION_SATURN_URANUS:         "junction_saturn_uranus",
+    JUNCTION_SATURN_URANUS:         PR_JUNCTION_SATURN_URANUS,
     JUNCTION_URANUS_NEPTUNE:        "junction_uranus_neptune",
     JUNCTION_NEPTUNE_PLUTO:         "junction_neptune_pluto",
     JUNCTION_PLUTO_SEDNA:           "junction_pluto_sedna",          // Stable key for current Pluto → Eris Junction (profile mapping)
@@ -283,7 +295,11 @@ export const PR = {
     // (Track when specific rank-gated content becomes available)
     // =========================================================================
 
-    SYNDICATE_CONCLAVE_RANK3:       "syndicate_conclave_rank3",
+    SYNDICATE_CONCLAVE_RANK1:       "syndicate_conclave_rank1",         // Mistral
+    SYNDICATE_CONCLAVE_RANK2:       "syndicate_conclave_rank2",         // Whirlwind
+    SYNDICATE_CONCLAVE_RANK3:       "syndicate_conclave_rank3",         // Tempest
+    SYNDICATE_CONCLAVE_RANK4:       "syndicate_conclave_rank4",         // Hurricane
+    SYNDICATE_CONCLAVE_RANK5:       "syndicate_conclave_rank5",         // Typhoon
 
     // The Quills (Cetus) — gates Amp tiers and Mask of the Revenant:
     SYNDICATE_QUILLS_RANK1:         "syndicate_quills_rank1",           // Mote — T1 Amp parts
@@ -315,8 +331,11 @@ export const PR = {
     SYNDICATE_NECRALOID_RANK1:      "syndicate_necraloid_rank1",        // Clearance: Agnesis
     SYNDICATE_NECRALOID_RANK2:      "syndicate_necraloid_rank2",        // Clearance: Modus
     SYNDICATE_NECRALOID_RANK3:      "syndicate_necraloid_rank3",        // Clearance: Odima — Bonewidow blueprint
-    SYNDICATE_VOX_SOLARIS_RANK1:    "syndicate_vox_solaris_rank1",
-    SYNDICATE_VOX_SOLARIS_RANK2:    "syndicate_vox_solaris_rank2",
+    SYNDICATE_VOX_SOLARIS_RANK1:    "syndicate_vox_solaris_rank1",      // Operative
+    SYNDICATE_VOX_SOLARIS_RANK2:    "syndicate_vox_solaris_rank2",      // Agent
+    SYNDICATE_VOX_SOLARIS_RANK3:    "syndicate_vox_solaris_rank3",      // Hand
+    SYNDICATE_VOX_SOLARIS_RANK4:    "syndicate_vox_solaris_rank4",      // Instrument
+    SYNDICATE_VOX_SOLARIS_RANK5:    "syndicate_vox_solaris_rank5",      // Shadow
     SYNDICATE_SOLARIS_RANK5:        "syndicate_solaris_united_rank5",   // Old Mate — required for Orb Vallis heists
     SYNDICATE_SOLARIS_RANK1:        "syndicate_solaris_united_rank1",   // Outworlder
     SYNDICATE_SOLARIS_RANK2:        "syndicate_solaris_united_rank2",   // Rapscallion

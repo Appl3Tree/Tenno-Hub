@@ -7,7 +7,6 @@ const SOURCE_BY_PATH: ReadonlyArray<readonly [path: string, sources: string[]]> 
     ["/Lotus/Types/Recipes/WarframeSkins/AvatarBloodABlueprint", ["data:vendor/arbitrations/galatea"]],
     ["/Lotus/Types/Recipes/WarframeSkins/EmberImmortalBlueprint", ["data:market/platinum"]],
     ["/Lotus/Types/Recipes/WarframeSkins/ExcaliburImmortalBlueprint", ["data:market/platinum"]],
-    ["/Lotus/Types/Recipes/WarframeSkins/FootstepsEidolonBlueprint", ["data:nightwave/rank-reward"]],
     ["/Lotus/Types/Recipes/WarframeSkins/FootstepsPetalsBlueprint", ["data:vendor/arbitrations/galatea"]],
     ["/Lotus/Types/Recipes/WarframeSkins/FrostImmortalBlueprint", ["data:market/platinum"]]
 ] as const;

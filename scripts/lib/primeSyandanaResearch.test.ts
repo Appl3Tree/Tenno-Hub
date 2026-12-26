@@ -9,13 +9,14 @@ const research = JSON.parse(readFileSync("scripts/data/acquisition-overhaul/prim
 const catalog = Object.fromEntries(research.entries.map(e => [e.itemId, { displayName: e.name }]));
 
 describe("Prime Syandana offers", () => {
-    it("separates evergreen, rotating, current and retired access", () => {
+    it("keeps expired Prime Access offers separate from rotating Resurgence offers", () => {
         const routes = buildPrimeSyandanaRoutes([], catalog, research);
         expect(routes).toHaveLength(80);
         expect(new Set(routes.map(routeSemanticMatchKey)).size).toBe(80);
         expect(routes.filter(r => classifyRouteAvailability(r) === "permanent")).toHaveLength(7);
         expect(routes.filter(r => classifyRouteAvailability(r) === "rotational")).toHaveLength(34);
-        expect(routes.filter(r => classifyRouteAvailability(r) === "retired")).toHaveLength(38);
+        expect(routes.filter(r => r.sourceId === "data:market/prime-access" && classifyRouteAvailability(r) === "currently-inaccessible")).toHaveLength(38);
+        expect(routes.some(r => classifyRouteAvailability(r) === "retired")).toBe(false);
         expect(routes.filter(r => classifyRouteAvailability(r) === "event-limited")).toHaveLength(1);
         expect(routes.filter(r => r.sourceId === "data:vendor/relay/varzia")
             .every(r => r.costs[0]?.currencyId === "currency:regal-aya" && r.costs[0]?.amount === 2)).toBe(true);
