@@ -19,7 +19,9 @@ import {
     resolveLiveKindFilter,
 } from "../starChartModeDirectory";
 import {
+    canInlineStepRewardCount,
     getRewardItemStatus,
+    hasRecordedArcaneRankData,
     matchesRewardStatusFilter,
     resolveRewardMasteryTarget,
     summarizeActivityDropProgress,
@@ -164,5 +166,37 @@ describe("Star Chart display helpers", () => {
 
         const progress = summarizeActivityDropProgress([khoraChassisBp, formaBp], inv, { mastered: { [khora]: true }, overLevelMastered: {} });
         expect(progress).toEqual({ total: 2, owned: 1, masterableTotal: 1, mastered: 1 });
+    });
+
+    it("keeps mixed-rank and unknown-rank Arcanes read-only for inline stepping while summing all copies", () => {
+        const arcanePath = "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup";
+        const arcaneId = `mods:${arcanePath}` as CatalogId;
+        const mixedInventory = {
+            counts: {},
+            arcaneRankCounts: { [arcanePath]: { "5": 1, "0": 2 } },
+            arcaneUnknownRankCounts: { [arcanePath]: 1 },
+        } as Parameters<typeof getRewardItemStatus>[1];
+        const status = getRewardItemStatus(arcaneId, mixedInventory, { mastered: {}, overLevelMastered: {} }, []);
+        expect(status.kind).toBe("arcane");
+        expect(status.ownedCount).toBe(4);
+        expect(status.isOwned).toBe(true);
+        expect(canInlineStepRewardCount(status)).toBe(false);
+        expect(hasRecordedArcaneRankData(mixedInventory, arcanePath)).toBe(true);
+        expect(hasRecordedArcaneRankData({ counts: {} }, arcanePath)).toBe(false);
+
+        const itemPrefixedArcane = "items:/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit" as CatalogId;
+        const itemArcanePath = "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit";
+        const itemArcaneStatus = getRewardItemStatus(
+            itemPrefixedArcane,
+            {
+                counts: {},
+                arcaneRankCounts: { [itemArcanePath]: { "3": 1, "0": 1 } },
+            } as Parameters<typeof getRewardItemStatus>[1],
+            { mastered: {}, overLevelMastered: {} },
+            [],
+        );
+        expect(itemArcaneStatus.kind).toBe("arcane");
+        expect(itemArcaneStatus.ownedCount).toBe(2);
+        expect(canInlineStepRewardCount(itemArcaneStatus)).toBe(false);
     });
 });

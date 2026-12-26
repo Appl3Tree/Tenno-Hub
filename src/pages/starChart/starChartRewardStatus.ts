@@ -4,7 +4,9 @@ import { getEquipmentMasteryScale } from "../../domain/catalog/masteryEquipment"
 import { isOverLevelWeapon } from "../../domain/catalog/overLevelWeapons";
 import { getGoalCatalogKindForCatalogId, getOwnedCountForCatalogId, type GoalCatalogKind } from "../../domain/goals/catalogGoals";
 import { getExactProductionRecipeForBlueprint, getProductionCraftingUses } from "../../domain/items/productionFarmingRecipes";
+import { getHighestOwnedArcaneRankWithFallback } from "../../domain/logic/arcaneInventory";
 import type { UserGoalV1 } from "../../domain/models/userState";
+import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
 import type { Inventory } from "../../domain/types";
 
 export interface RewardMasteryStateLike {
@@ -56,18 +58,54 @@ export function isCatalogIdMastered(
     return false;
 }
 
+export function resolveRewardCatalogKind(catalogId: CatalogId): GoalCatalogKind {
+    const detailRef = getSearchDetailRefForCatalogId(catalogId);
+    if (detailRef?.kind === "arcane") return "arcane";
+    const rec = FULL_CATALOG.recordsById[catalogId];
+    if (rec?.categories?.some((category) => category.toLowerCase() === "arcane" || category.toLowerCase() === "arcanes")) {
+        return "arcane";
+    }
+    const raw = (rec?.raw ?? null) as { type?: unknown; category?: unknown; categories?: unknown; data?: { type?: unknown } } | null;
+    if (Array.isArray(raw?.categories) && raw.categories.some((category) => {
+        const lower = String(category).toLowerCase();
+        return lower === "arcane" || lower === "arcanes";
+    })) {
+        return "arcane";
+    }
+    const type = String(raw?.type ?? raw?.data?.type ?? "").toLowerCase();
+    const category = String(raw?.category ?? "").toLowerCase();
+    if (type.includes("arcane") || category === "arcane" || category === "arcanes") return "arcane";
+    if (detailRef?.kind === "mod") return "mod";
+    return getGoalCatalogKindForCatalogId(catalogId);
+}
+
 export function getRecordedRewardStock(catalogId: CatalogId, inventory: Inventory): number | null {
+    const kind = resolveRewardCatalogKind(catalogId);
+    const bare = stripCatalogPrefix(catalogId);
+    if (kind === "arcane") {
+        const modsKey = `mods:${bare}`;
+        const recordedFlat = getRecordedOwnedStock(modsKey, inventory) ?? getRecordedOwnedStock(catalogId, inventory);
+        if (recordedFlat !== null) return recordedFlat;
+        const rankCounts = inventory.arcaneRankCounts?.[bare];
+        const unknownCount = Math.max(0, Math.floor(Number(inventory.arcaneUnknownRankCounts?.[bare] ?? 0) || 0));
+        if (rankCounts || inventory.arcaneUnknownRankCounts?.[bare] !== undefined) {
+            const rankTotal = Object.values(rankCounts ?? {}).reduce(
+                (sum, value) => sum + Math.max(0, Math.floor(Number(value) || 0)),
+                0,
+            );
+            return rankTotal + unknownCount;
+        }
+        if (inventory.arcaneRanks?.[bare] !== undefined) {
+            return getHighestOwnedArcaneRankWithFallback(inventory.arcaneRanks[bare], 0) !== null ? 1 : 0;
+        }
+        return null;
+    }
+
     const count = getOwnedCountForCatalogId(catalogId, inventory);
     if (count > 0) return count;
     const flat = getRecordedOwnedStock(catalogId, inventory);
     if (flat !== null) return flat;
-    const kind = getGoalCatalogKindForCatalogId(catalogId);
-    const bare = stripCatalogPrefix(catalogId);
-    if (kind === "arcane") {
-        if (inventory.arcaneRankCounts?.[bare] || inventory.arcaneUnknownRankCounts?.[bare] !== undefined || inventory.arcaneRanks?.[bare] !== undefined) {
-            return 0;
-        }
-    } else if (kind === "mod") {
+    if (kind === "mod") {
         if (inventory.modRankCounts?.[bare] || inventory.modUnknownRankCounts?.[bare] !== undefined || inventory.modRanks?.[bare] !== undefined) {
             return 0;
         }
@@ -150,6 +188,24 @@ export function resolveRewardMasteryTarget(catalogId: CatalogId): RewardMasteryT
     return null;
 }
 
+export function canInlineStepRewardCount(status: Pick<RewardItemStatus, "kind">): boolean {
+    return status.kind !== "arcane";
+}
+
+export function hasRecordedArcaneRankData(
+    inventory: Pick<Inventory, "counts" | "arcaneRanks" | "arcaneRankCounts" | "arcaneUnknownRankCounts">,
+    rawPath: string,
+): boolean {
+    const rankCounts = inventory.arcaneRankCounts?.[rawPath];
+    if (rankCounts && Object.values(rankCounts).some((count) => Number(count) > 0)) return true;
+    const unknownCount = Math.max(0, Math.floor(Number(inventory.arcaneUnknownRankCounts?.[rawPath] ?? 0) || 0));
+    if (unknownCount > 0) return true;
+    const legacyRanks = inventory.arcaneRanks?.[rawPath];
+    if (legacyRanks && Object.values(legacyRanks).some((count) => Number(count) > 0)) return true;
+    const flatCount = Math.max(0, Math.floor(Number(inventory.counts?.[`mods:${rawPath}`] ?? inventory.counts?.[rawPath] ?? 0) || 0));
+    return flatCount > 0;
+}
+
 export function getRewardItemStatus(
     catalogId: CatalogId,
     inventory: Inventory,
@@ -157,7 +213,7 @@ export function getRewardItemStatus(
     goals: readonly UserGoalV1[],
 ): RewardItemStatus {
     const canonical = getCanonicalCatalogId(catalogId) as CatalogId;
-    const kind = getGoalCatalogKindForCatalogId(canonical);
+    const kind = resolveRewardCatalogKind(canonical);
     const ownedCount = getRecordedRewardStock(canonical, inventory);
     const isOwned = (ownedCount ?? 0) > 0;
     const masteryTarget = resolveRewardMasteryTarget(canonical);

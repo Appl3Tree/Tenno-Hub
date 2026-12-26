@@ -36,8 +36,10 @@ import { formatSourceDisplayLabel } from "../../utils/sourceLabels";
 import { EMPTY_NODE_COMPLETED, VORS_PRIZE_IMPLIES_COMPLETED, groupPlanetNodesForDisplay, type NodeGroup } from "./starChartMapData";
 import { buildSourceToItemsIndex, itemNameKey, safeNormalizeSourceId, type ItemRow } from "./starChartUtils";
 import {
+    canInlineStepRewardCount,
     getRecordedRewardStock,
     getRewardItemStatus,
+    hasRecordedArcaneRankData,
     matchesRewardStatusFilter,
     type RewardItemStatus,
     type RewardStatusFilter,
@@ -331,8 +333,13 @@ function setRewardOwnedCount(catalogId: CatalogId, kind: RewardItemStatus["kind"
     const store = useTrackerStore.getState();
     const safeCount = Math.max(0, Math.floor(nextCount));
     const path = catalogId.slice(catalogId.indexOf(":") + 1);
-    if (kind === "arcane") store.setArcaneRankInventory(path, safeCount ? { "0": safeCount } : {});
-    else if (kind === "mod") store.setModCount(path, safeCount, 0);
+    if (kind === "arcane") {
+        // Never overwrite existing Arcane rank distributions or unknown-rank copies from a flat stepper.
+        if (safeCount !== 1 || hasRecordedArcaneRankData(store.state.inventory, path)) return;
+        store.setArcaneRankInventory(path, { "0": 1 }, 0);
+        return;
+    }
+    if (kind === "mod") store.setModCount(path, safeCount, 0);
     else store.setCount(catalogId, safeCount);
 }
 
@@ -431,27 +438,41 @@ function RewardItem({
                 <div className="flex flex-wrap items-center gap-1.5">
                     {ownable && catalogId && itemStatus && (
                         isOwned ? (
-                            <div className="inline-flex min-h-9 items-center overflow-hidden rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-xs tabular-nums">
+                            canInlineStepRewardCount(itemStatus) ? (
+                                <div className="inline-flex min-h-9 items-center overflow-hidden rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-xs tabular-nums">
+                                    <button
+                                        type="button"
+                                        aria-label={`Decrease owned count: ${name}`}
+                                        onClick={() => setRewardOwnedCount(catalogId, itemStatus.kind, (ownedCount ?? 1) - 1)}
+                                        className="inline-flex min-h-9 min-w-8 items-center justify-center px-2 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                                    >
+                                        −
+                                    </button>
+                                    <span className="border-x border-[color:var(--wf-border-subtle)] px-2 font-mono font-semibold text-[color:var(--wf-text-strong)]">
+                                        {(ownedCount ?? 0).toLocaleString()}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        aria-label={`Increase owned count: ${name}`}
+                                        onClick={() => setRewardOwnedCount(catalogId, itemStatus.kind, (ownedCount ?? 0) + 1)}
+                                        className="inline-flex min-h-9 min-w-8 items-center justify-center px-2 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                                    >
+                                        +
+                                    </button>
+                                </div>
+                            ) : (
                                 <button
                                     type="button"
-                                    aria-label={`Decrease owned count: ${name}`}
-                                    onClick={() => setRewardOwnedCount(catalogId, itemStatus.kind, (ownedCount ?? 1) - 1)}
-                                    className="inline-flex min-h-9 min-w-8 items-center justify-center px-2 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                                    className={ACTION_SM}
+                                    aria-label={`Edit Arcane ranks: ${name}`}
+                                    onClick={() => {
+                                        useTrackerStore.getState().setActivePage("arcanes");
+                                        closeOnNavigation();
+                                    }}
                                 >
-                                    −
+                                    Edit ranks
                                 </button>
-                                <span className="border-x border-[color:var(--wf-border-subtle)] px-2 font-mono font-semibold text-[color:var(--wf-text-strong)]">
-                                    {(ownedCount ?? 0).toLocaleString()}
-                                </span>
-                                <button
-                                    type="button"
-                                    aria-label={`Increase owned count: ${name}`}
-                                    onClick={() => setRewardOwnedCount(catalogId, itemStatus.kind, (ownedCount ?? 0) + 1)}
-                                    className="inline-flex min-h-9 min-w-8 items-center justify-center px-2 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
-                                >
-                                    +
-                                </button>
-                            </div>
+                            )
                         ) : (
                             <button
                                 type="button"
