@@ -25,6 +25,7 @@ import { buildSourceToItemsIndex } from "./starChart/starChartUtils";
 import { StarChartModal, StarChartModalStyles } from "./starChart/StarChartModal";
 import StarChartMap from "./starChart/StarChartMap";
 import { StarChartInspector } from "./starChart/StarChartInspector";
+import { getActivityOwnableRewardIds } from "./starChart/starChartRewardLoot";
 import { StarChartProximaView } from "./starChart/StarChartProximaView";
 import { StarChartTauView } from "./starChart/StarChartTauView";
 import { StarChartDuviriView } from "./starChart/StarChartDuviriView";
@@ -201,16 +202,24 @@ export default function StarChart() {
         if (ids.size) for (const [id, items] of farmingIndex.itemIds) if (items.some((item) => ids.has(item))) matches.add(id);
         return matches;
     }, [farmingIndex.itemIds, goals, inventory, inventoryCounts]);
+    const activityRewardIds = useMemo(() => {
+        const map = new Map<string, readonly string[]>();
+        for (const activity of visibleActivities) {
+            if (!activity.sourceIds.length) continue;
+            map.set(activity.id, getActivityOwnableRewardIds(activity.sourceIds, steelPath));
+        }
+        return map;
+    }, [visibleActivities, steelPath]);
     const dropProgressByActivityId = useMemo(() => {
         const map = new Map<string, ActivityDropProgress>();
         if (!inventory) return map;
         for (const activity of visibleActivities) {
-            const ids = farmingIndex.itemIds.get(activity.id);
+            const ids = activityRewardIds.get(activity.id);
             if (!ids?.length) continue;
             map.set(activity.id, summarizeActivityDropProgress(ids, inventory, mastery));
         }
         return map;
-    }, [farmingIndex.itemIds, inventory, mastery, visibleActivities]);
+    }, [activityRewardIds, inventory, mastery, visibleActivities]);
     const effectiveIncompleteOnly = view !== "activities" && incompleteOnly;
     const hasSearch = Boolean(searchQuery.trim() || endlessOnly || effectiveIncompleteOnly || wantedOnly || liveOnly);
     const matches = useMemo(() => {

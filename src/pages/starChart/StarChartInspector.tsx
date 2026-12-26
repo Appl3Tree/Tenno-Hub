@@ -1,28 +1,21 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useShallow } from "zustand/react/shallow";
-import missionRewards from "../../../external/warframe-drop-data/raw/missionRewards.json";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { getCurrencyRewardsForSource } from "../../catalog/items/currencyRewards";
 import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
 import { describePrereqCondition, PREREQ_REGISTRY, type PrereqDef } from "../../catalog/prereqs/prereqRegistry";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
-import { isAdversaryBlueprintWrapperId } from "../../domain/catalog/adversaryBlueprintWrappers";
 import { getCanonicalCatalogId } from "../../domain/catalog/catalogIdentity";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { getRelicByKey } from "../../domain/catalog/relicCatalog";
-import { isNonPlayableCatalogRecord } from "../../domain/catalog/unreleasedCatalogRecords";
 import { STAR_CHART_DATA } from "../../domain/catalog/starChart";
 import { getExportRegionJunctionMeta } from "../../domain/catalog/starChart/exportRegions";
-import { getDropSourcesForStarChartNode } from "../../domain/catalog/starChart/nodeDropSourceMap";
 import { getRegionResourceProfile } from "../../domain/catalog/starChart/regionResources";
 import { tracksStarChartClear } from "../../domain/logic/starChartMastery";
 import { getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
 import { PR } from "../../domain/ids/prereqIds";
 import type { SourceId } from "../../domain/ids/sourceIds";
-import { currencyRewardDisplayName, currencySourceForStarChartNode, type CurrencyReward } from "../../domain/items/currencyRewardData";
-import { getRelicInventoryIds, getRelicKeyForInventoryId } from "../../domain/items/relicInventory";
-import { isTimedBoosterEffectId } from "../../domain/items/timedBoosterEffects";
+import { currencyRewardDisplayName, type CurrencyReward } from "../../domain/items/currencyRewardData";
 import { getSteelPathEnemyLevels } from "../../domain/logic/steelPathScaling";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
 import type { StarChartNode, StarChartPlanet } from "../../domain/models/starChart";
@@ -34,12 +27,23 @@ import { useTrackerStore } from "../../store/store";
 import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
 import { formatSourceDisplayLabel } from "../../utils/sourceLabels";
 import { EMPTY_NODE_COMPLETED, VORS_PRIZE_IMPLIES_COMPLETED, groupPlanetNodesForDisplay, type NodeGroup } from "./starChartMapData";
-import { buildSourceToItemsIndex, itemNameKey, safeNormalizeSourceId, type ItemRow } from "./starChartUtils";
+import { itemNameKey } from "./starChartUtils";
+import {
+    ROTATIONS,
+    buildRewardSelection,
+    collectLoot,
+    resolveCatalogId,
+    type LootRow,
+    type RewardSelection,
+    type RewardTab,
+    type Rotation,
+} from "./starChartRewardLoot";
 import {
     canInlineStepRewardCount,
     getRecordedRewardStock,
     getRewardItemStatus,
     hasRecordedArcaneRankData,
+    isOwnableRewardId,
     matchesRewardStatusFilter,
     type RewardItemStatus,
     type RewardStatusFilter,
@@ -54,7 +58,6 @@ const MUTED = "text-sm text-[color:var(--wf-text-muted)]";
 const CHIP = "rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-2 py-0.5 text-xs text-[color:var(--wf-text)]";
 const TABLE_LINK = "https://www.warframe.com/droptables";
 const EXTERNAL_LINK = "inline-flex min-h-11 items-center px-1 text-[color:var(--wf-accent-text)] underline underline-offset-2";
-const ROTATIONS = ["A", "B", "C"] as const;
 const EMPTY_COUNTS: Record<string, number> = {};
 const NUMBER = new Intl.NumberFormat(undefined, { maximumFractionDigits: 8 });
 
@@ -77,257 +80,6 @@ const HUB_ROLES: Readonly<Record<string, string>> = {
     "central-mall": "Syndicate hub — The Hex, 1999 bounties, and POM-2 access.",
     "pontis-tower": "Railjack hub — Uranus Proxima outpost.",
 };
-
-function sourceToken(label: string) {
-    return label.normalize("NFKD").toLowerCase().replace(/[^a-z0-9 ]+/g, "").trim().replace(/\s+/g, "-");
-}
-
-function canonicalItemName(name: string) {
-    return itemNameKey(name.replace(/^\s*[\d,]+\s*[x×]?\s+/i, ""));
-}
-
-function relicKeyForRow(catalogId: string | null, name: string) {
-    const exact = catalogId && getRelicKeyForInventoryId(catalogId);
-    if (exact) return exact;
-    const match = /^(lith|meso|neo|axi|requiem|vanguard)\s+([a-z0-9]+)(?:\s+relic)?(?:\s*\(?\s*(?:intact|exceptional|flawless|radiant)\)?)?$/i.exec(canonicalItemName(name));
-    if (!match) return undefined;
-    const key = `${match[1]} ${match[2]}`.toLowerCase();
-    return getRelicByKey(key)?.key;
-}
-
-// The raw table distinguishes caches, normal, and (Extra) even when their
-// legacy mission-reward source IDs alias one another. Keep each roll separate.
-type Rotation = typeof ROTATIONS[number];
-type RawReward = { itemName: string; rarity?: string; chance?: number };
-type RawTable = {
-    gameMode: string;
-    isEvent: boolean;
-    rewards: RawReward[] | Partial<Record<Rotation, RawReward[]>>;
-};
-type Table = RawTable & { nodeSource: string; rewardSource: string; name: string; variant: "normal" | "caches" | "extra" };
-type Roll = { table: Table; rotation: Rotation | null; rewards: readonly RawReward[] };
-type RewardTab = {
-    kind: "all" | "drops" | "mission" | "caches";
-    label: string;
-    sources: string[];
-    rolls: Roll[];
-    currencySources: string[];
-    currencyRotations?: ReadonlyMap<string, ReadonlySet<string>>;
-};
-type RewardSelection = { tabs: RewardTab[]; knownRolls: Roll[] };
-let tableIndex: Map<string, Table> | undefined;
-
-function getTableIndex() {
-    if (tableIndex) return tableIndex;
-    tableIndex = new Map();
-    const snapshot = missionRewards.missionRewards as unknown as Record<string, Record<string, RawTable>>;
-    for (const [region, tables] of Object.entries(snapshot)) {
-        const regionToken = sourceToken(region);
-        for (const [name, table] of Object.entries(tables)) {
-            if (table.gameMode === "Conclave") continue;
-            const variant = /\(Caches\)$/i.test(name) ? "caches" : /\(Extra\)$/i.test(name) ? "extra" : "normal";
-            const path = `${regionToken}/${sourceToken(name)}`;
-            const nodeSource = `data:node/${path}`;
-            const rewardSource = `data:missionreward/${variant === "caches" ? path.replace(/-caches$/, "") : path}`;
-            tableIndex.set(nodeSource, { ...table, nodeSource, rewardSource, name, variant });
-        }
-    }
-    return tableIndex;
-}
-
-function tableRolls(table: Table, rotation?: Rotation): Roll[] {
-    if (Array.isArray(table.rewards)) return rotation ? [] : [{ table, rotation: null, rewards: table.rewards }];
-    const rewards = table.rewards;
-    return (rotation ? [rotation] : ROTATIONS).flatMap((letter) => {
-        const rows = rewards[letter];
-        return rows ? [{ table, rotation: letter, rewards: rows }] : [];
-    });
-}
-
-function sourcesForRolls(rolls: readonly Roll[]) {
-    const sources = new Set<string>();
-    for (const { table, rotation } of rolls) {
-        sources.add(table.nodeSource);
-        if (table.variant === "caches") sources.add(table.nodeSource.replace("data:node/", "data:caches/").replace(/-caches$/, ""));
-        else {
-            sources.add(table.rewardSource);
-            if (rotation) sources.add(`${table.rewardSource}/rotation${rotation.toLowerCase()}`);
-        }
-    }
-    return [...sources];
-}
-
-function nodeTable(nodeId: string, planet: StarChartPlanet | undefined, index: ReadonlyMap<string, Table>) {
-    const exact = getDropSourcesForStarChartNode(nodeId).find((source) => source.startsWith("data:node/"));
-    const canonical = currencySourceForStarChartNode(nodeId);
-    const found = (exact && index.get(exact)) || (canonical && index.get(canonical));
-    if (found) return found;
-    if (!planet?.id.endsWith("_proxima") || !exact) return undefined;
-    // The published table files group some Railjack regions under the parent planet.
-    return index.get(`data:node/${sourceToken(planet.name.replace(/ Proxima$/, ""))}/${exact.split("/").at(-1)}`);
-}
-
-function buildRewardSelection(group: NodeGroup | undefined, planet: StarChartPlanet | undefined, sources: readonly string[] | undefined, steelPath: boolean): RewardSelection {
-    const index = getTableIndex();
-    if (sources) {
-        const sourceIds = [...new Set(sources.map(safeNormalizeSourceId).filter((source) => source !== null))];
-        const byId = new Map<string, Roll>();
-        const unrestricted = new Set<string>();
-        const currencyRotations = new Map<string, Set<string>>();
-        for (const source of sourceIds) {
-            const match = /^(data:missionreward\/[^/]+\/[^/]+)\/rotation([abc])$/i.exec(source);
-            const table = index.get((match?.[1] ?? source).replace("data:missionreward/", "data:node/"))
-                ?? (source.startsWith("data:caches/") ? index.get(`${source.replace("data:caches/", "data:node/")}-caches`) : undefined);
-            if (!table) continue;
-            const rotation = match?.[2].toUpperCase() as Rotation | undefined;
-            if (rotation && !unrestricted.has(table.nodeSource)) {
-                const rotations = currencyRotations.get(table.nodeSource) ?? new Set<string>();
-                rotations.add(rotation);
-                currencyRotations.set(table.nodeSource, rotations);
-            } else if (!rotation) {
-                unrestricted.add(table.nodeSource);
-                currencyRotations.delete(table.nodeSource);
-            }
-            for (const roll of tableRolls(table, rotation)) byId.set(`${table.nodeSource}:${roll.rotation}`, roll);
-        }
-        const rolls = [...byId.values()];
-        return {
-            tabs: [{ kind: "all", label: "All", sources: sourceIds, rolls, currencySources: [...new Set(rolls.map(({ table }) => table.nodeSource))], currencyRotations }],
-            knownRolls: rolls,
-        };
-    }
-    if (!group) return { tabs: [], knownRolls: [] };
-
-    const normalIds = group.kinds.base ?? [];
-    const rewardIds = [...normalIds, ...(group.kinds.mission_rewards ?? [])];
-    const cacheIds = group.kinds.caches ?? [];
-    const extraIds = group.kinds.extra ?? [];
-    const normalTables = new Set(rewardIds.flatMap((id) => nodeTable(id, planet, index) ?? []));
-    const caches = new Set(cacheIds.flatMap((id) => nodeTable(id, planet, index) ?? []));
-    const extra = new Set(extraIds.flatMap((id) => nodeTable(id, planet, index) ?? []));
-    for (const table of normalTables) {
-        const cacheTable = index.get(`${table.nodeSource}-caches`);
-        if (cacheTable) caches.add(cacheTable);
-        const extraTable = steelPath ? index.get(`${table.nodeSource}-extra`) : undefined;
-        if (extraTable) extra.add(extraTable);
-    }
-    const useExtra = steelPath && (extra.size > 0 || extraIds.length > 0);
-    const missions = [...(useExtra ? extra : normalTables)].flatMap((table) => tableRolls(table));
-    const cacheRolls = [...caches].flatMap((table) => tableRolls(table));
-    const mappedSources = (ids: readonly string[]) => ids.flatMap(getDropSourcesForStarChartNode);
-    const dropSources = mappedSources(normalIds).filter((source) => !source.startsWith("data:missionreward/"));
-    const missionSources = mappedSources(useExtra ? extraIds : rewardIds).filter((source) => useExtra || source.startsWith("data:missionreward/"));
-    // Cache tables used to share the normal table's canonical rotation keys.
-    // Join catalog rows through their exact cache sources, not that lossy alias.
-    const cacheSources = mappedSources(cacheIds).filter((source) => !source.startsWith("data:missionreward/"));
-    const tab = (kind: RewardTab["kind"], label: string, sourceIds: string[], rolls: Roll[], ids: readonly string[]): RewardTab => ({
-        kind, label, rolls,
-        sources: [...new Set([...sourceIds, ...sourcesForRolls(rolls)])],
-        currencySources: [...new Set([
-            ...rolls.map(({ table }) => table.nodeSource),
-            ...ids.flatMap((id) => currencySourceForStarChartNode(id) ?? []),
-        ])],
-    });
-    const mission = tab("mission", "Mission Rewards", missionSources, missions, useExtra ? extraIds : rewardIds);
-    const cache = tab("caches", "Caches", cacheSources, cacheRolls, cacheIds);
-    const drops = tab("drops", "Drops", dropSources, [], []);
-    const all: RewardTab = {
-        kind: "all", label: "All", rolls: [...missions, ...cacheRolls],
-        sources: [...new Set([...drops.sources, ...mission.sources, ...cache.sources])],
-        currencySources: [...new Set([...mission.currencySources, ...cache.currencySources])],
-    };
-    return {
-        tabs: [all, drops, mission, cache].filter((entry) => entry.kind === "all" || entry.sources.length > 0 || entry.rolls.length > 0),
-        knownRolls: useExtra ? [...all.rolls, ...[...normalTables].flatMap((table) => tableRolls(table))] : all.rolls,
-    };
-}
-
-type LootRow = {
-    key: string;
-    name: string;
-    catalogId: CatalogId | null;
-    relicKey?: string;
-    roll?: Roll;
-    slots?: readonly RawReward[];
-};
-
-function resolveCatalogId(name: string, candidates: readonly CatalogId[] | undefined): CatalogId | null {
-    const matches = candidates?.length ? candidates : FULL_CATALOG.nameIndex[name] ?? [];
-    let resolved: CatalogId | null = null;
-    for (const match of matches) {
-        const canonical = getCanonicalCatalogId(match) as CatalogId;
-        if (!FULL_CATALOG.recordsById[canonical]) continue;
-        if (resolved !== null && resolved !== canonical) return null;
-        resolved = canonical;
-    }
-    return resolved;
-}
-
-function collectLoot(tab: RewardTab, knownRolls: readonly Roll[]): LootRow[] {
-    if (!tab.sources.length && !tab.rolls.length) return [];
-    const byId = new Map<CatalogId, ItemRow>();
-    const names = new Map<string, CatalogId[]>();
-    const sourceToItems = buildSourceToItemsIndex();
-    for (const source of tab.sources) {
-        for (const row of sourceToItems[source] ?? []) {
-            const id = getCanonicalCatalogId(row.catalogId) as CatalogId;
-            if (byId.has(id)) continue;
-            const name = itemNameKey(row.name);
-            byId.set(id, { catalogId: id, name: FULL_CATALOG.recordsById[id]?.displayName ?? row.name });
-            const ids = names.get(name);
-            if (ids) ids.push(id);
-            else names.set(name, [id]);
-        }
-    }
-    const shownIds = new Set<CatalogId>();
-    const shownNames = new Set<string>();
-    const rows: LootRow[] = [];
-    const visibleRolls = new Set(tab.rolls);
-    // Broad catalog source IDs can point at both base and variant tables. Only
-    // show a published reward in its own drop variant, not as an uncertain extra.
-    for (const roll of knownRolls) {
-        const slotsByName = new Map<string, RawReward[]>();
-        for (const reward of roll.rewards) {
-            // The Index's returns are wager tiers, not ordinary A/B/C loot.
-            if (roll.table.nodeSource.endsWith("/the-index-endurance") && /^Return:/i.test(reward.itemName)) continue;
-            const slots = slotsByName.get(reward.itemName);
-            if (slots) slots.push(reward);
-            else slotsByName.set(reward.itemName, [reward]);
-        }
-        for (const [name, slots] of slotsByName) {
-            const base = canonicalItemName(name);
-            const withoutBlueprint = base.replace(/\s+blueprint$/, "");
-            const exact = resolveCatalogId(base, names.get(base));
-            let catalogId = exact ?? (withoutBlueprint === base ? null : resolveCatalogId(withoutBlueprint, names.get(withoutBlueprint)));
-            const relicKey = relicKeyForRow(catalogId, name);
-            if (!catalogId && relicKey) {
-                const ids = getRelicInventoryIds(`data:relic/${relicKey.replace(" ", "/")}`);
-                const intact = ids.find((id) => id.endsWith("Bronze"));
-                if (intact && FULL_CATALOG.recordsById[intact as CatalogId]) catalogId = getCanonicalCatalogId(intact) as CatalogId;
-            }
-            if (catalogId) shownIds.add(catalogId);
-            shownNames.add(base);
-            if (relicKey) shownNames.add(relicKey);
-            if (visibleRolls.has(roll)) rows.push({ key: `${roll.table.nodeSource}/${roll.rotation ?? "completion"}/${name}`, name, catalogId, relicKey, roll, slots });
-        }
-    }
-    const catalogRows = [...byId.values()].sort((a, b) => a.name.localeCompare(b.name) || a.catalogId.localeCompare(b.catalogId));
-    for (const row of catalogRows) {
-        const name = itemNameKey(row.name);
-        const catalogId = row.catalogId as CatalogId;
-        if (shownIds.has(catalogId) || shownNames.has(name) || /^(?:lith|meso|neo|axi)(?: relic)?$/i.test(name)) continue;
-        const relicKey = relicKeyForRow(catalogId, row.name);
-        if (relicKey && shownNames.has(relicKey)) continue;
-        if (relicKey) shownNames.add(relicKey);
-        rows.push({ key: catalogId, name: row.name, catalogId, relicKey });
-    }
-    return rows;
-}
-
-function isOwnableRewardId(catalogId: CatalogId | null): catalogId is CatalogId {
-    return catalogId !== null && !isNonPlayableCatalogRecord(catalogId)
-        && !isAdversaryBlueprintWrapperId(catalogId) && !isTimedBoosterEffectId(catalogId);
-}
 
 function setRewardOwnedCount(catalogId: CatalogId, kind: RewardItemStatus["kind"], nextCount: number) {
     const store = useTrackerStore.getState();

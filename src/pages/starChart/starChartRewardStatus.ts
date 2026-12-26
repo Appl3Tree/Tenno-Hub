@@ -1,9 +1,13 @@
+import { isAdversaryBlueprintWrapperId } from "../../domain/catalog/adversaryBlueprintWrappers";
 import { getCanonicalCatalogId, getCatalogIdentityIds, getRecordedOwnedStock } from "../../domain/catalog/catalogIdentity";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { getEquipmentMasteryScale } from "../../domain/catalog/masteryEquipment";
 import { isOverLevelWeapon } from "../../domain/catalog/overLevelWeapons";
+import { isNonPlayableCatalogRecord } from "../../domain/catalog/unreleasedCatalogRecords";
 import { getGoalCatalogKindForCatalogId, getOwnedCountForCatalogId, type GoalCatalogKind } from "../../domain/goals/catalogGoals";
 import { getExactProductionRecipeForBlueprint, getProductionCraftingUses } from "../../domain/items/productionFarmingRecipes";
+import { getRelicInventoryIds } from "../../domain/items/relicInventory";
+import { isTimedBoosterEffectId } from "../../domain/items/timedBoosterEffects";
 import { getHighestOwnedArcaneRankWithFallback } from "../../domain/logic/arcaneInventory";
 import type { UserGoalV1 } from "../../domain/models/userState";
 import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
@@ -30,6 +34,43 @@ export interface RewardItemStatus {
     readonly parentOwnedCount: number | null;
     readonly parentStatus: "mastered" | "owned" | null;
     readonly inGoals: boolean;
+}
+
+export const GENERIC_RELIC_TIER_RE = /^(?:lith|meso|neo|axi)(?: relic)?$/i;
+
+const RELIC_REFINEMENT_SUFFIX: Readonly<Record<string, "Bronze" | "Silver" | "Gold" | "Platinum">> = {
+    intact: "Bronze",
+    exceptional: "Silver",
+    flawless: "Gold",
+    radiant: "Platinum",
+};
+
+export function relicRefinementSuffixFromName(name: string): "Bronze" | "Silver" | "Gold" | "Platinum" {
+    const match = /\(\s*(intact|exceptional|flawless|radiant)\s*\)|\b(intact|exceptional|flawless|radiant)\b/i.exec(name);
+    const tier = (match?.[1] ?? match?.[2] ?? "").toLowerCase();
+    return RELIC_REFINEMENT_SUFFIX[tier] ?? "Bronze";
+}
+
+export function resolveRelicCatalogIdForDropName(relicKey: string, dropName: string): CatalogId | null {
+    const ids = getRelicInventoryIds(`data:relic/${relicKey.replace(" ", "/")}`);
+    if (!ids.length) return null;
+    const suffix = relicRefinementSuffixFromName(dropName);
+    const matched = ids.find((id) => id.endsWith(suffix)) ?? ids.find((id) => id.endsWith("Bronze")) ?? ids[0];
+    if (!matched) return null;
+    const canonical = getCanonicalCatalogId(matched) as CatalogId;
+    return FULL_CATALOG.recordsById[canonical] ? canonical : null;
+}
+
+export function isOwnableRewardId(catalogId: CatalogId | null | undefined): catalogId is CatalogId {
+    return Boolean(catalogId)
+        && !isNonPlayableCatalogRecord(catalogId as CatalogId)
+        && !isAdversaryBlueprintWrapperId(catalogId as CatalogId)
+        && !isTimedBoosterEffectId(catalogId as CatalogId);
+}
+
+export function isGenericRelicTierPlaceholder(catalogId: CatalogId): boolean {
+    const displayName = FULL_CATALOG.recordsById[catalogId]?.displayName ?? "";
+    return GENERIC_RELIC_TIER_RE.test(displayName.trim());
 }
 
 function stripCatalogPrefix(catalogId: string): string {
@@ -276,6 +317,7 @@ export function summarizeActivityDropProgress(
     for (const rawId of catalogIds) {
         const canonical = getCanonicalCatalogId(rawId) as CatalogId;
         if (uniqueItems.has(canonical)) continue;
+        if (!isOwnableRewardId(canonical) || isGenericRelicTierPlaceholder(canonical)) continue;
         uniqueItems.add(canonical);
         const count = getRecordedRewardStock(canonical, inventory);
         if ((count ?? 0) > 0) owned++;
