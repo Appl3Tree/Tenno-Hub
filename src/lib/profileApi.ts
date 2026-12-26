@@ -1,4 +1,5 @@
 import { parseProfileViewingData } from "../utils/profileImport";
+import { assertTextWithinImportLimit, readResponseTextWithLimit } from "./importBounds";
 import { requestOfficialProfileRawViaExtension } from "./profileExtension";
 
 export type OfficialProfileViewingData = {
@@ -23,7 +24,7 @@ export async function fetchOfficialProfileViewingData(
         throw new Error(`Warframe profile API returned ${response.status} ${response.statusText}`);
     }
 
-    const raw = await response.text();
+    const raw = await readResponseTextWithLimit(response, "Official profile response");
     const profile = parseProfileViewingData(raw);
     if (!profile.displayName) {
         throw new Error("The official profile response did not identify a player.");
@@ -46,9 +47,11 @@ export async function fetchOfficialProfileViaExtension(
     options?: {
         timeoutMs?: number;
         requestId?: string;
+        trigger?: "auto" | "manual";
     },
 ): Promise<OfficialProfileViewingData> {
     const raw = await requestOfficialProfileRawViaExtension(platform, accountId, options);
+    assertTextWithinImportLimit(raw, "Official profile response");
     const profile = parseProfileViewingData(raw);
     if (!profile.displayName) {
         throw new Error("The official profile response did not identify a player.");

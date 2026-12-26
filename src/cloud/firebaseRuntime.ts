@@ -68,6 +68,15 @@ export class CloudConflictError extends Error {
     constructor() { super("Progress changed on another device. Choose which version to keep."); }
 }
 
+export const LEGACY_CLOUD_FORMAT = 1;
+export const CURRENT_CLOUD_FORMAT = 2;
+
+export type DeleteAccountOptions = {
+    password?: string;
+    expectedUid?: string;
+    onCloudErased?: () => void;
+};
+
 function manifestRef(uid: string) { return doc(db, "tennoProgress", uid); }
 function chunkRef(uid: string, index: number) { return doc(db, "tennoProgress", uid, "chunks", String(index)); }
 
@@ -76,9 +85,40 @@ export async function loadCloud(uid: string): Promise<{ revision: number; state:
         const manifest = await tx.get(manifestRef(uid));
         if (!manifest.exists()) return null;
         const { revision, chunkCount, format } = manifest.data();
-        if (format !== 1 || !Number.isSafeInteger(revision) || revision < 1 || !Number.isInteger(chunkCount) || chunkCount < 1 || chunkCount > MAX_CHUNKS) throw new Error("Unsupported cloud progress format.");
+        if (
+            (format !== LEGACY_CLOUD_FORMAT && format !== CURRENT_CLOUD_FORMAT) ||
+            !Number.isSafeInteger(revision) ||
+            revision < 1 ||
+            !Number.isInteger(chunkCount) ||
+            chunkCount < 1 ||
+            chunkCount > MAX_CHUNKS
+        ) {
+            throw new Error("Unsupported cloud progress format.");
+        }
         const chunks = await Promise.all(Array.from({ length: chunkCount }, (_, i) => tx.get(chunkRef(uid, i))));
-        return { revision, state: decodeCloudState(chunks.map(c => c.data()?.payload)) };
+        const payloads: string[] = [];
+        for (const chunkSnap of chunks) {
+            if (!chunkSnap.exists()) {
+                throw new Error(
+                    format === CURRENT_CLOUD_FORMAT
+                        ? "Invalid cloud data chunks: missing chunk in format 2 snapshot. Your local data has been preserved."
+                        : "Invalid cloud data chunks.",
+                );
+            }
+            const data = chunkSnap.data();
+            if (!data || typeof data.payload !== "string") {
+                throw new Error("Invalid cloud data chunks.");
+            }
+            if (format === CURRENT_CLOUD_FORMAT) {
+                if (!Number.isSafeInteger(data.revision) || data.revision !== revision) {
+                    throw new Error("Cloud progress snapshot revision mismatch. Your local data has been preserved.");
+                }
+            } else if (data.revision !== undefined) {
+                throw new Error("Cloud progress snapshot mixes legacy format with chunk revisions. Your local data has been preserved.");
+            }
+            payloads.push(data.payload);
+        }
+        return { revision, state: decodeCloudState(payloads) };
     });
 }
 
@@ -87,14 +127,24 @@ export async function saveCloud(uid: string, state: UserStateV2, expectedRevisio
     return runTransaction(db, async tx => {
         const ref = manifestRef(uid);
         const manifest = await tx.get(ref);
+        if (manifest.exists()) {
+            const existingFormat = manifest.data().format;
+            if (existingFormat !== LEGACY_CLOUD_FORMAT && existingFormat !== CURRENT_CLOUD_FORMAT) {
+                throw new Error("Unsupported cloud progress format.");
+            }
+        }
         const revision = manifest.exists() ? manifest.data().revision : 0;
+        if (!Number.isSafeInteger(revision) || revision < 0) throw new Error("Invalid cloud manifest.");
         if (revision !== expectedRevision) throw new CloudConflictError();
         const oldCount = manifest.exists() ? manifest.data().chunkCount : 0;
-        if (!Number.isInteger(oldCount) || oldCount < 0 || oldCount > MAX_CHUNKS) throw new Error("Invalid cloud manifest.");
-        chunks.forEach((payload, i) => tx.set(chunkRef(uid, i), { payload }));
+        if (!Number.isInteger(oldCount) || oldCount < 0 || (manifest.exists() && oldCount < 1) || oldCount > MAX_CHUNKS) {
+            throw new Error("Invalid cloud manifest.");
+        }
+        const nextRevision = revision + 1;
+        chunks.forEach((payload, i) => tx.set(chunkRef(uid, i), { payload, revision: nextRevision }));
         for (let i = chunks.length; i < oldCount; i++) tx.delete(chunkRef(uid, i));
-        tx.set(ref, { format: 1, revision: revision + 1, chunkCount: chunks.length });
-        return revision + 1;
+        tx.set(ref, { format: CURRENT_CLOUD_FORMAT, revision: nextRevision, chunkCount: chunks.length });
+        return nextRevision;
     });
 }
 
@@ -103,17 +153,21 @@ export async function deleteCloudProgress(uid: string): Promise<boolean> {
     return runTransaction(db, async tx => {
         const ref = manifestRef(uid);
         const manifest = await tx.get(ref);
-        // Rules intentionally allow owner deletes without a manifest lookup. Delete
-        // every valid chunk index so stale tails and orphaned chunks are removed too.
+        // Rules allow chunk deletion whenever the manifest is deleted in the same
+        // commit (or already absent), removing active, stale, and orphaned chunks.
         for (let i = 0; i < MAX_CHUNKS; i++) tx.delete(chunkRef(uid, i));
         if (manifest.exists()) tx.delete(ref);
         return manifest.exists();
     });
 }
 
-export async function deleteAccount(options?: { password?: string }): Promise<boolean> {
+export async function deleteAccount(options?: DeleteAccountOptions): Promise<boolean> {
     const user = auth.currentUser;
     if (!user) throw new Error("Sign in first.");
+    const targetUid = options?.expectedUid ?? user.uid;
+    if (user.uid !== targetUid) {
+        throw new Error("Active account changed. Sign in again before deleting this account.");
+    }
     const providers = new Set((user.providerData ?? []).map(p => p.providerId));
     if (options?.password) {
         if (!user.email) throw new Error("Account email is required to reauthenticate with a password.");
@@ -125,7 +179,21 @@ export async function deleteAccount(options?: { password?: string }): Promise<bo
         error.code = "auth/requires-recent-login";
         throw error;
     }
-    const deletedCloud = await deleteCloudProgress(user.uid);
-    await deleteUser(user);
+    if (auth.currentUser?.uid !== targetUid) {
+        throw new Error("Active account changed during verification. Account deletion was cancelled.");
+    }
+    const deletedCloud = await deleteCloudProgress(targetUid);
+    options?.onCloudErased?.();
+    try {
+        await deleteUser(user);
+    } catch (error) {
+        const wrapped = (error instanceof Error ? error : new Error(String(error))) as Error & {
+            cloudDeleted?: boolean;
+            cloudErased?: boolean;
+        };
+        wrapped.cloudDeleted = deletedCloud;
+        wrapped.cloudErased = true;
+        throw wrapped;
+    }
     return deletedCloud;
 }

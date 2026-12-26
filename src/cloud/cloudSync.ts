@@ -1,12 +1,14 @@
 import { useTrackerStore } from "../store/store";
 import { makeDefaultState } from "../store/progressPack";
 import { readScopedState, setStorageScope, storageKey } from "../store/scopedStorage";
+import { getStorageScope, invalidateProfileSession, removeScopedBackupKeys } from "../store/scopedStorageCore";
 import type { UserStateV2 } from "../domain/models/userState";
 import type { User } from "firebase/auth";
+import type * as FirebaseRuntime from "./firebaseRuntime";
 import { cloudConfigured } from "./cloudConfig";
 import { collectLegacyProgressExtras } from "../store/progressExtras";
 
-type Runtime = typeof import("./firebaseRuntime");
+type Runtime = typeof FirebaseRuntime;
 type Meta = { revision: number; dirty: boolean };
 export type CloudView = {
     phase: "disabled" | "loading" | "guest" | "choose" | "ready" | "error";
@@ -15,10 +17,14 @@ export type CloudView = {
     saving: boolean;
     hasCloud?: boolean;
     conflict?: boolean;
+    pendingAccountDeletion?: boolean;
     recovery?: { displayName: string; masteryRank: number | null; inventoryEntries: number } | null;
 };
 
+const pendingErasureUidsInMemory = new Set<string>();
+
 function metaKey(uid: string) { return `${storageKey(uid)}_sync`; }
+function erasureKey(uid: string) { return `${storageKey(uid)}_erasing`; }
 function readMeta(uid: string): Meta | null {
     try {
         const value = JSON.parse(localStorage.getItem(metaKey(uid)) ?? "null");
@@ -28,15 +34,68 @@ function readMeta(uid: string): Meta | null {
 function writeMeta(uid: string, meta: Meta) {
     localStorage.setItem(metaKey(uid), JSON.stringify(meta));
 }
+function isPendingAccountErasure(uid: string): boolean {
+    if (pendingErasureUidsInMemory.has(uid)) return true;
+    try {
+        return localStorage.getItem(erasureKey(uid)) === "1";
+    } catch {
+        return false;
+    }
+}
+function markPendingAccountErasure(uid: string) {
+    pendingErasureUidsInMemory.add(uid);
+    try {
+        localStorage.setItem(erasureKey(uid), "1");
+    } catch {
+        // In-memory tombstone still protects the active tab if storage is full.
+    }
+}
+function clearPendingAccountErasure(uid: string) {
+    pendingErasureUidsInMemory.delete(uid);
+    try {
+        localStorage.removeItem?.(erasureKey(uid));
+    } catch {
+        // Ignore storage cleanup errors in restricted environments.
+    }
+}
 function clearAccountStorage(uid: string) {
     try {
         localStorage.removeItem?.(storageKey(uid));
         localStorage.removeItem?.(metaKey(uid));
+        removeScopedBackupKeys(uid);
     } catch {
         // Ignore storage cleanup errors in restricted environments.
     }
 }
 function message(error: unknown) { return error instanceof Error ? error.message : String(error); }
+
+function baseAuthErrorText(error: unknown): string {
+    const code = typeof error === "object" && error !== null && "code" in error ? String(error.code) : "";
+    if (["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found"].includes(code)) return "Invalid email or password.";
+    if (code === "auth/invalid-email") return "Enter a valid email address.";
+    if (code === "auth/weak-password" || code === "auth/password-does-not-meet-requirements") return "Choose a stronger password that meets the project’s password policy.";
+    if (code === "auth/email-already-in-use" || code === "auth/account-exists-with-different-credential" || code === "auth/credential-already-in-use") return "This credential is already associated with an account. Sign in using its existing method.";
+    if (code === "auth/provider-already-linked") return "This sign-in method is already linked.";
+    if (code === "auth/requires-recent-login") return "Verify your sign-in again before completing this sensitive account action.";
+    if (code === "auth/too-many-requests") return "Too many attempts. Please try again later.";
+    if (code === "auth/network-request-failed") return "Network unavailable. Please try again.";
+    if (code === "auth/popup-closed-by-user") return "Sign-in was cancelled.";
+    if (code === "auth/popup-blocked") return "Allow pop-ups for this site and try again.";
+    if (code === "auth/unauthorized-domain") return "This domain is not authorized in Firebase Authentication.";
+    return message(error);
+}
+
+export function formatCloudErrorText(error: unknown): string {
+    const detail = baseAuthErrorText(error);
+    const cloudErased = typeof error === "object" && error !== null && (
+        ("cloudErased" in error && error.cloudErased === true) ||
+        ("cloudDeleted" in error && error.cloudDeleted === true)
+    );
+    if (cloudErased) {
+        return `Cloud progress has already been erased, but removing your sign-in account did not finish (${detail}) Retry account deletion to complete removal without re-uploading local data.`;
+    }
+    return detail;
+}
 function equalExcept(a: object, b: object, excluded: string[]) {
     const left = a as Record<string, unknown>;
     const right = b as Record<string, unknown>;
@@ -59,6 +118,7 @@ export class CloudSync {
     private candidate: UserStateV2 | null = null;
     private candidateRevision = 0;
     private applying = false;
+    private erasingUid: string | null = null;
     private guestEditedDuringLoad = false;
     private guestDuringLoad: UserStateV2 | null = null;
     private pageDuringLoad: UserStateV2["ui"]["activePage"] | null = null;
@@ -68,6 +128,10 @@ export class CloudSync {
         try { useTrackerStore.setState({ state }); }
         finally { this.applying = false; }
     }
+    private isSyncBlockedFor(uid: string | null | undefined): boolean {
+        if (!uid) return true;
+        return this.erasingUid !== null || isPendingAccountErasure(uid);
+    }
 
     getSnapshot = () => this.view;
     subscribe = (fn: () => void) => { this.listeners.add(fn); return () => { this.listeners.delete(fn); }; };
@@ -75,13 +139,14 @@ export class CloudSync {
         this.view = { ...this.view, ...patch };
         this.listeners.forEach(fn => fn());
     }
-    private cancelTimer() { if (this.timer) clearTimeout(this.timer); this.timer = undefined; }
+    private cancelTimer() { clearTimeout(this.timer); this.timer = undefined; }
     private schedule() {
         this.cancelTimer();
+        if (!this.activeUid || this.isSyncBlockedFor(this.activeUid) || this.view.phase !== "ready") return;
         this.timer = setTimeout(() => { void this.flush(); }, 1200);
     }
     private restoreGuest() {
-        if (!this.activeUid) return;
+        if (!this.activeUid && getStorageScope() === null) return;
         const guest = readScopedState(null) ?? makeDefaultState();
         this.activeUid = null;
         this.dirty = false;
@@ -90,9 +155,18 @@ export class CloudSync {
         setStorageScope(null);
         this.replaceState(guest);
     }
+    private restoreCapturedScopeToGuest(capturedUid: string) {
+        if (this.activeUid === capturedUid) {
+            this.restoreGuest();
+            return;
+        }
+        if (!this.view.user || this.view.user.uid === capturedUid) {
+            invalidateProfileSession();
+        }
+    }
     private activate(state: UserStateV2, revision: number, dirty: boolean) {
         const uid = this.view.user?.uid;
-        if (!uid) return;
+        if (!uid || this.isSyncBlockedFor(uid)) return;
         this.activeUid = uid;
         this.revision = revision;
         this.dirty = dirty;
@@ -106,11 +180,19 @@ export class CloudSync {
         setStorageScope(uid);
         this.replaceState(state);
         writeMeta(uid, { revision, dirty });
-        this.update({ phase: "ready", saving: false, message: dirty ? "Waiting to sync" : "Synced", conflict: false, recovery: null });
+        this.update({
+            phase: "ready",
+            saving: false,
+            message: dirty ? "Waiting to sync" : "Synced",
+            conflict: false,
+            pendingAccountDeletion: false,
+            recovery: null,
+        });
         if (dirty) this.schedule();
     }
     private async open(user: User | null, pending?: { state: UserStateV2; revision: number }) {
         const epoch = ++this.epoch;
+        invalidateProfileSession();
         if (this.view.user && this.view.user.uid !== user?.uid) this.pageDuringLoad = null;
         this.cancelTimer();
         this.saving = null;
@@ -118,14 +200,36 @@ export class CloudSync {
         this.remote = null;
         this.candidate = null;
         this.guestDuringLoad = null;
-        this.update({ recovery: null });
+        this.update({ recovery: null, pendingAccountDeletion: false });
         if (!user) {
             this.guestEditedDuringLoad = false;
             this.pageDuringLoad = null;
-            this.update({ phase: "guest", user: null, message: "Stored on this device", saving: false, conflict: false });
+            this.update({
+                phase: "guest",
+                user: null,
+                message: "Stored on this device",
+                saving: false,
+                conflict: false,
+                pendingAccountDeletion: false,
+            });
             return;
         }
-        this.update({ phase: "loading", user, message: "Loading cloud progress", saving: false, conflict: false });
+        if (isPendingAccountErasure(user.uid)) {
+            clearAccountStorage(user.uid);
+            this.guestEditedDuringLoad = false;
+            this.pageDuringLoad = null;
+            this.update({
+                phase: "error",
+                user,
+                saving: false,
+                hasCloud: false,
+                conflict: false,
+                pendingAccountDeletion: true,
+                message: "Cloud progress was erased, but removing your sign-in account did not finish. Retry account deletion in Cloud account to complete removal.",
+            });
+            return;
+        }
+        this.update({ phase: "loading", user, message: "Loading cloud progress", saving: false, conflict: false, pendingAccountDeletion: false });
         // Show this account's last saved copy immediately. Until the cloud revision
         // is known, edits remain local and cannot be uploaded.
         const metaAtOpen = readMeta(user.uid);
@@ -193,6 +297,7 @@ export class CloudSync {
         let unsubscribeAuth: (() => void) | undefined;
         const unsubscribeStore = useTrackerStore.subscribe((next, previous) => {
             if (this.applying || next.state === previous.state) return;
+            if (this.erasingUid !== null || (this.view.user?.uid && isPendingAccountErasure(this.view.user.uid))) return;
             if ((this.view.phase === "loading" || this.view.phase === "error") &&
                 next.state.ui.activePage !== previous.state.ui.activePage &&
                 equalExcept(next.state, previous.state, ["ui", "meta"]) &&
@@ -208,7 +313,7 @@ export class CloudSync {
                     next.state[key as keyof UserStateV2] !== previous.state[key as keyof UserStateV2]);
                 return;
             }
-            if (!this.activeUid || !["ready", "loading", "error"].includes(this.view.phase)) return;
+            if (!this.activeUid || this.isSyncBlockedFor(this.activeUid) || !["ready", "loading", "error"].includes(this.view.phase)) return;
             this.edit++;
             this.dirty = true;
             try { writeMeta(this.activeUid, { revision: this.revision, dirty: true }); }
@@ -218,14 +323,22 @@ export class CloudSync {
                 this.schedule();
             }
         });
-        const online = () => { if (this.dirty && this.view.phase === "ready") void this.flush(); };
+        const online = () => {
+            if (this.dirty && this.view.phase === "ready" && !this.isSyncBlockedFor(this.activeUid)) void this.flush();
+        };
         window.addEventListener("online", online);
         void import("./firebaseRuntime").then(runtime => {
             if (!alive) return;
             this.runtime = runtime;
             unsubscribeAuth = runtime.subscribeAuth(
-                user => { if (this.view.user?.uid !== user?.uid || this.view.phase === "loading") void this.open(user); },
-                error => { this.update({ phase: "error", message: message(error) }); }
+                user => {
+                    if (this.erasingUid && (!user || user.uid === this.erasingUid)) return;
+                    if (this.view.user?.uid !== user?.uid || this.view.phase === "loading") void this.open(user);
+                },
+                error => {
+                    invalidateProfileSession();
+                    this.update({ phase: "error", message: message(error) });
+                }
             );
         }).catch(error => { if (alive) this.update({ phase: "error", message: message(error) }); });
         return () => {
@@ -265,79 +378,155 @@ export class CloudSync {
     deleteCloudProgress = async (): Promise<boolean> => {
         const uid = this.view.user?.uid;
         if (!uid || !this.runtime) throw new Error("Sign in first.");
+        if (this.erasingUid) throw new Error("Account erasure is already in progress.");
         this.cancelTimer();
-        if (this.saving) await this.saving.catch(() => false);
-        const epoch = ++this.epoch;
-        this.update({ saving: true, message: "Deleting cloud progress" });
+        this.erasingUid = uid;
+        invalidateProfileSession();
         try {
-            const deleted = await this.runtime.deleteCloudProgress(uid);
-            if (epoch !== this.epoch) return false;
-            clearAccountStorage(uid);
-            this.remote = null;
-            this.candidate = null;
-            this.candidateRevision = 0;
-            this.guestEditedDuringLoad = false;
-            this.guestDuringLoad = null;
-            this.pageDuringLoad = null;
-            this.restoreGuest();
-            await this.runtime.logOut();
-            if (epoch === this.epoch) {
+            if (this.saving) await this.saving.catch(() => false);
+            if (this.view.user?.uid !== uid) {
+                throw new Error("Active account changed before cloud deletion started.");
+            }
+            const epoch = ++this.epoch;
+            this.update({ saving: true, message: "Deleting cloud progress" });
+            try {
+                const deleted = await this.runtime.deleteCloudProgress(uid);
+                clearAccountStorage(uid);
+                clearPendingAccountErasure(uid);
+                const freshUserRaced = this.view.user !== null && this.view.user.uid !== uid;
+                if (freshUserRaced) {
+                    return deleted;
+                }
+                this.remote = null;
+                this.candidate = null;
+                this.candidateRevision = 0;
+                this.guestEditedDuringLoad = false;
+                this.guestDuringLoad = null;
+                this.pageDuringLoad = null;
+                this.restoreCapturedScopeToGuest(uid);
+                await this.runtime.logOut();
+                if (!this.view.user || this.view.user.uid === uid) {
+                    this.update({
+                        phase: "guest",
+                        user: null,
+                        saving: false,
+                        hasCloud: false,
+                        conflict: false,
+                        pendingAccountDeletion: false,
+                        recovery: null,
+                        message: deleted ? "Cloud progress deleted." : "No saved cloud progress was found. Signed out.",
+                    });
+                }
+                return deleted;
+            } catch (error) {
+                if (epoch === this.epoch && this.view.user?.uid === uid) {
+                    this.update({ saving: false, message: `Cloud delete failed: ${message(error)}` });
+                }
+                throw error;
+            }
+        } finally {
+            if (this.erasingUid === uid) this.erasingUid = null;
+        }
+    };
+    deleteAccount = async (options?: { password?: string }): Promise<boolean> => {
+        const uid = this.view.user?.uid;
+        if (!uid || !this.runtime) throw new Error("Sign in first.");
+        if (this.erasingUid) throw new Error("Account erasure is already in progress.");
+        this.cancelTimer();
+        this.erasingUid = uid;
+        invalidateProfileSession();
+        let cloudErasedNow = isPendingAccountErasure(uid);
+        try {
+            if (this.saving) await this.saving.catch(() => false);
+            if (this.view.user?.uid !== uid) {
+                throw new Error("Active account changed before account deletion started.");
+            }
+            const epoch = ++this.epoch;
+            this.update({ saving: true, message: "Deleting account" });
+            try {
+                const deletedCloud = await this.runtime.deleteAccount({
+                    ...options,
+                    expectedUid: uid,
+                    onCloudErased: () => {
+                        cloudErasedNow = true;
+                        markPendingAccountErasure(uid);
+                        clearAccountStorage(uid);
+                        const freshUserRaced = this.view.user !== null && this.view.user.uid !== uid;
+                        if (!freshUserRaced) {
+                            this.remote = null;
+                            this.candidate = null;
+                            this.candidateRevision = 0;
+                            this.guestEditedDuringLoad = false;
+                            this.guestDuringLoad = null;
+                            this.pageDuringLoad = null;
+                            this.restoreCapturedScopeToGuest(uid);
+                        }
+                    },
+                });
+                clearAccountStorage(uid);
+                clearPendingAccountErasure(uid);
+                const freshUserRaced = this.view.user !== null && this.view.user.uid !== uid;
+                if (freshUserRaced) {
+                    return deletedCloud;
+                }
+                this.remote = null;
+                this.candidate = null;
+                this.candidateRevision = 0;
+                this.guestEditedDuringLoad = false;
+                this.guestDuringLoad = null;
+                this.pageDuringLoad = null;
+                this.restoreCapturedScopeToGuest(uid);
                 this.update({
                     phase: "guest",
                     user: null,
                     saving: false,
                     hasCloud: false,
                     conflict: false,
+                    pendingAccountDeletion: false,
                     recovery: null,
-                    message: deleted ? "Cloud progress deleted." : "Stored on this device",
+                    message: "Account deleted.",
                 });
+                return deletedCloud;
+            } catch (error) {
+                const cloudErased = cloudErasedNow || (
+                    typeof error === "object" &&
+                    error !== null &&
+                    (("cloudErased" in error && error.cloudErased === true) ||
+                        ("cloudDeleted" in error && error.cloudDeleted === true))
+                );
+                if (cloudErased) {
+                    markPendingAccountErasure(uid);
+                    clearAccountStorage(uid);
+                }
+                const sameUserStillCurrent = this.view.user?.uid === uid && epoch === this.epoch;
+                if (sameUserStillCurrent) {
+                    if (cloudErased) {
+                        this.restoreCapturedScopeToGuest(uid);
+                        this.update({
+                            phase: "error",
+                            saving: false,
+                            hasCloud: false,
+                            conflict: false,
+                            pendingAccountDeletion: true,
+                            recovery: null,
+                            message: `Cloud progress was removed, but login deletion did not finish (${message(error)}). Retry account deletion to complete removal.`,
+                        });
+                    } else {
+                        this.update({
+                            saving: false,
+                            message: `Account delete failed: ${message(error)}`,
+                        });
+                    }
+                }
+                throw error;
             }
-            return deleted;
-        } catch (error) {
-            if (epoch === this.epoch) {
-                this.update({ saving: false, message: `Cloud delete failed: ${message(error)}` });
-            }
-            throw error;
-        }
-    };
-    deleteAccount = async (options?: { password?: string }): Promise<boolean> => {
-        const uid = this.view.user?.uid;
-        if (!uid || !this.runtime) throw new Error("Sign in first.");
-        this.cancelTimer();
-        if (this.saving) await this.saving.catch(() => false);
-        const epoch = ++this.epoch;
-        this.update({ saving: true, message: "Deleting account" });
-        try {
-            const deletedCloud = await this.runtime.deleteAccount(options);
-            // deleteUser triggers onAuthStateChanged(null), which increments this.epoch.
-            clearAccountStorage(uid);
-            this.remote = null;
-            this.candidate = null;
-            this.candidateRevision = 0;
-            this.guestEditedDuringLoad = false;
-            this.guestDuringLoad = null;
-            this.pageDuringLoad = null;
-            if (this.activeUid === uid) this.restoreGuest();
-            this.update({
-                phase: "guest",
-                user: null,
-                saving: false,
-                hasCloud: false,
-                conflict: false,
-                recovery: null,
-                message: "Account deleted.",
-            });
-            return deletedCloud;
-        } catch (error) {
-            if (epoch === this.epoch) {
-                this.update({ saving: false, message: `Account delete failed: ${message(error)}` });
-            }
-            throw error;
+        } finally {
+            if (this.erasingUid === uid) this.erasingUid = null;
         }
     };
     retry = () => { void this.open(this.view.user); };
     reviewGuest = (): boolean => {
-        if (this.view.phase !== "ready" || this.dirty || this.saving) return false;
+        if (this.view.phase !== "ready" || this.dirty || this.saving || this.isSyncBlockedFor(this.activeUid)) return false;
         const guest = readScopedState(null);
         if (!guest) return false;
         this.remote = { revision: this.revision, state: useTrackerStore.getState().state };
@@ -355,13 +544,15 @@ export class CloudSync {
         return true;
     };
     choose = (choice: "local" | "cloud" | "new") => {
-        if (this.view.phase !== "choose") return;
+        if (this.view.phase !== "choose" || this.isSyncBlockedFor(this.view.user?.uid)) return;
         if (choice === "cloud" && this.remote) this.activate(this.remote.state, this.remote.revision, false);
         else if (choice === "local" && this.candidate) this.activate(this.candidate, this.candidateRevision, true);
         else if (choice === "new" && !this.remote) this.activate(makeDefaultState(), 0, true);
     };
     flush = (): Promise<boolean> => {
         this.cancelTimer();
+        if (this.erasingUid) return Promise.resolve(false);
+        if (this.view.user?.uid && isPendingAccountErasure(this.view.user.uid)) return Promise.resolve(true);
         if (this.saving) return this.saving;
         if (!this.dirty || !this.activeUid || !this.runtime || this.view.phase !== "ready") return Promise.resolve(!this.dirty);
         const uid = this.activeUid;

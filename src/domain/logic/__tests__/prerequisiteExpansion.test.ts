@@ -8,6 +8,8 @@ import { isAutoTrackedPrereq } from "../syndicatePrereqs";
 import { STAR_CHART_NODES } from "../../catalog/starChart/nodes";
 import { SY } from "../../ids/syndicateIds";
 import { buildProgressionPlan } from "../plannerEngine";
+import { evaluateSourcePrerequisiteAccess } from "../sourcePrerequisiteAccess";
+import type { SourceId } from "../../ids/sourceIds";
 
 const definition = (id: string) => PREREQ_REGISTRY.find((entry) => entry.id === id)!;
 
@@ -434,6 +436,99 @@ describe("current Warframe progression gates", () => {
         expect(computeUnlockGraphSnapshot({ [PR.TAU_PROLOGUE_LUA]: true }).byId[PR.TAU_PROLOGUE_VESSEL].unlocked).toBe(true);
         expect(computeUnlockGraphSnapshot({ [PR.TAU_PROLOGUE_VESSEL]: true }).byId[PR.TAU_PROLOGUE_ERIS_MORTEM].unlocked).toBe(true);
         expect(definition(PR.TAU_PROLOGUE_ERIS_MORTEM).prerequisites).toEqual([PR.TAU_PROLOGUE_VESSEL]);
+    });
+
+    it("enforces Hotfix 45.0.1 Tau quest gates: Prologue, Rising Tide, and installed Reliquary Drive", () => {
+        const tauDef = definition(PR.TAU_QUEST);
+        const reliquaryDef = definition(PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED);
+
+        expect(tauDef.prerequisites).toEqual([
+            PR.TAU_PROLOGUE_ERIS_MORTEM,
+            PR.RISING_TIDE,
+            PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED,
+        ]);
+        expect(tauDef.evidence?.some((entry) =>
+            entry.kind === "official"
+            && entry.url === "https://www.warframe.com/en/patch-notes/pc/45-0-1"
+            && entry.classification === "required"
+        )).toBe(true);
+        expect(reliquaryDef.conditions).toBeUndefined();
+        expect(reliquaryDef.anyPrerequisites).toEqual([PR.RAILJACK_CONSTRUCTED, PR.RAILJACK_MARKET_ACQUIRED]);
+
+        // 1. Prologue done + Rising Tide missing -> Tau blocked
+        const missingRisingTide = {
+            [PR.TAU_PROLOGUE_ERIS_MORTEM]: true,
+            [PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED]: true,
+        };
+        const missingRisingTideStatus = computeUnlockGraphSnapshot(missingRisingTide).byId[PR.TAU_QUEST];
+        expect(missingRisingTideStatus.unlocked).toBe(false);
+        expect(missingRisingTideStatus.missing).toEqual([PR.RISING_TIDE]);
+        expect(evaluateSourcePrerequisiteAccess("data:quest/tau" as SourceId, missingRisingTide)).toEqual({
+            known: true,
+            accessible: false,
+            missingPrereqs: [PR.RISING_TIDE],
+        });
+
+        // 2. Prologue done + purchased/owned Railjack without Rising Tide or Reliquary Drive installed -> Tau blocked
+        const purchasedShipOnly = deriveCompletedMap({
+            [PR.TAU_PROLOGUE_ERIS_MORTEM]: true,
+            [PR.RAILJACK_MARKET_ACQUIRED]: true,
+        }, [], 10);
+        expect(purchasedShipOnly[PR.SYSTEM_RAILJACK_OWNED]).toBe(true);
+        const purchasedShipStatus = computeUnlockGraphSnapshot(purchasedShipOnly).byId[PR.TAU_QUEST];
+        expect(purchasedShipStatus.unlocked).toBe(false);
+        expect(purchasedShipStatus.missing).toEqual([PR.RISING_TIDE, PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED]);
+        expect(evaluateSourcePrerequisiteAccess("data:quest/tau" as SourceId, purchasedShipOnly)).toEqual({
+            known: true,
+            accessible: false,
+            missingPrereqs: [PR.RISING_TIDE, PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED],
+        });
+
+        // 3. Prologue done + Rising Tide done + Reliquary Drive NOT installed -> Tau blocked
+        const missingReliquaryDrive = {
+            [PR.TAU_PROLOGUE_ERIS_MORTEM]: true,
+            [PR.RISING_TIDE]: true,
+            [PR.RAILJACK_CONSTRUCTED]: true,
+        };
+        const missingReliquaryStatus = computeUnlockGraphSnapshot(missingReliquaryDrive).byId[PR.TAU_QUEST];
+        expect(missingReliquaryStatus.unlocked).toBe(false);
+        expect(missingReliquaryStatus.missing).toEqual([PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED]);
+        expect(evaluateSourcePrerequisiteAccess("data:quest/tau" as SourceId, missingReliquaryDrive)).toEqual({
+            known: true,
+            accessible: false,
+            missingPrereqs: [PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED],
+        });
+
+        // 4. Partial/unknown import -> Tau not falsely unlocked
+        const partialImport = deriveCompletedMap(
+            { [PR.TAU_PROLOGUE_ERIS_MORTEM]: true },
+            [],
+            16,
+            { "node:mr/earth-proxima/sover-strait": true },
+            { LPS_PILOTING: 7 },
+        );
+        expect(partialImport[PR.RISING_TIDE]).not.toBe(true);
+        expect(partialImport[PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED]).not.toBe(true);
+        expect(partialImport[PR.TAU_QUEST]).not.toBe(true);
+        const partialImportStatus = computeUnlockGraphSnapshot(partialImport).byId[PR.TAU_QUEST];
+        expect(partialImportStatus.unlocked).toBe(false);
+        expect(partialImportStatus.missing).toEqual([PR.RISING_TIDE, PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED]);
+        expect(evaluateSourcePrerequisiteAccess("data:quest/tau" as SourceId, partialImport).accessible).toBe(false);
+
+        // 5. Prologue + Rising Tide + Reliquary Drive installed -> Tau unlocked
+        const allMet = {
+            [PR.TAU_PROLOGUE_ERIS_MORTEM]: true,
+            [PR.RISING_TIDE]: true,
+            [PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED]: true,
+        };
+        const unlockedStatus = computeUnlockGraphSnapshot(allMet).byId[PR.TAU_QUEST];
+        expect(unlockedStatus.unlocked).toBe(true);
+        expect(unlockedStatus.missing).toEqual([]);
+        expect(evaluateSourcePrerequisiteAccess("data:quest/tau" as SourceId, allMet)).toEqual({
+            known: true,
+            accessible: true,
+            missingPrereqs: [],
+        });
     });
 
     it("uses current syndicate rank for the Hex Finale trigger milestone", () => {

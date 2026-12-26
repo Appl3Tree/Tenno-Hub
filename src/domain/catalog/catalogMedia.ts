@@ -1,5 +1,6 @@
 import { startTransition, useEffect, useSyncExternalStore } from "react";
 import { isSpoilerPrereqConcealed } from "../logic/spoilerRegionAccess";
+import { resolveFallbackSpoilerPrereq } from "../logic/spoilerVisibility";
 import { getCanonicalCatalogId } from "./catalogIdentity";
 import {
     decodeCatalogMediaManifest, type CatalogMediaManifestDoc, type CatalogMediaManifestMessage, type CatalogMediaManifestPayload,
@@ -430,6 +431,19 @@ function computeCatalogMediaEntryUncached(
                     badge: eraMatch[2]?.toUpperCase(),
                 };
             }
+        }
+
+        const fallbackPrereq = resolveFallbackSpoilerPrereq(options.id ?? undefined);
+        if (isSpoilerPrereqConcealed(fallbackPrereq, options.spoilerProtection, options.completedPrereqs)) {
+            return {
+                status: "spoiler_concealed",
+                canonicalId: options.id ?? null,
+                assetKey: null,
+                thumbUrl: null,
+                detailUrl: null,
+                treatment: "spoiler_concealed",
+                spoilerPrereq: fallbackPrereq,
+            };
         }
 
         return {

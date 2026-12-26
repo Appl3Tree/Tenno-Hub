@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { InvasionRewardList } from "../components/worldState/InvasionRewardDisplay";
 import { resolveCatalogMediaEntry, useCatalogMediaManifestReady } from "../domain/catalog/catalogMedia";
@@ -16,8 +16,10 @@ import {
     getArchimedeaMeta,
     getCurrentNightwaveChallenges,
     getCurrentOrNextVoidTrader,
+    getCurrentWorldEvents,
     getInvasionCompletionPercent,
     isWorldStateEntryActive,
+    processInvasions,
     sortieCompletionKey,
     type WorldStateData,
     type Fissure,
@@ -32,8 +34,9 @@ import {
 } from "../lib/worldStateCache";
 import { useBelowLgViewport } from "../lib/useIsMobileViewport";
 import { useWorldStateNow, useWorldStateSnapshot } from "../lib/useWorldStateData";
-import type { UserGoalV1 } from "../domain/models/userState";
-import { useVisibleWorldActivitySummary } from "../lib/useVisibleWorldActivitySummary";
+import type { UserGoalV1, WorldStateCategoryKey } from "../domain/models/userState";
+import { useEffectivePlayerProgress } from "../lib/useEffectivePlayerProgress";
+import { useVisibleWorldActivitySummary, type VisibleWorldActivitySummary } from "../lib/useVisibleWorldActivitySummary";
 import {
     compareInvasionRewardPrices,
     computePlatPer100Ducats,
@@ -63,6 +66,7 @@ import { NightwaveChallengeOptimizer } from "./worldState/NightwaveChallengeOpti
 const EMPTY_COMPLETION_IDS: string[] = [];
 const EMPTY_BOOL_RECORD: Record<string, boolean> = {};
 const EMPTY_GOAL_LIST: UserGoalV1[] = [];
+const EMPTY_CATEGORY_LIST: WorldStateCategoryKey[] = [];
 
 function countArchimedeaModifiers(
     arch: Pick<Archimedea, "variants" | "personalModifiers" | "deviations" | "risks">,
@@ -277,9 +281,11 @@ function msToHms(ms: number): string {
     return `${String(m).padStart(2, "0")}m ${String(s % 60).padStart(2, "0")}s`;
 }
 
-function Countdown({ expiry, now, className }: { expiry: string; now: number; className?: string }) {
-    return <span className={className}>{msToHms(new Date(expiry).getTime() - now)}</span>;
-}
+const LiveCountdown = memo(function LiveCountdown({ expiry, className }: { expiry: string; className?: string }) {
+    const now = useWorldStateNow();
+    const deadline = useMemo(() => Date.parse(expiry), [expiry]);
+    return <span className={className}>{msToHms(deadline - now)}</span>;
+});
 
 function formatAge(timestamp: string | number, now: number): string {
     const ageMs = Math.max(0, now - new Date(timestamp).getTime());
@@ -332,7 +338,6 @@ function CompletedActivitySummary({
     label,
     expiry,
     expiryLabel = "Ends",
-    now,
     onUndo,
     trailing,
     embedded = false,
@@ -340,7 +345,6 @@ function CompletedActivitySummary({
     label: string;
     expiry?: string;
     expiryLabel?: string;
-    now: number;
     onUndo: () => void;
     trailing?: React.ReactNode;
     embedded?: boolean;
@@ -355,7 +359,7 @@ function CompletedActivitySummary({
             <span className="text-green-500 text-sm shrink-0" aria-hidden="true">✓</span>
             <span className="min-w-0 flex-1 truncate text-xs text-[color:var(--wf-text-dim)] line-through">{label}</span>
             {trailing && <div className="shrink-0 flex items-center gap-1.5">{trailing}</div>}
-            {expiry && <span className="shrink-0 text-[10px] text-[color:var(--wf-text-disabled)]">{expiryLabel && `${expiryLabel} `}<Countdown expiry={expiry} now={now} className="font-mono" /></span>}
+            {expiry && <span className="shrink-0 text-[10px] text-[color:var(--wf-text-disabled)]">{expiryLabel && `${expiryLabel} `}<LiveCountdown expiry={expiry} className="font-mono" /></span>}
             <WorldStateCompletionButton done label={label} onToggle={onUndo} compact />
         </div>
     );
@@ -478,7 +482,7 @@ function classifyConclaveCategory(challenge: WorldStateRecord): {
 
 // ── Overview tab ──────────────────────────────────────────────────────────────
 
-function CycleCard({ name, cycle, nextLabel, now }: { name: string; cycle: WsCycle; nextLabel: string; now: number }) {
+function CycleCard({ name, cycle, nextLabel }: { name: string; cycle: WsCycle; nextLabel: string }) {
     const vis = getVisual(cycle.state);
     return (
         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5 flex items-center justify-between gap-2">
@@ -491,7 +495,7 @@ function CycleCard({ name, cycle, nextLabel, now }: { name: string; cycle: WsCyc
             </div>
             <div className="text-right">
                 <div className="text-[10px] text-[color:var(--wf-text-dim)]">{nextLabel} in</div>
-                <Countdown expiry={cycle.expiry} now={now} className="font-mono text-xs text-[color:var(--wf-text)]" />
+                <LiveCountdown expiry={cycle.expiry} className="font-mono text-xs text-[color:var(--wf-text)]" />
             </div>
         </div>
     );
@@ -802,14 +806,15 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
 
 function PulseRailContent({
     data,
+    now,
     descendiaRotation,
     onOpenFullDescendia,
 }: {
     data: WorldStateData;
+    now: number;
     descendiaRotation: NormalizedDescendiaRotation | null;
     onOpenFullDescendia: (floorIndex?: number) => void;
 }) {
-    const now = useWorldStateNow();
     const [calendarOpen, setCalendarOpen] = useState(false);
     const [circuitOpen, setCircuitOpen] = useState(false);
     const [baroScheduleOpen, setBaroScheduleOpen] = useState(false);
@@ -925,7 +930,7 @@ function PulseRailContent({
                                         <span className={["w-1.5 h-1.5 rounded-full shrink-0", vis.dot].join(" ")} />
                                         <span className={["truncate text-xs font-semibold", vis.color].join(" ")}>{vis.label}</span>
                                     </span>
-                                    <Countdown expiry={cycle.expiry} now={now} className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text)]" />
+                                    <LiveCountdown expiry={cycle.expiry} className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text)]" />
                                 </div>
                             </div>
                         );
@@ -953,7 +958,7 @@ function PulseRailContent({
                                         <span className={["w-1.5 h-1.5 rounded-full shrink-0", vis.dot].join(" ")} />
                                         <span className={["truncate text-xs font-semibold", vis.color].join(" ")}>{vis.label}</span>
                                     </span>
-                                    <Countdown expiry={data.duviriCycle.expiry} now={now} className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text)]" />
+                                    <LiveCountdown expiry={data.duviriCycle.expiry} className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text)]" />
                                 </div>
                             </div>
                         );
@@ -988,7 +993,7 @@ function PulseRailContent({
                             {currentGlobalUpgrades.map((g, i) => (
                                 <div key={i} className="inline-flex items-center gap-2 rounded-lg border border-green-800/40 bg-green-950/20 px-2.5 py-1">
                                     <span className="text-[11px] font-semibold text-green-300">{g.desc || `${g.operationSymbol}${g.upgradeOperationValue} ${g.upgrade}`}</span>
-                                    {g.expiry && <Countdown expiry={g.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
+                                    {g.expiry && <LiveCountdown expiry={g.expiry} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
                                 </div>
                             ))}
                         </div>
@@ -1002,7 +1007,7 @@ function PulseRailContent({
                                 </span>
                             )}
                             {data.sentientOutposts.expiry && (
-                                <Countdown expiry={data.sentientOutposts.expiry} now={now} className="ml-auto font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                                <LiveCountdown expiry={data.sentientOutposts.expiry} className="ml-auto font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
                             )}
                         </div>
                     )}
@@ -1022,7 +1027,6 @@ function PulseRailContent({
                                     label="Daily Sortie"
                                     expiry={data.sortie.expiry}
                                     expiryLabel="Resets"
-                                    now={now}
                                     onUndo={() => { if (sortieKey) setWorldStateActivityInstanceDone(sortieKey, false); }}
                                 />
                             ) : (
@@ -1036,7 +1040,7 @@ function PulseRailContent({
                                             <span className="shrink-0 text-[10px] text-[color:var(--wf-text-muted)]">{data.sortie.faction}</span>
                                         </div>
                                         <div className="shrink-0 flex items-center gap-1.5">
-                                            <Countdown expiry={data.sortie.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                                            <LiveCountdown expiry={data.sortie.expiry} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
                                             {sortieKey && (
                                                 <WorldStateCompletionButton
                                                     done={false}
@@ -1103,7 +1107,6 @@ function PulseRailContent({
                                     label="Weekly Archon Hunt"
                                     expiry={data.archonHunt.expiry}
                                     expiryLabel="Resets"
-                                    now={now}
                                     onUndo={() => { if (archonHuntKey) setWorldStateActivityInstanceDone(archonHuntKey, false); }}
                                 />
                             ) : (
@@ -1117,7 +1120,7 @@ function PulseRailContent({
                                             <span className="shrink-0 text-[10px] text-[color:var(--wf-text-muted)]">{data.archonHunt.faction}</span>
                                         </div>
                                         <div className="shrink-0 flex items-center gap-1.5">
-                                            <Countdown expiry={data.archonHunt.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                                            <LiveCountdown expiry={data.archonHunt.expiry} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
                                             {archonHuntKey && (
                                                 <WorldStateCompletionButton
                                                     done={false}
@@ -1168,7 +1171,6 @@ function PulseRailContent({
                                     label="Arbitration"
                                     expiry={data.arbitration.expiry}
                                     expiryLabel="Rotates"
-                                    now={now}
                                     onUndo={() => { if (arbitrationKey) setWorldStateActivityInstanceDone(arbitrationKey, false); }}
                                 />
                             ) : (
@@ -1182,7 +1184,7 @@ function PulseRailContent({
                                             )}
                                         </div>
                                         <div className="shrink-0 flex items-center gap-1.5">
-                                            <Countdown expiry={data.arbitration.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                                            <LiveCountdown expiry={data.arbitration.expiry} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
                                             {arbitrationKey && (
                                                 <WorldStateCompletionButton
                                                     done={false}
@@ -1209,7 +1211,6 @@ function PulseRailContent({
                             <ArchimedeaSummaryRow
                                 key={arch.id}
                                 arch={arch}
-                                now={now}
                                 isOpen={!!expandedArchs[arch.id]}
                                 onToggleOpen={() => setExpandedArchs((prev) => ({ ...prev, [arch.id]: !prev[arch.id] }))}
                             />
@@ -1223,7 +1224,6 @@ function PulseRailContent({
                     <h2 className="text-[11px] font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider">The Descendia</h2>
                     <DescendiaPulseSummaryCard
                         rotation={descendiaRotation}
-                        now={now}
                         onOpenFullDescendia={onOpenFullDescendia}
                     />
                 </section>
@@ -1254,9 +1254,9 @@ function PulseRailContent({
                             <div className="mt-0.5 flex items-center justify-between gap-1 text-[11px] text-[color:var(--wf-text-dim)]">
                                 <span className="truncate">
                                     {baroActive
-                                        ? <>Leaves <Countdown expiry={baro.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
+                                        ? <>Leaves <LiveCountdown expiry={baro.expiry} className="font-mono text-[color:var(--wf-text)]" /></>
                                         : baroDue
-                                            ? <>In <Countdown expiry={baro.activation} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
+                                            ? <>In <LiveCountdown expiry={baro.activation} className="font-mono text-[color:var(--wf-text)]" /></>
                                             : "Scheduled"}
                                 </span>
                                 {baroActive && baro.inventory.length > 0 && (
@@ -1294,9 +1294,9 @@ function PulseRailContent({
                             </div>
                             <div className="mt-0.5 truncate text-[11px] text-[color:var(--wf-text-dim)]">
                                 {varziaActive && data.vaultTrader.expiry
-                                    ? <>Ends <Countdown expiry={data.vaultTrader.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
+                                    ? <>Ends <LiveCountdown expiry={data.vaultTrader.expiry} className="font-mono text-[color:var(--wf-text)]" /></>
                                     : data.vaultTrader.activation && new Date(data.vaultTrader.activation).getTime() > now
-                                        ? <>Next <Countdown expiry={data.vaultTrader.activation} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
+                                        ? <>Next <LiveCountdown expiry={data.vaultTrader.activation} className="font-mono text-[color:var(--wf-text)]" /></>
                                         : "Resurgence"}
                             </div>
                         </div>
@@ -1314,7 +1314,7 @@ function PulseRailContent({
                                 {visibleStops.map((s, i) => (
                                     <div key={`${s.expiry}:${s.item}:${i}`} className="flex items-center justify-between gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
                                         <span className="truncate text-[color:var(--wf-text)]">{s.item || "Scheduled visit"}</span>
-                                        <Countdown expiry={s.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text-muted)]" />
+                                        <LiveCountdown expiry={s.expiry} className="shrink-0 font-mono text-[color:var(--wf-text-muted)]" />
                                     </div>
                                 ))}
                                 {baro.schedule.length > 3 && (
@@ -1348,7 +1348,7 @@ function PulseRailContent({
                                         </div>
                                         <div className="mt-0.5 flex items-center justify-between gap-1 text-[11px] text-[color:var(--wf-text-dim)]">
                                             {sp.currentReward ? <span className="shrink-0">{sp.currentReward.cost} SE</span> : <span />}
-                                            {sp.expiry && <Countdown expiry={sp.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text)]" />}
+                                            {sp.expiry && <LiveCountdown expiry={sp.expiry} className="shrink-0 font-mono text-[color:var(--wf-text)]" />}
                                         </div>
                                     </div>
                                 </div>
@@ -1373,8 +1373,12 @@ function PulseRailContent({
                                 Season {data.nightwave.season}
                             </div>
                             <div className="mt-0.5 flex items-center justify-between gap-1 text-[11px] text-[color:var(--wf-text-dim)]">
-                                <span className="shrink-0">{getCurrentNightwaveChallenges(data.nightwave, now).length} acts</span>
-                                <Countdown expiry={data.nightwave.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text)]" />
+                                {data.officialFallback ? "Last saved · read-only" : (
+                                    <>
+                                        <span className="shrink-0">{getCurrentNightwaveChallenges(data.nightwave, now).length} acts</span>
+                                        <LiveCountdown expiry={data.nightwave.expiry} className="shrink-0 font-mono text-[color:var(--wf-text)]" />
+                                    </>
+                                )}
                             </div>
                         </div>
                     )}
@@ -1570,7 +1574,7 @@ function PulseRailContent({
                                                 </div>
                                                 <div className="mt-0.5 flex items-center justify-between gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
                                                     <span>{deal.sold}/{deal.total} sold</span>
-                                                    <Countdown expiry={deal.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
+                                                    <LiveCountdown expiry={deal.expiry} className="font-mono text-[color:var(--wf-text)]" />
                                                 </div>
                                             </div>
                                         </div>
@@ -1641,7 +1645,7 @@ function PulseRailContent({
                                                 </div>
                                                 <div className="text-[10px] text-[color:var(--wf-text-dim)] truncate">{k.node}</div>
                                             </div>
-                                            <Countdown expiry={k.expiry} now={now} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                                            <LiveCountdown expiry={k.expiry} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
                                         </div>
                                     ))}
                                 </div>
@@ -1686,7 +1690,7 @@ function PulseRailContent({
                                                     <div className="text-xs font-semibold text-[color:var(--wf-text-strong)]">Clan Weekly Initiative</div>
                                                     <div className="text-[11px] text-[color:var(--wf-text-muted)]">Week {String(initiative.week ?? "")} · {String(initiative.bonusRegion ?? "Bonus region")}</div>
                                                 </div>
-                                                {typeof initiative.expiry === "string" && <Countdown expiry={initiative.expiry} now={now} className="font-mono text-[11px] text-[color:var(--wf-text-muted)]" />}
+                                                {typeof initiative.expiry === "string" && <LiveCountdown expiry={initiative.expiry} className="font-mono text-[11px] text-[color:var(--wf-text-muted)]" />}
                                             </div>
                                             <ul className="mt-1.5 space-y-1">
                                                 {initiativeRewards.map((reward, index) => {
@@ -1713,8 +1717,8 @@ function PulseRailContent({
                                         <div className="rounded-lg border border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)]/60 px-2.5 py-2">
                                             <div className="text-xs font-semibold text-[color:var(--wf-warning)]">Faceoff Bonus</div>
                                             {isWorldStateEntryActive(faceoff, now) && typeof faceoff.expiry === "string"
-                                                ? <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">Active · ends <Countdown expiry={faceoff.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></div>
-                                                : typeof faceoff.next === "string" && <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">Next <Countdown expiry={faceoff.next} now={now} className="font-mono text-[color:var(--wf-text)]" /></div>}
+                                                ? <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">Active · ends <LiveCountdown expiry={faceoff.expiry} className="font-mono text-[color:var(--wf-text)]" /></div>
+                                                : typeof faceoff.next === "string" && <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">Next <LiveCountdown expiry={faceoff.next} className="font-mono text-[color:var(--wf-text)]" /></div>}
                                         </div>
                                     )}
 
@@ -1765,7 +1769,7 @@ function PulseRailContent({
                                                                         )}
                                                                     </div>
                                                                     {typeof challenge.expiry === "string" && challenge.expiry && (
-                                                                        <Countdown expiry={challenge.expiry} now={now} className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text-muted)]" />
+                                                                        <LiveCountdown expiry={challenge.expiry} className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text-muted)]" />
                                                                     )}
                                                                 </div>
                                                                 <div className="mt-1 flex items-baseline justify-between gap-2">
@@ -1888,8 +1892,7 @@ function PulseRailContent({
 
 // ── Fissures tab ──────────────────────────────────────────────────────────────
 
-function FissuresTab({ fissures, opportunityIndex, matchesOnly }: { fissures: Fissure[]; opportunityIndex: WorldStateOpportunityIndex; matchesOnly: boolean }) {
-    const now = useWorldStateNow();
+function FissuresTab({ fissures, now, opportunityIndex, matchesOnly }: { fissures: Fissure[]; now: number; opportunityIndex: WorldStateOpportunityIndex; matchesOnly: boolean }) {
     const [tierFilter, setTierFilter] = useState<string>("All");
     const [showSteel,  setShowSteel]  = useState(true);
     const [showStorm,  setShowStorm]  = useState(true);
@@ -1969,7 +1972,7 @@ function FissuresTab({ fissures, opportunityIndex, matchesOnly }: { fissures: Fi
                                         </div>
                                     )}
                                 </div>
-                                <Countdown expiry={f.expiry} now={now} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)] text-right" />
+                                <LiveCountdown expiry={f.expiry} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)] text-right" />
                             </div>
                         );
                     })}
@@ -1983,12 +1986,10 @@ function FissuresTab({ fissures, opportunityIndex, matchesOnly }: { fissures: Fi
 
 export function ArchimedeaSummaryRow({
     arch,
-    now,
     isOpen,
     onToggleOpen,
 }: {
     arch: Archimedea;
-    now: number;
     isOpen: boolean;
     onToggleOpen: () => void;
 }) {
@@ -2002,7 +2003,7 @@ export function ArchimedeaSummaryRow({
                     <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{meta.hub}</span>
                 </div>
                 {arch.endDate && (
-                    <Countdown expiry={arch.endDate} now={now} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                    <LiveCountdown expiry={arch.endDate} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
                 )}
             </div>
             <div className="mt-1 flex items-center justify-between gap-2">
@@ -2235,7 +2236,7 @@ function SyndicateBountiesSection({
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
-                                    <Countdown expiry={m.expiry} now={now} className="font-mono text-[11px] text-[color:var(--wf-text-muted)]" />
+                                    <LiveCountdown expiry={m.expiry} className="font-mono text-[11px] text-[color:var(--wf-text-muted)]" />
                                     <span className="text-[11px] text-[color:var(--wf-text-dim)]">{isOpen ? "▾" : "▸"}</span>
                                 </div>
                             </button>
@@ -2342,9 +2343,7 @@ function SyndicateBountiesSection({
 
 // ── Nightwave section (with optimizer) ────────────────────────────────────────
 
-function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
-    const now = useWorldStateNow();
-    const activeChallenges = getCurrentNightwaveChallenges(nightwave, now);
+function NightwaveSection({ nightwave, activeChallenges }: { nightwave: Nightwave; activeChallenges: Nightwave["activeChallenges"] }) {
     const toggleNightwaveChallengeDone = useTrackerStore((s) => s.toggleNightwaveChallengeDone);
     const doneNightwaveChallenges = useTrackerStore((s) => s.state.worldState?.doneNightwaveChallenges ?? EMPTY_COMPLETION_IDS);
     const isNightwaveChallengeDone = (id: string) => doneNightwaveChallenges.includes(id);
@@ -2394,7 +2393,7 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                         </button>
                         <div className="text-right">
                             <div className="text-[10px] text-[color:var(--wf-text-dim)]">
-                                Ends <Countdown expiry={nightwave.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
+                                Ends <LiveCountdown expiry={nightwave.expiry} className="font-mono text-[color:var(--wf-text-muted)]" />
                             </div>
                         </div>
                     </div>
@@ -2437,7 +2436,6 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                             label={act.title}
                                             expiry={!act.isPermanent ? act.expiry : undefined}
                                             expiryLabel=""
-                                            now={now}
                                             trailing={<>{typeBadge}<span className="text-[10px] text-[color:var(--wf-text-disabled)]">{act.reputation.toLocaleString()} rep</span></>}
                                             onUndo={() => toggleNightwaveChallengeDone(act.id)}
                                         />;
@@ -2458,7 +2456,7 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                                         <div className="text-[10px] text-[color:var(--wf-text-dim)]">{act.desc}</div>
                                                         {!act.isPermanent && act.expiry && (
                                                             <div className="text-[10px] text-[color:var(--wf-text-disabled)] mt-0.5">
-                                                                <Countdown expiry={act.expiry} now={now} className="font-mono" />
+                                                                <LiveCountdown expiry={act.expiry} className="font-mono" />
                                                             </div>
                                                         )}
                                                     </div>
@@ -2506,10 +2504,33 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
 
 // ── Activities tab ────────────────────────────────────────────────────────────
 
-function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateData; opportunityIndex: WorldStateOpportunityIndex; matchesOnly: boolean }) {
-    const now = useWorldStateNow();
-    const activitySummary = useVisibleWorldActivitySummary(data, now);
-    const invasionMarketPrices = useInvasionMarketPrices();
+function SavedCommunityActivities({ data }: { data: WorldStateData }) {
+    const hidden = useTrackerStore((s) => s.state.ui.hiddenWorldStateCategories ?? EMPTY_CATEGORY_LIST);
+    const observedAt = Date.parse(data.apiTimestamp);
+    if (!Number.isFinite(observedAt)) return null;
+    const events = hidden.includes("events") ? [] : getCurrentWorldEvents(data.events, observedAt);
+    const invasions = hidden.includes("invasions") ? [] : processInvasions(data.invasions);
+    const acts = hidden.includes("nightwave") ? [] : getCurrentNightwaveChallenges(data.nightwave, observedAt);
+    if (events.length + invasions.length + acts.length === 0) return null;
+    return (
+        <details className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5 text-xs">
+            <summary className="cursor-pointer font-semibold text-[color:var(--wf-text-muted)]">Saved community activities (read-only)</summary>
+            <ul className="mt-2 space-y-1 text-[color:var(--wf-text-dim)]">
+                {events.map((event) => <li key={`event:${event.id}`}>Event · {event.description || event.tooltip}</li>)}
+                {invasions.map((invasion) => <li key={`invasion:${invasion.id}`}>Invasion · {invasion.displayLabel}</li>)}
+                {acts.map((act) => <li key={`nightwave:${act.id}`}>Nightwave · {act.title}</li>)}
+            </ul>
+        </details>
+    );
+}
+
+function ActivitiesTab({ data, activitySummary, opportunityIndex, matchesOnly }: {
+    data: WorldStateData;
+    activitySummary: VisibleWorldActivitySummary;
+    opportunityIndex: WorldStateOpportunityIndex;
+    matchesOnly: boolean;
+}) {
+    const invasionMarketPrices = useInvasionMarketPrices(activitySummary.invasions.length > 0);
     const currentAlerts = matchesOnly ? activitySummary.alerts.filter((alert) => opportunityIndex.byActivityId[alert.id]) : activitySummary.alerts;
     const currentEvents = matchesOnly ? activitySummary.events.filter((event) => opportunityIndex.byActivityId[event.id]) : activitySummary.events;
     const currentNightwaveChallenges = activitySummary.nightwave;
@@ -2531,7 +2552,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
     return (
         <div className="space-y-4">
             {/* Nightwave challenges */}
-            {hasNightwave && data.nightwave && <NightwaveSection nightwave={{ ...data.nightwave, activeChallenges: currentNightwaveChallenges }} />}
+            {hasNightwave && data.nightwave && <NightwaveSection nightwave={data.nightwave} activeChallenges={currentNightwaveChallenges} />}
 
             {currentAlerts.length > 0 && (() => {
                 const sortedAlerts = currentAlerts.slice().sort((a, b) => {
@@ -2562,7 +2583,6 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                     key={alert.id}
                                     label={label}
                                     expiry={alert.expiry}
-                                    now={now}
                                     onUndo={() => { if (completionKey) setWorldStateActivityInstanceDone(completionKey, false); }}
                                 />;
                             }
@@ -2574,7 +2594,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                         {alert.minEnemyLevel != null && <div className="text-[10px] text-[color:var(--wf-text-dim)]">Enemy level {alert.minEnemyLevel}–{alert.maxEnemyLevel ?? alert.minEnemyLevel}</div>}
                                     </div>
                                     <div className="flex items-center gap-1.5 shrink-0">
-                                        {alert.expiry && <Countdown expiry={alert.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
+                                        {alert.expiry && <LiveCountdown expiry={alert.expiry} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
                                         {completionKey && <WorldStateCompletionButton
                                             done={false}
                                             label={label}
@@ -2636,7 +2656,6 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                     key={ev.id}
                                     label={title}
                                     expiry={ev.expiry}
-                                    now={now}
                                     onUndo={() => toggleEventInstanceDone(completionKey)}
                                 />;
                             }
@@ -2661,7 +2680,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                         </div>
                                         <div className="flex items-center gap-1.5 shrink-0">
                                             {ev.expiry && (
-                                                <Countdown expiry={ev.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                                                <LiveCountdown expiry={ev.expiry} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
                                             )}
                                             {completionKey && <button
                                                 onClick={() => toggleEventInstanceDone(completionKey)}
@@ -2977,7 +2996,9 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                 </section>
             )}
 
-            {!hasNightwave && !hasEvents && !hasInvasions && !hasAcolytes && (
+            {data.officialFallback ? (
+                <SavedCommunityActivities data={data} />
+            ) : !hasNightwave && !hasEvents && !hasInvasions && !hasAcolytes && (
                 <div className="py-8 text-center text-sm text-[color:var(--wf-text-dim)]">No active events, invasions, or Nightwave acts.</div>
             )}
         </div>
@@ -2986,8 +3007,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
 
 // ── Traders tab ───────────────────────────────────────────────────────────────
 
-function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateData; opportunityIndex: WorldStateOpportunityIndex; matchesOnly: boolean }) {
-    const now = useWorldStateNow();
+function TradersTab({ data, now, opportunityIndex, matchesOnly }: { data: WorldStateData; now: number; opportunityIndex: WorldStateOpportunityIndex; matchesOnly: boolean }) {
     const marketIndex = useMarketPrices();
     const [baroSearchByKey, setBaroSearchByKey] = useState<Record<string, string>>({});
     const [expandedSchedules, setExpandedSchedules] = useState<Record<string, boolean>>({});
@@ -3028,9 +3048,9 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                                 </div>
                                 <div className="text-[11px] text-[color:var(--wf-text-dim)] text-right">
                                     {traderActive
-                                        ? <>Leaves <Countdown expiry={trader.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
+                                        ? <>Leaves <LiveCountdown expiry={trader.expiry} className="font-mono text-[color:var(--wf-text-muted)]" /></>
                                         : new Date(trader.activation).getTime() > now
-                                            ? <>Arrives <Countdown expiry={trader.activation} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
+                                            ? <>Arrives <LiveCountdown expiry={trader.activation} className="font-mono text-[color:var(--wf-text-muted)]" /></>
                                             : null
                                     }
                                 </div>
@@ -3143,7 +3163,7 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                                         {visibleStops.map((stop, stopIndex) => (
                                             <div key={`${stop.expiry}:${stop.item}:${stopIndex}`} className="flex items-center justify-between gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
                                                 <span className="truncate text-[color:var(--wf-text)]">{stop.item || "Scheduled visit"}</span>
-                                                <Countdown expiry={stop.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text-muted)]" />
+                                                <LiveCountdown expiry={stop.expiry} className="shrink-0 font-mono text-[color:var(--wf-text-muted)]" />
                                             </div>
                                         ))}
                                         {trader.schedule.length > 3 && (
@@ -3188,9 +3208,9 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                             </div>
                             <div className="text-[10px] text-[color:var(--wf-text-dim)]">
                                 {varziaActive
-                                    ? <>Ends <Countdown expiry={data.vaultTrader.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
+                                    ? <>Ends <LiveCountdown expiry={data.vaultTrader.expiry} className="font-mono text-[color:var(--wf-text-muted)]" /></>
                                     : data.vaultTrader.activation && new Date(data.vaultTrader.activation).getTime() > now
-                                        ? <>Returns <Countdown expiry={data.vaultTrader.activation} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
+                                        ? <>Returns <LiveCountdown expiry={data.vaultTrader.activation} className="font-mono text-[color:var(--wf-text-muted)]" /></>
                                         : null
                                 }
                             </div>
@@ -3395,7 +3415,7 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                                     </div>
                                     {typeof sale.expiry === "string" && sale.expiry && (
                                         <div className="text-[11px] text-[color:var(--wf-text-dim)]">
-                                            Ends in <Countdown expiry={sale.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
+                                            Ends in <LiveCountdown expiry={sale.expiry} className="font-mono text-[color:var(--wf-text-muted)]" />
                                         </div>
                                     )}
                                 </div>
@@ -3437,7 +3457,7 @@ function DescendiaUnavailablePanel({ onRefresh, isRefreshing }: { onRefresh: () 
 }
 
 export default function WorldState() {
-    const now = useWorldStateNow();
+    const now = useWorldStateNow(30_000);
     const snapshot = useWorldStateSnapshot();
     const { data, fetchedAt, isLoading, isRefreshing, error } = snapshot;
     const [pendingTarget] = useState(consumePendingWorldStateTarget);
@@ -3498,7 +3518,7 @@ export default function WorldState() {
         selectTab("descendia", null);
     }, [selectTab]);
 
-    const completedPrereqs = useTrackerStore((state) => state.state.prereqs?.completed ?? EMPTY_BOOL_RECORD);
+    const completedPrereqs = useEffectivePlayerProgress();
     const starChartCompletedNodes = useTrackerStore((state) => state.state.missions?.nodeCompleted ?? EMPTY_BOOL_RECORD);
     const goals = useTrackerStore((state) => state.state.goals ?? EMPTY_GOAL_LIST);
     const inventory = useTrackerStore((state) => state.state.inventory);
@@ -3661,7 +3681,7 @@ export default function WorldState() {
                                         data.earthCycle && { name: "Earth", cycle: data.earthCycle, nextLabel: data.earthCycle.state === "day" ? "Night" : "Day" },
                                     ].filter(Boolean).map((cycle) => {
                                         const item = cycle as { name: string; cycle: WsCycle; nextLabel: string };
-                                        return <CycleCard key={item.name} {...item} now={now} />;
+                                        return <CycleCard key={item.name} {...item} />;
                                     })}
                                 </div>
                             </WorldStatePulseRail>
@@ -3695,14 +3715,15 @@ export default function WorldState() {
                                 <WorldStatePulseRail>
                                     <PulseRailContent
                                         data={data}
+                                        now={now}
                                         descendiaRotation={descendiaRotation}
                                         onOpenFullDescendia={handleOpenFullDescendia}
                                     />
                                 </WorldStatePulseRail>
                             ) : null}
-                            {activeTab === "fissures" && <WorldStateFissuresPanel><FissuresTab fissures={data.fissures} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateFissuresPanel>}
-                            {activeTab === "activities" && <WorldStateActivitiesPanel><ActivitiesTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateActivitiesPanel>}
-                            {activeTab === "traders" && <WorldStateTradersPanel><TradersTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateTradersPanel>}
+                            {activeTab === "fissures" && <WorldStateFissuresPanel><FissuresTab fissures={data.fissures} now={now} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateFissuresPanel>}
+                            {activeTab === "activities" && <WorldStateActivitiesPanel><ActivitiesTab data={data} activitySummary={visibleActivitySummary} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateActivitiesPanel>}
+                            {activeTab === "traders" && <WorldStateTradersPanel><TradersTab data={data} now={now} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateTradersPanel>}
                             {activeTab === "descendia" && (
                                 descendiaRotation ? (
                                     <WorldStateDescendiaSection
@@ -3722,6 +3743,7 @@ export default function WorldState() {
                         <WorldStatePulseRail>
                             <PulseRailContent
                                 data={data}
+                                now={now}
                                 descendiaRotation={descendiaRotation}
                                 onOpenFullDescendia={handleOpenFullDescendia}
                             />
@@ -3749,8 +3771,8 @@ export default function WorldState() {
                                     <WorkspacePillButton label={`Matches my goals (${matchCount})`} active={matchesOnly} onClick={() => setMatchesOnly((value) => !value)} />
                                 )}
                             </div>
-                            {activeTab === "activities" && <WorldStateActivitiesPanel><ActivitiesTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateActivitiesPanel>}
-                            {activeTab === "traders" && <WorldStateTradersPanel><TradersTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateTradersPanel>}
+                            {activeTab === "activities" && <WorldStateActivitiesPanel><ActivitiesTab data={data} activitySummary={visibleActivitySummary} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateActivitiesPanel>}
+                            {activeTab === "traders" && <WorldStateTradersPanel><TradersTab data={data} now={now} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateTradersPanel>}
                             {activeTab === "descendia" && (
                                 descendiaRotation ? (
                                     <WorldStateDescendiaSection
@@ -3763,7 +3785,7 @@ export default function WorldState() {
                                     <DescendiaUnavailablePanel onRefresh={refresh} isRefreshing={isLoading || isRefreshing} />
                                 )
                             )}
-                            {(activeTab === "fissures" || activeTab === "overview" || activeTab === "missions") && <WorldStateFissuresPanel><FissuresTab fissures={data.fissures} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateFissuresPanel>}
+                            {(activeTab === "fissures" || activeTab === "overview" || activeTab === "missions") && <WorldStateFissuresPanel><FissuresTab fissures={data.fissures} now={now} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateFissuresPanel>}
                         </section>
                     </div>
                 )

@@ -1,15 +1,22 @@
 // ===== FILE: src/app/App.tsx =====
-import React, { Suspense, lazy, startTransition, useEffect, useRef, useState } from "react";
+import React, { Suspense, lazy, startTransition, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import ErrorBoundary from "./ErrorBoundary";
 import { dispatchTrackerAction, ensureTrackerStoreLoaded, useTrackerUserState } from "../store/storeBridge";
+import { getStorageScope, subscribeStorageScope } from "../store/scopedStorageCore";
 import { cloudConfigured } from "../cloud/cloudConfig";
 import type { PageKey } from "../domain/models/userState";
 import { buildSearchDetailHash, parseSearchDetailHash, type SearchDetailRef } from "../domain/search/searchDetailHash";
-import { appendSearchDetailRef, readSearchDetailTrail, searchDetailRefsEqual } from "../domain/search/searchDetailNavigation";
+import {
+    appendSearchDetailRef,
+    readSearchDetailHandoffHash,
+    readSearchDetailTrail,
+    resolveStandaloneCloseHash,
+    searchDetailRefsEqual,
+    syncSearchDetailStack,
+} from "../domain/search/searchDetailNavigation";
 import { buildRouteHash, normalizePageKey, parseRouteHash } from "./routeHash";
-import { PAGE_LOADERS, scheduleIdlePagePreload } from "./pagePreload";
+import { PAGE_LOADERS, preloadPage, scheduleIdlePagePreload } from "./pagePreload";
 import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
-import SearchDetail from "../pages/SearchDetail";
 import {
     clearCodexReturnRestorePending,
     isCodexReturnRestorePending,
@@ -17,6 +24,7 @@ import {
 } from "../domain/codex/codexHandoff";
 
 const LazyCloudBoundary = lazy(() => import("../cloud/CloudAccount").then((m) => ({ default: m.CloudBoundary })));
+const SearchDetail = lazy(PAGE_LOADERS.search_detail);
 const Shell = lazy(() => import("./layout/Shell"));
 const Dashboard = lazy(PAGE_LOADERS.dashboard);
 const AccountProfile = lazy(PAGE_LOADERS.account_profile);
@@ -110,7 +118,7 @@ function useDevStartupValidation() {
     }
 }
 
-function useSearchDetailState(activePage: PageKey) {
+function useSearchDetailState() {
     const [stack, setStack] = useState<SearchDetailRef[]>(() => {
         const initial = parseSearchDetailHash(window.location.hash);
         return readSearchDetailTrail(window.location.hash, window.history.state) ?? (initial ? [initial] : []);
@@ -123,13 +131,16 @@ function useSearchDetailState(activePage: PageKey) {
             const ref = parseSearchDetailHash(hash);
             const history = window.history.state;
             const savedTrail = readSearchDetailTrail(hash, history);
-            const trail = savedTrail ?? (ref ? [ref] : []);
-            if (ref && !savedTrail) {
-                window.history.replaceState({ ...history, tennoHubDossierTrail: trail }, "");
-            }
-            setStack(previous => previous.length === trail.length && previous.every(
-                (entry, index) => searchDetailRefsEqual(entry, trail[index]!),
-            ) ? previous : trail);
+            setStack(previous => {
+                const trail = syncSearchDetailStack(previous, hash, history);
+                if (ref && !savedTrail) {
+                    const baseState = history && typeof history === "object" ? history as Record<string, unknown> : {};
+                    window.history.replaceState({ ...baseState, tennoHubDossierTrail: trail }, "");
+                }
+                return previous.length === trail.length && previous.every(
+                    (entry, index) => searchDetailRefsEqual(entry, trail[index]!),
+                ) ? previous : trail;
+            });
         }
 
         syncFromHistory();
@@ -146,11 +157,15 @@ function useSearchDetailState(activePage: PageKey) {
             window.history.go(-stack.length);
             return;
         }
-        // A copied link has no workspace entry behind its trail. Leave the
-        // trail intact, so Back and Forward never land on an orphaned child.
-        const fallbackHash = (activePage === "codex" ? readCodexHandoffContext()?.codexHash : null)
-            ?? buildRouteHash(activePage);
-        const nextState = { tennoHubRoute: normalizePageKey(activePage) };
+        // A copied/standalone link has no workspace entry behind its trail.
+        // Use ONLY a history-bound contextual handoff (never stale sessionStorage), else default to Dashboard (DEV-005).
+        const historyHandoff = readSearchDetailHandoffHash(window.history.state);
+        const fallbackHash = resolveStandaloneCloseHash({
+            historyHandoffHash: historyHandoff,
+            defaultHash: buildRouteHash("dashboard"),
+        });
+        const parsedTarget = parseRouteHash(fallbackHash);
+        const nextState = { tennoHubRoute: normalizePageKey(parsedTarget?.page ?? "dashboard") };
         window.history.pushState(nextState, "", `${window.location.pathname}${window.location.search}${fallbackHash}`);
         window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
     }
@@ -159,10 +174,13 @@ function useSearchDetailState(activePage: PageKey) {
         if (searchDetailRefsEqual(detailRef, nextRef)) return;
         const next = appendSearchDetailRef(stack, nextRef);
         const url = `${window.location.pathname}${window.location.search}${buildSearchDetailHash(nextRef)}`;
+        const baseState = window.history.state && typeof window.history.state === "object"
+            ? window.history.state as Record<string, unknown>
+            : {};
         if (!readSearchDetailTrail(window.location.hash, window.history.state)) {
-            window.history.replaceState({ ...window.history.state, tennoHubDossierTrail: stack }, "");
+            window.history.replaceState({ ...baseState, tennoHubDossierTrail: stack }, "");
         }
-        window.history.pushState({ ...window.history.state, tennoHubDossierTrail: next }, "", url);
+        window.history.pushState({ ...baseState, tennoHubDossierTrail: next }, "", url);
         setStack(next);
     }
 
@@ -397,7 +415,7 @@ function AppWorkspace() {
         canGoBack: canGoBackSearchDetail,
         goBack: goBackSearchDetail,
         selectBreadcrumb: selectSearchDetailBreadcrumb,
-    } = useSearchDetailState(activePage);
+    } = useSearchDetailState();
     const [workspaceMounted, setWorkspaceMounted] = useState(() => !searchDetailRef);
     if (!searchDetailRef && !workspaceMounted) {
         setWorkspaceMounted(true);
@@ -409,6 +427,20 @@ function AppWorkspace() {
         if (searchDetailRef) return;
         scheduleIdlePagePreload();
     }, [workspaceMounted, searchDetailRef]);
+
+    useEffect(() => {
+        // Warm the lazy SearchDetail chunk on hover/focus of any #search-detail link (PERF-003).
+        const maybePreload = (event: Event) => {
+            const target = event.target instanceof Element ? event.target.closest('a[href^="#search-detail"]') : null;
+            if (target) preloadPage("search_detail");
+        };
+        document.addEventListener("pointerenter", maybePreload, true);
+        document.addEventListener("focusin", maybePreload, true);
+        return () => {
+            document.removeEventListener("pointerenter", maybePreload, true);
+            document.removeEventListener("focusin", maybePreload, true);
+        };
+    }, []);
 
     return (
         <div className="wf-app-root min-h-screen bg-[color:var(--wf-bg-app)] text-[color:var(--wf-text)]">
@@ -441,11 +473,24 @@ function AppWorkspace() {
 }
 
 
+function useActiveScopeKey(): string {
+    return useSyncExternalStore(
+        subscribeStorageScope,
+        () => getStorageScope() ?? "guest",
+        () => "guest",
+    );
+}
+
 export default function App() {
-    if (!cloudConfigured) return <AppWorkspace />;
+    const scopeKey = useActiveScopeKey();
     return (
-        <Suspense fallback={<PageLoadingFallback />}>
-            <LazyCloudBoundary><AppWorkspace /></LazyCloudBoundary>
-        </Suspense>
+        <>
+            <AppWorkspace key={scopeKey} />
+            {cloudConfigured ? (
+                <Suspense fallback={null}>
+                    <LazyCloudBoundary>{null}</LazyCloudBoundary>
+                </Suspense>
+            ) : null}
+        </>
     );
 }

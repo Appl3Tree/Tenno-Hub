@@ -1,10 +1,6 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import {
-    WARFRAME_PROXY_STORAGE_KEY,
-    getOfficialWorldStateUrl,
-    getProxyWorldStateUrl,
-    normalizeWarframeProxyBaseUrl,
-} from "../warframeProxy";
+import { afterEach, expect, it, vi } from "vitest";
+
+const LEGACY_PROXY_KEY = "wft_warframe_proxy_url_v1";
 
 class MemoryStorage implements Storage {
     private map = new Map<string, string>();
@@ -17,65 +13,60 @@ class MemoryStorage implements Storage {
 }
 
 afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
     vi.unstubAllGlobals();
     vi.useRealTimers();
 });
 
-describe("warframeProxy URL normalization and helpers", () => {
-    it("accepts https and loopback dev URLs while rejecting insecure or malformed inputs", () => {
-        expect(normalizeWarframeProxyBaseUrl(" https://tenno-proxy.example.workers.dev/// "))
-            .toBe("https://tenno-proxy.example.workers.dev");
-        expect(normalizeWarframeProxyBaseUrl("http://localhost:8787/"))
-            .toBe("http://localhost:8787");
-        expect(normalizeWarframeProxyBaseUrl("http://127.0.0.1:8787"))
-            .toBe("http://127.0.0.1:8787");
+it("ignores retired proxy settings and fails over directly without sending player data", async () => {
+    const now = Date.parse("2026-12-24T12:00:00.000Z");
+    vi.useFakeTimers();
+    vi.setSystemTime(now);
+    vi.stubEnv("VITE_WARFRAME_PROXY_URL", "https://old-build-proxy.example");
 
-        expect(normalizeWarframeProxyBaseUrl("http://tenno-proxy.example.workers.dev")).toBeNull();
-        expect(normalizeWarframeProxyBaseUrl("https://user:pass@tenno-proxy.example.workers.dev")).toBeNull();
-        expect(normalizeWarframeProxyBaseUrl("https://tenno-proxy.example.workers.dev?foo=1")).toBeNull();
-        expect(normalizeWarframeProxyBaseUrl("javascript:alert(1)")).toBeNull();
-        expect(normalizeWarframeProxyBaseUrl("")).toBeNull();
-    });
+    const storage = new MemoryStorage();
+    storage.setItem(LEGACY_PROXY_KEY, "https://old-browser-proxy.example");
+    storage.setItem("tenno-hub.user-pref", "preserved");
+    const readStorage = vi.spyOn(storage, "getItem");
+    const removeStorage = vi.spyOn(storage, "removeItem");
+    vi.stubGlobal("localStorage", storage);
 
-    it("builds proxied worldstate URLs or falls back when unconfigured", () => {
-        const base = "https://tenno-proxy.example.workers.dev/";
-        expect(getProxyWorldStateUrl(base)).toBe("https://tenno-proxy.example.workers.dev/worldstate?platform=pc&language=en");
-        expect(getProxyWorldStateUrl("")).toBe("");
-        expect(getOfficialWorldStateUrl(base)).toBe("https://tenno-proxy.example.workers.dev/worldstate/official?platform=pc");
-        expect(getOfficialWorldStateUrl("")).toBe("https://api.warframe.com/cdn/worldState.php");
-    });
+    const fetch = vi.fn<typeof globalThis.fetch>()
+        .mockResolvedValueOnce(new Response("Unavailable", { status: 503 }))
+        .mockResolvedValueOnce(Response.json({
+            Time: now / 1000,
+            Alerts: [{
+                _id: { $oid: "live-official-alert" },
+                Activation: { $date: { $numberLong: String(now - 60_000) } },
+                Expiry: { $date: { $numberLong: String(now + 60_000) } },
+                MissionInfo: { location: "SolNode1", faction: "FC_GRINEER", missionType: "MT_SURVIVAL" },
+            }],
+        }));
+    vi.stubGlobal("fetch", fetch);
 
-    it("routes worldStateCache through the proxy when configured and falls back cleanly on proxy failure", async () => {
-        const now = new Date("2026-12-24T12:00:00.000Z").getTime();
-        vi.useFakeTimers();
-        vi.setSystemTime(now);
-        const storage = new MemoryStorage();
-        storage.setItem(WARFRAME_PROXY_STORAGE_KEY, "https://tenno-proxy.example.workers.dev");
-        vi.stubGlobal("localStorage", storage);
+    // Load the cache and its retirement migration after seeding the stale settings.
+    vi.resetModules();
+    const { fetchWorldState } = await import("../worldStateCache");
+    const { getWarframeProxyUrl } = await import("../warframeProxy");
+    const data = await fetchWorldState();
 
-        const mockFetch = vi.fn()
-            // First fetch: proxy returns 502 -> should transparently fall back to direct api.warframestat.us
-            .mockResolvedValueOnce(new Response(JSON.stringify({ error: "upstream error" }), { status: 502 }))
-            .mockResolvedValueOnce(new Response(JSON.stringify({
-                timestamp: new Date(now).toISOString(),
-                alerts: [],
-                events: [{ tag: "RoadToTauEvent" }],
-            }), { status: 200 }))
-            // Official alerts fallback should hit the Worker's /worldstate/official route
-            .mockResolvedValueOnce(new Response(JSON.stringify({
-                Time: Math.floor(now / 1000),
-                Alerts: [],
-            }), { status: 200 }));
-        vi.stubGlobal("fetch", mockFetch);
+    expect(getWarframeProxyUrl()).toBe("");
+    expect(data.alerts.map(({ id }) => id)).toEqual(["live-official-alert"]);
+    expect(fetch.mock.calls.map(([input, init]) => {
+        const request = new Request(input, init);
+        expect(request.method).toBe("GET");
+        expect(request.credentials).toBe("omit");
+        expect(request.headers.has("authorization")).toBe(false);
+        expect(request.headers.has("cookie")).toBe(false);
+        return request.url;
+    })).toEqual([
+        `https://api.warframestat.us/pc?language=en&_=${now}`,
+        "https://api.warframe.com/cdn/worldState.php",
+    ]);
 
-        vi.resetModules();
-        const service = await import("../worldStateCache");
-        const data = await service.fetchWorldState(true);
-
-        expect(data.apiTimestamp).toBe(new Date(now).toISOString());
-        expect(mockFetch).toHaveBeenCalledTimes(3);
-        expect(String(mockFetch.mock.calls[0]?.[0])).toContain("https://tenno-proxy.example.workers.dev/worldstate?platform=pc&language=en");
-        expect(String(mockFetch.mock.calls[1]?.[0])).toContain("https://api.warframestat.us/pc?language=en");
-        expect(String(mockFetch.mock.calls[2]?.[0])).toContain("https://tenno-proxy.example.workers.dev/worldstate/official?platform=pc");
-    });
+    expect(readStorage).not.toHaveBeenCalledWith(LEGACY_PROXY_KEY);
+    expect(removeStorage.mock.calls).toEqual([[LEGACY_PROXY_KEY]]);
+    expect(storage.getItem(LEGACY_PROXY_KEY)).toBeNull();
+    expect(storage.getItem("tenno-hub.user-pref")).toBe("preserved");
 });

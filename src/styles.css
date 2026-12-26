@@ -48,6 +48,38 @@
     --wf-chart-grid: rgba(255, 255, 255, 0.12);
     --wf-shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.35);
     --wf-shadow-overlay: 0 24px 72px rgba(0, 0, 0, 0.55);
+    /* Semantic source-family tokens (dark theme, >= 4.5:1 AA contrast) */
+    --wf-src-vendor-bg: rgba(120, 53, 15, 0.38);
+    --wf-src-vendor-fg: #fde68a;
+    --wf-src-vendor-border: rgba(217, 119, 6, 0.45);
+    --wf-src-mission-bg: rgba(22, 78, 99, 0.38);
+    --wf-src-mission-fg: #a5f3fc;
+    --wf-src-mission-border: rgba(8, 145, 178, 0.45);
+    --wf-src-cache-bg: rgba(19, 78, 74, 0.38);
+    --wf-src-cache-fg: #99f6e4;
+    --wf-src-cache-border: rgba(13, 148, 136, 0.45);
+    --wf-src-relic-bg: rgba(76, 29, 149, 0.38);
+    --wf-src-relic-fg: #ddd6fe;
+    --wf-src-relic-border: rgba(124, 58, 237, 0.45);
+    --wf-src-activity-bg: rgba(54, 83, 20, 0.38);
+    --wf-src-activity-fg: #d9f99d;
+    --wf-src-activity-border: rgba(101, 163, 13, 0.45);
+    --wf-src-market-bg: rgba(112, 26, 117, 0.38);
+    --wf-src-market-fg: #f5d0fe;
+    --wf-src-market-border: rgba(192, 38, 211, 0.45);
+    --wf-src-quest-bg: rgba(6, 78, 59, 0.38);
+    --wf-src-quest-fg: #a7f3d0;
+    --wf-src-quest-border: rgba(5, 150, 105, 0.45);
+    --wf-src-crafting-bg: rgba(124, 45, 18, 0.38);
+    --wf-src-crafting-fg: #fed7aa;
+    --wf-src-crafting-border: rgba(234, 88, 12, 0.45);
+}
+
+@media (pointer: coarse) {
+    .wf-touch-target {
+        min-width: 44px;
+        min-height: 44px;
+    }
 }
 
 html,
@@ -295,6 +327,31 @@ body,
     --wf-chart-grid: rgba(61, 83, 102, 0.18);
     --wf-shadow-panel: 0 8px 24px rgba(28, 46, 64, 0.08);
     --wf-shadow-overlay: 0 24px 64px rgba(28, 46, 64, 0.2);
+    /* Semantic source-family tokens (light theme, >= 4.5:1 AA contrast) */
+    --wf-src-vendor-bg: #fef3c7;
+    --wf-src-vendor-fg: #78350f;
+    --wf-src-vendor-border: rgba(180, 83, 9, 0.35);
+    --wf-src-mission-bg: #cffafe;
+    --wf-src-mission-fg: #155e75;
+    --wf-src-mission-border: rgba(14, 116, 144, 0.35);
+    --wf-src-cache-bg: #ccfbf1;
+    --wf-src-cache-fg: #115e59;
+    --wf-src-cache-border: rgba(15, 118, 110, 0.35);
+    --wf-src-relic-bg: #ede9fe;
+    --wf-src-relic-fg: #4c1d95;
+    --wf-src-relic-border: rgba(109, 40, 217, 0.35);
+    --wf-src-activity-bg: #ecfccb;
+    --wf-src-activity-fg: #365314;
+    --wf-src-activity-border: rgba(77, 124, 15, 0.35);
+    --wf-src-market-bg: #fae8ff;
+    --wf-src-market-fg: #701a75;
+    --wf-src-market-border: rgba(162, 28, 175, 0.35);
+    --wf-src-quest-bg: #d1fae5;
+    --wf-src-quest-fg: #065f46;
+    --wf-src-quest-border: rgba(4, 120, 87, 0.35);
+    --wf-src-crafting-bg: #ffedd5;
+    --wf-src-crafting-fg: #7c2d12;
+    --wf-src-crafting-border: rgba(194, 65, 12, 0.35);
 }
 
 .theme-light body,

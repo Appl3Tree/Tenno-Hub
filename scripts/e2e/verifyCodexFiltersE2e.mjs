@@ -1,17 +1,23 @@
 process.env.PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "1";
 import fs from "node:fs";
 import http from "node:http";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, webkit } from "playwright";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const CANDIDATE_DIST = path.join(ROOT, "dist");
-const BASE_DIST = process.env.BASE_DIST_DIR || "/home/u1512563739157004/Repos/Tenno-Hub/dist";
+const BASE_DIST = process.env.BASE_DIST_DIR || "";
 const OUT_FILE =
     process.env.CODEX_FILTERS_E2E_OUT ||
     path.join(ROOT, "docs/product/evidence/codex-filters-e2e-verification.json");
-const SHOTS_DIR = process.env.CODEX_FILTERS_SHOTS_DIR || "/tmp/codex-filters-screenshots";
+const SHOTS_DIR = process.env.CODEX_FILTERS_SHOTS_DIR || path.join(os.tmpdir(), "codex-filters-screenshots");
+
+function chromiumLaunchOptions() {
+    const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?.trim();
+    return executablePath ? { headless: true, executablePath } : { headless: true };
+}
 
 const MIME = {
     ".html": "text/html; charset=utf-8",
@@ -332,11 +338,11 @@ async function assertZeroHorizontalOverflow(page, label) {
 }
 
 async function captureBaseBeforeScreenshots(screenshotsRecorded) {
-    if (!fs.existsSync(path.join(BASE_DIST, "index.html"))) {
+    if (!BASE_DIST || !fs.existsSync(path.join(BASE_DIST, "index.html"))) {
         return { captured: false, reason: "BASE_DIST not present" };
     }
     const baseSrv = await startStaticDistServer(BASE_DIST);
-    const browser = await chromium.launch({ headless: true });
+    const browser = await chromium.launch(chromiumLaunchOptions());
     try {
         const ws = buildWorldStateWithResurgence();
         for (const vp of [
@@ -395,7 +401,9 @@ async function captureBaseBeforeScreenshots(screenshotsRecorded) {
 }
 
 async function runBrowserJourney(browserName, browserType, srv, screenshotsRecorded) {
-    const browser = await browserType.launch({ headless: true });
+    const browser = await browserType.launch(
+        browserName === "chromium" ? chromiumLaunchOptions() : { headless: true },
+    );
     const summary = {
         browser: browserName,
         version: browser.version(),

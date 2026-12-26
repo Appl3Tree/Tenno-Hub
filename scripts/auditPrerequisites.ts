@@ -232,13 +232,22 @@ for (const [sourceId, source] of Object.entries(SOURCE_INDEX)) {
 }
 // Acquisition-specific gates are downstream consumers even when a shared
 // vendor or mission has no single global prerequisite.
+const rankPrerequisiteByThreshold = new Map<string, string>();
+for (const { id, validatedBySyndicate } of PREREQ_REGISTRY) {
+    if (validatedBySyndicate) {
+        rankPrerequisiteByThreshold.set(`${validatedBySyndicate.syndicateId}:${validatedBySyndicate.rank}`, id);
+    }
+}
 const acquisitionSnapshot = JSON.parse(gunzipSync(readFileSync("public/data/acquisition-routes.v2.auto.json.gz")).toString("utf8")) as {
-    acquisitionRoutes: Array<{id: string; prerequisites: Array<{id: string}>}>
+    acquisitionRoutes: Array<{id: string; prerequisites: Array<{kind?: string; id: string; minimum?: number}>}>
 };
 let acquisitionGateCount = 0;
 for (const route of acquisitionSnapshot.acquisitionRoutes) for (const gate of route.prerequisites) {
-    if (!idSet.has(gate.id as (typeof ids)[number])) continue;
-    addDownstreamUse(gate.id, "acquisition:" + route.id);
+    const resolvedId = gate.kind === "syndicate-rank" && gate.minimum != null
+        ? rankPrerequisiteByThreshold.get(`${gate.id}:${gate.minimum}`) ?? gate.id
+        : gate.id;
+    if (!idSet.has(resolvedId as (typeof ids)[number])) continue;
+    addDownstreamUse(resolvedId, "acquisition:" + route.id);
     acquisitionGateCount++;
 }
 for (const { prerequisiteId, regionId } of STAR_CHART_REGION_PREREQUISITES) {

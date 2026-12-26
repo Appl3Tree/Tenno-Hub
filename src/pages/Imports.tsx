@@ -21,10 +21,10 @@ import {
     detectAccountIdViaExtension,
     useProfileExtensionInstalled,
 } from "../lib/profileExtension";
+import { getStorageScope, getStorageScopeEpoch, subscribeStorageScope } from "../store/scopedStorageCore";
+import { assertFileSizeWithinImportLimit, assertTextWithinImportLimit } from "../lib/importBounds";
 import type { UserStateV2 } from "../domain/models/userState";
 import { parseProfileImportText, parseWarframeStatApiProfile, type ProfileImportResult } from "../utils/profileImport";
-
-const MAX_PROFILE_FILE_BYTES = 25 * 1024 * 1024;
 
 type ImportSourceTab = "warframestat" | "profile-json" | "alecaframe" | "backup";
 type PlatformOptionValue = "PC" | "PlayStation" | "Xbox" | "Switch" | "Mobile" | "Android";
@@ -126,7 +126,6 @@ export default function Imports() {
     const accountState = useTrackerStore((state) => state.state);
     const storedAccountId = useTrackerStore((state) => state.state.player.accountId ?? "");
     const storedPlatform = useTrackerStore((state) => state.state.player.platform ?? "PC");
-    const setAccountId = useTrackerStore((state) => state.setAccountId);
     const setPlatform = useTrackerStore((state) => state.setPlatform);
     const exportProgressPackJson = useTrackerStore((state) => state.exportProgressPackJson);
     const importProfileViewingDataJson = useTrackerStore((state) => state.importProfileViewingDataJson);
@@ -148,6 +147,7 @@ export default function Imports() {
     const [fetchedApiProfile, setFetchedApiProfile] = useState<{
         profile: WarframeStatProfile;
         summary: ParsedImportPreviewSummary;
+        isCurrent: () => boolean;
     } | null>(null);
     const [apiBackupBeforeImport, setApiBackupBeforeImport] = useState(false);
 
@@ -162,8 +162,56 @@ export default function Imports() {
         raw: string;
         sourceLabel: string;
         summary: ParsedImportPreviewSummary;
+        candidateAccountId?: string;
+        isCurrent: () => boolean;
     } | null>(null);
     const [jsonBackupBeforeImport, setJsonBackupBeforeImport] = useState(false);
+    const previewGeneration = useRef(0);
+
+    useEffect(() => {
+        const unsubscribe = subscribeStorageScope(() => {
+            previewGeneration.current++;
+            setPendingJsonPreview(null);
+            setFetchedApiProfile(null);
+            setAccountIdOverride(null);
+            setJsonText("");
+            setJsonError(null);
+            setJsonStatus(null);
+            setApiError(null);
+            setApiStatus(null);
+            setJsonBusy(false);
+            setApiBusy(false);
+        });
+        return () => {
+            previewGeneration.current++;
+            unsubscribe();
+        };
+    }, []);
+
+    function capturePreview() {
+        const generation = ++previewGeneration.current;
+        const epoch = getStorageScopeEpoch();
+        return () => previewGeneration.current === generation && getStorageScopeEpoch() === epoch;
+    }
+
+    function clearActivePreviews() {
+        previewGeneration.current++;
+        setPendingJsonPreview(null);
+        setFetchedApiProfile(null);
+        setJsonBusy(false);
+        setApiBusy(false);
+    }
+
+    function changeAccountDraft(value: string) {
+        clearActivePreviews();
+        setAccountIdOverride(value);
+    }
+
+    function changeSource(source: ImportSourceTab) {
+        if (source === activeSource) return;
+        clearActivePreviews();
+        setActiveSource(source);
+    }
 
     useEffect(() => {
         const previous = previousStateRef.current;
@@ -182,55 +230,41 @@ export default function Imports() {
         return id ? `${selectedEndpoint.baseUrl}${encodeURIComponent(id)}` : "";
     }, [accountIdDraft, selectedEndpoint]);
 
-    function commitAccountIdIfChanged(): boolean {
-        const trimmed = accountIdDraft.trim();
-        if (!trimmed || trimmed === storedAccountId) {
-            setAccountIdOverride(null);
-            return true;
-        }
-        const ok = setAccountId(trimmed);
-        if (ok) setAccountIdOverride(null);
-        return ok;
-    }
-
     async function handleFetchWarframeStat() {
         const id = accountIdDraft.trim();
         if (!id) {
             setApiError("Enter your Warframe Account ID first.");
             return;
         }
-        if (!commitAccountIdIfChanged()) {
-            setApiError("Account ID mismatch: use a separate profile or replace your full backup to switch accounts.");
-            return;
-        }
+        const isCurrent = capturePreview();
         setApiBusy(true);
         setApiError(null);
         setApiStatus(null);
         setFetchedApiProfile(null);
         try {
             const profile = await fetchWarframeStatProfile(id);
+            if (!isCurrent()) return;
             const parsed = parseWarframeStatApiProfile(profile);
-            setFetchedApiProfile({
-                profile,
-                summary: summarizeParsedPreview(parsed, accountState),
-            });
+            setFetchedApiProfile({ profile, summary: summarizeParsedPreview(parsed, accountState), isCurrent });
         } catch (err: unknown) {
             const msg = err instanceof Error ? err.message : String(err);
-            setApiError(`WarframeStatus fetch failed: ${msg}. Try the Profile JSON source if the public API is unavailable.`);
+            if (isCurrent()) setApiError(`WarframeStatus fetch failed: ${msg}. Try the Profile JSON source if the public API is unavailable.`);
         } finally {
-            setApiBusy(false);
+            if (isCurrent()) setApiBusy(false);
         }
     }
 
     async function handleConfirmWarframeStatImport() {
-        if (!fetchedApiProfile) return;
+        if (!fetchedApiProfile?.isCurrent()) return;
+        const scope = getStorageScope();
         setApiBusy(true);
         setApiError(null);
         try {
             if (apiBackupBeforeImport) {
                 downloadBackupSnapshot(exportProgressPackJson(), "tenno-hub-before-warframestat");
             }
-            const res = await importProfileFromWarframeStatApi(fetchedApiProfile.profile);
+            const res = await importProfileFromWarframeStatApi(fetchedApiProfile.profile, { isCurrent: fetchedApiProfile.isCurrent });
+            if (scope !== getStorageScope()) return;
             if (!res.ok) {
                 setApiError(res.error ?? "Import failed.");
             } else {
@@ -245,44 +279,41 @@ export default function Imports() {
     }
 
     async function handleFetchOfficialProfileViaExtension() {
+        const isCurrent = capturePreview();
         setJsonBusy(true);
+        setPendingJsonPreview(null);
         setJsonError(null);
         setJsonStatus(null);
         try {
             let id = accountIdDraft.trim();
             if (!id) {
                 const detectedId = await detectAccountIdViaExtension();
+                if (!isCurrent()) return;
                 if (!detectedId.ok) {
                     setJsonError(detectedId.error);
                     return;
                 }
-                if (!setAccountId(detectedId.playerId)) {
-                    setJsonError("Account ID mismatch: use a separate profile or replace your full backup to switch accounts.");
-                    return;
-                }
-                setAccountIdOverride(null);
                 id = detectedId.playerId;
-            } else if (!commitAccountIdIfChanged()) {
-                setJsonError("Account ID mismatch: use a separate profile or replace your full backup to switch accounts.");
-                return;
             }
-            const official = await fetchOfficialProfileViaExtension(storedPlatform, id);
-            setJsonText(official.raw);
+            const official = await fetchOfficialProfileViaExtension(storedPlatform, id, { trigger: "manual" });
+            if (!isCurrent()) return;
             const parsed = parseProfileImportText(official.raw);
             setPendingJsonPreview({
                 raw: official.raw,
                 sourceLabel: `Official Warframe API (${selectedEndpoint.label}, via extension)`,
                 summary: summarizeParsedPreview(parsed, accountState),
+                candidateAccountId: id,
+                isCurrent,
             });
         } catch (err: unknown) {
-            setPendingJsonPreview(null);
-            setJsonError(err instanceof Error ? err.message : "Could not fetch official profile via extension.");
+            if (isCurrent()) setJsonError(err instanceof Error ? err.message : "Could not fetch official profile via extension.");
         } finally {
-            setJsonBusy(false);
+            if (isCurrent()) setJsonBusy(false);
         }
     }
 
-    async function previewProfileJson(raw: string, sourceLabel: string) {
+    function previewProfileJson(raw: string, sourceLabel: string, isCurrent = capturePreview()) {
+        if (!isCurrent()) return;
         if (!raw.trim()) {
             setJsonError("Paste official profile JSON or select a saved file first.");
             return;
@@ -291,11 +322,13 @@ export default function Imports() {
         setJsonError(null);
         setJsonStatus(null);
         try {
+            assertTextWithinImportLimit(raw, sourceLabel);
             const parsed = parseProfileImportText(raw);
             setPendingJsonPreview({
                 raw,
                 sourceLabel,
                 summary: summarizeParsedPreview(parsed, accountState),
+                isCurrent,
             });
         } catch (err: unknown) {
             setPendingJsonPreview(null);
@@ -307,13 +340,23 @@ export default function Imports() {
 
     async function handleConfirmProfileJsonImport() {
         if (!pendingJsonPreview) return;
+        if (!pendingJsonPreview.isCurrent()) {
+            setPendingJsonPreview(null);
+            setJsonError("Active profile changed before import was confirmed. Please preview again.");
+            return;
+        }
+        const scope = getStorageScope();
         setJsonBusy(true);
         setJsonError(null);
         try {
             if (jsonBackupBeforeImport) {
                 downloadBackupSnapshot(exportProgressPackJson(), "tenno-hub-before-profile-json");
             }
-            const res = await importProfileViewingDataJson(pendingJsonPreview.raw);
+            const res = await importProfileViewingDataJson(pendingJsonPreview.raw, {
+                expectedAccountId: pendingJsonPreview.candidateAccountId,
+                isCurrent: pendingJsonPreview.isCurrent,
+            });
+            if (scope !== getStorageScope()) return;
             if (!res.ok) {
                 setJsonError(res.error ?? "Profile JSON import failed.");
             } else {
@@ -336,7 +379,13 @@ export default function Imports() {
                 description="Choose an import source, preview before-and-after progression diffs, and optionally download a backup before applying changes."
                 stats={
                     <>
-                        <WorkspaceStat label="Storage" value="Local-first" hint="Your progress stays in this browser unless you export it." />
+                        <WorkspaceStat
+                            label="Storage"
+                            value={getStorageScope() ? "Local + Cloud Sync" : "Local-first"}
+                            hint={getStorageScope()
+                                ? "Accepted imports update this browser and automatically upload to your signed-in Firebase Cloud Sync profile."
+                                : "Your progress stays in this browser unless you sign in to Cloud Sync or export a backup."}
+                        />
                         <WorkspaceStat label="Backups" value="Reversible backups" hint="Download a backup before replacing or merging data." />
                         <WorkspaceStat
                             label="Last Profile Sync"
@@ -373,7 +422,7 @@ export default function Imports() {
                             <WorkspaceSegmentedButton
                                 key={src.id}
                                 active={activeSource === src.id}
-                                onClick={() => setActiveSource(src.id)}
+                                onClick={() => changeSource(src.id)}
                             >
                                 {src.label}
                             </WorkspaceSegmentedButton>
@@ -390,7 +439,7 @@ export default function Imports() {
                                 type="button"
                                 role="tab"
                                 aria-selected={active}
-                                onClick={() => setActiveSource(src.id)}
+                                onClick={() => changeSource(src.id)}
                                 className={[
                                     "flex flex-col items-start rounded-xl border p-3 text-left transition-colors",
                                     active
@@ -434,8 +483,7 @@ export default function Imports() {
                                     <input
                                         type="text"
                                         value={accountIdDraft}
-                                        onChange={(e) => setAccountIdOverride(e.target.value)}
-                                        onBlur={() => { commitAccountIdIfChanged(); }}
+                                        onChange={(e) => changeAccountDraft(e.target.value)}
                                         placeholder="Enter your 24-character Account ID"
                                         className="mt-1.5 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none"
                                     />
@@ -537,7 +585,7 @@ export default function Imports() {
                                         >
                                             {apiBackupBeforeImport ? "Download backup & Apply Import" : "Confirm & Apply Import"}
                                         </WorkspaceAction>
-                                        <WorkspaceAction onClick={() => setFetchedApiProfile(null)} disabled={apiBusy}>
+                                        <WorkspaceAction onClick={clearActivePreviews} disabled={apiBusy}>
                                             Cancel
                                         </WorkspaceAction>
                                     </div>
@@ -559,8 +607,7 @@ export default function Imports() {
                                     <input
                                         type="text"
                                         value={accountIdDraft}
-                                        onChange={(e) => setAccountIdOverride(e.target.value)}
-                                        onBlur={() => { commitAccountIdIfChanged(); }}
+                                        onChange={(e) => changeAccountDraft(e.target.value)}
                                         placeholder="Enter your Account ID"
                                         className="mt-1.5 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none"
                                     />
@@ -631,18 +678,20 @@ export default function Imports() {
                                     aria-label="Select official profile JSON file"
                                     className="hidden"
                                     onChange={async (e) => {
-                                        const file = e.target.files?.[0];
+                                        const input = e.currentTarget;
+                                        const file = input.files?.[0];
                                         if (!file) return;
-                                        if (file.size > MAX_PROFILE_FILE_BYTES) {
-                                            setPendingJsonPreview(null);
-                                            setJsonError("Profile file exceeds the 25 MiB size limit.");
-                                            e.target.value = "";
-                                            return;
+                                        const isCurrent = capturePreview();
+                                        setPendingJsonPreview(null);
+                                        try {
+                                            assertFileSizeWithinImportLimit(file);
+                                            const raw = await file.text();
+                                            if (isCurrent()) previewProfileJson(raw, file.name, isCurrent);
+                                        } catch (error) {
+                                            if (isCurrent()) setJsonError(error instanceof Error ? error.message : "Unable to read profile file.");
+                                        } finally {
+                                            input.value = "";
                                         }
-                                        const raw = await file.text();
-                                        setJsonText(raw);
-                                        await previewProfileJson(raw, file.name);
-                                        e.target.value = "";
                                     }}
                                 />
                             </div>
@@ -651,7 +700,12 @@ export default function Imports() {
                                 Paste Official Profile JSON
                                 <textarea
                                     value={jsonText}
-                                    onChange={(e) => setJsonText(e.target.value)}
+                                    onChange={(e) => {
+                                        previewGeneration.current++;
+                                        setPendingJsonPreview(null);
+                                        setJsonBusy(false);
+                                        setJsonText(e.target.value);
+                                    }}
                                     placeholder='{"Results":[{"DisplayName":"...","PlayerLevel":...}]}'
                                     className="mt-1.5 min-h-[140px] w-full resize-y rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 font-mono text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none"
                                 />
@@ -668,6 +722,8 @@ export default function Imports() {
                                 {jsonText ? (
                                     <WorkspaceAction
                                         onClick={() => {
+                                            previewGeneration.current++;
+                                            setJsonBusy(false);
                                             setJsonText("");
                                             setPendingJsonPreview(null);
                                             setJsonError(null);
@@ -741,7 +797,7 @@ export default function Imports() {
                                         >
                                             {jsonBackupBeforeImport ? "Download backup & Apply Import" : "Confirm & Apply Import"}
                                         </WorkspaceAction>
-                                        <WorkspaceAction onClick={() => setPendingJsonPreview(null)} disabled={jsonBusy}>
+                                        <WorkspaceAction onClick={clearActivePreviews} disabled={jsonBusy}>
                                             Cancel
                                         </WorkspaceAction>
                                     </div>

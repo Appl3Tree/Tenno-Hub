@@ -3,6 +3,7 @@
  * The file is processed locally and treated as untrusted input.
  */
 import type { AlecaFrameUnresolvedRecord, CustomRivenRecord } from "../domain/types";
+import { projectWeeklyInitiativeRecord } from "../domain/account/weeklyInitiativeSnapshot";
 
 const KEY = new TextEncoder().encode("LEO-ALEC\tEO-ALEC");
 const IV = new Uint8Array([49, 50, 70, 71, 66, 51, 54, 45, 76, 69, 51, 45, 113, 61, 57, 0]);
@@ -334,12 +335,13 @@ export async function parseAlecaFrameInventory(
       const validEntries: JsonObject[] = [];
       let failedRecords = 0;
       weeklyEntries.forEach((entry, index) => {
-        if (!isObject(entry)) {
+        const projected = projectWeeklyInitiativeRecord(entry);
+        if (!projected) {
           issue(issues, "WeeklyGuildVaultBonusInfo", index, "", "Weekly initiative entry is not an object.");
           failedRecords += 1;
           return;
         }
-        validEntries.push(entry);
+        validEntries.push(projected);
       });
       const serializedWeeklyInfo = JSON.stringify(validEntries) ?? "[]";
       if (serializedWeeklyInfo.length > MAX_WEEKLY_GUILD_VAULT_DATA_CHARS) {

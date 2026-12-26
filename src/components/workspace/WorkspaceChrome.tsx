@@ -65,7 +65,7 @@ export function WorkspaceAction(props: {
             title={props.title}
             disabled={props.disabled}
             className={joinClasses(
-                "rounded-xl border px-3 py-2 text-sm font-medium transition-colors",
+                "wf-touch-target inline-flex min-h-10 items-center justify-center rounded-xl border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]",
                 variantClass,
                 props.disabled ? "cursor-not-allowed opacity-40" : null,
                 props.className
@@ -155,7 +155,7 @@ export function WorkspacePillButton(props: {
             onClick={props.onClick}
             aria-pressed={props.active}
             className={joinClasses(
-                "rounded-full border px-3 py-1 text-sm transition-colors",
+                "wf-touch-target inline-flex min-h-8 items-center justify-center rounded-full border px-3 py-1 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]",
                 props.active
                     ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                     : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-surface-strong)]",

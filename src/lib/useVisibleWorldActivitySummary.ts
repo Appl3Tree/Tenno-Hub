@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import type { WorldStateCategoryKey } from "../domain/models/userState";
 import { useTrackerStore } from "../store/store";
 import {
@@ -16,8 +15,8 @@ import {
 } from "./worldStateCache";
 import { getVisibleWorldStateAlerts } from "./worldStateVisibility";
 import { useFarmingPlannerPreferences } from "./farmingPlannerPreferences";
+import { useEffectivePlayerProgress } from "./useEffectivePlayerProgress";
 
-const EMPTY_COMPLETIONS: Record<string, boolean> = {};
 const EMPTY_IDS: string[] = [];
 const EMPTY_CATEGORIES: WorldStateCategoryKey[] = [];
 const EMPTY_ALERTS: WorldStateAlert[] = [];
@@ -129,8 +128,6 @@ export function summarizeVisibleWorldActivities(
 export function useVisibleWorldActivitySummary(data: WorldStateData | null, now: number): VisibleWorldActivitySummary {
     const { spoilerProtection } = useFarmingPlannerPreferences();
     const {
-        prereqs,
-        nodes,
         hiddenCategories,
         doneActivityInstances,
         doneEventInstances,
@@ -138,8 +135,6 @@ export function useVisibleWorldActivitySummary(data: WorldStateData | null, now:
         doneNightwaveChallenges,
     } = useTrackerStore(
         useShallow((s) => ({
-            prereqs: s.state.prereqs?.completed ?? EMPTY_COMPLETIONS,
-            nodes: s.state.missions?.nodeCompleted ?? EMPTY_COMPLETIONS,
             hiddenCategories: s.state.ui.hiddenWorldStateCategories ?? EMPTY_CATEGORIES,
             doneActivityInstances: s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_IDS,
             doneEventInstances: s.state.worldState?.doneEventInstances ?? EMPTY_IDS,
@@ -147,7 +142,7 @@ export function useVisibleWorldActivitySummary(data: WorldStateData | null, now:
             doneNightwaveChallenges: s.state.worldState?.doneNightwaveChallenges ?? EMPTY_IDS,
         })),
     );
-    const completed = useMemo(() => deriveCompletedMap(prereqs, [], null, nodes), [prereqs, nodes]);
+    const completed = useEffectivePlayerProgress();
     // Keep list references stable when the Dashboard publishes its enriched data to its parent.
     const visibleSummary = useMemo(() => {
         const summary = getCurrentWorldActivitySummary(data, now);

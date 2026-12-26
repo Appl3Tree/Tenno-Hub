@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { useIsMobileViewport } from "../../lib/useIsMobileViewport";
+import { useBelowLgViewport } from "../../lib/useIsMobileViewport";
 import {
   formatMarketPriceTooltip,
   formatPlatPrice,
@@ -106,7 +106,9 @@ export function InventorySearchAndBulkBar({
                 className="w-full gap-1 px-1.5 text-xs sm:w-auto sm:gap-2 sm:px-3 sm:text-sm"
               />
               <div className="relative hidden min-h-10 items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-2.5 sm:flex">
-                <input type="checkbox" checked={allDisplayedChecked} onChange={(event) => toggleDisplayedSelection(event.target.checked)} aria-label="Select all displayed items" />
+                <label className="inline-flex min-h-6 min-w-6 cursor-pointer items-center justify-center">
+                  <input type="checkbox" className="h-4 w-4 cursor-pointer" checked={allDisplayedChecked} onChange={(event) => toggleDisplayedSelection(event.target.checked)} aria-label="Select all displayed items" />
+                </label>
                 <button
                   className="rounded-lg border border-[color:var(--wf-border-subtle)] px-2.5 py-1.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-40"
                   disabled={selectedDisplayedCount === 0}
@@ -159,8 +161,8 @@ export function InventorySearchAndBulkBar({
                     <div className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Visible Columns</div>
                     <div className="space-y-2">
                       {DEFAULT_INVENTORY_COLUMNS.map((column) => (
-                        <label key={column} className="flex items-center gap-2 text-sm text-[color:var(--wf-text)]">
-                          <input type="checkbox" checked={visibleTableColumns.includes(column)} disabled={column === "item"} onChange={() => toggleColumn(column)} />
+                        <label key={column} className="flex min-h-6 cursor-pointer items-center gap-2 text-sm text-[color:var(--wf-text)]">
+                          <input type="checkbox" className="h-4 w-4 cursor-pointer" checked={visibleTableColumns.includes(column)} disabled={column === "item"} onChange={() => toggleColumn(column)} />
                           <span>{columnMeta[column].label}</span>
                         </label>
                       ))}
@@ -181,8 +183,8 @@ export function InventorySearchAndBulkBar({
                 </button>
                 {moreMenuOpen && (
                   <div id="inventory-mobile-tools" className="wf-popover absolute right-0 top-[calc(100%+0.5rem)] z-40 max-h-[min(70vh,28rem)] w-64 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-2xl border p-3 backdrop-blur">
-                    <label className="flex items-center gap-2 border-b border-[color:var(--wf-border-subtle)] pb-3 text-sm text-[color:var(--wf-text)]">
-                      <input type="checkbox" checked={allDisplayedChecked} onChange={(event) => toggleDisplayedSelection(event.target.checked)} />
+                    <label className="flex min-h-6 cursor-pointer items-center gap-2 border-b border-[color:var(--wf-border-subtle)] pb-3 text-sm text-[color:var(--wf-text)]">
+                      <input type="checkbox" className="h-4 w-4 cursor-pointer" checked={allDisplayedChecked} onChange={(event) => toggleDisplayedSelection(event.target.checked)} />
                       Select all displayed items
                     </label>
                     <div className="border-b border-[color:var(--wf-border-subtle)] py-3">
@@ -197,8 +199,8 @@ export function InventorySearchAndBulkBar({
                       <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Visible Columns</div>
                       <div className="space-y-2">
                         {DEFAULT_INVENTORY_COLUMNS.map((column) => (
-                          <label key={column} className="flex items-center gap-2 text-sm text-[color:var(--wf-text)]">
-                            <input type="checkbox" checked={visibleTableColumns.includes(column)} disabled={column === "item"} onChange={() => toggleColumn(column)} />
+                          <label key={column} className="flex min-h-6 cursor-pointer items-center gap-2 text-sm text-[color:var(--wf-text)]">
+                            <input type="checkbox" className="h-4 w-4 cursor-pointer" checked={visibleTableColumns.includes(column)} disabled={column === "item"} onChange={() => toggleColumn(column)} />
                             <span>{columnMeta[column].label}</span>
                           </label>
                         ))}
@@ -367,9 +369,9 @@ export function InventoryTableSection({
     return () => observer.disconnect();
   }, [allRows, mobileLimit]);
 
-  const isMobileViewport = useIsMobileViewport();
+  const isCompactViewport = useBelowLgViewport();
   const marketIndex = useMarketPrices();
-  const mobileRows = isMobileViewport ? allRows.slice(0, mobileLimit) : [];
+  const mobileRows = isCompactViewport ? allRows.slice(0, mobileLimit) : [];
 
   return (
     <div
@@ -418,9 +420,9 @@ export function InventoryTableSection({
             </div>
           )}
 
-          {/* Mobile-native row cards (< md) */}
-          {isMobileViewport ? (
-          <div className="space-y-2 p-2.5 md:hidden">
+          {/* Mobile & tablet row cards (< lg) */}
+          {isCompactViewport ? (
+          <div className="space-y-2 p-2.5 lg:hidden">
             {mobileRows.map((r) => {
               const goal = goalByCatalogId.get(String(r.id));
               const sellSafety = sellSafetyById.get(String(r.id));
@@ -641,8 +643,8 @@ export function InventoryTableSection({
           </div>
 
           ) : (
-          /* Desktop virtualized grid table (md+) */
-          <div className="hidden md:block">
+          /* Desktop virtualized grid table (lg+) */
+          <div className="hidden lg:block">
             <div className="min-w-max">
             {/* Header */}
             <div className="sticky top-0 z-20 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] backdrop-blur">
@@ -731,14 +733,15 @@ export function InventoryTableSection({
                     className="grid items-center"
                     style={{ gridTemplateColumns: "40px minmax(230px,1.8fr)" }}
                   >
-                    <div className="flex items-center justify-center px-2 py-2">
+                    <label className="flex min-h-6 min-w-6 cursor-pointer items-center justify-center px-2 py-2">
                       <input
                         type="checkbox"
+                        className="h-4 w-4 cursor-pointer"
                         checked={allDisplayedChecked}
                         onChange={(e) => toggleDisplayedSelection(e.target.checked)}
                         aria-label="Select all displayed items"
                       />
-                    </div>
+                    </label>
                     <div className="flex items-center gap-3 px-3 py-2">
                       <span className="text-xs text-[color:var(--wf-text)]">Select all</span>
                       <div className="relative">
@@ -946,14 +949,15 @@ export function InventoryTableSection({
                       ].join(" ")}
                       style={{ gridTemplateColumns: inventoryGridTemplate, height: rowHeight }}
                     >
-                      <div className="px-2 py-2 flex items-center justify-center">
+                      <label className="flex min-h-6 min-w-6 cursor-pointer items-center justify-center px-2 py-2">
                         <input
                           type="checkbox"
+                          className="h-4 w-4 cursor-pointer"
                           checked={isChecked}
                           onChange={(e) => toggleRowSelection(String(r.id), e.target.checked)}
                           aria-label={`Select ${r.label}`}
                         />
-                      </div>
+                      </label>
                       {visibleTableColumns.map((column) => {
                         if (column === "item") {
                           return (

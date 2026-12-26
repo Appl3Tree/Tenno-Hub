@@ -31,14 +31,18 @@ function headers(token) {
 
 function intValue(value) { return { integerValue: String(value) }; }
 function stringValue(value) { return { stringValue: value }; }
-function manifestFields(revision, chunkCount) {
+function manifestFields(revision, chunkCount, format = 2) {
     return {
-        format: intValue(1),
+        format: intValue(format),
         revision: intValue(revision),
         chunkCount: intValue(chunkCount),
     };
 }
-function chunkFields(payload) { return { payload: stringValue(payload) }; }
+function chunkFields(payload, revision) {
+    const fields = { payload: stringValue(payload) };
+    if (revision !== undefined) fields.revision = intValue(revision);
+    return fields;
+}
 function documentUrl(path) { return `${baseUrl}/${path}`; }
 function documentResourceName(path) { return `${resourceRoot}/${path}`; }
 function update(path, fields) { return { update: { name: documentResourceName(path), fields } }; }
@@ -110,10 +114,25 @@ async function run() {
         { writes: [update(rootPath, manifestFields(1, 1))] },
     );
 
-    await commit("owner creates root and two chunks", ownerToken, [
+    const otherRootPath = `tennoProgress/${other.uid}`;
+    await commit("other user creates isolated format-2 snapshot", otherToken, [
+        update(otherRootPath, manifestFields(1, 1)),
+        update(`${otherRootPath}/chunks/0`, chunkFields("other-private", 1)),
+    ]);
+
+    await commit("legacy format-1 manifest create rejected", ownerToken, [
+        update(rootPath, manifestFields(1, 1, 1)),
+        update(`${rootPath}/chunks/0`, chunkFields("legacy", 1)),
+    ], 403);
+    await commit("unrevisioned chunk create rejected", ownerToken, [
+        update(rootPath, manifestFields(1, 1, 2)),
+        update(`${rootPath}/chunks/0`, chunkFields("missing-rev")),
+    ], 403);
+
+    await commit("owner creates format-2 root and two revision-bound chunks", ownerToken, [
         update(rootPath, manifestFields(1, 2)),
-        update(`${rootPath}/chunks/0`, chunkFields("first")),
-        update(`${rootPath}/chunks/1`, chunkFields("second")),
+        update(`${rootPath}/chunks/0`, chunkFields("first", 1)),
+        update(`${rootPath}/chunks/1`, chunkFields("second", 1)),
     ]);
     await expectStatus("owner root read", "GET", rootName, ownerToken, 200);
     await expectStatus("owner chunk read", "GET", documentUrl(`${rootPath}/chunks/1`), ownerToken, 200);
@@ -131,44 +150,83 @@ async function run() {
     await expectStatus("cross-user chunk delete", "DELETE", documentUrl(`${rootPath}/chunks/0`), otherToken, 403);
 
     await expectStatus(
+        "standalone chunk overwrite without manifest revision increment rejected",
+        "PATCH",
+        documentUrl(`${rootPath}/chunks/0`),
+        ownerToken,
+        403,
+        { fields: chunkFields("tampered", 1) },
+    );
+    await expectStatus(
+        "active chunk delete while manifest exists rejected",
+        "DELETE",
+        documentUrl(`${rootPath}/chunks/0`),
+        ownerToken,
+        403,
+    );
+
+    await commit("chunk write with mismatched revision rejected", ownerToken, [
+        update(rootPath, manifestFields(2, 2)),
+        update(`${rootPath}/chunks/0`, chunkFields("mismatch", 1)),
+        update(`${rootPath}/chunks/1`, chunkFields("ok", 2)),
+    ], 403);
+
+    await commit("owner grows to three chunks at revision 2", ownerToken, [
+        update(rootPath, manifestFields(2, 3)),
+        update(`${rootPath}/chunks/0`, chunkFields("g0", 2)),
+        update(`${rootPath}/chunks/1`, chunkFields("g1", 2)),
+        update(`${rootPath}/chunks/2`, chunkFields("g2", 2)),
+    ]);
+
+    await commit("format downgrade from 2 to 1 rejected", ownerToken, [
+        update(rootPath, manifestFields(3, 1, 1)),
+        update(`${rootPath}/chunks/0`, chunkFields("downgrade", 3)),
+    ], 403);
+
+    await commit(
         "chunk index at chunkCount",
-        "PATCH",
-        documentUrl(`${rootPath}/chunks/2`),
         ownerToken,
+        [
+            update(rootPath, manifestFields(3, 3)),
+            update(`${rootPath}/chunks/3`, chunkFields("out of bounds", 3)),
+        ],
         403,
-        { fields: chunkFields("out of bounds") },
     );
-    await expectStatus(
+    await commit(
         "chunk index 64",
-        "PATCH",
-        documentUrl(`${rootPath}/chunks/64`),
         ownerToken,
+        [
+            update(rootPath, manifestFields(3, 64)),
+            update(`${rootPath}/chunks/64`, chunkFields("out of bounds", 3)),
+        ],
         403,
-        { fields: chunkFields("out of bounds") },
     );
-    await expectStatus(
+    await commit(
         "non-string chunk payload",
-        "PATCH",
-        documentUrl(`${rootPath}/chunks/0`),
         ownerToken,
+        [
+            update(rootPath, manifestFields(3, 3)),
+            update(`${rootPath}/chunks/0`, { payload: intValue(123), revision: intValue(3) }),
+        ],
         403,
-        { fields: { payload: intValue(123) } },
     );
-    await expectStatus(
+    await commit(
         "extra chunk field",
-        "PATCH",
-        documentUrl(`${rootPath}/chunks/0`),
         ownerToken,
+        [
+            update(rootPath, manifestFields(3, 3)),
+            update(`${rootPath}/chunks/0`, { ...chunkFields("x", 3), extra: stringValue("nope") }),
+        ],
         403,
-        { fields: { ...chunkFields("x"), extra: stringValue("nope") } },
     );
-    await expectStatus(
+    await commit(
         "oversized chunk payload",
-        "PATCH",
-        documentUrl(`${rootPath}/chunks/0`),
         ownerToken,
+        [
+            update(rootPath, manifestFields(3, 3)),
+            update(`${rootPath}/chunks/0`, chunkFields("x".repeat(100001), 3)),
+        ],
         403,
-        { fields: chunkFields("x".repeat(100001)) },
     );
 
     await expectStatus(
@@ -177,7 +235,7 @@ async function run() {
         rootName,
         ownerToken,
         403,
-        { fields: manifestFields(2, 65) },
+        { fields: manifestFields(3, 65) },
     );
     await expectStatus(
         "chunkCount zero",
@@ -185,7 +243,7 @@ async function run() {
         rootName,
         ownerToken,
         403,
-        { fields: manifestFields(2, 0) },
+        { fields: manifestFields(3, 0) },
     );
     await expectStatus(
         "root revision must increase by one",
@@ -193,22 +251,24 @@ async function run() {
         rootName,
         ownerToken,
         403,
-        { fields: manifestFields(3, 2) },
+        { fields: manifestFields(4, 3) },
     );
 
-    await commit("owner shrinks to one chunk and increments revision", ownerToken, [
-        update(rootPath, manifestFields(2, 1)),
-        update(`${rootPath}/chunks/0`, chunkFields("compacted")),
+    await commit("owner shrinks from three chunks to one chunk and increments revision", ownerToken, [
+        update(rootPath, manifestFields(3, 1)),
+        update(`${rootPath}/chunks/0`, chunkFields("compacted", 3)),
         remove(`${rootPath}/chunks/1`),
+        remove(`${rootPath}/chunks/2`),
     ]);
-    await expectStatus("stale trailing chunk removed on shrink", "GET", documentUrl(`${rootPath}/chunks/1`), ownerToken, 404);
+    await expectStatus("stale trailing chunk 1 removed on shrink", "GET", documentUrl(`${rootPath}/chunks/1`), ownerToken, 404);
+    await expectStatus("stale trailing chunk 2 removed on shrink", "GET", documentUrl(`${rootPath}/chunks/2`), ownerToken, 404);
     await expectStatus(
-        "stale writer conflict (revision 2 again) rejected",
+        "stale writer conflict (revision 3 again) rejected",
         "PATCH",
         rootName,
         ownerToken,
         403,
-        { fields: manifestFields(2, 1) },
+        { fields: manifestFields(3, 1) },
     );
 
     await expectStatus("cross-user root delete", "DELETE", rootName, otherToken, 403);
@@ -224,6 +284,12 @@ async function run() {
     await expectStatus("deleted root is gone", "GET", rootName, freshOwnerToken, 404);
     await expectStatus("deleted chunk zero is gone", "GET", documentUrl(`${rootPath}/chunks/0`), freshOwnerToken, 404);
 
+    // Simulate idempotent retry after interrupted Auth deletion when manifest is already absent.
+    await commit("idempotent retry chunk wipe succeeds when manifest already absent", freshOwnerToken, [
+        remove(`${rootPath}/chunks/0`),
+        remove(`${rootPath}/chunks/1`),
+    ]);
+
     await authRequest("delete owner Auth account after cloud wipe", "delete", 200, { idToken: freshOwnerToken });
     await authRequest("deleted owner cannot sign in", "signInWithPassword", 400, {
         email: owner.email, password, returnSecureToken: true,
@@ -232,6 +298,12 @@ async function run() {
     if (otherLookup.body?.users?.[0]?.localId !== other.uid) {
         throw new Error("Other Auth Emulator account was unexpectedly changed");
     }
+    await expectStatus("other user root snapshot remains intact", "GET", `${baseUrl}/${otherRootPath}`, otherToken, 200);
+    await expectStatus("other user chunk snapshot remains intact", "GET", documentUrl(`${otherRootPath}/chunks/0`), otherToken, 200);
+    await commit("cleanup other user Firestore data", otherToken, [
+        remove(`${otherRootPath}/chunks/0`),
+        remove(otherRootPath),
+    ]);
     await authRequest("cleanup other Auth account", "delete", 200, { idToken: otherToken });
 
     console.log("Firebase Auth and Firestore emulator E2E checks passed.");

@@ -1,0 +1,1665 @@
+{
+  "version": 1,
+  "filters": "Authored files only; syntax-discovery candidates, not a conformance result. Runtime data rows are represented by the template and audited separately by exact-ID contracts.",
+  "count": {
+    "copy": 9297,
+    "control": 2518,
+    "expression": 5649
+  },
+  "files": {
+    "index.html": [
+      {
+        "path": "index.html",
+        "lines": 58,
+        "sha256": "c5b7e2e011ed250b145c0fdcec239e09a9f889347b1cb5d6aea920bb5c173dc8",
+        "copy": 1,
+        "control": 0,
+        "expression": 0
+      }
+    ],
+    "src/app": [
+      {
+        "path": "src/app/App.tsx",
+        "lines": 452,
+        "sha256": "68af98a79647ab919ff751e52dfdc032bb02771d056bf0235d7b0b2caa09337a",
+        "copy": 12,
+        "control": 9,
+        "expression": 5
+      },
+      {
+        "path": "src/app/ErrorBoundary.tsx",
+        "lines": 64,
+        "sha256": "5133258ebf89aeb27b15d60b3a3217e6d672020e54b15f56be1c1652442f31b4",
+        "copy": 8,
+        "control": 4,
+        "expression": 3
+      },
+      {
+        "path": "src/app/layout/MobileBottomNav.tsx",
+        "lines": 270,
+        "sha256": "0fbc39a8fbc70eaf52e8183a2b56cde650d0c536e3e47005e4fbf734b97cde19",
+        "copy": 11,
+        "control": 11,
+        "expression": 6
+      },
+      {
+        "path": "src/app/layout/NotificationBell.tsx",
+        "lines": 1138,
+        "sha256": "f933d05b9bf600a1ee4f26cc77aa777f586443b0bec88a9c02a35eac71ae61b7",
+        "copy": 94,
+        "control": 17,
+        "expression": 82
+      },
+      {
+        "path": "src/app/layout/Shell.tsx",
+        "lines": 56,
+        "sha256": "8e102f7c5e6bb9d54d1f5546d1ecc4ecb81096a33b33409d5607f3f6fdb8088d",
+        "copy": 0,
+        "control": 1,
+        "expression": 2
+      },
+      {
+        "path": "src/app/layout/TopNavMenus.tsx",
+        "lines": 416,
+        "sha256": "ceef7c35f3c823f99c8c74dcec48e5b2a35c04b937d4ef10073d23be290352e9",
+        "copy": 12,
+        "control": 7,
+        "expression": 9
+      },
+      {
+        "path": "src/app/layout/Topbar.tsx",
+        "lines": 791,
+        "sha256": "598f910b5af7956bbb2e417de02f1b28824c180dc20494a323dd96dfbad47b06",
+        "copy": 87,
+        "control": 41,
+        "expression": 29
+      },
+      {
+        "path": "src/app/layout/liveBellSummary.ts",
+        "lines": 439,
+        "sha256": "a9eac9679822cccb16ba9fe7830ee02dbf03f5110b797c71d6a89bd675f9c8ee",
+        "copy": 7,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/app/pagePreload.ts",
+        "lines": 199,
+        "sha256": "512869eafcf5774be5fd946620ee5b2529577e8f951c4a3189827fc761762a5a",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/app/routeHash.ts",
+        "lines": 129,
+        "sha256": "ced53a4d1d790d7866a057e71b05d41d9ae22d583cbffecf7b4022cbdbeebd65",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/app/routes.ts",
+        "lines": 114,
+        "sha256": "bcc48e10dc9d62373a17a8251945fe004902184b7604825140391a55118a4e75",
+        "copy": 83,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/app/vitePreloadRecovery.ts",
+        "lines": 24,
+        "sha256": "51935b900bbbadfe52762103162a0f33a130e9a1bc15894d9ec106455ce26667",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      }
+    ],
+    "src/cloud": [
+      {
+        "path": "src/cloud/CloudAccount.tsx",
+        "lines": 233,
+        "sha256": "40caf3afbc9c07c99ae8b3c0b083e8126cccba738c5c1f26ceb757d37484ee68",
+        "copy": 70,
+        "control": 42,
+        "expression": 30
+      }
+    ],
+    "src/components": [
+      {
+        "path": "src/components/AlecaFrameImport.tsx",
+        "lines": 752,
+        "sha256": "3ae055ee5e39839e60f47b52071a269a9ba4b0f4597499466fd7dbd705ed932e",
+        "copy": 188,
+        "control": 47,
+        "expression": 116
+      },
+      {
+        "path": "src/components/DailyChecklist.tsx",
+        "lines": 202,
+        "sha256": "2a8761c4bc4acc14193a41f812bdf0d3f0923958897ddf9c29481816fb8b3445",
+        "copy": 12,
+        "control": 6,
+        "expression": 13
+      },
+      {
+        "path": "src/components/DashboardInventoryPanel.tsx",
+        "lines": 146,
+        "sha256": "1243d576c96144ae1dcfa2499b66b7fda63e5b20756d1490177fc572bc0198d9",
+        "copy": 7,
+        "control": 1,
+        "expression": 6
+      },
+      {
+        "path": "src/components/DashboardMasteryStrip.tsx",
+        "lines": 28,
+        "sha256": "73c43091fc927493e9d3a675536eb2ac2f9cba6e3932eccef6353d4e933de364",
+        "copy": 8,
+        "control": 1,
+        "expression": 6
+      },
+      {
+        "path": "src/components/DashboardOnboardingCard.tsx",
+        "lines": 121,
+        "sha256": "9d8c921d92c2f8f1b8ffbafc7eb905bc618669840b16577d425caaf2f2cb69c5",
+        "copy": 21,
+        "control": 8,
+        "expression": 5
+      },
+      {
+        "path": "src/components/DashboardProgressionSection.tsx",
+        "lines": 77,
+        "sha256": "8f79c749cd4efaec1a28d3f937261a6ec0a9e36c6e28b990114bb3803a260572",
+        "copy": 7,
+        "control": 3,
+        "expression": 1
+      },
+      {
+        "path": "src/components/DashboardWeeklyInitiative.tsx",
+        "lines": 213,
+        "sha256": "5c562e38a1eff770a2266f3d86bbdb27d6b9c22753ad673ef22ef5c020a79f58",
+        "copy": 43,
+        "control": 2,
+        "expression": 22
+      },
+      {
+        "path": "src/components/DashboardWorldState.tsx",
+        "lines": 151,
+        "sha256": "4a9c59b14a36365a5f2103a84042e0ff38555c1ed8f54d41ebaa396d8c117188",
+        "copy": 21,
+        "control": 4,
+        "expression": 15
+      },
+      {
+        "path": "src/components/ExportImport.tsx",
+        "lines": 544,
+        "sha256": "662ac9a0c846d9dc826d50a4ebb648231df9904efe07b9638906e6b49050eaac",
+        "copy": 63,
+        "control": 21,
+        "expression": 21
+      },
+      {
+        "path": "src/components/InventoryPanel.tsx",
+        "lines": 54,
+        "sha256": "ab59bad249baff2eddecfa1a9425369f5a3094013e1251fc1764b92634681c89",
+        "copy": 6,
+        "control": 0,
+        "expression": 6
+      },
+      {
+        "path": "src/components/ModRankInventoryEditor.tsx",
+        "lines": 102,
+        "sha256": "a64a291113ea38bdcbc15d73eb60aa6fee1a6422dad752a5fc991d780499d060",
+        "copy": 13,
+        "control": 6,
+        "expression": 11
+      },
+      {
+        "path": "src/components/NumberField.tsx",
+        "lines": 22,
+        "sha256": "f78356af12ddd801e98bb69c3a4787b302ce2411e38aa2eed2ad7cdd118a5789",
+        "copy": 0,
+        "control": 2,
+        "expression": 1
+      },
+      {
+        "path": "src/components/ProgressionNextStepsPanel.tsx",
+        "lines": 205,
+        "sha256": "e73f41b5337890498239716a13b69d1bbfd7a27d65647606af1374df073d10bb",
+        "copy": 11,
+        "control": 4,
+        "expression": 15
+      },
+      {
+        "path": "src/components/ReservesPanel.tsx",
+        "lines": 183,
+        "sha256": "40e7cc370c6ecac08e1ad844b67b3fe2331a8fbc65a3fb6ddc499aa6c0d5acea",
+        "copy": 17,
+        "control": 3,
+        "expression": 18
+      },
+      {
+        "path": "src/components/SyndicateDetailsModal.tsx",
+        "lines": 3,
+        "sha256": "b5019d71e0189f06dbb29f0a63638990526c970dde7bd8d806a80dde10968186",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/SyndicatesGrid.tsx",
+        "lines": 3,
+        "sha256": "c85e1a70dd6b019bdc2a6247a7ce92ed9a2954150aa2cdd443a6e7fb8217973a",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/WarframeResetTracker.tsx",
+        "lines": 990,
+        "sha256": "f955763dd34108ddc822a3bceca3d5c1159f77a19703fe71f540d7cb5e073b59",
+        "copy": 52,
+        "control": 25,
+        "expression": 20
+      },
+      {
+        "path": "src/components/account/DailyAllowanceSummary.tsx",
+        "lines": 106,
+        "sha256": "2886904cf2b079d240a36d30b34099eeb62f569252c7ce33562873466ff6145d",
+        "copy": 18,
+        "control": 3,
+        "expression": 16
+      },
+      {
+        "path": "src/components/acquisition/AcquisitionCraftingMethods.tsx",
+        "lines": 68,
+        "sha256": "b162fe50b01b55354bce39b541cfb0f7e9ffd826cd6bf809bb6cb703de1c426e",
+        "copy": 18,
+        "control": 3,
+        "expression": 19
+      },
+      {
+        "path": "src/components/acquisition/AcquisitionRouteList.tsx",
+        "lines": 539,
+        "sha256": "ca67f2ebd3e9321a6c0d1fb5e793acd93f3900bd3a0803d5befe74e757daeb67",
+        "copy": 58,
+        "control": 12,
+        "expression": 76
+      },
+      {
+        "path": "src/components/acquisition/ItemAcquisitionMethods.tsx",
+        "lines": 508,
+        "sha256": "2d6b77060a574c07f4ed5e986008d69c88fc535d7b76934c888caec2dcd1a153",
+        "copy": 50,
+        "control": 41,
+        "expression": 37
+      },
+      {
+        "path": "src/components/acquisition/RelicAcquisitionMethods.tsx",
+        "lines": 61,
+        "sha256": "905e1fd151735598cdf09d5d5efe2edaca3597475d476b7b6c9d3e9265eddde2",
+        "copy": 5,
+        "control": 2,
+        "expression": 3
+      },
+      {
+        "path": "src/components/acquisition/VoidSurplusRewards.tsx",
+        "lines": 52,
+        "sha256": "1d5f90e9a68dd1575f5a55c855d2e24c90cfaba78cd80eb58ad7b2b321e5703d",
+        "copy": 26,
+        "control": 4,
+        "expression": 4
+      },
+      {
+        "path": "src/components/acquisition/acquisitionPresentation.ts",
+        "lines": 812,
+        "sha256": "d4bad60e375fa22a8c8da3f08877647c0ff7fc77efbf78cb2b67aea1a3028feb",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/acquisition/groupAcquisitionRoutes.ts",
+        "lines": 99,
+        "sha256": "1afe0bc981f3adf84e1007a45e3f34088e22167f372ca3d4ef655554b39a65c0",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/acquisition/itemAcquisitionMethodsLoader.ts",
+        "lines": 215,
+        "sha256": "256ea6aeda4de34b0c3ab1c595136fe9377d6f13f9142a8b0e472b68e94f150b",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/acquisition/useAcquisitionPlayerProgress.ts",
+        "lines": 110,
+        "sha256": "f527ef4e33a830193106b4b8a42278a97cff5a49cb42c88dc9f55ca5b840b4e3",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/acquisition/useCetusDaylight.ts",
+        "lines": 187,
+        "sha256": "a90902da06387c6279cd249f7a74af0ac92d12c72029b7539989fd685d1afb7e",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/codex/CodexBulkGoalsModal.tsx",
+        "lines": 462,
+        "sha256": "5fb3c8f458cef28e8705fc69c3944a7703c5f48f699f5b8ad254b99581b360e7",
+        "copy": 48,
+        "control": 10,
+        "expression": 38
+      },
+      {
+        "path": "src/components/codex/CodexFilterControls.tsx",
+        "lines": 505,
+        "sha256": "a1995c018317011d5ca7586f2303638b853889d26c0b9cdccda186e98108df0b",
+        "copy": 43,
+        "control": 12,
+        "expression": 15
+      },
+      {
+        "path": "src/components/codex/CodexReleasePicker.tsx",
+        "lines": 640,
+        "sha256": "8a59dc9fd7c23f198e61638a6239443a9e279e4af321ea1b89df158732e4f56b",
+        "copy": 68,
+        "control": 29,
+        "expression": 47
+      },
+      {
+        "path": "src/components/codex/CodexResultViews.tsx",
+        "lines": 1430,
+        "sha256": "5c95d69df5f00a52bb90162a9d0d4024b5c36d91373bf8513aa1b5e4b9e97d06",
+        "copy": 76,
+        "control": 31,
+        "expression": 55
+      },
+      {
+        "path": "src/components/collection/BufferedSearchInput.tsx",
+        "lines": 76,
+        "sha256": "6cbea23cac1824a7c6a4083b334c55439b766e7402a34aa4418b6356385dac5b",
+        "copy": 0,
+        "control": 1,
+        "expression": 0
+      },
+      {
+        "path": "src/components/collection/CollectionCatalogToolbar.tsx",
+        "lines": 101,
+        "sha256": "5da18fba598a7461fb43bcbc830a1a929cc01ef65770434388f0c93c465e7b95",
+        "copy": 6,
+        "control": 8,
+        "expression": 8
+      },
+      {
+        "path": "src/components/collection/CollectionLedgerShell.tsx",
+        "lines": 388,
+        "sha256": "3ebf2975843d628690def4b39ff7091e7a17d85ad7bada6c6c5f03ba9427a172",
+        "copy": 20,
+        "control": 10,
+        "expression": 25
+      },
+      {
+        "path": "src/components/collection/useCollectionVirtualWindow.ts",
+        "lines": 112,
+        "sha256": "42b7b907b58e21f538d155a145fa752605605d3e8a0d564114f5257ecc8fa6a2",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/dossier/ContextualCrossRefSections.tsx",
+        "lines": 574,
+        "sha256": "fada7be256b7f2685b7029336f6dd622d2c35c500e11f2aca08a80a8a706dc73",
+        "copy": 103,
+        "control": 47,
+        "expression": 110
+      },
+      {
+        "path": "src/components/dossier/DossierDeferredThumb.tsx",
+        "lines": 12,
+        "sha256": "37d36d6523bdff0341657f2e19530325ec18412922aaef07d702a4dff01ece7e",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/dossier/DossierRelationships.tsx",
+        "lines": 26,
+        "sha256": "e99c453994f72e91ecf331f1fb86775613c5bac9bf73d1bf0065297da9c6a124",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/dossier/RelicRewardsPanel.tsx",
+        "lines": 149,
+        "sha256": "664854b438aeada6bc4544a05c1b2992e82c194086fb21d79734c01922ef7624",
+        "copy": 23,
+        "control": 9,
+        "expression": 22
+      },
+      {
+        "path": "src/components/dossier/ResourcePlanningPanel.tsx",
+        "lines": 310,
+        "sha256": "0071866e8e458dc9fa5226131948bcde0aa84dce2aab8ac4304056bdf75b6a75",
+        "copy": 51,
+        "control": 30,
+        "expression": 43
+      },
+      {
+        "path": "src/components/dossier/SearchDetailHeavyPanels.tsx",
+        "lines": 1947,
+        "sha256": "f4168a9d72425984541af47cfa6b53b8a3d3a8ead11e3dd016e9b6653d73dba8",
+        "copy": 168,
+        "control": 32,
+        "expression": 131
+      },
+      {
+        "path": "src/components/dossier/SearchDetailPrimeStatus.tsx",
+        "lines": 9,
+        "sha256": "e20e0c96783d26dcca70827b3502353362e687c511304da857b141d47b57483d",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/dossier/dossierPrebuiltProjection.ts",
+        "lines": 334,
+        "sha256": "44b7ab3b15969b7010428e5082a1cd843adeb6b24fb8f5c3a263ed0da376d638",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/dossier/projectedDossierAssets.ts",
+        "lines": 249,
+        "sha256": "afde1c9858f1bf13c836ace781bab82a39c5ae8dc7fef1dcc5784e28dd4e4f06",
+        "copy": 3,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/intrinsics/IntrinsicsDetails.tsx",
+        "lines": 531,
+        "sha256": "d80ea51b027cb4fe7b0292153862d05d2049c2c4c9721bb60257392dcd8681b9",
+        "copy": 73,
+        "control": 14,
+        "expression": 72
+      },
+      {
+        "path": "src/components/intrinsics/intrinsicsHelpers.ts",
+        "lines": 230,
+        "sha256": "f9b75045f799d335199d6a1695e42254167c854063417c7f99eea84e67f124b5",
+        "copy": 28,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/media/CatalogThumb.tsx",
+        "lines": 268,
+        "sha256": "fd436dc4a80fde8f48ebe139a1d92a1deb028f90fccf3c239d1672a30177eebb",
+        "copy": 7,
+        "control": 1,
+        "expression": 7
+      },
+      {
+        "path": "src/components/media/CatalogThumbView.tsx",
+        "lines": 298,
+        "sha256": "284828988e2d22537e7c22748450ae34221974c1526a71ec2b60e8a82073ca59",
+        "copy": 6,
+        "control": 3,
+        "expression": 7
+      },
+      {
+        "path": "src/components/media/ProjectedCatalogThumb.tsx",
+        "lines": 103,
+        "sha256": "24648f0502e22907e695698a4361da6c6101f629213e2381d5dde02f844f7a46",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/media/catalogThumbAssets.ts",
+        "lines": 90,
+        "sha256": "dbf02b1098de53358aa4e5726cec1b68aefa84421b7fe2ced8bab4640ccf6c08",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/media/catalogThumbProjection.ts",
+        "lines": 135,
+        "sha256": "5a539d6d07802cd50c25bf42189610aa6be9ebd04eaca8ad468f22dd90b6ee88",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/resetTracker/resetTrackerCalendar.tsx",
+        "lines": 648,
+        "sha256": "1a9f7a8f7a150713198b936884f239e6a4e67bfdd4217b1ff3496b56565c5a45",
+        "copy": 27,
+        "control": 16,
+        "expression": 32
+      },
+      {
+        "path": "src/components/resetTracker/resetTrackerCalendarModal.tsx",
+        "lines": 317,
+        "sha256": "dca17f0372bd2bfc24e3d17a3c318e515271f4ab3bb3b5203c0842b746a69852",
+        "copy": 21,
+        "control": 8,
+        "expression": 26
+      },
+      {
+        "path": "src/components/resetTracker/resetTrackerData.ts",
+        "lines": 282,
+        "sha256": "b3adf27215c53c664992adb7c9b9051e5ec299bc9faa0b9146adbfc18c51e58d",
+        "copy": 158,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/resetTracker/resetTrackerPanels.tsx",
+        "lines": 919,
+        "sha256": "3b8d7ca7aa71f0946948aedac63837965700a59fada0154809382a1634a10850",
+        "copy": 50,
+        "control": 18,
+        "expression": 73
+      },
+      {
+        "path": "src/components/resetTracker/resetTrackerTime.ts",
+        "lines": 890,
+        "sha256": "ab29718caa6757a616be50cfd4b7f1d9ab35d2b379324d703698266e4d112cb1",
+        "copy": 6,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/resetTracker/resetTrackerWorldStateHints.tsx",
+        "lines": 454,
+        "sha256": "cbb24b9cc7b0653c5487a78f7d2e37767f38c16d30d9dbe52bc20dcce1733a95",
+        "copy": 68,
+        "control": 8,
+        "expression": 92
+      },
+      {
+        "path": "src/components/search/AcquisitionSearchInput.tsx",
+        "lines": 202,
+        "sha256": "d345ef3eace416fc5781044da2f4ea3cdb0a7682a621f2479e27de356f34ca22",
+        "copy": 9,
+        "control": 3,
+        "expression": 5
+      },
+      {
+        "path": "src/components/search/CatalogSearchPalette.tsx",
+        "lines": 550,
+        "sha256": "44a53cce56480929cac973af8bd418dc9223c257fc266219408ae60c725de383",
+        "copy": 28,
+        "control": 15,
+        "expression": 14
+      },
+      {
+        "path": "src/components/search/PageJumpPalette.tsx",
+        "lines": 234,
+        "sha256": "26f43cbddd60a8c81ec96cc3faa30f732fb124b7472d524c484f7e75dc14e53d",
+        "copy": 10,
+        "control": 5,
+        "expression": 7
+      },
+      {
+        "path": "src/components/search/keyboardShortcuts.ts",
+        "lines": 14,
+        "sha256": "05e7c40984ac773077b4a175860be065c824924d55cfa296a0b701d540004916",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/sources/GroupedSourceList.tsx",
+        "lines": 339,
+        "sha256": "1d430c72ed2bc89ce97336953ba62df2e4100b9cadd78b51ee0551314c4847fc",
+        "copy": 33,
+        "control": 4,
+        "expression": 37
+      },
+      {
+        "path": "src/components/sources/catalogSourceEntries.ts",
+        "lines": 1128,
+        "sha256": "d2fc8a088277c18ee1804e7b617e659997223a54475df2f701492d23a1c60212",
+        "copy": 16,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/sources/groupedSourceHelpers.ts",
+        "lines": 73,
+        "sha256": "075f9e01905f6c8706e701d867b906280d4afea9e9ccecb561b97140124a855d",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/syndicates/SimarisSynthesisModal.tsx",
+        "lines": 45,
+        "sha256": "9873250b1496f0cbb82d1d27afa3d01d744775165e986b7daf8e523b2cbb3d51",
+        "copy": 31,
+        "control": 7,
+        "expression": 26
+      },
+      {
+        "path": "src/components/syndicates/SyndicateBalanceGuide.tsx",
+        "lines": 520,
+        "sha256": "fa75ebdb34d2d0ffa0daf6a50fe9708d5d0979d039f5ad56b979f606e1403442",
+        "copy": 73,
+        "control": 2,
+        "expression": 38
+      },
+      {
+        "path": "src/components/syndicates/SyndicateDetailsModal.tsx",
+        "lines": 1677,
+        "sha256": "4fa5090dc9faecb3fc24e8dd9b68766fbccd725a55f7e4dcfd6f655c51be1331",
+        "copy": 162,
+        "control": 63,
+        "expression": 111
+      },
+      {
+        "path": "src/components/syndicates/SyndicatesGrid.tsx",
+        "lines": 619,
+        "sha256": "b70820ea5b4d78379bf6da6755a51a8e53697a740479642881834707400af2ed",
+        "copy": 60,
+        "control": 14,
+        "expression": 35
+      },
+      {
+        "path": "src/components/syndicates/syndicateData.ts",
+        "lines": 357,
+        "sha256": "6ec941a40649360156ffff99fbec58bf33a503000994fdf633931eb9a3637463",
+        "copy": 34,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/components/syndicates/syndicateGridHelpers.tsx",
+        "lines": 335,
+        "sha256": "3db990e6f8d3eed5f86409ce90e94eb523176179dee5a46bdf1509557b3cc511",
+        "copy": 0,
+        "control": 0,
+        "expression": 3
+      },
+      {
+        "path": "src/components/syndicates/syndicateModalUtils.tsx",
+        "lines": 179,
+        "sha256": "b67f274fc232b562233eddcfa88c821f5a1364e774914d1b378613c48c66c6fe",
+        "copy": 5,
+        "control": 0,
+        "expression": 14
+      },
+      {
+        "path": "src/components/workspace/WorkspaceChrome.tsx",
+        "lines": 448,
+        "sha256": "c7a0ebc4f1c8c53e5359dafed8fd48c24622daa9f0ffa451610b078d5db00797",
+        "copy": 8,
+        "control": 11,
+        "expression": 40
+      },
+      {
+        "path": "src/components/worldState/CompletedActivityDrawer.tsx",
+        "lines": 69,
+        "sha256": "fb5dbdb05b72f7e083bd5cd436182da4af6aa02eb0719d104be8b78b9ee42f43",
+        "copy": 7,
+        "control": 2,
+        "expression": 7
+      },
+      {
+        "path": "src/components/worldState/InvasionRewardDisplay.tsx",
+        "lines": 297,
+        "sha256": "236b4b7d6bb4a07eebb587115c6cd1a2b339c6c090f0c93e0bfd294fc2c47f58",
+        "copy": 15,
+        "control": 2,
+        "expression": 20
+      }
+    ],
+    "src/index.css": [
+      {
+        "path": "src/index.css",
+        "lines": 2,
+        "sha256": "8a760a784f79570e06fdcb0c6a2677ea66c304230b7925ea313d63b46d8ba407",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      }
+    ],
+    "src/lib": [
+      {
+        "path": "src/lib/settingsPreferences.ts",
+        "lines": 88,
+        "sha256": "a4d3497fc5a7686a2d79318ccfca7087c456a1810147da553b8d5fb788ca6739",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      }
+    ],
+    "src/main.tsx": [
+      {
+        "path": "src/main.tsx",
+        "lines": 20,
+        "sha256": "fbb4ab11975b097a0683eadb3e99034cb2b6474e269d98d43876869f6e477cf8",
+        "copy": 1,
+        "control": 0,
+        "expression": 0
+      }
+    ],
+    "src/pages": [
+      {
+        "path": "src/pages/AccountProfile.tsx",
+        "lines": 1253,
+        "sha256": "c1ea056bfaf514f8b4fd6d5a10ec6dfb10fedba89e858c6421388434195072f2",
+        "copy": 182,
+        "control": 22,
+        "expression": 149
+      },
+      {
+        "path": "src/pages/Arcanes.tsx",
+        "lines": 957,
+        "sha256": "9d04691104d7932411dc8e39cf391a1a9fcb711cecbccd1d777feee6ba3b0bc6",
+        "copy": 87,
+        "control": 46,
+        "expression": 33
+      },
+      {
+        "path": "src/pages/BuildPlanner.tsx",
+        "lines": 17,
+        "sha256": "175c53b7850edee309a50443d214c31e9b0fbcb43ae5320170bbf0925c0cd1a5",
+        "copy": 3,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/Challenges.tsx",
+        "lines": 419,
+        "sha256": "694d3ad988cf788fc11849919c96d5b593d124db53a97ef28577a8106bfba27c",
+        "copy": 46,
+        "control": 16,
+        "expression": 22
+      },
+      {
+        "path": "src/pages/Codex.tsx",
+        "lines": 2440,
+        "sha256": "1003d0227f48c8ece4bf7cc7904b01aef6dd78ef0cd74962d38159424e27920e",
+        "copy": 151,
+        "control": 72,
+        "expression": 50
+      },
+      {
+        "path": "src/pages/Dashboard.tsx",
+        "lines": 89,
+        "sha256": "5e1423acfa1508f43cac2b248d2937f72e261a1661256e7c373d6b7405e18c28",
+        "copy": 0,
+        "control": 3,
+        "expression": 2
+      },
+      {
+        "path": "src/pages/Diagnostics.tsx",
+        "lines": 1756,
+        "sha256": "27a215ba9d4c9cde4a77b73461df543c5ebc680b4c0799c0e99b3f8ba242acd5",
+        "copy": 216,
+        "control": 40,
+        "expression": 155
+      },
+      {
+        "path": "src/pages/Goals.tsx",
+        "lines": 965,
+        "sha256": "c3e58d901045924f27326d196c41374dbcd5d90b015ab81eb7ae147a7e928e95",
+        "copy": 106,
+        "control": 45,
+        "expression": 65
+      },
+      {
+        "path": "src/pages/Handbook.tsx",
+        "lines": 6,
+        "sha256": "21923a8c11ce14d8d57743f1182b586d5fb5fc8f99a7c8d7b99b774af2a909d8",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/Imports.tsx",
+        "lines": 771,
+        "sha256": "41ffda834effd5749295275e7d23142141700d26b1adc4f9e59441c0bc034bd1",
+        "copy": 117,
+        "control": 41,
+        "expression": 47
+      },
+      {
+        "path": "src/pages/Intrinsics.tsx",
+        "lines": 170,
+        "sha256": "07fa75636f8c6bf4a999192350f319cc62444b10b93dfb5e5659f8ea84a3c728",
+        "copy": 26,
+        "control": 0,
+        "expression": 19
+      },
+      {
+        "path": "src/pages/Inventory.tsx",
+        "lines": 2004,
+        "sha256": "4f0e2de12f24f9c305722467b953a30448761a54743575d44ac6c1584a97fef2",
+        "copy": 186,
+        "control": 93,
+        "expression": 22
+      },
+      {
+        "path": "src/pages/Mastery.tsx",
+        "lines": 227,
+        "sha256": "4779b1313a9e9d6fc732b5583f0650ea8958d46809dd2d1d45c3c179deba511c",
+        "copy": 50,
+        "control": 20,
+        "expression": 33
+      },
+      {
+        "path": "src/pages/Mods.tsx",
+        "lines": 2266,
+        "sha256": "1cb5573ba06c0c000d6dc76d9d59e350a6a69209b9fd513951cc9d563577bad7",
+        "copy": 156,
+        "control": 70,
+        "expression": 62
+      },
+      {
+        "path": "src/pages/Prerequisites.tsx",
+        "lines": 1267,
+        "sha256": "5145e85f54730ddc5cfade3fd8a55127b99d44a3a506ae5775b3a14d397e411f",
+        "copy": 71,
+        "control": 27,
+        "expression": 55
+      },
+      {
+        "path": "src/pages/Relics.tsx",
+        "lines": 952,
+        "sha256": "78f3993c23b0d730ebb38b3600d952017d3eaefa91867e0da6188563b0ab84ec",
+        "copy": 106,
+        "control": 33,
+        "expression": 74
+      },
+      {
+        "path": "src/pages/Requirements.tsx",
+        "lines": 2135,
+        "sha256": "b7967df97ac9a7b37d1fa45e58b6973ad1277911d43fa9ab8f8aefc41865fc09",
+        "copy": 241,
+        "control": 69,
+        "expression": 186
+      },
+      {
+        "path": "src/pages/SearchDetail.tsx",
+        "lines": 727,
+        "sha256": "73b4706a961a001c72cd8ca2597957b56eea5678d1f8b7f0e9008d7e3b7111d3",
+        "copy": 59,
+        "control": 39,
+        "expression": 44
+      },
+      {
+        "path": "src/pages/Settings.tsx",
+        "lines": 657,
+        "sha256": "3aa7fafbfef71da945cda0d7baf81372d7155f6024a05bb5f24662633aca86a8",
+        "copy": 122,
+        "control": 41,
+        "expression": 36
+      },
+      {
+        "path": "src/pages/StarChart.tsx",
+        "lines": 526,
+        "sha256": "f0f0fceec4f7aa3fefb54e888138c67d83867f69534011562b45e76c6db9c80d",
+        "copy": 80,
+        "control": 50,
+        "expression": 53
+      },
+      {
+        "path": "src/pages/Syndicates.tsx",
+        "lines": 143,
+        "sha256": "4c2d2e1f1ea08c01aa9b9068d3226a4db3f07de002108c95309772d471b0fbc5",
+        "copy": 11,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/WorldState.tsx",
+        "lines": 3774,
+        "sha256": "1065a4b6d388b51ad7c988383c706d6d3bf8f1d965d161da1f92b29a79fc7bc6",
+        "copy": 499,
+        "control": 89,
+        "expression": 544
+      },
+      {
+        "path": "src/pages/dashboard/CommandDeck.tsx",
+        "lines": 484,
+        "sha256": "025a84283068a7c73e9b9d2afaee4466381a79fb6e4b1983a0f1cabff92e156d",
+        "copy": 51,
+        "control": 16,
+        "expression": 43
+      },
+      {
+        "path": "src/pages/dashboard/DashboardHydratedLower.tsx",
+        "lines": 15,
+        "sha256": "3b7ee1dfa8f055b6ce0528a49f18d2ab3c134a0c056755d8f09ab105c425f025",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/dashboard/DashboardPanels.tsx",
+        "lines": 21,
+        "sha256": "d14115d1bb7fd5e0639036d58faacb6f0af7ea13e07f9a2d7caab24ba7796119",
+        "copy": 0,
+        "control": 1,
+        "expression": 1
+      },
+      {
+        "path": "src/pages/dashboard/LiveActivitiesCard.tsx",
+        "lines": 1463,
+        "sha256": "b24de35fb70657dd9bf0a1acd38fcb4b8e31730481e24b892baa63a520f09cb3",
+        "copy": 141,
+        "control": 25,
+        "expression": 151
+      },
+      {
+        "path": "src/pages/dashboard/LiveOriginStrip.tsx",
+        "lines": 334,
+        "sha256": "acf602bdf77c83eef318a9d02dde680f24150f26a9408712b68692774b8014f6",
+        "copy": 30,
+        "control": 3,
+        "expression": 30
+      },
+      {
+        "path": "src/pages/dashboard/MissionFocus.tsx",
+        "lines": 223,
+        "sha256": "5aee9b84903fc11f9b326ba8d2a9662064e6e4a23f08a5ed830abde2411a96c4",
+        "copy": 26,
+        "control": 6,
+        "expression": 17
+      },
+      {
+        "path": "src/pages/dashboard/useDashboardData.ts",
+        "lines": 695,
+        "sha256": "6884b26abb087b4f905353382edb6b955e3c4dd4ea618be6a67a0af04432a8dd",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/dashboard/useDashboardShellData.ts",
+        "lines": 546,
+        "sha256": "80b336d19b63ef0f652bfe1163a83d72cac6ff601dc5a698ce4c221c71037539",
+        "copy": 5,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/goals/GoalCard.tsx",
+        "lines": 261,
+        "sha256": "a95a189df136a13b03218db045fec9a7c16d30989b5ba87394a7e6526d68c9ce",
+        "copy": 22,
+        "control": 12,
+        "expression": 20
+      },
+      {
+        "path": "src/pages/goals/GoalsModal.tsx",
+        "lines": 180,
+        "sha256": "23fc422bf8ca1511730ee253f8993b30d77aa63b8c206b525eb2f1bfb9d078bf",
+        "copy": 20,
+        "control": 4,
+        "expression": 13
+      },
+      {
+        "path": "src/pages/goals/GoalsTreeView.tsx",
+        "lines": 1034,
+        "sha256": "fc8b85518ab97fcb906c44c014700adfbfd5aac3bd788d65b8eb61e000f94d3b",
+        "copy": 59,
+        "control": 19,
+        "expression": 50
+      },
+      {
+        "path": "src/pages/goals/goalsUtils.ts",
+        "lines": 50,
+        "sha256": "6250dd3c6a2469fc42dfd09d3b1e409b67fc9ab2c5a71b41a8aa084ffa0bcfb0",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/handbook/HandbookDocsShell.tsx",
+        "lines": 609,
+        "sha256": "f0ae1bba75cfe748b0640f7d85ae60b4023bfe40028a9c93884842fda8823c4e",
+        "copy": 29,
+        "control": 17,
+        "expression": 45
+      },
+      {
+        "path": "src/pages/handbook/SpoilerVeil.tsx",
+        "lines": 97,
+        "sha256": "92cb98529fe205399b7fbed3714be0c7affb99d4d29b963e33b660cd5a8aaac9",
+        "copy": 5,
+        "control": 1,
+        "expression": 2
+      },
+      {
+        "path": "src/pages/handbook/handbookDeepGuides.tsx",
+        "lines": 1945,
+        "sha256": "ad62abf37d4cd37f258a2601e3e621acb0af540dab53298704299f02f40d0df6",
+        "copy": 720,
+        "control": 46,
+        "expression": 80
+      },
+      {
+        "path": "src/pages/handbook/handbookFaqData.ts",
+        "lines": 318,
+        "sha256": "d8cb4909f5806e8dc2f7cda9da32a6873304e81df314fd0beda06ef5f5ae7432",
+        "copy": 59,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/handbook/handbookMythsData.ts",
+        "lines": 536,
+        "sha256": "71456bd8bb8055a0b9194911597f080801e9fbfa3fa692ec31811ba7d65cf65c",
+        "copy": 84,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/handbook/handbookTipsData.ts",
+        "lines": 143,
+        "sha256": "8422a9ddc3c8eb6647523855c6e4dc8f0fc4c262ed6720b35a74c6feb5476680",
+        "copy": 34,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/handbook/handbookTypes.ts",
+        "lines": 186,
+        "sha256": "eee02742f6b7faf4759d0a195a4858497188d0d3ad5cd0fb9e93ba918ff72a17",
+        "copy": 10,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/inventory/InventoryDetailComponents.tsx",
+        "lines": 200,
+        "sha256": "ad2bb8efff7de49592698b78e1dcf0e004e92cc575f64aee98e412118b52c94c",
+        "copy": 4,
+        "control": 7,
+        "expression": 10
+      },
+      {
+        "path": "src/pages/inventory/inventoryClassification.ts",
+        "lines": 893,
+        "sha256": "5576ddbb56353273d9792155dee630b278d10e60f398945bb17b6640b0f587b7",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/inventory/inventoryDetailPanel.tsx",
+        "lines": 903,
+        "sha256": "877d56d364dc5bc5ce67aecf2e1f86c7d50faf4301319e89eae8e56f51c97d7b",
+        "copy": 106,
+        "control": 14,
+        "expression": 104
+      },
+      {
+        "path": "src/pages/inventory/inventoryFormatters.ts",
+        "lines": 35,
+        "sha256": "1893b2d4accc735128e87b6efdaaf051ec34491e79f2087dd35eab34590749d8",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/inventory/inventoryHeavyModules.ts",
+        "lines": 57,
+        "sha256": "cbf2af6e8b7111a0a0bc7f6a156639ea77d8e683ef32cb754178ebab73e4fab2",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/inventory/inventoryHelpers.ts",
+        "lines": 20,
+        "sha256": "55dbb37dcfd11c2acfdf8a95c99f9bc05c6f2e86092a63718e360567144d4e7a",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/inventory/inventoryRows.ts",
+        "lines": 246,
+        "sha256": "15fa707a926e62320801a408063dff0aa188d5f6f1dd2b15853c5ac7c092ce34",
+        "copy": 8,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/inventory/inventorySourceHelpers.ts",
+        "lines": 133,
+        "sha256": "79f8dcc70e747c184880192cde099710e17f1628ad847886e124bba8d6536dea",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/inventory/inventoryTableSection.tsx",
+        "lines": 1237,
+        "sha256": "4cef420220d3e888e7f5cf715e819c560de63c3474ccec72de2d37a96f9f01fa",
+        "copy": 173,
+        "control": 96,
+        "expression": 83
+      },
+      {
+        "path": "src/pages/mods/CustomRivenModal.tsx",
+        "lines": 661,
+        "sha256": "72f5e03aab293276bd1635e2c83f165c3e276c46bbebdc3064e28c07bd73412d",
+        "copy": 52,
+        "control": 26,
+        "expression": 28
+      },
+      {
+        "path": "src/pages/mods/rivenModalHelpers.ts",
+        "lines": 49,
+        "sha256": "4ac1d33d422fa56fbc79e8b0587826b90105545009376d5367310de5d016ebaf",
+        "copy": 7,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/relics/RelicFarming.tsx",
+        "lines": 723,
+        "sha256": "5f8b46e065956a4f02cac53dd604c32b3b2935d1a3f436a9375ed8567f5b34ac",
+        "copy": 77,
+        "control": 17,
+        "expression": 56
+      },
+      {
+        "path": "src/pages/relics/RelicRewardName.tsx",
+        "lines": 182,
+        "sha256": "6d0af6291b2fd0908a04fad2e5baa3ee89ab6841ba66616c6df8e9fc12e33358",
+        "copy": 9,
+        "control": 3,
+        "expression": 19
+      },
+      {
+        "path": "src/pages/relics/VoidTraceCalc.tsx",
+        "lines": 342,
+        "sha256": "a6382adc3fc7f572259ef30118ea425c83b3dc255e9d7cb5ac3dca4709221175",
+        "copy": 69,
+        "control": 17,
+        "expression": 58
+      },
+      {
+        "path": "src/pages/starChart/StarChartDarkRefractoryView.tsx",
+        "lines": 126,
+        "sha256": "dc3cb8c59efcad8168ca5802d7125538cd847ee4bb0a938d1270355d02d128dc",
+        "copy": 24,
+        "control": 10,
+        "expression": 12
+      },
+      {
+        "path": "src/pages/starChart/StarChartDuviriView.tsx",
+        "lines": 197,
+        "sha256": "d96298e7ae0570627cc3818616375d0db6ece8680fa7fa02d66237c9b792524e",
+        "copy": 52,
+        "control": 14,
+        "expression": 36
+      },
+      {
+        "path": "src/pages/starChart/StarChartHollvaniaView.tsx",
+        "lines": 189,
+        "sha256": "1ae49099e278a6f193998df40a456ff34da06e2853356e9ba1f8faa534033569",
+        "copy": 53,
+        "control": 9,
+        "expression": 38
+      },
+      {
+        "path": "src/pages/starChart/StarChartInspectionDetails.tsx",
+        "lines": 219,
+        "sha256": "c3b91b3fede619ca8bf7699c14ba400014af6daf1138bf161e80669a5f5e5853",
+        "copy": 50,
+        "control": 7,
+        "expression": 63
+      },
+      {
+        "path": "src/pages/starChart/StarChartInspector.tsx",
+        "lines": 1011,
+        "sha256": "f9c0a041124b85793ca150f1cfd8aefb3b1ec81dcbfff3f9da965113b05af3ec",
+        "copy": 155,
+        "control": 36,
+        "expression": 151
+      },
+      {
+        "path": "src/pages/starChart/StarChartListView.tsx",
+        "lines": 103,
+        "sha256": "d02fa276a8a4e72ed2cf557f5696d241f7dfd25c1231c93bb44630f3bd0aa71a",
+        "copy": 16,
+        "control": 6,
+        "expression": 24
+      },
+      {
+        "path": "src/pages/starChart/StarChartLiveRows.tsx",
+        "lines": 82,
+        "sha256": "66c98828ebb3d80d2a9add87150843d72527bc974cdc8a41433a4e3c4de2838a",
+        "copy": 11,
+        "control": 2,
+        "expression": 12
+      },
+      {
+        "path": "src/pages/starChart/StarChartMap.tsx",
+        "lines": 1960,
+        "sha256": "97a8bad8d6b3447b94da05a1dcfdf4fc783c77fb49d19cae702c34cbbcd7c26a",
+        "copy": 50,
+        "control": 14,
+        "expression": 60
+      },
+      {
+        "path": "src/pages/starChart/StarChartModal.tsx",
+        "lines": 164,
+        "sha256": "d1f1eae7ff5b584fd3a361f1b136dc0bf8bee30547d7fbce3978cb34cb288931",
+        "copy": 2,
+        "control": 3,
+        "expression": 4
+      },
+      {
+        "path": "src/pages/starChart/StarChartModesView.tsx",
+        "lines": 436,
+        "sha256": "bec600b31611e8dd78f7755d6e1f71144e1a9de4a507a68389d379a4a2e16154",
+        "copy": 46,
+        "control": 22,
+        "expression": 46
+      },
+      {
+        "path": "src/pages/starChart/StarChartProximaView.tsx",
+        "lines": 92,
+        "sha256": "f538537bfcb53bd74946712fba4fad6497edcb328967a0a5a263369efada1d8f",
+        "copy": 27,
+        "control": 7,
+        "expression": 14
+      },
+      {
+        "path": "src/pages/starChart/StarChartTauView.tsx",
+        "lines": 143,
+        "sha256": "fde813267d8058ab06bb7560d1896156b726d415217ab70da5ad792f84a19e58",
+        "copy": 40,
+        "control": 12,
+        "expression": 28
+      },
+      {
+        "path": "src/pages/starChart/dropMetaLookup.ts",
+        "lines": 173,
+        "sha256": "5474f2d587e82a2b90b8f4d751b792051a5e9448de35fb676722c276bb223c3f",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/starChart/starChartAccess.ts",
+        "lines": 45,
+        "sha256": "2ad22cbce4a9ae5dbc7d9f1778a8f52cfe44a477a42fb33324357a25b96ada06",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/starChart/starChartLocations.ts",
+        "lines": 49,
+        "sha256": "9f9934b572e21cb2582d5e84e95559f2bc4a3bcf2db7deba9d01757f6c9bf1d3",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/starChart/starChartMapData.ts",
+        "lines": 684,
+        "sha256": "1a12f5072d5d41fb6328f97a7f292218e05c7c9d2fa3407e982f4f6666d359d2",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/starChart/starChartModeDirectory.ts",
+        "lines": 252,
+        "sha256": "a5e0147b712fea3086fbf1abf772beb54ca1d43a41fd642cf033d14c2f259735",
+        "copy": 24,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/starChart/starChartRewardStatus.ts",
+        "lines": 300,
+        "sha256": "52fd4be5066471c5e254841b251100c1f9daaa9ec9f64833035351062696a90e",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/starChart/starChartUtils.ts",
+        "lines": 112,
+        "sha256": "adf309f09ab9203611fe5f3a80da97191ef8424605b83f203ccd004380b6b8ce",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/starChart/useStarChartProgress.ts",
+        "lines": 77,
+        "sha256": "765d2b4e5109e8295a07c804e29a6d42f25b707c67015b90fa7355d8e5b75fb1",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/tools/KomiSolver.tsx",
+        "lines": 573,
+        "sha256": "a8896e4ef5f4c942d743d196af6ecdb1b5a45b7cdf65ca8d5549b7dfa40143e3",
+        "copy": 138,
+        "control": 32,
+        "expression": 41
+      },
+      {
+        "path": "src/pages/tools/ModBuilder.tsx",
+        "lines": 7,
+        "sha256": "13c0f06d0d607a104b52be029fd80f4f129d67c73e6d89fe49d52c2de0a9dfd8",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/tools/PortauSolver.tsx",
+        "lines": 1405,
+        "sha256": "b33de9322e51378e2e8870e9faaaabf2daaa4b90f9cbabb3ce2136dec859cb08",
+        "copy": 160,
+        "control": 52,
+        "expression": 66
+      },
+      {
+        "path": "src/pages/tools/miniGames.css",
+        "lines": 571,
+        "sha256": "34ff5847b46f002375c711330c06bc53493d4aea5a1a337b02f3a444d2a59475",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/tools/modBuilderCalculationsHook.ts",
+        "lines": 1053,
+        "sha256": "1d81d1e8ac23ab52dd6b7a57ab400a9688db7c4ed6f75696c67a07f97eb3504f",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/tools/modBuilderComparePanel.tsx",
+        "lines": 583,
+        "sha256": "d8dd836514d4207ebf135cbd2e3adb353da8d17b782c480db7a81f23703c97c5",
+        "copy": 28,
+        "control": 6,
+        "expression": 16
+      },
+      {
+        "path": "src/pages/tools/modBuilderConditionalPanel.tsx",
+        "lines": 1058,
+        "sha256": "563841a919e1d257f3e6f8e47485b78761745a739acb84e5d7e1480427def030",
+        "copy": 262,
+        "control": 115,
+        "expression": 83
+      },
+      {
+        "path": "src/pages/tools/modBuilderEncounterSection.tsx",
+        "lines": 3178,
+        "sha256": "3f89bc6ae5ebf1e9bb05aac278800ab9333580abd0f95fe5707cb88260bd9a8f",
+        "copy": 163,
+        "control": 52,
+        "expression": 64
+      },
+      {
+        "path": "src/pages/tools/modBuilderExport.ts",
+        "lines": 667,
+        "sha256": "af35321213a49fae94766fa6c6a4962ca8c4c4a3a7750a47fa37c4d15f501619",
+        "copy": 18,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/tools/modBuilderHelpers.ts",
+        "lines": 551,
+        "sha256": "7104f5ca39afd4c53364c269ba1c7ec85e13879f787e43db3a4a040cf4f7dd32",
+        "copy": 31,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/tools/modBuilderMath.ts",
+        "lines": 1606,
+        "sha256": "86e8c75e62fcd19e7bf24d1c025ec43d89d533abbaefe9f7f8b99b00a28eac13",
+        "copy": 11,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/tools/modBuilderMissingModsGoal.ts",
+        "lines": 88,
+        "sha256": "3a91033d6e41847bafc26d935d341ff2d21aea8144706d8c3c942cbda1a57439",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/tools/modBuilderOptimizeAction.ts",
+        "lines": 1033,
+        "sha256": "84a14a4a19efe86d8ac8de235e6a8a261bcce660b78e180546e07358729c7cdf",
+        "copy": 21,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/tools/modBuilderPanels.tsx",
+        "lines": 1499,
+        "sha256": "c5a6b6ce366b13cb29a62f19d56b0380add61b77ba54b8f42d617bdf38cfa068",
+        "copy": 126,
+        "control": 56,
+        "expression": 180
+      },
+      {
+        "path": "src/pages/tools/modBuilderShare.ts",
+        "lines": 177,
+        "sha256": "c31593e8a3b21277ba83bf18c0d1e404d49c9e0893a7eaa29c203931ebdeb370",
+        "copy": 1,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/pages/tools/modBuilderSlotsSection.tsx",
+        "lines": 376,
+        "sha256": "8441939597a87a9f86bed43d15451e254a14056da5b3a425fcf980696b0c8ca2",
+        "copy": 27,
+        "control": 10,
+        "expression": 25
+      },
+      {
+        "path": "src/pages/tools/modBuilderStatsSection.tsx",
+        "lines": 1474,
+        "sha256": "3f5a1d97eaee72d79182242d8c77f86db6283ccf7a2cc6b4242488e0a2107c29",
+        "copy": 450,
+        "control": 31,
+        "expression": 223
+      },
+      {
+        "path": "src/pages/tools/modBuilderTargetPanel.tsx",
+        "lines": 605,
+        "sha256": "d2d1466a958fafa3dca2de8f95104e58dae97f63278cef49f315df969ec4bed1",
+        "copy": 142,
+        "control": 77,
+        "expression": 37
+      },
+      {
+        "path": "src/pages/tools/modBuilderWeaponConfigPanel.tsx",
+        "lines": 295,
+        "sha256": "3e42c22a4595fc43a8bf60c8ee60eb2be9ca424ec0c406772879213c86dead0d",
+        "copy": 43,
+        "control": 17,
+        "expression": 25
+      },
+      {
+        "path": "src/pages/worldState/NightwaveChallengeOptimizer.tsx",
+        "lines": 1400,
+        "sha256": "e1ccf8aeb167d6dd5a9cf37a0f4b830afc8db7154bf106fef704412c324deef9",
+        "copy": 52,
+        "control": 8,
+        "expression": 49
+      },
+      {
+        "path": "src/pages/worldState/WorldStateActivitiesPanel.tsx",
+        "lines": 10,
+        "sha256": "7434beabf5edd8db4d5d62ed3e84103ea0b670f0740b64ab2ada240443eaab99",
+        "copy": 1,
+        "control": 0,
+        "expression": 1
+      },
+      {
+        "path": "src/pages/worldState/WorldStateDescendiaSection.tsx",
+        "lines": 1661,
+        "sha256": "2dc58a949659f47c5745cc480b4a12693b8c67950997be6a5a06f99cc507aa97",
+        "copy": 172,
+        "control": 27,
+        "expression": 128
+      },
+      {
+        "path": "src/pages/worldState/WorldStateFissuresPanel.tsx",
+        "lines": 10,
+        "sha256": "250877bd18362f7f76cfbd282be96e4101b4c57d3cdba73d735c2186ba6ca9d1",
+        "copy": 1,
+        "control": 0,
+        "expression": 1
+      },
+      {
+        "path": "src/pages/worldState/WorldStatePulseRail.tsx",
+        "lines": 23,
+        "sha256": "2d3db6f2087b0293c911da94578e4bb03c287134a9dd93e4ae2e63ae38d7b57e",
+        "copy": 1,
+        "control": 0,
+        "expression": 1
+      },
+      {
+        "path": "src/pages/worldState/WorldStateTradersPanel.tsx",
+        "lines": 10,
+        "sha256": "11be6e55568c2a962872c702c521f3034b9b996ec5caa59a9329477ab39107ec",
+        "copy": 1,
+        "control": 0,
+        "expression": 1
+      }
+    ],
+    "src/styles.css": [
+      {
+        "path": "src/styles.css",
+        "lines": 473,
+        "sha256": "97cc3f699b4f5ace5f69aa5106c0b52c50b11575715ecd31d819616fd1c0153d",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      }
+    ],
+    "src/ui": [
+      {
+        "path": "src/ui/components/Badge.tsx",
+        "lines": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/ui/components/Card.tsx",
+        "lines": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/ui/components/Collapsible.tsx",
+        "lines": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/ui/components/DataTable.tsx",
+        "lines": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/ui/components/InfoHint.tsx",
+        "lines": 49,
+        "sha256": "b3facd1292d2f895d67b50941a1557d6cbfcc384a43f78d4f2cb707169b45afc",
+        "copy": 1,
+        "control": 2,
+        "expression": 2
+      },
+      {
+        "path": "src/ui/components/ProgressBar.tsx",
+        "lines": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/ui/components/Tabs.tsx",
+        "lines": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/ui/forms/FilePicker.tsx",
+        "lines": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/ui/forms/SearchBox.tsx",
+        "lines": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      },
+      {
+        "path": "src/ui/hooks/useAccessibleDialog.ts",
+        "lines": 420,
+        "sha256": "751924bba57c9201fd9e5b7b5379ba7aae977d8c75368b92bacda0d34d72954a",
+        "copy": 0,
+        "control": 0,
+        "expression": 0
+      }
+    ],
+    "vite.config.ts": [
+      {
+        "path": "vite.config.ts",
+        "lines": 526,
+        "sha256": "50e55287c01a851ba08c0dd36f268e9d25d5487417b888898efdf19f71b2f657",
+        "copy": 8,
+        "control": 0,
+        "expression": 0
+      }
+    ]
+  }
+}

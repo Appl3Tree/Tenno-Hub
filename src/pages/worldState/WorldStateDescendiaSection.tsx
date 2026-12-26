@@ -28,6 +28,7 @@ import {
     type NormalizedDescendiaRotation,
 } from "../../domain/worldState/descendiaData";
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
+import { useWorldStateNow } from "../../lib/useWorldStateData";
 import { descendiaCompletionKey, getDescendiaRotationToken } from "../../lib/worldStateCache";
 import { useTrackerStore } from "../../store/store";
 
@@ -254,6 +255,34 @@ function formatResetCountdown(expiryIso: string, nowMs: number): { label: string
     return { label: `${String(mins).padStart(2, "0")}m ${String(secs).padStart(2, "0")}s`, isExpired: false };
 }
 
+const DescendiaResetBadge = React.memo(function DescendiaResetBadge({ expiry, variant }: {
+    expiry: string;
+    variant: "pulse" | "preview" | "full";
+}) {
+    const now = useWorldStateNow();
+    const { label, isExpired } = formatResetCountdown(expiry, now);
+    if (variant === "pulse") {
+        return <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">{label}</span>;
+    }
+    if (variant === "preview") {
+        return (
+            <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 font-mono text-xs tabular-nums text-[color:var(--wf-text-muted)]">
+                {isExpired ? label : `Resets in ${label}`}
+            </span>
+        );
+    }
+    return (
+        <div className={[
+            "rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold tabular-nums",
+            isExpired
+                ? "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]"
+                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)]",
+        ].join(" ")}>
+            {isExpired ? label : `Weekly reset in ${label}`}
+        </div>
+    );
+});
+
 function formatFetchAge(fetchedAt: number | null, nowMs: number): { text: string; isStale: boolean } {
     if (fetchedAt === null || !Number.isFinite(fetchedAt)) {
         return { text: "Snapshot fetch time unavailable", isStale: false };
@@ -391,18 +420,15 @@ function authorityBadgeLabel(authority: (typeof DESCENDIA_EVIDENCE_SOURCES)[numb
 
 export function DescendiaPulseSummaryCard(props: {
     rotation: NormalizedDescendiaRotation;
-    now: number;
     onOpenFullDescendia: (floorIndex?: number) => void;
 }): React.JSX.Element {
-    const { rotation, now, onOpenFullDescendia } = props;
+    const { rotation, onOpenFullDescendia } = props;
     const { isSpoilerGated } = useDescendiaAccessState();
     const [spoilerRevealed, setSpoilerRevealed] = useState<boolean>(() => readSessionUiState().spoilerRevealed);
 
     const doneList = useTrackerStore((s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_ACTIVITY_KEYS);
     const doneSet = useMemo(() => new Set(doneList), [doneList]);
     const rotationToken = useMemo(() => getDescendiaRotationToken(rotation), [rotation]);
-
-    const countdown = formatResetCountdown(rotation.expiry, now);
 
     const countCheckpoints = (diff: DescendiaDifficulty): { count: number; full: boolean } => {
         const full = doneSet.has(descendiaCompletionKey(rotationToken, diff, "full"));
@@ -427,9 +453,7 @@ export function DescendiaPulseSummaryCard(props: {
                             Weekly {rotation.expectedFloorCount}-Infernum descent · Spoiler-protected
                         </div>
                     </div>
-                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                        {countdown.label}
-                    </span>
+                    <DescendiaResetBadge expiry={rotation.expiry} variant="pulse" />
                 </div>
                 <p className="mt-1.5 text-[11px] leading-relaxed text-[color:var(--wf-text-dim)]">
                     Complete The Old Peace quest to unlock Dark Refractory, or opt in via Mission Preview after The Teacher.
@@ -480,9 +504,7 @@ export function DescendiaPulseSummaryCard(props: {
                         </span>
                     </div>
                 </div>
-                <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                    {countdown.label}
-                </span>
+                <DescendiaResetBadge expiry={rotation.expiry} variant="pulse" />
             </div>
 
             {!rotation.isComplete21FloorSet ? (
@@ -713,7 +735,6 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
     const areAllExpanded =
         allObservedIndices.length > 0 && allObservedIndices.every((idx) => expandedSet.has(idx));
 
-    const countdown = formatResetCountdown(rotation.expiry, now);
     const fetchAge = formatFetchAge(fetchedAt, now);
 
     const handleToggleFloorExpanded = (floorIndex: number) => {
@@ -842,9 +863,7 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
                         </div>
 
                         <div className="flex flex-col items-start gap-2 sm:items-end">
-                            <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 font-mono text-xs tabular-nums text-[color:var(--wf-text-muted)]">
-                                Resets in {countdown.label}
-                            </span>
+                            <DescendiaResetBadge expiry={rotation.expiry} variant="preview" />
                             <span className="text-[11px] text-[color:var(--wf-text-dim)]">{fetchAge.text}</span>
                         </div>
                     </div>
@@ -920,16 +939,7 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
                     </div>
 
                     <div className="flex flex-col items-start gap-1.5 sm:items-end">
-                        <div
-                            className={[
-                                "rounded-xl border px-3 py-1.5 font-mono text-xs font-semibold tabular-nums",
-                                countdown.isExpired
-                                    ? "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]"
-                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)]",
-                            ].join(" ")}
-                        >
-                            {countdown.isExpired ? countdown.label : `Weekly reset in ${countdown.label}`}
-                        </div>
+                        <DescendiaResetBadge expiry={rotation.expiry} variant="full" />
                         <div className="flex flex-wrap items-center gap-2 text-[11px]">
                             <span
                                 className={

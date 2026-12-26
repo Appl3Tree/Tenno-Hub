@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { WorldStateData } from "../../lib/worldStateCache";
+import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
 import {
     BUCKET_LABEL,
     NETRACELLS_TASK_ID,
@@ -121,7 +122,7 @@ function TimelineSpan({
             tabIndex={0}
             onClick={() => onToggle(event.task)}
             onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
+                if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
                     e.preventDefault();
                     onToggle(event.task);
                 }
@@ -143,6 +144,7 @@ function TimelineSpan({
                     type="button"
                     onClick={(e) => {
                         e.stopPropagation();
+                        e.currentTarget.focus({ preventScroll: true });
                         onOpenDetails(event.id);
                     }}
                     className="absolute top-1.5 flex shrink-0 items-center justify-center rounded-[14px] border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-sm transition-all hover:border-[color:var(--wf-border-accent)] hover:bg-[color:var(--wf-hover)] hover:text-white"
@@ -305,12 +307,8 @@ function ScheduleCanvas({
                     {rows.map((task) => (
                         <div
                             key={task.id}
-                            onClick={() => {
-                                const firstEvent = clippedEvents.find((event) => event.task.id === task.id);
-                                if (firstEvent) onOpenDetails(firstEvent.id);
-                            }}
                             className={[
-                                "flex h-[58px] w-full cursor-pointer items-center gap-3 border-b border-[color:var(--wf-border-subtle)] px-5 text-left last:border-b-0 hover:bg-[color:var(--wf-hover)]",
+                                "flex h-[58px] w-full items-center gap-3 border-b border-[color:var(--wf-border-subtle)] px-5 last:border-b-0 hover:bg-[color:var(--wf-hover)]",
                                 taskStateById[task.id] === "pending" ? "" : "opacity-45",
                             ].join(" ")}
                             style={{ height: rowHeight }}
@@ -334,10 +332,20 @@ function ScheduleCanvas({
                                 {taskStateById[task.id] === "completed" && <CheckIcon />}
                                 {taskStateById[task.id] === "auto_blocked" && <span className="text-xs">/</span>}
                             </button>
-                            <div className="min-w-0">
-                                <div className="truncate text-sm font-medium text-[color:var(--wf-text-strong)]">{task.label}</div>
-                                <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">{BUCKET_LABEL[task.bucket]}</div>
-                            </div>
+                            <button
+                                type="button"
+                                className="min-w-0 flex-1 py-1 text-left"
+                                aria-label={`View details for ${task.label}`}
+                                onClick={(e) => {
+                                    const firstEvent = clippedEvents.find((event) => event.task.id === task.id);
+                                    if (!firstEvent) return;
+                                    e.currentTarget.focus({ preventScroll: true });
+                                    onOpenDetails(firstEvent.id);
+                                }}
+                            >
+                                <span className="block truncate text-sm font-medium text-[color:var(--wf-text-strong)]">{task.label}</span>
+                                <span className="mt-1 block text-[11px] text-[color:var(--wf-text-dim)]">{BUCKET_LABEL[task.bucket]}</span>
+                            </button>
                         </div>
                     ))}
                 </div>
@@ -571,6 +579,11 @@ export function CalendarDetailModal({
     taskState: TaskRenderState | null;
     onToggleTask: (task: TaskDef) => void;
 }) {
+    const titleId = useId();
+    const dialogRef = useRef<HTMLDivElement | null>(null);
+    const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+    useAccessibleDialog({ isOpen: Boolean(open && event), onClose, dialogRef, initialFocusRef: closeBtnRef });
+
     if (!open || !event) return null;
 
     const deadlineLine = getTaskDeadlineLine(event.task, worldState, timeMode, now);
@@ -581,28 +594,33 @@ export function CalendarDetailModal({
             : `Ends in ${fmtMs(event.endAt.getTime() - now.getTime())}`;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
-            <div className="absolute inset-0 bg-[color:var(--wf-surface-1)] backdrop-blur-sm" />
+        <div className="wf-dialog-frame fixed inset-0 z-50 flex items-center justify-center">
+            <div className="wf-modal-backdrop absolute inset-0 backdrop-blur-sm" aria-hidden="true" onClick={onClose} />
             <div
-                className="relative z-10 w-full max-w-3xl overflow-hidden rounded-[32px] border border-[color:var(--wf-border-strong)] bg-[linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.96))] shadow-[0_40px_120px_rgba(2,6,23,0.7)]"
-                onClick={(e) => e.stopPropagation()}
+                ref={dialogRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby={titleId}
+                tabIndex={-1}
+                className="wf-dialog relative z-10 max-h-full w-full max-w-3xl overflow-y-auto rounded-[32px] border bg-[color:var(--wf-surface-dialog)]"
             >
-                <div className="flex items-start justify-between gap-4 border-b border-[color:var(--wf-border-subtle)] px-6 py-5">
-                    <div>
+                <div className="flex flex-col items-start justify-between gap-4 border-b border-[color:var(--wf-border-subtle)] px-6 py-5 sm:flex-row">
+                    <div className="min-w-0">
                         <div className="text-[11px] uppercase tracking-[0.24em] text-[color:var(--wf-text-dim)]">{event.bucketLabel}</div>
-                        <div className="mt-2 text-3xl font-semibold text-[color:var(--wf-text-strong)]">{event.task.label}</div>
+                        <h2 id={titleId} className="mt-2 text-2xl font-semibold text-[color:var(--wf-text-strong)] sm:text-3xl">{event.task.label}</h2>
                         <div className="mt-2 max-w-2xl text-sm leading-relaxed text-[color:var(--wf-text-muted)]">{event.task.description}</div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-2">
                         <button
+                            type="button"
                             onClick={() => onToggleTask(event.task)}
                             disabled={event.task.id === NETRACELLS_TASK_ID}
                             className={[
                                 "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                                 taskState === "pending"
-                                    ? "border-emerald-700/60 text-emerald-300 hover:bg-emerald-950/20"
+                                    ? "border-[color:var(--wf-success)]/60 text-[color:var(--wf-success)] hover:bg-[color:var(--wf-success-soft)]"
                                     : taskState === "auto_blocked"
-                                        ? "border-amber-700/60 text-amber-300"
+                                        ? "border-[color:var(--wf-warning)]/60 text-[color:var(--wf-warning)]"
                                         : "border-[color:var(--wf-border-strong)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]",
                                 event.task.id === NETRACELLS_TASK_ID ? "opacity-40 cursor-not-allowed" : "",
                             ].join(" ")}
@@ -610,11 +628,13 @@ export function CalendarDetailModal({
                             {taskState === "pending" ? "Mark Complete" : taskState === "completed" ? "Mark Incomplete" : "Unavailable"}
                         </button>
                         <button
+                            ref={closeBtnRef}
+                            type="button"
                             onClick={onClose}
                             className="flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--wf-border-strong)] text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-accent)] hover:text-[color:var(--wf-text-strong)]"
                             aria-label="Close details"
                         >
-                            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none">
+                            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                                 <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                             </svg>
                         </button>
@@ -635,7 +655,7 @@ export function CalendarDetailModal({
                     </div>
                     <div className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4">
                         <div className="text-[11px] uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Availability</div>
-                        <div className="mt-4 font-mono text-base text-amber-300">{fmtAbs(event.startAt, timeMode)}</div>
+                        <div className="mt-4 font-mono text-base text-[color:var(--wf-warning)]">{fmtAbs(event.startAt, timeMode)}</div>
                         <div className="font-mono text-base text-[color:var(--wf-text)]">{fmtAbs(event.endAt, timeMode)}</div>
                         <div className="mt-4 text-sm text-[color:var(--wf-text-muted)]">{liveLabel}</div>
                         <div className="mt-1 text-sm text-[color:var(--wf-text-dim)]">{deadlineLine ?? "Scheduled reset window"}</div>

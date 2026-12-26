@@ -12,14 +12,8 @@ import {
     shouldRunExtensionAutoSync,
     startExtensionAutoSyncScheduler,
     subscribeProfileExtensionInstalled,
-    type ExtensionAutoSyncOutcome,
 } from "../profileExtension";
-import {
-    buildOfficialProfileEndpoint,
-    detectAccountIdForMessage,
-    fetchOfficialProfileForMessage,
-    isAllowedSenderUrl,
-} from "../../../extensions/profile-sync/background.js";
+import { invalidateProfileSession, setStorageScope } from "../../store/scopedStorageCore";
 
 class MemoryStorage implements Storage {
     private map = new Map<string, string>();
@@ -80,93 +74,10 @@ function createFakeWindow(origin = "https://appl3tree.github.io") {
 }
 
 afterEach(() => {
+    setStorageScope(null);
     _resetProfileExtensionDetectionForTests();
     vi.unstubAllGlobals();
     vi.useRealTimers();
-});
-
-describe("Tenno Hub Official Profile Sync extension background handler", () => {
-    it("allows only Tenno Hub GitHub Pages and loopback sender URLs", () => {
-        expect(isAllowedSenderUrl("https://appl3tree.github.io/Tenno-Hub/")).toBe(true);
-        expect(isAllowedSenderUrl("https://appl3tree.github.io/Tenno-Hub/#/imports")).toBe(true);
-        expect(isAllowedSenderUrl("http://localhost:5173/")).toBe(true);
-        expect(isAllowedSenderUrl("http://127.0.0.1:80/Tenno-Hub/")).toBe(true);
-
-        expect(isAllowedSenderUrl("https://appl3tree.github.io/other-repo/")).toBe(false);
-        expect(isAllowedSenderUrl("https://evil.example.com/Tenno-Hub/")).toBe(false);
-        expect(isAllowedSenderUrl("https://api.warframe.com/")).toBe(false);
-        expect(isAllowedSenderUrl("")).toBe(false);
-    });
-
-    it("builds strictly validated official profile endpoints for all platforms", () => {
-        expect(buildOfficialProfileEndpoint("PC", "51c925bd1a4d80502e000046"))
-            .toBe("https://api.warframe.com/cdn/getProfileViewingData.php?playerId=51c925bd1a4d80502e000046");
-        expect(buildOfficialProfileEndpoint("PlayStation", "51c925bd1a4d80502e000046"))
-            .toBe("https://api-ps4.warframe.com/cdn/getProfileViewingData.php?playerId=51c925bd1a4d80502e000046");
-        expect(buildOfficialProfileEndpoint("Android", "51c925bd1a4d80502e000046"))
-            .toBe("https://api-and.warframe.com/cdn/getProfileViewingData.php?playerId=51c925bd1a4d80502e000046");
-        expect(buildOfficialProfileEndpoint("pc", "../evil")).toBeNull();
-        expect(buildOfficialProfileEndpoint("unknown", "51c925bd1a4d80502e000046")).toBeNull();
-    });
-
-    it("fetches official profile with credentials omitted and rejects unauthorized senders", async () => {
-        const fetchFn = vi.fn(async () => new Response(JSON.stringify({ Results: [{ DisplayName: "Tenno", PlayerLevel: 30 }] }), { status: 200 }));
-
-        const denied = await fetchOfficialProfileForMessage(
-            { type: "tenno-hub:fetch-official-profile", platform: "pc", playerId: "51c925bd1a4d80502e000046" },
-            "https://evil.example.com/",
-            fetchFn as typeof fetch,
-        );
-        expect(denied).toMatchObject({ ok: false });
-        expect(fetchFn).not.toHaveBeenCalled();
-
-        const allowed = await fetchOfficialProfileForMessage(
-            { type: "tenno-hub:fetch-official-profile", platform: "xb", playerId: "51c925bd1a4d80502e000046" },
-            "https://appl3tree.github.io/Tenno-Hub/",
-            fetchFn as typeof fetch,
-        );
-        expect(allowed).toMatchObject({ ok: true, status: 200 });
-        expect(fetchFn).toHaveBeenCalledWith(
-            "https://api-xb1.warframe.com/cdn/getProfileViewingData.php?playerId=51c925bd1a4d80502e000046",
-            expect.objectContaining({ method: "GET", cache: "no-store", credentials: "omit" }),
-        );
-    });
-
-    it("detects Account ID via warframe.com/api/user-data first, then falls back to gid cookie", async () => {
-        const userDataFetch = vi.fn(async () => new Response(JSON.stringify({ user_id: "51c925bd1a4d80502e000046" }), { status: 200 }));
-        const readGid = vi.fn(async () => "should-not-be-called");
-        const fromUserData = await detectAccountIdForMessage(
-            { type: "tenno-hub:detect-account-id" },
-            "https://appl3tree.github.io/Tenno-Hub/",
-            { fetchFn: userDataFetch as typeof fetch, readGidFn: readGid },
-        );
-        expect(fromUserData).toEqual({
-            ok: true,
-            playerId: "51c925bd1a4d80502e000046",
-            source: "warframe-user-data",
-        });
-        expect(readGid).not.toHaveBeenCalled();
-
-        const notFoundFetch = vi.fn(async () => new Response("", { status: 404 }));
-        const cookieGid = vi.fn(async () => "51c925bd1a4d80502e000046");
-        const fromCookie = await detectAccountIdForMessage(
-            { type: "tenno-hub:detect-account-id" },
-            "https://appl3tree.github.io/Tenno-Hub/",
-            { fetchFn: notFoundFetch as typeof fetch, readGidFn: cookieGid },
-        );
-        expect(fromCookie).toEqual({
-            ok: true,
-            playerId: "51c925bd1a4d80502e000046",
-            source: "warframe-gid-cookie",
-        });
-
-        const denied = await detectAccountIdForMessage(
-            { type: "tenno-hub:detect-account-id" },
-            "https://evil.example.com/",
-            { fetchFn: notFoundFetch as typeof fetch, readGidFn: cookieGid },
-        );
-        expect(denied).toMatchObject({ ok: false });
-    });
 });
 
 describe("profileExtension browser bridge", () => {
@@ -208,6 +119,7 @@ describe("profileExtension browser bridge", () => {
                     requestId: "req-1",
                     platform: "pc",
                     playerId: "51c925bd1a4d80502e000046",
+                    trigger: "manual",
                 },
                 targetOrigin: "https://appl3tree.github.io",
             },
@@ -251,7 +163,7 @@ describe("profileExtension browser bridge", () => {
 
         const detectPromise = detectAccountIdViaExtension({ requestId: "det-1", timeoutMs: 1000 });
         expect(posted).toEqual([
-            { data: { type: "tenno-hub:profile-extension-detect-id", requestId: "det-1" }, targetOrigin: "https://appl3tree.github.io" },
+            { data: { type: "tenno-hub:profile-extension-detect-id", requestId: "det-1", trigger: "manual" }, targetOrigin: "https://appl3tree.github.io" },
         ]);
         fakeWindow.dispatchMessage({
             type: "tenno-hub:profile-extension-detect-id-result",
@@ -267,7 +179,10 @@ describe("profileExtension browser bridge", () => {
         });
 
         const t0 = Date.parse("2026-12-24T20:00:00.000Z");
-        expect(getExtensionAutoSyncEnabled()).toBe(true);
+        storage.setItem("wft_ext_autosync_enabled_v1", "1");
+        expect(getExtensionAutoSyncEnabled()).toBe(false);
+        expect(shouldRunExtensionAutoSync(t0)).toBe(false);
+        setExtensionAutoSyncEnabled(true);
         expect(shouldRunExtensionAutoSync(t0)).toBe(true);
 
         recordExtensionAutoSyncAttempt(t0);
@@ -279,68 +194,47 @@ describe("profileExtension browser bridge", () => {
         expect(shouldRunExtensionAutoSync(t0 + EXT_AUTOSYNC_COOLDOWN_MS * 2)).toBe(false);
     });
 
-    it("completes zero-Account-ID detect -> setAccountId -> import even when effect re-runs mid-flight, and only locks DE cooldown on DE fetch", async () => {
-        const storage = new MemoryStorage();
-        vi.stubGlobal("localStorage", storage);
-
-        const t0 = Date.parse("2026-12-24T20:00:00.000Z");
-
-        // 1. Failed Account ID detection must NOT lock the 15-minute DE cooldown
-        const fetchOnMiss = vi.fn();
-        const importOnMiss = vi.fn();
-        const miss = await runExtensionAutoSync({
-            accountId: "",
-            platform: "pc",
-            setAccountId: () => true,
-            detectAccountId: async () => ({ ok: false, error: "not signed in" }),
-            fetchOfficialProfile: fetchOnMiss,
-            importProfile: importOnMiss,
-            nowMs: t0,
-        });
-        expect(miss).toEqual({ status: "skipped" });
-        expect(fetchOnMiss).not.toHaveBeenCalled();
-        expect(shouldRunExtensionAutoSync(t0 + 1000)).toBe(true);
-
-        // 2. Successful detect -> setAccountId triggering an overlapping re-run still imports cleanly
-        _resetProfileExtensionDetectionForTests();
-        const importedPayloads: string[] = [];
-        const syncedTimestamps: string[] = [];
-        let overlappingOutcome: ExtensionAutoSyncOutcome | null = null;
-
-        const first = await runExtensionAutoSync({
-            accountId: "",
-            platform: "pc",
-            detectAccountId: async () => ({ ok: true, playerId: "51c925bd1a4d80502e000046", source: "warframe-gid-cookie" }),
-            setAccountId: (id) => {
-                // Simulate React re-running useEffect when accountId changes mid-flight
-                void runExtensionAutoSync({
-                    accountId: id,
-                    platform: "pc",
-                    setAccountId: () => true,
-                    fetchOfficialProfile: async () => ({ raw: "should-not-run" }),
-                    importProfile: async () => ({ ok: true }),
-                    nowMs: t0 + 100,
-                }).then((res) => { overlappingOutcome = res; });
-                return true;
-            },
-            fetchOfficialProfile: async (_platform, id) => ({ raw: `{"Results":[{"DisplayName":"${id}","PlayerLevel":25}]}` }),
-            importProfile: async (raw) => {
-                importedPayloads.push(raw);
-                return { ok: true };
-            },
-            nowMs: t0 + 1000,
-            onSynced: (ts) => syncedTimestamps.push(ts),
-        });
-
-        expect(first.status).toBe("synced");
-        expect(importedPayloads).toHaveLength(1);
-        expect(importedPayloads[0]).toContain("51c925bd1a4d80502e000046");
-        expect(syncedTimestamps).toHaveLength(1);
-        expect(overlappingOutcome).toEqual({ status: "skipped" });
-        expect(shouldRunExtensionAutoSync(t0 + 1000 + EXT_AUTOSYNC_COOLDOWN_MS - 1)).toBe(false);
+    it("never looks up a new account in the background, even after local opt-in", async () => {
+        vi.stubGlobal("localStorage", new MemoryStorage());
+        setExtensionAutoSyncEnabled(true);
+        const fetchOfficialProfile = vi.fn();
+        const importProfile = vi.fn();
+        const result = await runExtensionAutoSync({ accountId: "", platform: "pc", fetchOfficialProfile, importProfile });
+        expect(result.status).toBe("skipped");
+        expect(fetchOfficialProfile).not.toHaveBeenCalled();
+        expect(importProfile).not.toHaveBeenCalled();
     });
 
-    it("reserves the shared 15-minute DE cooldown before fetching, keeps Last imported success-only, and re-runs every 15 minutes while open", async () => {
+    it.each(["profile switch", "identity change", "opt-out and back in"])("does not import a deferred fetch after %s", async (change) => {
+        const storage = new MemoryStorage();
+        vi.stubGlobal("localStorage", storage);
+        setStorageScope("synthetic-a");
+        setExtensionAutoSyncEnabled(true);
+        const fetched = Promise.withResolvers<{ raw: string }>();
+        const importProfile = vi.fn();
+        const pending = runExtensionAutoSync({
+            accountId: "0123456789abcdef01234567",
+            platform: "pc",
+            fetchOfficialProfile: () => fetched.promise,
+            importProfile,
+        });
+        if (change === "profile switch") {
+            setStorageScope("synthetic-b");
+            expect(getExtensionAutoSyncEnabled()).toBe(false);
+            setExtensionAutoSyncEnabled(true);
+        } else if (change === "identity change") {
+            invalidateProfileSession();
+        } else {
+            setExtensionAutoSyncEnabled(false);
+            setExtensionAutoSyncEnabled(true);
+        }
+        fetched.resolve({ raw: '{"Results":[{"DisplayName":"Synthetic Tenno","PlayerLevel":1}]}' });
+        expect(await pending).toEqual({ status: "skipped" });
+        expect(importProfile).not.toHaveBeenCalled();
+        expect(storage.getItem("wft_last_profile_import")).toBeNull();
+    });
+
+    it("reserves the local scheduling window before fetching and only records successful imports", async () => {
         vi.useFakeTimers();
         const t0 = Date.parse("2026-12-24T20:00:00.000Z");
         vi.setSystemTime(t0);
@@ -349,6 +243,7 @@ describe("profileExtension browser bridge", () => {
         const { fakeWindow } = createFakeWindow();
         vi.stubGlobal("window", fakeWindow);
         vi.stubGlobal("localStorage", storage);
+        setExtensionAutoSyncEnabled(true);
         vi.stubGlobal("document", {
             visibilityState: "visible",
             addEventListener: vi.fn(),
@@ -373,7 +268,6 @@ describe("profileExtension browser bridge", () => {
         const stop = startExtensionAutoSyncScheduler(() => ({
             accountId: "51c925bd1a4d80502e000046",
             platform: "pc",
-            setAccountId: () => true,
             fetchOfficialProfile,
             importProfile,
             onSynced: (ts) => synced.push(ts),

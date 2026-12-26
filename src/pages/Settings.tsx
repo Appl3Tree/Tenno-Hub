@@ -1,6 +1,8 @@
 // src/pages/Settings.tsx
-import { lazy, Suspense, useId, useRef, useState, type RefObject } from "react";
+import { lazy, Suspense, useId, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { useTrackerStore } from "../store/store";
+import { clearAllTennoHubDeviceStorage, scopedBackupKey } from "../store/scopedStorageCore";
+import { cloudSync } from "../cloud/cloudSync";
 import { WorkspacePanel, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
 import {
     getCompactRows,
@@ -234,7 +236,7 @@ function TroubleshootingTab(props: { initialView?: "support" | "diagnostics" }) 
 }
 
 function ResetConfirmModal(props: {
-    mode: "defaults" | "all" | null;
+    mode: "defaults" | "all" | "device" | null;
     returnFocusRef?: RefObject<HTMLElement | null>;
     onDownloadBackup: () => void;
     onCancel: () => void;
@@ -258,6 +260,7 @@ function ResetConfirmModal(props: {
     if (!mode) return null;
 
     const isAll = mode === "all";
+    const isDevice = mode === "device";
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -272,17 +275,25 @@ function ResetConfirmModal(props: {
                 className="wf-dialog relative w-full max-w-lg rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] p-5 shadow-[var(--wf-shadow-overlay)] focus:outline-none"
             >
                 <h2 id={titleId} className="text-base font-semibold text-[color:var(--wf-text-strong)]">
-                    {isAll ? "Reset All Local Data?" : "Reset Progress to Defaults?"}
+                    {isDevice
+                        ? "Clear All Tenno-Hub Data on This Device?"
+                        : isAll
+                            ? "Reset Active Profile Data?"
+                            : "Reset Progress to Defaults?"}
                 </h2>
                 <div id={descId} className="mt-2 space-y-2 text-sm leading-relaxed text-[color:var(--wf-text-muted)]">
                     <p>
-                        {isAll
-                            ? "This deletes your saved progress and resets planner preferences in this browser back to factory defaults. This action cannot be undone without a backup."
-                            : "This replaces your tracked inventory, goals, mastery, and syndicate progress in this browser with starter defaults while keeping your theme, timezone, and display preferences. An automatic pre-reset snapshot is saved locally before resetting."}
+                        {isDevice
+                            ? "This removes Tenno-Hub’s saved profiles, local recovery backups, and preferences from this browser. It cannot be undone without a downloaded backup."
+                            : isAll
+                                ? "This deletes your active profile's saved progress, local pre-reset/pre-migration recovery backups, and planner preferences back to factory defaults. This action cannot be undone without a backup."
+                                : "This replaces your tracked inventory, goals, mastery, and syndicate progress in this browser with starter defaults while keeping your theme, timezone, and display preferences. An automatic pre-reset snapshot is saved locally for this profile before resetting."}
                     </p>
                     <p className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text)]">
                         <strong className="font-semibold text-[color:var(--wf-text-strong)]">Local vs. Cloud Sync:</strong>{" "}
-                        If you are signed out, only this browser is affected. If you are signed in to Cloud Sync, the reset state will also sync to and overwrite your cloud profile.
+                        {isDevice
+                            ? "Cloud and Google Drive backups are not deleted. This action is available only while signed out."
+                            : "If you are signed out, only this browser is affected. If you are signed in to Cloud Sync, the reset state will also sync to and overwrite your cloud profile."}
                     </p>
                 </div>
                 {backupDownloaded ? (
@@ -315,12 +326,12 @@ function ResetConfirmModal(props: {
                             onClick={props.onConfirm}
                             className={[
                                 "min-h-11 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
-                                isAll
+                                isAll || isDevice
                                     ? "border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)] hover:brightness-110"
                                     : "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]",
                             ].join(" ")}
                         >
-                            {isAll ? "Reset All Local Data" : "Reset to Defaults"}
+                            {isDevice ? "Clear All Device Data" : isAll ? "Reset Active Profile" : "Reset to Defaults"}
                         </button>
                     </div>
                 </div>
@@ -331,6 +342,8 @@ function ResetConfirmModal(props: {
 
 export default function Settings(props: { initialTab?: "preferences" | "troubleshooting" } = {}) {
     const resetToDefaults  = useTrackerStore((s) => s.resetToDefaults);
+    const { phase: cloudPhase } = useSyncExternalStore(cloudSync.subscribe, cloudSync.getSnapshot);
+    const canClearDevice = cloudPhase === "guest" || cloudPhase === "disabled";
     const resetAllLocalData = useTrackerStore((s) => s.resetAllLocalData);
     const exportProgressPackJson = useTrackerStore((s) => s.exportProgressPackJson);
     const toggleWorldStateCategoryHidden = useTrackerStore((s) => s.toggleWorldStateCategoryHidden);
@@ -343,10 +356,11 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
     const [compact, setCompact]     = useState(getCompactRows);
     const [timezone, setTimezone]   = useState(getStoredTimezone);
     const [tab, setTab] = useState<"preferences" | "troubleshooting">(props.initialTab ?? "preferences");
-    const [confirmResetMode, setConfirmResetMode] = useState<"defaults" | "all" | null>(null);
+    const [confirmResetMode, setConfirmResetMode] = useState<"defaults" | "all" | "device" | null>(null);
     const [statusMessage, setStatusMessage] = useState<string | null>(null);
     const resetDefaultsButtonRef = useRef<HTMLButtonElement | null>(null);
     const resetAllButtonRef = useRef<HTMLButtonElement | null>(null);
+    const resetDeviceButtonRef = useRef<HTMLButtonElement | null>(null);
     const lastResetTriggerRef = useRef<HTMLElement | null>(null);
 
     function handleTheme(t: AppTheme) {
@@ -581,7 +595,7 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                 <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
                     Reset actions overwrite your active progress in this browser and, when signed in to Cloud Sync, also overwrite your synced cloud profile. Download a backup JSON before resetting if you want a recovery copy.
                 </p>
-                <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
+                <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
                     <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
                         <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Reset to Defaults</div>
                         <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Replaces tracked inventory, goals, mastery, and syndicate progress with starter defaults while keeping theme, timezone, and display preferences. If signed in, this also syncs to Cloud Sync.</div>
@@ -600,8 +614,8 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                         </div>
                     </div>
                     <div className="rounded-xl border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-surface-1)] p-3">
-                        <div className="text-sm font-semibold text-[color:var(--wf-danger)]">Reset All Local Data</div>
-                        <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Clears saved browser progress and resets planner preferences back to factory defaults. If signed in, this also overwrites your Cloud Sync profile.</div>
+                        <div className="text-sm font-semibold text-[color:var(--wf-danger)]">Reset Active Profile</div>
+                        <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Clears your active profile's saved progress, scoped recovery backups, and planner preferences. If signed in, this also overwrites your Cloud Sync profile.</div>
                         <div className="mt-3">
                             <button
                                 ref={resetAllButtonRef}
@@ -612,7 +626,25 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                                     setConfirmResetMode("all");
                                 }}
                             >
-                                Reset All Local Data
+                                Reset Active Profile
+                            </button>
+                        </div>
+                    </div>
+                    <div className="rounded-xl border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-surface-1)] p-3">
+                        <div className="text-sm font-semibold text-[color:var(--wf-danger)]">Clear All Data on This Device</div>
+                        <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Removes saved Tenno-Hub profiles, local recovery backups, and app preferences from this browser. {canClearDevice ? "Cloud backups are kept." : "Sign out of Cloud Sync first."}</div>
+                        <div className="mt-3">
+                            <button
+                                ref={resetDeviceButtonRef}
+                                type="button"
+                                disabled={!canClearDevice}
+                                className="min-h-11 rounded-lg border border-[color:var(--wf-danger)]/60 bg-[color:var(--wf-danger-soft)] px-4 py-2 text-sm font-semibold text-[color:var(--wf-danger)] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                onClick={() => {
+                                    lastResetTriggerRef.current = resetDeviceButtonRef.current;
+                                    setConfirmResetMode("device");
+                                }}
+                            >
+                                Clear All Device Data
                             </button>
                         </div>
                     </div>
@@ -631,13 +663,24 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                 onConfirm={() => {
                     const mode = confirmResetMode;
                     setConfirmResetMode(null);
-                    if (mode === "all") {
+                    if (mode === "device") {
+                        const phase = cloudSync.getSnapshot().phase;
+                        if (phase !== "guest" && phase !== "disabled") {
+                            setStatusMessage("Sign out of Cloud Sync before clearing this browser.");
+                            return;
+                        }
+                        if (clearAllTennoHubDeviceStorage()) {
+                            window.location.reload();
+                        } else {
+                            setStatusMessage("Browser storage could not be cleared. Use your browser’s site settings.");
+                        }
+                    } else if (mode === "all") {
                         resetAllLocalData();
-                        setStatusMessage("All local data has been reset.");
+                        setStatusMessage("Active profile progress and local recovery backups have been reset.");
                     } else if (mode === "defaults") {
                         try {
                             localStorage.setItem(
-                                "wfpt_pre_reset_backup_v2",
+                                scopedBackupKey("wfpt_pre_reset_backup_v2"),
                                 JSON.stringify({
                                     backedUpAtIso: new Date().toISOString(),
                                     progressPackJson: exportProgressPackJson(),

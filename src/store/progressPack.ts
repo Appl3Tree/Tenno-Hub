@@ -12,6 +12,7 @@ import { migrateStarChartNodeCompletionAliases, normalizeWorldStateProgress } fr
 import { assertAccountMerge, getAccountIdentity } from "./accountIdentity";
 import { reconcileSyndicateRows } from "../domain/account/standingReconciliation";
 import { reconcilePackedRanks } from "./inventoryQuantities";
+import { projectWeeklyInitiativeRecord } from "../domain/account/weeklyInitiativeSnapshot";
 
 export function makeDefaultState(): UserStateV2 {
     const iso = nowIso();
@@ -116,7 +117,10 @@ const AlecaFrameProgressSchema = z.object({
     weeklyGuildVaultBonusInfo: z.array(z.record(z.string(), z.unknown())).max(100),
 }).refine((snapshot) => (JSON.stringify(snapshot.weeklyGuildVaultBonusInfo) ?? "[]").length <= 500_000, {
     message: "AlecaFrame Weekly Initiative data exceeds the supported size limit.",
-});
+}).transform(snapshot => ({
+    ...snapshot,
+    weeklyGuildVaultBonusInfo: snapshot.weeklyGuildVaultBonusInfo.map(projectWeeklyInitiativeRecord).filter(entry => entry !== undefined),
+}));
 
 const integerMap = z.record(z.string(), z.number().int());
 const numericMap = z.record(z.string(), z.number());

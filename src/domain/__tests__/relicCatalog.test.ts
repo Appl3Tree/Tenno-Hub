@@ -29,4 +29,12 @@ describe("exact relic reward identities", () => {
         expect(daikyuString?.rarity).toBe("Common");
         expect(alternoxBlueprint?.rarity).toBe("Rare");
     });
+
+    it("retains Hotfix 45.0.5 Catulast relics (Lith N27, Lith O8, Neo D11) in the relic catalog", () => {
+        for (const key of ["lith n27", "lith o8", "neo d11"]) {
+            const relic = getRelicByKey(key);
+            expect(relic, `missing ${key}`).toBeTruthy();
+            expect(relic!.rewards.length).toBeGreaterThanOrEqual(6);
+        }
+    });
 });

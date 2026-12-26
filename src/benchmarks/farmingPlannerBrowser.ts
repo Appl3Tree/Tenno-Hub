@@ -1,5 +1,7 @@
-import { acquisitionBucketForId, acquisitionBucketPath } from "../domain/items/acquisitionRouteBuckets";
-import { NAV_ROUTES, WORK_MODE_META, type WorkModeKey } from "../app/routes";
+import { resolveAcquisitionAssetUrl } from "../domain/items/acquisitionAssetManifest";
+import { acquisitionBucketForId } from "../domain/items/acquisitionRouteBuckets";
+import { TOP_NAV_GROUPS } from "../app/layout/TopNavMenus";
+import { NAV_ROUTES } from "../app/routes";
 import type { PageKey } from "../domain/models/userState";
 import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
 import fixture from "./farmingProfileFixture.json";
@@ -11,21 +13,21 @@ const heap = () => (performance as Performance & Memory).memory?.usedJSHeapSize 
 const ms = (n: number) => Math.round(n * 100) / 100;
 const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
-async function readGzip(path: string, cache: RequestCache) {
+async function readGzip(url: string, cache: RequestCache) {
     const start = performance.now();
-    const url = import.meta.env.BASE_URL + path.replace(/^public\//, "");
     const response = await fetch(url, { cache }).catch((error: unknown) => {
         throw new Error("Could not fetch " + url + ": " + String(error));
     });
-    if (!response.ok) throw new Error(`Failed to fetch ${path}: ${response.status}`);
+    if (!response.ok) throw new Error(`Failed to fetch ${url}: ${response.status}`);
     const bytes = await response.arrayBuffer();
     const fetched = performance.now();
     // Fetch decodes HTTP Content-Encoding automatically; opaque gzip
     // responses from other static hosts still need explicit decompression.
-    const encoded = response.headers.get("content-encoding")?.trim().toLowerCase();
-    const decoded = encoded && encoded !== "identity"
-        ? new TextDecoder().decode(bytes)
-        : await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+    const raw = new Uint8Array(bytes);
+    const isGzip = raw[0] === 0x1f && raw[1] === 0x8b;
+    const decoded = isGzip
+        ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+        : new TextDecoder().decode(bytes);
     const inflated = performance.now();
     const value: unknown = JSON.parse(decoded);
     return { value, bytes: bytes.byteLength, decodedChars: decoded.length, fetchMs: ms(fetched - start), inflateMs: ms(inflated - fetched), parseMs: ms(performance.now() - inflated) };
@@ -64,12 +66,17 @@ async function run() {
         const buckets = [...new Set([...wanted].map(acquisitionBucketForId))].sort((a, b) => a - b);
         const samples = [];
         let reference: Set<string> | null = null;
+        const routesUrl = await resolveAcquisitionAssetUrl("routes");
+        const bucketUrls = new Map(
+            await Promise.all(buckets.map(async (bucket) => [bucket, await resolveAcquisitionAssetUrl("bucket", bucket)] as const)),
+        );
         for (const cache of ["reload", "force-cache"] as const) {
-            const mono = await readGzip("public/data/acquisition-routes.v2.auto.json.gz", cache);
+            const mono = await readGzip(routesUrl, cache);
             const monoRoutes = (mono.value as { acquisitionRoutes: Route[] }).acquisitionRoutes;
             const expected = new Set(monoRoutes.filter((r) => wanted.has(r.rewardItemId)).map((r) => r.id));
             const firstReward = monoRoutes.find((route) => wanted.has(route.rewardItemId))?.rewardItemId;
-            const onDemand = firstReward ? await readGzip(`public/${acquisitionBucketPath(acquisitionBucketForId(firstReward))}`, cache) : null;
+            const onDemandUrl = firstReward ? await resolveAcquisitionAssetUrl("bucket", acquisitionBucketForId(firstReward)) : null;
+            const onDemand = onDemandUrl ? await readGzip(onDemandUrl, cache) : null;
             if (onDemand && firstReward) {
                 const expectedIds = new Set(monoRoutes.filter((route) => route.rewardItemId === firstReward).map((route) => route.id));
                 const actualIds = new Set((onDemand.value as { routes: Route[] }).routes.filter((route) => route.rewardItemId === firstReward).map((route) => route.id));
@@ -78,7 +85,7 @@ async function run() {
             const shards = [];
             const bucketStart = performance.now();
             for (let i = 0; i < buckets.length; i += 6) {
-                shards.push(...await Promise.all(buckets.slice(i, i + 6).map((bucket) => readGzip(`public/${acquisitionBucketPath(bucket)}`, cache))));
+                shards.push(...await Promise.all(buckets.slice(i, i + 6).map((bucket) => readGzip(bucketUrls.get(bucket)!, cache))));
             }
             const actual = new Set(shards.flatMap((s) => (s.value as { routes: Route[] }).routes).filter((r) => wanted.has(r.rewardItemId)).map((r) => r.id));
             if (expected.size !== actual.size || [...expected].some((id) => !actual.has(id)) || (reference && reference.size !== actual.size)) throw new Error("Bucket and full snapshot routes differ.");
@@ -148,8 +155,27 @@ async function measureNavigationCycles(goalCount = 0) {
     const headings: Partial<Record<PageKey, string>> = {
         inventory: "Inventory", goals: "Goals", requirements: "Farming Planner", relic_planner: "Relic Planner",
     };
+    const navigateToPage = async (page: PageKey) => {
+        const route = NAV_ROUTES.find((entry) => entry.key === page)!;
+        const group = TOP_NAV_GROUPS.find((entry) => entry.pageKeys.includes(page))!;
+        const primaryNav = () => doc()?.querySelector('nav[aria-label="Primary navigation"]');
+        const findMenuToggle = () => Array.from(primaryNav()?.querySelectorAll<HTMLButtonElement>('button[aria-haspopup="menu"]') ?? [])
+            .find((button) => (group.key === "codex"
+                ? button.getAttribute("aria-label") === "Codex menu"
+                : button.textContent?.trim() === group.label));
+        const toggle = await waitFor(findMenuToggle);
+        if (toggle.getAttribute("aria-expanded") !== "true") click(toggle);
+        const routeButton = await waitFor(() => Array.from(primaryNav()?.querySelectorAll<HTMLButtonElement>('[role="menu"] button[role="menuitem"]') ?? [])
+            .find((button) => button.textContent?.includes(route.label) && button.textContent?.includes(route.desc)));
+        if (routeButton.getAttribute("aria-current") !== "page") click(routeButton);
+        else click(toggle);
+        await waitFor(() => {
+            const heading = doc()?.querySelector("main h1")?.textContent?.trim();
+            return heading === headings[page] && !doc()?.querySelector('main [aria-busy="true"]') ? true : null;
+        });
+    };
     try {
-        await waitFor(() => doc()?.querySelector('aside[aria-label="Workspace controls"] nav'));
+        await waitFor(() => doc()?.querySelector('nav[aria-label="Primary navigation"]'));
         const dismiss = Array.from(doc()!.querySelectorAll<HTMLButtonElement>('[role="dialog"] button'))
             .find((button) => button.textContent?.trim() === "Not now");
         if (dismiss) click(dismiss);
@@ -158,22 +184,8 @@ async function measureNavigationCycles(goalCount = 0) {
         const cycles = goalCount === 50 ? 24 : goalCount ? 8 : 5;
         for (let cycle = 1; cycle <= cycles; cycle++) {
             for (const page of sequence) {
-                const route = NAV_ROUTES.find((entry) => entry.key === page)!;
                 const at = performance.now();
-                const sidebar = () => doc()?.querySelector('aside[aria-label="Workspace controls"]');
-                const findMode = (mode: WorkModeKey) => Array.from(sidebar()?.querySelectorAll<HTMLButtonElement>("button[aria-pressed]") ?? [])
-                    .find((button) => button.title === WORK_MODE_META[mode].desc);
-                const mode = await waitFor(() => findMode(route.mode));
-                if (mode.getAttribute("aria-pressed") !== "true") click(mode);
-                const routeButton = await waitFor(() => Array.from(sidebar()?.querySelectorAll<HTMLButtonElement>("nav button") ?? [])
-                    .find((button) => button.title === route.desc));
-                if (routeButton.getAttribute("aria-current") !== "page") click(routeButton);
-                await waitFor(() => {
-                    const selected = Array.from(sidebar()?.querySelectorAll<HTMLButtonElement>('nav button[aria-current="page"]') ?? [])
-                        .some((button) => button.title === route.desc);
-                    const heading = doc()?.querySelector("main h1")?.textContent?.trim();
-                    return selected && heading === headings[page] && !doc()?.querySelector('main [aria-busy="true"]') ? true : null;
-                });
+                await navigateToPage(page);
                 samples.push({ cycle, page, ms: ms(performance.now() - at), heapBytes: frameHeap() });
                 if (goalCount && (page === "inventory" || page === "requirements")) {
                     const win = app.contentWindow! as Window & typeof globalThis;
@@ -221,15 +233,7 @@ async function measureNavigationCycles(goalCount = 0) {
         }
         const beforeLeaving = frameHeap();
         if (goalCount) {
-            const route = NAV_ROUTES.find((entry) => entry.key === "goals")!;
-            const sidebar = () => doc()?.querySelector('aside[aria-label="Workspace controls"]');
-            const mode = await waitFor(() => Array.from(sidebar()?.querySelectorAll<HTMLButtonElement>("button[aria-pressed]") ?? [])
-                .find((button) => button.title === WORK_MODE_META[route.mode].desc));
-            if (mode.getAttribute("aria-pressed") !== "true") click(mode);
-            const goals = await waitFor(() => Array.from(sidebar()?.querySelectorAll<HTMLButtonElement>("nav button") ?? [])
-                .find((button) => button.title === route.desc));
-            click(goals);
-            await waitFor(() => doc()?.querySelector("main h1")?.textContent?.trim() === "Goals" ? true : null);
+            await navigateToPage("goals");
             await new Promise((resolve) => setTimeout(resolve, 1500));
         }
         const resources = (app.contentWindow?.performance.getEntriesByType("resource") ?? []) as PerformanceResourceTiming[];
@@ -294,8 +298,8 @@ async function measurePlanningWorkflow() {
         await frame();
         const resources = performance.getEntriesByType("resource").slice(resourceStart).map((entry) => entry.name);
         return { viewport: { width: innerWidth, height: innerHeight }, moduleMs, firstPlanMs, coldDetailMs, warmDetailMs,
-            detailRoutes: detail.length, recompute, acquisitionBuckets: resources.filter((url) => url.includes("acquisition-buckets/")).length,
-            fullDatasetRequests: resources.filter((url) => url.includes("acquisition-routes.v2.auto.json.gz")).length,
+            detailRoutes: detail.length, recompute, acquisitionBuckets: resources.filter((url) => url.includes("acquisition-buckets/") || url.includes("acquisition-fp/buckets/")).length,
+            fullDatasetRequests: resources.filter((url) => url.includes("acquisition-routes.v2.auto.json.gz") || /acquisition-fp\/routes\.[^/]+\.json\.gz/.test(url)).length,
             heapBytes: { before, afterFirstPlan, afterChangingGoals: heap() }, maxTimerLagMs: ms(maxTimerLag), longTasksMs: longTasks,
             note: "Production planning and detail functions with synthetic goals. Heap is browser reported; garbage collection is not forced. No full parity stress is run." };
     } finally { clearInterval(timer); observer?.disconnect(); }

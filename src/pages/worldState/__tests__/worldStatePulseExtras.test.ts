@@ -38,7 +38,6 @@ describe("WorldState Pulse Rail review fixes", () => {
     it("renders ArchimedeaSummaryRow modifier total including variants[].risks, deviations, and personalModifiers", () => {
         const modernHtml = renderToStaticMarkup(
             createElement(ArchimedeaSummaryRow, {
-                now: Date.parse("2026-12-21T00:00:00Z"),
                 isOpen: false,
                 onToggleOpen: () => {},
                 arch: {
@@ -83,7 +82,6 @@ describe("WorldState Pulse Rail review fixes", () => {
 
         const legacyHtml = renderToStaticMarkup(
             createElement(ArchimedeaSummaryRow, {
-                now: Date.parse("2026-12-21T00:00:00Z"),
                 isOpen: false,
                 onToggleOpen: () => {},
                 arch: {

@@ -1,6 +1,78 @@
-import { describe, expect, it } from "vitest";
-import { summarizeVisibleWorldActivities } from "../useVisibleWorldActivitySummary";
-import { alertCompletionKey, eventCompletionKey, type CurrentWorldActivitySummary } from "../worldStateCache";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { buildLiveOpportunities } from "../../domain/logic/liveOpportunities";
+import { summarizeVisibleWorldActivities, useVisibleWorldActivitySummary } from "../useVisibleWorldActivitySummary";
+import { alertCompletionKey, eventCompletionKey, fetchWorldState, type CurrentWorldActivitySummary, type WorldStateData } from "../worldStateCache";
+import worldStateFixture from "./fixtures/world-state-2026-11-11.json";
+
+const NOW = Date.parse(worldStateFixture.timestamp);
+
+afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+});
+
+it("keeps saved community rows out of pending counts and opportunities until the feed recovers", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(NOW);
+    const officialAlert = {
+        _id: { $oid: "official-alert" },
+        Activation: { $date: { $numberLong: String(NOW - 60_000) } },
+        Expiry: { $date: { $numberLong: String(NOW + 60_000) } },
+        MissionInfo: { location: "SolNode1", missionType: "MT_SURVIVAL", missionReward: { items: ["Forma"] } },
+    };
+    const communityFeed = {
+        ...worldStateFixture,
+        invasions: [{
+            id: "inv-community",
+            node: "Terminus (Mercury)",
+            attackerReward: { asString: "Dera Vandal Barrel", items: ["Dera Vandal Barrel"] },
+            count: 5,
+            requiredRuns: 10,
+        }],
+    };
+    vi.stubGlobal("fetch", vi.fn<typeof fetch>()
+        .mockResolvedValueOnce(Response.json(communityFeed))
+        .mockResolvedValueOnce(new Response("Outage", { status: 503 }))
+        .mockResolvedValueOnce(Response.json({ Time: NOW / 1000, Alerts: [officialAlert] }))
+        .mockResolvedValueOnce(new Response("Outage", { status: 503 }))
+        .mockResolvedValueOnce(Response.json({ Time: NOW / 1000, ActiveMissions: [] }))
+        .mockResolvedValueOnce(Response.json(communityFeed)));
+
+    function Pending({ data }: { data: WorldStateData }) {
+        const summary = useVisibleWorldActivitySummary(data, NOW);
+        return createElement("output", null,
+            `${summary.remainingTotal} pending: ${summary.alerts.map((alert) => alert.id).join(",")}; `
+            + `${summary.remainingEvents} events, ${summary.remainingInvasions} invasions, ${summary.remainingNightwave} Nightwave`,
+        );
+    }
+    const render = (data: WorldStateData) => renderToStaticMarkup(createElement(Pending, { data }));
+    const opportunities = (data: WorldStateData) => buildLiveOpportunities({
+        snapshot: { data, fetchedAt: NOW, isLoading: false, isRefreshing: false, error: null },
+        now: NOW,
+        goals: [],
+        inventory: { counts: {} },
+        completedPrereqs: {},
+        starChartCompletedNodes: {},
+        spoilerProtectionEnabled: false,
+        masteryRank: null,
+    });
+
+    const live = await fetchWorldState(true);
+    expect(render(live)).toContain("4 pending: alert-current; 1 events, 1 invasions, 1 Nightwave");
+    expect(opportunities(live).map(({ category }) => category)).toContain("event");
+
+    const fallback = await fetchWorldState(true);
+    expect(render(fallback)).toContain("1 pending: official-alert; 0 events, 0 invasions, 0 Nightwave");
+    expect(opportunities(fallback).map(({ category }) => category)).not.toContain("event");
+    expect(opportunities(fallback).map(({ category }) => category)).not.toContain("invasion");
+    expect(fallback.invasions.map(({ id }) => id)).toEqual(["inv-community"]);
+
+    const fissuresOnly = await fetchWorldState(true);
+    expect(render(fissuresOnly)).toContain("0 pending: ; 0 events, 0 invasions, 0 Nightwave");
+    expect(render(await fetchWorldState(true))).toContain("4 pending: alert-current; 1 events, 1 invasions, 1 Nightwave");
+});
 
 describe("summarizeVisibleWorldActivities", () => {
     it("computes remaining and completed counts across alerts, events, invasions, and nightwave", () => {

@@ -30,6 +30,9 @@ function FornaxBoards({ byId, now, onInspectNode }: { byId: ReadonlyMap<string, 
                 <p><strong>Orbiter set {activeSet}</strong> · switches to {activeSet === "A" ? "B" : "A"} at <time className="font-mono tabular-nums" dateTime={new Date(nextAt).toISOString()}>{UTC_TIME.format(nextAt)} UTC</time> (in {countdown}).</p>
                 <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">The Orbiter switches sets every two hours on even UTC hours. Only set A routes grant first-clear Mastery, whether started from the Orbiter or from a hub.</p>
             </div>
+            <p className="mt-2 text-sm text-[color:var(--wf-text-muted)]">
+                <strong>Flashing lights:</strong> In PC Hotfix 45.0.5.1, setting Visual Effects Intensity to its lowest value (displayed as 10) temporarily disables some flashing effects in Tau. Skybox flashes in parts of the quest remain. <a className={SOURCE_LINK} href="https://www.warframe.com/en/patch-notes/pc/45-0-5" target="_blank" rel="noreferrer">Photosensitivity details · Digital Extremes</a>
+            </p>
             <div className="mt-3 grid items-start gap-3 lg:grid-cols-3">
                 {FORNAX_BOARDS.map(({ hub, routes }) => {
                     const canInspectHub = byId.has(hub.id);

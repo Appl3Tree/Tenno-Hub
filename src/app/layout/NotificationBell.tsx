@@ -13,6 +13,7 @@ import type {
 } from "../../domain/logic/liveOpportunities";
 import type { PageKey, UserGoalV1, WorldStateCategoryKey } from "../../domain/models/userState";
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
+import { useEffectivePlayerProgress } from "../../lib/useEffectivePlayerProgress";
 import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
 import {
@@ -22,6 +23,7 @@ import {
 import { useInvasionMarketPrices } from "../../lib/warframeMarket";
 import { setPendingWorldStateTarget, type WorldStateTabId } from "../../lib/worldStateNavigation";
 import { useTrackerStore } from "../../store/store";
+import { hasOpenAccessibleDialogs } from "../../ui/hooks/useAccessibleDialog";
 import {
     buildLiveBellSummary,
     formatBellExpiry,
@@ -131,6 +133,7 @@ function resolveGoalSignalThumb(
 
 export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) => void }) {
     const [open, setOpen] = useState(false);
+    const [bellWarmed, setBellWarmed] = useState(false);
     const [activeTab, setActiveTab] = useState<BellTabId>("urgent");
     const [completedOpenByTab, setCompletedOpenByTab] = useState<Record<BellTabId, boolean>>({
         urgent: false,
@@ -157,7 +160,6 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
         goals,
         inventory,
         mastery,
-        completedPrereqs,
         nodeCompleted,
         masteryRank,
     } = useTrackerStore(
@@ -170,7 +172,6 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
             goals: s.state.goals ?? EMPTY_GOALS,
             inventory: s.state.inventory,
             mastery: s.state.mastery,
-            completedPrereqs: s.state.prereqs?.completed ?? EMPTY_COMPLETED_MAP,
             nodeCompleted: s.state.missions?.nodeCompleted ?? EMPTY_COMPLETED_MAP,
             masteryRank: s.state.player?.masteryRank ?? null,
         })),
@@ -181,18 +182,18 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
     const toggleNightwaveChallengeDone = useTrackerStore((s) => s.toggleNightwaveChallengeDone);
     const toggleEventInstanceDone = useTrackerStore((s) => s.toggleEventInstanceDone);
 
+    const completedPrereqs = useEffectivePlayerProgress();
     const activitySummary = useVisibleWorldActivitySummary(data, now);
-    const invasionMarketPrices = useInvasionMarketPrices();
+    const invasionMarketPrices = useInvasionMarketPrices(open || bellWarmed);
     const isHidden = (category: string) =>
         hiddenWorldStateCategories.includes(category as WorldStateCategoryKey);
     const baroWindow = data ? getCurrentOrNextVoidTrader(data.voidTraders, now) : null;
     const baro = baroWindow?.trader ?? data?.voidTrader ?? null;
     const baroActive = baroWindow ? baroWindow.active : Boolean(baro && isWorldStateEntryActive(baro, now));
-    const showBaroInUrgent = Boolean(baro && !isHidden("baro") && baroActive);
+    const showBaroInUrgent = Boolean(!data?.officialFallback && baro && !isHidden("baro") && baroActive);
     const baroMs = baro ? new Date(baro.activation).getTime() - now : 0;
 
     const [liveOppModule, setLiveOppModule] = useState<{ buildLiveOpportunities: typeof BuildLiveOpportunitiesFn } | null>(null);
-    const [bellWarmed, setBellWarmed] = useState(false);
 
     useEffect(() => {
         if (liveOppModule) return;
@@ -401,7 +402,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
             if (bellRef.current && !bellRef.current.contains(event.target as Node)) setOpen(false);
         }
         function onEscape(event: KeyboardEvent) {
-            if (event.key !== "Escape") return;
+            if (event.key !== "Escape" || event.defaultPrevented || hasOpenAccessibleDialogs()) return;
             event.preventDefault();
             setOpen(false);
             bellButtonRef.current?.focus();

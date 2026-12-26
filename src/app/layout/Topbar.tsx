@@ -10,6 +10,8 @@ import {
     useExtensionAutoSyncEnabled,
     useProfileExtensionInstalled,
 } from "../../lib/profileExtension";
+import { getStorageScope, getStorageScopeEpoch, subscribeStorageScope } from "../../store/scopedStorageCore";
+import { assertFileSizeWithinImportLimit, assertTextWithinImportLimit } from "../../lib/importBounds";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
 import { useBelowXlViewport } from "../../lib/useIsMobileViewport";
 import { getHandbookReturnPage, saveHandbookReturnPage } from "../../pages/handbook/handbookTypes";
@@ -261,8 +263,14 @@ export default function Topbar() {
 
     useEffect(() => {
         mountedRef.current = true;
+        const unsubscribe = subscribeStorageScope(() => {
+            setPendingImport(null);
+            setPasteText("");
+            setProfileStatus("");
+        });
         return () => {
             mountedRef.current = false;
+            unsubscribe();
         };
     }, []);
 
@@ -357,15 +365,15 @@ export default function Topbar() {
     }, []);
 
     useEffect(() => {
-        if (!extensionInstalled || !extensionAutoSyncEnabled) return;
+        if (!extensionInstalled || !extensionAutoSyncEnabled || !accountId.trim()) return;
         return startExtensionAutoSyncScheduler(() => ({
-            accountId: String(accountId ?? ""),
+            accountId,
             platform,
-            setAccountId,
-            fetchOfficialProfile: async (targetPlatform, targetId) => {
-                // Lazy-loaded so profileImport and catalog data stay off the initial Topbar bundle.
+            fetchOfficialProfile: async (targetPlatform, targetId, isCurrent) => {
+                // Avoid loading profile parsers and the catalog on shell startup.
                 const { fetchOfficialProfileViaExtension } = await import("../../lib/profileApi");
-                return fetchOfficialProfileViaExtension(targetPlatform, targetId);
+                if (!isCurrent()) throw new Error("The active profile changed before sync.");
+                return fetchOfficialProfileViaExtension(targetPlatform, targetId, { trigger: "auto" });
             },
             importProfile: importProfileViewingDataJson,
             onSynced: (ts) => {
@@ -378,21 +386,20 @@ export default function Topbar() {
                 setProfileStatus(`Extension auto-sync failed (next attempt in 15 min): ${message}`);
             },
         }));
-    }, [accountId, extensionAutoSyncEnabled, extensionInstalled, importProfileViewingDataJson, platform, setAccountId]);
+    }, [accountId, extensionAutoSyncEnabled, extensionInstalled, importProfileViewingDataJson, platform]);
 
     async function handleExtensionOfficialImport() {
+        const epoch = getStorageScopeEpoch();
+        const isCurrent = () => mountedRef.current && getStorageScopeEpoch() === epoch;
         setExtensionImporting(true);
         try {
-            let id = String(accountId ?? "").trim();
+            let id = accountId.trim();
             if (!id) {
                 setProfileStatus("Detecting Warframe Account ID via extension...");
                 const detectedId = await detectAccountIdViaExtension();
+                if (!isCurrent()) return;
                 if (!detectedId.ok) {
                     setProfileStatus(detectedId.error);
-                    return;
-                }
-                if (!setAccountId(detectedId.playerId)) {
-                    setProfileStatus("Use a separate profile or replace the full backup to change accounts.");
                     return;
                 }
                 id = detectedId.playerId;
@@ -400,36 +407,43 @@ export default function Topbar() {
             setProfileStatus(`Fetching official ${selectedPlatformOption.label} profile via extension...`);
             // Lazy-loaded so profileImport and catalog data stay off the initial Topbar bundle.
             const { fetchOfficialProfileViaExtension } = await import("../../lib/profileApi");
-            const official = await fetchOfficialProfileViaExtension(platform, id);
+            if (!isCurrent()) return;
+            const official = await fetchOfficialProfileViaExtension(platform, id, { trigger: "manual" });
+            if (!isCurrent()) return;
             setProfileStatus("");
             setPendingImport({
                 label: `Official Warframe profile (${selectedPlatformOption.label}) - ${official.displayName} (MR ${official.masteryRank})`,
-                execute: () => handleImportResult(importProfileViewingDataJson(official.raw)),
+                execute: () => handleImportResult(importProfileViewingDataJson(official.raw, { expectedAccountId: id, isCurrent })),
             });
         } catch (e: unknown) {
+            if (!isCurrent()) return;
             const message = e instanceof Error ? e.message : String(e);
-            setProfileStatus(`Extension fetch failed: ${message}. You can paste the official JSON manually.`);
+            setProfileStatus(`Extension fetch failed: ${message}. Check the extension’s permission or paste official JSON instead.`);
         } finally {
-            setExtensionImporting(false);
+            if (mountedRef.current) setExtensionImporting(false);
         }
     }
 
     async function handleApiImport() {
-        const id = String(accountId ?? "").trim();
+        const id = accountId.trim();
         if (!id) { setProfileStatus("Set Account ID first."); return; }
+        const epoch = getStorageScopeEpoch();
+        const isCurrent = () => mountedRef.current && getStorageScopeEpoch() === epoch;
         setApiImporting(true);
         setProfileStatus("Fetching profile from warframestat.us...");
         try {
             const { fetchWarframeStatProfile } = await import("../../lib/warframeStatProfile");
+            if (!isCurrent()) return;
             const profile = await fetchWarframeStatProfile(id);
+            if (!isCurrent()) return;
             setProfileStatus("");
             setPendingImport({
                 label: `WarframeStatus profile - ${profile.displayName}`,
-                execute: () => handleImportResult(importProfileFromWarframeStatApi(profile)),
+                execute: () => handleImportResult(importProfileFromWarframeStatApi(profile, { expectedAccountId: id, isCurrent })),
             });
         } catch (e: unknown) {
             const message = e instanceof Error ? e.message : String(e);
-            setProfileStatus(`WarframeStatus fetch failed: ${message}. Try opening the official profile page and pasting its JSON.`);
+            if (isCurrent()) setProfileStatus(`WarframeStatus fetch failed: ${message}. Try opening the official profile page and pasting its JSON.`);
         } finally {
             setApiImporting(false);
         }
@@ -437,7 +451,9 @@ export default function Topbar() {
     async function handleImportResult(
         result: Promise<{ ok: boolean; error?: string }> | { ok: boolean; error?: string }
     ) {
+        const startingScope = getStorageScope();
         const res = await result;
+        if (!mountedRef.current || startingScope !== getStorageScope()) return;
         if (!res.ok) {
             setProfileStatus(res.error ?? "Import failed.");
         } else {
@@ -676,10 +692,11 @@ export default function Topbar() {
                                         {extensionImporting ? "Syncing official profile…" : "Sync Official Profile (Extension)"}
                                     </button>
                                     <label className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">
-                                        <span>Auto-sync via extension (every 15 min)</span>
+                                        <span>{accountId.trim() ? "Auto-sync this profile via extension (every 15 min)" : "Import or set an Account ID before enabling auto-sync"}</span>
                                         <input
                                             type="checkbox"
-                                            checked={extensionAutoSyncEnabled}
+                                            disabled={!accountId.trim()}
+                                            checked={Boolean(accountId.trim()) && extensionAutoSyncEnabled}
                                             onChange={(e) => setExtensionAutoSyncEnabled(e.target.checked)}
                                             className="h-4 w-4 accent-[color:var(--wf-accent-primary)]"
                                         />
@@ -716,11 +733,20 @@ export default function Topbar() {
                                     const input = event.currentTarget;
                                     const file = input.files?.[0];
                                     if (!file) return;
-                                    const raw = await file.text();
-                                    setPendingImport({
-                                        label: "File: " + file.name,
-                                        execute: () => handleImportResult(importProfileViewingDataJson(raw)),
-                                    });
+                                    try {
+                                        assertFileSizeWithinImportLimit(file);
+                                        const epoch = getStorageScopeEpoch();
+                                        const isCurrent = () => mountedRef.current && getStorageScopeEpoch() === epoch;
+                                        const raw = await file.text();
+                                        if (isCurrent()) {
+                                            setPendingImport({
+                                                label: "File: " + file.name,
+                                                execute: () => handleImportResult(importProfileViewingDataJson(raw, { isCurrent })),
+                                            });
+                                        }
+                                    } catch (err: unknown) {
+                                        setProfileStatus(err instanceof Error ? err.message : "Import file exceeds the size limit.");
+                                    }
                                     input.value = "";
                                 }}
                             />
@@ -732,7 +758,18 @@ export default function Topbar() {
                                         className="h-28 w-full resize-y rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 font-mono text-xs text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]" />
                                     <div className="flex gap-2">
                                         <button type="button" disabled={!pasteText.trim()}
-                                            onClick={() => setPendingImport({ label: "Pasted JSON", execute: () => handleImportResult(importProfileViewingDataJson(pasteText)) })}
+                                            onClick={() => {
+                                                try {
+                                                    assertTextWithinImportLimit(pasteText, "Pasted profile JSON");
+                                                    const epoch = getStorageScopeEpoch();
+                                                    setPendingImport({
+                                                        label: "Pasted JSON",
+                                                        execute: () => handleImportResult(importProfileViewingDataJson(pasteText, { isCurrent: () => getStorageScopeEpoch() === epoch })),
+                                                    });
+                                                } catch (err: unknown) {
+                                                    setProfileStatus(err instanceof Error ? err.message : "Pasted JSON exceeds the size limit.");
+                                                }
+                                            }}
                                             className="min-h-11 sm:min-h-9 rounded-lg bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-accent-text)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
                                             Import JSON
                                         </button>

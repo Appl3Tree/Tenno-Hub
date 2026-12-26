@@ -397,6 +397,48 @@ function injectBuildId(buildId: string): Plugin {
 }
 
 
+function productionContentSecurityPolicy(): Plugin {
+    return {
+        name: "production-content-security-policy",
+        apply: "build",
+        transformIndexHtml: {
+            order: "post",
+            handler(html, { path }) {
+                if (path !== "/index.html") return;
+                // The HTML parser normalizes CRLF before executing inline scripts.
+                // Hash after build ID replacement and Dossier prefetch injection.
+                const hashes = Array.from(html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi), ([, body]) =>
+                    `'sha256-${createHash("sha256").update(body.replace(/\r\n?/g, "\n")).digest("base64")}'`);
+                const authDomain = process.env.VITE_FIREBASE_AUTH_DOMAIN;
+                const authOrigin = authDomain && /^[a-z0-9.-]+$/i.test(authDomain) ? `https://${authDomain}` : undefined;
+                const recaptcha = ["https://www.google.com/recaptcha/", "https://www.gstatic.com/recaptcha/"];
+                const script = ["'self'", ...hashes, "https://accounts.google.com/gsi/client", "https://apis.google.com", ...recaptcha];
+                const connect = [
+                    "'self'", "https://api.warframestat.us", "https://api.warframe.com",
+                    "https://api-ps4.warframe.com", "https://api-xb1.warframe.com", "https://api-swi.warframe.com",
+                    "https://api-mob.warframe.com", "https://api-and.warframe.com", "https://raw.githubusercontent.com",
+                    "https://accounts.google.com/gsi/", "https://www.googleapis.com/drive/", "https://www.googleapis.com/upload/drive/",
+                    "https://www.googleapis.com/identitytoolkit/", "https://firestore.googleapis.com", "https://identitytoolkit.googleapis.com",
+                    "https://securetoken.googleapis.com", "https://firebaseinstallations.googleapis.com",
+                    "https://firebaseappcheck.googleapis.com", "https://content-firebaseappcheck.googleapis.com", ...recaptcha,
+                    ...(authOrigin ? [authOrigin] : []),
+                ];
+                const content = [
+                    "default-src 'self'", `script-src ${script.join(" ")}`,
+                    "style-src 'self' https://accounts.google.com/gsi/style",
+                    "style-src-attr 'unsafe-inline'", // Progress bars, virtual rows, and board geometry.
+                    "img-src 'self' data: blob: https://accounts.google.com https://*.googleusercontent.com",
+                    "font-src 'self'", "worker-src 'self'",
+                    `connect-src ${connect.join(" ")}`,
+                    `frame-src 'self' https://accounts.google.com/gsi/ ${recaptcha[0]}${authOrigin ? ` ${authOrigin}` : ""}`,
+                    "object-src 'none'", "base-uri 'self'", "form-action 'self'",
+                ].join("; ");
+                return [{ tag: "meta", injectTo: "head-prepend", attrs: { "http-equiv": "Content-Security-Policy", content } }];
+            },
+        },
+    };
+}
+
 function devCatalogMediaProvenanceEndpoint(): Plugin {
     return {
         name: "dev-catalog-media-provenance",
@@ -433,6 +475,20 @@ function collectStaticDossierDataModules(getModuleInfo: (id: string) => { import
     return modules;
 }
 
+const APP_CORE_PURE_PATTERNS = [
+    "src/domain/search/searchDetailHash",
+];
+
+const APP_BOOT_PATH_PATTERNS = [
+    "src/app/ErrorBoundary",
+    "src/app/routeHash",
+    "src/store/storeBridge",
+    "src/store/scopedStorageCore",
+    "src/domain/codex/codexHandoff",
+    "src/domain/search/searchDetailNavigation",
+    "src/ui/hooks/useAccessibleDialog",
+];
+
 let dossierDataModules: Set<string> | undefined;
 
 export default defineConfig({
@@ -465,24 +521,44 @@ export default defineConfig({
                     ) {
                         return "acquisitionAssetManifest";
                     }
+                    const normId = normalizePath(id);
+                    if (APP_CORE_PURE_PATTERNS.some(pattern => normId.includes(pattern))) {
+                        return "app-core";
+                    }
+                    if (APP_BOOT_PATH_PATTERNS.some(pattern => normId.includes(pattern))) {
+                        return "app-boot";
+                    }
                     dossierDataModules ??= collectStaticDossierDataModules(getModuleInfo);
                     if (dossierDataModules.has(id)) return "dossierData";
                     if (
-                        id.includes("src/pages/SearchDetail.tsx") ||
-                        id.includes("src/components/acquisition/ItemAcquisitionMethods") ||
-                        id.includes("src/components/acquisition/AcquisitionRouteList") ||
-                        id.includes("src/components/acquisition/acquisitionPresentation") ||
-                        id.includes("src/components/acquisition/groupAcquisitionRoutes") ||
-                        id.includes("src/components/acquisition/useAcquisitionPlayerProgress") ||
-                        id.includes("src/components/dossier/dossierDisplayName") ||
-                        id.includes("src/domain/catalog/timedBoosterEffects") ||
-                        id.includes("src/domain/catalog/factionAugmentRanks") ||
-                        id.includes("src/domain/logic/itemBalanceGate") ||
-                        id.includes("src/domain/logic/spoilerRegionAccess") ||
-                        id.includes("src/components/media/CatalogThumbView") ||
-                        id.includes("src/components/media/ProjectedCatalogThumb") ||
-                        id.includes("src/components/media/catalogThumbAssets") ||
-                        id.includes("src/components/media/catalogThumbProjection")
+                        normId.includes("src/domain/logic/spoilerRegionAccess") ||
+                        normId.includes("src/domain/logic/spoilerVisibility") ||
+                        normId.includes("src/domain/logic/arcaneInventory") ||
+                        normId.includes("src/domain/logic/modInventory") ||
+                        normId.includes("src/domain/logic/itemBalanceGate") ||
+                        normId.includes("src/domain/items/acquisitionCurrencies") ||
+                        normId.includes("src/domain/items/timedBoosterEffects") ||
+                        normId.includes("src/domain/catalog/timedBoosterEffects") ||
+                        normId.includes("src/domain/catalog/syndicates/factionAugmentRanks") ||
+                        normId.includes("src/lib/farmingPlannerPreferences") ||
+                        normId.includes("src/lib/useIsMobileViewport") ||
+                        normId.includes("src/lib/worldStateFreshness") ||
+                        normId.includes("src/ui/components/InfoHint") ||
+                        normId.includes("src/components/media/CatalogThumbView") ||
+                        normId.includes("src/components/media/ProjectedCatalogThumb") ||
+                        normId.includes("src/components/media/catalogThumbAssets") ||
+                        normId.includes("src/components/media/catalogThumbProjection")
+                    ) {
+                        return "catalog-media-ui";
+                    }
+                    if (
+                        normId.includes("src/pages/SearchDetail.tsx") ||
+                        normId.includes("src/components/acquisition/ItemAcquisitionMethods") ||
+                        normId.includes("src/components/acquisition/AcquisitionRouteList") ||
+                        normId.includes("src/components/acquisition/acquisitionPresentation") ||
+                        normId.includes("src/components/acquisition/groupAcquisitionRoutes") ||
+                        normId.includes("src/components/acquisition/useAcquisitionPlayerProgress") ||
+                        normId.includes("src/components/dossier/dossierDisplayName")
                     ) {
                         return "SearchDetail";
                     }
@@ -513,7 +589,8 @@ export default defineConfig({
         injectBuildId(buildId),
         devCatalogMediaProvenanceEndpoint(),
         tailwindcss(),
-        react()
+        react(),
+        productionContentSecurityPolicy()
     ],
     define: {
         __BUILD_ID__: JSON.stringify(buildId)

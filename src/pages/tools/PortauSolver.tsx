@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type CSSProperties, type DragEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent } from "react";
 import "./miniGames.css";
 import {
     analyzePortauMoves,
@@ -40,6 +40,8 @@ interface PortauSnapshot {
 }
 
 const MAX_UNDO_STACK = 40;
+
+const BOARD_RAIL_STYLE: CSSProperties = { gridTemplateColumns: `repeat(${PORTAU_RANKS.length}, minmax(24px, 1fr))` };
 
 const PORTAU_SURFACE_TOKENS = {
     "--wf-text-strong": "#f3f7fb",
@@ -385,7 +387,7 @@ function BoardTrack(props: {
                     </details>
                 </div>
             </div>
-            <div className="portau-board-rail" role="group" aria-label="All 13 Portau rank slots">
+            <div className="portau-board-rail overflow-x-auto" style={BOARD_RAIL_STYLE} role="group" aria-label="All 13 Portau rank slots">
                 {PORTAU_RANKS.map((rank, slot) => {
                     const cell = props.board[slot];
                     const label = cell ? (cell.kind === "joker" ? "Joker at " : "Card at ") + rank + ", " + ownerLabel(cell) : "Open " + rank + " slot";
@@ -430,7 +432,7 @@ function BoardTrack(props: {
                             {legalTarget ? (
                                 <button
                                     type="button"
-                                    className="absolute inset-0 z-20 cursor-pointer rounded-md border-2 border-[color:var(--wf-accent-border)] bg-transparent focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    className="absolute inset-0 z-20 min-w-[24px] cursor-pointer rounded-md border-2 border-[color:var(--wf-accent-border)] bg-transparent focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                     aria-label={playAriaLabel}
                                     title={playAriaLabel}
                                     onClick={() => props.onSelectedPlay(slot)}
@@ -666,27 +668,28 @@ export default function PortauSolver() {
     const activeScore = Number(turnOwner === "you" ? youScore : houseScore);
     const selectedCard = selectedCardIndex === null ? null : activeHand[selectedCardIndex] || null;
     const selectedIsFresh = selectedCardIndex === null ? false : activeFreshCards[selectedCardIndex] ?? false;
+    const analysisRunIdRef = useRef(0);
     const deckAvailability = useMemo(() => getPortauDeckAvailability(board, youHand, houseHand), [board, youHand, houseHand]);
 
-    function solverInputFor(side: PortauSide): PortauSolverInput | null {
-        const hand = side === "you" ? youHand : houseHand;
-        const opponentHand = side === "you" ? houseHand : youHand;
+    const tradesUsedForTurn = tradesUsed[turnOwner];
+    const analysisInput = useMemo<PortauSolverInput | null>(() => {
+        const hand = turnOwner === "you" ? youHand : houseHand;
+        const opponentHand = turnOwner === "you" ? houseHand : youHand;
         if (hand.some((card) => !card) || opponentHand.some((card) => !card)) return null;
-        const fresh = side === "you" ? youFreshCards : houseFreshCards;
-        const sideScore = Number(side === "you" ? youScore : houseScore);
-        const opponentScore = Number(side === "you" ? houseScore : youScore);
+        const fresh = turnOwner === "you" ? youFreshCards : houseFreshCards;
+        const sideScore = Number(turnOwner === "you" ? youScore : houseScore);
+        const opponentScore = Number(turnOwner === "you" ? houseScore : youScore);
         return {
-            board: side === "you" ? board : swapBoardOwners(board),
+            board: turnOwner === "you" ? board : swapBoardOwners(board),
             youHand: hand as PortauCard[],
             houseHand: opponentHand as PortauCard[],
             youFreshCards: fresh,
             youScore: sideScore,
             houseScore: opponentScore,
-            tradesUsedThisTurn: Number(tradesUsed[side]),
+            tradesUsedThisTurn: Number(tradesUsedForTurn),
         };
-    }
+    }, [turnOwner, youHand, houseHand, youFreshCards, houseFreshCards, youScore, houseScore, board, tradesUsedForTurn]);
 
-    const analysisInput = solverInputFor(turnOwner);
     const validationErrors = useMemo(() => {
         const current = turnOwner === "you" ? youHand : houseHand;
         const missing = current.filter((card) => !card).length;
@@ -696,6 +699,7 @@ export default function PortauSolver() {
         if (matchComplete) return ["The board is full; the match has ended."];
         return validatePortauInput(analysisInput);
     }, [analysisInput, turnOwner, youHand, houseHand, matchComplete]);
+    const firstValidationError = validationErrors[0] ?? null;
     const topEvaluation = evaluations?.[0] ?? null;
     const isReady = validationErrors.length === 0 && !matchComplete;
     const tradeCount = activeTradesUsed;
@@ -706,6 +710,8 @@ export default function PortauSolver() {
         !hasPlayableCard(board, activeHand) && board.some((cell) => !cell);
 
     const clearAnalysis = useCallback((message = "Position changed. Find a fresh move when ready.") => {
+        analysisRunIdRef.current += 1;
+        setIsAnalyzing(false);
         setEvaluations(null);
         setAnalyzeError("");
         setMovePanelMessage(message);
@@ -985,21 +991,31 @@ export default function PortauSolver() {
     }
 
     async function handleAnalyze() {
+        const runId = ++analysisRunIdRef.current;
         setAnalyzeError("");
         setEvaluations(null);
         setMovePanelMessage("Finding a move…");
-        if (!analysisInput || validationErrors.length > 0 || !canInteract) return;
+        if (!analysisInput || validationErrors.length > 0 || !canInteract) {
+            setIsAnalyzing(false);
+            return;
+        }
+        const inputSnapshot = analysisInput;
         setIsAnalyzing(true);
         await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+        if (analysisRunIdRef.current !== runId) return;
         try {
-            const nextEvaluations = analyzePortauMoves(analysisInput);
+            const nextEvaluations = analyzePortauMoves(inputSnapshot);
+            if (analysisRunIdRef.current !== runId) return;
             setEvaluations(nextEvaluations);
             setMovePanelMessage(nextEvaluations.length > 0 ? "" : "No move found.");
         } catch (error) {
+            if (analysisRunIdRef.current !== runId) return;
             setAnalyzeError(error instanceof Error ? error.message : "Could not find a move.");
             setMovePanelMessage("Could not find a move.");
         } finally {
-            setIsAnalyzing(false);
+            if (analysisRunIdRef.current === runId) {
+                setIsAnalyzing(false);
+            }
         }
     }
 
@@ -1122,45 +1138,71 @@ export default function PortauSolver() {
     ]);
 
     useEffect(() => {
-        if (!showMovePanel) return;
-        if (matchComplete || !isYourTurn || !analysisInput || validationErrors.length > 0) {
+        const runId = ++analysisRunIdRef.current;
+        let cancelled = false;
+
+        if (!showMovePanel) {
+            const clearTimer = window.setTimeout(() => {
+                if (cancelled || analysisRunIdRef.current !== runId) return;
+                setIsAnalyzing(false);
+            }, 0);
+            return () => {
+                cancelled = true;
+                analysisRunIdRef.current += 1;
+                window.clearTimeout(clearTimer);
+            };
+        }
+
+        if (matchComplete || !isYourTurn || !analysisInput || firstValidationError !== null) {
             const msg = matchComplete
                 ? "Match complete."
                 : !isYourTurn
                     ? (practiceMode ? "House is taking its turn." : "House turn. Record the House move to continue.")
-                    : (validationErrors[0] ?? "Complete the board and both hands to find a move.");
+                    : (firstValidationError ?? "Complete the board and both hands to find a move.");
             const clearTimer = window.setTimeout(() => {
+                if (cancelled || analysisRunIdRef.current !== runId) return;
                 setEvaluations(null);
                 setMovePanelMessage(msg);
                 setIsAnalyzing(false);
             }, 0);
-            return () => window.clearTimeout(clearTimer);
+            return () => {
+                cancelled = true;
+                analysisRunIdRef.current += 1;
+                window.clearTimeout(clearTimer);
+            };
         }
 
         const startTimer = window.setTimeout(() => {
+            if (cancelled || analysisRunIdRef.current !== runId) return;
             setAnalyzeError("");
             setIsAnalyzing(true);
             setMovePanelMessage("Finding a move…");
         }, 0);
         const timeout = window.setTimeout(() => {
+            if (cancelled || analysisRunIdRef.current !== runId) return;
             try {
                 const nextEvaluations = analyzePortauMoves(analysisInput);
+                if (cancelled || analysisRunIdRef.current !== runId) return;
                 setEvaluations(nextEvaluations);
                 setMovePanelMessage(nextEvaluations.length > 0 ? "" : "No move found.");
             } catch (error) {
+                if (cancelled || analysisRunIdRef.current !== runId) return;
                 setEvaluations(null);
                 setAnalyzeError(error instanceof Error ? error.message : "Could not find a move.");
                 setMovePanelMessage("Could not find a move.");
             } finally {
-                setIsAnalyzing(false);
+                if (!cancelled && analysisRunIdRef.current === runId) {
+                    setIsAnalyzing(false);
+                }
             }
         }, 100);
         return () => {
+            cancelled = true;
+            analysisRunIdRef.current += 1;
             window.clearTimeout(startTimer);
             window.clearTimeout(timeout);
-            setIsAnalyzing(false);
         };
-    }, [showMovePanel, matchComplete, isYourTurn, practiceMode, analysisInput, validationErrors]);
+    }, [showMovePanel, matchComplete, isYourTurn, practiceMode, analysisInput, firstValidationError]);
 
     const turnStatusText = lastHouseAction || (matchComplete
         ? "Match complete"

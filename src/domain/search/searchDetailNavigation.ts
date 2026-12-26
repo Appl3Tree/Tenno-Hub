@@ -1,16 +1,39 @@
 import { buildSearchDetailHash, parseSearchDetailHash, type SearchDetailRef } from "./searchDetailHash";
 
 /** Open a root dossier with an actual workspace entry to return to. */
+/** Open a root dossier with an actual workspace entry and history-bound return hash (DEV-005). */
 export function openSearchDetailFromWorkspace(ref: SearchDetailRef): void {
     const { history, location } = window;
     const current = history.state;
+    const originHash = location.hash.startsWith("#/") ? location.hash : null;
     const state = {
         ...(current && typeof current === "object" ? current as Record<string, unknown> : {}),
         tennoHubSearchDetail: true,
         tennoHubDossierTrail: [ref],
+        ...(originHash ? { tennoHubHandoffHash: originHash } : {}),
     };
     history.pushState(state, "", `${location.pathname}${location.search}${buildSearchDetailHash(ref)}`);
     window.dispatchEvent(new PopStateEvent("popstate", { state }));
+}
+
+export function readSearchDetailHandoffHash(state: unknown): string | null {
+    if (!state || typeof state !== "object" || !("tennoHubHandoffHash" in state)) return null;
+    const raw = (state as { tennoHubHandoffHash?: unknown }).tennoHubHandoffHash;
+    return typeof raw === "string" && raw.startsWith("#/") ? raw : null;
+}
+
+export function resolveStandaloneCloseHash(params: {
+    historyHandoffHash?: string | null;
+    codexHandoffHash?: string | null;
+    defaultHash?: string;
+}): string {
+    if (params.historyHandoffHash && params.historyHandoffHash.startsWith("#/")) {
+        return params.historyHandoffHash;
+    }
+    if (params.codexHandoffHash && params.codexHandoffHash.startsWith("#/")) {
+        return params.codexHandoffHash;
+    }
+    return params.defaultHash ?? "#/dashboard";
 }
 
 export function searchDetailRefsEqual(a: SearchDetailRef | null, b: SearchDetailRef | null): boolean {

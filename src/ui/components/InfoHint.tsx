@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useEffect, useId, useRef, useState } from "react";
+import { hasOpenAccessibleDialogs } from "../hooks/useAccessibleDialog";
 
 export function InfoHint({ label, children }: { label: string; children: ReactNode }) {
     const [open, setOpen] = useState(false);
@@ -12,7 +13,8 @@ export function InfoHint({ label, children }: { label: string; children: ReactNo
             if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
         };
         const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") setOpen(false);
+            if (event.key !== "Escape" || event.defaultPrevented || hasOpenAccessibleDialogs()) return;
+            setOpen(false);
         };
         document.addEventListener("pointerdown", onPointerDown);
         document.addEventListener("keydown", onKeyDown);
@@ -30,7 +32,7 @@ export function InfoHint({ label, children }: { label: string; children: ReactNo
                 aria-expanded={open}
                 aria-controls={popoverId}
                 onClick={() => setOpen((value) => !value)}
-                className="h-5 w-5 rounded-full border border-[color:var(--wf-border-subtle)] text-[11px] font-semibold text-[color:var(--wf-text-muted)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:text-[color:var(--wf-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                className="wf-touch-target inline-flex h-6 w-6 min-h-6 min-w-6 items-center justify-center rounded-full border border-[color:var(--wf-border-subtle)] text-[11px] font-semibold text-[color:var(--wf-text-muted)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:text-[color:var(--wf-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
             >
                 ?
             </button>

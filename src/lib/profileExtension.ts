@@ -1,10 +1,12 @@
 import { useSyncExternalStore } from "react";
+import { getStorageScope, getStorageScopeEpoch, subscribeStorageScope } from "../store/scopedStorageCore";
+import { assertTextWithinImportLimit } from "./importBounds";
 
 export const PROFILE_EXTENSION_DOCS_URL =
     "https://github.com/Appl3Tree/Tenno-Hub/tree/main/extensions/profile-sync";
 
-export const EXT_AUTOSYNC_ENABLED_KEY = "wft_ext_autosync_enabled_v1";
-export const EXT_AUTOSYNC_LAST_AT_KEY = "wft_ext_autosync_last_at_v1";
+export const EXT_AUTOSYNC_ENABLED_KEY = "wft_ext_autosync_enabled_v2";
+export const EXT_AUTOSYNC_LAST_AT_KEY = "wft_ext_autosync_last_at_v2";
 export const EXT_AUTOSYNC_COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes
 const EXT_AUTOSYNC_HEARTBEAT_MS = 60 * 1000; // 1 minute wake/drift check
 
@@ -27,9 +29,16 @@ const autoSyncListeners = new Set<ExtensionListener>();
 let detected = false;
 let windowListenersAttached = false;
 let autoSyncStorageAttached = false;
-let cachedAutoSyncEnabled: boolean | undefined;
 let autoSyncInFlight = false;
-let autoDetectAttempted = false;
+let autoSyncConsentEpoch = 0;
+
+function autoSyncEnabledKey(uid: string | null = getStorageScope()): string {
+    return uid ? `${EXT_AUTOSYNC_ENABLED_KEY}_user_${encodeURIComponent(uid)}` : EXT_AUTOSYNC_ENABLED_KEY;
+}
+
+function autoSyncLastAtKey(uid: string | null = getStorageScope()): string {
+    return uid ? `${EXT_AUTOSYNC_LAST_AT_KEY}_user_${encodeURIComponent(uid)}` : EXT_AUTOSYNC_LAST_AT_KEY;
+}
 
 export function isProfileExtensionInstalled(): boolean {
     if (detected) return true;
@@ -88,34 +97,32 @@ export function useProfileExtensionInstalled(): boolean {
     );
 }
 
-export function getExtensionAutoSyncEnabled(): boolean {
-    if (typeof localStorage === "undefined") return true;
+/**
+ * Extension auto-sync defaults OFF and requires explicit per-profile opt-in ("1").
+ * Read failures fail closed (false) so restricted storage never triggers hidden network lookups.
+ */
+export function getExtensionAutoSyncEnabled(uid: string | null = getStorageScope()): boolean {
+    if (typeof localStorage === "undefined") return false;
     try {
-        return localStorage.getItem(EXT_AUTOSYNC_ENABLED_KEY) !== "0";
+        return localStorage.getItem(autoSyncEnabledKey(uid)) === "1";
     } catch {
-        return true;
+        return false;
     }
 }
 
-function getAutoSyncSnapshot(): boolean {
-    cachedAutoSyncEnabled ??= getExtensionAutoSyncEnabled();
-    return cachedAutoSyncEnabled;
-}
-
 function notifyAutoSyncListeners(): void {
-    cachedAutoSyncEnabled = getExtensionAutoSyncEnabled();
+    autoSyncConsentEpoch++;
     for (const listener of autoSyncListeners) listener();
 }
 
 function onAutoSyncStorage(event: StorageEvent): void {
-    if (event.key !== EXT_AUTOSYNC_ENABLED_KEY && event.key !== null) return;
-    notifyAutoSyncListeners();
+    if (event.key === autoSyncEnabledKey() || event.key === null) notifyAutoSyncListeners();
 }
 
-export function setExtensionAutoSyncEnabled(enabled: boolean): void {
+export function setExtensionAutoSyncEnabled(enabled: boolean, uid: string | null = getStorageScope()): void {
     if (typeof localStorage !== "undefined") {
         try {
-            localStorage.setItem(EXT_AUTOSYNC_ENABLED_KEY, enabled ? "1" : "0");
+            localStorage.setItem(autoSyncEnabledKey(uid), enabled ? "1" : "0");
         } catch {
             // Ignore storage errors.
         }
@@ -123,17 +130,24 @@ export function setExtensionAutoSyncEnabled(enabled: boolean): void {
     notifyAutoSyncListeners();
 }
 
+let unsubscribeScopeForAutoSync: (() => void) | null = null;
+
 export function subscribeExtensionAutoSyncEnabled(listener: ExtensionListener): () => void {
     autoSyncListeners.add(listener);
     if (!autoSyncStorageAttached && typeof window !== "undefined") {
         window.addEventListener("storage", onAutoSyncStorage);
         autoSyncStorageAttached = true;
     }
+    unsubscribeScopeForAutoSync ??= subscribeStorageScope(notifyAutoSyncListeners);
     return () => {
         autoSyncListeners.delete(listener);
-        if (autoSyncListeners.size === 0 && autoSyncStorageAttached && typeof window !== "undefined") {
-            window.removeEventListener("storage", onAutoSyncStorage);
-            autoSyncStorageAttached = false;
+        if (autoSyncListeners.size === 0) {
+            if (autoSyncStorageAttached && typeof window !== "undefined") {
+                window.removeEventListener("storage", onAutoSyncStorage);
+                autoSyncStorageAttached = false;
+            }
+            unsubscribeScopeForAutoSync?.();
+            unsubscribeScopeForAutoSync = null;
         }
     };
 }
@@ -141,15 +155,15 @@ export function subscribeExtensionAutoSyncEnabled(listener: ExtensionListener): 
 export function useExtensionAutoSyncEnabled(): boolean {
     return useSyncExternalStore(
         subscribeExtensionAutoSyncEnabled,
-        getAutoSyncSnapshot,
-        () => true,
+        getExtensionAutoSyncEnabled,
+        () => false,
     );
 }
 
-export function getLastExtensionAutoSyncAt(): number | null {
+export function getLastExtensionAutoSyncAt(uid: string | null = getStorageScope()): number | null {
     if (typeof localStorage === "undefined") return null;
     try {
-        const raw = localStorage.getItem(EXT_AUTOSYNC_LAST_AT_KEY);
+        const raw = localStorage.getItem(autoSyncLastAtKey(uid));
         if (!raw) return null;
         const parsed = Number(raw);
         return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
@@ -172,10 +186,10 @@ export function getNextExtensionAutoSyncDelayMs(nowMs = Date.now()): number {
     return remaining > 0 ? Math.max(1_000, remaining) : EXT_AUTOSYNC_COOLDOWN_MS;
 }
 
-export function recordExtensionAutoSyncAttempt(nowMs = Date.now()): void {
+export function recordExtensionAutoSyncAttempt(nowMs = Date.now(), uid: string | null = getStorageScope()): void {
     if (typeof localStorage === "undefined") return;
     try {
-        localStorage.setItem(EXT_AUTOSYNC_LAST_AT_KEY, String(Math.floor(nowMs)));
+        localStorage.setItem(autoSyncLastAtKey(uid), String(Math.floor(nowMs)));
     } catch {
         // Ignore storage errors.
     }
@@ -184,9 +198,8 @@ export function recordExtensionAutoSyncAttempt(nowMs = Date.now()): void {
 /** Test-only reset helper for deterministic unit tests. */
 export function _resetProfileExtensionDetectionForTests(): void {
     detected = false;
-    cachedAutoSyncEnabled = undefined;
     autoSyncInFlight = false;
-    autoDetectAttempted = false;
+    autoSyncConsentEpoch++;
 }
 
 export type ExtensionAutoSyncOutcome =
@@ -197,53 +210,33 @@ export type ExtensionAutoSyncOutcome =
 export interface ExtensionAutoSyncParams {
     accountId: string;
     platform: string;
-    setAccountId: (id: string) => boolean;
-    fetchOfficialProfile: (platform: string, accountId: string) => Promise<{ raw: string }>;
-    importProfile: (raw: string) => Promise<{ ok: boolean; error?: string }>;
-    detectAccountId?: () => Promise<ExtensionAccountIdResult>;
+    isCurrent?: () => boolean;
+    fetchOfficialProfile: (platform: string, accountId: string, isCurrent: () => boolean) => Promise<{ raw: string }>;
+    importProfile: (raw: string, options: { expectedAccountId: string; isCurrent: () => boolean }) => Promise<{ ok: boolean; error?: string }>;
     nowMs?: number;
     onSynced?: (timestamp: string) => void;
     onError?: (message: string) => void;
 }
 
-/**
- * Module-scoped singleton auto-sync runner.
- * Survives React StrictMode double-mounts and accountId-update effect cleanups.
- * Reserves the shared 15-minute DE request cooldown in localStorage immediately before
- * calling DE's API (preventing multi-tab races and 429 retry loops), while keeping
- * wft_last_profile_import ("Last imported") strictly success-only.
- */
+/** Known accounts may auto-sync. Discovery always requires a manual preview and Apply. */
 export async function runExtensionAutoSync(params: ExtensionAutoSyncParams): Promise<ExtensionAutoSyncOutcome> {
     const nowMs = params.nowMs ?? Date.now();
-    if (autoSyncInFlight || !shouldRunExtensionAutoSync(nowMs)) {
-        return { status: "skipped" };
-    }
+    const targetId = params.accountId.trim();
+    if (!targetId || autoSyncInFlight || !shouldRunExtensionAutoSync(nowMs)) return { status: "skipped" };
 
-    let targetId = params.accountId.trim();
-    if (!targetId && autoDetectAttempted) {
-        return { status: "skipped" };
-    }
+    const sessionEpoch = getStorageScopeEpoch();
+    const consentEpoch = autoSyncConsentEpoch;
+    const isStillCurrentContext = () => sessionEpoch === getStorageScopeEpoch()
+        && consentEpoch === autoSyncConsentEpoch && getExtensionAutoSyncEnabled() && params.isCurrent?.() !== false;
 
     autoSyncInFlight = true;
     try {
-        if (!targetId) {
-            autoDetectAttempted = true;
-            const detect = params.detectAccountId ?? (() => detectAccountIdViaExtension());
-            const detectedId = await detect();
-            if (!detectedId.ok) {
-                return { status: "skipped" };
-            }
-            if (!params.setAccountId(detectedId.playerId)) {
-                return { status: "skipped" };
-            }
-            targetId = detectedId.playerId;
-        }
-
-        // Reserve the shared 15-minute DE request window BEFORE calling DE's API so
-        // concurrent tabs cannot double-fetch and 429/failed imports never retry early.
+        // Local cadence is a scheduling hint. Extension 1.2 owns the cross-tab request limit.
         recordExtensionAutoSyncAttempt(nowMs);
-        const official = await params.fetchOfficialProfile(params.platform, targetId);
-        const imported = await params.importProfile(official.raw);
+        const official = await params.fetchOfficialProfile(params.platform, targetId, isStillCurrentContext);
+        if (!isStillCurrentContext()) return { status: "skipped" };
+        const imported = await params.importProfile(official.raw, { expectedAccountId: targetId, isCurrent: isStillCurrentContext });
+        if (!isStillCurrentContext()) return { status: "skipped" };
         if (!imported.ok) {
             const errMsg = imported.error || "Profile import rejected the response.";
             params.onError?.(errMsg);
@@ -261,6 +254,9 @@ export async function runExtensionAutoSync(params: ExtensionAutoSyncParams): Pro
         params.onSynced?.(ts);
         return { status: "synced", timestamp: ts, playerId: targetId };
     } catch (err: unknown) {
+        if (!isStillCurrentContext()) {
+            return { status: "skipped" };
+        }
         const errMsg = err instanceof Error ? err.message : String(err);
         params.onError?.(errMsg);
         return { status: "failed", error: errMsg };
@@ -294,11 +290,9 @@ export function startExtensionAutoSyncScheduler(
     const trigger = async () => {
         if (stopped) return;
         const nowMs = Date.now();
-        if (shouldRunExtensionAutoSync(nowMs)) {
-            await runExtensionAutoSync({
-                ...getParams(),
-                nowMs,
-            });
+        if ((typeof document === "undefined" || document.visibilityState !== "hidden") && shouldRunExtensionAutoSync(nowMs)) {
+            const params = getParams();
+            await runExtensionAutoSync({ ...params, nowMs, isCurrent: () => !stopped && params.isCurrent?.() !== false });
         }
         scheduleNext();
     };
@@ -395,7 +389,7 @@ export function detectAccountIdViaExtension(options?: {
 
         window.addEventListener("message", handleResult);
         window.postMessage(
-            { type: EXTENSION_DETECT_ID_TYPE, requestId },
+            { type: EXTENSION_DETECT_ID_TYPE, requestId, trigger: "manual" },
             window.location.origin,
         );
     });
@@ -408,6 +402,7 @@ export function requestOfficialProfileRawViaExtension(
     options?: {
         timeoutMs?: number;
         requestId?: string;
+        trigger?: "auto" | "manual";
     },
 ): Promise<string> {
     const id = accountId.trim();
@@ -455,6 +450,12 @@ export function requestOfficialProfileRawViaExtension(
                 reject(new Error("Official profile response was empty."));
                 return;
             }
+            try {
+                assertTextWithinImportLimit(raw, "Official profile response");
+            } catch (sizeError: unknown) {
+                reject(sizeError instanceof Error ? sizeError : new Error("Official profile response exceeds size limit."));
+                return;
+            }
             resolve(raw);
         }
 
@@ -465,6 +466,7 @@ export function requestOfficialProfileRawViaExtension(
                 requestId,
                 platform,
                 playerId: id,
+                trigger: options?.trigger ?? "manual",
             },
             window.location.origin,
         );

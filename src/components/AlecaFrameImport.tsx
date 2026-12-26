@@ -17,6 +17,7 @@ import {
 } from "../utils/alecaFrameReconcile";
 import { exactAlecaFrameCatalogMatch } from "../utils/alecaFrameCatalogMatch";
 import { formatRivenStatValue, getCustomRivenStatDef } from "../domain/rivens";
+import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
 import { WorkspacePanel } from "./workspace/WorkspaceChrome";
 import { readAlecaFrameProgression } from "../utils/alecaFrameProgression";
 
@@ -72,6 +73,8 @@ function formatSnapshotJson(value: unknown): string {
 
 export default function AlecaFrameImport() {
   const fileInput = useRef<HTMLInputElement>(null);
+  const confirmDialogRef = useRef<HTMLElement>(null);
+  const confirmCancelRef = useRef<HTMLButtonElement>(null);
   const [preview, setPreview] = useState<AlecaFrameInventorySnapshot | null>(null);
   const [fileName, setFileName] = useState("");
   const [query, setQuery] = useState("");
@@ -79,6 +82,12 @@ export default function AlecaFrameImport() {
   const [mode, setMode] = useState<AlecaFrameReconciliationMode>("merge");
   const [keepLocalIds, setKeepLocalIds] = useState<Set<string>>(new Set());
   const [confirmOpen, setConfirmOpen] = useState(false);
+  useAccessibleDialog({
+    isOpen: confirmOpen,
+    onClose: () => setConfirmOpen(false),
+    dialogRef: confirmDialogRef,
+    initialFocusRef: confirmCancelRef,
+  });
   const [accountProgress, setAccountProgress] = useState<ReturnType<typeof readAlecaFrameProgression>>({ sections: [] });
   const [importProgression, setImportProgression] = useState(false);
 
@@ -704,7 +713,16 @@ export default function AlecaFrameImport() {
               </button>
             </div>
             {confirmOpen ? (
-              <section role="dialog" aria-labelledby="alecaframe-confirm-title" className="rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-1)] p-4">
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+                <div className="wf-modal-backdrop absolute inset-0" aria-hidden="true" onClick={() => setConfirmOpen(false)} />
+                <section
+                  ref={confirmDialogRef}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="alecaframe-confirm-title"
+                  tabIndex={-1}
+                  className="wf-dialog relative z-10 w-full max-w-lg rounded-2xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-dialog)] p-5 shadow-[var(--wf-shadow-overlay)]"
+                >
                 <h3 id="alecaframe-confirm-title" className="font-semibold text-[color:var(--wf-text-strong)]">Confirm AlecaFrame import</h3>
                 <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
                   Apply {plannedChanges.toLocaleString()} reviewed changes using “{mode}”. Goals and saved builds remain unchanged.
@@ -728,16 +746,17 @@ export default function AlecaFrameImport() {
                   <span>Download a Progress Pack backup before importing</span>
                 </label>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" onClick={() => setConfirmOpen(false)}
-                    className="rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)]">
+                  <button ref={confirmCancelRef} type="button" onClick={() => setConfirmOpen(false)}
+                    className="wf-touch-target min-h-10 rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]">
                     Cancel
                   </button>
                   <button type="button" onClick={applyImport}
-                    className="rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2 text-sm font-semibold text-white">
+                    className="wf-touch-target min-h-10 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]">
                     {downloadBackupBeforeImport ? "Download backup and import" : "Import without backup"}
                   </button>
                 </div>
-              </section>
+                </section>
+              </div>
             ) : null}
           </div>
         ) : null}

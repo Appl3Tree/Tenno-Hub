@@ -18,6 +18,24 @@ describe("weapon arcane compatibility", () => {
         expect(byName.get("Pax Bolt")?.requiresKitgun).toBe(true);
     });
 
+    it("retains Hotfix 45.0.4 Shotgun Chipflip R0-R5 pellet scaling (8->3) with conditional Shotgun-only gating", () => {
+        const chipflip = getArcaneCatalog().find((arcane) => arcane.name === "Shotgun Chipflip");
+        expect(chipflip).toBeDefined();
+        expect(chipflip!.weaponType).toBe("Primary");
+        expect(chipflip!.compatibleModCompats).toEqual(["Shotgun"]);
+        expect(chipflip!.maxRank).toBe(5);
+        expect(chipflip!.baseBonus).toBe("");
+        expect(chipflip!.statsByRank).toEqual([8, 7, 6, 5, 4, 3].map((pellets) =>
+            `Weak Point hits with ${pellets} pellets: +150% Critical Hit Chance for 5s. | Non-Weak Point hits with ${pellets} pellets: +150% Critical Hit Damage for 5s`
+        ));
+        expect(chipflip!.statsLabel).toContain("Weak Point hits with 3 pellets: +150% Critical Hit Chance for 5s.");
+        expect(chipflip!.statsLabel).toContain("Non-Weak Point hits with 3 pellets: +150% Critical Hit Damage for 5s");
+        for (let rank = 0; rank <= 5; rank++) {
+            expect(chipflip!.permanentEffectByRank[rank]).toEqual({});
+            expect(getArcaneEffectAtRank(chipflip!, rank)).toBeNull();
+        }
+    });
+
     it("models Primary Bulwark from explicit Warframe armor with its rank-specific cap", () => {
         const bulwark = getArcaneCatalog().find((arcane) => arcane.name === "Primary Bulwark");
         expect(bulwark?.armorScaledWeaponDamage).toEqual({

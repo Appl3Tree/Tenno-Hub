@@ -51,10 +51,11 @@ describe("mod builder share codec", () => {
     });
 
     it("generates and parses a GitHub Pages hash URL", async () => {
-        const encoded = await encodeSharedBuild(payload);
-        const url = await buildSharedBuildUrl(payload);
-        expect(url).toContain("/Tenno-Hub/#/build-planner?b=");
-        expect(parseSharedBuildFromHash(url.slice(url.indexOf("#/")))).toBe(encoded);
+        vi.stubGlobal("window", { location: new URL("https://example.test/Tenno-Hub/?version=old&private=synthetic#/dashboard") });
+        const url = new URL(await buildSharedBuildUrl(payload));
+        expect(url.pathname).toBe("/Tenno-Hub/");
+        expect(url.search).toBe("");
+        await expect(decodeSharedBuild(parseSharedBuildFromHash(url.hash)!)).resolves.toEqual(payload);
     });
 
     it("supports omitted optional fields", async () => {

@@ -104,7 +104,7 @@ export const PR = {
     TAU_PROLOGUE_LUA:       PR_TAU_PROLOGUE_LUA,            // First released Prologue to Tau quest; requires The Hex and The Old Peace
     TAU_PROLOGUE_VESSEL:    PR_TAU_PROLOGUE_VESSEL,         // Second released Prologue to Tau quest; requires Lua
     TAU_PROLOGUE_ERIS_MORTEM: PR_TAU_PROLOGUE_ERIS_MORTEM,  // Third released Prologue to Tau quest; requires Vessel
-    TAU_QUEST:              PR_TAU_QUEST,                   // Unlocks access to the Tau System; req. Prologue to Tau chapters
+    TAU_QUEST:              PR_TAU_QUEST,                   // Unlocks access to the Tau System; req. Prologue to Tau chapters, Rising Tide, and installed Reliquary Drive
 
     // =========================================================================
     // SIDE QUESTS — Feature Gates
@@ -234,6 +234,7 @@ export const PR = {
 
     RAILJACK_CONSTRUCTED:   "system_railjack_constructed",              // Railjack built + playable; req. Rising Tide quest
     RAILJACK_MARKET_ACQUIRED: "system_railjack_market_acquired",         // Purchased Railjack ownership alternative to Rising Tide
+    RAILJACK_RELIQUARY_DRIVE_INSTALLED: "system_railjack_reliquary_drive_installed", // Reliquary Drive installed in Railjack; req. owned Railjack (Tau Hotfix 45.0.1)
     RAILJACK_INTRINSICS:    "system_railjack_intrinsics",               // Intrinsics skill tree; can be progressed after joining Railjack missions
     SYSTEM_PROXIMA_ACCESS:          "system_proxima_access",             // Proxima public mission access after The Archwing
     SYSTEM_PROXIMA_SATURN_ACCESS:   "system_proxima_saturn_access",      // Saturn Proxima; any Railjack Intrinsic Rank 3

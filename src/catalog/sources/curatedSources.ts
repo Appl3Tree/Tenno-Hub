@@ -344,7 +344,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
         prereqIds: [PR.TAU_QUEST],
     }))),
     { id: "data:enemy/tau/hive-drowned", label: "Defeat Fornax Vulchies and Black Rain-affected enemies", type: "drop", prereqIds: ["quest_tau"] },
-    { id: "data:quest/tau", label: "Complete The Tau Quest", type: "other", prereqIds: ["quest_tau_prologue_eris_mortem"] },
+    { id: "data:quest/tau", label: "Complete The Tau Quest", type: "other", prereqIds: [PR.TAU_PROLOGUE_ERIS_MORTEM, PR.RISING_TIDE, PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED] },
     { id: "data:bounty/tau/lastbloom-lounge", label: "Fornax bounties — Lastbloom Lounge", type: "other", prereqIds: ["quest_tau"] },
     { id: "data:bounty/tau/manifold-90bf", label: "Fornax bounties — Manifold 90-BF", type: "other", prereqIds: ["quest_tau"] },
     { id: "data:bounty/tau/elder-rustgarden", label: "Fornax bounties — Elder Rustgarden", type: "other", prereqIds: ["quest_tau"] },

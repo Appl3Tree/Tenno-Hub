@@ -4,6 +4,7 @@ import { gunzipSync } from "node:zlib";
 import { FULL_CATALOG } from "../src/domain/catalog/loadFullCatalog";
 import { buildFarmingSnapshot, buildRequirementsSnapshot } from "../src/domain/logic/requirementEngine";
 import type { UserGoalV1 } from "../src/domain/models/userState";
+import { resolveAcquisitionAssetUrl } from "../src/domain/items/acquisitionAssetManifest";
 import { getCompactFarmingRouteAccess, type CompactFarmingRouteAccess } from "../src/domain/items/compactFarmingRouteAccess";
 
 const SAMPLE_GOAL_NAMES = [
@@ -83,7 +84,8 @@ function recompute(goalIds: readonly string[]) {
 }
 
 async function benchmarkRouteData() {
-    const compressed = await readFile(new URL("../public/data/acquisition-routes.v2.auto.json.gz", import.meta.url));
+    const routeAssetPath = (await resolveAcquisitionAssetUrl("routes")).replace(/^\/+/, "");
+    const compressed = await readFile(new URL(`../public/${routeAssetPath}`, import.meta.url));
     const memoryBefore = process.memoryUsage();
     const gzipStart = performance.now();
     const json = gunzipSync(compressed);

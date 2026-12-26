@@ -1,0 +1,3876 @@
+{
+  "revision": "23e82def6ab5e8e79411671feca5285447d14113",
+  "documentCount": 77,
+  "candidateMarkers": 1420,
+  "scope": "Tracked non-context Markdown at pinned source. Candidate line numbers are discovery anchors, not verified current defects. Originals are preserved.",
+  "files": [
+    {
+      "path": "ACQUISITION_OVERHAUL_HANDOFF.md",
+      "lines": 138,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub acquisition overhaul handoff"
+        ],
+        [
+          3,
+          "## Goal to paste into a new session"
+        ],
+        [
+          7,
+          "## Prompt to give the next session"
+        ],
+        [
+          23,
+          "## Repository and checkpoint"
+        ],
+        [
+          34,
+          "## Current ledger and acceptance"
+        ],
+        [
+          64,
+          "## Resume order"
+        ],
+        [
+          73,
+          "## Research and implementation rules"
+        ],
+        [
+          83,
+          "## Generation and validation"
+        ]
+      ],
+      "candidateOpenLines": [
+        15,
+        17,
+        19,
+        44,
+        52,
+        60,
+        62,
+        70,
+        107
+      ]
+    },
+    {
+      "path": "APPLICATION_CONTENT_RECONCILIATION.md",
+      "lines": 76,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub Application Content Reconciliation"
+        ],
+        [
+          9,
+          "## Coverage baseline"
+        ],
+        [
+          17,
+          "## Feature and data flow matrix"
+        ],
+        [
+          29,
+          "## Implemented corrections"
+        ],
+        [
+          40,
+          "## Validation and sources"
+        ],
+        [
+          48,
+          "### Prior app visual verification (before Eris Mortem integration)"
+        ],
+        [
+          54,
+          "### November 17 Eris Mortem verification"
+        ],
+        [
+          69,
+          "## Known limits"
+        ]
+      ],
+      "candidateOpenLines": [
+        34,
+        42,
+        44,
+        73
+      ]
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "lines": 419,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Architecture & Data Pipeline"
+        ],
+        [
+          8,
+          "## Technology Stack"
+        ],
+        [
+          25,
+          "## Directory Map"
+        ],
+        [
+          72,
+          "## Layers in Detail"
+        ],
+        [
+          74,
+          "### 1. Raw Data (`src/data/`, `external/`)"
+        ],
+        [
+          86,
+          "### 2. Canonical IDs (`src/domain/ids/`)"
+        ],
+        [
+          102,
+          "### 3. Catalog Normalization (`src/catalog/`)"
+        ],
+        [
+          157,
+          "### 4. Domain Catalog Loaders (`src/domain/catalog/`)"
+        ]
+      ],
+      "candidateOpenLines": [
+        331
+      ]
+    },
+    {
+      "path": "BUILD_PLANNER_BENCHMARK.md",
+      "lines": 13278,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Optimizer worker scheduling and cache — 2026-12-16"
+        ],
+        [
+          9,
+          "# D463-FINAL-VALIDATION-20261216"
+        ],
+        [
+          13,
+          "# D462-STRICT-WINDOW-KILL-TIME-20261216"
+        ],
+        [
+          17,
+          "# D461-FIXED-WINDOW-AUDIT-TIE-ORDER-20261216"
+        ],
+        [
+          21,
+          "# D460-FINITE-HIT-LOCATION-CROSS-CLASS-20261216"
+        ],
+        [
+          27,
+          "# D459-FINITE-HIT-LOCATION-ORACLE-20261216"
+        ],
+        [
+          31,
+          "# D458-LEX-NATIVE-STACK-COMPARISON-20261216"
+        ],
+        [
+          37,
+          "# D457-HEAT-RAMP-THREE-CLASS-AUDIT-20261216"
+        ]
+      ],
+      "candidateOpenLines": [
+        269,
+        291,
+        365,
+        437,
+        650,
+        674,
+        697,
+        716,
+        750,
+        1825,
+        1890,
+        2070,
+        2100,
+        2110,
+        2130,
+        2161,
+        2183,
+        2238,
+        2553,
+        2631,
+        2684,
+        2826,
+        3414,
+        3487,
+        3505,
+        3529,
+        3759,
+        3847,
+        3923,
+        3980,
+        3994,
+        4010,
+        4022,
+        4045,
+        4061,
+        4112,
+        4152,
+        4666,
+        4684,
+        4717,
+        4745,
+        4785,
+        4821,
+        4831,
+        4833,
+        4866,
+        4902,
+        4943,
+        5027,
+        5043,
+        5049,
+        5108,
+        5135,
+        5149,
+        5174,
+        5190,
+        5301,
+        5342,
+        5378,
+        5392,
+        5420,
+        5432,
+        5460,
+        5486,
+        5506,
+        5524,
+        5540,
+        5558,
+        5589,
+        5605,
+        5621,
+        5637,
+        5653,
+        5679,
+        5691,
+        5711,
+        5721,
+        5731,
+        5795,
+        5830,
+        5889,
+        5899,
+        5907,
+        5934,
+        5960,
+        6161,
+        6261,
+        6384,
+        6416,
+        6429,
+        6455,
+        6480,
+        6552,
+        6639,
+        6665,
+        6671,
+        6677,
+        6701,
+        6705,
+        6707,
+        6711,
+        6717,
+        6727,
+        6733,
+        6753,
+        6761,
+        6805,
+        6823,
+        6839,
+        6841,
+        6849,
+        6855,
+        6864,
+        6866,
+        6868,
+        6905,
+        6921,
+        6945,
+        6959,
+        6976,
+        6980,
+        6991,
+        7067,
+        7075,
+        7083,
+        7085,
+        7109,
+        7129,
+        7161,
+        7250,
+        7296,
+        7302,
+        7304,
+        7306,
+        7331,
+        7371,
+        7373,
+        7437,
+        7463,
+        7498,
+        7500,
+        7502,
+        7538,
+        7552,
+        7562,
+        7576,
+        7580,
+        7657,
+        7719,
+        7725,
+        7731,
+        7745,
+        7784,
+        7821,
+        7829,
+        7847,
+        7916,
+        7943,
+        7953,
+        7973,
+        8043,
+        8065,
+        8075,
+        8081,
+        8087,
+        8095,
+        8253,
+        8332,
+        8796,
+        8798,
+        9029,
+        9086,
+        9090,
+        9092,
+        9165,
+        9261,
+        9365,
+        9367,
+        9411,
+        9624,
+        9626,
+        9681,
+        9685,
+        9689,
+        9701,
+        9749,
+        9766,
+        9797,
+        9806,
+        9851,
+        9902,
+        9936,
+        9960,
+        10002,
+        10004,
+        10234,
+        10244,
+        10247,
+        10251,
+        10266,
+        10275,
+        10309,
+        10310,
+        10316,
+        10326,
+        10330,
+        10338,
+        10340,
+        10423,
+        10425,
+        10433,
+        10439,
+        10451,
+        10492,
+        10494,
+        10517,
+        10631,
+        10638,
+        10648,
+        10656,
+        10664,
+        10672,
+        10680,
+        10690,
+        10698,
+        10700,
+        10710,
+        10724,
+        10760,
+        10770,
+        10776,
+        10782,
+        10792,
+        10820,
+        10824,
+        10828,
+        10834,
+        10840,
+        10848,
+        10858,
+        10866,
+        10875,
+        10883,
+        10911,
+        10915,
+        10929,
+        10933,
+        10942,
+        10946,
+        10956,
+        10969,
+        10980,
+        10982,
+        10996,
+        11028,
+        11032,
+        11036,
+        11044,
+        11046,
+        11054,
+        11064,
+        11079,
+        11097,
+        11099,
+        11110,
+        11114,
+        11178,
+        11203,
+        11212,
+        11265,
+        11317,
+        11477,
+        11586,
+        11609,
+        11754,
+        11766,
+        11775,
+        11853,
+        11894,
+        11975,
+        12114,
+        12703,
+        13008,
+        13173,
+        13265,
+        13277
+      ]
+    },
+    {
+      "path": "BUILD_PLANNER_OVERHAUL.md",
+      "lines": 1001,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Build Planner Overhaul — Research and Progress"
+        ],
+        [
+          5,
+          "## Latest follow-up (2026-11-15)"
+        ],
+        [
+          7,
+          "### Custom Riven elemental order"
+        ],
+        [
+          13,
+          "### Innate weapon and progenitor element order"
+        ],
+        [
+          23,
+          "### Wiki lookup-input correction and Sicarus Prime Wiseman's Regard"
+        ],
+        [
+          27,
+          "### Wiki-backed melee optimizer objective"
+        ],
+        [
+          37,
+          "### Weapon compatibility audit: Perigale and Buzlok (2026-11-15)"
+        ],
+        [
+          47,
+          "### Wiki-backed Range Advantage (2026-11-15)"
+        ]
+      ],
+      "candidateOpenLines": [
+        11,
+        21,
+        31,
+        35,
+        39,
+        51,
+        59,
+        67,
+        75,
+        85,
+        89,
+        95,
+        104,
+        108,
+        114,
+        128,
+        136,
+        152,
+        160,
+        166,
+        176,
+        190,
+        196,
+        212,
+        218,
+        224,
+        232,
+        241,
+        243,
+        244,
+        245,
+        247,
+        268,
+        292,
+        293,
+        297,
+        307,
+        316,
+        317,
+        323,
+        334,
+        351,
+        359,
+        365,
+        415,
+        435,
+        441,
+        449,
+        469,
+        473,
+        479,
+        489,
+        503,
+        507,
+        513,
+        521,
+        523,
+        529,
+        553,
+        571,
+        581,
+        590,
+        610,
+        618,
+        626,
+        632,
+        636,
+        638,
+        650,
+        684,
+        693,
+        701,
+        717,
+        729,
+        733,
+        757,
+        763,
+        767,
+        775,
+        779,
+        787,
+        795,
+        800,
+        811,
+        813,
+        817,
+        821,
+        857,
+        859,
+        865,
+        875,
+        893,
+        899,
+        907,
+        919,
+        925,
+        930,
+        932,
+        948,
+        952,
+        960,
+        966,
+        972,
+        980,
+        990,
+        996
+      ]
+    },
+    {
+      "path": "BUILD_PLANNER_WORK_STATUS.md",
+      "lines": 4724,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Build Planner Work Status"
+        ],
+        [
+          5,
+          "## Optimizer worker performance and validation"
+        ],
+        [
+          13,
+          "## D463 - Final validation and remaining limits"
+        ],
+        [
+          19,
+          "## D462 - Strict-window kill time in audits"
+        ],
+        [
+          23,
+          "## D461 - Fixed-window audit respects kill-time ties"
+        ],
+        [
+          27,
+          "## D460 - Nonzero headshot cross-class audit"
+        ],
+        [
+          31,
+          "## D459 - Finite encounter target hit locations"
+        ],
+        [
+          35,
+          "## D458 - Matched Lex native stack comparison"
+        ]
+      ],
+      "candidateOpenLines": [
+        15,
+        21,
+        53,
+        61,
+        85,
+        89,
+        177,
+        193,
+        217,
+        229,
+        261,
+        265,
+        293,
+        313,
+        359,
+        375,
+        381,
+        383,
+        385,
+        413,
+        419,
+        460,
+        472,
+        478,
+        484,
+        486,
+        489,
+        494,
+        499,
+        535,
+        572,
+        613,
+        631,
+        646,
+        660,
+        662,
+        818,
+        1113,
+        1507,
+        1690,
+        1750,
+        1758,
+        1765,
+        1796,
+        1804,
+        1805,
+        1812,
+        1820,
+        1830,
+        1838,
+        1846,
+        1853,
+        1861,
+        1870,
+        1876,
+        1900,
+        1906,
+        1921,
+        1984,
+        2201,
+        2302,
+        2318,
+        2331,
+        2344,
+        2349,
+        2353,
+        2360,
+        2361,
+        2367,
+        2380,
+        2405,
+        2412,
+        2422,
+        2423,
+        2433,
+        2438,
+        2439,
+        2449,
+        2457,
+        2471,
+        2509,
+        2535,
+        2552,
+        2575,
+        2583,
+        2591,
+        2599,
+        2606,
+        2607,
+        2616,
+        2623,
+        2629,
+        2637,
+        2647,
+        2656,
+        2665,
+        2666,
+        2675,
+        2684,
+        2691,
+        2699,
+        2707,
+        2715,
+        2724,
+        2733,
+        2741,
+        2750,
+        2760,
+        2767,
+        2769,
+        2776,
+        2778,
+        2795,
+        2797,
+        2805,
+        2812,
+        2824,
+        2835,
+        2836,
+        2845,
+        2846,
+        2853,
+        2854,
+        2861,
+        2863,
+        2873,
+        2884,
+        2896,
+        2905,
+        2915,
+        2925,
+        2935,
+        2957,
+        2982,
+        2990,
+        3002,
+        3009,
+        3011,
+        3019,
+        3024,
+        3038,
+        3039,
+        3051,
+        3062,
+        3068,
+        3084,
+        3088,
+        3111,
+        3132,
+        3158,
+        3168,
+        3177,
+        3184,
+        3185,
+        3186,
+        3193,
+        3199,
+        3201,
+        3203,
+        3215,
+        3226,
+        3236,
+        3245,
+        3254,
+        3263,
+        3271,
+        3279,
+        3289,
+        3300,
+        3314,
+        3322,
+        3333,
+        3354,
+        3364,
+        3365,
+        3379,
+        3389,
+        3392,
+        3402,
+        3404,
+        3416,
+        3428,
+        3438,
+        3449,
+        3461,
+        3478,
+        3485,
+        3496,
+        3508,
+        3509,
+        3519,
+        3529,
+        3535,
+        3542,
+        3548,
+        3549,
+        3551,
+        3563,
+        3589,
+        3599,
+        3600,
+        3607,
+        3608,
+        3612,
+        3622,
+        3632,
+        3644,
+        3645,
+        3648,
+        3658,
+        3659,
+        3664,
+        3666,
+        3679,
+        3692,
+        3693,
+        3713,
+        3714,
+        3719,
+        3730,
+        3731,
+        3738,
+        3747,
+        3769,
+        3771,
+        3772,
+        3775,
+        3780,
+        3792,
+        3799,
+        3815,
+        3824,
+        3825,
+        3832,
+        3842,
+        3844,
+        3851,
+        3853,
+        3868,
+        3870,
+        3878,
+        3880,
+        3888,
+        3895,
+        3901,
+        3913,
+        3915,
+        3921,
+        3923,
+        3930,
+        3931,
+        3940,
+        3944,
+        3945,
+        3948,
+        3949,
+        3958,
+        3960,
+        3972,
+        3974,
+        3981,
+        3983,
+        3984,
+        3987,
+        3998,
+        4000,
+        4009,
+        4012,
+        4013,
+        4018,
+        4019,
+        4020,
+        4024,
+        4025,
+        4028,
+        4029,
+        4034,
+        4035,
+        4039,
+        4040,
+        4041,
+        4045,
+        4048,
+        4049,
+        4050,
+        4052,
+        4057,
+        4058,
+        4059,
+        4060,
+        4061,
+        4062,
+        4064,
+        4065,
+        4067,
+        4072,
+        4073,
+        4086,
+        4087,
+        4088,
+        4089,
+        4094,
+        4098,
+        4099,
+        4102,
+        4103,
+        4106,
+        4107,
+        4109,
+        4115,
+        4118,
+        4123,
+        4130,
+        4131,
+        4134,
+        4141,
+        4142,
+        4143,
+        4144,
+        4145,
+        4147,
+        4150,
+        4151,
+        4156,
+        4166,
+        4173,
+        4181,
+        4182,
+        4189,
+        4190,
+        4196,
+        4201,
+        4204,
+        4205,
+        4207,
+        4217,
+        4223,
+        4256,
+        4266,
+        4267,
+        4269,
+        4270,
+        4277,
+        4279,
+        4299,
+        4311,
+        4313,
+        4323,
+        4331,
+        4351,
+        4355,
+        4371,
+        4387,
+        4395,
+        4396,
+        4407,
+        4445,
+        4451,
+        4459,
+        4464,
+        4512,
+        4519,
+        4520,
+        4527,
+        4532,
+        4541,
+        4546,
+        4570,
+        4573,
+        4581,
+        4582,
+        4591,
+        4593,
+        4600,
+        4611,
+        4620,
+        4628,
+        4634,
+        4635,
+        4643,
+        4651,
+        4652,
+        4658,
+        4672,
+        4679,
+        4693,
+        4699,
+        4705,
+        4706,
+        4714,
+        4721
+      ]
+    },
+    {
+      "path": "DATA_WORKFLOW.md",
+      "lines": 407,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Data Workflow"
+        ],
+        [
+          8,
+          "## Same-origin catalog media assets"
+        ],
+        [
+          18,
+          "## Catalog search index"
+        ],
+        [
+          27,
+          "## Upstream synchronization"
+        ],
+        [
+          111,
+          "## Generate application data"
+        ],
+        [
+          182,
+          "## Versioned Farming Planner corrections"
+        ],
+        [
+          289,
+          "## One-step refresh"
+        ],
+        [
+          298,
+          "## Automated refresh and recovery"
+        ]
+      ],
+      "candidateOpenLines": [
+        53,
+        54,
+        83,
+        125,
+        287,
+        312,
+        313,
+        393,
+        397
+      ]
+    },
+    {
+      "path": "PREREQUISITE_AUDIT.md",
+      "lines": 100,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub Prerequisite Audit"
+        ],
+        [
+          15,
+          "## Architecture and baseline"
+        ],
+        [
+          32,
+          "## Research and additions"
+        ],
+        [
+          51,
+          "## Verified corrections and graph behavior"
+        ],
+        [
+          66,
+          "### November 14 connection recheck"
+        ],
+        [
+          79,
+          "## Validation performed"
+        ],
+        [
+          95,
+          "## Remaining scope limitations and maintenance"
+        ]
+      ],
+      "candidateOpenLines": [
+        60,
+        81,
+        83,
+        85,
+        99
+      ]
+    },
+    {
+      "path": "PREREQUISITE_AUDIT_INVENTORY.md",
+      "lines": 653,
+      "group": "primary-project",
+      "headings": [
+        [
+          5,
+          "# Prerequisite Registry Inventory"
+        ],
+        [
+          51,
+          "## Relationship Evidence Matrix"
+        ],
+        [
+          307,
+          "## Acquisition Source Gate Patterns"
+        ],
+        [
+          472,
+          "## Tracked Entries"
+        ]
+      ],
+      "candidateOpenLines": [
+        33,
+        34,
+        35,
+        36,
+        41
+      ]
+    },
+    {
+      "path": "README.md",
+      "lines": 121,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Tenno Hub"
+        ],
+        [
+          11,
+          "## Features"
+        ],
+        [
+          13,
+          "### Dashboard"
+        ],
+        [
+          16,
+          "### Inventory"
+        ],
+        [
+          19,
+          "### Goals"
+        ],
+        [
+          22,
+          "### Farming (Requirements)"
+        ],
+        [
+          27,
+          "### Syndicates"
+        ],
+        [
+          30,
+          "### Star Chart"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "UX_AUDIT.md",
+      "lines": 142,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Tenno Hub UX Audit"
+        ],
+        [
+          5,
+          "## Implementation update — 2026-11-06"
+        ],
+        [
+          39,
+          "## Highest-priority baseline findings"
+        ],
+        [
+          56,
+          "## Page and workflow review"
+        ],
+        [
+          62,
+          "## Baseline checks"
+        ],
+        [
+          71,
+          "## Preservation checklist"
+        ],
+        [
+          77,
+          "## Content-first workspace audit — 2026-11-07"
+        ],
+        [
+          79,
+          "### Phase 1 — scroll and viewport baseline"
+        ]
+      ],
+      "candidateOpenLines": [
+        36,
+        68
+      ]
+    },
+    {
+      "path": "WORLD_STATE_INTEGRATION.md",
+      "lines": 101,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# World State API integration"
+        ],
+        [
+          3,
+          "## Audit and live sample"
+        ],
+        [
+          11,
+          "### Previous consumer map"
+        ],
+        [
+          24,
+          "## Shared service and freshness rules"
+        ],
+        [
+          35,
+          "## Completion semantics"
+        ],
+        [
+          47,
+          "## Live API field matrix"
+        ],
+        [
+          94,
+          "## Automated verification"
+        ]
+      ],
+      "candidateOpenLines": [
+        59,
+        60,
+        68,
+        83,
+        90,
+        92
+      ]
+    },
+    {
+      "path": "cloudflare/warframe-proxy/README.md",
+      "lines": 26,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Tenno Hub Warframe API Proxy (Cloudflare Worker)"
+        ],
+        [
+          5,
+          "## Routes"
+        ],
+        [
+          15,
+          "## Deploy (Cloudflare Free Tier)"
+        ],
+        [
+          23,
+          "## Connect Tenno Hub"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "docs/UNDERFRAME_COMPARISON.md",
+      "lines": 276,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub and Underframe comparison"
+        ],
+        [
+          5,
+          "## Braton Prime common-model replay (2026-11-28)"
+        ],
+        [
+          11,
+          "## Braton Prime five-second common-model replay (2026-11-28)"
+        ],
+        [
+          17,
+          "## Evidence and limits"
+        ],
+        [
+          25,
+          "## Auto Build objective from public source (2026-11-18)"
+        ],
+        [
+          33,
+          "## Mausolon Arch-Gun profiles and fixed-window comparison (2026-11-21; profiles released, comparison gap open)"
+        ],
+        [
+          85,
+          "## Matched Braton Prime saved-build comparison (2026-11-17)"
+        ],
+        [
+          100,
+          "### Braton Auto Build replay on a saved copy (2026-11-17)"
+        ]
+      ],
+      "candidateOpenLines": [
+        19,
+        52,
+        65,
+        77,
+        98,
+        145,
+        187,
+        196,
+        266,
+        275
+      ]
+    },
+    {
+      "path": "docs/account-api-acceptance.md",
+      "lines": 111,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Account integration acceptance matrix"
+        ],
+        [
+          3,
+          "## Upstream reconciliation and review corrections"
+        ],
+        [
+          9,
+          "## PR #475 correctness review"
+        ],
+        [
+          19,
+          "### Final upstream validation"
+        ],
+        [
+          23,
+          "## Release preview follow-up"
+        ],
+        [
+          27,
+          "## Final current-main assessment"
+        ],
+        [
+          33,
+          "## Current-main candidate review · 2026-12-18"
+        ],
+        [
+          39,
+          "## Historical acceptance position"
+        ]
+      ],
+      "candidateOpenLines": [
+        51,
+        58,
+        65,
+        81,
+        90,
+        100,
+        106,
+        107,
+        110
+      ]
+    },
+    {
+      "path": "docs/account-api-coverage.md",
+      "lines": 413,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Account API field coverage"
+        ],
+        [
+          9,
+          "## Interpretation and consumers"
+        ],
+        [
+          39,
+          "## Observed paths"
+        ]
+      ],
+      "candidateOpenLines": [
+        5,
+        11,
+        20,
+        24,
+        34,
+        35,
+        321
+      ]
+    },
+    {
+      "path": "docs/account-api-functional-coverage.md",
+      "lines": 382,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Functional account API coverage"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "docs/account-browser-acceptance.md",
+      "lines": 49,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Account browser acceptance"
+        ],
+        [
+          3,
+          "## Upstream reconciliation preview · 2026-12-18"
+        ],
+        [
+          7,
+          "## Release preview verification"
+        ],
+        [
+          15,
+          "## Current-main candidate · 2026-12-18"
+        ],
+        [
+          27,
+          "## Rendered checks · 2026-12-16"
+        ],
+        [
+          46,
+          "## PR #475 correctness follow-up"
+        ]
+      ],
+      "candidateOpenLines": [
+        41
+      ]
+    },
+    {
+      "path": "docs/account-data-reconciliation.md",
+      "lines": 47,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Account data reconciliation"
+        ],
+        [
+          3,
+          "## Field authority"
+        ],
+        [
+          20,
+          "## Source handling"
+        ],
+        [
+          36,
+          "## Open boundaries"
+        ]
+      ],
+      "candidateOpenLines": [
+        14,
+        15,
+        17,
+        18,
+        28,
+        38,
+        40
+      ]
+    },
+    {
+      "path": "docs/account-final-evidence.md",
+      "lines": 40,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Account integration source findings"
+        ],
+        [
+          3,
+          "## Vendor identity"
+        ],
+        [
+          9,
+          "## Standing"
+        ],
+        [
+          27,
+          "## Rank gates"
+        ],
+        [
+          35,
+          "## Equipment and API fields"
+        ]
+      ],
+      "candidateOpenLines": [
+        25
+      ]
+    },
+    {
+      "path": "docs/account-lint-baseline.md",
+      "lines": 149,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Repository lint comparison"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "docs/account-main-optimizer-comparison.md",
+      "lines": 30,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Current-main optimizer comparison"
+        ],
+        [
+          13,
+          "## Reproduction"
+        ],
+        [
+          27,
+          "## Production workflow comparison"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "docs/account-optimizer-case-details.md",
+      "lines": 29,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Optimizer case evidence"
+        ]
+      ],
+      "candidateOpenLines": [
+        10,
+        12,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "path": "docs/account-optimizer-diagnostics.md",
+      "lines": 32,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Account acceptance optimizer diagnostics"
+        ],
+        [
+          3,
+          "## Current result"
+        ],
+        [
+          13,
+          "## Numerical investigation"
+        ],
+        [
+          19,
+          "## Performance investigation"
+        ],
+        [
+          27,
+          "## Interpretation"
+        ]
+      ],
+      "candidateOpenLines": [
+        5,
+        7,
+        29
+      ]
+    },
+    {
+      "path": "docs/account-optimizer-final-results.md",
+      "lines": 158,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Optimizer acceptance cases"
+        ],
+        [
+          5,
+          "## 1. [keeps chained elemental and critical-status transitions in mixed-defense TTK](../src/domain/logic/__tests__/buildOptimizer.test.ts#L7180)"
+        ],
+        [
+          16,
+          "## 2. [matches the exhaustive finite-encounter optimum for a five-mod legal subset](../src/domain/logic/__tests__/buildOptimizer.test.ts#L7590)"
+        ],
+        [
+          27,
+          "## 3. [matches exhaustive joint Expected TTK mod-and-Arcane optima across eight weapon attack profiles including partial Galvanized stacks](../src/domain/logic/__tests__/buildOptimizer.test.ts#L7928)"
+        ],
+        [
+          38,
+          "## 4. [finds a coordinated mod-and-Arcane move exposed by the full-pool audit](../src/domain/logic/__tests__/buildOptimizer.test.ts#L10190)"
+        ],
+        [
+          49,
+          "## 5. [matches seeded rank-limited joint mod, Arcane, and one-Forma Expected TTK optima](../src/domain/logic/__tests__/buildOptimizer.test.ts#L10641)"
+        ],
+        [
+          60,
+          "## 6. [matches a seeded six-mod, three-slot rank-limited Expected TTK and five-second DPS oracle across weapon classes](../src/domain/logic/__tests__/buildOptimizer.test.ts#L11345)"
+        ],
+        [
+          71,
+          "## 7. [matches seeded five-mod, five-slot R1-owned Expected TTK oracles across weapon classes](../src/domain/logic/__tests__/buildOptimizer.test.ts#L11619)"
+        ]
+      ],
+      "candidateOpenLines": [
+        25
+      ]
+    },
+    {
+      "path": "docs/account-optimizer-regression.md",
+      "lines": 330,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Optimizer comparison"
+        ],
+        [
+          120,
+          "## Current-only cases"
+        ],
+        [
+          314,
+          "## Base-only cases"
+        ]
+      ],
+      "candidateOpenLines": [
+        329
+      ]
+    },
+    {
+      "path": "docs/account-production-benchmark-comparison.md",
+      "lines": 40,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Production optimizer comparison"
+        ],
+        [
+          18,
+          "## Bounded Expected TTK attempt"
+        ],
+        [
+          25,
+          "## Reproduction"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "docs/account-regression-baseline.md",
+      "lines": 42,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Regression baseline"
+        ],
+        [
+          3,
+          "## Current comparison · 2026-12-16"
+        ],
+        [
+          17,
+          "## Historical comparison"
+        ],
+        [
+          19,
+          "## Latest comparison"
+        ],
+        [
+          25,
+          "## Tests and builds"
+        ],
+        [
+          37,
+          "## Lint disposition"
+        ]
+      ],
+      "candidateOpenLines": [
+        10,
+        11,
+        12,
+        13,
+        30,
+        31,
+        35
+      ]
+    },
+    {
+      "path": "docs/account-release-candidate-manifest.md",
+      "lines": 309,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Account release candidate manifest"
+        ],
+        [
+          11,
+          "## User interface and integration"
+        ],
+        [
+          50,
+          "## Syndicates and ownership"
+        ],
+        [
+          101,
+          "## Data and pipeline"
+        ],
+        [
+          116,
+          "## Account import and progression"
+        ],
+        [
+          140,
+          "## Shared acquisition"
+        ],
+        [
+          147,
+          "## Persistence and isolation"
+        ],
+        [
+          155,
+          "## Coverage report generators added during release review"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "docs/account-release-issues.md",
+      "lines": 52,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Account release decision"
+        ],
+        [
+          3,
+          "## Release preview follow-up"
+        ],
+        [
+          7,
+          "## Current-main release classification"
+        ],
+        [
+          21,
+          "## Current-main review · 2026-12-18"
+        ],
+        [
+          29,
+          "## Historical assessment"
+        ],
+        [
+          46,
+          "## Separate recommendations"
+        ]
+      ],
+      "candidateOpenLines": [
+        5,
+        17,
+        25,
+        35,
+        43
+      ]
+    },
+    {
+      "path": "docs/account-validation-reconciliation.md",
+      "lines": 12,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Account validation reconciliation"
+        ],
+        [
+          3,
+          "## Test discovery"
+        ],
+        [
+          9,
+          "## Lint"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "docs/alecaframe-import-audit.md",
+      "lines": 56,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# AlecaFrame `lastData.dat` identity audit"
+        ],
+        [
+          5,
+          "## Current local coverage"
+        ],
+        [
+          16,
+          "## Catalog sources reviewed"
+        ],
+        [
+          31,
+          "## Local game files"
+        ],
+        [
+          35,
+          "## Data and privacy checks"
+        ],
+        [
+          43,
+          "## Validation and release status"
+        ]
+      ],
+      "candidateOpenLines": [
+        52,
+        55
+      ]
+    },
+    {
+      "path": "docs/alecaframe-import.md",
+      "lines": 75,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# AlecaFrame inventory import"
+        ],
+        [
+          5,
+          "## File format and privacy"
+        ],
+        [
+          13,
+          "## Real-file validation"
+        ],
+        [
+          17,
+          "## Source section interpretation"
+        ],
+        [
+          30,
+          "### Non-inventory and progression sections"
+        ],
+        [
+          36,
+          "## Exact catalog mapping and unresolved records"
+        ],
+        [
+          46,
+          "## Mod and arcane ownership"
+        ],
+        [
+          52,
+          "## Personalized Rivens"
+        ]
+      ],
+      "candidateOpenLines": [
+        9,
+        15,
+        26,
+        28,
+        36,
+        38,
+        42,
+        54,
+        60,
+        66,
+        74
+      ]
+    },
+    {
+      "path": "docs/alecaframe-source-schema.md",
+      "lines": 198,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# AlecaFrame root schema observed in the supplied snapshot"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "docs/archive/ACCOUNT_API_INTEGRATION_WORK_STATUS.md",
+      "lines": 119,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Account API integration work status"
+        ],
+        [
+          3,
+          "## PR #475 upstream reconciliation · 2026-12-18"
+        ],
+        [
+          13,
+          "## PR #475 correctness review"
+        ],
+        [
+          23,
+          "### Final validation"
+        ],
+        [
+          33,
+          "## Release candidate review"
+        ],
+        [
+          41,
+          "### Validation and scope"
+        ],
+        [
+          49,
+          "## Historical checkpoints"
+        ],
+        [
+          51,
+          "## Final acceptance checkpoint · 2026-12-17"
+        ]
+      ],
+      "candidateOpenLines": [
+        19,
+        104,
+        106
+      ]
+    },
+    {
+      "path": "docs/archive/ACQUISITION_OVERHAUL_ARCHITECTURE.md",
+      "lines": 244,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Acquisition overhaul architecture"
+        ],
+        [
+          3,
+          "## Source authority"
+        ],
+        [
+          7,
+          "## Routes and reconciliation"
+        ],
+        [
+          15,
+          "## Access and presentation"
+        ],
+        [
+          23,
+          "## Refresh and rollback"
+        ],
+        [
+          27,
+          "## Scoped source corrections"
+        ],
+        [
+          36,
+          "## Relic opening and identity"
+        ],
+        [
+          40,
+          "## Nitain source reconciliation"
+        ]
+      ],
+      "candidateOpenLines": [
+        21,
+        30,
+        33,
+        47,
+        75,
+        107,
+        164,
+        168,
+        200,
+        235
+      ]
+    },
+    {
+      "path": "docs/archive/ACQUISITION_OVERHAUL_DATA_AUDIT.md",
+      "lines": 387,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Acquisition overhaul data audit"
+        ],
+        [
+          3,
+          "## Denominators"
+        ],
+        [
+          24,
+          "## Current census"
+        ],
+        [
+          28,
+          "## Reconciliation"
+        ],
+        [
+          38,
+          "## Open work"
+        ],
+        [
+          50,
+          "## Relic opening reconciliation"
+        ],
+        [
+          56,
+          "## Nitain and Wolf Beacon"
+        ],
+        [
+          65,
+          "## Rare-resource blueprints"
+        ]
+      ],
+      "candidateOpenLines": [
+        5,
+        26,
+        30,
+        32,
+        40,
+        44,
+        54,
+        61,
+        63,
+        67,
+        75,
+        79,
+        91,
+        107,
+        125,
+        134,
+        166,
+        168,
+        204,
+        228,
+        232,
+        236,
+        244,
+        250,
+        255,
+        269,
+        300,
+        308,
+        310,
+        314,
+        318,
+        326,
+        350,
+        354,
+        366,
+        378,
+        386
+      ]
+    },
+    {
+      "path": "docs/archive/ACQUISITION_OVERHAUL_VALIDATION.md",
+      "lines": 690,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Acquisition overhaul validation"
+        ],
+        [
+          3,
+          "## Status"
+        ],
+        [
+          7,
+          "## Alloy Plate, Ferrite and Rubedo cache slots"
+        ],
+        [
+          13,
+          "## Orokin Cell cache slots"
+        ],
+        [
+          19,
+          "## Void Traces acquisition"
+        ],
+        [
+          25,
+          "## Regional plant gathering"
+        ],
+        [
+          31,
+          "## Earth plants and Silver Grove legacy records"
+        ],
+        [
+          37,
+          "## Salvage container crosswalk"
+        ]
+      ],
+      "candidateOpenLines": [
+        5,
+        15,
+        35,
+        41,
+        45,
+        47,
+        53,
+        57,
+        73,
+        77,
+        85,
+        122,
+        134,
+        137,
+        140,
+        144,
+        150,
+        160,
+        168,
+        173,
+        177,
+        181,
+        185,
+        197,
+        201,
+        205,
+        209,
+        213,
+        217,
+        221,
+        225,
+        229,
+        233,
+        245,
+        252,
+        262,
+        266,
+        270,
+        274,
+        278,
+        282,
+        288,
+        292,
+        296,
+        300,
+        304,
+        312,
+        316,
+        320,
+        324,
+        328,
+        332,
+        338,
+        344,
+        348,
+        352,
+        356,
+        360,
+        364,
+        368,
+        374,
+        378,
+        382,
+        386,
+        390,
+        395,
+        400,
+        405,
+        409,
+        413,
+        417,
+        421,
+        425,
+        429,
+        439,
+        443,
+        453,
+        463,
+        467,
+        499,
+        501,
+        505,
+        509,
+        521,
+        527,
+        541,
+        545,
+        553,
+        555,
+        583,
+        589,
+        613,
+        617,
+        625,
+        629,
+        641,
+        657,
+        689
+      ]
+    },
+    {
+      "path": "docs/archive/ACQUISITION_OVERHAUL_WORK_HISTORY.md",
+      "lines": 379,
+      "group": "archive",
+      "headings": [
+        [
+          2,
+          "# Checkpoint archive through regional enemy passes"
+        ],
+        [
+          4,
+          "# Acquisition overhaul work status"
+        ],
+        [
+          6,
+          "## Checkpoint"
+        ],
+        [
+          23,
+          "## Latest validated batch"
+        ],
+        [
+          31,
+          "## Nitain source checkpoint"
+        ],
+        [
+          35,
+          "## Relic opening checkpoint"
+        ],
+        [
+          43,
+          "## Resume"
+        ],
+        [
+          55,
+          "## Boss resource overlap checkpoint"
+        ]
+      ],
+      "candidateOpenLines": [
+        8,
+        10,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        25,
+        27,
+        29,
+        41,
+        45,
+        51,
+        65,
+        70,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        125,
+        143,
+        147,
+        153,
+        157,
+        161,
+        177,
+        193,
+        221,
+        237,
+        245,
+        260,
+        274,
+        282,
+        308,
+        316,
+        334
+      ]
+    },
+    {
+      "path": "docs/archive/ACQUISITION_OVERHAUL_WORK_STATUS.md",
+      "lines": 109,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Acquisition overhaul work status"
+        ],
+        [
+          3,
+          "## Active acquisition checkpoint"
+        ],
+        [
+          19,
+          "## Earlier checkpoint"
+        ],
+        [
+          34,
+          "## Validation checkpoint"
+        ],
+        [
+          38,
+          "## Resume"
+        ],
+        [
+          50,
+          "## Earlier checkpoints"
+        ],
+        [
+          74,
+          "## Search performance checkpoint"
+        ],
+        [
+          78,
+          "## Open gates"
+        ]
+      ],
+      "candidateOpenLines": [
+        7,
+        9,
+        17,
+        23,
+        27,
+        28,
+        30,
+        31,
+        36,
+        40,
+        44,
+        46,
+        48,
+        58,
+        60,
+        62,
+        68,
+        70,
+        76,
+        80,
+        84,
+        88,
+        92,
+        96,
+        100,
+        104,
+        108
+      ]
+    },
+    {
+      "path": "docs/archive/BUILD_PLANNER_PERFORMANCE_OVERHAUL.md",
+      "lines": 77,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Build Planner performance overhaul"
+        ],
+        [
+          3,
+          "## Scope and release decision"
+        ],
+        [
+          7,
+          "## Comparison points"
+        ],
+        [
+          17,
+          "## Measurements"
+        ],
+        [
+          23,
+          "## Correctness and profiling"
+        ],
+        [
+          29,
+          "## Proposed implementation phases"
+        ],
+        [
+          37,
+          "## Acceptance criteria"
+        ],
+        [
+          45,
+          "## All 14 historical cases"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "docs/archive/FARMING_PLANNER_BENCHMARK.md",
+      "lines": 270,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Farming Planner correctness and performance benchmark"
+        ],
+        [
+          3,
+          "## Acceptance scope — December 16"
+        ],
+        [
+          13,
+          "## Populated production navigation — December 16"
+        ],
+        [
+          53,
+          "## Current navigation measurement — December 16"
+        ],
+        [
+          82,
+          "## Previous checkpoint — December 16 (historical)"
+        ],
+        [
+          104,
+          "## Earlier production workflow measurement"
+        ],
+        [
+          133,
+          "## Earlier production build measurements (historical)"
+        ],
+        [
+          135,
+          "### Compact route access index"
+        ]
+      ],
+      "candidateOpenLines": [
+        99,
+        123,
+        235,
+        245,
+        248,
+        269
+      ]
+    },
+    {
+      "path": "docs/archive/FARMING_PLANNER_DATA_ARCHITECTURE.md",
+      "lines": 317,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Farming Planner data architecture"
+        ],
+        [
+          3,
+          "## Acceptance corrections — December 16"
+        ],
+        [
+          14,
+          "## Final candidate architecture — December 16"
+        ],
+        [
+          38,
+          "## Previous architecture notes — historical"
+        ],
+        [
+          40,
+          "## Current release-candidate architecture — December 16"
+        ],
+        [
+          78,
+          "## Previous checkpoint — December 16 (historical)"
+        ],
+        [
+          106,
+          "## Earlier source access and recommendation model"
+        ],
+        [
+          127,
+          "## Production deployment model"
+        ]
+      ],
+      "candidateOpenLines": [
+        55,
+        56,
+        58,
+        59,
+        104,
+        146,
+        161,
+        209,
+        214,
+        223,
+        240,
+        250,
+        251,
+        253,
+        277,
+        294,
+        313
+      ]
+    },
+    {
+      "path": "docs/archive/FARMING_PLANNER_DATA_AUDIT.md",
+      "lines": 399,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Farming Planner data audit"
+        ],
+        [
+          3,
+          "## Acceptance scope — December 16"
+        ],
+        [
+          12,
+          "## Final candidate audit — December 16"
+        ],
+        [
+          61,
+          "## Previous audit — historical"
+        ],
+        [
+          63,
+          "## Current recursive audit — functional release candidate"
+        ],
+        [
+          125,
+          "## Previous checkpoint — December 16 (historical)"
+        ],
+        [
+          173,
+          "## Earlier audit: source and blueprint reconciliation"
+        ],
+        [
+          229,
+          "## Earlier approved production contribution (historical)"
+        ]
+      ],
+      "candidateOpenLines": [
+        16,
+        17,
+        51,
+        67,
+        68,
+        123,
+        130,
+        138,
+        167,
+        176,
+        177,
+        178,
+        184,
+        187,
+        203,
+        218,
+        219,
+        238,
+        241,
+        254,
+        275,
+        297,
+        299,
+        314,
+        336,
+        338,
+        340,
+        347,
+        352,
+        356,
+        366,
+        387,
+        391,
+        396
+      ]
+    },
+    {
+      "path": "docs/archive/FARMING_PLANNER_VALIDATION.md",
+      "lines": 393,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Farming Planner validation"
+        ],
+        [
+          3,
+          "## Production browser acceptance — December 16"
+        ],
+        [
+          32,
+          "## Previous candidate validation — historical, December 16"
+        ],
+        [
+          72,
+          "## Previous validation — historical"
+        ],
+        [
+          74,
+          "## Current release-candidate validation — December 16"
+        ],
+        [
+          113,
+          "## Previous checkpoint — December 16 (historical)"
+        ],
+        [
+          144,
+          "## Earlier validation checkpoint"
+        ],
+        [
+          173,
+          "## Earlier production data validation (historical)"
+        ]
+      ],
+      "candidateOpenLines": [
+        6,
+        15,
+        45,
+        54,
+        86,
+        87,
+        89,
+        94,
+        136,
+        152,
+        258,
+        259,
+        261,
+        263,
+        288,
+        293,
+        306,
+        308,
+        313,
+        325,
+        328,
+        340,
+        342,
+        353,
+        355,
+        357,
+        368,
+        369,
+        376,
+        378,
+        379,
+        380,
+        390
+      ]
+    },
+    {
+      "path": "docs/archive/FARMING_PLANNER_WORK_STATUS.md",
+      "lines": 367,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Farming Planner overhaul work status"
+        ],
+        [
+          3,
+          "## Release approval — December 16, 2026"
+        ],
+        [
+          16,
+          "### Separate follow-up work"
+        ],
+        [
+          28,
+          "## Production acceptance — December 16"
+        ],
+        [
+          49,
+          "## Previous candidate review — historical, December 16"
+        ],
+        [
+          104,
+          "## Previous candidate — historical"
+        ],
+        [
+          106,
+          "## Current functional release candidate — December 16"
+        ],
+        [
+          137,
+          "## Approved exception scope"
+        ]
+      ],
+      "candidateOpenLines": [
+        87,
+        120,
+        130,
+        192,
+        194,
+        203,
+        206,
+        230,
+        236,
+        239,
+        245,
+        260,
+        264,
+        265,
+        268,
+        291,
+        308,
+        309,
+        314,
+        317,
+        318,
+        319,
+        321,
+        331,
+        346,
+        349,
+        355,
+        366
+      ]
+    },
+    {
+      "path": "docs/archive/PHASE1_ECOSYSTEM_MAP.md",
+      "lines": 261,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Phase 1 Ecosystem Map"
+        ],
+        [
+          3,
+          "## Inventory Blueprint"
+        ],
+        [
+          7,
+          "### Layout blueprint"
+        ],
+        [
+          22,
+          "### Data blueprint"
+        ],
+        [
+          36,
+          "### Filtering blueprint"
+        ],
+        [
+          47,
+          "### Mobile blueprint"
+        ],
+        [
+          54,
+          "## Phase 0 Structural Refactor"
+        ],
+        [
+          56,
+          "### Route split"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "docs/archive/TENNO_HUB_ACQUISITION_OVERHAUL_CODEX_GOAL.md",
+      "lines": 97,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Codex goal — Tenno-Hub comprehensive acquisition data and UX overhaul"
+        ],
+        [
+          3,
+          "## Objective"
+        ],
+        [
+          11,
+          "## Non-negotiable requirements"
+        ],
+        [
+          23,
+          "## Start and establish the true baseline"
+        ],
+        [
+          31,
+          "## Source authority, research and reconciliation"
+        ],
+        [
+          41,
+          "## Canonical opportunities, chances, costs and access"
+        ],
+        [
+          55,
+          "## Execution milestones"
+        ],
+        [
+          57,
+          "### M0 — Inventory, audit and research ledger"
+        ]
+      ],
+      "candidateOpenLines": [
+        5,
+        13,
+        14,
+        18,
+        26,
+        28,
+        49,
+        50,
+        51,
+        58,
+        61,
+        64,
+        79,
+        84,
+        88,
+        90
+      ]
+    },
+    {
+      "path": "docs/archive/TENNO_HUB_ACQUISITION_OVERHAUL_INITIAL_PROMPT.md",
+      "lines": 24,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Codex kickoff — Acquisition overhaul"
+        ]
+      ],
+      "candidateOpenLines": [
+        9,
+        13,
+        14,
+        17,
+        19
+      ]
+    },
+    {
+      "path": "docs/archive/TENNO_MODERNISM_REDESIGN.md",
+      "lines": 1009,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Tenno-Modernism Redesign Spec"
+        ],
+        [
+          3,
+          "## Purpose"
+        ],
+        [
+          20,
+          "## 1. Product Vision"
+        ],
+        [
+          22,
+          "### Product Statement"
+        ],
+        [
+          26,
+          "### Visual Thesis"
+        ],
+        [
+          37,
+          "### Hard Rules"
+        ],
+        [
+          48,
+          "## 2. Current Codebase Reality"
+        ],
+        [
+          86,
+          "## 3. New Information Architecture"
+        ]
+      ],
+      "candidateOpenLines": [
+        24,
+        417,
+        497,
+        571,
+        622,
+        679
+      ]
+    },
+    {
+      "path": "docs/archive/UNKNOWN_SOURCE_AUDIT.md",
+      "lines": 141,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Unknown Source Audit"
+        ],
+        [
+          5,
+          "## Summary"
+        ],
+        [
+          16,
+          "## Placeholder Blueprint Buckets"
+        ],
+        [
+          36,
+          "## Placeholder Blueprint Likely Fix Paths"
+        ],
+        [
+          48,
+          "## Placeholder Blueprint Examples"
+        ],
+        [
+          76,
+          "## Zero-Source Displayable Recipe/Component Records"
+        ],
+        [
+          87,
+          "## Displayable No-Acquisition Prefixes"
+        ],
+        [
+          114,
+          "## Manual Coarse Mappings"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "docs/archive/UNKNOWN_SOURCE_RESEARCH.md",
+      "lines": 588,
+      "group": "archive",
+      "headings": [
+        [
+          1,
+          "# Unknown Source Research"
+        ],
+        [
+          7,
+          "## Confirmed"
+        ],
+        [
+          9,
+          "### Odonata blueprint set"
+        ],
+        [
+          23,
+          "### Railjack Cephalon Blueprint"
+        ],
+        [
+          33,
+          "### Chroma blueprint set"
+        ],
+        [
+          50,
+          "### Dagath blueprint set"
+        ],
+        [
+          63,
+          "### Ceti Lacera Blueprint"
+        ],
+        [
+          77,
+          "### Legacy fishing blueprints"
+        ]
+      ],
+      "candidateOpenLines": [
+        5,
+        105,
+        247,
+        348,
+        367,
+        416,
+        432,
+        467,
+        514,
+        541
+      ]
+    },
+    {
+      "path": "docs/firebase-cloud-setup.md",
+      "lines": 36,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Firebase cloud accounts"
+        ],
+        [
+          5,
+          "## Console setup"
+        ],
+        [
+          29,
+          "## Verify"
+        ]
+      ],
+      "candidateOpenLines": [
+        33
+      ]
+    },
+    {
+      "path": "docs/product/ACQUISITION_REAUDIT_PROMPT.md",
+      "lines": 220,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub | Reopen the acquisition audit and prove every player-facing claim"
+        ],
+        [
+          9,
+          "## 1. What I expect as a player"
+        ],
+        [
+          17,
+          "## 2. Reproduce the findings before changing the baseline"
+        ],
+        [
+          21,
+          "### Primed Blunderbuss"
+        ],
+        [
+          43,
+          "### Fifteen further live examples"
+        ],
+        [
+          57,
+          "### A worked example of the evidence standard"
+        ],
+        [
+          61,
+          "## 3. Establish exactly how much needs review"
+        ],
+        [
+          83,
+          "## 4. Repair the verification process before running it again"
+        ]
+      ],
+      "candidateOpenLines": [
+        15,
+        79,
+        108,
+        114,
+        137,
+        147,
+        158,
+        163,
+        164,
+        186,
+        194,
+        196,
+        211,
+        212,
+        215
+      ]
+    },
+    {
+      "path": "docs/product/ACQUISITION_VERIFICATION_MASTER_PROMPT.md",
+      "lines": 266,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub | Verify every acquisition path for every catalog entry"
+        ],
+        [
+          5,
+          "## 1. The standard I expect"
+        ],
+        [
+          23,
+          "## 2. Reproduce these findings and close the gaps in the current checks"
+        ],
+        [
+          38,
+          "## 3. Make these live examples permanent regression tests"
+        ],
+        [
+          42,
+          "### A. Judgement Points requires three actionable arena routes"
+        ],
+        [
+          56,
+          "### B. Citrine shows why two matching wikis can still disagree with the official source"
+        ],
+        [
+          67,
+          "## 4. Establish the complete research scope independently"
+        ],
+        [
+          80,
+          "## 5. Mandatory online verification protocol"
+        ]
+      ],
+      "candidateOpenLines": [
+        25,
+        33,
+        71,
+        96,
+        97,
+        100,
+        108,
+        112,
+        116,
+        122,
+        123,
+        125,
+        127,
+        156,
+        180,
+        182,
+        184,
+        186,
+        219,
+        223,
+        235,
+        238,
+        246,
+        257,
+        258,
+        261,
+        265
+      ]
+    },
+    {
+      "path": "docs/product/ACQUISITION_VERIFICATION_PLAN.md",
+      "lines": 33,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub — Complete Catalog Acquisition Verification Plan"
+        ],
+        [
+          3,
+          "## 1. Baseline & Scope Pinning"
+        ],
+        [
+          15,
+          "## 2. Six-Phase Architecture & Execution Sequence"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "docs/product/AUDIT_RECONCILIATION.md",
+      "lines": 197,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub Baseline Audit Reconciliation (`f277f0b6a2c2b42d4821ab76ac6c581103292abf`)"
+        ],
+        [
+          7,
+          "## Section 1 — Route & Navigation Reconciliation"
+        ],
+        [
+          9,
+          "### 1.1 Exact Canonical Counts"
+        ],
+        [
+          23,
+          "### 1.2 Complete 24 `PageKey` → 22 Canonical Slug & Navigation Matrix"
+        ],
+        [
+          54,
+          "### 1.3 Non-Page Hash Overlays & Parameterized Links"
+        ],
+        [
+          62,
+          "### 1.4 Verified Gaps in `scripts/e2e/smoke.mjs`"
+        ],
+        [
+          71,
+          "## Section 2 — Media & Image Audit Correction"
+        ],
+        [
+          73,
+          "### 2.1 Correcting the Erroneous \"Only 5 Surfaces\" Claim"
+        ]
+      ],
+      "candidateOpenLines": [
+        64,
+        114,
+        121,
+        127,
+        136,
+        153,
+        155,
+        156,
+        157,
+        158,
+        165,
+        172,
+        195
+      ]
+    },
+    {
+      "path": "docs/product/CATALOG_IMAGES_MASTER_PROMPT.md",
+      "lines": 193,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub | Complete catalog artwork across the app"
+        ],
+        [
+          5,
+          "## 1. The player outcome"
+        ],
+        [
+          13,
+          "## 2. Reproduce the problem before choosing a fix"
+        ],
+        [
+          17,
+          "### A concrete regression to start with"
+        ],
+        [
+          27,
+          "### Repository evidence to recheck"
+        ],
+        [
+          45,
+          "## 3. Define the full scope and measure it honestly"
+        ],
+        [
+          65,
+          "## 4. Build one trustworthy mapping from identity to artwork"
+        ],
+        [
+          74,
+          "### Warframe-specific acceptance rules"
+        ]
+      ],
+      "candidateOpenLines": [
+        11,
+        24,
+        36,
+        41,
+        59,
+        63,
+        72,
+        107,
+        125,
+        140,
+        150,
+        154,
+        156,
+        157,
+        186,
+        187,
+        192
+      ]
+    },
+    {
+      "path": "docs/product/CATALOG_IMAGES_PLAN.md",
+      "lines": 92,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Complete Catalog Artwork — Implementation & Verification Plan"
+        ],
+        [
+          15,
+          "## 1. Proved Baseline Root Causes"
+        ],
+        [
+          36,
+          "## 2. Rights, Attribution & Delivery Architecture Decision"
+        ],
+        [
+          38,
+          "### Source Rights & Attribution"
+        ],
+        [
+          42,
+          "### Measured Delivery Comparison (Evaluated on All `12,765` Unique WFCD Blobs + `~2,100` Public Export Supplement Icons)"
+        ],
+        [
+          50,
+          "### Durable Artifact Persistence Without Git History Bloat"
+        ],
+        [
+          57,
+          "## 3. Unified Media Contract & Composition Rules"
+        ],
+        [
+          77,
+          "## 4. Execution Sequence & Gates"
+        ]
+      ],
+      "candidateOpenLines": [
+        83,
+        89,
+        90
+      ]
+    },
+    {
+      "path": "docs/product/CODEX_FILTERS_PROMPT.md",
+      "lines": 213,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub | Include and exclude Codex results without losing unrelated items"
+        ],
+        [
+          5,
+          "## 1. The outcome I want"
+        ],
+        [
+          18,
+          "## 2. Inspect the implementation and choose the interaction deliberately"
+        ],
+        [
+          33,
+          "## 3. Category and Prime controls"
+        ],
+        [
+          35,
+          "### One ordinary activation advances one state"
+        ],
+        [
+          53,
+          "### Composition rules"
+        ],
+        [
+          63,
+          "## 4. What Prime & Availability means"
+        ],
+        [
+          79,
+          "### Check the Warframe meaning before trusting the flag"
+        ]
+      ],
+      "candidateOpenLines": [
+        77,
+        84,
+        128,
+        133,
+        136,
+        147,
+        155,
+        187,
+        193,
+        206,
+        208,
+        209
+      ]
+    },
+    {
+      "path": "docs/product/IMPLEMENTATION_PLAN.md",
+      "lines": 247,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub Product Overhaul — Implementation Plan"
+        ],
+        [
+          3,
+          "## 1. Verified Baseline & Environment Pinning"
+        ],
+        [
+          25,
+          "## 2. Repeatable Per-Feature Engineering Cycle"
+        ],
+        [
+          40,
+          "## 3. Milestone Execution Plan (`M0` – `M5`)"
+        ],
+        [
+          42,
+          "### Milestone M0 — Baseline Pinning, Audit Reconciliation, Repository Tracker & Dev-Only Dashboard"
+        ],
+        [
+          78,
+          "### Milestone M1 — End-to-End Proof: Complete Descendia Workflow, Media Inventory Fix & Multi-Browser Touch E2E"
+        ],
+        [
+          114,
+          "### Milestone M2 — Shared Data, Acquisition, Account API, Navigation, Accessibility & Performance Foundations"
+        ],
+        [
+          152,
+          "### Milestone M3 — Complete Product Area Overhaul, Recovered Historical Depth & Validated Additions"
+        ]
+      ],
+      "candidateOpenLines": [
+        46,
+        90,
+        104,
+        118,
+        178,
+        207
+      ]
+    },
+    {
+      "path": "docs/product/MASTER_PROMPT.md",
+      "lines": 170,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub | Complete product engineering and release brief"
+        ],
+        [
+          7,
+          "## 1. Authority and working rules"
+        ],
+        [
+          16,
+          "## 2. Establish the actual starting point"
+        ],
+        [
+          24,
+          "## 3. Make progress durable and inspectable"
+        ],
+        [
+          51,
+          "## 4. Correct the audit before using it as a backlog"
+        ],
+        [
+          59,
+          "## 5. First implementation proof — Descendia and lost detail"
+        ],
+        [
+          71,
+          "## 6. Make every data field accountable"
+        ],
+        [
+          89,
+          "## 7. Work through the complete product"
+        ]
+      ],
+      "candidateOpenLines": [
+        14,
+        31,
+        41,
+        43,
+        45,
+        55,
+        57,
+        61,
+        67,
+        83,
+        85,
+        99,
+        100,
+        101,
+        103,
+        107,
+        113,
+        115,
+        129,
+        132,
+        138,
+        152,
+        162,
+        163
+      ]
+    },
+    {
+      "path": "docs/product/STATUS.md",
+      "lines": 62,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub Product Overhaul — Live Status"
+        ],
+        [
+          10,
+          "## Milestone Progress"
+        ],
+        [
+          21,
+          "## Deterministic Snapshot Counts"
+        ],
+        [
+          42,
+          "## Active Features Underway"
+        ],
+        [
+          46,
+          "## Next Unverified QA Obligations"
+        ],
+        [
+          50,
+          "## Open P0 Defects (0)"
+        ],
+        [
+          54,
+          "## Resume & Verification Commands"
+        ]
+      ],
+      "candidateOpenLines": [
+        46
+      ]
+    },
+    {
+      "path": "docs/product/TRACKER_SUMMARY.md",
+      "lines": 273,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub Product Tracker Summary"
+        ],
+        [
+          12,
+          "## Canonical Route & Overlay Coverage (23 Canonical Slugs + `#search-detail`)"
+        ],
+        [
+          41,
+          "## Feature & Capability Registry (38)"
+        ],
+        [
+          84,
+          "## Verified Baseline Defect Ledger (56)"
+        ],
+        [
+          145,
+          "## API Source Field Accountability (30)"
+        ],
+        [
+          180,
+          "## Primary Warframe & Standards Research (23)"
+        ],
+        [
+          208,
+          "## Architectural & Product Decisions (14)"
+        ],
+        [
+          227,
+          "## Performance Budgets (19)"
+        ]
+      ],
+      "candidateOpenLines": [
+        110,
+        111,
+        112,
+        119,
+        123,
+        225
+      ]
+    },
+    {
+      "path": "docs/product/UNIFIED_CODEX_MASTER_PROMPT.md",
+      "lines": 128,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Tenno-Hub | Unified Codex and update history"
+        ],
+        [
+          9,
+          "## 1. Start from the current application"
+        ],
+        [
+          22,
+          "## 2. Product decisions"
+        ],
+        [
+          30,
+          "## 3. The interaction"
+        ],
+        [
+          46,
+          "## 4. One release selector"
+        ],
+        [
+          68,
+          "## 5. Help a returning player find what is missing"
+        ],
+        [
+          76,
+          "## 6. Release data that survives real Warframe history"
+        ],
+        [
+          90,
+          "## 7. Real regression cases"
+        ]
+      ],
+      "candidateOpenLines": [
+        17,
+        28,
+        68,
+        70,
+        72,
+        74,
+        80,
+        86,
+        87,
+        99,
+        111,
+        115,
+        124
+      ]
+    },
+    {
+      "path": "docs/product/UNIFIED_CODEX_PLAN.md",
+      "lines": 57,
+      "group": "product",
+      "headings": [
+        [
+          1,
+          "# Unified Codex & Complete Update / Patch-History Architecture Plan"
+        ],
+        [
+          3,
+          "## 1. Baseline & Independent Verification (`da369ca18f68ac239e7bbcb047c60add526663b2`)"
+        ],
+        [
+          14,
+          "## 2. Navigation & Visual Hierarchy"
+        ],
+        [
+          36,
+          "## 3. Historical Release-Data Model & First-Release Rules"
+        ],
+        [
+          51,
+          "## 4. Work Batches & Verification Plan"
+        ]
+      ],
+      "candidateOpenLines": [
+        27,
+        29,
+        30,
+        31,
+        49,
+        55,
+        56
+      ]
+    },
+    {
+      "path": "docs/syndicate-ownership-audit.md",
+      "lines": 2468,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Vendor ownership audit"
+        ]
+      ],
+      "candidateOpenLines": [
+        3
+      ]
+    },
+    {
+      "path": "docs/syndicate-ownership-exceptions.md",
+      "lines": 178,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Vendor ownership exceptions"
+        ]
+      ],
+      "candidateOpenLines": [
+        3
+      ]
+    },
+    {
+      "path": "docs/syndicate-rank-gate-groups.md",
+      "lines": 98,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Unverified vendor rank requirements"
+        ],
+        [
+          9,
+          "## Fornax Alliance / Helamek · 73"
+        ],
+        [
+          89,
+          "## Cleaving Glaive / Catulast · 3"
+        ]
+      ],
+      "candidateOpenLines": [
+        1
+      ]
+    },
+    {
+      "path": "extensions/profile-sync/README.md",
+      "lines": 30,
+      "group": "primary-project",
+      "headings": [
+        [
+          1,
+          "# Tenno Hub Official Profile Sync (Optional Browser Extension)"
+        ],
+        [
+          5,
+          "## Permissions audit (`manifest.json`)"
+        ],
+        [
+          12,
+          "## Zero-click automatic sync"
+        ],
+        [
+          18,
+          "## Install (Load Unpacked)"
+        ],
+        [
+          20,
+          "### Chrome / Edge / Brave"
+        ],
+        [
+          26,
+          "### Firefox (121+)"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "external/browse-wf/README.md",
+      "lines": 8,
+      "group": "upstream-reference",
+      "headings": [
+        [
+          1,
+          "# browse.wf"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "external/cephalon-kronos-peely-pix/README.md",
+      "lines": 19,
+      "group": "upstream-reference",
+      "headings": [
+        [
+          1,
+          "# Peely Pix identity data"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "external/ih-ton-warframe-item-data/README.md",
+      "lines": 10,
+      "group": "upstream-reference",
+      "headings": [
+        [
+          1,
+          "# Legacy Warframe upgrade identity data"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "external/overframe-gg/README.md",
+      "lines": 10,
+      "group": "upstream-reference",
+      "headings": [
+        [
+          1,
+          "# overframe.gg"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "external/steam-guide/README.md",
+      "lines": 8,
+      "group": "upstream-reference",
+      "headings": [
+        [
+          1,
+          "# Steam Guide"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "external/warframe-public-export-plus/README.md",
+      "lines": 30,
+      "group": "upstream-reference",
+      "headings": [
+        [
+          1,
+          "# Warframe Public Export Plus data"
+        ]
+      ],
+      "candidateOpenLines": []
+    },
+    {
+      "path": "external/warframestat-api/README.md",
+      "lines": 6,
+      "group": "upstream-reference",
+      "headings": [
+        [
+          1,
+          "# api.warframestat.us"
+        ]
+      ],
+      "candidateOpenLines": []
+    }
+  ]
+}

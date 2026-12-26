@@ -202,18 +202,27 @@ function describeBaseUrl(config: DatasetConfig, rawOverride?: string): string {
     return rawOverride || `${config.rawCommitRoot}/<commit-sha>${sourcePath}`;
 }
 
-
-async function fetchText(url: string, purpose: string): Promise<string> {
+export async function fetchExternalRawDataText(
+    url: string,
+    purpose: string,
+    kind: "discovery" | "download",
+): Promise<string> {
+    const token = kind === "discovery" && new URL(url).origin === "https://api.github.com"
+        ? process.env.GITHUB_TOKEN || process.env.GH_TOKEN
+        : undefined;
+    const headers = {
+        "User-Agent": "Tenno-Hub-data-updater",
+        Accept: "application/vnd.github+json, application/json, text/plain, */*",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
     const maxAttempts = 3;
     let lastError: Error | undefined;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
         try {
             const response = await fetch(url, {
-                headers: {
-                    "User-Agent": "Tenno-Hub-data-updater",
-                    Accept: "application/vnd.github+json, application/json, text/plain, */*",
-                    ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
-                },
+                headers,
+                // An authenticated request must not follow a redirect to a download URL.
+                redirect: token ? "error" : "follow",
                 signal: AbortSignal.timeout(90_000),
             });
             if (response.ok) return await response.text();
@@ -241,7 +250,7 @@ async function getInventory(config: DatasetConfig): Promise<{ commitSha: string;
     const commitUrl = process.env[config.commitUrlEnv] || config.commitUrl;
     let commit: unknown;
     try {
-        commit = JSON.parse(await fetchText(commitUrl, `${config.label} commit discovery`));
+        commit = JSON.parse(await fetchExternalRawDataText(commitUrl, `${config.label} commit discovery`, "discovery"));
     } catch (error) {
         throw new Error(`${config.label} commit discovery failed at ${commitUrl}: ${(error as Error).message}`);
     }
@@ -253,7 +262,7 @@ async function getInventory(config: DatasetConfig): Promise<{ commitSha: string;
     const treeUrl = process.env[config.treeUrlEnv] || defaultTreeUrl;
     let tree: unknown;
     try {
-        tree = JSON.parse(await fetchText(treeUrl, `${config.label} source discovery`));
+        tree = JSON.parse(await fetchExternalRawDataText(treeUrl, `${config.label} source discovery`, "discovery"));
     } catch (error) {
         throw new Error(`${config.label} source discovery failed at ${treeUrl}: ${(error as Error).message}`);
     }
@@ -312,7 +321,7 @@ async function downloadInventory(
             const url = buildDownloadUrl(config, treeSha, file);
             let raw: string;
             try {
-                raw = await fetchText(url, `${config.label} ${file.name}`);
+                raw = await fetchExternalRawDataText(url, `${config.label} ${file.name}`, "download");
             } catch (error) {
                 throw new Error(`${config.label} failed to download ${file.name} from ${url}: ${(error as Error).message}`);
             }
@@ -543,7 +552,9 @@ async function run(): Promise<void> {
     }
 }
 
-run().catch((error) => {
-    console.error((error as Error).message);
-    process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+    run().catch((error) => {
+        console.error((error as Error).message);
+        process.exitCode = 1;
+    });
+}

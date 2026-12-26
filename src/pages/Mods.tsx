@@ -2,7 +2,7 @@
 import React, { Suspense, useMemo, useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
-import { useIsMobileViewport } from "../lib/useIsMobileViewport";
+import { useBelowLgViewport } from "../lib/useIsMobileViewport";
 import {
   formatMarketPriceTooltip,
   formatPlatPrice,
@@ -387,7 +387,7 @@ function WikiLink({ name }: { name: string }) {
       rel="noopener noreferrer"
       title={`${name} on Warframe Wiki`}
       onClick={(e) => e.stopPropagation()}
-      className="shrink-0 text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] transition-colors"
+      className="inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center rounded text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-text)]"
       aria-label={`${name} wiki`}
     >
       <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -1161,7 +1161,7 @@ function countTriStateFilters<T extends string>(filters: Partial<Record<T, TagFi
 }
 
 function ModsPage() {
-  const isMobileViewport = useIsMobileViewport();
+  const isCompactViewport = useBelowLgViewport();
   const marketIndex = useMarketPrices();
   const counts = useTrackerStore((s) => s.state.inventory.counts ?? EMPTY_COUNTS);
   const modRanksMap = useTrackerStore((s) => s.state.inventory.modRanks ?? EMPTY_MOD_RANKS);
@@ -1474,7 +1474,7 @@ function ModsPage() {
   );
   const [mobilePagination, setMobilePagination] = useState<{ key: string; count: number }>({ key: "", count: 20 });
   const mobileVisibleCount = mobilePagination.key === mobileFilterKey ? mobilePagination.count : 20;
-  const modBrowseGridClasses = "grid-cols-[minmax(0,1.7fr)_minmax(0,0.85fr)_92px_minmax(0,0.95fr)_68px] xl:grid-cols-[minmax(0,1.7fr)_88px_minmax(0,0.85fr)_84px_92px_minmax(0,0.95fr)_68px]";
+  const modBrowseGridClasses = "grid-cols-[minmax(0,1.7fr)_minmax(0,0.85fr)_92px_minmax(0,0.95fr)_84px] xl:grid-cols-[minmax(0,1.7fr)_88px_minmax(0,0.85fr)_84px_92px_minmax(0,0.95fr)_84px]";
   const toggleModSort = (ascending: ModSortKey, descending: ModSortKey, initial: "ascending" | "descending" = "ascending") => {
     setSortKey((current) => {
       if (current === ascending) return descending;
@@ -1930,8 +1930,8 @@ function ModsPage() {
                 />
               ) : (
                 <div>
-                  {isMobileViewport ? (
-                  <div className="space-y-2 p-3 md:hidden">
+                  {isCompactViewport ? (
+                  <div className="space-y-2 p-3 lg:hidden">
                     {filteredMods.slice(0, mobileVisibleCount).map((entry) => {
                       const isSelected = false;
                       const ownedCount = Number(counts[modKey(entry.path)] ?? 0);
@@ -2054,7 +2054,7 @@ function ModsPage() {
                     ) : null}
                   </div>
                   ) : (
-                  <div role="table" aria-label="Mods catalog results" className="hidden min-w-0 md:block">
+                  <div role="table" aria-label="Mods catalog results" className="hidden min-w-0 lg:block">
                     <div
                       role="row"
                       className={["sticky top-0 z-20 grid gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)] backdrop-blur", modBrowseGridClasses].join(" ")}

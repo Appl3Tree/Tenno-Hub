@@ -2,10 +2,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { makeDefaultState } from "../progressPack";
 import { PERSIST_KEY, PERSIST_VERSION } from "../persistence";
 import { getStorageScope, readScopedState, scopedStorage, setStorageScope, storageKey, writeScopedState } from "../scopedStorage";
+import { clearAllTennoHubDeviceStorage, removeScopedBackupKeys, scopedBackupKey } from "../scopedStorageCore";
 
 function installStorage() {
     const values = new Map<string, string>();
     vi.stubGlobal("localStorage", {
+        get length() { return values.size; },
+        key: (i: number) => Array.from(values.keys())[i] ?? null,
         getItem: (key: string) => values.get(key) ?? null,
         setItem: (key: string, value: string) => { values.set(key, value); },
         removeItem: (key: string) => { values.delete(key); },
@@ -72,6 +75,39 @@ describe("account storage scopes", () => {
             expect(readScopedState(uid)?.inventory.credits).toBe(credits);
             expect(JSON.parse(scopedStorage.getItem(PERSIST_KEY)!).state.inventory.credits).toBe(credits);
         }
+    });
+
+    it("clears only the active backup on reset, then clears all app backups on explicit device clear", () => {
+        const values = installStorage();
+        vi.stubGlobal("sessionStorage", { length: 0 });
+        const original = "wfpt_pre_reset_backup_v2";
+        for (const uid of [null, "uid-a", "uid-b"]) values.set(scopedBackupKey(original, uid), "synthetic backup");
+        values.set("another-app", "keep");
+        setStorageScope("uid-a");
+        removeScopedBackupKeys();
+        expect(values.has(scopedBackupKey(original, "uid-a"))).toBe(false);
+        expect(values.has(scopedBackupKey(original, "uid-b"))).toBe(true);
+        expect(values.has(original)).toBe(true);
+        setStorageScope(null);
+        expect(clearAllTennoHubDeviceStorage()).toBe(true);
+        expect([...values]).toEqual([["another-app", "keep"]]);
+    });
+
+    it("refuses an import if the signed-in scope changes while its parser loads", async () => {
+        installStorage();
+        const { useTrackerStore } = await import("../store");
+        const state = makeDefaultState();
+        useTrackerStore.setState({ state });
+        try {
+            setStorageScope("synthetic-a");
+            const pending = useTrackerStore.getState().importProfileViewingDataJson(
+                '{"Results":[{"DisplayName":"Other Tenno","PlayerLevel":18}]}',
+                { expectedAccountId: "synthetic-id" },
+            );
+            setStorageScope("synthetic-b");
+            expect(await pending).toMatchObject({ ok: false });
+            expect(useTrackerStore.getState().state).toBe(state);
+        } finally { useTrackerStore.setState({ state: makeDefaultState() }); }
     });
 
     it("removes only the selected account and tolerates malformed saved state", () => {

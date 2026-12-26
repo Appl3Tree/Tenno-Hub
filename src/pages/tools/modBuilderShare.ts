@@ -165,9 +165,10 @@ export async function decodeSharedBuild(encoded: string): Promise<SharedBuildPay
 }
 
 export async function buildSharedBuildUrl(payload: SharedBuildPayloadV1): Promise<string> {
+    // Strip arbitrary window.location.search params so share links stay canonical and never leak query tokens.
     const locationLike = typeof window === "undefined"
         ? { origin: "", pathname: "/Tenno-Hub/", search: "" }
-        : window.location;
+        : { origin: window.location.origin, pathname: window.location.pathname, search: "" };
     return buildRouteHref("build_planner", { b: await encodeSharedBuild(payload) }, locationLike);
 }
 

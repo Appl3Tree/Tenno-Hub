@@ -12,28 +12,25 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: read
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
-
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.24.0"
           cache: npm
@@ -42,7 +39,7 @@ jobs:
         run: npm ci
 
       - name: Cache verified catalog media pack
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .cache/catalog-media-packs
           key: catalog-media-pack-${{ hashFiles('scripts/data/catalog-media/pack-lock.v1.json') }}
@@ -66,14 +63,13 @@ jobs:
           npm run validate:catalog-media
           npm run verify:dist-budget
           npm run verify:prod-no-dev-leak
+          npx tsx scripts/verifyBuildOptimizerWorker.ts
         env:
           # TypeScript's default heap limit is too small for the current project graph.
           NODE_OPTIONS: --max-old-space-size=6144
           GH_TOKEN: ${{ github.token }}
           # Repository variable — safe to expose, not a secret.
-          # See the comment at the top of the file for setup instructions.
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
-          VITE_WARFRAME_PROXY_URL: ${{ vars.VITE_WARFRAME_PROXY_URL }}
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
@@ -81,12 +77,24 @@ jobs:
           VITE_FIREBASE_APP_CHECK_SITE_KEY: ${{ secrets.VITE_FIREBASE_APP_CHECK_SITE_KEY }}
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       # The public Actions REST artifact list can update before the internal
-      # ArtifactService queried by deploy-pages@v4. Require three consecutive
+      # ArtifactService queried by deploy-pages. Require three consecutive
       # five-second-spaced listings so both indexes have time to settle.
       - name: Wait for Pages artifact indexes to settle
         shell: bash
@@ -127,4 +135,4 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

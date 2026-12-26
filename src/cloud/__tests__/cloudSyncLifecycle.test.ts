@@ -110,14 +110,27 @@ import {
     loadCloud,
     saveCloud,
 } from "../firebaseRuntime";
-import { CloudSync } from "../cloudSync";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { CloudBoundary } from "../CloudAccount";
+import { CloudSync, cloudSync, formatCloudErrorText } from "../cloudSync";
 import { useTrackerStore } from "../../store/store";
 import { getStorageScope, setStorageScope, storageKey, writeScopedState } from "../../store/scopedStorage";
+import { getStorageScopeEpoch, scopedBackupKey, subscribeStorageScope } from "../../store/scopedStorageCore";
 
-function state(credits: number, name = ""): UserStateV2 {
+function state(credits: number, name = "", extraChars = 0): UserStateV2 {
     const base = makeDefaultState();
+    const extras: Record<string, string> = {};
+    let remaining = extraChars;
+    let index = 0;
+    while (remaining > 0) {
+        const chunkLen = Math.min(remaining, 400_000);
+        extras[`wfpt:syndicateOwned:extra_${index++}`] = "x".repeat(chunkLen);
+        remaining -= chunkLen;
+    }
     return {
         ...base,
+        ...(extraChars > 0 ? { progressExtras: extras } : {}),
         player: { ...base.player, displayName: name },
         inventory: { ...base.inventory, credits },
     };
@@ -180,7 +193,7 @@ describe("cloud progress lifecycle", () => {
     });
 
     it("uploads chunks, removes stale trailing chunks on shrink, and recovers partial data as an error", async () => {
-        const large = state(100, "x".repeat(CHUNK_CHARACTERS * 2 + 100));
+        const large = state(100, "Tenno", CHUNK_CHARACTERS * 2 + 100);
         const revision = await saveCloud("alice", large, 0);
         expect([...mocks.docs.keys()].filter(key => key.includes("/chunks/")).length).toBe(3);
         await saveCloud("alice", state(5), revision);
@@ -276,7 +289,7 @@ describe("cloud progress lifecycle", () => {
     it("wipes multi-chunk cloud progress and local account cache via CloudSync.deleteCloudProgress while preserving guest", async () => {
         const guest = state(88, "LocalGuest");
         writeScopedState(null, guest);
-        await saveCloud("alice", state(500, "Big_".concat("x".repeat(CHUNK_CHARACTERS * 2 + 50))), 0);
+        await saveCloud("alice", state(500, "BigTenno", CHUNK_CHARACTERS * 2 + 50), 0);
         expect([...mocks.docs.keys()].filter(key => key.startsWith("tennoProgress/alice/chunks/")).length).toBe(3);
 
         const sync = new CloudSync();
@@ -347,6 +360,171 @@ describe("cloud progress lifecycle", () => {
         expect(mocks.docs.has("tennoProgress/uid-del-2")).toBe(true);
         expect(sync.getSnapshot().saving).toBe(false);
         expect(sync.getSnapshot().user?.uid).toBe("uid-del-2");
+    });
+
+    it("invalidates profile session epoch on guest->signed-in loading/error and erasure without weakening signed-out storage gating", async () => {
+        const observedScopes: Array<{ uid: string | null; epoch: number }> = [];
+        const unsubScope = subscribeStorageScope((uid, epoch) => observedScopes.push({ uid, epoch }));
+        try {
+            const sync = new CloudSync();
+            stop = sync.start();
+            await vi.waitFor(() => expect(mocks.getAuthCallback()).not.toBeNull());
+
+            const epochBeforeSignIn = getStorageScopeEpoch();
+            expect(getStorageScope()).toBeNull();
+
+            // Sign into uncached account whose cloud load fails: storage UID remains null, epoch still increments
+            mocks.docs.set("tennoProgress/uid-epoch", { format: 2, revision: 1, chunkCount: 2 });
+            mocks.docs.set("tennoProgress/uid-epoch/chunks/0", { payload: "{}", revision: 1 });
+            signInAs("uid-epoch");
+
+            expect(getStorageScope()).toBeNull();
+            expect(getStorageScopeEpoch()).toBeGreaterThan(epochBeforeSignIn);
+            await vi.waitFor(() => expect(sync.getSnapshot().phase).toBe("error"));
+            expect(getStorageScope()).toBeNull();
+
+            // Local session erasure from error/null-scope state still invalidates profile session
+            mocks.docs.clear();
+            const epochBeforeErase = getStorageScopeEpoch();
+            expect(await sync.deleteCloudProgress()).toBe(false);
+            expect(getStorageScopeEpoch()).toBeGreaterThan(epochBeforeErase);
+            expect(getStorageScope()).toBeNull();
+            expect(sync.getSnapshot().message).toBe("No saved cloud progress was found. Signed out.");
+            expect(observedScopes.length).toBeGreaterThanOrEqual(2);
+        } finally {
+            unsubScope();
+        }
+    });
+
+    it("recovers idempotently when Auth deletion fails after cloud erasure without recreating cloud data across edits, reloads, or two UIDs", async () => {
+        vi.useFakeTimers();
+        mocks.reauthenticateWithPopup.mockClear();
+        mocks.deleteUser.mockReset();
+
+        const guest = state(77, "GuestIntact");
+        writeScopedState(null, guest);
+        useTrackerStore.setState({ state: guest });
+
+        await saveCloud("uid-retry-a", state(500, "RetryUserA"), 0);
+        await saveCloud("uid-other-b", state(900, "OtherUserB"), 0);
+        mocks.storage.set(scopedBackupKey("wfpt_pre_reset_backup_v2", "uid-retry-a"), "backup-a");
+        mocks.storage.set(scopedBackupKey("wfpt_pre_reset_backup_v2", "uid-other-b"), "backup-b");
+
+        const sync = new CloudSync();
+        stop = sync.start();
+        await vi.waitFor(() => expect(mocks.getAuthCallback()).not.toBeNull());
+
+        const userA = { uid: "uid-retry-a", email: "a@example.com", providerData: [{ providerId: "google.com" }] };
+        const userB = { uid: "uid-other-b", email: "b@example.com", providerData: [{ providerId: "google.com" }] };
+        mocks.auth.currentUser = userA;
+        mocks.getAuthCallback()?.(userA);
+        await vi.waitFor(() => expect(sync.getSnapshot().phase).toBe("ready"));
+        expect(getStorageScope()).toBe("uid-retry-a");
+
+        // Attempt 1: cloud wipe succeeds, then deleteUser fails with network error while store mutates mid-flight
+        const authNetErr = Object.assign(new Error("Network timeout"), { code: "auth/network-request-failed" });
+        mocks.deleteUser.mockImplementationOnce(async () => {
+            // Simulate concurrent store mutation while erasing/removing Auth: must NOT schedule sync
+            useTrackerStore.setState({ state: state(1234, "MutatedDuringDelete") });
+            throw authNetErr;
+        });
+
+        let caughtError: unknown;
+        await sync.deleteAccount().catch(err => { caughtError = err; });
+        expect(caughtError).toMatchObject({ cloudDeleted: true, cloudErased: true, code: "auth/network-request-failed" });
+        expect(formatCloudErrorText(caughtError)).toContain("Cloud progress has already been erased");
+        expect(formatCloudErrorText(caughtError)).toContain("Network unavailable. Please try again.");
+
+        // Cloud data for uid-retry-a is gone; uid-other-b is untouched; sync is paused; scope restored to guest
+        expect([...mocks.docs.keys()].filter(k => k.startsWith("tennoProgress/uid-retry-a"))).toEqual([]);
+        expect(mocks.docs.has("tennoProgress/uid-other-b")).toBe(true);
+        expect(mocks.storage.has(scopedBackupKey("wfpt_pre_reset_backup_v2", "uid-retry-a"))).toBe(false);
+        expect(mocks.storage.has(scopedBackupKey("wfpt_pre_reset_backup_v2", "uid-other-b"))).toBe(true);
+        expect(getStorageScope()).toBeNull();
+        expect(sync.getSnapshot().pendingAccountDeletion).toBe(true);
+
+        // Subsequent edits, debounce timers, flush(), and retry() must NEVER recreate tennoProgress/uid-retry-a
+        useTrackerStore.setState({ state: state(2222, "PostFailureGuestEdit") });
+        await vi.advanceTimersByTimeAsync(5000);
+        expect(await sync.flush()).toBe(true);
+        sync.retry();
+        await Promise.resolve();
+        expect(sync.getSnapshot().pendingAccountDeletion).toBe(true);
+        expect(sync.getSnapshot().phase).toBe("error");
+        expect([...mocks.docs.keys()].filter(k => k.startsWith("tennoProgress/uid-retry-a"))).toEqual([]);
+
+        // Switching to uid-other-b works normally and syncs uid-other-b without interference
+        mocks.auth.currentUser = userB;
+        mocks.getAuthCallback()?.(userB);
+        await vi.waitFor(() => expect(sync.getSnapshot().phase).toBe("ready"));
+        expect(getStorageScope()).toBe("uid-other-b");
+        expect(useTrackerStore.getState().state.inventory.credits).toBe(900);
+
+        // Switching back to uid-retry-a (or reloading) keeps uid-retry-a in pendingAccountDeletion without recreating cloud data
+        stop();
+        stop = undefined;
+        const syncReloaded = new CloudSync();
+        stop = syncReloaded.start();
+        await vi.waitFor(() => expect(mocks.getAuthCallback()).not.toBeNull());
+        mocks.auth.currentUser = userA;
+        mocks.getAuthCallback()?.(userA);
+        await vi.waitFor(() => expect(syncReloaded.getSnapshot().pendingAccountDeletion).toBe(true));
+        expect(getStorageScope()).toBeNull();
+        expect([...mocks.docs.keys()].filter(k => k.startsWith("tennoProgress/uid-retry-a"))).toEqual([]);
+
+        // Attempt 2 (idempotent retry when cloud data is already absent) completes Auth deletion cleanly
+        mocks.deleteUser.mockImplementationOnce(async () => {
+            mocks.auth.currentUser = null;
+            mocks.getAuthCallback()?.(null);
+        });
+        expect(await syncReloaded.deleteAccount()).toBe(false);
+        expect(syncReloaded.getSnapshot().phase).toBe("guest");
+        expect(syncReloaded.getSnapshot().pendingAccountDeletion).toBe(false);
+        expect(syncReloaded.getSnapshot().message).toBe("Account deleted.");
+        expect([...mocks.docs.keys()].filter(k => k.startsWith("tennoProgress/uid-retry-a"))).toEqual([]);
+        expect(mocks.docs.has("tennoProgress/uid-other-b")).toBe(true);
+    });
+
+    it("does not clobber a fresh UID session if Auth switches accounts while erasure finishes, and renders truthful UI banner", async () => {
+        await saveCloud("uid-old", state(111, "OldAccount"), 0);
+        await saveCloud("uid-fresh", state(222, "FreshAccount"), 0);
+        mocks.storage.set(scopedBackupKey("wfpt_pre_reset_backup_v2", "uid-old"), "old-backup");
+        mocks.storage.set(scopedBackupKey("wfpt_pre_reset_backup_v2", "uid-fresh"), "fresh-backup");
+
+        const stopSingleton = cloudSync.start();
+        try {
+            await vi.waitFor(() => expect(mocks.getAuthCallback()).not.toBeNull());
+            const oldUser = { uid: "uid-old", email: "old@example.com", providerData: [{ providerId: "google.com" }] };
+            const freshUser = { uid: "uid-fresh", email: "fresh@example.com", providerData: [{ providerId: "google.com" }] };
+
+            mocks.auth.currentUser = oldUser;
+            mocks.getAuthCallback()?.(oldUser);
+            await vi.waitFor(() => expect(cloudSync.getSnapshot().phase).toBe("ready"));
+
+            // First trigger partial erasure on singleton to verify CloudBoundary UI copy
+            mocks.deleteUser.mockImplementationOnce(async () => {
+                throw Object.assign(new Error("Recent login needed"), { code: "auth/requires-recent-login" });
+            });
+            await expect(cloudSync.deleteAccount()).rejects.toMatchObject({ cloudErased: true });
+            const pendingHtml = renderToStaticMarkup(createElement(CloudBoundary, null, createElement("div", null, "app")));
+            expect(pendingHtml).toContain("Account deletion incomplete");
+            expect(pendingHtml).toContain("local data will not be re-uploaded");
+
+            // Now retry deletion, and simulate a fresh user signing in while deleteUser settles
+            mocks.deleteUser.mockImplementationOnce(async () => {
+                mocks.auth.currentUser = freshUser;
+                mocks.getAuthCallback()?.(freshUser);
+            });
+            await cloudSync.deleteAccount();
+            await vi.waitFor(() => expect(cloudSync.getSnapshot().phase).toBe("ready"));
+            expect(cloudSync.getSnapshot().user?.uid).toBe("uid-fresh");
+            expect(getStorageScope()).toBe("uid-fresh");
+            expect(useTrackerStore.getState().state.inventory.credits).toBe(222);
+            expect(mocks.storage.has(scopedBackupKey("wfpt_pre_reset_backup_v2", "uid-old"))).toBe(false);
+            expect(mocks.storage.has(scopedBackupKey("wfpt_pre_reset_backup_v2", "uid-fresh"))).toBe(true);
+        } finally {
+            stopSingleton();
+        }
     });
 });
 

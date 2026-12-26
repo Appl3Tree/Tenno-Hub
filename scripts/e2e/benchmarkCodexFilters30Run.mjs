@@ -8,7 +8,7 @@ import { chromium } from "playwright";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const CANDIDATE_DIST = path.join(ROOT, "dist");
-const BASE_DIST = process.env.BASE_DIST_DIR || "/home/u1512563739157004/Repos/Tenno-Hub/dist";
+const BASE_DIST = process.env.BASE_DIST_DIR || "";
 const OUT_FILE =
     process.env.CODEX_FILTERS_PERF_OUT ||
     path.join(ROOT, "docs/product/evidence/codex-filters-performance-30run.json");
@@ -379,9 +379,10 @@ async function measureBuild(browser, label, distDir, isCandidate) {
 
 async function main() {
     fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
-    const browser = await chromium.launch({ headless: true });
+    const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?.trim();
+    const browser = await chromium.launch(executablePath ? { headless: true, executablePath } : { headless: true });
     try {
-        const baseProfiles = fs.existsSync(path.join(BASE_DIST, "index.html"))
+        const baseProfiles = BASE_DIST && fs.existsSync(path.join(BASE_DIST, "index.html"))
             ? await measureBuild(browser, "base-c148aef1", BASE_DIST, false)
             : [];
         const candidateProfiles = await measureBuild(

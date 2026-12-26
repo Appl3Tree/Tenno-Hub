@@ -1,18 +1,17 @@
 {
   "manifest_version": 3,
   "name": "Tenno Hub Official Profile Sync",
-  "version": "1.1.0",
-  "description": "Optional minimal helper that lets Tenno Hub automatically read your warframe.com gid Account ID and sync your official Warframe profile JSON.",
-  "permissions": [
-    "cookies"
-  ],
+  "version": "1.2.0",
+  "description": "Optional helper for importing your official Warframe profile into Tenno Hub after you consent.",
+  "permissions": ["storage"],
+  "optional_permissions": ["cookies"],
   "host_permissions": [
-    "https://api.warframe.com/cdn/getProfileViewingData.php*",
-    "https://api-ps4.warframe.com/cdn/getProfileViewingData.php*",
-    "https://api-xb1.warframe.com/cdn/getProfileViewingData.php*",
-    "https://api-swi.warframe.com/cdn/getProfileViewingData.php*",
-    "https://api-mob.warframe.com/cdn/getProfileViewingData.php*",
-    "https://api-and.warframe.com/cdn/getProfileViewingData.php*",
+    "https://api.warframe.com/*",
+    "https://api-ps4.warframe.com/*",
+    "https://api-xb1.warframe.com/*",
+    "https://api-swi.warframe.com/*",
+    "https://api-mob.warframe.com/*",
+    "https://api-and.warframe.com/*",
     "https://www.warframe.com/*",
     "https://warframe.com/*"
   ],
@@ -21,12 +20,18 @@
     "scripts": ["background.js"],
     "type": "module"
   },
+  "action": {
+    "default_popup": "popup.html"
+  },
   "content_scripts": [
     {
       "matches": [
-        "https://appl3tree.github.io/Tenno-Hub/*",
-        "http://localhost/*",
-        "http://127.0.0.1/*"
+        "https://appl3tree.github.io/Tenno-Hub",
+        "https://appl3tree.github.io/Tenno-Hub/*"
+      ],
+      "include_globs": [
+        "https://appl3tree.github.io/Tenno-Hub",
+        "https://appl3tree.github.io/Tenno-Hub/*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle"

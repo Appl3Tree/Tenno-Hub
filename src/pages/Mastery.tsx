@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { WorkspaceAction, WorkspaceHero, WorkspacePanel, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { InfoHint } from "../ui/components/InfoHint";
@@ -14,23 +15,79 @@ type PlannerTab = "level" | "craft" | "almost" | "all";
 function formatXp(value: number): string { return `${value.toLocaleString()} XP`; }
 
 export default function Mastery() {
-    const state = useTrackerStore((store) => store.state);
-    const addGoalCatalog = useTrackerStore((store) => store.addGoalCatalog);
-    const setMastered = useTrackerStore((store) => store.setMastered);
-    const setOverLevelMastered = useTrackerStore((store) => store.setOverLevelMastered);
+    const {
+        masteryRank,
+        mastered,
+        overLevelMastered,
+        xpByItem,
+        inventoryCounts,
+        rawGoals,
+        nodeCompleted,
+        steelPathNodeCompleted,
+        railjackIntrinsics,
+        duviriIntrinsics,
+        addGoalCatalog,
+        setMastered,
+        setOverLevelMastered,
+    } = useTrackerStore(
+        useShallow((store) => ({
+            masteryRank: store.state.player.masteryRank,
+            mastered: store.state.mastery.mastered,
+            overLevelMastered: store.state.mastery.overLevelMastered,
+            xpByItem: store.state.mastery.xpByItem,
+            inventoryCounts: store.state.inventory.counts,
+            rawGoals: store.state.goals,
+            nodeCompleted: store.state.missions.nodeCompleted,
+            steelPathNodeCompleted: store.state.missions.steelPathNodeCompleted,
+            railjackIntrinsics: store.state.intrinsics?.railjack,
+            duviriIntrinsics: store.state.intrinsics?.duviri,
+            addGoalCatalog: store.addGoalCatalog,
+            setMastered: store.setMastered,
+            setOverLevelMastered: store.setOverLevelMastered,
+        })),
+    );
     const [tab, setTab] = useState<PlannerTab>("level");
     const [category, setCategory] = useState<MasteryPlannerCategory | "All">("All");
     const [search, setSearch] = useState("");
     const [mrEligibleOnly, setMrEligibleOnly] = useState(false);
     const [hideVaulted, setHideVaulted] = useState(false);
     const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
-    const summary = useMemo(() => computeMasteryPlannerSummary(state, { category, search, mrEligibleOnly, hideVaulted }), [state, category, search, mrEligibleOnly, hideVaulted]);
+    const summary = useMemo(
+        () =>
+            computeMasteryPlannerSummary(
+                {
+                    player: { masteryRank },
+                    mastery: { mastered, overLevelMastered, xpByItem },
+                    inventory: { counts: inventoryCounts },
+                    goals: rawGoals,
+                    missions: { nodeCompleted, steelPathNodeCompleted },
+                    intrinsics: { railjack: railjackIntrinsics, duviri: duviriIntrinsics },
+                },
+                { category, search, mrEligibleOnly, hideVaulted },
+            ),
+        [
+            masteryRank,
+            mastered,
+            overLevelMastered,
+            xpByItem,
+            inventoryCounts,
+            rawGoals,
+            nodeCompleted,
+            steelPathNodeCompleted,
+            railjackIntrinsics,
+            duviriIntrinsics,
+            category,
+            search,
+            mrEligibleOnly,
+            hideVaulted,
+        ],
+    );
     const mastery = summary.mastery;
     const currentLabel = formatMasteryRankLabel(mastery.effectiveMr);
     const nextLabel = mastery.isMaxRank ? "Max" : formatMasteryRankLabel(mastery.effectiveMr + 1);
     const progressWidth = `${Math.round(mastery.progressFraction * 100)}%`;
     const items = tab === "level" ? summary.levelUpNow : tab === "craft" ? summary.craftRightNow : tab === "almost" ? summary.almostReady : summary.allUnmastered;
-    const goals = state.goals ?? [];
+    const goals = rawGoals ?? [];
     const goalIds = new Set(goals.filter((goal) => goal.type === "item" && goal.isActive !== false).map((goal) => goal.catalogId));
     const visibleSelectedItems = items.filter((item) => selectedIds.has(item.catalogId));
     const selectedCount = visibleSelectedItems.length;
@@ -96,7 +153,7 @@ export default function Mastery() {
                     <div>Railjack <span className="font-mono text-[color:var(--wf-text)]">{mastery.breakdown.railjackIntrinsics.toLocaleString()}</span></div>
                     <div>Duviri <span className="font-mono text-[color:var(--wf-text)]">{mastery.breakdown.duviriIntrinsics.toLocaleString()}</span></div>
                 </div>}
-                {mastery.totalXp === 0 && state.player.masteryRank == null && <div className="mt-3 rounded-xl border border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] px-3 py-2 text-sm text-[color:var(--wf-accent-text)]">Import your profile or mark mastered items below to start an exact progression view.</div>}
+                {mastery.totalXp === 0 && masteryRank == null && <div className="mt-3 rounded-xl border border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] px-3 py-2 text-sm text-[color:var(--wf-accent-text)]">Import your profile or mark mastered items below to start an exact progression view.</div>}
             </WorkspacePanel>
 
             <WorkspaceSection title="Category Completion" subtitle="Select a category to focus the action lists below.">

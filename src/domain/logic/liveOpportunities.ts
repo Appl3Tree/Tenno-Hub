@@ -1,5 +1,6 @@
 import { filterWorldStateNodeContent } from "../../lib/worldStateVisibility";
 import {
+    getActionableWorldActivityFeed,
     getCurrentWorldAlerts,
     getCurrentWorldEvents,
     isWorldStateEntryActive,
@@ -411,14 +412,19 @@ function getLockStateForNode(
 }
 
 function activeSnapshotData(raw: WorldStateData, now: number): WorldStateData {
+    const activities = getActionableWorldActivityFeed(raw);
+    const fallback = raw.officialFallback;
     return {
         ...raw,
-        fissures: raw.fissures.filter((entry) => isWorldStateEntryActive(entry, now)),
-        invasions: raw.invasions.filter((entry) => !entry.completed),
-        events: getCurrentWorldEvents(raw.events, now),
-        alerts: getCurrentWorldAlerts(raw.alerts, now),
-        voidTrader: raw.voidTrader && isWorldStateEntryActive(raw.voidTrader, now) ? raw.voidTrader : null,
-        duviriCycle: raw.duviriCycle && isWorldStateEntryActive(raw.duviriCycle, now) ? raw.duviriCycle : null,
+        fissures: raw.fissures.filter((entry) =>
+            (!fallback || (entry.isStorm ? fallback.hasVoidStorms : fallback.hasFissures)) && isWorldStateEntryActive(entry, now),
+        ),
+        invasions: activities.invasions.filter((entry) => !entry.completed),
+        events: getCurrentWorldEvents(activities.events, now),
+        alerts: getCurrentWorldAlerts(activities.alerts, now),
+        voidTrader: !fallback && raw.voidTrader && isWorldStateEntryActive(raw.voidTrader, now) ? raw.voidTrader : null,
+        vaultTrader: fallback ? null : raw.vaultTrader,
+        duviriCycle: !fallback && raw.duviriCycle && isWorldStateEntryActive(raw.duviriCycle, now) ? raw.duviriCycle : null,
     };
 }
 

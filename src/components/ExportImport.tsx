@@ -7,13 +7,27 @@ import {
     isConnected,
     connect,
     disconnect,
+    forgetDriveBrowserConnection,
     saveToGoogleDrive,
     restoreFromGoogleDrive,
     getDriveBackupFileName,
+    resolveDriveBackupFileName,
     getLastSyncTime,
     getLastSyncLink,
+    sanitizeGoogleDriveLink,
     wasConnected,
 } from "../lib/googleDrive";
+import {
+    MAX_IMPORT_BYTES,
+    assertFileSizeWithinImportLimit,
+    assertTextWithinImportLimit,
+    readResponseTextWithLimit,
+} from "../lib/importBounds";
+import {
+    getStorageScope,
+    getStorageScopeEpoch,
+    subscribeStorageScope,
+} from "../store/scopedStorageCore";
 import { WorkspaceConfirmModal, WorkspacePanel } from "./workspace/WorkspaceChrome";
 import { InfoHint } from "../ui/components/InfoHint";
 
@@ -41,105 +55,221 @@ function formatRelativeTime(iso: string): string {
     return `${d} day${d === 1 ? "" : "s"} ago`;
 }
 
-const MAX_IMPORT_FILE_BYTES = 25 * 1024 * 1024;
-
 function errorMessage(error: unknown, fallback: string): string {
     return error instanceof Error ? error.message : fallback;
 }
 
-function validateGoogleDriveUrl(raw: string | null | undefined): string | null {
-    if (typeof raw !== "string" || !raw.trim()) return null;
-    try {
-        const parsed = new URL(raw);
-        if (
-            parsed.protocol !== "https:" ||
-            (parsed.hostname !== "drive.google.com" && parsed.hostname !== "docs.google.com")
-        ) {
-            return null;
-        }
-        return parsed.toString();
-    } catch {
-        return null;
-    }
+type BackupInputFile = Pick<File, "name" | "size"> & {
+    stream?: () => ReadableStream<Uint8Array>;
+    text: () => Promise<string>;
+};
+
+async function readBackupFileWithinLimit(file: BackupInputFile): Promise<string> {
+    assertFileSizeWithinImportLimit(file, MAX_IMPORT_BYTES);
+    const raw = typeof file.stream === "function"
+        ? await readResponseTextWithLimit(new Response(file.stream()), "Backup file", MAX_IMPORT_BYTES)
+        : await file.text();
+    assertTextWithinImportLimit(raw, "Backup file", MAX_IMPORT_BYTES);
+    return raw;
 }
+
+type DriveBusyAction = "connect" | "save" | "restore" | "disconnect" | null;
+
+interface ScopedUiOperation {
+    opId: number;
+    scope: string | null;
+    storageEpoch: number;
+}
+
 // ── Google Drive section ──────────────────────────────────────────────────────
 
 function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
     const restoreProgressPackJson = useTrackerStore((s) => s.restoreProgressPackJson);
 
     const configured = isConfigured();
-    const [connected, setConnected]     = useState(isConnected);
+    const [connected, setConnected] = useState(isConnected);
+    const [previouslyConnectedFlag, setPreviouslyConnectedFlag] = useState(() => wasConnected());
+    const [activeUid, setActiveUid] = useState<string | null>(() => getStorageScope());
+    const [backupFileName, setBackupFileName] = useState<string>(() => getDriveBackupFileName());
     const [driveStatus, setDriveStatus] = useState<{ msg: string; ok: boolean } | null>(null);
-    const [busy, setBusy]               = useState(false);
-    const [lastSync, setLastSync]       = useState<string | null>(getLastSyncTime);
-    const [lastSyncLink, setLastSyncLink] = useState<string | null>(() => validateGoogleDriveUrl(getLastSyncLink()));
-    const [driveConfirm, setDriveConfirm] = useState<"restore" | "disconnect" | null>(null);
-    // True when the user previously connected but the in-memory token has expired
-    // (happens on every page reload — GIS token model is ephemeral by design).
-    const previouslyConnected = !connected && wasConnected();
+    const [busyAction, setBusyAction] = useState<DriveBusyAction>(null);
+    const [lastSync, setLastSync] = useState<string | null>(getLastSyncTime);
+    const [lastSyncLink, setLastSyncLink] = useState<string | null>(() => sanitizeGoogleDriveLink(getLastSyncLink()));
+    const [driveConfirm, setDriveConfirm] = useState<"restore" | "disconnect" | "forget" | null>(null);
 
-    // Refresh connected state whenever window regains focus (e.g. after OAuth popup)
+    const uiOpEpochRef = useRef(0);
+    const busy = busyAction !== null;
+    const previouslyConnected = !connected && previouslyConnectedFlag;
+
+    function beginDriveOperation(action: Exclude<DriveBusyAction, null>): ScopedUiOperation {
+        const opId = ++uiOpEpochRef.current;
+        setBusyAction(action);
+        setDriveStatus(null);
+        return {
+            opId,
+            scope: getStorageScope(),
+            storageEpoch: getStorageScopeEpoch(),
+        };
+    }
+
+    function isOperationCurrent(op: ScopedUiOperation): boolean {
+        return (
+            uiOpEpochRef.current === op.opId &&
+            getStorageScope() === op.scope &&
+            getStorageScopeEpoch() === op.storageEpoch
+        );
+    }
+
+    // Refresh connected state on focus and clear all transient UI/in-flight state on scope switch (including ABA).
     useEffect(() => {
-        const onFocus = () => setConnected(isConnected());
-        window.addEventListener("focus", onFocus);
-        return () => window.removeEventListener("focus", onFocus);
+        const refreshFileName = (scope: string | null, epochSnapshot: number) => {
+            setBackupFileName(getDriveBackupFileName(scope));
+            void resolveDriveBackupFileName(scope)
+                .then((resolved) => {
+                    if (getStorageScope() === scope && getStorageScopeEpoch() === epochSnapshot) {
+                        setBackupFileName(resolved);
+                    }
+                })
+                .catch(() => undefined);
+        };
+
+        const syncFromScope = () => {
+            const currentScope = getStorageScope();
+            const currentEpoch = getStorageScopeEpoch();
+            setActiveUid(currentScope);
+            setConnected(isConnected());
+            setPreviouslyConnectedFlag(wasConnected(currentScope));
+            setLastSync(getLastSyncTime(currentScope));
+            setLastSyncLink(sanitizeGoogleDriveLink(getLastSyncLink(currentScope)));
+            refreshFileName(currentScope, currentEpoch);
+        };
+
+        syncFromScope();
+        window.addEventListener("focus", syncFromScope);
+        const unsubScope = subscribeStorageScope(() => {
+            uiOpEpochRef.current += 1;
+            setBusyAction(null);
+            setDriveStatus(null);
+            setDriveConfirm(null);
+            syncFromScope();
+        });
+        return () => {
+            uiOpEpochRef.current += 1;
+            window.removeEventListener("focus", syncFromScope);
+            unsubScope();
+        };
     }, []);
 
     async function handleConnect() {
-        setBusy(true);
-        setDriveStatus(null);
+        const op = beginDriveOperation("connect");
         try {
             await connect();
-            setConnected(true);
+            if (!isOperationCurrent(op)) return;
+            setConnected(isConnected());
+            setPreviouslyConnectedFlag(wasConnected(op.scope));
+            setLastSync(getLastSyncTime(op.scope));
+            setLastSyncLink(sanitizeGoogleDriveLink(getLastSyncLink(op.scope)));
+            setBackupFileName(getDriveBackupFileName(op.scope));
             setDriveStatus({ msg: "Connected to Google Drive.", ok: true });
         } catch (error: unknown) {
+            if (!isOperationCurrent(op)) return;
+            setConnected(isConnected());
+            setPreviouslyConnectedFlag(wasConnected(op.scope));
             setDriveStatus({ msg: errorMessage(error, "Connection failed."), ok: false });
         } finally {
-            setBusy(false);
+            if (uiOpEpochRef.current === op.opId) {
+                setBusyAction(null);
+            }
         }
     }
 
     async function handleSave() {
-        setBusy(true);
-        setDriveStatus(null);
+        const op = beginDriveOperation("save");
         try {
             const json = exportJson();
+            assertTextWithinImportLimit(json, "Google Drive backup", MAX_IMPORT_BYTES);
             const result = await saveToGoogleDrive(json);
+            if (!isOperationCurrent(op)) return;
+            setConnected(isConnected());
+            setPreviouslyConnectedFlag(wasConnected(op.scope));
+            setBackupFileName(result.name);
             setLastSync(result.modifiedTime);
-            setLastSyncLink(validateGoogleDriveUrl(result.webViewLink));
-            setDriveStatus({ msg: `Saved to Google Drive as ${getDriveBackupFileName()}.`, ok: true });
+            setLastSyncLink(sanitizeGoogleDriveLink(result.webViewLink));
+            setDriveStatus({ msg: `Saved to Google Drive as ${result.name}.`, ok: true });
         } catch (error: unknown) {
+            if (!isOperationCurrent(op)) return;
+            setConnected(isConnected());
+            setPreviouslyConnectedFlag(wasConnected(op.scope));
             setDriveStatus({ msg: errorMessage(error, "Save failed."), ok: false });
         } finally {
-            setBusy(false);
+            if (uiOpEpochRef.current === op.opId) {
+                setBusyAction(null);
+            }
         }
     }
 
     async function executeRestore() {
         setDriveConfirm(null);
-        setBusy(true);
-        setDriveStatus(null);
+        const op = beginDriveOperation("restore");
         try {
             const json = await restoreFromGoogleDrive();
-            const res  = restoreProgressPackJson(json);
+            if (!isOperationCurrent(op)) return;
+            assertTextWithinImportLimit(json, "Google Drive backup", MAX_IMPORT_BYTES);
+            if (!isOperationCurrent(op)) return;
+            const res = restoreProgressPackJson(json);
+            if (!isOperationCurrent(op)) return;
+            setConnected(isConnected());
+            setPreviouslyConnectedFlag(wasConnected(op.scope));
             setDriveStatus({
                 msg: res.ok ? "Progress restored from Google Drive." : (res.error ?? "Restore failed."),
                 ok: res.ok,
             });
         } catch (error: unknown) {
+            if (!isOperationCurrent(op)) return;
+            setConnected(isConnected());
+            setPreviouslyConnectedFlag(wasConnected(op.scope));
             setDriveStatus({ msg: errorMessage(error, "Restore failed."), ok: false });
         } finally {
-            setBusy(false);
+            if (uiOpEpochRef.current === op.opId) {
+                setBusyAction(null);
+            }
         }
     }
 
     async function executeDisconnect() {
         setDriveConfirm(null);
-        await disconnect();
+        const op = beginDriveOperation("disconnect");
+        try {
+            await disconnect();
+            if (!isOperationCurrent(op)) return;
+            setConnected(false);
+            setPreviouslyConnectedFlag(false);
+            setLastSync(null);
+            setLastSyncLink(null);
+            setDriveStatus({ msg: "Disconnected from Google Drive and cleared this browser's Drive reference.", ok: true });
+        } catch (error: unknown) {
+            if (!isOperationCurrent(op)) return;
+            setDriveStatus({ msg: errorMessage(error, "Disconnect failed."), ok: false });
+        } finally {
+            if (uiOpEpochRef.current === op.opId) {
+                setBusyAction(null);
+            }
+        }
+    }
+
+    function executeForgetBrowser() {
+        setDriveConfirm(null);
+        uiOpEpochRef.current += 1;
+        setBusyAction(null);
+        forgetDriveBrowserConnection(activeUid);
         setConnected(false);
+        setPreviouslyConnectedFlag(false);
         setLastSync(null);
         setLastSyncLink(null);
-        setDriveStatus(null);
+        setDriveStatus({
+            msg: "Cleared saved Google Drive reference in this browser (your Google account authorization is unchanged).",
+            ok: true,
+        });
     }
 
     return (
@@ -169,21 +299,26 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                 <div className="mt-2 space-y-1.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2.5 text-sm text-[color:var(--wf-text-muted)]">
                     <p>
                         <span className="font-medium text-[color:var(--wf-text-strong)]">What this does: </span>
-                        Your progress is normally stored only in <span className="text-[color:var(--wf-text)]">this browser</span>.
-                        If you clear your browser data, it's gone. Google Drive Backup saves a copy of your progress
-                        to a file in <span className="text-[color:var(--wf-text)]">your own Google Drive</span> so you can
-                        restore it anytime — or pick it up on another device.
+                        Google Drive Backup saves an explicit JSON snapshot of the{" "}
+                        <span className="text-[color:var(--wf-text)]">
+                            {activeUid ? "active signed-in Tenno-Hub profile" : "local guest profile"}
+                        </span>{" "}
+                        to <span className="text-[color:var(--wf-text)]">your own Google Drive</span> so you can keep an independent
+                        backup or restore that same profile on another device.
                     </p>
                     <p>
-                        <span className="font-medium text-[color:var(--wf-text-strong)]">Privacy: </span>
-                        The app only gets permission to access the single file it creates
-                        (<span className="font-mono text-xs text-[color:var(--wf-text)]">wf-tracker-progress.json</span>).
-                        It cannot read, modify, or see anything else in your Drive.
+                        <span className="font-medium text-[color:var(--wf-text-strong)]">Privacy &amp; isolation: </span>
+                        Uses Google’s <span className="font-mono text-xs text-[color:var(--wf-text)]">drive.file</span> scope,
+                        which grants access only to Drive files created or explicitly opened by this app
+                        (such as <span className="font-mono text-xs text-[color:var(--wf-text)]">{backupFileName}</span>),
+                        not the rest of your Drive. Backup namespaces and browser references are isolated per Tenno-Hub profile
+                        without storing plain account UIDs, and sessions reset whenever you switch accounts.
                     </p>
                     <p className="text-xs text-[color:var(--wf-text-dim)]">
-                        Saves are <span className="text-[color:var(--wf-text-muted)]">manual</span> — your Drive file only updates when you click
-                        "Save to Drive". Nothing is sent automatically.
-                        The Drive connection lasts for the current browser session only; you'll need to reconnect after a page reload.
+                        Saves and connections are <span className="text-[color:var(--wf-text-muted)]">manual</span> — OAuth never runs
+                        in the background, and older unscoped <span className="font-mono">wf-tracker-progress.json</span> files are
+                        never reused silently (download from Drive and use <span className="text-[color:var(--wf-text-muted)]">Replace from Backup File</span> or{" "}
+                        <span className="text-[color:var(--wf-text-muted)]">Merge from File</span> to import one intentionally).
                     </p>
                 </div>
             </div>
@@ -198,35 +333,45 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                 <div className="space-y-3">
                     {!connected ? (
                         <div className="space-y-3">
-                            {/* Previously connected — show reconnect prompt */}
+                            {/* Previously connected — show reconnect prompt + forget option */}
                             {previouslyConnected && (
                                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)] px-3 py-2.5 text-xs text-[color:var(--wf-warning)]">
                                     <span>
                                         <span className="font-semibold">Session expired.</span>{" "}
-                                        Google Drive connections aren't saved between page loads — click to reconnect.
+                                        Google Drive tokens stay in memory only — click Reconnect to authorize again, or clear this browser's saved reference.
                                     </span>
-                                    <button
-                                        type="button"
-                                        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-surface-1)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-warning)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:opacity-50"
-                                        onClick={handleConnect}
-                                        disabled={busy}
-                                    >
-                                        {busy ? "Connecting…" : "Reconnect"}
-                                    </button>
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <button
+                                            type="button"
+                                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-surface-1)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-warning)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:opacity-50"
+                                            onClick={() => { void handleConnect(); }}
+                                            disabled={busy}
+                                        >
+                                            {busyAction === "connect" ? "Connecting…" : "Reconnect"}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:text-[color:var(--wf-danger)] disabled:opacity-50"
+                                            onClick={() => setDriveConfirm("forget")}
+                                            disabled={busy}
+                                        >
+                                            Forget this browser
+                                        </button>
+                                    </div>
                                 </div>
                             )}
                             <div className="flex flex-wrap items-center gap-3">
                                 <button
                                     type="button"
                                     className="inline-flex items-center gap-2 rounded-lg border border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] px-4 py-2 text-sm font-semibold text-[color:var(--wf-info)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:opacity-50"
-                                    onClick={handleConnect}
+                                    onClick={() => { void handleConnect(); }}
                                     disabled={busy}
                                 >
                                     <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
-                                    {busy ? "Connecting…" : "Connect Google Drive"}
+                                    {busyAction === "connect" ? "Connecting…" : "Connect Google Drive"}
                                 </button>
                                 <span className="text-xs text-[color:var(--wf-text-dim)]">
-                                    A Google sign-in window will open.
+                                    A Google sign-in window will open for the {activeUid ? "signed-in Tenno-Hub profile" : "local guest profile"}.
                                 </span>
                             </div>
                         </div>
@@ -236,11 +381,11 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                 <button
                                     type="button"
                                     className="inline-flex items-center gap-2 rounded-lg border border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] px-4 py-2 text-sm font-semibold text-[color:var(--wf-success)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:opacity-50"
-                                    onClick={handleSave}
+                                    onClick={() => { void handleSave(); }}
                                     disabled={busy}
                                 >
                                     <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
-                                    {busy ? "Saving…" : "Save to Drive"}
+                                    {busyAction === "save" ? "Saving…" : "Save to Drive"}
                                 </button>
                                 <button
                                     type="button"
@@ -249,11 +394,14 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                     disabled={busy}
                                 >
                                     <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polyline points="8 16 12 12 16 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
-                                    {busy ? "Restoring…" : "Restore from Drive"}
+                                    {busyAction === "restore" ? "Restoring…" : "Restore from Drive"}
                                 </button>
                             </div>
 
                             <div className="flex flex-wrap items-center gap-4 text-xs text-[color:var(--wf-text-dim)]">
+                                <span>
+                                    Target: <span className="text-[color:var(--wf-text-muted)]">{activeUid ? "Signed-in Cloud Sync profile" : "Local guest profile"}</span>
+                                </span>
                                 {lastSync && (
                                     <span>
                                         Last saved: <span className="text-[color:var(--wf-text-muted)]">{formatRelativeTime(lastSync)}</span>
@@ -261,7 +409,7 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                     </span>
                                 )}
                                 {(() => {
-                                    const safeSyncLink = validateGoogleDriveUrl(lastSyncLink);
+                                    const safeSyncLink = sanitizeGoogleDriveLink(lastSyncLink);
                                     return safeSyncLink ? (
                                         <a
                                             href={safeSyncLink}
@@ -275,11 +423,19 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                 })()}
                                 <button
                                     type="button"
-                                    className="text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-danger)]"
+                                    className="text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-text-strong)] disabled:opacity-50"
+                                    onClick={() => setDriveConfirm("forget")}
+                                    disabled={busy}
+                                >
+                                    Forget this browser
+                                </button>
+                                <button
+                                    type="button"
+                                    className="text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-danger)] disabled:opacity-50"
                                     onClick={() => setDriveConfirm("disconnect")}
                                     disabled={busy}
                                 >
-                                    Disconnect
+                                    {busyAction === "disconnect" ? "Disconnecting…" : "Disconnect"}
                                 </button>
                             </div>
                         </div>
@@ -297,7 +453,9 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
             <WorkspaceConfirmModal
                 open={driveConfirm === "restore"}
                 title="Restore from Google Drive?"
-                message="This will overwrite your current local progress with the backup stored in Google Drive."
+                message={activeUid
+                    ? `Source: Google Drive (${backupFileName}). Destination: this browser and your signed-in Firebase Cloud Sync profile. Restoring overwrites your active progress and syncs the restored state to Firebase Cloud Sync.`
+                    : `Source: Google Drive (${backupFileName}). Destination: this browser's local guest profile. Restoring overwrites your active local progress in this browser.`}
                 confirmLabel="Restore from Drive"
                 danger
                 onConfirm={() => { void executeRestore(); }}
@@ -306,9 +464,17 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
             <WorkspaceConfirmModal
                 open={driveConfirm === "disconnect"}
                 title="Disconnect from Google Drive?"
-                message="This only removes the connection in this browser. Your backup file in Drive is not deleted."
+                message="Revokes this session's Google OAuth token and clears the saved Drive file reference for this profile in this browser. Your backup file in Google Drive is not deleted."
                 confirmLabel="Disconnect"
                 onConfirm={() => { void executeDisconnect(); }}
+                onCancel={() => setDriveConfirm(null)}
+            />
+            <WorkspaceConfirmModal
+                open={driveConfirm === "forget"}
+                title="Forget Google Drive on this browser?"
+                message="Clears this profile's cached Google Drive file reference, sync timestamp, and active session from this browser without revoking Google account OAuth permissions or deleting your Drive file."
+                confirmLabel="Forget this browser"
+                onConfirm={executeForgetBrowser}
                 onCancel={() => setDriveConfirm(null)}
             />
         </WorkspacePanel>
@@ -317,15 +483,23 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
 
 // ── Main component ────────────────────────────────────────────────────────────
 
+interface PendingFileRestore {
+    raw: string;
+    scope: string | null;
+    storageEpoch: number;
+}
+
 export default function ExportImport() {
     const exportProgressPackJson = useTrackerStore((s) => s.exportProgressPackJson);
     const importProgressPackJson = useTrackerStore((s) => s.importProgressPackJson);
     const restoreProgressPackJson = useTrackerStore((s) => s.restoreProgressPackJson);
 
+    const [activeScopeUid, setActiveScopeUid] = useState<string | null>(() => getStorageScope());
     const [text, setText] = useState("");
     const [status, setStatus] = useState<{ msg: string; ok: boolean } | null>(null);
-    const [pendingRestore, setPendingRestore] = useState<string | null>(null);
+    const [pendingRestore, setPendingRestore] = useState<PendingFileRestore | null>(null);
     const fileModeRef = useRef<"merge" | "replace">("merge");
+    const packOpEpochRef = useRef(0);
     const fileRef = useRef<HTMLInputElement | null>(null);
     const replaceButtonRef = useRef<HTMLButtonElement | null>(null);
     const replaceCancelRef = useRef<HTMLButtonElement | null>(null);
@@ -334,18 +508,66 @@ export default function ExportImport() {
         if (pendingRestore) replaceCancelRef.current?.focus();
     }, [pendingRestore]);
 
+    useEffect(() => {
+        const unsubScope = subscribeStorageScope(() => {
+            packOpEpochRef.current += 1;
+            fileModeRef.current = "merge";
+            if (fileRef.current) {
+                fileRef.current.value = "";
+            }
+            setActiveScopeUid(getStorageScope());
+            setText("");
+            setStatus(null);
+            setPendingRestore(null);
+        });
+        return () => {
+            packOpEpochRef.current += 1;
+            unsubScope();
+        };
+    }, []);
+
     function openFilePicker(mode: "merge" | "replace") {
         fileModeRef.current = mode;
         fileRef.current?.click();
     }
 
+    function handleTextChange(nextValue: string) {
+        try {
+            assertTextWithinImportLimit(nextValue, "Progress Pack", MAX_IMPORT_BYTES);
+            setText(nextValue);
+        } catch (error: unknown) {
+            setStatus({ msg: errorMessage(error, "Progress Pack exceeds the 25 MiB size limit."), ok: false });
+        }
+    }
+
     function handleImportText() {
-        if (!text.trim()) { setStatus({ msg: "Nothing to import — paste your progress pack first.", ok: false }); return; }
+        if (!text.trim()) {
+            setStatus({ msg: "Nothing to import — paste your progress pack first.", ok: false });
+            return;
+        }
+        try {
+            assertTextWithinImportLimit(text, "Progress Pack", MAX_IMPORT_BYTES);
+        } catch (error: unknown) {
+            setStatus({ msg: errorMessage(error, "Progress Pack exceeds the 25 MiB size limit."), ok: false });
+            return;
+        }
         const res = importProgressPackJson(text);
         setStatus({ msg: res.ok ? "Progress Pack merged successfully." : (res.error ?? "Merge failed."), ok: res.ok });
     }
 
-    function handleImportFile(raw: string, mode: "merge" | "replace") {
+    function handleImportFile(
+        raw: string,
+        mode: "merge" | "replace",
+        scope: string | null,
+        storageEpoch: number,
+    ) {
+        try {
+            assertTextWithinImportLimit(raw, "Backup file", MAX_IMPORT_BYTES);
+        } catch (error: unknown) {
+            setStatus({ msg: errorMessage(error, "Backup file exceeds the 25 MiB size limit."), ok: false });
+            return;
+        }
+
         if (mode === "replace") {
             let parsed: unknown;
             try {
@@ -359,20 +581,44 @@ export default function ExportImport() {
                 setStatus({ msg: "Incompatible or outdated backup file.", ok: false });
                 return;
             }
-            setPendingRestore(raw);
+            if (getStorageScope() !== scope || getStorageScopeEpoch() !== storageEpoch) {
+                return;
+            }
+            setPendingRestore({ raw, scope, storageEpoch });
             setStatus(null);
             return;
         }
 
+        if (getStorageScope() !== scope || getStorageScopeEpoch() !== storageEpoch) {
+            return;
+        }
         const res = importProgressPackJson(raw);
         setStatus({ msg: res.ok ? "Progress Pack merged successfully." : (res.error ?? "Merge failed."), ok: res.ok });
     }
 
     function confirmReplaceFromFile() {
         if (!pendingRestore) return;
-        const res = restoreProgressPackJson(pendingRestore);
+        if (
+            getStorageScope() !== pendingRestore.scope ||
+            getStorageScopeEpoch() !== pendingRestore.storageEpoch
+        ) {
+            setPendingRestore(null);
+            return;
+        }
+        try {
+            assertTextWithinImportLimit(pendingRestore.raw, "Backup file", MAX_IMPORT_BYTES);
+        } catch (error: unknown) {
+            setPendingRestore(null);
+            setStatus({ msg: errorMessage(error, "Backup file exceeds the 25 MiB size limit."), ok: false });
+            return;
+        }
+        const res = restoreProgressPackJson(pendingRestore.raw);
         setStatus({
-            msg: res.ok ? "Backup restored. Current local progress was replaced." : (res.error ?? "Restore failed."),
+            msg: res.ok
+                ? (pendingRestore.scope
+                    ? "Backup restored to this browser and queued for Firebase Cloud Sync."
+                    : "Backup restored to this browser's local guest profile.")
+                : (res.error ?? "Restore failed."),
             ok: res.ok,
         });
         setPendingRestore(null);
@@ -384,8 +630,8 @@ export default function ExportImport() {
             <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4">
                 <div className="text-lg font-semibold">Progress Pack</div>
                 <div className="text-sm text-[color:var(--wf-text-muted)] mt-1">
-                    Export your entire local progress to JSON so you can back it up or move it to another device.
-                    Merge another pack with this browser, or replace local progress from a backup file.
+                    Export your active profile progress to JSON so you can back it up or move it to another device.
+                    Merge another pack into the active profile, or replace active progress from a verified backup file.
                 </div>
 
                 <div className="mt-4 flex flex-wrap gap-2">
@@ -401,7 +647,7 @@ export default function ExportImport() {
                     </button>
                     <button
                         className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-[color:var(--wf-text-strong)] text-sm hover:bg-[color:var(--wf-hover)] transition-colors"
-                        onClick={() => setText(exportProgressPackJson())}
+                        onClick={() => handleTextChange(exportProgressPackJson())}
                     >
                         Copy to Text Area
                     </button>
@@ -429,13 +675,33 @@ export default function ExportImport() {
                             if (!file) return;
                             const mode = fileModeRef.current;
                             fileModeRef.current = "merge";
-                            if (file.size > MAX_IMPORT_FILE_BYTES) {
-                                setStatus({ msg: "Backup file exceeds the 25 MiB size limit.", ok: false });
+                            const opId = ++packOpEpochRef.current;
+                            const startScope = getStorageScope();
+                            const startStorageEpoch = getStorageScopeEpoch();
+                            try {
+                                const raw = await readBackupFileWithinLimit(file);
+                                if (
+                                    packOpEpochRef.current !== opId ||
+                                    getStorageScope() !== startScope ||
+                                    getStorageScopeEpoch() !== startStorageEpoch
+                                ) {
+                                    return;
+                                }
+                                handleImportFile(raw, mode, startScope, startStorageEpoch);
+                            } catch (error: unknown) {
+                                if (
+                                    packOpEpochRef.current === opId &&
+                                    getStorageScope() === startScope &&
+                                    getStorageScopeEpoch() === startStorageEpoch
+                                ) {
+                                    setStatus({
+                                        msg: errorMessage(error, "Backup file exceeds the 25 MiB size limit."),
+                                        ok: false,
+                                    });
+                                }
+                            } finally {
                                 e.target.value = "";
-                                return;
                             }
-                            handleImportFile(await file.text(), mode);
-                            e.target.value = "";
                         }}
                     />
                 </div>
@@ -465,11 +731,12 @@ export default function ExportImport() {
                         }}
                         className="mt-4 rounded-xl border border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] p-4">
                         <h3 id="progress-pack-replace-title" className="font-semibold text-[color:var(--wf-warning)]">
-                            Replace current local progress?
+                            Replace active profile progress?
                         </h3>
                         <p id="progress-pack-replace-description" className="mt-1 text-sm text-[color:var(--wf-text)]">
-                            This backup replaces Progress Pack data in this browser, including inventory and saved progress.
-                            Download a backup first if you need to keep the current state.
+                            {activeScopeUid
+                                ? "Source: selected backup file. Destination: this browser and your signed-in Firebase Cloud Sync profile. Replacing overwrites your active progress and queues a Firebase Cloud Sync upload. Download a backup first if you need to keep the current state."
+                                : "Source: selected backup file. Destination: this browser's local guest profile. Replacing overwrites your active local progress in this browser. Download a backup first if you need to keep the current state."}
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                             <button ref={replaceCancelRef} type="button" className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
@@ -484,7 +751,7 @@ export default function ExportImport() {
                                     confirmReplaceFromFile();
                                     replaceButtonRef.current?.focus();
                                 }}>
-                                Replace local progress
+                                Replace progress
                             </button>
                         </div>
                     </div>
@@ -493,7 +760,7 @@ export default function ExportImport() {
                 <textarea
                     className="mt-4 w-full min-h-[180px] rounded-xl bg-[color:var(--wf-surface-input)] border border-[color:var(--wf-border-input)] px-3 py-2 text-[color:var(--wf-text-strong)] font-mono text-xs resize-y focus:outline-none focus:border-[color:var(--wf-accent-border)]"
                     value={text}
-                    onChange={(e) => setText(e.target.value)}
+                    onChange={(e) => handleTextChange(e.target.value)}
                     placeholder="Paste a Progress Pack here to merge, or use 'Copy to Text Area' to export…"
                 />
 
@@ -528,12 +795,12 @@ export default function ExportImport() {
                 <span>Backup and restore help</span>
                 <InfoHint label="Backup and restore help">
                     <div className="space-y-2">
-                        <p>Your progress is stored in this browser. Download a backup before replacing or merging data.</p>
+                        <p>Download a backup before replacing or merging data.</p>
                         <ol className="list-decimal list-inside space-y-1">
-                            <li>Download Backup saves a JSON file.</li>
-                            <li>Merge from File combines it with current progress; Replace from Backup File restores it exactly.</li>
-                            <li>Copy to Text Area lets you move the JSON manually and Merge from Text imports it.</li>
-                            <li>Google Drive Backup can preserve a copy across devices when enabled.</li>
+                            <li>Download Backup saves a JSON file of the active profile.</li>
+                            <li>Merge from File combines it with active progress; Replace from Backup File restores it after confirmation.</li>
+                            <li>Copy to Text Area lets you move the JSON manually and Merge from Text imports it (up to 25 MiB).</li>
+                            <li>Google Drive Backup stores a per-profile snapshot in your Drive; download older unscoped files from drive.google.com to import manually.</li>
                         </ol>
                     </div>
                 </InfoHint>

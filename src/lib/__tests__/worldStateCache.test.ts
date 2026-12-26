@@ -131,6 +131,69 @@ describe("shared World State service", () => {
         expect(service.getWorldStateSnapshot().data?.apiTimestamp).toBe("2026-11-11T14:56:00.000Z");
     });
 
+    it.each(["regressed timestamp", "stale source"])("never publishes a superseded official overlay after a %s", async (reason) => {
+        vi.useFakeTimers();
+        vi.setSystemTime(NOW);
+        const storage = { getItem: vi.fn(() => null), setItem: vi.fn() };
+        vi.stubGlobal("window", { localStorage: storage });
+
+        const hasBaseline = reason === "regressed timestamp";
+        const oldCommunity = new Date(NOW - (hasBaseline ? 2 : 30) * 60_000).toISOString();
+        const pendingOfficial = Promise.withResolvers<Response>();
+        const officialStarted = Promise.withResolvers<RequestInit["signal"]>();
+        const mockFetch = vi.fn<typeof fetch>();
+        if (hasBaseline) mockFetch.mockResolvedValueOnce(response({ timestamp: new Date(NOW - 60_000).toISOString() }));
+        mockFetch
+            .mockResolvedValueOnce(response({ timestamp: oldCommunity, buildLabel: "old" }))
+            .mockImplementationOnce((_, init) => {
+                officialStarted.resolve(init?.signal);
+                return pendingOfficial.promise; // Simulate a response that completes despite being aborted.
+            })
+            .mockResolvedValueOnce(response({ ...fixture, buildLabel: "replacement" }));
+        vi.stubGlobal("fetch", mockFetch);
+        const service = await freshService();
+        if (hasBaseline) await service.fetchWorldState();
+
+        const older = service.fetchWorldState(true);
+        const officialSignal = await officialStarted.promise;
+        const replacement = await service.fetchWorldState(true);
+        const replacementSnapshot = service.getWorldStateSnapshot();
+        expect(officialSignal?.aborted).toBe(true);
+        pendingOfficial.resolve(response({ Time: NOW / 1000, Alerts: [{ _id: { $oid: "superseded-alert" } }] }));
+
+        expect(await older).toBe(replacement);
+        expect(service.getWorldStateSnapshot()).toBe(replacementSnapshot);
+        expect(service.getWorldStateSnapshot().data?.buildLabel).toBe("replacement");
+        expect(storage.setItem).toHaveBeenCalledTimes(hasBaseline ? 2 : 1);
+        expect(storage.setItem).toHaveBeenLastCalledWith("tenno-hub.world-state-cache.v1", expect.stringContaining('"buildLabel":"replacement"'));
+    });
+
+    it("times out stalled community body reads and official requests independently, then accepts a new request", async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(NOW);
+        const mockFetch = vi.fn<typeof fetch>()
+            .mockResolvedValueOnce(new Response(new ReadableStream()))
+            .mockReturnValueOnce(Promise.withResolvers<Response>().promise)
+            .mockResolvedValueOnce(response(fixture));
+        vi.stubGlobal("fetch", mockFetch);
+        const service = await freshService();
+
+        const timedOut = expect(service.fetchWorldState()).rejects.toThrow("timed out after 12 seconds");
+        await vi.advanceTimersByTimeAsync(11_999);
+        expect(mockFetch).toHaveBeenCalledTimes(1);
+        await vi.advanceTimersByTimeAsync(1);
+        expect(mockFetch).toHaveBeenCalledTimes(2);
+        expect(mockFetch.mock.calls[0][1]?.signal?.aborted).toBe(true);
+        expect(mockFetch.mock.calls[1][1]?.signal?.aborted).toBe(false);
+        await vi.advanceTimersByTimeAsync(12_000);
+        await timedOut;
+        expect(mockFetch.mock.calls[1][1]?.signal?.aborted).toBe(true);
+        expect(service.getWorldStateSnapshot()).toMatchObject({ isLoading: false, isRefreshing: false });
+
+        expect((await service.fetchWorldState()).apiTimestamp).toBe(fixture.timestamp);
+        expect(mockFetch).toHaveBeenCalledTimes(3);
+    });
+
     it("retains the last successful snapshot and reports an error when refresh fails", async () => {
         vi.useFakeTimers();
         vi.setSystemTime(NOW);
@@ -234,6 +297,8 @@ describe("shared World State service", () => {
         unsub();
 
         expect(refreshed.alerts.some((a) => a.id === "official-alert-1")).toBe(true);
+        expect(refreshed.apiTimestamp).toBe(initial.apiTimestamp);
+        expect(refreshed.officialFallback?.hasAlerts).toBe(true);
         expect(listener).toHaveBeenCalled();
         expect(service.getWorldStateSnapshot().data?.alerts.some((a) => a.id === "official-alert-1")).toBe(true);
     });

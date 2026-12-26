@@ -405,10 +405,13 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         id: PR.TAU_QUEST,
         label: "Tau",
         category: "Quests",
-        description: "Main quest that opens the Tau System. Requires completing the three Prologue to Tau chapters.",
-        prerequisites: [PR.TAU_PROLOGUE_ERIS_MORTEM],
+        description: "Main quest that opens the Tau System. Requires completing the three Prologue to Tau chapters, completing Rising Tide, and having the Reliquary Drive installed in your Railjack.",
+        prerequisites: [PR.TAU_PROLOGUE_ERIS_MORTEM, PR.RISING_TIDE, PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED],
         introducedIn: "Update 45 (December 9, 2026)",
-        evidence: [{ kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/45-0-0", verifiedOn: "2026-12-13", classification: "required", note: "Update 45 requires Lua, Vessel, and Eris Mortem before starting the Tau quest, and says completing the quest unlocks access to the Tau System." }]
+        evidence: [
+            { kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/45-0-0", verifiedOn: "2026-12-13", classification: "required", note: "Update 45 requires Lua, Vessel, and Eris Mortem before starting the Tau quest, and says completing the quest unlocks access to the Tau System." },
+            { kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/45-0-1", verifiedOn: "2026-12-26", classification: "required", note: "Hotfix 45.0.1 clarifies that starting the Tau quest also requires completing Rising Tide and having the Reliquary Drive installed in your Railjack; owning or purchasing a Railjack without installing the Reliquary Drive is insufficient." },
+        ]
     },
 
     // =========================================================================
@@ -464,7 +467,7 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         id: PR.RISING_TIDE,
         label: "Rising Tide",
         category: "SideQuests",
-        description: "Constructs the Railjack. The current quest gate is The War Within (Update 39); completion is required for The New War and Call of the Tempestarii.",
+        description: "Constructs the Railjack. The current quest gate is The War Within (Update 39); completion is required for Tau and is one route to an owned Railjack for The New War and Call of the Tempestarii.",
         prerequisites: [PR.WAR_WITHIN],
         evidence: [
             { kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/39-0-0", verifiedOn: "2026-11-14", classification: "required", note: "Update 39 is the current rule: players must complete The War Within before they can play Rising Tide." },
@@ -1279,6 +1282,17 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         prerequisites: [],
         progressionAfter: [PR.AWAKENING],
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/The_New_War", verifiedOn: "2026-11-14", classification: "conditional", note: "The New War accepts an owned Railjack obtained from Rising Tide or purchased with Platinum; the purchase path bypasses Rising Tide for the ownership check." }]
+    },
+    {
+        id: PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED,
+        label: "Railjack: Reliquary Drive Installed",
+        category: "Railjack",
+        description: "The Reliquary Drive is installed in your Railjack's aft engine room. Required alongside Rising Tide to start the Tau quest; owning or purchasing a Railjack alone does not satisfy this gate.",
+        prerequisites: [],
+        anyPrerequisites: [PR.RAILJACK_CONSTRUCTED, PR.RAILJACK_MARKET_ACQUIRED],
+        evidence: [
+            { kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/45-0-1", verifiedOn: "2026-12-26", classification: "required", note: "Hotfix 45.0.1 requires the Reliquary Drive to be installed in the player's Railjack before starting the Tau quest; a purchased or owned Railjack alone without installing the Reliquary Drive does not satisfy the gate." }
+        ]
     },
     {
         id: PR.SYSTEM_PROXIMA_ACCESS,

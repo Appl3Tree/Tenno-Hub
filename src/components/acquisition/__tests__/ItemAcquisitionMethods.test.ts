@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { load } from "cheerio";
+import { loadHtml as load } from "../../../test/htmlQuery";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";

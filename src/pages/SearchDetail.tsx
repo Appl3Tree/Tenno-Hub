@@ -18,6 +18,8 @@ import {
 } from "../domain/codex/codexHandoff";
 import type { CodexReleaseFilter } from "../domain/codex/releaseVersion";
 import { getDossierDisplayName } from "../domain/dossier/dossierIdentity";
+import { getSpoilerSafeEntityCopy } from "../domain/logic/spoilerVisibility";
+import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { getRecordedOwnedStock } from "../domain/catalog/catalogIdentity";
 import { isAcquisitionCurrencyId } from "../domain/items/acquisitionCurrencies";
 import { isTimedBoosterEffectId } from "../domain/items/timedBoosterEffects";
@@ -261,6 +263,9 @@ function SearchDetailContent(props: SearchDetailProps & {
     const rootRef = useRef<HTMLDivElement | null>(null);
     const tabBodyRef = useRef<HTMLDivElement | null>(null);
     const masteryRank = useTrackerUserState(state => state.player?.masteryRank ?? null);
+    const completedPrereqs = useTrackerUserState(state => state.prereqs?.completed);
+    const { spoilerProtection } = useFarmingPlannerPreferences();
+    const [revealedEntryKey, setRevealedEntryKey] = useState<string | null>(null);
 
     const detailRef = props.detailRef;
     const isCurrency = detailRef?.kind === "item" && isAcquisitionCurrencyId(detailRef.id);
@@ -357,18 +362,32 @@ function SearchDetailContent(props: SearchDetailProps & {
     }, [idleReady, hasDeferredExtras]);
     const showDetailExtras = (!nonPlayableInfo && activeTab !== "how_to_get") || idleReady;
 
+    const currentEntryKey = detailRef ? `${detailRef.kind}:${detailRef.id}` : "";
     const breadcrumbItems = useMemo(() => {
         void crumbVersion;
         const list = props.breadcrumbs ?? (detailRef ? [detailRef] : []);
         return list.map((ref) => {
             const loaded = getLoadedDossierSummary(ref);
             const rawName = loaded?.name ?? ref.id.split("/").pop() ?? ref.id;
+            const resolvedName = getDossierDisplayName(rawName, ref.id, ref.kind);
+            const crumbKey = `${ref.kind}:${ref.id}`;
+            const kindLabel = ref.kind === "mod" ? "Mod" : ref.kind === "arcane" ? "Arcane" : "Item";
+            const safe = getSpoilerSafeEntityCopy({
+                displayName: resolvedName,
+                subtitle: loaded?.subtitle ?? "",
+                kindLabel,
+                spoilerPrereq: loaded?.thumbMedia?.status === "spoiler_concealed" ? loaded.thumbMedia.spoilerPrereq : undefined,
+                catalogId: loaded?.catalogId ?? ref.id,
+                spoilerProtection,
+                completedPrereqs,
+                explicitlyRevealed: revealedEntryKey === crumbKey,
+            });
             return {
                 ref,
-                label: getDossierDisplayName(rawName, ref.id, ref.kind),
+                label: safe.label,
             };
         });
-    }, [crumbVersion, detailRef, props.breadcrumbs]);
+    }, [completedPrereqs, crumbVersion, detailRef, props.breadcrumbs, revealedEntryKey, spoilerProtection]);
 
     useLayoutEffect(() => {
         if (!summary) return;
@@ -439,16 +458,21 @@ function SearchDetailContent(props: SearchDetailProps & {
         const parsedTarget = parseRouteHash(targetHash);
         const targetParams = new URLSearchParams(parsedTarget?.params ?? "");
         const commitNavigation = (releaseFilter: CodexReleaseFilter) => {
-            saveCodexHandoffContext({
+            const handoff = {
                 codexHash: targetHash,
                 summaryLabel: "Codex",
                 query: targetParams.get("q") ?? "",
                 releaseFilter,
-            });
+            };
             const oldURL = window.location.href;
             const nextUrl = `${window.location.pathname}${window.location.search}${targetHash}`;
-            const nextState = { tennoHubRoute: "codex" as const };
+            const nextState = {
+                tennoHubRoute: "codex" as const,
+                tennoHubCodexHandoff: handoff,
+                tennoHubHandoffHash: targetHash,
+            };
             window.history.pushState(nextState, "", nextUrl);
+            saveCodexHandoffContext(handoff);
             dispatchTrackerAction((s) => s.setActivePage("codex"));
             window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL, newURL: window.location.href }));
             window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
@@ -512,7 +536,20 @@ function SearchDetailContent(props: SearchDetailProps & {
         );
     }
 
-    const displayName = getDossierDisplayName(summary.name, detailRef.id, detailRef.kind);
+    const rawDisplayName = getDossierDisplayName(summary.name, detailRef.id, detailRef.kind);
+    const kindLabel = detailRef.kind === "mod" ? "Mod" : detailRef.kind === "arcane" ? "Arcane" : "Item";
+    const spoilerSafe = getSpoilerSafeEntityCopy({
+        displayName: rawDisplayName,
+        subtitle: summary.subtitle,
+        kindLabel,
+        spoilerPrereq: summary.thumbMedia?.status === "spoiler_concealed" ? summary.thumbMedia.spoilerPrereq : undefined,
+        catalogId: catalogId ?? detailRef.id,
+        spoilerProtection,
+        completedPrereqs,
+        explicitlyRevealed: revealedEntryKey === currentEntryKey,
+    });
+    const displayName = spoilerSafe.label;
+    const isSpoilerConcealed = spoilerSafe.concealed;
 
     const tabs: Array<{ id: DossierTab; label: string }> = [
         ...(hasHowToGet ? [{ id: "how_to_get" as const, label: "How to Get" }] : []),
@@ -580,6 +617,7 @@ function SearchDetailContent(props: SearchDetailProps & {
                         entityKind={detailRef.kind}
                         name={displayName}
                         projectedMedia={summary.thumbMedia}
+                        spoilerRevealed={revealedEntryKey === currentEntryKey}
                         size="md"
                         eager
                     />
@@ -588,51 +626,69 @@ function SearchDetailContent(props: SearchDetailProps & {
                             {displayName}
                         </h1>
                         <p className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">
-                            {summary.subtitle}
-                            {summary.masteryReq !== null && <> · MR {summary.masteryReq}{masteryRank != null && masteryRank < summary.masteryReq ? " (locked)" : ""}</>}
-                            {playable && summary.isPrime && catalogId && (() => {
-                                const known = summary.staticPrimeStatus === "vaulted" ? " · Vaulted"
-                                    : summary.staticPrimeStatus === "available" ? " · Unvaulted" : null;
-                                return showDetailExtras ? <Suspense fallback={known}><SearchDetailPrimeStatus catalogId={catalogId} /></Suspense> : known;
-                            })()}
-                            {playable && summary.isBaroItem && " · Baro Ki’Teer"}
-                            {playable && summary.ducats !== null && <> · {summary.ducats.toLocaleString()} Ducats</>}
-                            {isTradable && " · Tradable"}
+                            {isSpoilerConcealed ? (
+                                spoilerSafe.subtitle
+                            ) : (
+                                <>
+                                    {summary.subtitle}
+                                    {summary.masteryReq !== null && <> · MR {summary.masteryReq}{masteryRank != null && masteryRank < summary.masteryReq ? " (locked)" : ""}</>}
+                                    {playable && summary.isPrime && catalogId && (() => {
+                                        const known = summary.staticPrimeStatus === "vaulted" ? " · Vaulted"
+                                            : summary.staticPrimeStatus === "available" ? " · Unvaulted" : null;
+                                        return showDetailExtras ? <Suspense fallback={known}><SearchDetailPrimeStatus catalogId={catalogId} /></Suspense> : known;
+                                    })()}
+                                    {playable && summary.isBaroItem && " · Baro Ki’Teer"}
+                                    {playable && summary.ducats !== null && <> · {summary.ducats.toLocaleString()} Ducats</>}
+                                    {isTradable && " · Tradable"}
+                                </>
+                            )}
                         </p>
                     </div>
-                    <DossierItemActions detailRef={detailRef} summary={summary} eligibility={eligibility}
-                        isAppliedEffect={isAppliedEffect} isBlueprint={isBlueprint} />
+                    {isSpoilerConcealed ? (
+                        <button
+                            type="button"
+                            onClick={() => setRevealedEntryKey(currentEntryKey)}
+                            className={`inline-flex min-h-11 shrink-0 items-center rounded-md border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] sm:min-h-[34px] ${FOCUS_RING}`}
+                        >
+                            Reveal Spoiler
+                        </button>
+                    ) : (
+                        <DossierItemActions detailRef={detailRef} summary={summary} eligibility={eligibility}
+                            isAppliedEffect={isAppliedEffect} isBlueprint={isBlueprint} />
+                    )}
                 </div>
             </header>
 
-            <div role="tablist" aria-label="Codex dossier sections"
-                className="flex shrink-0 items-center overflow-x-auto border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 sm:px-4"
-                onKeyDown={(event) => {
-                    if (event.altKey || event.ctrlKey || event.metaKey) return;
-                    const index = tabs.findIndex((tab) => tab.id === activeTab);
-                    const next = event.key === "ArrowRight" ? (index + 1) % tabs.length
-                        : event.key === "ArrowLeft" ? (index + tabs.length - 1) % tabs.length
-                            : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : -1;
-                    if (next < 0) return;
-                    event.preventDefault();
-                    const tab = tabs[next]!;
-                    setActiveTab(tab.id);
-                    event.currentTarget.querySelector<HTMLElement>(`#dossier-tab-${tab.id}`)?.focus({ preventScroll: true });
-                }}>
-                {tabs.map((tab) => {
-                    const selected = activeTab === tab.id;
-                    return (
-                        <button key={tab.id} type="button" role="tab" id={`dossier-tab-${tab.id}`}
-                            aria-selected={selected} aria-controls={`dossier-panel-${tab.id}`} tabIndex={selected ? 0 : -1}
-                            onClick={() => setActiveTab(tab.id)}
-                            className={`inline-flex min-h-11 shrink-0 items-center border-b-2 px-3 text-xs font-semibold sm:text-sm ${FOCUS_RING} ${selected
-                                ? "border-[color:var(--wf-accent-primary)] text-[color:var(--wf-accent-text)]"
-                                : "border-transparent text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"}`}>
-                            {tab.label}
-                        </button>
-                    );
-                })}
-            </div>
+            {!isSpoilerConcealed ? (
+                <div role="tablist" aria-label="Codex dossier sections"
+                    className="flex shrink-0 items-center overflow-x-auto border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 sm:px-4"
+                    onKeyDown={(event) => {
+                        if (event.altKey || event.ctrlKey || event.metaKey) return;
+                        const index = tabs.findIndex((tab) => tab.id === activeTab);
+                        const next = event.key === "ArrowRight" ? (index + 1) % tabs.length
+                            : event.key === "ArrowLeft" ? (index + tabs.length - 1) % tabs.length
+                                : event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : -1;
+                        if (next < 0) return;
+                        event.preventDefault();
+                        const tab = tabs[next]!;
+                        setActiveTab(tab.id);
+                        event.currentTarget.querySelector<HTMLElement>(`#dossier-tab-${tab.id}`)?.focus({ preventScroll: true });
+                    }}>
+                    {tabs.map((tab) => {
+                        const selected = activeTab === tab.id;
+                        return (
+                            <button key={tab.id} type="button" role="tab" id={`dossier-tab-${tab.id}`}
+                                aria-selected={selected} aria-controls={`dossier-panel-${tab.id}`} tabIndex={selected ? 0 : -1}
+                                onClick={() => setActiveTab(tab.id)}
+                                className={`inline-flex min-h-11 shrink-0 items-center border-b-2 px-3 text-xs font-semibold sm:text-sm ${FOCUS_RING} ${selected
+                                    ? "border-[color:var(--wf-accent-primary)] text-[color:var(--wf-accent-text)]"
+                                    : "border-transparent text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"}`}>
+                                {tab.label}
+                            </button>
+                        );
+                    })}
+                </div>
+            ) : null}
 
             <div ref={tabBodyRef}
                 onScroll={(event) => {
@@ -642,7 +698,22 @@ function SearchDetailContent(props: SearchDetailProps & {
                     }
                 }}
                 className={mode === "panel" ? "min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-2 [overflow-anchor:none] sm:px-5 sm:py-3 sm:[contain:layout_paint_style]" : "min-h-0 space-y-4 py-3"}>
-                <div role="tabpanel" id="dossier-panel-overview" aria-labelledby="dossier-tab-overview" hidden={activeTab !== "overview"}>
+                {isSpoilerConcealed ? (
+                    <section data-spoiler-veil="true" className="my-4 space-y-3 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-2)] p-5">
+                        <h2 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Spoiler-Protected Dossier Entry</h2>
+                        <p className="text-xs leading-relaxed text-[color:var(--wf-text-muted)]">
+                            This entry belongs to a locked story milestone. Its name, subtitle, artwork, and acquisition details are hidden while Spoiler Protection is enabled.
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => setRevealedEntryKey(currentEntryKey)}
+                            className={`inline-flex min-h-11 items-center rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-4 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] sm:min-h-[36px] ${FOCUS_RING}`}
+                        >
+                            Reveal Entry Details
+                        </button>
+                    </section>
+                ) : null}
+                {!isSpoilerConcealed && <><div role="tabpanel" id="dossier-panel-overview" aria-labelledby="dossier-tab-overview" hidden={activeTab !== "overview"}>
                     {activeTab === "overview" && (
                         <>
                             {restricted && eligibility && (
@@ -719,7 +790,7 @@ function SearchDetailContent(props: SearchDetailProps & {
                         <ResourcePlanningPanel catalogId={catalogId} onNavigate={navigateDossier} defaultView={savedView?.resources}
                             onViewChange={(view) => saveView({ resources: view })} />
                     </DeferredDossierPanel>}
-                </div>}
+                </div>}</>}
             </div>
         </div>
     );

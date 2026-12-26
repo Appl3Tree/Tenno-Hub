@@ -12,21 +12,45 @@ concurrency:
   group: warframe-data-refresh
   cancel-in-progress: false
 
+env:
+  MEDIA_PACK_LOCK: scripts/data/catalog-media/pack-lock.v1.json
+  SNAPSHOT_PATHS: |
+    external/warframe-drop-data/raw
+    external/warframe-items/raw
+    external/warframe-patchlogs/raw
+    external/warframe-public-export-plus/raw
+    scripts/data/official-drop-rows.v1.json.gz
+    scripts/data/official-drop-rows.current.v1.json.gz
+    scripts/data/wiki-circuit-rewards.v1.json
+    scripts/data/acquisition-overhaul
+    scripts/data/acquisition-verification
+    scripts/data/acquisition-verification-corpus-lock.v1.json
+    scripts/data/catalog-media
+    docs/product/evidence/catalog-entry-inventory.baseline.json
+    public/data
+    src/data/_generated
+
 jobs:
-  refresh-validate-build:
+  fetch-and-validate:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
-      contents: write
+      contents: read
+    outputs:
+      base_sha: ${{ steps.checkout.outputs.commit }}
+      snapshot_artifact_id: ${{ steps.upload-snapshot.outputs.artifact-id }}
+      media_artifact_id: ${{ steps.upload-media.outputs.artifact-id }}
     steps:
       - name: Checkout latest main
-        uses: actions/checkout@v7
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.24.0"
           cache: npm
@@ -35,13 +59,13 @@ jobs:
         run: npm ci
 
       - name: Cache verified catalog media pack
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .cache/catalog-media-packs
           key: catalog-media-pack-${{ hashFiles('scripts/data/catalog-media/pack-lock.v1.json') }}
 
       - name: Cache verified online acquisition corpus pack
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .cache/online-acquisition-packs
           key: online-acquisition-corpus-${{ hashFiles('scripts/data/acquisition-verification-corpus-lock.v1.json') }}
@@ -50,21 +74,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run corpus:restore
-
-      - name: Record current main snapshot
-        shell: bash
-        run: |
-          set -euo pipefail
-          git fetch origin main
-          base_sha="$(git rev-parse HEAD)"
-          remote_sha="$(git rev-parse origin/main)"
-          if [[ "$base_sha" != "$remote_sha" ]]; then
-            echo "::error::main moved during checkout; this run will stop without changing the remote."
-            exit 1
-          fi
-          echo "BASE_SHA=$base_sha" >> "$GITHUB_ENV"
-          echo "BACKUP_TAG=warframe-data-backup-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
-          echo "Starting from last known-good main $base_sha."
 
       - name: Refresh upstream and generated data
         env:
@@ -112,73 +121,176 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=6144
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
-          VITE_WARFRAME_PROXY_URL: ${{ vars.VITE_WARFRAME_PROXY_URL }}
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
           VITE_FIREBASE_APP_CHECK_SITE_KEY: ${{ secrets.VITE_FIREBASE_APP_CHECK_SITE_KEY }}
 
-      - name: Commit validated snapshot and preserve backup tag
+      - name: Package validated data snapshot
+        id: package-snapshot
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_SHA: ${{ steps.checkout.outputs.commit }}
         run: |
           set -euo pipefail
-          git add -- \
-            external/warframe-drop-data/raw \
-            external/warframe-items/raw \
-            external/warframe-patchlogs/raw \
-            external/warframe-public-export-plus/raw \
-            scripts/data/official-drop-rows.v1.json.gz \
-            scripts/data/official-drop-rows.current.v1.json.gz \
-            scripts/data/wiki-circuit-rewards.v1.json \
-            scripts/data/acquisition-overhaul \
-            scripts/data/acquisition-verification \
-            scripts/data/acquisition-verification-corpus-lock.v1.json \
-            scripts/data/catalog-media \
-            docs/product/evidence/catalog-entry-inventory.baseline.json \
-            public/data \
-            src/data/_generated
+          mapfile -t snapshot_paths <<< "${SNAPSHOT_PATHS%$'\n'}"
+          git add -- "${snapshot_paths[@]}"
 
           if git diff --cached --quiet; then
             echo "No upstream or generated data changed."
             exit 0
           fi
 
-          if ! git diff --cached --quiet -- scripts/data/catalog-media/pack-lock.v1.json; then
-            node scripts/manageCatalogMediaPack.mjs publish
+          if ! git diff --cached --quiet -- "$MEDIA_PACK_LOCK"; then
+            pack_file="$(jq -er '.packFileName | select(test("^catalog-media-v1-[a-f0-9]{16}\\.tar\\.gz$"))' "$MEDIA_PACK_LOCK")"
+            cp -- ".cache/catalog-media-packs/$pack_file" "$RUNNER_TEMP/validated-media-pack.tar.gz"
+            echo "media_pack_changed=true" >> "$GITHUB_OUTPUT"
           fi
 
           git -c core.whitespace=cr-at-eol diff --cached --check
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh Warframe data (automated)"
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Refresh Warframe data (automated)"
+          git bundle create "$RUNNER_TEMP/data-snapshot.bundle" "$BASE_SHA..HEAD"
+          echo "has_changes=true" >> "$GITHUB_OUTPUT"
 
-          git fetch origin main
-          remote_sha="$(git rev-parse origin/main)"
-          if [[ "$remote_sha" != "$BASE_SHA" ]]; then
-            echo "::error::main moved during refresh; no data commit or backup tag will be pushed."
-            exit 1
-          fi
+      - name: Upload validated data snapshot
+        id: upload-snapshot
+        if: steps.package-snapshot.outputs.has_changes == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/data-snapshot.bundle
+          archive: false
+          if-no-files-found: error
+          retention-days: 1
 
-          git tag -a "$BACKUP_TAG" "$BASE_SHA" \
-            -m "Last known-good Warframe data snapshot before refresh run ${GITHUB_RUN_ID}"
-          git push --atomic origin "refs/tags/$BACKUP_TAG" HEAD:refs/heads/main
-          echo "Published validated data commit $(git rev-parse HEAD) to main."
-          echo "Previous snapshot is retained at tag $BACKUP_TAG."
+      - name: Upload validated catalog media pack
+        id: upload-media
+        if: steps.package-snapshot.outputs.media_pack_changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/validated-media-pack.tar.gz
+          archive: false
+          if-no-files-found: error
+          retention-days: 1
 
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
 
+  publish-snapshot:
+    needs: fetch-and-validate
+    if: needs.fetch-and-validate.outputs.snapshot_artifact_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Download validated data snapshot
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.fetch-and-validate.outputs.snapshot_artifact_id }}
+          path: ${{ runner.temp }}/validated-snapshot
+          skip-decompress: true
+
+      - name: Download validated catalog media pack
+        if: needs.fetch-and-validate.outputs.media_artifact_id != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.fetch-and-validate.outputs.media_artifact_id }}
+          path: ${{ runner.temp }}/validated-media
+          skip-decompress: true
+
+      - name: Checkout latest main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Verify validated data snapshot
+        id: verify-snapshot
+        shell: bash
+        env:
+          BASE_SHA: ${{ needs.fetch-and-validate.outputs.base_sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse HEAD)" != "$BASE_SHA" ]]; then
+            echo "::error::main moved during refresh; not publishing the snapshot."
+            exit 1
+          fi
+
+          # Import objects only; never check out or execute files from the bundle.
+          git -c fetch.fsckObjects=true fetch --no-tags --no-recurse-submodules \
+            "$RUNNER_TEMP/validated-snapshot/data-snapshot.bundle" HEAD
+          snapshot_sha="$(git rev-parse FETCH_HEAD)"
+          if [[ "$(git rev-list --parents -n 1 "$snapshot_sha")" != "$snapshot_sha $BASE_SHA" ]]; then
+            echo "::error::Expected one data commit directly on the validated base."
+            exit 1
+          fi
+
+          mapfile -t snapshot_paths <<< "${SNAPSHOT_PATHS%$'\n'}"
+          if ! git diff --quiet --no-ext-diff --no-renames --ignore-submodules=none \
+            "$BASE_SHA" "$snapshot_sha" -- . "${snapshot_paths[@]/#/:(exclude,literal)}"; then
+            echo "::error::Snapshot changes paths outside the data allowlist."
+            exit 1
+          fi
+          if ! git diff-tree --no-commit-id --raw --no-renames --ignore-submodules=none \
+            -r "$BASE_SHA" "$snapshot_sha" | awk '$2 != "100644" && $2 != "000000" { bad = 1 } END { exit bad }'; then
+            echo "::error::Snapshot contains a symlink, submodule, or executable file."
+            exit 1
+          fi
+
+          echo "sha=$snapshot_sha" >> "$GITHUB_OUTPUT"
+          if ! git diff --quiet "$BASE_SHA" "$snapshot_sha" -- "$MEDIA_PACK_LOCK"; then
+            echo "media_pack_changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node for media publishing
+        if: steps.verify-snapshot.outputs.media_pack_changed == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.24.0"
+          package-manager-cache: false
+
+      - name: Publish verified catalog media pack
+        if: steps.verify-snapshot.outputs.media_pack_changed == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SNAPSHOT_SHA: ${{ steps.verify-snapshot.outputs.sha }}
+        run: |
+          set -euo pipefail
+          git show "$SNAPSHOT_SHA:$MEDIA_PACK_LOCK" > "$MEDIA_PACK_LOCK"
+          pack_file="$(jq -er '.packFileName | select(test("^catalog-media-v1-[a-f0-9]{16}\\.tar\\.gz$"))' "$MEDIA_PACK_LOCK")"
+          mkdir -p .cache/catalog-media-packs
+          cp -- "$RUNNER_TEMP/validated-media/validated-media-pack.tar.gz" ".cache/catalog-media-packs/$pack_file"
+          # Use the publisher from main, which checks the archive hash without extracting it.
+          node scripts/manageCatalogMediaPack.mjs publish
+
+      - name: Push validated snapshot and preserve backup tag
+        shell: bash
+        env:
+          BASE_SHA: ${{ needs.fetch-and-validate.outputs.base_sha }}
+          SNAPSHOT_SHA: ${{ steps.verify-snapshot.outputs.sha }}
+        run: |
+          set -euo pipefail
+          backup_tag="warframe-data-backup-${GITHUB_RUN_ID}"
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            tag -a "$backup_tag" "$BASE_SHA" \
+            -m "Last known-good Warframe data snapshot before refresh run ${GITHUB_RUN_ID}"
+          git push --atomic --force-with-lease="refs/heads/main:$BASE_SHA" \
+            origin "refs/tags/$backup_tag" "$SNAPSHOT_SHA:refs/heads/main"
+          echo "Published validated data commit $SNAPSHOT_SHA to main."
+          echo "Previous snapshot is retained at tag $backup_tag."
+
   deploy-pages:
-    needs: refresh-validate-build
+    needs: [fetch-and-validate, publish-snapshot]
+    if: ${{ !cancelled() && needs.fetch-and-validate.result == 'success' && (needs.publish-snapshot.result == 'success' || needs.publish-snapshot.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
-      contents: read
       pages: write
       id-token: write
     concurrency:
@@ -189,7 +301,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-
       - name: Wait for Pages artifact indexes to settle
         shell: bash
         env:
@@ -230,4 +341,4 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -96,7 +96,7 @@ function NetracellCounter({
                                         onChange(filled && i === runs - 1 ? runs - 1 : i + 1);
                                     }}
                                     className={[
-                                        "flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-semibold transition-colors",
+                                        "inline-flex h-6 w-6 min-h-6 min-w-6 items-center justify-center rounded-full border text-[10px] font-semibold transition-colors",
                                         filled
                                             ? "border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
                                             : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-dim)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text)]",
@@ -234,7 +234,7 @@ export function TaskList({
                     {onClickToggle ? (
                         <button
                             type="button"
-                            className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                            className="flex min-h-6 min-w-0 flex-1 items-center gap-2.5 text-left"
                             onClick={onClickToggle}
                         >
                             {checkboxNode}
@@ -283,7 +283,7 @@ export function TaskList({
                                 aria-expanded={isExpanded}
                                 aria-label={isExpanded ? `Hide details for ${t.label}` : `Show details for ${t.label}`}
                                 title={isExpanded ? "Hide details" : "Show details"}
-                                className="inline-flex h-5 w-5 items-center justify-center rounded-md text-[color:var(--wf-text-dim)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                                className="inline-flex h-6 w-6 min-h-6 min-w-6 items-center justify-center rounded-md text-[color:var(--wf-text-dim)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
                             >
                                 <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-150 ${isExpanded ? "rotate-180" : ""}`} />
                             </button>
@@ -454,7 +454,7 @@ export function TaskPanel({
                         type="button"
                         onClick={toggleCollapsed}
                         aria-expanded={!isCollapsed}
-                        className="flex min-w-0 items-center gap-1.5 text-left group focus-visible:outline-none"
+                        className="group inline-flex min-h-[26px] min-w-0 items-center gap-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     >
                         <ChevronDown
                             className={[
@@ -501,7 +501,7 @@ export function TaskPanel({
                         <button
                             type="button"
                             onClick={onClear}
-                            className="rounded-md px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                            className="inline-flex min-h-6 items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
                         >
                             Clear
                         </button>
@@ -635,7 +635,7 @@ export function ConclavePanel({
                         type="button"
                         onClick={toggleCollapsed}
                         aria-expanded={!isCollapsed}
-                        className="flex min-w-0 items-center gap-1.5 text-left group focus-visible:outline-none"
+                        className="group inline-flex min-h-[26px] min-w-0 items-center gap-1.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     >
                         <ChevronDown
                             className={[
@@ -682,7 +682,7 @@ export function ConclavePanel({
                         <button
                             type="button"
                             onClick={handleClearAll}
-                            className="rounded-md px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                            className="inline-flex min-h-6 items-center rounded-md px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
                         >
                             Clear
                         </button>
@@ -717,7 +717,7 @@ export function ConclavePanel({
                                         <button
                                             type="button"
                                             onClick={onClearDaily}
-                                            className="rounded px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                                            className="inline-flex min-h-6 items-center rounded px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
                                         >
                                             Clear
                                         </button>
@@ -771,7 +771,7 @@ export function ConclavePanel({
                                         <button
                                             type="button"
                                             onClick={onClearWeekly}
-                                            className="rounded px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                                            className="inline-flex min-h-6 items-center rounded px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
                                         >
                                             Clear
                                         </button>

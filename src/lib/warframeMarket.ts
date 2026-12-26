@@ -556,8 +556,10 @@ export function buildMarketPriceIndex(args: {
                     : NaN;
             if (!Number.isFinite(avgRaw) || avgRaw <= 0) continue;
             const avgPrice = Math.round(avgRaw * 10) / 10;
-            const volToday = Number(row.today_vol ?? 0);
-            const volYest = Number(row.yesterday_vol ?? 0);
+            const today = row.today_vol;
+            const yesterday = row.yesterday_vol;
+            const volToday = typeof today === "number" || typeof today === "string" ? Number(today) : 0;
+            const volYest = typeof yesterday === "number" || typeof yesterday === "string" ? Number(yesterday) : 0;
             const volume48h = (Number.isFinite(volToday) ? volToday : 0) + (Number.isFinite(volYest) ? volYest : 0);
 
             const normName = normalizeMarketLookupKey(row.name);
@@ -628,36 +630,62 @@ export function buildMarketPriceIndex(args: {
 
 const WFINFO_PRICES_URL = "https://api.warframestat.us/wfinfo/prices";
 const LIVE_PRIME_TTL_MS = 15 * 60 * 1000;
+const MARKET_RETRY_DELAY_MS = 15_000;
 
 type MarketListener = () => void;
-const listeners = new Set<MarketListener>();
+
+function createPriceSubscriptions(load: (online?: boolean) => Promise<unknown>) {
+    const listeners = new Set<MarketListener>();
+    const onOnline = () => { void load(true); };
+    return {
+        subscribe(listener: MarketListener) {
+            if (listeners.size === 0 && typeof window !== "undefined") window.addEventListener("online", onOnline);
+            listeners.add(listener);
+            void load();
+            return () => {
+                listeners.delete(listener);
+                if (listeners.size === 0 && typeof window !== "undefined") window.removeEventListener("online", onOnline);
+            };
+        },
+        notify() {
+            for (const listener of listeners) listener();
+        },
+        reset() {
+            if (typeof window !== "undefined") window.removeEventListener("online", onOnline);
+            listeners.clear();
+        },
+    };
+}
 
 let cachedFullSnapshot: FullMarketPriceSnapshot | null = null;
 let cachedInvasionSnapshot: InvasionMarketPriceSnapshot | null = null;
+let unifiedInvasionFallback: InvasionMarketPriceSnapshot | null = null;
 let cachedWfInfoRows: WfInfoPriceRow[] | null = null;
 let cachedWfInfoFetchedAt = 0;
-let cachedWfInfoIso: string | null = null;
 let cachedIndex: MarketPriceIndex | null = null;
 
 let inflightUnifiedLoad: Promise<MarketPriceIndex | null> | null = null;
-let attemptedUnifiedLoad = false;
+let inflightInvasionLoad: Promise<InvasionMarketPriceSnapshot | null> | null = null;
+let retryUnifiedAt = 0;
+let retryInvasionAt = 0;
 
-function notifyListeners(): void {
-    for (const listener of listeners) listener();
-}
+const marketSubscriptions = createPriceSubscriptions((online) => {
+    if (online) retryUnifiedAt = 0;
+    return loadMarketPrices();
+});
+const invasionSubscriptions = createPriceSubscriptions((online) => {
+    if (online) retryInvasionAt = 0;
+    return loadInvasionMarketPrices();
+});
 
 function rebuildCachedIndex(): void {
-    if (!cachedFullSnapshot && !cachedInvasionSnapshot && !cachedWfInfoRows) {
-        cachedIndex = null;
-        return;
-    }
     cachedIndex = buildMarketPriceIndex({
         fullSnapshot: cachedFullSnapshot,
-        invasionSnapshot: cachedInvasionSnapshot,
+        invasionSnapshot: unifiedInvasionFallback,
         wfInfoRows: cachedWfInfoRows,
-        livePrimeUpdatedAtIso: cachedWfInfoIso,
+        livePrimeUpdatedAtIso: cachedWfInfoRows ? new Date(cachedWfInfoFetchedAt).toISOString() : null,
     });
-    notifyListeners();
+    marketSubscriptions.notify();
 }
 
 function getBaseUrl(): string {
@@ -667,104 +695,112 @@ function getBaseUrl(): string {
     return baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
 }
 
+async function fetchMarketJson(url: string): Promise<unknown> {
+    try {
+        const response = await fetch(url, { headers: { Accept: "application/json" } });
+        return response.ok ? await response.json() : null;
+    } catch {
+        return null;
+    }
+}
+
+function isMarketRecord(value: unknown): value is Record<string, unknown> {
+    return !!value && typeof value === "object" && !Array.isArray(value);
+}
+
+function hasSnapshotItems(value: unknown): value is Record<string, unknown> & { items: Record<string, unknown> } {
+    return isMarketRecord(value) && value.schemaVersion === 1 && value.source === "warframe.market"
+        && value.platform === "pc" && typeof value.generatedAtIso === "string" && isMarketRecord(value.items);
+}
+
+function isFullMarketPriceSnapshot(value: unknown): value is FullMarketPriceSnapshot {
+    if (!hasSnapshotItems(value) || typeof value.catalogCount !== "number" || typeof value.pricedCount !== "number") return false;
+    for (const slug in value.items) {
+        const item = value.items[slug];
+        // Price fields are normalized by the index builder; it needs valid item identities.
+        if (!isMarketRecord(item) || item.s !== slug || typeof item.n !== "string"
+            || (item.g !== undefined && typeof item.g !== "string")
+            || (item.p !== null && typeof item.p !== "number")) return false;
+    }
+    return true;
+}
+
+const INVASION_PRICE_FIELDS = ["avgPrice", "avgPrice48h", "avgPrice90d", "median48h", "median90d"] as const;
+
+function isInvasionMarketPriceSnapshot(value: unknown): value is InvasionMarketPriceSnapshot {
+    if (!hasSnapshotItems(value) || typeof value.itemCount !== "number") return false;
+    for (const slug in value.items) {
+        const item = value.items[slug];
+        if (!isMarketRecord(item) || item.slug !== slug || typeof item.name !== "string"
+            || (item.gameRef !== undefined && typeof item.gameRef !== "string")
+            || typeof item.marketUrl !== "string" || typeof item.volume48h !== "number" || typeof item.volume90d !== "number") return false;
+        for (const key of INVASION_PRICE_FIELDS) {
+            if (item[key] !== null && typeof item[key] !== "number") return false;
+        }
+    }
+    return true;
+}
+
 export function loadMarketPrices(force = false): Promise<MarketPriceIndex | null> {
+    if (inflightUnifiedLoad) return inflightUnifiedLoad;
     const now = Date.now();
-    const liveStale = now - cachedWfInfoFetchedAt > LIVE_PRIME_TTL_MS;
-    if (!force && cachedIndex && !liveStale) {
+    const liveStale = !cachedWfInfoRows || now - cachedWfInfoFetchedAt >= LIVE_PRIME_TTL_MS;
+    if (!force && ((cachedFullSnapshot && !liveStale) || now < retryUnifiedAt)) {
         return Promise.resolve(cachedIndex);
     }
-    if (!force && inflightUnifiedLoad) {
-        return inflightUnifiedLoad;
-    }
-    attemptedUnifiedLoad = true;
-    const base = getBaseUrl();
 
-    const fetchFull = async () => {
+    const fetchCatalog = async () => {
         if (!force && cachedFullSnapshot) return;
-        try {
-            const res = await fetch(`${base}data/market-prices.v1.json`, {
-                headers: { Accept: "application/json" },
-            });
-            if (!res.ok) return;
-            const parsed: unknown = await res.json();
-            if (
-                parsed && typeof parsed === "object"
-                && "schemaVersion" in parsed && parsed.schemaVersion === 1
-                && "items" in parsed && parsed.items && typeof parsed.items === "object"
-            ) {
-                cachedFullSnapshot = parsed as FullMarketPriceSnapshot;
+        const parsed = await fetchMarketJson(`${getBaseUrl()}data/market-prices.v1.json`);
+        if (isFullMarketPriceSnapshot(parsed)) {
+            cachedFullSnapshot = parsed;
+            rebuildCachedIndex();
+        } else if (!cachedFullSnapshot) {
+            const fallback = await loadInvasionMarketPrices(force);
+            if (fallback && fallback !== unifiedInvasionFallback) {
+                unifiedInvasionFallback = fallback;
                 rebuildCachedIndex();
             }
-        } catch {
-            // Fall back gracefully to invasion snapshot + live WFInfo prices.
-        }
-    };
-
-    const fetchInvasionFallback = async () => {
-        if (!force && (cachedInvasionSnapshot || cachedFullSnapshot)) return;
-        try {
-            const res = await fetch(`${base}data/invasion-market-prices.v1.json`, {
-                headers: { Accept: "application/json" },
-            });
-            if (!res.ok) return;
-            const parsed: unknown = await res.json();
-            if (
-                parsed && typeof parsed === "object"
-                && "schemaVersion" in parsed && parsed.schemaVersion === 1
-                && "items" in parsed && parsed.items && typeof parsed.items === "object"
-            ) {
-                cachedInvasionSnapshot = parsed as InvasionMarketPriceSnapshot;
-                rebuildCachedIndex();
-            }
-        } catch {
-            // Non-blocking.
         }
     };
 
     const fetchLiveWfInfo = async () => {
-        if (!force && cachedWfInfoRows && !liveStale) return;
-        try {
-            const res = await fetch(WFINFO_PRICES_URL, {
-                headers: { Accept: "application/json" },
-            });
-            if (!res.ok) return;
-            const parsed: unknown = await res.json();
-            if (Array.isArray(parsed) && parsed.length > 0) {
-                cachedWfInfoRows = parsed as WfInfoPriceRow[];
-                cachedWfInfoFetchedAt = Date.now();
-                cachedWfInfoIso = new Date(cachedWfInfoFetchedAt).toISOString();
-                rebuildCachedIndex();
-            }
-        } catch {
-            // Non-blocking: snapshot prices still work offline or if warframestat is temporarily down.
+        if (!force && !liveStale) return;
+        const parsed = await fetchMarketJson(WFINFO_PRICES_URL);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+            cachedWfInfoRows = parsed as WfInfoPriceRow[];
+            cachedWfInfoFetchedAt = Date.now();
+            rebuildCachedIndex();
         }
     };
 
-    inflightUnifiedLoad = Promise.all([
-        fetchFull().then(() => (cachedFullSnapshot ? undefined : fetchInvasionFallback())),
-        fetchLiveWfInfo(),
-    ])
+    inflightUnifiedLoad = Promise.all([fetchCatalog(), fetchLiveWfInfo()])
         .then(() => cachedIndex)
         .finally(() => {
+            retryUnifiedAt = Date.now() + MARKET_RETRY_DELAY_MS;
             inflightUnifiedLoad = null;
         });
 
     return inflightUnifiedLoad;
 }
 
-/** Back-compat loader for Invasion-only callers and tests. */
+/** Load just the weapon-part snapshot needed to compare invasion rewards. */
 export function loadInvasionMarketPrices(force = false): Promise<InvasionMarketPriceSnapshot | null> {
-    return loadMarketPrices(force).then((index) => index?.snapshot ?? null);
-}
-
-function subscribe(listener: MarketListener): () => void {
-    listeners.add(listener);
-    if (!attemptedUnifiedLoad) {
-        void loadMarketPrices(false);
-    }
-    return () => {
-        listeners.delete(listener);
-    };
+    if (inflightInvasionLoad) return inflightInvasionLoad;
+    if (!force && (cachedInvasionSnapshot || Date.now() < retryInvasionAt)) return Promise.resolve(cachedInvasionSnapshot);
+    inflightInvasionLoad = fetchMarketJson(`${getBaseUrl()}data/invasion-market-prices.v1.json`)
+        .then((parsed) => {
+            if (isInvasionMarketPriceSnapshot(parsed)) {
+                cachedInvasionSnapshot = parsed;
+                invasionSubscriptions.notify();
+            }
+            return cachedInvasionSnapshot;
+        })
+        .finally(() => {
+            retryInvasionAt = Date.now() + MARKET_RETRY_DELAY_MS;
+            inflightInvasionLoad = null;
+        });
+    return inflightInvasionLoad;
 }
 
 function getMarketIndexSnapshot(): MarketPriceIndex | null {
@@ -772,31 +808,39 @@ function getMarketIndexSnapshot(): MarketPriceIndex | null {
 }
 
 function getInvasionSnapshot(): InvasionMarketPriceSnapshot | null {
-    return cachedIndex?.snapshot ?? null;
+    return cachedInvasionSnapshot;
 }
+
+const getDisabledSnapshot = () => null;
+const subscribeDisabled = () => () => {};
 
 /**
  * React hook for the full Warframe.market economy index (live Prime prices + daily full catalog snapshot).
  */
 export function useMarketPrices(): MarketPriceIndex | null {
-    return useSyncExternalStore(subscribe, getMarketIndexSnapshot, getMarketIndexSnapshot);
+    return useSyncExternalStore(marketSubscriptions.subscribe, getMarketIndexSnapshot, getMarketIndexSnapshot);
 }
 
-/**
- * React hook for Invasion weapon part prices (backed by the unified Warframe.market store).
- */
-export function useInvasionMarketPrices(): InvasionMarketPriceSnapshot | null {
-    return useSyncExternalStore(subscribe, getInvasionSnapshot, getInvasionSnapshot);
+/** Read only the lightweight invasion snapshot, and only subscribe when enabled. */
+export function useInvasionMarketPrices(enabled = true): InvasionMarketPriceSnapshot | null {
+    return useSyncExternalStore(
+        enabled ? invasionSubscriptions.subscribe : subscribeDisabled,
+        enabled ? getInvasionSnapshot : getDisabledSnapshot,
+        getDisabledSnapshot,
+    );
 }
 
 export function __resetWarframeMarketCacheForTests(): void {
     cachedFullSnapshot = null;
     cachedInvasionSnapshot = null;
+    unifiedInvasionFallback = null;
     cachedWfInfoRows = null;
     cachedWfInfoFetchedAt = 0;
-    cachedWfInfoIso = null;
     cachedIndex = null;
     inflightUnifiedLoad = null;
-    attemptedUnifiedLoad = false;
-    listeners.clear();
+    inflightInvasionLoad = null;
+    retryUnifiedAt = 0;
+    retryInvasionAt = 0;
+    marketSubscriptions.reset();
+    invasionSubscriptions.reset();
 }

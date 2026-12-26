@@ -27,8 +27,8 @@ const helamekChips: Array<[number, string[]]> = [
     [100_000, ["Fornax Incubation Vault Scene", "Fornax Trophy Vault Scene", "Fornax Filtration Vault Scene", "Lastbloom Lounge Scene", "Manifold 90-BF Scene", "Elder Rustgarden Scene", "Amn-Orlin Honoria"]],
     [40_000, ["Bloom Consignment Crate Decoration", "Small Fornax Strongbox Decoration", "Closed Flora Planter Decoration", "Empty Flora Planter Decoration", "Open Flora Planter Decoration", "Albrecht's Workstool Decoration", "Lastbloom Lounger Decoration", "Lastbloom Frondulyte Decoration", "Lastbloom Dendric Topiaroid Decoration", "Lastbloom Dendric Tower Decoration", "Lastbloom Sprathic Bud Decoration", "Lastbloom Sprathic Shrub Decoration", "Lastbloom Nikean Sprout Decoration", "Lastbloom Nikean Sapling Decoration", "Lastbloom Nikean Foliax"]],
     [80_000, ["Large Fornax Strongbox Decoration", "Hunra's Safe Decoration", "Lastbloom Bartop Decoration"]],
-    [2_000, ["Ace Of Blooms Decoration", "Ace Of Cores Decoration", "Ace Of Moons Decoration", "Ace Of Suns Decoration", "Jack Of Blooms Decoration", "Jack Of Cores Decoration", "Jack Of Moons Decoration", "Jack Of Suns Decoration", "Joker Decoration", "King Of Blooms Decoration", "King Of Cores Decoration", "King Of Moons Decoration", "King Of Suns Decoration", "Queen Of Blooms Decoration", "Queen Of Cores Decoration", "Queen Of Moons Decoration", "Fornax Bit Decoration", "Lastbloom Chip Decoration", "Stolen Lastbloom Chip Decoration"]],
-    [4_000, ["Queen Of Suns Decoration"]],
+    // Hotfix 45.0.4 fixed Queen Of Suns Decoration double-price (4,000 -> 2,000 Chips).
+    [2_000, ["Ace Of Blooms Decoration", "Ace Of Cores Decoration", "Ace Of Moons Decoration", "Ace Of Suns Decoration", "Jack Of Blooms Decoration", "Jack Of Cores Decoration", "Jack Of Moons Decoration", "Jack Of Suns Decoration", "Joker Decoration", "King Of Blooms Decoration", "King Of Cores Decoration", "King Of Moons Decoration", "King Of Suns Decoration", "Queen Of Blooms Decoration", "Queen Of Cores Decoration", "Queen Of Moons Decoration", "Queen Of Suns Decoration", "Fornax Bit Decoration", "Lastbloom Chip Decoration", "Stolen Lastbloom Chip Decoration"]],
     [8_000, ["Handful Of Bits Decoration", "Handful Of Chips Decoration", "Handful Of Stolen Chips Decoration"]],
     [16_000, ["Small Pile Of Bits Decoration", "Small Pile Of Chips Decoration", "Small Pile Of Stolen Chips Decoration"]],
     [32_000, ["Large Pile Of Bits Decoration", "Large Pile Of Chips Decoration", "Large Pile Of Stolen Chips Decoration"]],
@@ -65,7 +65,8 @@ export const FORNAX_ENTRY: SyndicateVendorEntry = {
         ]) },
         { id: "vyathan", name: "Vyathan", offerings: standingOffers("Vyathan", [
             ["Dabormu Blueprint", 15_000, 0], ["Dabormu Blade Blueprint", 5_000, 0], ["Dabormu Handle Blueprint", 5_000, 0],
-            ["Rain & Shine Blueprint", 15_000, 3], ["Rain & Shine Left Gauntlet Blueprint", 5_000, 3], ["Rain & Shine Right Gauntlet Blueprint", 15_000, 3],
+            // Hotfix 45.0.5 reduced Rain & Shine Right Gauntlet Blueprint from 15,000 to 5,000 Standing.
+            ["Rain & Shine Blueprint", 15_000, 3], ["Rain & Shine Left Gauntlet Blueprint", 5_000, 3], ["Rain & Shine Right Gauntlet Blueprint", 5_000, 3],
             ["Vondar Blueprint", 15_000, 4], ["Vondar Barrel Blueprint", 5_000, 4], ["Vondar Receiver Blueprint", 5_000, 4], ["Vondar Stock Blueprint", 5_000, 4],
             ["Clocked In Honoria", 50_000, 5]
         ]) },

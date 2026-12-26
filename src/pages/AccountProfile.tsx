@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useTrackerStore } from "../store/store";
 import type { StatisticRow } from "../domain/account/profileObservations";
 import { FOCUS_SCHOOLS, normalizeProfileStanding } from "../domain/account/profileObservations";
@@ -149,15 +150,43 @@ function formatHelminthCystStatus(infestationDateIso: string, now = new Date()):
 type PresetCardRow = EquippedObservation | EquippedHeavyObservation;
 
 export default function AccountProfile() {
-    const setActivePage = useTrackerStore(s => s.setActivePage);
-    const snapshot = useTrackerStore(s => s.state.accountObservations);
-    const accountState = useTrackerStore(s => s.state);
-    const rank = useTrackerStore(s => s.state.player.masteryRank);
-    const displayName = useTrackerStore(s => s.state.player.displayName);
-    const clanName = useTrackerStore(s => s.state.player.clanName);
-    const clanTier = useTrackerStore(s => s.state.player.clanTier);
-    const clanClass = useTrackerStore(s => s.state.player.clanClass);
-    const clanXp = useTrackerStore(s => s.state.player.clanXp);
+    const {
+        setActivePage,
+        snapshot,
+        rank,
+        displayName,
+        clanName,
+        clanTier,
+        clanClass,
+        clanXp,
+        prereqsCompleted,
+        syndicates,
+        nodeCompleted,
+        steelPathNodeCompleted,
+        railjackIntrinsics,
+        duviriIntrinsics,
+        inventoryCounts,
+        mastered,
+    } = useTrackerStore(
+        useShallow((s) => ({
+            setActivePage: s.setActivePage,
+            snapshot: s.state.accountObservations,
+            rank: s.state.player.masteryRank,
+            displayName: s.state.player.displayName,
+            clanName: s.state.player.clanName,
+            clanTier: s.state.player.clanTier,
+            clanClass: s.state.player.clanClass,
+            clanXp: s.state.player.clanXp,
+            prereqsCompleted: s.state.prereqs.completed,
+            syndicates: s.state.syndicates,
+            nodeCompleted: s.state.missions.nodeCompleted,
+            steelPathNodeCompleted: s.state.missions.steelPathNodeCompleted,
+            railjackIntrinsics: s.state.intrinsics?.railjack,
+            duviriIntrinsics: s.state.intrinsics?.duviri,
+            inventoryCounts: s.state.inventory.counts,
+            mastered: s.state.mastery.mastered,
+        })),
+    );
     const { spoilerProtection } = useFarmingPlannerPreferences();
     const isMobileViewport = useIsMobileViewport();
     const world = useWorldStateData();
@@ -185,28 +214,28 @@ export default function AccountProfile() {
     const derivedCompleted = useMemo(
         () =>
             deriveCompletedMap(
-                accountState.prereqs.completed,
-                accountState.syndicates,
-                accountState.player.masteryRank,
-                accountState.missions.nodeCompleted ?? {},
-                accountState.intrinsics?.railjack ?? {},
-                accountState.inventory.counts,
+                prereqsCompleted,
+                syndicates,
+                rank,
+                nodeCompleted ?? {},
+                railjackIntrinsics ?? {},
+                inventoryCounts,
                 snapshot,
-                accountState.missions.steelPathNodeCompleted ?? {},
-                accountState.intrinsics?.duviri ?? {},
-                accountState.mastery.mastered,
+                steelPathNodeCompleted ?? {},
+                duviriIntrinsics ?? {},
+                mastered,
             ),
         [
-            accountState.prereqs.completed,
-            accountState.syndicates,
-            accountState.player.masteryRank,
-            accountState.missions.nodeCompleted,
-            accountState.intrinsics?.railjack,
-            accountState.inventory.counts,
+            prereqsCompleted,
+            syndicates,
+            rank,
+            nodeCompleted,
+            railjackIntrinsics,
+            inventoryCounts,
             snapshot,
-            accountState.missions.steelPathNodeCompleted,
-            accountState.intrinsics?.duviri,
-            accountState.mastery.mastered,
+            steelPathNodeCompleted,
+            duviriIntrinsics,
+            mastered,
         ],
     );
 

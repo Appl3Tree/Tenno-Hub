@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { load, type CheerioAPI } from "cheerio";
+import { loadHtml as load, type HtmlQuery } from "../../../test/htmlQuery";
 import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -85,10 +85,10 @@ afterEach(() => {
 });
 
 function markup(element: ReactElement) {
-    return load(renderToStaticMarkup(element), undefined, false);
+    return load(renderToStaticMarkup(element));
 }
 
-function section($: CheerioAPI, title: string) {
+function section($: HtmlQuery, title: string) {
     return $("section").filter((_, node) => $(node).children("h3").text() === title);
 }
 

@@ -52,7 +52,7 @@ class RulesBackedFirestore {
 
     private validManifest(data: DocData): boolean {
         return hasOnlyKeys(data, ["format", "revision", "chunkCount"])
-            && data.format === 1
+            && data.format === 2
             && typeof data.revision === "number"
             && Number.isInteger(data.revision)
             && data.revision >= 1
@@ -77,6 +77,9 @@ class RulesBackedFirestore {
             if (op === "create") return nextData.revision === 1;
             const current = this.docs.get(path);
             return current !== undefined
+                && typeof current.format === "number"
+                && Number.isInteger(current.format)
+                && (nextData.format as number) >= current.format
                 && typeof current.revision === "number"
                 && nextData.revision === current.revision + 1;
         }
@@ -84,16 +87,42 @@ class RulesBackedFirestore {
             const uid = segments[1];
             const chunk = segments[3];
             if (!this.owns(uid) || !CHUNK_ID_REGEX.test(chunk)) return false;
-            if (op === "get" || op === "delete") return true;
-            if (op === "list") return false;
-            if (!nextData) return false;
-            const afterManifest = (afterStore ?? this.docs).get(`tennoProgress/${uid}`);
-            if (!afterManifest || typeof afterManifest.chunkCount !== "number") return false;
+            if (op === "get") return true;
+            const manifestKey = `tennoProgress/${uid}`;
+            const afterManifest = (afterStore ?? this.docs).get(manifestKey);
             const idx = Number.parseInt(chunk, 10);
-            return idx < afterManifest.chunkCount
-                && hasOnlyKeys(nextData, ["payload"])
-                && typeof nextData.payload === "string"
-                && nextData.payload.length <= 100_000;
+            if (op === "delete") {
+                if (!afterManifest) return true;
+                return typeof afterManifest.chunkCount === "number" && idx >= afterManifest.chunkCount;
+            }
+            if (op === "list" || !nextData) return false;
+            if (
+                !afterManifest ||
+                afterManifest.format !== 2 ||
+                typeof afterManifest.chunkCount !== "number" ||
+                typeof afterManifest.revision !== "number"
+            ) {
+                return false;
+            }
+            if (
+                idx >= afterManifest.chunkCount ||
+                !hasOnlyKeys(nextData, ["payload", "revision"]) ||
+                typeof nextData.payload !== "string" ||
+                nextData.payload.length > 100_000 ||
+                typeof nextData.revision !== "number" ||
+                !Number.isInteger(nextData.revision) ||
+                nextData.revision !== afterManifest.revision
+            ) {
+                return false;
+            }
+            const beforeManifest = this.docs.get(manifestKey);
+            if (!beforeManifest) {
+                return nextData.revision === 1;
+            }
+            return typeof beforeManifest.format === "number"
+                && (afterManifest.format as number) >= beforeManifest.format
+                && typeof beforeManifest.revision === "number"
+                && nextData.revision === beforeManifest.revision + 1;
         }
         return false;
     }
@@ -249,7 +278,16 @@ function makeState(credits = 0, displayName = ""): UserStateV2 {
 }
 
 function makeMultiChunkState(targetChars: number, credits = 100): UserStateV2 {
-    return makeState(credits, "Tenno_" + "x".repeat(targetChars));
+    const base = makeState(credits, "Tenno");
+    const extraKeyCount = Math.ceil(targetChars / 400_000);
+    const extras: Record<string, string> = {};
+    let remaining = targetChars;
+    for (let i = 0; i < extraKeyCount; i++) {
+        const len = Math.min(remaining, 400_000);
+        extras[`wfpt:syndicateOwned:synthetic_${i}`] = "x".repeat(len);
+        remaining -= len;
+    }
+    return { ...base, progressExtras: extras };
 }
 
 afterAll(() => {
@@ -265,11 +303,12 @@ describe("firestore.rules security invariants", () => {
         mocks.authCallback = null;
     });
 
-    it("declares rules_version 2 with strict ownership, schema, bounds, and no wildcard allow", () => {
+    it("declares rules_version 2 with strict ownership, format-2 revision binding, no downgrade, and safe deletion", () => {
         expect(rulesSource).toContain("rules_version = '2';");
         expect(rulesSource).toContain("return request.auth != null && request.auth.uid == uid;");
         expect(rulesSource).toContain("request.resource.data.keys().hasOnly(['format', 'revision', 'chunkCount'])");
-        expect(rulesSource).toContain("request.resource.data.format == 1");
+        expect(rulesSource).toContain("request.resource.data.format == 2");
+        expect(rulesSource).toContain("request.resource.data.format >= resource.data.format");
         expect(rulesSource).toContain("request.resource.data.revision is int");
         expect(rulesSource).toContain("request.resource.data.revision >= 1");
         expect(rulesSource).toContain("request.resource.data.chunkCount is int");
@@ -280,7 +319,8 @@ describe("firestore.rules security invariants", () => {
         expect(rulesSource).toContain("request.resource.data.revision == resource.data.revision + 1;");
         expect(rulesSource).toContain("chunk.matches('([0-9]|[1-5][0-9]|6[0-3])')");
         expect(rulesSource).toContain("int(chunk) < getAfter(/databases/$(database)/documents/tennoProgress/$(uid)).data.chunkCount");
-        expect(rulesSource).toContain("request.resource.data.keys().hasOnly(['payload'])");
+        expect(rulesSource).toContain("request.resource.data.keys().hasOnly(['payload', 'revision'])");
+        expect(rulesSource).toContain("request.resource.data.revision == getAfter(/databases/$(database)/documents/tennoProgress/$(uid)).data.revision");
         expect(rulesSource).toContain("request.resource.data.payload is string");
         expect(rulesSource).toContain("request.resource.data.payload.size() <= 100000");
         expect(rulesSource).not.toMatch(/allow\s+(read|write|list)\s*:\s*if\s+true/);
@@ -327,55 +367,78 @@ describe("firestore.rules security invariants", () => {
         expect(db.getDoc("tennoProgress/bob/chunks/0").data()).toEqual({ payload: "{\"ok\":true}" });
     });
 
-    it("validates manifest schema, strict keys, revision monotonicity, and chunkCount bounds 1..64", () => {
+    it("validates format-2 manifest schema, no format downgrade, revision monotonicity, and chunkCount bounds 1..64", () => {
         const db = mocks.firestore;
         db.setAuth("alice");
 
-        expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 0, chunkCount: 1 })).toThrow(RulesDeniedError);
-        expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 2, chunkCount: 1 })).toThrow(RulesDeniedError);
-        expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 1.5, chunkCount: 1 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 0, chunkCount: 1 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 2, chunkCount: 1 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 1.5, chunkCount: 1 })).toThrow(RulesDeniedError);
 
-        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 1, chunkCount: 1 })).toThrow(RulesDeniedError);
-        expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 1, chunkCount: 1, updatedAt: 123 })).toThrow(RulesDeniedError);
-        expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 1, chunkCount: 1, schemaVersion: 2 })).toThrow(RulesDeniedError);
-        expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 1 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 1, chunkCount: 1 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 1, chunkCount: 1, updatedAt: 123 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 1, chunkCount: 1, schemaVersion: 2 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 1 })).toThrow(RulesDeniedError);
 
-        expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 1, chunkCount: 0 })).toThrow(RulesDeniedError);
-        expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 1, chunkCount: -1 })).toThrow(RulesDeniedError);
-        expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 1, chunkCount: 65 })).toThrow(RulesDeniedError);
-        expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 1, chunkCount: 1.5 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 1, chunkCount: 0 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 1, chunkCount: -1 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 1, chunkCount: 65 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 1, chunkCount: 1.5 })).toThrow(RulesDeniedError);
 
-        db.setDoc("tennoProgress/alice", { format: 1, revision: 1, chunkCount: 1 });
-        expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 1, chunkCount: 64 })).toThrow(RulesDeniedError);
+        // Legacy format-1 upgrade to format-2 is permitted, then format downgrade 2->1 or 3->2 is denied.
+        db.seedRaw("tennoProgress/alice", { format: 1, revision: 1, chunkCount: 1 });
+        db.setDoc("tennoProgress/alice", { format: 2, revision: 2, chunkCount: 64 });
+        expect(db.readRaw("tennoProgress/alice")).toEqual({ format: 2, revision: 2, chunkCount: 64 });
         expect(() => db.setDoc("tennoProgress/alice", { format: 1, revision: 3, chunkCount: 64 })).toThrow(RulesDeniedError);
-        db.setDoc("tennoProgress/alice", { format: 1, revision: 2, chunkCount: 64 });
-        expect(db.readRaw("tennoProgress/alice")).toEqual({ format: 1, revision: 2, chunkCount: 64 });
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 2, chunkCount: 64 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 4, chunkCount: 64 })).toThrow(RulesDeniedError);
+
+        db.seedRaw("tennoProgress/alice", { format: 3, revision: 5, chunkCount: 1 });
+        expect(() => db.setDoc("tennoProgress/alice", { format: 2, revision: 6, chunkCount: 1 })).toThrow(RulesDeniedError);
     });
 
-    it("enforces chunkIndex bounds 0 <= idx < chunkCount, valid IDs, and payload size cap", async () => {
+    it("enforces chunkIndex bounds, newly-published revision binding, safe deletion, and payload size cap", async () => {
         const db = mocks.firestore;
         db.setAuth("alice");
 
-        expect(() => db.setDoc("tennoProgress/alice/chunks/0", { payload: "abc" })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice/chunks/0", { payload: "abc", revision: 1 })).toThrow(RulesDeniedError);
 
         await db.runTransaction(async tx => {
-            tx.set({ path: "tennoProgress/alice/chunks/0" }, { payload: "a".repeat(100_000) });
-            tx.set({ path: "tennoProgress/alice/chunks/1" }, { payload: "b" });
-            tx.set({ path: "tennoProgress/alice" }, { format: 1, revision: 1, chunkCount: 2 });
+            tx.set({ path: "tennoProgress/alice/chunks/0" }, { payload: "a".repeat(100_000), revision: 1 });
+            tx.set({ path: "tennoProgress/alice/chunks/1" }, { payload: "b", revision: 1 });
+            tx.set({ path: "tennoProgress/alice" }, { format: 2, revision: 1, chunkCount: 2 });
         });
 
-        expect(() => db.setDoc("tennoProgress/alice/chunks/2", { payload: "c" })).toThrow(RulesDeniedError);
+        // Standalone chunk overwrite without manifest revision increment is denied
+        expect(() => db.setDoc("tennoProgress/alice/chunks/0", { payload: "tamper", revision: 1 })).toThrow(RulesDeniedError);
+        expect(() => db.setDoc("tennoProgress/alice/chunks/0", { payload: "tamper", revision: 2 })).toThrow(RulesDeniedError);
+        // Deleting an active chunk while manifest still references it is denied
+        expect(() => db.deleteDoc("tennoProgress/alice/chunks/0")).toThrow(RulesDeniedError);
+
+        expect(() => db.setDoc("tennoProgress/alice/chunks/2", { payload: "c", revision: 1 })).toThrow(RulesDeniedError);
 
         for (const badId of ["-1", "00", "01", "64", "100", "abc"]) {
-            expect(() => db.setDoc(`tennoProgress/alice/chunks/${badId}`, { payload: "x" })).toThrow(RulesDeniedError);
+            expect(() => db.setDoc(`tennoProgress/alice/chunks/${badId}`, { payload: "x", revision: 1 })).toThrow(RulesDeniedError);
             expect(() => db.getDoc(`tennoProgress/alice/chunks/${badId}`)).toThrow(RulesDeniedError);
             expect(() => db.deleteDoc(`tennoProgress/alice/chunks/${badId}`)).toThrow(RulesDeniedError);
         }
 
-        expect(() => db.setDoc("tennoProgress/alice/chunks/0", { payload: "a".repeat(100_001) })).toThrow(RulesDeniedError);
-        expect(() => db.setDoc("tennoProgress/alice/chunks/0", { payload: 123 })).toThrow(RulesDeniedError);
-        expect(() => db.setDoc("tennoProgress/alice/chunks/0", {})).toThrow(RulesDeniedError);
-        expect(() => db.setDoc("tennoProgress/alice/chunks/0", { payload: "ok", extra: true })).toThrow(RulesDeniedError);
+        await expect(db.runTransaction(async tx => {
+            tx.set({ path: "tennoProgress/alice" }, { format: 2, revision: 2, chunkCount: 2 });
+            tx.set({ path: "tennoProgress/alice/chunks/0" }, { payload: "a".repeat(100_001), revision: 2 });
+        })).rejects.toThrow(RulesDeniedError);
+        await expect(db.runTransaction(async tx => {
+            tx.set({ path: "tennoProgress/alice" }, { format: 2, revision: 2, chunkCount: 2 });
+            tx.set({ path: "tennoProgress/alice/chunks/0" }, { payload: "missing-rev" });
+        })).rejects.toThrow(RulesDeniedError);
+        await expect(db.runTransaction(async tx => {
+            tx.set({ path: "tennoProgress/alice" }, { format: 2, revision: 2, chunkCount: 2 });
+            tx.set({ path: "tennoProgress/alice/chunks/0" }, { payload: "wrong-rev", revision: 1 });
+        })).rejects.toThrow(RulesDeniedError);
+        await expect(db.runTransaction(async tx => {
+            tx.set({ path: "tennoProgress/alice" }, { format: 2, revision: 2, chunkCount: 2 });
+            tx.set({ path: "tennoProgress/alice/chunks/0" }, { payload: "ok", revision: 2, extra: true });
+        })).rejects.toThrow(RulesDeniedError);
     });
 });
 
@@ -403,7 +466,8 @@ describe("firebaseRuntime + codec edge cases under firestore.rules", () => {
         const smallState = makeState(42);
         const rev2 = await saveCloud("alice", smallState, rev1);
         expect(rev2).toBe(2);
-        expect(mocks.firestore.readRaw("tennoProgress/alice")).toEqual({ format: 1, revision: 2, chunkCount: 1 });
+        expect(mocks.firestore.readRaw("tennoProgress/alice")).toEqual({ format: 2, revision: 2, chunkCount: 1 });
+        expect(mocks.firestore.readRaw("tennoProgress/alice/chunks/0")?.revision).toBe(2);
         expect(mocks.firestore.listPaths("tennoProgress/alice/chunks/")).toEqual([
             "tennoProgress/alice/chunks/0",
         ]);
@@ -413,32 +477,72 @@ describe("firebaseRuntime + codec edge cases under firestore.rules", () => {
         expect(loaded?.state.inventory.credits).toBe(42);
     });
 
-    it("rejects corrupted, missing, and invalid-schema chunk sets cleanly", async () => {
+    it("retains legacy format-1 read compatibility, upgrades to format-2 on save, and rejects mixed/partial/mismatched revisions", async () => {
         mocks.firestore.setAuth("alice");
 
-        const multi = makeMultiChunkState(CHUNK_CHARACTERS * 2 + 100, 321);
-        await saveCloud("alice", multi, 0);
-        expect(mocks.firestore.readRaw("tennoProgress/alice")?.chunkCount).toBe(3);
+        // Seed synthetic existing legacy format-1 multi-chunk snapshot (no revision field on chunks)
+        const legacyState = makeMultiChunkState(CHUNK_CHARACTERS * 1 + 500, 314);
+        const legacyChunks = encodeCloudState(legacyState);
+        expect(legacyChunks.length).toBe(2);
+        mocks.firestore.seedRaw("tennoProgress/alice", { format: 1, revision: 3, chunkCount: 2 });
+        mocks.firestore.seedRaw("tennoProgress/alice/chunks/0", { payload: legacyChunks[0] });
+        mocks.firestore.seedRaw("tennoProgress/alice/chunks/1", { payload: legacyChunks[1] });
 
-        // Missing middle chunk (partial chunk set)
+        const loadedLegacy = await loadCloud("alice");
+        expect(loadedLegacy?.revision).toBe(3);
+        expect(loadedLegacy?.state.inventory.credits).toBe(314);
+
+        // Mixed legacy format-1 manifest + revisioned chunk must be refused
+        mocks.firestore.seedRaw("tennoProgress/alice/chunks/1", { payload: legacyChunks[1], revision: 3 });
+        await expect(loadCloud("alice")).rejects.toThrow("mixes legacy format with chunk revisions");
+
+        // Restore valid legacy chunk and upgrade via saveCloud (growing from 2 -> 3 chunks at format 2, rev 4)
+        mocks.firestore.seedRaw("tennoProgress/alice/chunks/1", { payload: legacyChunks[1] });
+        const grown = makeMultiChunkState(CHUNK_CHARACTERS * 2 + 500, 628);
+        const rev4 = await saveCloud("alice", grown, 3);
+        expect(rev4).toBe(4);
+        expect(mocks.firestore.readRaw("tennoProgress/alice")).toEqual({ format: 2, revision: 4, chunkCount: 3 });
+        for (const idx of [0, 1, 2]) {
+            expect(mocks.firestore.readRaw(`tennoProgress/alice/chunks/${idx}`)?.revision).toBe(4);
+        }
+
+        // Format 2 refuses partial revision (chunk missing revision field)
+        const chunk1Payload = mocks.firestore.readRaw("tennoProgress/alice/chunks/1")!.payload;
+        mocks.firestore.seedRaw("tennoProgress/alice/chunks/1", { payload: chunk1Payload });
+        await expect(loadCloud("alice")).rejects.toThrow("revision mismatch");
+
+        // Format 2 refuses mismatched chunk revision
+        mocks.firestore.seedRaw("tennoProgress/alice/chunks/1", { payload: chunk1Payload, revision: 3 });
+        await expect(loadCloud("alice")).rejects.toThrow("revision mismatch");
+
+        // Format 2 refuses missing middle chunk
         mocks.firestore.deleteRaw("tennoProgress/alice/chunks/1");
-        await expect(loadCloud("alice")).rejects.toThrow("Invalid cloud data chunks.");
+        await expect(loadCloud("alice")).rejects.toThrow("Invalid cloud data chunks");
 
         // Corrupted JSON payload across structural boundary
-        mocks.firestore.seedRaw("tennoProgress/alice/chunks/1", { payload: "restored" });
-        mocks.firestore.seedRaw("tennoProgress/alice/chunks/2", { payload: "{corrupted" });
+        mocks.firestore.seedRaw("tennoProgress/alice/chunks/1", { payload: chunk1Payload, revision: 4 });
+        mocks.firestore.seedRaw("tennoProgress/alice/chunks/2", { payload: "{corrupted", revision: 4 });
         await expect(loadCloud("alice")).rejects.toThrow();
 
-        // Unsupported schemaVersion inside payload
+        // Incomplete V1 payload missing required fields is rejected
         mocks.firestore.seedRaw("tennoProgress/alice", { format: 1, revision: 1, chunkCount: 1 });
         mocks.firestore.seedRaw("tennoProgress/alice/chunks/0", {
             payload: JSON.stringify({ meta: { schemaVersion: 1 }, player: { platform: "PC", displayName: "", masteryRank: null } }),
         });
-        await expect(loadCloud("alice")).rejects.toThrow("Unsupported cloud progress schema.");
+        await expect(loadCloud("alice")).rejects.toThrow("schema validation");
 
-        // Unsupported manifest format
+        // Unsupported schemaVersion inside payload is rejected
+        mocks.firestore.seedRaw("tennoProgress/alice", { format: 2, revision: 1, chunkCount: 1 });
+        mocks.firestore.seedRaw("tennoProgress/alice/chunks/0", {
+            payload: JSON.stringify({ meta: { schemaVersion: 99 } }),
+            revision: 1,
+        });
+        await expect(loadCloud("alice")).rejects.toThrow("Unsupported cloud progress schema");
+
+        // Unsupported manifest format is rejected on both load and save
         mocks.firestore.seedRaw("tennoProgress/alice", { format: 99, revision: 1, chunkCount: 1 });
         await expect(loadCloud("alice")).rejects.toThrow("Unsupported cloud progress format.");
+        await expect(saveCloud("alice", makeState(1), 1)).rejects.toThrow("Unsupported cloud progress format.");
     });
 
     it("rejects oversized payloads in codec and saveCloud without modifying existing cloud docs", async () => {
@@ -516,7 +620,7 @@ describe("CloudSync edge cases and cleanup behavior", () => {
 
         expect(await sync.flush()).toBe(true);
         expect(useTrackerStore.getState().state.inventory.credits).toBe(55);
-        expect(mocks.firestore.readRaw("tennoProgress/alice")).toEqual({ format: 1, revision: 2, chunkCount: 1 });
+        expect(mocks.firestore.readRaw("tennoProgress/alice")).toEqual({ format: 2, revision: 2, chunkCount: 1 });
         expect(mocks.firestore.listPaths("tennoProgress/alice/chunks/")).toEqual([
             "tennoProgress/alice/chunks/0",
         ]);
@@ -637,7 +741,8 @@ describe("firestore emulator runner readiness", () => {
 
         const rules = readFileSync(resolve(process.cwd(), "firestore.rules"), "utf8");
         expect(rules).toContain("allow delete: if owns(uid);");
-        expect(rules).toContain("allow get, delete: if owns(uid) && chunk.matches");
+        expect(rules).toContain("allow get: if owns(uid) && chunk.matches");
+        expect(rules).toContain("!existsAfter(/databases/$(database)/documents/tennoProgress/$(uid))");
 
         const emulatorScript = readFileSync(resolve(process.cwd(), "scripts/testFirestoreRulesEmulator.mjs"), "utf8");
         expect(emulatorScript).toContain("FIRESTORE_EMULATOR_HOST");

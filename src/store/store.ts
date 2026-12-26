@@ -9,7 +9,8 @@
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { scopedStorage } from "./scopedStorageCore";
+import { getStorageScopeEpoch, invalidateProfileSession, removeScopedBackupKeys, scopedBackupKey, scopedStorage } from "./scopedStorageCore";
+import { assertTextWithinImportLimit } from "../lib/importBounds";
 import { toYMD } from "../domain/ymd";
 import type {
     AlecaFrameProgressSnapshot,
@@ -94,8 +95,8 @@ export interface TrackerStore {
     setAccountId: (accountId: string) => boolean;
     setPlatform: (platform: PlatformKey) => void;
 
-    importProfileViewingDataJson: (text: string) => Promise<{ ok: boolean; error?: string }>;
-    importProfileFromWarframeStatApi: (json: unknown) => Promise<{ ok: boolean; error?: string }>;
+    importProfileViewingDataJson: (text: string, options?: ProfileImportGuard) => Promise<{ ok: boolean; error?: string }>;
+    importProfileFromWarframeStatApi: (json: unknown, options?: ProfileImportGuard) => Promise<{ ok: boolean; error?: string }>;
 
     upsertDailyTask: (dateYmd: string, label: string, syndicate?: string, details?: string) => void;
     toggleDailyTask: (taskId: string) => void;
@@ -275,8 +276,12 @@ function normalizeGoalPrioritiesIfNeeded(goals: UserGoalV1[]): UserGoalV1[] {
     }));
 }
 
-function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult): void {
-    assertAccountMerge(state, { accountObservations: parsed.accountObservations });
+type ProfileImportGuard = { isCurrent?: () => boolean; expectedAccountId?: string };
+
+function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult, expectedAccountId?: string): void {
+    const incoming = { accountObservations: parsed.accountObservations, player: { accountId: expectedAccountId } };
+    assertAccountMerge(state, incoming);
+    if (expectedAccountId && !state.player.accountId) state.player.accountId = expectedAccountId;
     // Check identity before changing any part of the draft.
     if (parsed.accountObservations) {
         const incomingId = parsed.accountObservations.accountId;
@@ -732,11 +737,17 @@ export const useTrackerStore = create<TrackerStore>()(
                 });
             },
 
-            importProfileViewingDataJson: async (text) => {
+            importProfileViewingDataJson: async (text, options) => {
+                const epoch = getStorageScopeEpoch();
                 try {
+                    assertTextWithinImportLimit(text, "Profile JSON");
+                    // Profile parsers and the catalog are loaded only on explicit import.
                     const { parseProfileImportText } = await import("../utils/profileImport");
+                    if (epoch !== getStorageScopeEpoch() || options?.isCurrent?.() === false) {
+                        return { ok: false, error: "Active profile or import changed. Review the data again." };
+                    }
                     const parsed = parseProfileImportText(text);
-                    set((s) => { applyParsedProfile(s.state, parsed); });
+                    set((s) => { applyParsedProfile(s.state, parsed, options?.expectedAccountId); });
                     return { ok: true };
                 } catch (e: unknown) {
                     const msg = e instanceof Error ? e.message : "Invalid profileViewingData file.";
@@ -744,11 +755,16 @@ export const useTrackerStore = create<TrackerStore>()(
                 }
             },
 
-            importProfileFromWarframeStatApi: async (json) => {
+            importProfileFromWarframeStatApi: async (json, options) => {
+                const epoch = getStorageScopeEpoch();
                 try {
+                    // Profile parsers and the catalog are loaded only on explicit import.
                     const { parseWarframeStatApiProfile } = await import("../utils/profileImport");
+                    if (epoch !== getStorageScopeEpoch() || options?.isCurrent?.() === false) {
+                        return { ok: false, error: "Active profile or import changed. Review the data again." };
+                    }
                     const parsed = parseWarframeStatApiProfile(json);
-                    set((s) => { applyParsedProfile(s.state, parsed); });
+                    set((s) => { applyParsedProfile(s.state, parsed, options?.expectedAccountId); });
                     return { ok: true };
                 } catch (e: unknown) {
                     const msg = e instanceof Error ? e.message : "warframestat.us API profile import failed.";
@@ -1104,12 +1120,15 @@ export const useTrackerStore = create<TrackerStore>()(
             },
 
             resetToDefaults: () => {
+                invalidateProfileSession();
                 set(() => ({ state: makeDefaultState() }));
             },
 
             resetAllLocalData: () => {
+                invalidateProfileSession();
                 try {
                     scopedStorage.removeItem(PERSIST_KEY);
+                    removeScopedBackupKeys();
                 } catch {
                     // ignore storage errors
                 }
@@ -1640,7 +1659,7 @@ export const useTrackerStore = create<TrackerStore>()(
                     : null;
                 try {
                     localStorage.setItem(
-                        `${PERSIST_KEY}_premigration_backup`,
+                        scopedBackupKey(`${PERSIST_KEY}_premigration_backup`),
                         JSON.stringify({ ...(persistedRecord ?? {}), _backed_up_at: new Date().toISOString() })
                     );
                 } catch { /* quota exceeded or private browsing — not fatal */ }
@@ -1660,4 +1679,9 @@ export const useTrackerStore = create<TrackerStore>()(
     )
 );
 
+useTrackerStore.subscribe(({ state: next }, { state: previous }) => {
+    if (next.player.accountId !== previous.player.accountId || next.player.platform !== previous.player.platform) {
+        invalidateProfileSession();
+    }
+});
 registerTrackerStore(useTrackerStore);

@@ -2255,6 +2255,68 @@ async function run() {
         return results;
       });
 
+      await recordCheck("qa.tablet_collection_dom_control_ceiling", async () => {
+        const TABLET_CONTROL_CEILING = 500;
+        const tabletRoutes = [
+          { hash: "#/inventory", routeKey: "inventory", heading: /^Inventory$/i },
+          { hash: "#/mods", routeKey: "mods", heading: /^Mods$/i },
+          { hash: "#/arcanes", routeKey: "arcanes", heading: /^Arcanes$/i },
+        ];
+        const tabletCtx = await browser.newContext({ viewport: { width: 768, height: 1024 } });
+        await stubExternalEndpoints(tabletCtx);
+        const tabletPage = await tabletCtx.newPage();
+        tabletPage.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
+        attachNetworkAndErrorListeners(tabletPage, localOrigin);
+
+        try {
+          const controlsByRoute = {};
+          for (let i = 0; i < tabletRoutes.length; i += 1) {
+            const entry = tabletRoutes[i];
+            if (i === 0) {
+              await tabletPage.goto(`${baseUrl}${entry.hash}`, { waitUntil: "domcontentloaded" });
+              await dismissOnboardingModalIfPresent(tabletPage);
+            } else {
+              await tabletPage.evaluate((targetHash) => {
+                window.location.hash = targetHash;
+              }, entry.hash);
+            }
+            await tabletPage.waitForFunction(
+              ({ targetHash, routeKey }) =>
+                window.location.hash === targetHash &&
+                document.querySelector("main")?.getAttribute("data-active-route") === routeKey,
+              { targetHash: entry.hash, routeKey: entry.routeKey },
+              { timeout: DEFAULT_TIMEOUT_MS },
+            );
+            await assertPageHealthy(tabletPage, entry.heading);
+            const visibleControls = await tabletPage.evaluate(() => {
+              const main = document.querySelector("main");
+              if (!main) return 0;
+              const selector = 'button, a[href], input, select, textarea, [role="button"], [role="checkbox"], [tabindex]:not([tabindex="-1"])';
+              let count = 0;
+              for (const el of main.querySelectorAll(selector)) {
+                if (el.getClientRects().length === 0) continue;
+                const style = getComputedStyle(el);
+                if (style.display === "none" || style.visibility === "hidden") continue;
+                count += 1;
+              }
+              return count;
+            });
+            controlsByRoute[entry.routeKey] = visibleControls;
+            if (visibleControls <= 0) {
+              throw new Error(`Expected visible interactive controls on ${entry.hash} at 768x1024, got ${visibleControls}`);
+            }
+            if (visibleControls >= TABLET_CONTROL_CEILING) {
+              throw new Error(
+                `Tablet DOM control ceiling exceeded on ${entry.hash} at 768x1024: ${visibleControls} visible controls (limit < ${TABLET_CONTROL_CEILING})`,
+              );
+            }
+          }
+          return { viewport: "768x1024", ceiling: TABLET_CONTROL_CEILING, controlsByRoute };
+        } finally {
+          await tabletCtx.close();
+        }
+      });
+
       await recordCheck("qa.unified_codex_u42_dossier_specialist_and_bulk_goals", async () => {
         const codexCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
         await stubExternalEndpoints(codexCtx);

@@ -1,6 +1,7 @@
 // ===== FILE: src/store/migrations.ts =====
 import { getAccountIdentity } from "./accountIdentity";
 import { reconcileSyndicateRows } from "../domain/account/standingReconciliation";
+import { projectWeeklyInitiativeRecord } from "../domain/account/weeklyInitiativeSnapshot";
 import { z } from "zod";
 import type { PlatformKey, UserStateV2 } from "../domain/models/userState";
 import type { AlecaFrameUnresolvedRecord, CustomRivenRecord, Inventory, ResetDisplayMode } from "../domain/types";
@@ -257,9 +258,7 @@ function normalizeAlecaFrameProgress(raw: unknown): UserStateV2["alecaFrameProgr
     const source = rawRecord.weeklyGuildVaultBonusInfo;
     const sourceEntries = Array.isArray(source) ? source : source && typeof source === "object" ? [source] : null;
     if (!sourceEntries) return undefined;
-    const weeklyGuildVaultBonusInfo = sourceEntries.slice(0, 100).filter((entry: unknown): entry is Record<string, unknown> =>
-        !!entry && typeof entry === "object" && !Array.isArray(entry),
-    );
+    const weeklyGuildVaultBonusInfo = sourceEntries.slice(0, 100).map(projectWeeklyInitiativeRecord).filter(entry => entry !== undefined);
     const importedAtIso = typeof rawRecord.importedAtIso === "string" && rawRecord.importedAtIso.length <= 64
         ? rawRecord.importedAtIso
         : nowIso();

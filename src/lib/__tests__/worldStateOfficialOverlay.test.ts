@@ -8,7 +8,6 @@ import {
     normalizeOfficialFissuresAndStorms,
     rollForwardCycle,
 } from "../worldStateOfficialOverlay";
-import { WARFRAME_PROXY_STORAGE_KEY } from "../warframeProxy";
 
 class MemoryStorage implements Storage {
     private map = new Map<string, string>();
@@ -139,13 +138,12 @@ describe("worldStateOfficialOverlay", () => {
         });
     });
 
-    it("overlays fresh official fissures, alerts, timestamp, and rolled-forward cycles when WarframeStatus is 81 minutes stale", async () => {
+    it("overlays official fissures and alerts without making the stale community feed appear fresh", async () => {
         const nowMs = Date.parse("2026-12-24T19:27:00.000Z");
         vi.useFakeTimers();
         vi.setSystemTime(nowMs);
 
         const storage = new MemoryStorage();
-        storage.setItem(WARFRAME_PROXY_STORAGE_KEY, "https://tenno-proxy.example.workers.dev");
         vi.stubGlobal("localStorage", storage);
 
         const mockFetch = vi.fn()
@@ -157,7 +155,7 @@ describe("worldStateOfficialOverlay", () => {
                 cetusCycle: { state: "day", expiry: "2026-12-24T18:11:00.000Z", timeLeft: "0s" },
                 zarimanCycle: { state: "corpus", expiry: "2026-12-24T19:01:00.000Z", timeLeft: "0s" },
             }), { status: 200 }))
-            // 2. Fresh official /worldstate/official response (30 seconds old)
+            // 2. Fresh official response (30 seconds old)
             .mockResolvedValueOnce(new Response(JSON.stringify({
                 Time: Math.floor((nowMs - 30_000) / 1000),
                 Alerts: [],
@@ -174,12 +172,16 @@ describe("worldStateOfficialOverlay", () => {
             }), { status: 200 }));
         vi.stubGlobal("fetch", mockFetch);
 
+        // Reload the module-level cache after installing this test's storage and fetch.
         vi.resetModules();
         const service = await import("../worldStateCache");
         const data = await service.fetchWorldState(true);
 
-        expect(data.apiTimestamp).toBe(new Date(Math.floor((nowMs - 30_000) / 1000) * 1000).toISOString());
-        expect(service.getWorldStateSnapshot().error).toBeNull();
+        const officialTimestamp = new Date(nowMs - 30_000).toISOString();
+        expect(data.apiTimestamp).toBe("2026-12-24T18:05:44.000Z");
+        expect(data.alertsApiTimestamp).toBe(officialTimestamp);
+        expect(data.officialFallback?.timestamp).toBe(officialTimestamp);
+        expect(service.getWorldStateSnapshot().error).toContain("last saved community snapshot");
         expect(data.fissures).toHaveLength(1);
         expect(data.fissures[0]).toMatchObject({ id: "live-omnia", tier: "Omnia", missionType: "Survival", isHard: true });
         expect(data.cetusCycle).toMatchObject({ state: "day", expiry: "2026-12-24T20:41:00.000Z" });
@@ -192,15 +194,12 @@ describe("worldStateOfficialOverlay", () => {
         vi.setSystemTime(nowMs);
 
         const storage = new MemoryStorage();
-        storage.setItem(WARFRAME_PROXY_STORAGE_KEY, "https://tenno-proxy.example.workers.dev");
         vi.stubGlobal("localStorage", storage);
 
         const mockFetch = vi.fn()
-            // 1. Proxy /worldstate -> 404
-            .mockResolvedValueOnce(new Response(JSON.stringify({ error: "Upstream returned 404 Not Found" }), { status: 404 }))
-            // 2. Direct api.warframestat.us -> 404
+            // 1. Direct api.warframestat.us -> 404
             .mockResolvedValueOnce(new Response("Not Found", { status: 404 }))
-            // 3. Proxy /worldstate/official -> 200 OK
+            // 2. Direct official api.warframe.com -> 200 OK
             .mockResolvedValueOnce(new Response(JSON.stringify({
                 Time: Math.floor((nowMs - 20_000) / 1000),
                 Alerts: [{
@@ -228,11 +227,12 @@ describe("worldStateOfficialOverlay", () => {
             }), { status: 200 }));
         vi.stubGlobal("fetch", mockFetch);
 
+        // Reload the module-level cache after installing this test's storage and fetch.
         vi.resetModules();
         const service = await import("../worldStateCache");
         const data = await service.fetchWorldState(true);
 
-        expect(mockFetch).toHaveBeenCalledTimes(3);
+        expect(mockFetch).toHaveBeenCalledTimes(2);
         for (const call of mockFetch.mock.calls) {
             expect((call[1] as RequestInit | undefined)?.credentials).toBe("omit");
         }
@@ -258,7 +258,6 @@ describe("worldStateOfficialOverlay", () => {
         vi.setSystemTime(t0);
 
         const storage = new MemoryStorage();
-        storage.setItem(WARFRAME_PROXY_STORAGE_KEY, "https://tenno-proxy.example.workers.dev");
         vi.stubGlobal("localStorage", storage);
 
         const cachedTimestamp = "2026-12-25T15:58:00.000Z";
@@ -268,7 +267,7 @@ describe("worldStateOfficialOverlay", () => {
         let phase: "healthy" | "outage" | "recovered" = "healthy";
         const mockFetch = vi.fn((input: RequestInfo | URL) => {
             const url = String(input);
-            if (url.includes("/worldstate/official")) {
+            if (url.includes("api.warframe.com/cdn/worldState.php")) {
                 if (phase === "healthy") {
                     return Promise.resolve(new Response("Unavailable", { status: 503 }));
                 }
@@ -325,6 +324,7 @@ describe("worldStateOfficialOverlay", () => {
         });
         vi.stubGlobal("fetch", mockFetch);
 
+        // Reload the module-level cache after installing this test's storage and fetch.
         vi.resetModules();
         const service = await import("../worldStateCache");
         await service.fetchWorldState();

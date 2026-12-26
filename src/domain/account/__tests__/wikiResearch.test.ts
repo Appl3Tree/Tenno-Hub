@@ -24,11 +24,16 @@ describe("Wiki-backed account reference data", () => {
             ])
         });
         expect(vendor(FORNAX_ENTRY, "vyathan").find(o => o.name === "Rain & Shine Right Gauntlet Blueprint"))
-            .toMatchObject({ rankRequired: 3, costs: [{ kind: "standing", amount: 15_000 }] });
+            .toMatchObject({ rankRequired: 3, costs: [{ kind: "standing", amount: 5_000 }] });
+        const queenOfSuns = vendor(FORNAX_ENTRY, "helamek").find(o => o.name === "Queen Of Suns Decoration");
+        expect(queenOfSuns).toMatchObject({ detailsUnverified: true, costs: [{ kind: "currency", name: "Chips", amount: 2_000 }] });
+        expect(queenOfSuns?.rankRequired).toBeUndefined();
         expect(vendor(FORNAX_ENTRY, "helamek").find(o => o.name === "Plat Flip Emote"))
             .toMatchObject({ detailsUnverified: true, costs: [{ kind: "currency", name: "Chips", amount: 1_000_000 }] });
         expect(vendor(FORNAX_ENTRY, "natahgasa")).toHaveLength(0);
-        expect(vendor(CLEAVING_GLAIVE_ENTRY, "catulast").filter(o => o.name.endsWith("Relic"))).toHaveLength(22);
+        const catulastRelics = vendor(CLEAVING_GLAIVE_ENTRY, "catulast").filter(o => o.name.endsWith("Relic"));
+        expect(catulastRelics).toHaveLength(22);
+        expect(catulastRelics.map(o => o.name)).toEqual(expect.arrayContaining(["Lith N27 Relic", "Lith O8 Relic", "Neo D11 Relic"]));
         expect(vendor(CLEAVING_GLAIVE_ENTRY, "catulast").find(o => o.quantityGranted === 15))
             .toMatchObject({ repeatable: true, costs: [{ kind: "item", name: "Distilled Lashali", qty: 225 }] });
     });

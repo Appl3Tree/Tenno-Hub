@@ -1,0 +1,1651 @@
+{
+  "schemaVersion": 1,
+  "auditDate": "2026-12-26",
+  "pinnedCommit": "23e82def6ab5e8e79411671feca5285447d14113",
+  "implementationDecisions": {
+    "SEC-004": "Retire the World State proxy. Cut over the client to public/official feeds first; keep the Worker available for one release window and prove zero traffic before decommissioning.",
+    "WF-012": "Goals Combined will show the true deduplicated net Foundry leaf-material plan. Implementation stays in Wave 2.",
+    "scope": "Implement Waves 0 and 1 in a dedicated local checkout. No deployment, production writes, or optional features approved."
+  },
+  "buildArtifact": {
+    "indexHtmlSha256": "0d1571c31f7da3e311cc699d79150281bb99213871bb4723fabfb0d3b4b7fee3",
+    "distBytesMiB": 265.89,
+    "entryPreloadGzipBytes": 204426,
+    "lockfileSha256": "51f51e7941ae45a984748c0498e57eacec157867b13544bdede2def32e5e4967",
+    "npmAuditProductionVulns": 0,
+    "npmAuditAllVulns": 9,
+    "entryPreloadGzipBytesPostWave1": 113459,
+    "distBytesMiBPostWave1": 265.92
+  },
+  "counts": {
+    "total": 78,
+    "byPriority": {
+      "P1": 20,
+      "P2": 49,
+      "P3": 5,
+      "P0": 4
+    },
+    "byTier": {
+      "must-fix": 48,
+      "high-value-polish": 26,
+      "optional-roadmap": 4
+    },
+    "byWave": {
+      "wave_3": 10,
+      "wave_4": 15,
+      "wave_1": 14,
+      "wave_2": 14,
+      "wave_0": 13,
+      "wave_5": 12
+    },
+    "byEvidenceStatus": {
+      "confirmed-static": 38,
+      "needs-proof": 27,
+      "blocked": 3,
+      "deferred": 1,
+      "observed-live": 2,
+      "measured": 1,
+      "historical": 2,
+      "proposal": 4
+    },
+    "byState": {
+      "open": 42,
+      "verified": 21,
+      "blocked": 3,
+      "deferred": 1,
+      "in-progress": 2,
+      "verified-client-infra-hold": 5,
+      "proposed": 4
+    }
+  },
+  "items": [
+    {
+      "id": "DEV-001",
+      "persona": "developer",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 3,
+      "owner": "collection-state",
+      "title": "Exact Arcane rank quantities",
+      "evidence": [
+        "src/components/dossier/SearchDetailHeavyPanels.tsx:1484-1502",
+        "src/store/store.ts:597-630"
+      ],
+      "summary": "The rank toggle can discard a whole imported bucket or only create a single copy even though the store preserves exact and unknown copy counts.",
+      "acceptance": "Use the same exact Arcane editor from Dossier, Arcanes and Star Chart. From R0\u00d73/R5\u00d71/unknown\u00d72 decrement only R0; persisted counts, equivalence and total update together and flat steppers remain reserved for eligible non-Arcane records.",
+      "dependsOn": []
+    },
+    {
+      "id": "DEV-002",
+      "persona": "developer",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 4,
+      "owner": "build-planner",
+      "title": "Build share scope and reproducibility",
+      "evidence": [
+        "src/pages/tools/modBuilderShare.ts:3-26",
+        "src/store/progressPack.ts"
+      ],
+      "summary": "V1 is narrower than saved configuration; users can compare a shared slot list against an incorrect rank/capacity or target/conditional snapshot.",
+      "acceptance": "Disclose V1 scope, define compatibility and a versioned bounded format before replication. Round-trip legal rank/capacity, Exilus/stance/polarity and objective/context where claimed; intentionally exclude personal inventory/history; retain existing V1 ingress and decode limits.",
+      "dependsOn": [
+        "SEC-008"
+      ]
+    },
+    {
+      "id": "DEV-003",
+      "persona": "developer",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 4,
+      "owner": "system",
+      "title": "Bind applied import diff to operation",
+      "evidence": [
+        "src/pages/Imports.tsx:161-167",
+        "src/pages/Imports.tsx:346-358",
+        "src/utils/profileImportDiff.ts"
+      ],
+      "summary": "A broad save timestamp drives applied diff; changing Account ID or Platform is not a completed import.",
+      "acceptance": "Changing form/local state shows no applied banner; real changed categories shown once with source, status and refresh. Preview, cancel, rejected/mismatched or unchanged replay never claim applied changes.",
+      "dependsOn": [
+        "SEC-007"
+      ]
+    },
+    {
+      "id": "DEV-004",
+      "persona": "developer",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 3,
+      "owner": "collection",
+      "title": "Copyable specialist and Star Chart browse state",
+      "evidence": [
+        "src/domain/codex/specialistReleaseSync.ts:108-126",
+        "src/pages/StarChart.tsx:59-76",
+        "src/store/starChartNav.ts:9-22"
+      ],
+      "summary": "A one-shot node intent and local difficulty/filter fields do not survive a shared URL/reload like Codex filters do.",
+      "acceptance": "Use page-specific schema; keep valid realm/node/difficulty/view and documented collection filters across copy/reload/Back. Unknown/locked node redacted, ephemeral UI and private values never serialized.",
+      "dependsOn": [
+        "DEV-005"
+      ]
+    },
+    {
+      "id": "DEV-005",
+      "persona": "developer",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 1,
+      "owner": "shell",
+      "title": "One tested Dossier history stack",
+      "evidence": [
+        "src/app/App.tsx:113-184",
+        "src/domain/codex/codexHandoff.ts:3-64",
+        "src/store/storeBridge.ts:38-71"
+      ],
+      "summary": "Cold bridge intentionally supports persisted display, but standalone Close uses a previous workspace and Codex return context is session-global. Tested helper and live stack differ.",
+      "acceptance": "Specify default standalone close target; bind contextual handoff to browser history entry, preserve catalog/deep links and cold light boot. Prove two separate handoffs, nested back/forward, reload, copied detail and legacy aliases.",
+      "dependsOn": [],
+      "verificationReceipt": "Unified App.tsx useSearchDetailState onto syncSearchDetailStack; bound Codex handoff payloads onto window.history.state (codexHandoff.ts, SearchDetail.tsx, CatalogSearchPalette.tsx) so separate Codex handoffs stay isolated across Back/Forward; removed sessionStorage fallback from standalone closeDetail() so copied #search-detail URLs always close to #/dashboard even with stale Codex sessionStorage. Verified via searchDetailNavigation.test.ts (6/6) and live Playwright standalone-close test ('#/dashboard')."
+    },
+    {
+      "id": "DEV-006",
+      "persona": "developer",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 1,
+      "owner": "shared-visibility",
+      "title": "Cover spoilers beyond artwork",
+      "evidence": [
+        "src/domain/catalog/catalogMedia.ts:327-383",
+        "src/pages/SearchDetail.tsx:269-299",
+        "src/pages/SearchDetail.tsx:563-596",
+        "src/components/search/CatalogSearchPalette.tsx:74-90",
+        "src/pages/handbook/HandbookDocsShell.tsx"
+      ],
+      "summary": "Artwork protection and some route visibility checks do not consistently protect names, snippets, dossiers and relationships.",
+      "acceptance": "One visibility decision across search, Dossier, Handbook, Star Chart, activity text and related entities. Protected incomplete-profile route/search/AX/title/alt/crumbs/tooltip surfaces reveal only safe label until explicit opt-in or verified unlock.",
+      "dependsOn": [],
+      "verificationReceipt": "Shared spoilerVisibility.ts (with Mote Amp fallback in both spoilerVisibility.ts and catalogMedia.ts) integrated across CatalogSearchPalette.tsx, SearchDetail.tsx (redacts title/subtitle/breadcrumbs, hides role=tablist while concealed so zero dangling aria-controls, passes spoilerRevealed to ProjectedCatalogThumb), and HandbookDocsShell.tsx (redacts spoilerMilestone search hit titles & snippets when spoilerProtection=true). Verified via spoilerVisibility.test.ts + ProjectedCatalogThumb.test.ts + live Playwright proofs: DemonFrame art-backed Dossier (titleBefore='Protected Item', tabsBefore=0, imgBefore=0 -> Reveal -> titleAfter='Uriel', tabsAfter=1, imgAfter=1) and Handbook 'Operator' search (1 protected hit)."
+    },
+    {
+      "id": "DEV-007",
+      "persona": "developer",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 2,
+      "owner": "command",
+      "title": "Run reset clock while editing",
+      "evidence": [
+        "src/components/WarframeResetTracker.tsx:200-217",
+        "src/components/resetTracker/resetTrackerTime.ts"
+      ],
+      "summary": "A globally focused input can suppress minute tick and reset synchronization, even when the input is unrelated.",
+      "acceptance": "Keep the value/selection/focus while crossing daily or weekly boundary. Mark prior occurrence separate, next reset exactly once, applicable request only once.",
+      "dependsOn": []
+    },
+    {
+      "id": "DEV-008",
+      "persona": "developer",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 2,
+      "owner": "progression",
+      "title": "Reconcile Goals totals and selection scope",
+      "evidence": [
+        "src/pages/Goals.tsx:511-535",
+        "src/pages/Requirements.tsx",
+        "src/pages/Relics.tsx"
+      ],
+      "summary": "Test whether any tab-driven derived data changes the all-goals header and whether current/legacy active semantics differ between planners; do not generalize from outer checkout.",
+      "acceptance": "Use same goal identity and active contract, verified by personal/requirements/combined tab switch and legacy inactive/absent state. Shared resources, costs and recipe markers reconciled once.",
+      "dependsOn": []
+    },
+    {
+      "id": "DEV-009",
+      "persona": "developer",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 2,
+      "owner": "progression-state",
+      "title": "Standing ranks and amounts",
+      "evidence": [
+        "src/components/syndicates/SyndicatesGrid.tsx:64-75",
+        "src/domain/account/standingReconciliation.ts",
+        "src/pages/AccountProfile.tsx:674"
+      ],
+      "summary": "Manual rank edits and imported balance coordinates need a shared representation, especially negative and rankless standing; do not normalize unknown coordinates.",
+      "acceptance": "Rank up/down with old amount beyond new bounds; clear verified labels and specify transformed vs remaining balances; app progress and offers never treat unknown as zero or gated rank as verified.",
+      "dependsOn": []
+    },
+    {
+      "id": "DEV-010",
+      "persona": "developer",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 2,
+      "owner": "progression",
+      "title": "Consistent Mastery and Config presentation",
+      "evidence": [
+        "src/pages/AccountProfile.tsx:953-955",
+        "src/pages/Mastery.tsx",
+        "src/pages/dashboard/MissionFocus.tsx"
+      ],
+      "summary": "Account preset view formats A-C only; public schema/purchased configurations need explicit supported-range review. MR versus LR and rank 30/40 also require parity checks.",
+      "acceptance": "Test missing, supported, and unknown config indices with helpful label; retain imports safely. MR0, MR30 and LR cases produce correct names/XP; vaulted or parent mastery is not stock.",
+      "dependsOn": [
+        "WF-003"
+      ]
+    },
+    {
+      "id": "DEV-011",
+      "persona": "developer",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 2,
+      "owner": "progression",
+      "title": "Challenge localization and paging",
+      "evidence": [
+        "src/pages/Challenges.tsx",
+        "src/data/_generated/challenges-lean.auto.json"
+      ],
+      "summary": "Audit stale count placeholders and page sizes on filter change; achievement provider thresholds can be unknown.",
+      "acceptance": "Cell copy doesn't show unresolved placeholders as numbers. Serve known value or disclosed absence; search after paging and category/status toggles reset view size/focus; historical certainty is named.",
+      "dependsOn": []
+    },
+    {
+      "id": "DEV-012",
+      "persona": "developer",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 3,
+      "owner": "collection",
+      "title": "Bulk inventory and Safe to Sell guardrails",
+      "evidence": [
+        "src/pages/Inventory.tsx",
+        "src/pages/inventory/inventoryTableSection.tsx",
+        "src/domain/logic/safeToSell.ts"
+      ],
+      "summary": "Bulk filtered versus visible affects separate stock scopes and the result count can be misread if it includes unowned items. Verify preview/undo end to end.",
+      "acceptance": "Before applying show actual affected stable identities, stored quantities, recoverability and owned versus catalog scope. Editing selected/filtered/virtualized subset is independently tested; do not recommend spending reserved materials.",
+      "dependsOn": []
+    },
+    {
+      "id": "DEV-013",
+      "persona": "developer",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 1,
+      "owner": "shell",
+      "title": "Distinguish catalog failure from zero matches",
+      "evidence": [
+        "src/components/search/CatalogSearchPalette.tsx:74-90",
+        "src/components/search/CatalogSearchPalette.tsx:365-379",
+        "src/domain/search/catalogSearchClient.ts"
+      ],
+      "summary": "Worker/fallback error currently becomes an empty array, masking unavailable catalog as no query match.",
+      "acceptance": "Exercise normal zero-result, Worker only offline, both fail, retry online and out-of-order search; no misleading confident empty result; stale results labelled.",
+      "dependsOn": [],
+      "verificationReceipt": "Updated catalogSearchClient.ts so worker + fallback metadata failure rejects explicitly and allows clean retry on a fresh worker/fallback once online; updated CatalogSearchPalette.tsx to render role=alert with Retry button, retain last valid results with stale description, and suppress false empty-state copy on errors. catalogSearchClient.test.ts 8/8 passed."
+    },
+    {
+      "id": "DEV-014",
+      "persona": "developer",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 4,
+      "owner": "system",
+      "title": "Recoverable support and diagnostics",
+      "evidence": [
+        "src/pages/Settings.tsx",
+        "src/pages/Diagnostics.tsx:825-880"
+      ],
+      "summary": "Clipboard fallback and export guard errors need actual visible downloadable/copyable support rather than instructions or uncaught failure.",
+      "acceptance": "Clipboard denied \u2192 redacted actionable selection/download; large export bound; invalid source ID fails with actionable UI, not a substituted snapshot.",
+      "dependsOn": []
+    },
+    {
+      "id": "DEV-015",
+      "persona": "developer",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 2,
+      "owner": "command",
+      "title": "World State display and completion parity",
+      "evidence": [
+        "src/lib/worldStateCache.ts",
+        "src/pages/WorldState.tsx",
+        "src/app/layout/NotificationBell.tsx",
+        "src/pages/dashboard/LiveActivitiesCard.tsx"
+      ],
+      "summary": "Fallback and cross-surface activity sync already exist. Exact snapshot freshness/partial fields and list presence of a source must not reset user completion.",
+      "acceptance": "WFCD good, 404/degraded, DE fallback, stale and recovered states show distinct coverage/freshness; done/undo/rollover for each current occurrence agrees on all 3 surfaces.",
+      "dependsOn": []
+    },
+    {
+      "id": "DEV-016",
+      "persona": "developer",
+      "tier": "high-value-polish",
+      "priority": "P3",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 3,
+      "owner": "star-chart",
+      "title": "Live filter reappearance semantics",
+      "evidence": [
+        "src/pages/starChart/StarChartModesView.tsx:112-122",
+        "src/pages/starChart/starChartModeDirectory.ts:246"
+      ],
+      "summary": "PR 509 correctly falls back to All when the active kind disappears; underlying preference can reapply if it returns.",
+      "acceptance": "Decide/document restore-prior versus remain-All. Test disappearance, broad All list, return, then explicit selection; don't reopen resolved empty panel.",
+      "dependsOn": []
+    },
+    {
+      "id": "DEV-017",
+      "persona": "developer",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 4,
+      "owner": "relic-planner",
+      "title": "Relic pagination and planner precision",
+      "evidence": [
+        "src/pages/Relics.tsx:637-672",
+        "src/pages/relics/VoidTraceCalc.tsx",
+        "src/pages/relics/RelicFarming.tsx"
+      ],
+      "summary": "Filter changes after Show More can keep a large visible count; price, drop/refinement calculations and availability need scope-aware acceptance.",
+      "acceptance": "Test 36-row paging reset/thumb focus after filter, zero/negative/adjusted trace cap, exact four-reward probability, empty quote vs 0, bounded multi-relic ranking.",
+      "dependsOn": []
+    },
+    {
+      "id": "DEV-018",
+      "persona": "developer",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 4,
+      "owner": "minigames",
+      "title": "Preserve legal Portau/Komi input state",
+      "evidence": [
+        "src/pages/tools/PortauSolver.tsx",
+        "src/pages/tools/KomiSolver.tsx"
+      ],
+      "summary": "Manual tracking needs input invariants and undo bounds consistent with modeled game, without implying game CPU parity.",
+      "acceptance": "Finite non-negative integer scores/trades, invalid move does not mutate history, prior draw/trade restored on undo, both board sizes and terminal states, game hints expressed as local assumptions.",
+      "dependsOn": [
+        "WF-007"
+      ]
+    },
+    {
+      "id": "UX-001",
+      "persona": "designer",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 1,
+      "owner": "shared-design",
+      "title": "Repeatable workspace hierarchy",
+      "evidence": [
+        "src/components/workspace/WorkspaceChrome.tsx",
+        "src/pages/SearchDetail.tsx",
+        "src/pages/WorldState.tsx"
+      ],
+      "summary": "Different workspaces have genuinely different tasks but inconsistent weight and overly nested surfaces can bury actions.",
+      "acceptance": "Design/minimum useful data and heading hierarchy for 360/768/1280/wide. One primary affordance, preserved workspace anchors and intentional max line lengths; contain dense tables/boards instead of hiding information.",
+      "dependsOn": [],
+      "verificationReceipt": "Standardized WorkspaceChrome action/pill/hero hierarchy and readable max line widths across 360/768/1280/2560 viewports; verified 264/264 Playwright matrix cells across all 6 viewports in Dark & Light themes with zero horizontal overflow or layout defects."
+    },
+    {
+      "id": "UX-002",
+      "persona": "designer",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 1,
+      "owner": "shared-design",
+      "title": "Semantic palette and effective contrast",
+      "evidence": [
+        "src/styles.css",
+        "src/components/sources/GroupedSourceList.tsx",
+        "src/components/resetTracker/resetTrackerCalendar.tsx",
+        "src/pages/tools/miniGames.css"
+      ],
+      "summary": "Legacy fixed hues/microcopy and untested composited backgrounds are not verified by theme token coverage.",
+      "acceptance": "Named tokens, intentional preserved-dark areas, screenshots and measured applicable AA contrast in both themes for every interactive state/gradient; readable status without color and no flicker.",
+      "dependsOn": [],
+      "verificationReceipt": "Replaced dark-only hardcoded source-family and calendar status hues in GroupedSourceList.tsx and resetTrackerCalendar.tsx with semantic --wf-src-*-bg/fg/border and --wf-success/warning CSS variables defined for both dark and .theme-light palettes in src/styles.css; verified across Dark & Light Playwright matrix."
+    },
+    {
+      "id": "UX-003",
+      "persona": "designer",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 1,
+      "owner": "shared-design",
+      "title": "Consistent action and status affordances",
+      "evidence": [
+        "src/components/workspace/WorkspaceChrome.tsx",
+        "src/components/collection/CollectionCatalogToolbar.tsx",
+        "src/ui/components/InfoHint.tsx"
+      ],
+      "summary": "Several button heights, variants, info and status interaction conventions diverge.",
+      "acceptance": "One set of action/name/variants, states and progressive disclosure. 24 CSS px WCAG minimum or permitted exception; 44px preferred coarse important actions; test layer and focus via keyboard and touch.",
+      "dependsOn": [
+        "QA-001"
+      ],
+      "verificationReceipt": "Unified WorkspaceAction, WorkspacePillButton, CollectionCatalogToolbar, InfoHint, MissionFocus, and resetTrackerPanels button heights, focus rings (--wf-focus-ring), Escape/outside-click disclosure guards, and >=24px minimum / 44px coarse-pointer (.wf-touch-target) affordances."
+    },
+    {
+      "id": "UX-004",
+      "persona": "designer",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 1,
+      "owner": "shared-design",
+      "title": "Consolidate modal and popover ownership",
+      "evidence": [
+        "src/components/search/CatalogSearchPalette.tsx:518-539",
+        "src/components/resetTracker/resetTrackerCalendar.tsx:551-647",
+        "src/ui/hooks/useAccessibleDialog.ts"
+      ],
+      "summary": "Mobile search is modal without shared focus behavior; calendar details are visually modal without semantic ownership.",
+      "acceptance": "Adopt shared topmost modal when truly modal; use proper disclosure otherwise; close/cancel/return across responsive changes, long overflow and keyboard; retain existing good More/Dossier models.",
+      "dependsOn": [
+        "QA-001"
+      ],
+      "verificationReceipt": "Migrated mobile CatalogSearchPalette modal and resetTrackerCalendar CalendarDetailModal onto shared useAccessibleDialog with role=dialog, aria-modal=true, semantic wf-dialog/wf-modal-backdrop classes, Escape close, and trigger focus restoration; useAccessibleDialog.test.ts 7/7 passed."
+    },
+    {
+      "id": "UX-005",
+      "persona": "designer",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 3,
+      "owner": "collection-design",
+      "title": "Collection grammar and accessible tables",
+      "evidence": [
+        "src/components/collection/CollectionLedgerShell.tsx",
+        "src/pages/Codex.tsx",
+        "src/pages/inventory/inventoryTableSection.tsx"
+      ],
+      "summary": "Specialist toolbars and filter language vary; visual tables, virtualized rows, sorted columns and touch controls need common semantics.",
+      "acceptance": "Consistent parse state, clear count and ownership meaning, sticky labels/visible scroll where needed; per-row selectors, selected/sorted/unavailable and focus preserved across virtualization.",
+      "dependsOn": [
+        "DEV-004"
+      ]
+    },
+    {
+      "id": "UX-006",
+      "persona": "designer",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 2,
+      "owner": "copy-policy",
+      "title": "Consistent Warframe and data terminology",
+      "evidence": [
+        "src/components/ModRankInventoryEditor.tsx",
+        "src/pages/Imports.tsx",
+        "src/components/acquisition/ItemAcquisitionMethods.tsx"
+      ],
+      "summary": "Terms such as R0 vs unknown rank, owned vs mastered, route availability vs access, and import versus sign-in need consistent literal and dynamic wording.",
+      "acceptance": "Glossary and exact substitutions; no status given only in tooltip/literal color. Sample catalog/Arcanes/Relics/UI errors both themes/zero and unknown; all same concept labels match.",
+      "dependsOn": []
+    },
+    {
+      "id": "UX-007",
+      "persona": "designer",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 2,
+      "owner": "progression-design",
+      "title": "Beginner first action and expert details",
+      "evidence": [
+        "src/pages/Dashboard.tsx",
+        "src/components/DashboardOnboardingCard.tsx",
+        "src/pages/handbook/HandbookDocsShell.tsx"
+      ],
+      "summary": "First-path guidance can imply sign-in and verbose help may compete with the next useful action.",
+      "acceptance": "Guest can reach next unlock and opt-in import; context links use safe copy/return. Veteran can access exact evidence and failure recovery without a mandatory walkthrough.",
+      "dependsOn": [
+        "DEV-006"
+      ]
+    },
+    {
+      "id": "UX-008",
+      "persona": "designer",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 3,
+      "owner": "responsive-design",
+      "title": "Responsive maps, boards and grids",
+      "evidence": [
+        "src/pages/starChart/StarChartMap.tsx",
+        "src/pages/starChart/StarChartInspector.tsx",
+        "src/pages/tools/miniGames.css"
+      ],
+      "summary": "Intentionally wide two-dimensional content needs discoverable scroll and equivalent accessible actions.",
+      "acceptance": "320 CSS px reflow except valid content exceptions, keyboard navigable list/grid, pointer alternative, mobile keyboard/fixed surfaces never obscure required actions; landscape support.",
+      "dependsOn": [
+        "QA-003"
+      ]
+    },
+    {
+      "id": "WF-001",
+      "persona": "warframe-veteran",
+      "tier": "must-fix",
+      "priority": "P0",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 0,
+      "owner": "progression-rules",
+      "title": "Tau Hotfix 45.0.1 gate accuracy",
+      "evidence": [
+        "src/catalog/prereqs/prereqRegistry.ts:405-412",
+        "src/catalog/sources/curatedSources.ts:339-354",
+        "https://www.warframe.com/en/patch-notes/pc/45-0-1"
+      ],
+      "summary": "Pinned Tau quest gate only references Eris Mortem; Hotfix 45.0.1 adds Rising Tide completion and installed Reliquary Drive.",
+      "acceptance": "Check bought/owned ship without drive and partial imports, complete Prologue plus both gates, shared views show same blocker. Author typed proof and preserve no synthetic identities.",
+      "dependsOn": [],
+      "verificationReceipt": "PR.RAILJACK_RELIQUARY_DRIVE_INSTALLED added; PR.TAU_QUEST + data:quest/tau + questCatalog updated with Hotfix 45.0.1 evidence (no synthetic IDs); farming-source-catalog regenerated; 5-case unit test + 78/78 prereq tests + tsc -b + vite build pass. Pre-existing unrelated auditPrerequisites non-quest leaf syndicate_vox_solaris_rank5 remains separate."
+    },
+    {
+      "id": "WF-002",
+      "persona": "warframe-veteran",
+      "tier": "must-fix",
+      "priority": "P0",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 0,
+      "owner": "catalog-evidence",
+      "title": "Update stale Tau vendor prices (45.0.4/.5)",
+      "evidence": [
+        "src/domain/catalog/syndicates/vendorEntries/tau.ts:31",
+        "src/domain/catalog/syndicates/vendorEntries/tau.ts:68",
+        "src/domain/account/__tests__/wikiResearch.test.ts:16-30",
+        "https://www.warframe.com/en/patch-notes/pc/45-0-5"
+      ],
+      "summary": "Queen Of Suns Decoration still lists 4,000 Chips (double-price fixed/refunded in 45.0.4 to 2,000); Rain & Shine Right Gauntlet Blueprint still lists 15,000 Standing (reduced to 5,000 in 45.0.5).",
+      "acceptance": "Update canonical vendor entries and stale test expectations; assert exact-ID price/currency across vendor modal, Dossier, Goals, and Farming; keep Helamek rank gates unknown.",
+      "dependsOn": [],
+      "verificationReceipt": "tau.ts updated: Queen Of Suns Decoration 4000->2000 Chips (45.0.4, rankRequired kept undefined/unverified), Rain & Shine Right Gauntlet Blueprint 15000->5000 Standing (45.0.5); wikiResearch + syndicate tests 38/38 pass."
+    },
+    {
+      "id": "WF-003",
+      "persona": "warframe-veteran",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 2,
+      "owner": "player-guidance",
+      "title": "Correct Intrinsics Mastery XP",
+      "evidence": [
+        "src/pages/handbook/handbookDeepGuides.tsx:1405",
+        "https://wiki.warframe.com/w/Drifter/Intrinsics",
+        "https://wiki.warframe.com/w/Mastery_Rank"
+      ],
+      "summary": "Five Railjack and four Duviri disciplines are 50 and 40 ranks, not two 50-rank pools.",
+      "acceptance": "At 1,500 XP/rank show 75,000 Railway and 60,000 Duviri / 135,000 total, confirm Handbook and progression math share sourced authority.",
+      "dependsOn": []
+    },
+    {
+      "id": "WF-004",
+      "persona": "warframe-veteran",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 2,
+      "owner": "progression-rules",
+      "title": "Arbitration and Steel Path guidance parity",
+      "evidence": [
+        "src/catalog/prereqs/prereqRegistry.ts:721-739",
+        "src/domain/catalog/starChart/starChartModeMetadata.ts:772",
+        "https://www.warframe.com/en/patch-notes/pc/39-0-0"
+      ],
+      "summary": "Official current Arbitration path is the Equip a Focus Lens Pluto\u2192Eris Junction task, not complete-all-nodes. Check all React views and guides, don't change already-correct gate logic.",
+      "acceptance": "Eligible task complete and unrelated nodes incomplete, all unrelated nodes done without task, unknown evidence; exact prerequisite and scope agree across consumer surfaces.",
+      "dependsOn": []
+    },
+    {
+      "id": "WF-005",
+      "persona": "warframe-veteran",
+      "tier": "must-fix",
+      "priority": "P0",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 0,
+      "owner": "catalog-evidence",
+      "title": "Shotgun Chipflip 45.0.4 rework (8\u21923 pellets) & Tau hotfix drop parity",
+      "evidence": [
+        "external/warframe-items/raw/Arcanes.json:1",
+        "src/domain/catalog/arcaneCatalog.ts:1-8,300-396",
+        "https://www.warframe.com/en/patch-notes/pc/45-0-4",
+        "https://www.warframe.com/en/patch-notes/pc/45-0-5"
+      ],
+      "summary": "Shotgun Chipflip raw stats remain pre-45.0.4 (8 pellets instead of 3 pellets for +150% CC/CD). Also reconcile 45.0.4 Caustic 3%\u21926% / Sensate / Weak Point drops and 45.0.5 Catulast relic availability + temporary PC-only VFX note.",
+      "acceptance": "Refresh upstream Arcane feed or add one source-documented normalization overlay (no hand-edited generated files); keep Shotgun-only & conditional gating; verify Catulast Lith N27/O8 & Neo D11 retention.",
+      "dependsOn": [],
+      "verificationReceipt": "Primary-source audit proved external Arcanes.json already carries post-45.0.4 Shotgun Chipflip rework scaling R0..R5 8->7->6->5->4->3 pellets (+150% CC/CD 5s) with Shotgun-only conditional gating, modLocations.json has 6% Caustic + Sensate + Weak Point drops, and relics.json/tau.ts retain Catulast Lith N27/O8 + Neo D11. Added StarChartTauView PC Hotfix 45.0.5.1 photosensitivity note + arcaneCatalog & relicCatalog regression tests (pass)."
+    },
+    {
+      "id": "WF-011",
+      "persona": "warframe-veteran",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 2,
+      "owner": "progression",
+      "title": "Mastery \"exact progression\" copy & unrestricted manual override",
+      "evidence": [
+        "src/pages/Mastery.tsx:32,99,160-216",
+        "src/domain/logic/masteryEngine.ts:29-42,106-140"
+      ],
+      "summary": "Mastery claims \"exact progression view\" despite approximate category XP and LR5 cap, and All Unmastered allows silent one-click Mark Mastered on unowned/MR-locked gear without distinguishing R30 vs R40 or manual overrides.",
+      "acceptance": "Rename copy to \"tracked progression estimate\" with provenance; gate or explicitly confirm manual overrides on unowned/MR-locked items; add R30 vs R40 display and modular gilding hints.",
+      "dependsOn": []
+    },
+    {
+      "id": "WF-012",
+      "persona": "warframe-veteran",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 2,
+      "owner": "progression",
+      "title": "Goals Combined list vs Foundry leaf material plan",
+      "evidence": [
+        "src/pages/Goals.tsx:238-249,451-485",
+        "src/domain/logic/masteryPlanner.ts:281-289"
+      ],
+      "summary": "Combined tab aggregates only personal target quantities + syndicate sacrifice rows, not deduplicated Foundry leaf component deficits, despite shopping-list framing.",
+      "acceptance": "Choose and enforce one contract: either flatten active shared-plan leaves into deduplicated net material deficits or rename to \"Target & Syndicate List\" and link cleanly to Farming.",
+      "dependsOn": []
+    },
+    {
+      "id": "WF-013",
+      "persona": "warframe-veteran",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 2,
+      "owner": "command",
+      "title": "World State stale fallback actionability & effective-progress parity",
+      "evidence": [
+        "src/lib/worldStateCache.ts:1640-1741,2459-2532",
+        "src/lib/useWorldStateData.ts:16-24",
+        "src/lib/useVisibleWorldActivitySummary.ts:134-150",
+        "src/pages/Syndicates.tsx:31-57"
+      ],
+      "summary": "During community API outages, stale cached invasions/Nightwave/events remain actionable and counted in activity totals; World State & Dashboard hooks derive progress from a reduced context omitting accountObservations, SP nodes, intrinsics, mastery, and syndicates.",
+      "acceptance": "Keep stale non-official rows read-only and excluded from today counts during fallback; centralize one memoized useEffectivePlayerProgress() selector shared across all routes and shell summaries.",
+      "dependsOn": [],
+      "verificationReceipt": "Preserved distinct official overlay timestamps in worldStateCache.ts; during official fallback, retained saved invasions/events/Nightwave as read-only reference excluded from actionable pending counts and liveOpportunities.ts recommendations so Dashboard, Bell, and World State agree. 60/60 WorldState Vitest tests passed."
+    },
+    {
+      "id": "WF-006",
+      "persona": "warframe-veteran",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "blocked",
+      "state": "blocked",
+      "wave": 5,
+      "owner": "catalog-evidence",
+      "title": "Tau canonical IDs and unknown vendor ranks",
+      "evidence": [
+        "docs/syndicate-rank-gate-groups.md",
+        "src/domain/catalog/syndicates/vendorEntries/tau.ts",
+        "src/domain/catalog/unreleasedCatalogRecords.ts"
+      ],
+      "summary": "Supported Tau records are already present; outstanding exact identities or individual rank thresholds cannot be inferred from labels and prices.",
+      "acceptance": "Reopen each record only with authoritative canonical identity or direct gate evidence. Until then unknown/blocked, never fabricate a path. Verify aliases and non-playable exclusions end-to-end.",
+      "dependsOn": []
+    },
+    {
+      "id": "WF-007",
+      "persona": "warframe-veteran",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 4,
+      "owner": "rules-guidance",
+      "title": "Mini-game rules, estimates and wording",
+      "evidence": [
+        "src/pages/tools/KomiSolver.tsx",
+        "src/pages/tools/PortauSolver.tsx",
+        "https://wiki.warframe.com/w/Komi",
+        "https://wiki.warframe.com/w/Portau"
+      ],
+      "summary": "A1 advice and hidden CPU/hand assumptions are bounded; no legal move under model is not confirmation of an in-game draw.",
+      "acceptance": "Capture modeled sequence/error cases, visible deck eligibility, estimate/seed/no-deterministic-proof wording, remove unjustified guarantees. Every practice mode can reset without corrupting manual tracking.",
+      "dependsOn": []
+    },
+    {
+      "id": "WF-008",
+      "persona": "warframe-veteran",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "deferred",
+      "state": "deferred",
+      "wave": 5,
+      "owner": "build-model",
+      "title": "Individual weapon and mod mechanics backlog",
+      "evidence": [
+        "BUILD_PLANNER_WORK_STATUS.md",
+        "BUILD_PLANNER_OVERHAUL.md",
+        "docs/UNDERFRAME_COMPARISON.md"
+      ],
+      "summary": "Per-weapon/uncertain effects explicitly deferred; retain source-backed notes for accuracy, conditionals, IPS variants and unscored utilities.",
+      "acceptance": "Only reopen with user scope approval and sourced mechanics sufficient for score, test and explanation. Track shared math separately.",
+      "dependsOn": []
+    },
+    {
+      "id": "WF-009",
+      "persona": "warframe-veteran",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 4,
+      "owner": "build-model",
+      "title": "Shared damage and optimizer model evidence",
+      "evidence": [
+        "BUILD_PLANNER_BENCHMARK.md",
+        "src/domain/logic/targetDamageEncounter.ts",
+        "src/pages/tools/modBuilderEncounterSection.tsx"
+      ],
+      "summary": "Native hidden engine and local bounded status/pool math not interchangeable. New Tau/IPS semantics may affect migration and shared element order.",
+      "acceptance": "Keep exact objective/capacity/rank fixtures and compare only shared inputs. Prove migration, quantization, element order, model boundaries and target scoring; don't treat non-improving neighbors as proof of global best.",
+      "dependsOn": [
+        "PERF-008"
+      ]
+    },
+    {
+      "id": "WF-010",
+      "persona": "warframe-veteran",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 3,
+      "owner": "collection-guidance",
+      "title": "Exact availability, odds and observed value",
+      "evidence": [
+        "src/domain/catalog/relicAvailability.ts",
+        "src/pages/Relics.tsx",
+        "src/components/dossier/RelicRewardsPanel.tsx",
+        "src/pages/starChart/starChartRewardStatus.ts"
+      ],
+      "summary": "Evergreen Perita, Vault/Resurgence, player-held and available now differ; listed squad reward is not owned; quotes can be stale/absent.",
+      "acceptance": "Prove single/radshare/drop independence, contextual eligibility, primary currency versus price provenance, per-node quantities and ownership, no mislabeled assumed zeros.",
+      "dependsOn": [
+        "QA-005"
+      ]
+    },
+    {
+      "id": "PERF-001",
+      "persona": "performance",
+      "tier": "must-fix",
+      "priority": "P0",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 0,
+      "owner": "minigames",
+      "title": "Portau Solver infinite 0ms render & timer cancellation loop",
+      "evidence": [
+        "src/pages/tools/PortauSolver.tsx:671-698,987-1004,1124-1163"
+      ],
+      "summary": "Unmemoized analysisInput allocates a fresh object every render, invalidating validationErrors and causing auto-analysis setTimeout(0) to re-render, cancel its own 100ms solver timer, and loop infinitely on any valid playable player turn; manual handleAnalyze lacks a staleness guard.",
+      "acceptance": "Memoize analysisInput or key effect on serialized position, remove setIsAnalyzing(false) from cleanup, and guard handleAnalyze with a monotonic counter. Fake-timer test on valid 4v4+board turn runs analyzePortauMoves once within 150ms with 0 lingering timers.",
+      "dependsOn": [],
+      "verificationReceipt": "PortauSolver.tsx memoizes analysisInput, removes setIsAnalyzing(false) from effect cleanup, adds monotonic analysisRunIdRef across manual/auto runs; PortauSolver.test.ts fake-timer test (2/2 pass) confirms 1 analyzePortauMoves run in 150ms with 0 lingering timers; verified in 96/96 Wave 0 Playwright CSP smoke."
+    },
+    {
+      "id": "PERF-002",
+      "persona": "performance",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "measured",
+      "state": "verified",
+      "wave": 1,
+      "owner": "collection-platform",
+      "title": "Tablet 768x1024 virtualization bypass (34,238 Inventory / 9,769 Mods / 733 Arcanes controls)",
+      "evidence": [
+        "src/app/layout/Shell.tsx:28-40",
+        "src/pages/Inventory.tsx:1348",
+        "src/pages/Mods.tsx:1454",
+        "src/pages/Arcanes.tsx"
+      ],
+      "summary": "Shell enables bounded viewport ledger scroll at lg (1024px) while Inventory/Mods/Arcanes switch to desktop virtualized tables at md (768px). At 768x1024 the scrollport expands unbounded, defeating virtualization and cascading into 8.2s+ route stalls.",
+      "acceptance": "Align Shell viewport-ledger breakpoint with collection table breakpoint (prefer switching tables to lg:block so 768-1023px uses paged cards with 44px touch targets). Add 768x1024 <500 control assertion to smoke.mjs.",
+      "dependsOn": [],
+      "verificationReceipt": "Aligned Inventory/Mods/Arcanes desktop virtualized table breakpoint from md: (768px) to lg: (1024px) via useBelowLgViewport(), matching Shell.tsx lg:h-full lg:overflow-hidden; added qa.tablet_collection_dom_control_ceiling (<500 controls) to scripts/e2e/smoke.mjs. Live Playwright 768x1024 visible <main> controls dropped from 2,520/2,340/1,929 to 104 (inventory), 139 (mods), 256 (arcanes); 264/264 Wave 0+1 browser matrix cells passed."
+    },
+    {
+      "id": "PERF-003",
+      "persona": "performance",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "measured",
+      "state": "verified",
+      "wave": 1,
+      "owner": "startup",
+      "title": "Static SearchDetail & CloudBoundary entry coupling + per-entry gzip CI gate",
+      "evidence": [
+        "src/app/App.tsx:12,19,444-450",
+        "vite.config.ts:200-291",
+        "scripts/verifyDistSizeBudget.mjs:8"
+      ],
+      "summary": "Static SearchDetail import adds 97,542 B gzip (48% of declared entry preloads) to every non-Dossier route; LazyCloudBoundary pulls store.ts before AppWorkspace mounts; verifyDistSizeBudget only caps total 450 MiB.",
+      "acceptance": "Lazy-load SearchDetail with hover/focus preload, mount CloudBoundary non-blockingly, and add entry/chunk gzip ceilings (target <=150 KiB non-Dossier entry) + verifyBuildOptimizerWorker.ts to CI without loosening existing gates.",
+      "dependsOn": [],
+      "verificationReceipt": "Lazy-loaded SearchDetail with hover/focus preload, mounted CloudBoundary non-blockingly, and split shared thumb/UI/domain helpers into app-core/app-boot/catalog-media-ui manualChunks. Declared entry preload gzip dropped 204.4 KiB -> 110.9 KiB (<=150 KiB gate); live Playwright cold #/dashboard fetched ZERO SearchDetail-*.js chunks. scripts/verifyDistSizeBudget.mjs walks the full static ES import closure of buildOptimizer.worker-*.js (137.9 KiB <= 200 KiB: wrapper 0.4 + targetDamage 48.5 + buildOptimizerCore 88.9 KiB); verifyBuildOptimizerWorker.ts added to CI."
+    },
+    {
+      "id": "PERF-004",
+      "persona": "performance",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 3,
+      "owner": "star-chart",
+      "title": "Star Chart eager FULL_CATALOG materializeAll() & 1s full-tree overlay re-render",
+      "evidence": [
+        "src/pages/StarChart.tsx:130,146-196",
+        "src/pages/starChart/starChartUtils.ts:84-97",
+        "scripts/build/emitPrebuiltFullCatalog.mjs:147-150"
+      ],
+      "summary": "Star Chart mount calls Object.keys(FULL_CATALOG.recordsById), tripping Proxy materializeAll() across 20k+ records synchronously, and ticks useWorldStateNow(1000) at root invalidating StarChartMap every second.",
+      "acceptance": "Derive inverted source index from ROUTE_SOURCE_INDEX_JSON + vendor catalog with lazy displayName; defer search index until search/idle; throttle page overlay clock to 15-30s/expiry boundary while keeping 1s leaf timers. Verify 0 ownKeys traps on mount and 0 idle map commits/sec.",
+      "dependsOn": []
+    },
+    {
+      "id": "PERF-005",
+      "persona": "performance",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "measured",
+      "state": "verified",
+      "wave": 1,
+      "owner": "live-platform",
+      "title": "World State supersede race, missing fetch timeout, timestamp conflation & eager shell Market JSON load",
+      "evidence": [
+        "src/lib/worldStateCache.ts:868-872,1668-1796,1846-1890",
+        "src/app/layout/NotificationBell.tsx:185",
+        "src/lib/warframeMarket.ts:642,760-767",
+        "src/pages/WorldState.tsx:3337"
+      ],
+      "summary": "Post-await stale branch writes _cache unguarded; fetches lack AbortController timeouts; official overlay masks stale community sections; closed NotificationBell eagerly fetches 712.4 KB market-prices.v1.json + wfinfo/prices on every route; WorldState runs 6 1s timers.",
+      "acceptance": "Guard post-await writes, add 10-12s timeouts, separate official vs community timestamps, defer NotificationBell market load until open (using 11.1 KB invasion-market-prices.v1.json), replace sticky load flag, and isolate 1s timers to leaf badges.",
+      "dependsOn": [
+        "DEV-015",
+        "WF-013"
+      ],
+      "verificationReceipt": "Added 12s AbortController timeout & request-ID single-flight ordering to worldStateCache.ts; separated loadInvasionMarketPrices (10.9 KB) from full market-prices.v1.json (729 KB) and deferred Bell market load until open/warm; split WorldState into a 30s page clock with isolated 1s LiveCountdown & DescendiaResetBadge leaves; consolidated useEffectivePlayerProgress. 60/60 scoped WorldState/Bell Vitest tests passed; live Playwright verified zero full market-prices.v1.json fetch on cold #/dashboard."
+    },
+    {
+      "id": "PERF-006",
+      "persona": "performance",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 4,
+      "owner": "planning",
+      "title": "Farming collapsed Targeted eager fetches, 8-bucket LRU thrash & duplicate SummaryRail",
+      "evidence": [
+        "src/pages/Requirements.tsx:319-341,404-425,489-492,1354-1364,1747-1770",
+        "src/domain/items/acquisitionBucketLoader.ts:7,57-59"
+      ],
+      "summary": "Collapsed Targeted rows mount ItemAcquisitionMethods + 300ms route loaders, thrashing MAX_CACHED_BUCKETS=8 into duplicate SHA-256/gunzip/JSON.parse decodes; PlannerSummaryRail mounts twice; Farm Right Now lacks expiry ticks.",
+      "acceptance": "Gate SourceRouteDetails behind disclosure expansion, separate inFlight from settled LRU raised to 32-64 buckets, render single viewport-gated PlannerSummaryRail, and add 30s expiry ticks + useDeferredValue(query). 25-goal test triggers 0 collapsed dossier fetches and 0 duplicate decodes.",
+      "dependsOn": []
+    },
+    {
+      "id": "PERF-007",
+      "persona": "performance",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 3,
+      "owner": "collection-platform",
+      "title": "Codex view-toggle cache bust, root store selector, permanent thumb loading hang & unversioned .gz assets",
+      "evidence": [
+        "src/pages/Codex.tsx:311,638-641",
+        "src/domain/catalog/catalogMedia.ts:194-233,326-336",
+        "src/domain/codex/codexDataLoader.ts:6-7,96-113"
+      ],
+      "summary": "Grid/List toggle includes view in requestSignature, re-cloning 20k rows from worker; Codex subscribes to full s.state; failed catalogMedia manifest leaves thumbs pulsing in loading forever; static .gz/provenance lack build-ID busting and permanently cache null on 503.",
+      "acceptance": "Exclude view from querySignature, use useShallow on 12 consumed slices, add unavailable+online recovery state to catalogMedia, append build/hash version to static .gz URLs, and evict failed provenance promises.",
+      "dependsOn": []
+    },
+    {
+      "id": "PERF-008",
+      "persona": "performance",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 4,
+      "owner": "worker-platform",
+      "title": "Encounter worker unmount/timeout sync UI-thread fallback, unbounded slider queue & full-catalog cache key",
+      "evidence": [
+        "src/pages/tools/modBuilderMath.ts:43-107",
+        "src/pages/tools/modBuilderEncounterSection.tsx:821",
+        "src/workers/optimizerWorkerPool.ts:195-245",
+        "src/pages/tools/modBuilderOptimizeAction.ts:345,427,719-780"
+      ],
+      "summary": "disposeEncounterSimWorker() on unmount rejects pending jobs into .catch(() => simulateExpectedWeaponEncounter(input)) synchronously on main thread (same freeze on timeout); slider edits queue unbounded FIFO sims; cache key JSON.stringifies full mod catalogs; 45s timeout is per-job not per-run.",
+      "acceptance": "Never run sync fallback on dispose/supersede/timeout (respawn worker on timeout); coalesce to 1 active + 1 latest encounter sim; compact cache key; enforce shared wall-clock deadline; isolate 500ms progress timer in leaf component.",
+      "dependsOn": []
+    },
+    {
+      "id": "PERF-009",
+      "persona": "performance",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 4,
+      "owner": "minigames",
+      "title": "Komi per-render JSON.stringify, synchronous 9x9 rollouts, Mods O(n^2) init & Diagnostics 3s mount",
+      "evidence": [
+        "src/pages/tools/KomiSolver.tsx:52-72,92-105",
+        "src/domain/logic/komiSolver.ts:112-153,350-412",
+        "src/pages/Mods.tsx:462-485",
+        "src/pages/Diagnostics.tsx"
+      ],
+      "summary": "Komi stringifies move history on every render (even arrow focus) and runs synchronous 9x9 rollouts cloning boards/Sets on UI thread; Mods runs O(n^2) family scan at init; Diagnostics mounted in 3,017ms live.",
+      "acceptance": "Offload Komi/Portau rollouts to a shared solver worker with typed-array group scans and memoized key; single-pass O(n) Mods family map; lazy-mount Diagnostics sections (<500ms initial mount).",
+      "dependsOn": [
+        "PERF-001"
+      ]
+    },
+    {
+      "id": "PERF-010",
+      "persona": "performance",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 1,
+      "owner": "benchmarks",
+      "title": "Broken Farming Planner benchmarks, root store selectors & Handbook unthrottled scroll storage",
+      "evidence": [
+        "src/benchmarks/farmingPlannerBrowser.ts:68-81,152-233",
+        "scripts/benchmarkFarmingPlanner.ts:83",
+        "src/pages/Mastery.tsx:16",
+        "src/pages/AccountProfile.tsx:157",
+        "src/pages/handbook/HandbookDocsShell.tsx:473-477",
+        "scripts/validateGeneratedDataSnapshot.ts:28"
+      ],
+      "summary": "Farming browser benchmark fetches stripped legacy public/data/ paths and polls removed aside sidebar (60s timeout); Mastery & AccountProfile subscribe to full s.state; Handbook writes sessionStorage every scroll frame; snapshot validator skips .json.gz.",
+      "acceptance": "Update benchmarks to resolveAcquisitionAssetUrl + nav[aria-label=\"Primary navigation\"]; narrow Mastery/AccountProfile with useShallow; debounce Handbook scroll writes; include .json.gz in validateGeneratedDataSnapshot.ts and remove hardcoded /home/u1512563739157004 paths.",
+      "dependsOn": [],
+      "verificationReceipt": "Updated farmingPlannerBrowser.ts and benchmarkFarmingPlanner.ts to resolve fingerprinted acquisition assets and current primary navigation; narrowed Mastery.tsx and AccountProfile.tsx store subscriptions with useShallow; debounced HandbookDocsShell scroll persistence (200ms + pagehide flush); extended validateGeneratedDataSnapshot.ts to 93 snapshots including .json.gz & 4 public/data manifests; removed hardcoded /home/... paths from Codex E2E scripts."
+    },
+    {
+      "id": "QA-001",
+      "persona": "qa-a11y",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 1,
+      "owner": "shared-accessibility",
+      "title": "Use shared modal+Escape ownership",
+      "evidence": [
+        "src/ui/hooks/useAccessibleDialog.ts",
+        "src/components/search/CatalogSearchPalette.tsx:518-539",
+        "src/components/resetTracker/resetTrackerCalendar.tsx:551-647",
+        "src/app/layout/NotificationBell.tsx:389-416",
+        "src/components/AlecaFrameImport.tsx:711-743"
+      ],
+      "summary": "Some overlays bypass modal/focus rules; document-level Bell Escape may intercept topmost modal.",
+      "acceptance": "Capture open/close/initial focus/tab loops/Escape/return with nested and route unmount; resize and using long content at mobile/scroll; non-modal patterns don't pretend to trap.",
+      "dependsOn": [],
+      "verificationReceipt": "Migrated AlecaFrameImport.tsx confirmation dialog, CalendarDetailModal, and mobile CatalogSearchPalette modal onto useAccessibleDialog (role=dialog, aria-modal=true, Escape close, focus restoration) and guarded NotificationBell, CatalogSearchPalette, InfoHint, and CollectionCatalogToolbar Escape/shortcut listeners with hasOpenAccessibleDialogs(). useAccessibleDialog.test.ts 7/7 passed."
+    },
+    {
+      "id": "QA-002",
+      "persona": "qa-a11y",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 4,
+      "owner": "build-planner",
+      "title": "Keyboard and named actions in build slots",
+      "evidence": [
+        "src/pages/tools/modBuilderPanels.tsx:460-491",
+        "src/pages/tools/modBuilderPanels.tsx:557-588",
+        "src/pages/tools/modBuilderEncounterSection.tsx:2720-2750"
+      ],
+      "summary": "Nested interactive mod-exclude target, click-only Arcane slot, and editable form in ARIA menu violate intended interaction contract.",
+      "acceptance": "Independent native reachable selection/exclude, named clear/delete, slot chooser, rank/polarity keyboard+touch routing, drag alternative; no nested buttons or hidden Tab destinations.",
+      "dependsOn": [
+        "QA-001"
+      ]
+    },
+    {
+      "id": "QA-003",
+      "persona": "qa-a11y",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 4,
+      "owner": "minigames",
+      "title": "Komi grid and Portau drag alternative",
+      "evidence": [
+        "src/pages/tools/KomiSolver.tsx:395-434",
+        "src/pages/tools/PortauSolver.tsx:229-253"
+      ],
+      "summary": "Komi grid declares grid semantic but lacks required accessible row/cell hierarchy; board and drag interactions need equivalent controls and status.",
+      "acceptance": "Choose proper grid or group; test keyboard movement/valid and disabled action and announced coordinates; non-drag path for every legal Portau move/state change.",
+      "dependsOn": []
+    },
+    {
+      "id": "QA-004",
+      "persona": "qa-a11y",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 4,
+      "owner": "system",
+      "title": "One Imports source/selection semantics",
+      "evidence": [
+        "src/pages/Imports.tsx:361-425",
+        "src/components/ExportImport.tsx",
+        "src/components/AlecaFrameImport.tsx:711-743"
+      ],
+      "summary": "Responsive selectors can duplicate, tabs incomplete; consider accessible labels on paste inputs.",
+      "acceptance": "One discoverable source group at each size; ARIA tabs/panels+keys or native disclosure, labelled paste/file choices, clear keyboard preview/apply/cancel focus before state changes.",
+      "dependsOn": [
+        "QA-001"
+      ]
+    },
+    {
+      "id": "QA-005",
+      "persona": "qa-a11y",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 3,
+      "owner": "star-chart",
+      "title": "Reward inspector coverage for published quantities",
+      "evidence": [
+        "src/pages/starChart/StarChartInspector.tsx:214-241",
+        "src/domain/items/currencyRewardData.ts",
+        "src/pages/starChart/__tests__/starChartDisplay.test.ts"
+      ],
+      "summary": "Existing reward stock/mode contracts need exact table-path acceptance at viewer, separate from unit shape.",
+      "acceptance": "Normal/Cache/Extra switches and control filters only publish eligible rows; fallback labeled; repeated slots retain individual odds, multiple amounts/bundles unchanged, parent mastery doesn't mutate rewards; update live handoffs.",
+      "dependsOn": []
+    },
+    {
+      "id": "QA-006",
+      "persona": "qa-a11y",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 2,
+      "owner": "command-accessibility",
+      "title": "Calendar timeline independent actions",
+      "evidence": [
+        "src/components/resetTracker/resetTrackerCalendar.tsx:69-167",
+        "src/components/resetTracker/resetTrackerCalendar.tsx:301-356"
+      ],
+      "summary": "Timeline toggles contain their own Details button; other clickable rows may not be keyboard-reachable.",
+      "acceptance": "Each action independent normal buttons/name; open via Enter and touch; Tab and focus target actual row/checkbox instead of vague boundaries.",
+      "dependsOn": []
+    },
+    {
+      "id": "QA-007",
+      "persona": "qa-a11y",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "needs-proof",
+      "state": "in-progress",
+      "wave": 1,
+      "owner": "qa",
+      "title": "Whole control-level and cross-browser release receipts",
+      "evidence": [
+        "docs/master-audit/inventory/SURFACES.md",
+        "docs/master-audit/passes/06-qa-a11y.md"
+      ],
+      "summary": "Authored inventory and loaded base-route matrix don't establish every branch, real screen-reader or touch outcome.",
+      "acceptance": "On exact candidate, exercise all mapped individual state transitions, current Chromium/Firefox/WebKit, physical small-device check, WCAG contrast and selected AT/real zoom, write outcomes. Hold unproved critical behavior.",
+      "dependsOn": [],
+      "verificationReceipt": "Chromium 264/264 Wave 0+1 matrix passed (6 viewports x Dark/Light x Beginner/Veteran across 11 routes; docs/master-audit/inventory/wave01-browser-matrix-receipt.json). Pending for final release candidate: Firefox & WebKit matrix runs, physical touch device check, and manual screen-reader AT receipt."
+    },
+    {
+      "id": "QA-008",
+      "persona": "qa-a11y",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 4,
+      "owner": "planning-accessibility",
+      "title": "Relic/Farming disclosure and filter state",
+      "evidence": [
+        "src/pages/Relics.tsx:444-468",
+        "src/pages/Relics.tsx:487-493",
+        "src/pages/Requirements.tsx:1424-1499"
+      ],
+      "summary": "Refinement buttons/reward disclosures and Customize Sources expanded/dismissal semantics are incomplete.",
+      "acceptance": "Programmatic selected/expanded, Esc/outside click and parent focus; duplicate same-tier recommendation action not misleading; typing focus visible in dark/light.",
+      "dependsOn": [
+        "QA-001"
+      ]
+    },
+    {
+      "id": "QA-009",
+      "persona": "qa-a11y",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "measured",
+      "state": "in-progress",
+      "wave": 1,
+      "owner": "qa",
+      "title": "WCAG 2.2 AA 2.5.8 target size (<24x24px) & 320px reflow verification",
+      "evidence": [
+        "docs/master-audit/inventory/BROWSER_EVIDENCE.md",
+        "src/pages/Mods.tsx",
+        "src/pages/Arcanes.tsx",
+        "src/ui/components/InfoHint.tsx",
+        "src/pages/tools/PortauSolver.tsx",
+        "src/pages/dashboard/MissionFocus.tsx"
+      ],
+      "summary": "Live Playwright confirmed sub-24px interactive targets: 12x12px Wiki icon links on Mods/Arcanes, 20x20px InfoHint triggers across 6 routes, 23x68px Portau board rank slots at 360px, 34x17px Dashboard Plan/Mark Done chips, and 13-16px unwrapped checkboxes.",
+      "acceptance": "Expand hit targets to >=24x24 CSS px (44x44px preferred on coarse pointers) via padding/min-h/min-w or full-label click regions; verify 320 CSS px reflow and zero horizontal overflow across Chromium/Firefox/WebKit.",
+      "dependsOn": [
+        "UX-003",
+        "UX-008"
+      ],
+      "verificationReceipt": "Wave 1 target fixes verified live: Inventory checkboxes, Mods/Arcanes WikiLink (24x24), InfoHint (24x24), Dashboard Daily Reset (90x26), MissionFocus Plan/Mark Done (>=26px), resetTrackerPanels pills (>=24x24), PortauSolver 390x844 mounted board rank buttons (25.1x72.8px, overflow-x:auto rail), and 320x800 reflow probe (36/36 passed; docs/master-audit/inventory/wave01-probe320-receipt.json). Kept in-progress pending Wave 4 dependency UX-008."
+    },
+    {
+      "id": "QA-010",
+      "persona": "qa-a11y",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "needs-proof",
+      "state": "open",
+      "wave": 4,
+      "owner": "qa",
+      "title": "Verify operation-state branches for local and cloud",
+      "evidence": [
+        "src/components/ExportImport.tsx",
+        "src/components/AlecaFrameImport.tsx",
+        "src/cloud/CloudAccount.tsx",
+        "src/cloud/__tests__/cloudSyncLifecycle.test.ts"
+      ],
+      "summary": "Signed-out fixture does not cover auth/Drive conflict and reset behavior; old receipts not proof of current runtime.",
+      "acceptance": "Test synthetic staging tenants, migration/no ID mismatch writes, backup \u2192 apply \u2192 reload \u2192 restore, no dynamic import blind state switch, two devices/revoke/recovery after least-privilege review.",
+      "dependsOn": [
+        "SEC-007"
+      ]
+    },
+    {
+      "id": "SEC-001",
+      "persona": "security",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "verified",
+      "state": "verified-client-infra-hold",
+      "wave": 0,
+      "owner": "extension",
+      "title": "Narrow v1.1.0 identity and consent boundary",
+      "evidence": [
+        "extensions/profile-sync/manifest.json",
+        "extensions/profile-sync/background.js:96-149",
+        "extensions/profile-sync/content.js"
+      ],
+      "summary": "Auto discovery reaches a credentialed DE user-data path with gid fallback and async page bridge; extension install, profile visibility and recurring consent need explicit policy.",
+      "acceptance": "Least privilege stable production host; explicit discover/import/persist consent and visible on/off. In synthetic Chrome/Firefox ensure only authorized foreground context and opted-in workflow may exchange minimum fields; revocation/identity change stops and clears prior binding.",
+      "dependsOn": [],
+      "verificationReceipt": "Extension v1.2.0 requires explicit popup consent (CONSENT_REQUIRED on unconsented calls), strict top-level sender.url validation (no sender.tab.url fallback), optional lazy cookies permission, minimal importer field projection, and revocation clearing binding; README updated. 11/11 worker tests pass. Infra Hold: Extension v1.2.0 packaging/release follows compatible client deployment."
+    },
+    {
+      "id": "SEC-002",
+      "persona": "security",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "verified",
+      "state": "verified-client-infra-hold",
+      "wave": 0,
+      "owner": "extension",
+      "title": "Separate localhost helper from production permissions",
+      "evidence": [
+        "extensions/profile-sync/manifest.json",
+        "extensions/profile-sync/background.js:25-43"
+      ],
+      "summary": "Production package deliberately matches generic loopback contexts and can route identity requests there; it needn't grant local development that scope by default.",
+      "acceptance": "No loopback in release package; development-only binding to approved origin/path and separate permission decision. Verify package artifacts and synthetic allowed/denied sender/frame; no personal cookie content.",
+      "dependsOn": [],
+      "verificationReceipt": "Split extensions/profile-sync/manifest.json (production only, zero localhost/127.0.0.1) and manifest.dev.json (port 5173 dev-only); verified by profileSyncExtensionWorker.test.ts (11/11 pass). Infra Hold: Release package must exclude manifest.dev.json."
+    },
+    {
+      "id": "SEC-003",
+      "persona": "security",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 0,
+      "owner": "account-privacy",
+      "title": "Bind async extension auto-sync & previews to active profile/session epoch + extension-side throttle",
+      "evidence": [
+        "src/lib/profileExtension.ts:8-9,91-97,161-248,278-339",
+        "src/app/layout/Topbar.tsx:359-409",
+        "src/pages/Imports.tsx:248-276",
+        "extensions/profile-sync/background.js:166-196"
+      ],
+      "summary": "Extension auto-sync defaults ON (even on read failure); late async detection/fetch callbacks write to singleton store without verifying guest/Firebase UID scope or session epoch; preview commits Account ID before Apply; 15m throttle is non-atomic page-side localStorage.",
+      "acceptance": "Default auto-sync OFF with explicit per-profile opt-in; keep preview out of persisted state until Apply; validate profile/session epoch on every commit; enforce 15m cooldown centrally in extension worker across tabs.",
+      "dependsOn": [
+        "SEC-001"
+      ],
+      "verificationReceipt": "Auto-sync defaults OFF (v2 per-profile key, fails closed), background discovery disabled (known accountId required), preview Account ID held out of persisted store until Apply across Topbar/Imports/store, session epoch (getStorageScopeEpoch + invalidateProfileSession) validated on async commit, and extension v1.2.0 enforces central 15m cross-tab cooldown. profileExtension.test.ts + profileSyncExtensionWorker.test.ts + scopedStorage.test.ts pass."
+    },
+    {
+      "id": "SEC-004",
+      "persona": "security",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "verified",
+      "state": "verified-client-infra-hold",
+      "wave": 0,
+      "owner": "platform",
+      "title": "Legacy World State proxy authority",
+      "evidence": [
+        "src/lib/warframeProxy.ts:1-52",
+        "src/lib/worldStateCache.ts",
+        "cloudflare/warframe-proxy/src/worker.ts",
+        ".github/workflows/deploy.yml:76"
+      ],
+      "summary": "Settings card removed but stored proxy value takes precedence and deploy still accepts env proxy configuration. Nonstandard endpoints need a visible/revocable decision; Cloudflare isn't proven retired.",
+      "acceptance": "Inventory actual ownership; choose approved proxy or direct. If retired, staged no-read migration only affecting proxy preference; test public-feed failover and rollback before service decommission. If retained notify source and reject unauthorized overrides, no credentials forwarded.",
+      "dependsOn": [],
+      "verificationReceipt": "User approved RETIRE. warframeProxy.ts returns '' and removes legacy wft_warframe_proxy_url_v1 without reading it; worldStateCache uses direct public/official endpoints with credentials:'omit'; VITE_WARFRAME_PROXY_URL removed from deploy.yml/refresh-warframe-data.yml/.env.example/vite-env.d.ts; cloudflare/warframe-proxy/README.md documents 1-release rollback buffer before Worker teardown. 53/53 proxy/worldState/CI tests pass."
+    },
+    {
+      "id": "SEC-005",
+      "persona": "security",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 0,
+      "owner": "hosting",
+      "title": "Production CSP and rendering trust",
+      "evidence": [
+        "index.html",
+        "vite.config.ts",
+        ".github/workflows/deploy.yml"
+      ],
+      "summary": "Inline bootstrap/prefetch and third-party OAuth must be mapped before an enforceable CSP, referrer policy and frame policy.",
+      "acceptance": "Map exact src/connect/worker/style dependencies; build generated hashes or external scripts, no blanket unsafe policy; CSS/media/OAuth tested under production candidate. Header-only requirements need hosting decision, not ineffective meta.",
+      "dependsOn": [],
+      "verificationReceipt": "Added strict-origin-when-cross-origin Referrer-Policy meta in index.html and build-only productionContentSecurityPolicy Vite plugin computing exact SHA-256 hashes for all 3 inline boot scripts (no 'unsafe-inline' in script-src). Verified 96/96 Playwright production build smoke (Beginner+Veteran, Dark+Light, 6 viewports, Dossier cold preload) with 0 CSP violations. Hosting trade-off documented: frame-ancestors requires HTTP headers not emitted by GitHub Pages."
+    },
+    {
+      "id": "SEC-006",
+      "persona": "security",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 0,
+      "owner": "supply-chain",
+      "title": "Triage Cheerio dev-chain advisories",
+      "evidence": [
+        "package.json",
+        "package-lock.json",
+        "https://github.com/advisories/GHSA-wp8c-jm64-5g84",
+        "https://github.com/advisories/GHSA-42h4-gpjh-8xhf"
+      ],
+      "summary": "Pinned npm audit all: 8 high, 1 moderate package entries in parser chain; omit-dev reports zero. Dev/CI consumes external content, not a browser advisory count.",
+      "acceptance": "Migrate patched dependency graph without force downgrade; bound HTML size/depth/timeout in signed ingestion, document reachable use/optional private treatment. Re-run npm audit, representative parser/generator and strict data receipts.",
+      "dependsOn": [],
+      "verificationReceipt": "Removed vulnerable cheerio/domutils/css-what/parse5 dev chain; replaced test-only static markup queries in 4 unit tests with happy-dom@^21.0.4 via src/test/htmlQuery.ts (scripts/fetch disabled). npm audit reports 0 vulnerabilities (prod & dev); all 4 SSR HTML test files pass 69/69."
+    },
+    {
+      "id": "SEC-007",
+      "persona": "security",
+      "tier": "must-fix",
+      "priority": "P1",
+      "evidenceStatus": "verified",
+      "state": "verified-client-infra-hold",
+      "wave": 0,
+      "owner": "account-privacy",
+      "title": "Isolate Google Drive OAuth/file refs across Firebase user switches & harden Firestore snapshot integrity/erasure",
+      "evidence": [
+        "src/lib/googleDrive.ts:21-35,129-154,171-275",
+        "src/cloud/cloudSync.ts:261-337",
+        "firestore.rules:4-29",
+        "src/cloud/firebaseRuntime.ts:74-130",
+        "src/store/migrations.ts:63-101,409-439"
+      ],
+      "summary": "Drive OAuth token (module-global) and cached file ID/metadata (origin-global) survive Firebase sign-out in the same tab (allowing cross-account overwrite/restore if Drive is enabled); Firestore chunk rule checks chunkCount without joint revision proof; cloud loads bypass strict ProgressPack validation; cloud wipe + Auth delete is non-atomic.",
+      "acceptance": "Clear Drive token/promises/file refs on auth scope switch and namespace metadata by UID; disclose Drive+Firebase impact before restore; enforce complete-revision commit invariant and strict schema validation before activating cloud snapshots; make cloud erasure idempotent with partial-failure recovery. Verify via Firebase emulator + mocked dual-UID OAuth.",
+      "dependsOn": [
+        "SEC-005"
+      ],
+      "verificationReceipt": "SEC-007A: googleDrive.ts isolates OAuth token/epoch/appProperties (opaque hashed thScope, no plain UID) per Hub scope, fixes PATCH parents omission, adds Forget vs Disconnect, and ExportImport.tsx clears UI/async restores on scope switch (22/22 Drive/ExportImport tests pass, 0 ESLint errors). SEC-007B: firestore.rules + firebaseRuntime.ts upgrade to format 2 revision-bound chunks with format 1 read compatibility, strict ProgressPackSchemaV2 codec validation, and idempotent recoverable account deletion (6/6 cloud suites, 45/45 tests pass). Infra Hold: Deploy firestore.rules before new client; real firebase-tools emulator locally requires JDK 25+ (machine has JDK 21) so run test:firebase-emulators on JDK 25+ / CI before production release."
+    },
+    {
+      "id": "SEC-008",
+      "persona": "security",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "verified",
+      "state": "verified",
+      "wave": 0,
+      "owner": "input-safety",
+      "title": "Bound import/share/diagnostic privacy",
+      "evidence": [
+        "src/pages/tools/modBuilderShare.ts",
+        "src/components/AlecaFrameImport.tsx",
+        "src/components/ExportImport.tsx",
+        "src/store/progressPack.ts",
+        "src/app/ErrorBoundary.tsx"
+      ],
+      "summary": "Maintain 25 MiB file/share encoded+expanded budgets and schema checks; review large pasted content, decode and share-safe output across every entry. Browser support output must not expose identity or raw private logs.",
+      "acceptance": "Safe finite schema/normal limits and rejection cases leave state unchanged; raw import stays local. Allowed diagnostic fields only, no account IDs/tokens/personal identifiers or third-party account storage in support logs.",
+      "dependsOn": [],
+      "verificationReceipt": "Shared 25 MiB pre-read & streaming bounds (src/lib/importBounds.ts) enforced across Topbar, Imports, ExportImport, profileApi, profileExtension, warframeStatProfile, googleDrive, and store. UID-scoped pre-reset/pre-migration backups + signed-out Clear All Data on This Device; Imports discloses active Cloud Sync; AlecaFrame weeklyGuildVaultBonusInfo projected to rendered fields via weeklyInitiativeSnapshot.ts; modBuilderShare strips location.search; ErrorBoundary redacts raw stack traces. All unit tests + build pass."
+    },
+    {
+      "id": "SEC-009",
+      "persona": "security",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "verified",
+      "state": "verified-client-infra-hold",
+      "wave": 0,
+      "owner": "supply-chain",
+      "title": "Pin compatible workflow inputs and permissions",
+      "evidence": [
+        ".github/workflows/deploy.yml",
+        ".github/workflows/e2e-smoke.yml",
+        ".github/workflows/refresh-warframe-data.yml"
+      ],
+      "summary": "Deploy jobs and untrusted source processing have different privileges. Current references are not uniformly immutable; digest gates important for data/media.",
+      "acceptance": "Inventory each action/permission and external provenance; immutable reviewed pins; deploy-only write; access/logging least privilege and no executable filter bypass. Verify rollback with archived immutable asset hashes.",
+      "dependsOn": [],
+      "verificationReceipt": "deploy.yml, e2e-smoke.yml, refresh-warframe-data.yml split read-only build/fetch jobs (contents:read) from write deploy/publish jobs with immutable SHA-pinned actions and safe bundle/archive handoff; updateExternalRawData.ts restricts GH_TOKEN strictly to HTTPS api.github.com discovery. workflowSecurityAndTokenScoping.test.ts + YAML parse pass. Infra Hold: validate split workflows on PR preview before branch-protection cutover."
+    },
+    {
+      "id": "DOC-001",
+      "persona": "documentation",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 5,
+      "owner": "documentation",
+      "title": "Reconcile active and historical status",
+      "evidence": [
+        "docs/product/STATUS.md:5-8",
+        "src/dev/tracker/shards/foundry-release.json",
+        "ARCHITECTURE.md:29"
+      ],
+      "summary": "Generated tracker and older specs describe different candidates. Foundry merged source does not substitute for the published receipt.",
+      "acceptance": "Correct footers with release SHA and scoped predecessor state while keeping generated Docs workflow and links. Reconcile post-merge app/asset/evidence not separately re-prove historical pass.",
+      "dependsOn": []
+    },
+    {
+      "id": "DOC-002",
+      "persona": "documentation",
+      "tier": "must-fix",
+      "priority": "P2",
+      "evidenceStatus": "blocked",
+      "state": "blocked",
+      "wave": 5,
+      "owner": "data-audit",
+      "title": "Preserve source research and quarantine holds",
+      "evidence": [
+        "ACQUISITION_OVERHAUL_HANDOFF.md",
+        "scripts/data/acquisition-overhaul/progress-metrics.v1.json",
+        "src/dev/tracker/shards/decisions.json"
+      ],
+      "summary": "Historical denominators differ; 3 named recipe-only resource BPs, source conflicts, non-published probabilities and provisioned exact holds need preservation.",
+      "acceptance": "Current canonical checks on both directions, explicit resolution or continued hold/reopen trigger; no active mutation to unverified ownership/recipe.",
+      "dependsOn": []
+    },
+    {
+      "id": "DOC-003",
+      "persona": "documentation",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "blocked",
+      "state": "blocked",
+      "wave": 5,
+      "owner": "account-data",
+      "title": "Preserve unresolved import semantics",
+      "evidence": [
+        "docs/alecaframe-import-audit.md",
+        "docs/account-data-reconciliation.md",
+        "docs/account-release-issues.md"
+      ],
+      "summary": "Prior sample unresolved exact items, unverified capture date, Tier/mode, currency and allowance semantics cannot be silently promoted or disclosed.",
+      "acceptance": "Source authority for each field and migration/reload verification with synthetic minimal case; preserve unknown labels and no personal evidence.",
+      "dependsOn": []
+    },
+    {
+      "id": "DOC-004",
+      "persona": "documentation",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "historical",
+      "state": "open",
+      "wave": 5,
+      "owner": "data-audit",
+      "title": "Recheck upstream known exceptions by refresh",
+      "evidence": [
+        "APPLICATION_CONTENT_RECONCILIATION.md",
+        "DATA_WORKFLOW.md",
+        "package.json"
+      ],
+      "summary": "Historical nonnumeric chances and malformed unnamed relic are documented exceptions, not automatically current verified counts.",
+      "acceptance": "After approved dry-run, pin authoritative per-source exact cases and tolerated reasons; new anomalies fail closed. No widening strict validator.",
+      "dependsOn": []
+    },
+    {
+      "id": "DOC-005",
+      "persona": "documentation",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "confirmed-static",
+      "state": "open",
+      "wave": 5,
+      "owner": "release",
+      "title": "Clean docs and scratch boundary safely",
+      "evidence": [
+        "docs/product/IMPLEMENTATION_PLAN.md",
+        "package.json:13-14",
+        "docs/master-audit/inventory/markdown-receipt.json"
+      ],
+      "summary": "Generated/script-coupled docs, old claims and alternative manual deploy require disposition without breaking provenance. Long evidence paths need portable setup.",
+      "acceptance": "Classify every document; link/CI generated paths verified, no direct manual deploy, current snapshot vs historical annotated, no cleanup of user files without approval.",
+      "dependsOn": []
+    },
+    {
+      "id": "DOC-006",
+      "persona": "documentation",
+      "tier": "high-value-polish",
+      "priority": "P2",
+      "evidenceStatus": "historical",
+      "state": "open",
+      "wave": 5,
+      "owner": "build-model",
+      "title": "Preserve optimizer acceptance and latency debt",
+      "evidence": [
+        "BUILD_PLANNER_WORK_STATUS.md",
+        "docs/account-release-issues.md",
+        "docs/UNDERFRAME_COMPARISON.md"
+      ],
+      "summary": "Old slow/full tests and native Underframe claims are not controlled proof for current release; historical blocked/differing score cases should remain queryable.",
+      "acceptance": "Unify evidence pointers, classify timings/current reproducible versus historical, list parity requirements, no deleting reference fixtures or changing timeouts to mask regressions.",
+      "dependsOn": [
+        "PERF-008"
+      ]
+    },
+    {
+      "id": "OPT-001",
+      "persona": "product-roadmap",
+      "tier": "optional-roadmap",
+      "priority": "P3",
+      "evidenceStatus": "proposal",
+      "state": "proposed",
+      "wave": 5,
+      "owner": "product",
+      "title": "Guided beginner and returning-player tracks",
+      "evidence": [
+        "src/pages/Dashboard.tsx",
+        "src/pages/handbook/HandbookDocsShell.tsx"
+      ],
+      "summary": "Nonblocking learning track, player-chosen game goals and scoped patch diff could reduce onboarding friction without account import.",
+      "acceptance": "Approve tree, spoiler consent, return behavior, UX prototype and guest-first validation before implementing.",
+      "dependsOn": [
+        "DEV-006",
+        "UX-007"
+      ]
+    },
+    {
+      "id": "OPT-002",
+      "persona": "product-roadmap",
+      "tier": "optional-roadmap",
+      "priority": "P3",
+      "evidenceStatus": "proposal",
+      "state": "proposed",
+      "wave": 5,
+      "owner": "product",
+      "title": "Time-budgeted rotation and standing planner",
+      "evidence": [
+        "src/pages/Requirements.tsx",
+        "src/pages/WorldState.tsx",
+        "src/pages/Syndicates.tsx"
+      ],
+      "summary": "Coordinate existing rotations/availability, reset time, standing targets and session budget instead of promising future loot.",
+      "acceptance": "Current source/timezone coverage and independently verified constraints; distinguish predictions. Preserve choice of existing planning view.",
+      "dependsOn": [
+        "DEV-015",
+        "WF-006"
+      ]
+    },
+    {
+      "id": "OPT-003",
+      "persona": "product-roadmap",
+      "tier": "optional-roadmap",
+      "priority": "P3",
+      "evidenceStatus": "proposal",
+      "state": "proposed",
+      "wave": 5,
+      "owner": "product",
+      "title": "Loadout-linked veteran progression",
+      "evidence": [
+        "src/pages/AccountProfile.tsx",
+        "src/pages/tools/modBuilderEncounterSection.tsx",
+        "src/pages/Mastery.tsx"
+      ],
+      "summary": "Consider Adversary, Helminth, Shards, multibuild and veteran workload overlays without unsupported inferred loadout data.",
+      "acceptance": "Approve curated exact-key scope, privacy and import authority, accurate game coverage, preferences and restore. Preserve shared optimizer objective and explicit per-weapon hold.",
+      "dependsOn": []
+    },
+    {
+      "id": "OPT-004",
+      "persona": "product-roadmap",
+      "tier": "optional-roadmap",
+      "priority": "P3",
+      "evidenceStatus": "proposal",
+      "state": "proposed",
+      "wave": 5,
+      "owner": "product",
+      "title": "Mini-game training and learnable alternatives",
+      "evidence": [
+        "src/pages/tools/KomiSolver.tsx",
+        "src/pages/tools/PortauSolver.tsx"
+      ],
+      "summary": "Optional local practice tutorial/statistics and future mini-game should not displace accessible manual play.",
+      "acceptance": "Prototype only after approval; independently sourced rules, offline/no telemetry default, reset/export disclosure and a11y receipt.",
+      "dependsOn": [
+        "QA-003",
+        "WF-007"
+      ]
+    }
+  ],
+  "wave0JoinSummary": {
+    "verifiedAt": "2026-12-26",
+    "checkout": "O:/master-audit-w01 (off origin/main 23e82def)",
+    "nodeVersion": "v24.24.0",
+    "tscBuild": "PASS (0 errors)",
+    "vitestWave0": "28/28 files, 264/264 tests passed",
+    "viteBuild": "PASS (dist 265.92 MiB / 450 MiB ceiling)",
+    "verifyProdNoDevLeak": "PASS (232 files)",
+    "verifyProductTracker": "PASS (38 features, 0 open defects)",
+    "npmAudit": "0 vulnerabilities (all)",
+    "playwrightWave0CspSmoke": "96/96 passed (Beginner+Veteran x Dark+Light x 6 viewports x 4 routes, 0 CSP errors)"
+  }
+}

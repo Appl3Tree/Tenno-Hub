@@ -1,8 +1,14 @@
 # Tenno Hub Warframe API Proxy (Cloudflare Worker)
 
-Minimal, allowlisted CORS proxy on **Cloudflare Workers Free** ($0, hard-capped — no overage charges) so the static GitHub Pages build (`https://appl3tree.github.io/Tenno-Hub/`) can fetch live World State data with edge caching and zero CORS issues.
+Tenno Hub now fetches World State directly from the public Warframe Status feed and the official Warframe fallback, without player credentials. The old proxy URL preference is no longer read and is cleared without touching other preferences. New Pages builds ignore the `VITE_WARFRAME_PROXY_URL` repository variable.
 
-## Routes
+## Staged retirement and rollback
+
+1. Deploy the direct-only Pages build and verify both feeds from the production site. Leave the existing Worker and its configuration unchanged for **one full production release cycle**.
+2. If direct access fails, redeploy the last known-good Pages release that used the Worker. If rebuilding that release, use the previous workflow and `VITE_WARFRAME_PROXY_URL` setting. Do not restore the browser override or clear other user data.
+3. After the release window, confirm zero requests in Cloudflare Worker analytics. Only then remove the deployed Worker, the retired repository variable, and this directory. If any traffic remains, leave the Worker in place and investigate before decommissioning.
+
+## Legacy Routes (Rollback Reference Only)
 
 | Route | Upstream | Cache |
 | :--- | :--- | :--- |
@@ -12,14 +18,10 @@ Minimal, allowlisted CORS proxy on **Cloudflare Workers Free** ($0, hard-capped 
 
 Only `GET` and `OPTIONS` are accepted, only allowlisted browser origins receive CORS headers (`ALLOWED_ORIGINS` in `wrangler.toml`), and no arbitrary URLs can be proxied.
 
-## Deploy (Cloudflare Free Tier)
+## Rollback Deploy Reference
 
 ```bash
 cd cloudflare/warframe-proxy
 npx wrangler login
 npx wrangler deploy
 ```
-
-## Connect Tenno Hub
-
-- Set repository Actions variable `VITE_WARFRAME_PROXY_URL` to your `*.workers.dev` URL so GitHub Pages builds route World State requests through the Worker automatically.

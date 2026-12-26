@@ -1,3 +1,5 @@
+import { readResponseTextWithLimit } from "./importBounds";
+
 export type WarframeStatProfile = Record<string, unknown> & { displayName: string };
 
 export function getWarframeStatProfileUrl(accountId: string): string {
@@ -14,7 +16,8 @@ export async function fetchWarframeStatProfile(
 
     const response = await fetchFn(getWarframeStatProfileUrl(id));
     if (!response.ok) throw new Error(`API returned ${response.status} ${response.statusText}`);
-    const profile: unknown = await response.json();
+    const rawText = await readResponseTextWithLimit(response, "WarframeStatus profile response");
+    const profile: unknown = JSON.parse(rawText);
     if (!profile || typeof profile !== "object" || Array.isArray(profile) ||
         !("displayName" in profile) || typeof profile.displayName !== "string" || !profile.displayName.trim()) {
         throw new Error("WarframeStatus returned an invalid profile.");

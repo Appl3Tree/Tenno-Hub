@@ -15,7 +15,7 @@ export function createCatalogSearchClient(
     loadFallback: () => Promise<{ searchCatalogEntities: SearchFunction }> = async () => {
         // Keep the synchronous search fallback off the main entry bundle until a worker fails.
         const mod = await import("./globalSearch");
-        await mod.ensureGlobalSearchMeta();
+        if (!(await mod.ensureGlobalSearchMeta())) throw new Error("Catalog search metadata unavailable");
         return mod;
     },
 ) {
@@ -35,8 +35,10 @@ export function createCatalogSearchClient(
     function getWorker(): SearchWorker | null {
         if (worker || workerFailed || disposed) return worker;
         try {
-            worker = makeWorker();
-            worker.onmessage = (event: MessageEvent<CatalogSearchResponse>) => {
+            const active = makeWorker();
+            worker = active;
+            active.onmessage = (event: MessageEvent<CatalogSearchResponse>) => {
+                if (worker !== active) return;
                 const response = event.data;
                 const request = pending.get(response.id);
                 if (!request) return;
@@ -44,7 +46,8 @@ export function createCatalogSearchClient(
                 if ("error" in response) request.reject(new Error(response.error));
                 else request.resolve(response.results);
             };
-            worker.onerror = () => {
+            active.onerror = () => {
+                if (worker !== active) return;
                 workerFailed = true;
                 stopWorker(new Error("Catalog search worker failed"));
             };
@@ -63,23 +66,27 @@ export function createCatalogSearchClient(
                 return await new Promise<SearchEntityResult[]>((resolve, reject) => {
                     const id = ++nextId;
                     pending.set(id, { resolve, reject });
-                    try {
-                        const request: CatalogSearchRequest = { id, query, limit };
-                        active.postMessage(request);
-                    } catch {
-                        workerFailed = true;
-                        stopWorker(new Error("Catalog search worker unavailable"));
-                    }
+                    const request: CatalogSearchRequest = { id, query, limit };
+                    active.postMessage(request);
                 });
             } catch {
-                if (disposed) throw new Error("Catalog search closed");
-                workerFailed = true;
-                stopWorker(new Error("Catalog search worker unavailable"));
+                if (worker === active) {
+                    workerFailed = true;
+                    stopWorker(new Error("Catalog search worker unavailable"));
+                }
             }
         }
-        const { searchCatalogEntities } = await loadFallback();
         if (disposed) throw new Error("Catalog search closed");
-        return searchCatalogEntities(query, limit);
+        try {
+            const { searchCatalogEntities } = await loadFallback();
+            if (disposed) throw new Error("Catalog search closed");
+            return searchCatalogEntities(query, limit);
+        } catch (cause) {
+            if (disposed) throw new Error("Catalog search closed");
+            // A failed index fetch is cached inside its worker. Try a fresh worker next time.
+            workerFailed = false;
+            throw new Error("Catalog search is temporarily unavailable", { cause });
+        }
     }
 
     return {

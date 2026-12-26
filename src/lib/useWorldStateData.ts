@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { useTrackerStore } from "../store/store";
-import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
+import { useMemo, useSyncExternalStore } from "react";
+import { useEffectivePlayerProgress } from "./useEffectivePlayerProgress";
 import { filterWorldStateNodeContent } from "./worldStateVisibility";
 import { useFarmingPlannerPreferences } from "./farmingPlannerPreferences";
 import {
@@ -10,14 +9,10 @@ import {
     type WorldStateSnapshot,
 } from "./worldStateCache";
 
-const EMPTY_COMPLETIONS: Record<string, boolean> = {};
-
 export function useWorldStateSnapshot(): WorldStateSnapshot {
     const snapshot = useSyncExternalStore(subscribeWorldState, getWorldStateSnapshot, getWorldStateSnapshot);
     const { spoilerProtection } = useFarmingPlannerPreferences();
-    const prereqs = useTrackerStore((s) => s.state.prereqs?.completed ?? EMPTY_COMPLETIONS);
-    const nodes = useTrackerStore((s) => s.state.missions?.nodeCompleted ?? EMPTY_COMPLETIONS);
-    const completed = useMemo(() => deriveCompletedMap(prereqs, [], null, nodes), [prereqs, nodes]);
+    const completed = useEffectivePlayerProgress();
     return useMemo(() => ({
         ...snapshot,
         data: snapshot.data ? filterWorldStateNodeContent(snapshot.data, completed, spoilerProtection) : null,
@@ -28,12 +23,42 @@ export function useWorldStateData(): WorldStateData | null {
     return useWorldStateSnapshot().data;
 }
 
-/** Local clock for expiry-aware World State selectors; it does not trigger network requests. */
+type WorldStateClock = {
+    getSnapshot: () => number;
+    subscribe: (listener: () => void) => () => void;
+};
+
+function createWorldStateClock(intervalMs: number): WorldStateClock {
+    const listeners = new Set<() => void>();
+    let now = Date.now();
+    let timer: ReturnType<typeof setInterval>;
+    return {
+        getSnapshot: () => now,
+        subscribe(listener: () => void) {
+            if (listeners.size === 0) {
+                now = Date.now();
+                timer = setInterval(() => {
+                    now = Date.now();
+                    for (const notify of listeners) notify();
+                }, intervalMs);
+            }
+            listeners.add(listener);
+            return () => {
+                listeners.delete(listener);
+                if (listeners.size === 0) clearInterval(timer);
+            };
+        },
+    };
+}
+
+const clocks = new Map<number, WorldStateClock>();
+
+/** Share a timer per cadence without causing network requests. */
 export function useWorldStateNow(intervalMs = 1000): number {
-    const [now, setNow] = useState(() => Date.now());
-    useEffect(() => {
-        const timer = setInterval(() => setNow(Date.now()), intervalMs);
-        return () => clearInterval(timer);
-    }, [intervalMs]);
-    return now;
+    let clock = clocks.get(intervalMs);
+    if (!clock) {
+        clock = createWorldStateClock(intervalMs);
+        clocks.set(intervalMs, clock);
+    }
+    return useSyncExternalStore(clock.subscribe, clock.getSnapshot, Date.now);
 }

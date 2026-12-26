@@ -1,29 +1,25 @@
 # Tenno Hub Official Profile Sync (Optional Browser Extension)
 
-Tiny, optional Manifest V3 helper extension that lets Tenno Hub automatically read your Warframe Account ID (`gid` from `warframe.com`) and sync your official Digital Extremes `getProfileViewingData.php` JSON (including owned Mods) directly from your own browser — zero copy/paste, zero CORS proxy, and zero shared server IP.
+Version 1.2.0 lets Tenno Hub import your official Warframe gameplay profile directly from your browser. Installing or upgrading the extension does not turn sync on.
 
-## Permissions audit (`manifest.json`)
+## Install the production extension
 
-- `permissions`: `["cookies"]` — used **strictly** to read the single `gid` cookie on `https://www.warframe.com/` (never reads or transmits `warframe_session` or any other cookie). No `tabs`, `storage`, `history`, `scripting`, or `webRequest`.
-- `host_permissions`: strictly the 6 official `https://api*.warframe.com/cdn/getProfileViewingData.php*` endpoints plus `https://www.warframe.com/*`.
-- `content_scripts`: injected only on Tenno Hub (`https://appl3tree.github.io/Tenno-Hub/*` and local dev).
-- **Zero** analytics, background timers, storage writes, or third-party network calls.
+- **Chrome / Edge / Brave:** Open your browser’s Extensions page, enable **Developer mode**, select **Load unpacked**, and select `extensions/profile-sync`.
+- **Firefox (121+):** Open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on…**, and select `extensions/profile-sync/manifest.json`.
 
-## Zero-click automatic sync
+Reload [Tenno Hub](https://appl3tree.github.io/Tenno-Hub/), then open the extension’s toolbar popup and select **Allow profile sync**. Use **Sync Official Profile (Extension)** in Tenno Hub, or separately opt in to automatic sync for your active profile. Across all tabs, the extension limits automatic Account ID discovery to one attempt every 15 minutes. Automatic profile fetches have a separate 15-minute cooldown per Warframe platform and Account ID. Manual discovery and sync can retry without waiting. Fetching a profile does not count as importing it.
 
-When installed, Tenno Hub automatically:
-1. Detects your Warframe Account ID from `warframe.com` if you haven't entered one yet (just be signed in to `https://www.warframe.com` in the same browser).
-2. Refreshes your official profile in the background at most once every **15 minutes** (rate-limited to protect your IP from DE throttling). You can toggle auto-sync off/on anytime in the Profile menu.
+## What you allow
 
-## Install (Load Unpacked)
+- Account ID detection first uses `https://www.warframe.com/api/user-data` with your browser’s Warframe sign-in. Only the Account ID is returned to Tenno Hub. If detection fails, you can enter the ID yourself or explicitly select **Enable cookie fallback** in the extension popup. The optional cookie permission is used to read only `gid` (the Account ID) on Warframe’s website when the lookup fails.
+- Profile requests use Digital Extremes’ `getProfileViewingData.php` API without cookies. The extension passes only fields recognized by Tenno Hub’s profile importer, such as the player name, mastery, inventory progress, standings, and gameplay statistics. It does not pass cookie objects, sign-in details, or the raw signed-in website response to Tenno Hub.
+- Browser host permissions cover the listed Warframe hosts, not individual API paths. The worker limits requests to the endpoints above and accepts page requests only from the matching Tenno Hub origin and `/Tenno-Hub` path in a top-level tab. Scripts running on that Tenno Hub page can see its profile-sync responses.
+- In the popup, select **Disable sync and clear binding** to turn off discovery and fetching and forget the bound Account ID. Account ID changes require a new grant. The extension stores consent, the current binding, and recent automatic request times locally; it does not store the fetched profile. Disabling sync does not delete data already imported into Tenno Hub.
 
-### Chrome / Edge / Brave
-1. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
-2. Enable **Developer mode** (top-right).
-3. Click **Load unpacked** and select this `extensions/profile-sync` folder.
-4. Reload Tenno Hub — your Account ID and official profile sync automatically.
+## Development only
 
-### Firefox (121+)
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on…** and select `extensions/profile-sync/manifest.json`.
-3. Reload Tenno Hub.
+`manifest.json` is the production manifest: it does not allow loopback pages. Do not publish `manifest.dev.json`. For local development, copy `background.js`, `content.js`, `popup.html`, `popup.js`, and `manifest.dev.json` into a separate directory. Rename the copied `manifest.dev.json` to `manifest.json` and load that directory instead. It accepts only `http://localhost:5173/Tenno-Hub/` or `http://127.0.0.1:5173/Tenno-Hub/` and their subpaths; separate URL globs restrict the port because Firefox does not support ports in content-script match patterns. Run Vite on port 5173 (e.g. `npx vite --port 5173 --strictPort`), and grant consent separately in the development extension.
+
+## Rollback and manual import
+
+Release the compatible Tenno Hub web client before distributing the 1.2.0 extension. If the helper is unavailable, disabled, or consent is declined, no extension is required: on **Imports → Profile JSON**, use your Warframe Account ID to open the official profile link, then paste or upload the JSON and review it before applying. To stop using the extension, revoke consent or remove it in the browser’s Extensions page; previously imported data remains available.

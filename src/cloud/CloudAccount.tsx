@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
-import { cloudSync } from "./cloudSync";
+import { cloudSync, formatCloudErrorText } from "./cloudSync";
 
 function useCloudView() {
     return useSyncExternalStore(cloudSync.subscribe, cloudSync.getSnapshot, cloudSync.getSnapshot);
@@ -8,21 +8,6 @@ function useCloudView() {
 const button = "rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50";
 const field = "mt-1 w-full rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2 text-sm text-[color:var(--wf-text)]";
 
-function errorText(error: unknown) {
-    const code = typeof error === "object" && error !== null && "code" in error ? String(error.code) : "";
-    if (["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found"].includes(code)) return "Invalid email or password.";
-    if (code === "auth/invalid-email") return "Enter a valid email address.";
-    if (code === "auth/weak-password" || code === "auth/password-does-not-meet-requirements") return "Choose a stronger password that meets the project’s password policy.";
-    if (code === "auth/email-already-in-use" || code === "auth/account-exists-with-different-credential" || code === "auth/credential-already-in-use") return "This credential is already associated with an account. Sign in using its existing method.";
-    if (code === "auth/provider-already-linked") return "This sign-in method is already linked.";
-    if (code === "auth/requires-recent-login") return "Verify your sign-in again before completing this sensitive account action.";
-    if (code === "auth/too-many-requests") return "Too many attempts. Please try again later.";
-    if (code === "auth/network-request-failed") return "Network unavailable. Please try again.";
-    if (code === "auth/popup-closed-by-user") return "Sign-in was cancelled.";
-    if (code === "auth/popup-blocked") return "Allow pop-ups for this site and try again.";
-    if (code === "auth/unauthorized-domain") return "This domain is not authorized in Firebase Authentication.";
-    return error instanceof Error ? error.message : String(error);
-}
 
 export function CloudBoundary({ children }: { children: ReactNode }) {
     const view = useCloudView();
@@ -44,6 +29,11 @@ export function CloudBoundary({ children }: { children: ReactNode }) {
                     {view.phase === "loading" ? <>
                         <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-[color:var(--wf-border-strong)] border-t-[color:var(--wf-accent-primary)] motion-reduce:animate-none" aria-hidden="true" />
                         <span>Checking cloud progress…</span>
+                    </> : view.pendingAccountDeletion ? <>
+                        <div className="min-w-0">
+                            <div className="font-medium text-[color:var(--wf-text-strong)]">Account deletion incomplete</div>
+                            <div className="mt-0.5 max-w-xs break-words text-xs text-[color:var(--wf-text-muted)]">Cloud progress is erased and sync is paused so local data will not be re-uploaded. Use Cloud account to retry deletion or sign out.</div>
+                        </div>
                     </> : <>
                         <div className="min-w-0">
                             <div className="font-medium text-[color:var(--wf-text-strong)]">Cloud sync unavailable</div>
@@ -71,7 +61,7 @@ export function CloudBoundary({ children }: { children: ReactNode }) {
                         <button type="button" className={button} onClick={() => cloudSync.choose("local")}>{view.recovery ? "Replace cloud with guest profile" : view.conflict ? "Keep pending local changes" : "Copy local progress"}</button>
                         {!view.hasCloud && <button type="button" className={button} onClick={() => cloudSync.choose("new")}>Start fresh</button>}
                         {view.user && <button type="button" className={button} onClick={() => {
-                            void cloudSync.signOut().catch(error => setActionError(errorText(error)));
+                            void cloudSync.signOut().catch(error => setActionError(formatCloudErrorText(error)));
                         }}>Sign out</button>}
                     </div>
                     {actionError && <p role="alert">{actionError}</p>}
@@ -109,7 +99,7 @@ export function CloudAccountControl() {
             if (success) { setNotice(success); if (mode === "link" || mode === "delete") setMode("signin"); }
             else setOpen(false);
         }
-        catch (e) { setError(errorText(e)); }
+        catch (e) { setError(formatCloudErrorText(e)); }
         finally { setBusy(false); }
     }
     function submitEmail(event: FormEvent<HTMLFormElement>) {
@@ -123,7 +113,10 @@ export function CloudAccountControl() {
         } else if (mode === "link" && view.user?.email) {
             void runAction(() => cloudSync.linkPassword(view.user!.email!, password), "Password sign-in linked.");
         } else if (mode === "delete") {
-            if (!window.confirm("Permanently delete your Tenno-Hub cloud account and all saved cloud progress? Local guest data on this device will stay intact.")) return;
+            const promptText = view.pendingAccountDeletion
+                ? "Finish deleting your Tenno-Hub sign-in account? Saved cloud progress was already erased, and local guest data on this device will stay intact."
+                : "Permanently delete your Tenno-Hub cloud account and all saved cloud progress? Local guest data on this device will stay intact.";
+            if (!window.confirm(promptText)) return;
             void runAction(async () => { await cloudSync.deleteAccount({ password }); }, "Account deleted.");
         } else {
             void runAction(() => cloudSync.signInEmail(email.trim(), password, mode === "signup"));
@@ -137,7 +130,7 @@ export function CloudAccountControl() {
             if (!saved && !window.confirm("Some changes are only saved on this device. Sign out and keep them here for your next sign-in?")) return;
             await cloudSync.signOut();
             setOpen(false);
-        } catch (e) { setError(errorText(e)); }
+        } catch (e) { setError(formatCloudErrorText(e)); }
         finally { setBusy(false); }
     }
     return <div className="relative">
@@ -167,24 +160,34 @@ export function CloudAccountControl() {
                     <button className={button} disabled={busy} type="submit">Link password</button>
                     <button className={button} type="button" onClick={() => changeMode("signin")}>Cancel</button>
                 </form>}
-                {view.message.startsWith("Cloud save failed") && <button className={button} disabled={busy} onClick={() => { void cloudSync.flush(); }}>Retry sync</button>}
-                <button className={button} disabled={busy || view.saving || view.message !== "Synced"} onClick={() => { setError(cloudSync.reviewGuest() ? "" : "No recoverable guest profile was found on this device."); }}>Review local guest profile</button>
-                <button
+                {view.pendingAccountDeletion && (
+                    <p role="alert" className="text-xs text-[color:var(--wf-text-muted)]">
+                        Saved cloud progress is already erased and cloud sync is paused so local data will not be recreated. Retry account deletion to remove your sign-in.
+                    </p>
+                )}
+                {!view.pendingAccountDeletion && view.message.startsWith("Cloud save failed") && <button className={button} disabled={busy} onClick={() => { void cloudSync.flush(); }}>Retry sync</button>}
+                <button className={button} disabled={busy || view.saving || Boolean(view.pendingAccountDeletion) || view.message !== "Synced"} onClick={() => { setError(cloudSync.reviewGuest() ? "" : "No recoverable guest profile was found on this device."); }}>Review local guest profile</button>
+                {!view.pendingAccountDeletion && <button
                     type="button"
                     className={button}
                     disabled={busy || view.saving}
                     onClick={() => {
                         if (!window.confirm("Delete all saved cloud progress for this account and sign out? Local guest data on this device will stay intact.")) return;
-                        void runAction(async () => { await cloudSync.deleteCloudProgress(); }, "Cloud progress deleted.");
+                        void runAction(async () => {
+                            const deleted = await cloudSync.deleteCloudProgress();
+                            setNotice(deleted ? "Cloud progress deleted and signed out." : "No saved cloud progress was found. Signed out.");
+                        });
                     }}
                 >
                     Delete cloud progress
-                </button>
+                </button>}
                 {mode === "delete" ? <form className="space-y-2" onSubmit={submitEmail}>
                     <label className="block text-sm">Current password to confirm deletion
                         <input className={field} type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} />
                     </label>
-                    <button className={button} disabled={busy || view.saving} type="submit">Confirm delete account</button>
+                    <button className={button} disabled={busy || view.saving} type="submit">
+                        {view.pendingAccountDeletion ? "Confirm finish account deletion" : "Confirm delete account"}
+                    </button>
                     <button className={button} type="button" onClick={() => changeMode("signin")}>Cancel</button>
                 </form> : <button
                     type="button"
@@ -197,11 +200,14 @@ export function CloudAccountControl() {
                             changeMode("delete");
                             return;
                         }
-                        if (!window.confirm("Permanently delete your Tenno-Hub cloud account and all saved cloud progress? You will be asked to re-verify your sign-in. Local guest data on this device will stay intact.")) return;
+                        const promptText = view.pendingAccountDeletion
+                            ? "Finish deleting your Tenno-Hub sign-in account? You may be asked to re-verify your sign-in. Saved cloud progress was already erased, and local guest data on this device will stay intact."
+                            : "Permanently delete your Tenno-Hub cloud account and all saved cloud progress? You will be asked to re-verify your sign-in. Local guest data on this device will stay intact.";
+                        if (!window.confirm(promptText)) return;
                         void runAction(async () => { await cloudSync.deleteAccount(); }, "Account deleted.");
                     }}
                 >
-                    Delete account
+                    {view.pendingAccountDeletion ? "Retry account deletion" : "Delete account"}
                 </button>}
                 <button className={button} disabled={busy || view.saving} onClick={() => { void signOut(); }}>Sign out</button>
             </> : <>

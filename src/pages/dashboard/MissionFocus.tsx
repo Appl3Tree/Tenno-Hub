@@ -157,7 +157,7 @@ export default function MissionFocus({ data }: { data: DashboardData }) {
                             <button
                                 type="button"
                                 onClick={() => data.navigateTo("prereqs")}
-                                className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                                className="inline-flex min-h-[26px] shrink-0 items-center whitespace-nowrap text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
                             >
                                 Plan →
                             </button>
@@ -181,7 +181,7 @@ export default function MissionFocus({ data }: { data: DashboardData }) {
                                 <button
                                     type="button"
                                     onClick={() => data.completePrereq(actionableStep.prereqId)}
-                                    className="shrink-0 whitespace-nowrap rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)]"
+                                    className="inline-flex min-h-[26px] shrink-0 items-center whitespace-nowrap rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)]"
                                 >
                                     Mark Done
                                 </button>

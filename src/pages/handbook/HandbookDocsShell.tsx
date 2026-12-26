@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { PageKey } from "../../domain/models/userState";
+import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 import { useTrackerStore } from "../../store/store";
 import { hasOpenAccessibleDialogs, useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
 import { SpoilerBadge } from "./SpoilerVeil";
@@ -37,6 +38,7 @@ function HighlightSnippet({ text, query }: { text: string; query: string }) {
 }
 
 const HANDBOOK_READING_POS_KEY = "tenno_handbook_reading_pos_v1";
+const SCROLL_SAVE_DEBOUNCE_MS = 200;
 const DEFAULT_VISIBLE_SEARCH_RESULTS = 24;
 
 const SEARCH_KIND_LABEL: Record<HandbookSearchResult["kind"], string> = {
@@ -72,7 +74,17 @@ function readSavedReadingPosition(): HandbookReadingPosition | null {
     }
 }
 
+let pendingScrollSaveTimer: ReturnType<typeof setTimeout> | null = null;
+
+function cancelPendingScrollSave(): void {
+    if (pendingScrollSaveTimer !== null) {
+        clearTimeout(pendingScrollSaveTimer);
+        pendingScrollSaveTimer = null;
+    }
+}
+
 function writeSavedReadingPosition(articleId: string, scrollTop: number): void {
+    cancelPendingScrollSave();
     try {
         if (typeof sessionStorage === "undefined") return;
         const safeScrollTop = Number.isFinite(scrollTop) && scrollTop > 0 ? Math.round(scrollTop) : 0;
@@ -85,8 +97,17 @@ function writeSavedReadingPosition(articleId: string, scrollTop: number): void {
     }
 }
 
+function scheduleSavedReadingPosition(articleId: string, scrollTop: number): void {
+    cancelPendingScrollSave();
+    pendingScrollSaveTimer = setTimeout(() => {
+        pendingScrollSaveTimer = null;
+        writeSavedReadingPosition(articleId, scrollTop);
+    }, SCROLL_SAVE_DEBOUNCE_MS);
+}
+
 export default function HandbookDocsShell({ initialArticleId = "quick-start-faq" }: { initialArticleId?: string }) {
     const setActivePage = useTrackerStore((s) => s.setActivePage);
+    const { spoilerProtection } = useFarmingPlannerPreferences();
     const [initialPosition] = useState<{ articleId: string; scrollTop: number | null }>(() => {
         const saved = readSavedReadingPosition();
         if (saved && (initialArticleId === "quick-start-faq" || saved.articleId === initialArticleId)) {
@@ -158,8 +179,13 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
     }, [activeArticle.id, pendingAnchorId]);
 
     useEffect(() => {
-        return () => {
+        const flush = () => {
             writeSavedReadingPosition(activeArticleIdRef.current, lastScrollTopRef.current);
+        };
+        window.addEventListener("pagehide", flush);
+        return () => {
+            window.removeEventListener("pagehide", flush);
+            flush();
         };
     }, []);
 
@@ -298,27 +324,38 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                             </p>
                         ) : (
                             <div className="space-y-1.5">
-                                {visibleSearchResults.map((result) => (
-                                    <button
-                                        key={result.id}
-                                        type="button"
-                                        onClick={() => handleSelectSearchResult(result)}
-                                        className="min-h-11 w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2.5 text-left transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                    >
-                                        <div className="flex flex-wrap items-center justify-between gap-1.5">
-                                            <span className="rounded bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-text)]">
-                                                {SEARCH_KIND_LABEL[result.kind]} · {result.categoryLabel}
-                                            </span>
-                                            {result.spoilerMilestone && <SpoilerBadge milestone={result.spoilerMilestone} compact />}
-                                        </div>
-                                        <div className="mt-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)]">
-                                            <HighlightSnippet text={result.title} query={searchQuery} />
-                                        </div>
-                                        <div className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
-                                            <HighlightSnippet text={result.snippet} query={searchQuery} />
-                                        </div>
-                                    </button>
-                                ))}
+                                {visibleSearchResults.map((result) => {
+                                    const redactSpoiler = spoilerProtection && Boolean(result.spoilerMilestone);
+                                    return (
+                                        <button
+                                            key={result.id}
+                                            type="button"
+                                            onClick={() => handleSelectSearchResult(result)}
+                                            className="min-h-11 w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2.5 text-left transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                        >
+                                            <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                                <span className="rounded bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-text)]">
+                                                    {SEARCH_KIND_LABEL[result.kind]} · {result.categoryLabel}
+                                                </span>
+                                                {result.spoilerMilestone && <SpoilerBadge milestone={result.spoilerMilestone} compact />}
+                                            </div>
+                                            <div className="mt-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                                                {redactSpoiler ? (
+                                                    <span>Protected Guide Entry ({result.spoilerMilestone})</span>
+                                                ) : (
+                                                    <HighlightSnippet text={result.title} query={searchQuery} />
+                                                )}
+                                            </div>
+                                            <div className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
+                                                {redactSpoiler ? (
+                                                    <span>Spoiler-protected handbook section. Open to reveal or disable Spoiler Protection in Settings.</span>
+                                                ) : (
+                                                    <HighlightSnippet text={result.snippet} query={searchQuery} />
+                                                )}
+                                            </div>
+                                        </button>
+                                    );
+                                })}
                                 {searchResults.length > DEFAULT_VISIBLE_SEARCH_RESULTS && (
                                     <button
                                         type="button"
@@ -461,7 +498,7 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                     onScroll={(event) => {
                         const nextTop = event.currentTarget.scrollTop;
                         lastScrollTopRef.current = nextTop;
-                        writeSavedReadingPosition(activeArticle.id, nextTop);
+                        scheduleSavedReadingPosition(activeArticle.id, nextTop);
                     }}
                     className="min-w-0 flex-1 overflow-y-auto"
                 >

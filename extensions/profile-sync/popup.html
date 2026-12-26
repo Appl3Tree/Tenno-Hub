@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tenno Hub Profile Sync</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body { width: 19rem; margin: 1rem; font: 0.875rem/1.5 system-ui, sans-serif; }
+        h1 { font-size: 1rem; }
+        button { padding: 0.4rem 0.6rem; }
+    </style>
+    <script type="module" src="popup.js"></script>
+</head>
+<body>
+    <h1>Tenno Hub Profile Sync</h1>
+    <p>Allow Tenno Hub to look up your Account ID using your Warframe sign-in and import your gameplay profile. Turn off sync below at any time.</p>
+    <p id="consent-status" role="status">Checking sync permission…</p>
+    <button type="button" id="consent" disabled>Allow profile sync</button>
+    <button type="button" id="cookie-fallback" hidden>Enable cookie fallback</button>
+    <p id="cookie-status" role="status"></p>
+</body>
+</html>

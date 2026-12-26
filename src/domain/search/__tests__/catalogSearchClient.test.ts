@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { createCatalogSearchClient, type CatalogSearchResponse } from "../catalogSearchClient";
-import type { SearchEntityResult } from "../globalSearch";
+import { ensureGlobalSearchMeta, searchCatalogEntities, type SearchEntityResult } from "../globalSearch";
+
+vi.mock("../globalSearch", () => ({
+    ensureGlobalSearchMeta: vi.fn(),
+    searchCatalogEntities: vi.fn(),
+}));
 
 function fakeWorker() {
     const port = {
@@ -14,6 +19,15 @@ function fakeWorker() {
 const result: SearchEntityResult = { kind: "item", id: "/test", name: "Test", subtitle: "", summary: "", keywords: [] };
 
 describe("catalog search client", () => {
+    it("returns zero results when a working index has no match", async () => {
+        const port = fakeWorker();
+        const client = createCatalogSearchClient(() => port as unknown as Worker);
+        const search = client.search("no matches");
+        port.onmessage?.({ data: { id: 1, results: [] } } as MessageEvent<CatalogSearchResponse>);
+        await expect(search).resolves.toEqual([]);
+        client.dispose();
+    });
+
     it("matches out-of-order worker responses to their requests", async () => {
         const port = fakeWorker();
         const client = createCatalogSearchClient(() => port as unknown as Worker);
@@ -40,6 +54,47 @@ describe("catalog search client", () => {
         await expect(client.search("other", 3)).resolves.toEqual([result]);
         expect(fallback).toHaveBeenLastCalledWith("other", 3);
         expect(port.terminate).toHaveBeenCalledOnce();
+        client.dispose();
+    });
+
+    it("surfaces an error when neither the worker index nor fallback metadata loads", async () => {
+        const port = fakeWorker();
+        vi.mocked(ensureGlobalSearchMeta).mockResolvedValueOnce(false);
+        const client = createCatalogSearchClient(() => port as unknown as Worker);
+
+        const search = client.search("test");
+        port.onmessage?.({ data: { id: 1, error: "Catalog search failed" } } as MessageEvent<CatalogSearchResponse>);
+        await expect(search).rejects.toThrow("Catalog search is temporarily unavailable");
+        expect(searchCatalogEntities).not.toHaveBeenCalled();
+        client.dispose();
+    });
+
+    it("retries on a fresh worker after both paths failed offline", async () => {
+        const offline = fakeWorker();
+        const online = fakeWorker();
+        const makeWorker = vi.fn<() => Worker>()
+            .mockReturnValueOnce(offline as unknown as Worker)
+            .mockReturnValueOnce(online as unknown as Worker);
+        const client = createCatalogSearchClient(makeWorker, async () => { throw new Error("Offline"); });
+
+        const first = client.search("test");
+        offline.onmessage?.({ data: { id: 1, error: "Catalog search failed" } } as MessageEvent<CatalogSearchResponse>);
+        await expect(first).rejects.toThrow("Catalog search is temporarily unavailable");
+
+        const retry = client.search("test");
+        offline.onerror?.(); // A late error from the old worker must not abort the retry.
+        online.onmessage?.({ data: { id: 2, results: [result] } } as MessageEvent<CatalogSearchResponse>);
+        await expect(retry).resolves.toEqual([result]);
+        client.dispose();
+    });
+
+    it("retries fallback metadata after reconnecting without worker support", async () => {
+        const client = createCatalogSearchClient(() => { throw new Error("Worker unavailable"); });
+        vi.mocked(ensureGlobalSearchMeta).mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+        vi.mocked(searchCatalogEntities).mockReturnValueOnce([result]);
+
+        await expect(client.search("test")).rejects.toThrow("Catalog search is temporarily unavailable");
+        await expect(client.search("test")).resolves.toEqual([result]);
         client.dispose();
     });
 

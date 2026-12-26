@@ -1,3 +1,6 @@
+// @vitest-environment happy-dom
+import { act, createElement } from "react";
+import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
     INVASION_WEAPON_MARKET_ITEMS,
@@ -8,11 +11,13 @@ import {
     computePlatPer10kStanding,
     formatMarketPriceTooltip,
     formatPlatPrice,
+    loadInvasionMarketPrices,
     loadMarketPrices,
     lookupExactDucats,
     lookupMarketPrice,
     resolveInvasionWeaponMarketSlug,
     summarizeWarframeMarketCandles,
+    useInvasionMarketPrices,
     type FullMarketPriceSnapshot,
     type InvasionMarketPriceSnapshot,
 } from "../warframeMarket";
@@ -20,6 +25,7 @@ import {
 afterEach(() => {
     __resetWarframeMarketCacheForTests();
     vi.unstubAllGlobals();
+    vi.useRealTimers();
 });
 
 describe("warframeMarket invasion weapon part pricing", () => {
@@ -135,6 +141,64 @@ describe("warframeMarket invasion weapon part pricing", () => {
     });
 });
 
+it("does not fetch while disabled and retries a malformed invasion snapshot when the browser reconnects", async () => {
+    const part = {
+        slug: "dera_vandal_barrel",
+        name: "Dera Vandal Barrel",
+        avgPrice: 18.2,
+        priceWindow: "48h",
+        avgPrice48h: 18.2,
+        median48h: 18,
+        volume48h: 12,
+        avgPrice90d: null,
+        median90d: null,
+        volume90d: 0,
+        marketUrl: "https://warframe.market/items/dera_vandal_barrel",
+    } satisfies InvasionMarketPriceSnapshot["items"][string];
+    const snapshot: InvasionMarketPriceSnapshot = {
+        schemaVersion: 1,
+        source: "warframe.market",
+        platform: "pc",
+        generatedAtIso: "2026-12-24T20:00:00.000Z",
+        itemCount: 1,
+        items: { [part.slug]: part },
+    };
+    const fetchMock = vi.fn<typeof fetch>()
+        .mockResolvedValueOnce(Response.json({ ...snapshot, items: { [part.slug]: { ...part, gameRef: 12 } } }))
+        .mockResolvedValueOnce(Response.json(snapshot));
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+    function InvasionPrice({ enabled }: { enabled: boolean }) {
+        const market = useInvasionMarketPrices(enabled);
+        const price = compareInvasionRewardPrices("Dera Vandal Barrel", null, market).attackerPrice?.avgPrice;
+        return createElement("output", null, price == null ? "Price unavailable" : formatPlatPrice(price));
+    }
+
+    const container = document.createElement("div");
+    const root = createRoot(container);
+    try {
+        await act(async () => root.render(createElement(InvasionPrice, { enabled: false })));
+        expect(fetchMock).not.toHaveBeenCalled();
+        await act(async () => root.render(createElement(InvasionPrice, { enabled: true })));
+        expect(fetchMock).toHaveBeenCalledTimes(1);
+        await act(async () => { await loadInvasionMarketPrices(); });
+        expect(container.textContent).toBe("Price unavailable");
+
+        await act(async () => {
+            window.dispatchEvent(new Event("online"));
+            expect(fetchMock).toHaveBeenCalledTimes(2);
+            await loadInvasionMarketPrices();
+        });
+        expect(container.textContent).toBe("18.2p");
+        expect(fetchMock.mock.calls.map(([url]) => String(url))).toEqual([
+            expect.stringMatching(/\/data\/invasion-market-prices\.v1\.json$/),
+            expect.stringMatching(/\/data\/invasion-market-prices\.v1\.json$/),
+        ]);
+    } finally {
+        await act(async () => root.unmount());
+    }
+});
+
 describe("unified Warframe.market economy index", () => {
     const sampleFullSnapshot: FullMarketPriceSnapshot = {
         schemaVersion: 1,
@@ -231,6 +295,45 @@ describe("unified Warframe.market economy index", () => {
         expect(computePlatPer10kStanding(14, 25_000)).toBe(5.6);
         expect(computePlatPer10kStanding(35, 125_000)).toBe(2.8);
         expect(computePlatPer10kStanding(10, 0)).toBeNull();
+    });
+
+    it.each(["HTTP 503", "malformed HTTP 200"])("retries the catalog after %s even if live Prime pricing already loaded", async (failure) => {
+        vi.useFakeTimers();
+        const start = Date.parse("2026-12-24T20:00:00.000Z");
+        vi.setSystemTime(start);
+        let fullRequests = 0;
+        const firstCatalogResponse = failure === "HTTP 503" ? new Response("Offline", { status: 503 }) : Response.json({
+            ...sampleFullSnapshot,
+            items: {
+                ...sampleFullSnapshot.items,
+                frost_prime_set: { ...sampleFullSnapshot.items.frost_prime_set, g: 42 },
+            },
+        });
+        const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+            const url = String(input);
+            if (url.endsWith("/data/market-prices.v1.json")) {
+                fullRequests++;
+                return fullRequests === 1 ? firstCatalogResponse : Response.json(sampleFullSnapshot);
+            }
+            if (url.endsWith("/wfinfo/prices")) {
+                return Response.json([{ name: "Frost Prime Chassis Blueprint", custom_avg: 19.5, today_vol: { toString: null } }]);
+            }
+            return new Response("Offline", { status: 503 });
+        });
+        vi.stubGlobal("fetch", fetchMock);
+
+        const partial = await loadMarketPrices();
+        expect(lookupMarketPrice(partial, { name: "Frost Prime Chassis Blueprint" })?.avgPrice).toBe(19.5);
+        expect(lookupMarketPrice(partial, { name: "Primed Flow" })).toBeNull();
+        expect(await loadMarketPrices()).toBe(partial);
+        expect(fullRequests).toBe(1);
+
+        vi.setSystemTime(start + 15_000);
+        const recovered = await loadMarketPrices();
+        expect(lookupMarketPrice(recovered, { name: "Primed Flow" })?.avgPrice).toBe(34.5);
+        expect(lookupMarketPrice(recovered, { name: "Frost Prime Chassis Blueprint" })?.avgPrice).toBe(19.5);
+        expect(fullRequests).toBe(2);
+        expect(fetchMock.mock.calls.filter(([url]) => String(url).endsWith("/wfinfo/prices"))).toHaveLength(1);
     });
 
     it("loads and caches both full catalog snapshot and live WFInfo Prime prices in one unified call", async () => {

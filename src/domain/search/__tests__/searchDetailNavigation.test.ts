@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { readCodexHandoffContext } from "../../codex/codexHandoff";
 import { buildSearchDetailHash, type SearchDetailRef } from "../searchDetailHash";
-import { appendSearchDetailRef, syncSearchDetailStack } from "../searchDetailNavigation";
+import {
+    appendSearchDetailRef,
+    readSearchDetailHandoffHash,
+    resolveStandaloneCloseHash,
+    syncSearchDetailStack,
+} from "../searchDetailNavigation";
 
 const itemA: SearchDetailRef = { kind: "item", id: "/Lotus/Weapons/Tenno/Rifle/ExampleA" };
 const itemB: SearchDetailRef = { kind: "item", id: "/Lotus/Weapons/Tenno/Rifle/ExampleB" };
@@ -34,5 +40,42 @@ describe("catalog inspector navigation history", () => {
         const stack = appendSearchDetailRef([itemA], itemA);
         expect(stack).toEqual([itemA]);
         expect(appendSearchDetailRef([itemA, itemB], itemA, true)).toEqual([itemA]);
+    });
+
+    it("resolves standalone close target deterministically with history-bound handoffs before global fallback (DEV-005)", () => {
+        expect(resolveStandaloneCloseHash({})).toBe("#/dashboard");
+        expect(resolveStandaloneCloseHash({
+            historyHandoffHash: "#/codex?q=tau",
+            codexHandoffHash: "#/codex?q=older",
+        })).toBe("#/codex?q=tau");
+        expect(resolveStandaloneCloseHash({
+            historyHandoffHash: null,
+            codexHandoffHash: "#/codex?q=prime",
+        })).toBe("#/codex?q=prime");
+        expect(readSearchDetailHandoffHash({ tennoHubHandoffHash: "#/inventory" })).toBe("#/inventory");
+        expect(readSearchDetailHandoffHash({ tennoHubHandoffHash: "javascript:alert(1)" })).toBeNull();
+    });
+
+    it("keeps two separate Codex handoffs isolated by history.state without clobbering across Back/Forward (DEV-005)", () => {
+        const handoffA = {
+            tennoHubCodexHandoff: {
+                codexHash: "#/codex?q=tau",
+                summaryLabel: "Codex · “tau”",
+                query: "tau",
+                releaseFilter: { mode: "any" as const },
+            },
+        };
+        const handoffB = {
+            tennoHubCodexHandoff: {
+                codexHash: "#/codex?q=prime",
+                summaryLabel: "Codex · “prime”",
+                query: "prime",
+                releaseFilter: { mode: "any" as const },
+            },
+        };
+        expect(readCodexHandoffContext(handoffA)?.codexHash).toBe("#/codex?q=tau");
+        expect(readCodexHandoffContext(handoffB)?.codexHash).toBe("#/codex?q=prime");
+        // Standalone copied URL with empty history.state always defaults to #/dashboard
+        expect(resolveStandaloneCloseHash({ historyHandoffHash: readSearchDetailHandoffHash({}) })).toBe("#/dashboard");
     });
 });
