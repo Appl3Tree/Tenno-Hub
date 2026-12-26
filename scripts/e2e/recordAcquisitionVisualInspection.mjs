@@ -28,25 +28,40 @@ function main() {
         process.exit(1);
     }
     const doc = JSON.parse(fs.readFileSync(RECEIPTS_PATH, "utf8"));
-    const inspectedSet = new Set(inspectedSheets.map((p) => path.resolve(p)));
+    const inspectedBasenames = new Set(inspectedSheets.map((p) => path.basename(p)));
+    const portableInspected = [...inspectedBasenames].map((name) => `tenno-acq-reaudit-shots/${name}`);
+    const sheetMembers = doc.contactSheetMembers && typeof doc.contactSheetMembers === "object"
+        ? doc.contactSheetMembers
+        : null;
     const inspectedAtUtc = new Date().toISOString();
 
     let markedCount = 0;
     for (const rec of doc.records || []) {
         if (!rec.renderedPassed) continue;
         const hasRealScreenshot = typeof rec.capturePath === "string" && rec.capturePath.toLowerCase().endsWith(".png");
-        const resolvedCapture = hasRealScreenshot ? path.resolve(rec.capturePath) : "";
-        const coveredBySheet = Boolean(
-            hasRealScreenshot && resolvedCapture && (
-                inspectedSet.has(resolvedCapture)
-                || (Array.isArray(doc.contactSheets) && doc.contactSheets.some((s) => inspectedSet.has(path.resolve(s))))
-            ),
-        );
-        if (coveredBySheet) {
+        if (!hasRealScreenshot) continue;
+        const captureBase = path.basename(rec.capturePath);
+        const directFullRes = inspectedBasenames.has(captureBase);
+        let matchedSheet = directFullRes ? rec.capturePath : null;
+        if (!matchedSheet && typeof rec.assignedContactSheet === "string" && inspectedBasenames.has(path.basename(rec.assignedContactSheet))) {
+            matchedSheet = rec.assignedContactSheet;
+        }
+        if (!matchedSheet && sheetMembers) {
+            for (const [sheetRef, members] of Object.entries(sheetMembers)) {
+                if (!inspectedBasenames.has(path.basename(sheetRef))) continue;
+                if (Array.isArray(members) && members.some((m) => typeof m === "string" && path.basename(m) === captureBase)) {
+                    matchedSheet = sheetRef;
+                    break;
+                }
+            }
+        }
+        if (matchedSheet) {
             rec.visuallyInspectedPassed = true;
             rec.visualVerdict = "passed";
+            rec.fullResolutionReviewed = directFullRes;
             rec.inspectorId = inspectorId;
             rec.inspectedAtUtc = inspectedAtUtc;
+            rec.contactSheetPath = matchedSheet;
             markedCount += 1;
         }
     }
@@ -57,7 +72,7 @@ function main() {
         {
             inspectorId,
             inspectedAtUtc,
-            inspectedArtifacts: [...inspectedSet],
+            inspectedArtifacts: portableInspected,
             markedRecordsCount: markedCount,
             notes: notes || "Reviewed rendered contact sheets and priority full-resolution dossier screenshots across Chromium & WebKit desktop and touch-mobile.",
         },
@@ -65,7 +80,7 @@ function main() {
     fs.writeFileSync(RECEIPTS_PATH, JSON.stringify(doc, null, 2) + "\n", "utf8");
     console.log(JSON.stringify({
         receiptsPath: RECEIPTS_PATH,
-        inspectedArtifacts: [...inspectedSet].length,
+        inspectedArtifacts: portableInspected.length,
         visuallyInspectedCount: doc.visuallyInspectedCount,
         totalRecords: (doc.records || []).length,
     }, null, 2));

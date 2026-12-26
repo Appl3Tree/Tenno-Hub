@@ -233,7 +233,6 @@ const NON_PLAYABLE_RECORDS: ReadonlyArray<NonPlayableCatalogRecordInfo> = [
         "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageHeadBlueprint",
         "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageHipBlueprint",
         "/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageLegsBlueprint",
-        "/Lotus/Types/Recipes/Components/EliteAlertShipDecoBlueprint",
         "/Lotus/Types/Recipes/Components/ControlModuleResourceBlueprint",
         "/Lotus/Types/Recipes/Components/GalliumResourceBlueprint",
         "/Lotus/Types/Recipes/Components/MorphicsResourceBlueprint",

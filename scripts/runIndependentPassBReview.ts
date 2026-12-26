@@ -1893,6 +1893,7 @@ const RETIRED_WIKI_PAGE_BY_PATH_PATTERN: ReadonlyArray<{
     { test: (_id, gp) => /\/Kubrow\/ChargerFinisherMod$/.test(gp), wikiTitle: "Helminth Ferocity", preferSection: /Lead|Notes/i },
     { test: (_id, gp) => /\/Rifle\/Beginner\/WeaponAmmoMaxModBeginner$/.test(gp), wikiTitle: "Flawed Mods", preferSection: /Notes|Patch/i },
     { test: (id, _gp, name) => id === "relic:meso/v20" || /\bMeso V20\b/i.test(name), wikiTitle: "Meso V20", preferSection: /Patch_History|Lead/i },
+    { test: (_id, gp) => /\/Weapons\/GrineerHandcannonBlueprint$/.test(gp), wikiTitle: "The Gradivus Dilemma", preferSection: /Lead|Rewards/i },
 ];
 
 const HARVESTED_RET_MARKER_RE = /(\b(retired|removed|discontinued|no longer obtainable|no longer available|permanently removed|ended|replaced|succeededbysince)\b|\{\{\s*(?:Archived|NotAvailable)\b)/i;
@@ -2095,75 +2096,46 @@ function loadBrowserAndVisualReceipts(
     repoRoot: string,
     expectedRevision: string,
     expectedDataFingerprintSha256: string,
+    expectedDispositionsSha256: string,
 ): Map<string, LoadedBrowserReceiptEntry> {
     const out = new Map<string, LoadedBrowserReceiptEntry>();
-    const p = path.join(repoRoot, "docs/product/evidence/acquisition-reaudit-browser-receipts.v2.json");
+    const receiptPath = "docs/product/evidence/acquisition-reaudit-browser-receipts.v2.json";
+    const p = path.join(repoRoot, receiptPath);
     if (!fs.existsSync(p)) return out;
-    try {
-        const raw = readJson<unknown>(p);
-        if (!raw || typeof raw !== "object") return out;
-        const rawObj = raw as Record<string, unknown>;
-        const records = Array.isArray(rawObj.records)
-            ? rawObj.records
-            : Array.isArray(rawObj.entries)
-              ? rawObj.entries
-              : [];
-        for (const item of records) {
-            if (!item || typeof item !== "object") continue;
-            const rec = item as Record<string, unknown>;
-            if (typeof rec.canonicalId !== "string") continue;
-            const rev = typeof rec.revision === "string" ? rec.revision : expectedRevision;
-            const fp =
-                typeof rec.dataFingerprintSha256 === "string"
-                    ? rec.dataFingerprintSha256
-                    : expectedDataFingerprintSha256;
-            const browserRef: BrowserEvidenceRef | null =
-                rec.renderedPassed === true || rec.passed === true
-                    ? {
-                          revision: rev,
-                          dataFingerprintSha256: ensureSha256Hex(fp, expectedDataFingerprintSha256),
-                          capturePath:
-                              typeof rec.capturePath === "string"
-                                  ? rec.capturePath
-                                  : "docs/product/evidence/acquisition-reaudit-browser-receipts.v2.json",
-                          engines:
-                              Array.isArray(rec.engines) && rec.engines.length > 0
-                                  ? rec.engines.filter((x): x is string => typeof x === "string")
-                                  : ["chromium"],
-                          viewports:
-                              Array.isArray(rec.viewports) && rec.viewports.length > 0
-                                  ? rec.viewports.filter((x): x is string => typeof x === "string")
-                                  : ["1440x900"],
-                          passed: true,
-                      }
-                    : null;
-            const visualRef: VisualInspectionRef | null =
-                rec.visuallyInspectedPassed === true || rec.visualVerdict === "passed"
-                    ? {
-                          inspectorId:
-                              typeof rec.inspectorId === "string"
-                                  ? rec.inspectorId
-                                  : "VisualReauditInspector/v2",
-                          inspectedAtUtc: ensureValidIsoUtc(
-                              typeof rec.inspectedAtUtc === "string" ? rec.inspectedAtUtc : null,
-                              new Date().toISOString(),
-                          ),
-                          contactSheetPath:
-                              typeof rec.contactSheetPath === "string"
-                                  ? rec.contactSheetPath
-                                  : "docs/product/evidence/acquisition-reaudit-visual-contact-sheet.png",
-                          fullResolutionReviewed: rec.fullResolutionReviewed === true,
-                          verdict: "passed",
-                      }
-                    : null;
-            out.set(rec.canonicalId, {
-                canonicalId: rec.canonicalId,
-                browserEvidenceRef: browserRef,
-                visualInspectionRef: visualRef,
-            });
+    const raw = readJson<{ records?: unknown }>(p);
+    if (!Array.isArray(raw.records)) throw new Error(`No browser records array in ${receiptPath}.`);
+    const isSha256 = (value: unknown): value is string => typeof value === "string" && /^[0-9a-f]{64}$/i.test(value);
+    const isBrowserMatrixAxis = (value: unknown): value is string[] => Array.isArray(value) && value.length > 0
+        && value.every((entry) => typeof entry === "string" && entry.length > 0);
+    for (const item of raw.records) {
+        if (!item || typeof item !== "object") throw new Error(`Invalid record in ${receiptPath}.`);
+        const rec = item as Record<string, unknown>;
+        if (rec.renderedPassed !== true && rec.passed !== true) continue;
+        const { canonicalId, revision, dataFingerprintSha256, dispositionsSha256, engines, viewports } = rec;
+        if (typeof canonicalId !== "string" || typeof revision !== "string" || !revision
+            || !isSha256(dataFingerprintSha256) || !isSha256(dispositionsSha256) || !isBrowserMatrixAxis(engines) || !isBrowserMatrixAxis(viewports)) {
+            throw new Error(`Browser receipt lacks explicit revision, fingerprints or browser matrix: ${String(canonicalId)}.`);
         }
-    } catch {
-        // Never fabricate browser/visual receipts
+        if (out.has(canonicalId)) throw new Error(`Duplicate browser receipt: ${canonicalId}.`);
+        const sameRoutes = dataFingerprintSha256 === expectedDataFingerprintSha256;
+        if (sameRoutes && dispositionsSha256 !== expectedDispositionsSha256) {
+            throw new Error(`Browser receipt used stale acquisition dispositions for ${canonicalId}.`);
+        }
+        const browserRef: BrowserEvidenceRef = {
+            revision, dataFingerprintSha256, engines, viewports, passed: true,
+            capturePath: typeof rec.capturePath === "string" ? rec.capturePath : receiptPath,
+        };
+        const sameBuildInputs = sameRoutes && revision === expectedRevision && dispositionsSha256 === expectedDispositionsSha256;
+        const visualRef: VisualInspectionRef | null = sameBuildInputs
+            && (rec.visuallyInspectedPassed === true || rec.visualVerdict === "passed")
+            && typeof rec.inspectorId === "string" && rec.inspectorId.length > 0
+            && typeof rec.inspectedAtUtc === "string" && Number.isFinite(Date.parse(rec.inspectedAtUtc))
+            && typeof rec.contactSheetPath === "string" && rec.contactSheetPath.length > 0
+            ? {
+                inspectorId: rec.inspectorId, inspectedAtUtc: rec.inspectedAtUtc, contactSheetPath: rec.contactSheetPath,
+                fullResolutionReviewed: rec.fullResolutionReviewed === true, verdict: "passed",
+            } : null;
+        out.set(canonicalId, { canonicalId, browserEvidenceRef: browserRef, visualInspectionRef: visualRef });
     }
     return out;
 }
@@ -2299,6 +2271,7 @@ export function runIndependentPassBReview(
         repoRoot,
         publicExportCommitSha,
         routesSha256,
+        dispSha256,
     );
 
     const targetFindings = options.entryIdFilter

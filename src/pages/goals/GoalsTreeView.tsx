@@ -1,21 +1,15 @@
 // GoalsTreeView — zoomable/pannable tree canvas, tree node renderer, and styles.
 // Extracted from Goals.tsx (Phase 5 decomposition).
 
-import { useEffect, useRef, useState, memo, useCallback, useMemo } from "react";
+import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import type { ReactNode } from "react";
-import type { RequirementPlanNode } from "../../domain/logic/sharedRequirementEngine";
-import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { resolveItemRequirementGraph } from "../../catalog/items/itemRequirements";
-import {
-    type ZoomState,
-    safeInt, fmtI, clamp,
-    isExplicitBlueprintItem,
-} from "./goalsUtils";
+import type { RequirementBlueprint, RequirementPlanNode } from "../../domain/logic/sharedRequirementEngine";
+import { getWfcdRequirementRecipes } from "../../domain/logic/sharedRequirementCatalog";
+import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
+import { type ZoomState, safeInt, fmtI, clamp } from "./goalsUtils";
 import { useTrackerStore } from "../../store/store";
 import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
 import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
-import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
-import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { ItemAcquisitionMethods } from "../../components/acquisition/ItemAcquisitionMethods";
 
@@ -575,206 +569,39 @@ export function TreeStyles() {
     );
 }
 
-type TreeNodeProps = {
-    nodeCatalogId: CatalogId;
-    nodeNeed: number; // total need for this node (already multiplied)
-    inventoryCounts: Record<string, number>;
-    edgeId: string; // stable edge identity for React keying
-    expandedEdges: Record<string, boolean>;
-    onToggleEdge: (edgeId: string) => void;
-    maxDepth: number;
-    depth: number;
-};
+type BlueprintConsumption = RequirementBlueprint["consumption"];
 
-export const TreeNode = memo(function TreeNode(props: TreeNodeProps) {
-    const { nodeCatalogId, nodeNeed, inventoryCounts, edgeId, expandedEdges, onToggleEdge, maxDepth, depth } = props;
+function getPlannedRecipe(node: RequirementPlanNode) {
+    return node.recipeId
+        ? getWfcdRequirementRecipes()[node.itemId]?.find((recipe) => recipe.id === node.recipeId)
+        : undefined;
+}
 
-    const rec = FULL_CATALOG.recordsById[nodeCatalogId];
-    const name = rec?.displayName ?? String(nodeCatalogId);
-
-    const have = safeInt(inventoryCounts?.[String(nodeCatalogId)] ?? 0, 0);
-    const remaining = Math.max(0, Math.floor(nodeNeed) - have);
-
-    const resolution = useMemo(() => resolveItemRequirementGraph(nodeCatalogId), [nodeCatalogId]);
-    const directChildren = resolution.edges;
-
-    const canExpand = depth < maxDepth && directChildren.length > 0;
-    const isExpanded = Boolean(expandedEdges[edgeId]);
-    const hasOpenChildren = canExpand && isExpanded;
-    const isComplete = remaining <= 0;
-
-    return (
-        <li className={["wf-tree-li", hasOpenChildren ? "wf-tree-li-has-children" : ""].join(" ")}>
-            <div className="wf-tree-node">
-                {canExpand ? (
-                    <button
-                        className="wf-tree-node-btn"
-                        onClick={() => onToggleEdge(edgeId)}
-                        aria-label={`${isExpanded ? "Collapse" : "Expand"} ${name} requirements`}
-                        data-wf-no-pan="true"
-                    >
-                        {isExpanded ? "▾" : "▸"}
-                    </button>
-                ) : (
-                    <div className="h-7 w-7" />
-                )}
-
-                <div className="wf-tree-node-main">
-                    <div className="wf-tree-node-title flex items-center gap-2">
-                        <CatalogThumb catalogId={String(nodeCatalogId)} name={name} size={depth === 0 ? "sm" : "xs"} />
-                        <span className="min-w-0 break-words">{name}</span>
-                    </div>
-                    <div className="wf-tree-node-subtitle">
-                        {canExpand ? "Expandable crafting branch" : "Leaf requirement"}
-                    </div>
-                    <div className="wf-tree-node-metrics">
-                        <div className="wf-tree-node-stat wf-tree-node-stat-need">
-                            <span className="wf-tree-node-stat-label">Need</span>
-                            <span className="wf-tree-node-stat-value">{fmtI(nodeNeed)}</span>
-                        </div>
-                        <div className="wf-tree-node-stat wf-tree-node-stat-have">
-                            <span className="wf-tree-node-stat-label">Have</span>
-                            <span className="wf-tree-node-stat-value">{fmtI(have)}</span>
-                        </div>
-                        <div className={`wf-tree-node-stat wf-tree-node-stat-rem ${isComplete ? "is-clear" : ""}`}>
-                            <span className="wf-tree-node-stat-label">Left</span>
-                            <span className="wf-tree-node-stat-value">{fmtI(remaining)}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {hasOpenChildren && (
-                <ChildrenList
-                    parentCatalogId={nodeCatalogId}
-                    parentNeed={nodeNeed}
-                    inventoryCounts={inventoryCounts}
-                    depth={depth}
-                    expandedEdges={expandedEdges}
-                    onToggleEdge={onToggleEdge}
-                    maxDepth={maxDepth}
-                />
-            )}
-        </li>
-    );
-});
-
-type ChildrenListProps = {
-    parentCatalogId: CatalogId;
-    parentNeed: number;
-    inventoryCounts: Record<string, number>;
-    depth: number;
-    expandedEdges: Record<string, boolean>;
-    onToggleEdge: (edgeId: string) => void;
-    maxDepth: number;
-};
-
-export const ChildrenList = memo(function ChildrenList(props: ChildrenListProps) {
-    const { parentCatalogId, parentNeed, inventoryCounts, depth, expandedEdges, onToggleEdge, maxDepth } = props;
-
-    const children = useMemo(() => {
-        const direct = resolveItemRequirementGraph(parentCatalogId).edges;
-
-        // Multiply per-parent need, and aggregate identical child ids *for this parent*
-        const agg = new Map<string, { need: number }>();
-        for (const c of direct) {
-            const childId = String(c.catalogId);
-            const childNeed =
-                Math.max(1, Math.floor(Number(c.count) || 1)) * Math.max(1, Math.floor(Number(parentNeed) || 1));
-            const existing = agg.get(childId) ?? { need: 0 };
-            existing.need += childNeed;
-            agg.set(childId, existing);
-        }
-
-        const out = Array.from(agg.entries()).map(([cid, need]) => ({
-            catalogId: cid as CatalogId,
-            need: need.need,
-        }));
-
-        // Stable ordering: highest need first, then name
-        out.sort((a, b) => {
-            if (a.need !== b.need) return b.need - a.need;
-            const an = FULL_CATALOG.recordsById[a.catalogId]?.displayName ?? "Unknown item";
-            const bn = FULL_CATALOG.recordsById[b.catalogId]?.displayName ?? "Unknown item";
-            return an.localeCompare(bn);
-        });
-
-        return out;
-    }, [parentCatalogId, parentNeed]);
-
-    // Blueprint-skip: if the only child is a blueprint, show that blueprint's ingredients directly
-    // NOTE: must be declared before any early return to satisfy Rules of Hooks
-    const maybeFlattened = useMemo(() => {
-        if (children.length !== 1) return children;
-
-        const only = children[0];
-        const rec = FULL_CATALOG.recordsById[only.catalogId];
-        const nm = rec?.displayName ?? "Unknown item";
-
-        if (!isExplicitBlueprintItem(only.catalogId, nm)) return children;
-
-        // Expand the blueprint and multiply by the blueprint quantity (need)
-        const bpChildren = resolveItemRequirementGraph(only.catalogId).edges;
-        if (!bpChildren || bpChildren.length === 0) return children;
-
-        const agg = new Map<string, { need: number }>();
-        for (const bc of bpChildren) {
-            const cid = String(bc.catalogId);
-            const need = Math.max(1, Math.floor(Number(bc.count) || 1)) * Math.max(1, Math.floor(Number(only.need) || 1));
-            const existing = agg.get(cid) ?? { need: 0 };
-            existing.need += need;
-            agg.set(cid, existing);
-        }
-
-        const flattened = Array.from(agg.entries()).map(([cid, value]) => ({
-            catalogId: cid as CatalogId,
-            need: value.need,
-        }));
-
-        flattened.sort((a, b) => {
-            if (a.need !== b.need) return b.need - a.need;
-            const an = FULL_CATALOG.recordsById[a.catalogId]?.displayName ?? "Unknown item";
-            const bn = FULL_CATALOG.recordsById[b.catalogId]?.displayName ?? "Unknown item";
-            return an.localeCompare(bn);
-        });
-
-        return flattened;
-    }, [children]);
-
-    if (children.length === 0) {
-        return null;
+function getTreeStatusLabel(node: RequirementPlanNode): string {
+    switch (node.status) {
+        case "complete": return "Owned";
+        case "craftable-now": return node.action === "craft" ? "Ready to craft" : "Covered by plan";
+        case "pending": return node.action === "none" ? "Pending craft" : "Waiting on inputs";
+        case "missing-inputs": return node.action === "acquire" && node.children.length === 0 ? "To acquire" : "Inputs not ready";
+        case "acquisition-unknown": return "Requirements unconfirmed";
+        case "progression-locked": return "Progression locked";
+        case "unavailable": return "Unavailable";
+        case "internal": return "Internal record";
+        case "cycle": return "Recipe cycle";
+        case "work-limit": return "Plan limit reached";
     }
+}
 
-    return (
-        <ul className="wf-tree-ul wf-tree-ul-children">
-            {maybeFlattened.map((c) => {
-                const childEdgeId = `${String(parentCatalogId)}=>${String(c.catalogId)}`;
-                return (
-                    <TreeNode
-                        key={childEdgeId}
-                        nodeCatalogId={c.catalogId}
-                        nodeNeed={c.need}
-                        inventoryCounts={inventoryCounts}
-                        depth={depth + 1}
-                        edgeId={childEdgeId}
-                        expandedEdges={expandedEdges}
-                        onToggleEdge={onToggleEdge}
-                        maxDepth={maxDepth}
-                    />
-                );
-            })}
-        </ul>
-    );
-});
+const BLUEPRINT_LABELS: Record<BlueprintConsumption, string> = {
+    consumed: "Blueprint · Consumed",
+    reusable: "Blueprint · Reusable",
+    unknown: "Blueprint · Consumption unknown",
+};
 
 function InspectorTreeNode({ node, depth = 0 }: { node: RequirementPlanNode; depth?: number }) {
     const [expanded, setExpanded] = useState(depth < 1);
     const hasChildren = node.children.length > 0;
-    const statusLabel = node.status === "complete" || node.status === "craftable-now"
-        ? "Ready"
-        : node.status === "missing-inputs" || node.status === "pending"
-            ? "Needs materials"
-            : "Blocked";
+    const statusLabel = getTreeStatusLabel(node);
     return (
         <li className="list-none">
             <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
@@ -785,7 +612,12 @@ function InspectorTreeNode({ node, depth = 0 }: { node: RequirementPlanNode; dep
                     <CatalogThumb catalogId={node.itemId} name={node.name} size={depth === 0 ? "sm" : "xs"} className="mt-0.5" />
                     <div className="min-w-0 flex-1">
                         <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{node.name}</div>
-                        <div className="mt-1 flex flex-wrap gap-1.5 text-[10px]"><span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5 text-[color:var(--wf-text-muted)]">{statusLabel}</span><span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5 font-mono tabular-nums text-[color:var(--wf-text-dim)]">Need {fmtI(node.requested)} · Have {fmtI(node.owned)} · Left {fmtI(node.remaining)}</span></div>
+                        <div className="mt-1 flex flex-wrap gap-1.5 text-[10px]">
+                            <span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5 text-[color:var(--wf-text-muted)]">{statusLabel}</span>
+                            <span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5 font-mono tabular-nums text-[color:var(--wf-text-dim)]">
+                                Need {fmtI(node.requested)} · Have {fmtI(node.owned)}{node.pending > 0 ? ` · Pending ${fmtI(node.pending)}` : ""} · Left {fmtI(node.remaining)}
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -793,8 +625,6 @@ function InspectorTreeNode({ node, depth = 0 }: { node: RequirementPlanNode; dep
         </li>
     );
 }
-
-/** Inline, pannable dependency tree used by the Goals master-detail inspector. */
 
 type ShoppingEntry = {
     itemId: string;
@@ -806,41 +636,45 @@ type ShoppingEntry = {
     sourceHint?: string;
 };
 
-function fallbackSourceHint(itemId: string): string | undefined {
-    const acq = getAcquisitionByCatalogId(itemId as CatalogId);
-    if (!acq?.sources?.length) return undefined;
-    const labels = acq.sources
-        .slice(0, 2)
-        .map((sourceId) => SOURCE_INDEX[sourceId as keyof typeof SOURCE_INDEX]?.label ?? String(sourceId))
-        .filter(Boolean);
-    return labels.length > 0 ? labels.join(" · ") : undefined;
-}
-
 function collectShoppingList(root: RequirementPlanNode): ShoppingEntry[] {
     const byId = new Map<string, ShoppingEntry>();
-    const visit = (node: RequirementPlanNode, isRoot: boolean) => {
-        const record = FULL_CATALOG.recordsById[node.itemId as CatalogId];
-        const isBlueprint = isExplicitBlueprintItem(node.itemId as CatalogId, record?.displayName ?? node.name);
-        if (!isRoot && (node.children.length === 0 || isBlueprint)) {
-            const existing = byId.get(node.itemId);
-            const required = (existing?.required ?? 0) + Math.max(0, Math.floor(node.requested));
-            const owned = (existing?.owned ?? 0) + Math.max(0, Math.floor(node.owned));
-            const pending = (existing?.pending ?? 0) + Math.max(0, Math.floor(node.pending));
-            const nodeSourceHint = node.sources.map((source) => source.label).filter(Boolean).slice(0, 2).join(" · ");
-            const sourceHint = existing?.sourceHint ?? (nodeSourceHint || fallbackSourceHint(node.itemId));
-            byId.set(node.itemId, {
-                itemId: node.itemId,
-                name: node.name,
-                required,
-                owned,
-                pending,
-                missing: Math.max(0, required - owned - pending),
-                sourceHint: sourceHint || undefined,
-            });
-        }
-        node.children.forEach((child) => visit(child, false));
+    const reusableById = new Map<string, ShoppingEntry>();
+    const visit = (parent: RequirementPlanNode) => {
+        const recipe = getPlannedRecipe(parent);
+        parent.children.forEach((node, index) => {
+            // Recipe children begin with the selected recipe's exact blueprint nodes.
+            const blueprint = recipe?.blueprints[index];
+            const consumption = blueprint?.itemId === node.itemId ? blueprint.consumption : undefined;
+            if (consumption || (node.children.length === 0 && node.action !== "craft")) {
+                const reusable = consumption === "reusable";
+                const entries = reusable ? reusableById : byId;
+                let entry = entries.get(node.itemId);
+                if (!entry) {
+                    entry = { itemId: node.itemId, name: node.name, required: 0, owned: 0, pending: 0, missing: 0 };
+                    entries.set(node.itemId, entry);
+                }
+                entry.required = reusable ? Math.max(entry.required, node.requested) : entry.required + node.requested;
+                entry.owned = reusable ? Math.max(entry.owned, node.owned) : entry.owned + node.owned;
+                entry.pending = reusable ? Math.max(entry.pending, node.pending) : entry.pending + node.pending;
+                entry.missing = reusable ? Math.max(entry.missing, node.remainingToPlan) : entry.missing + node.remainingToPlan;
+                entry.sourceHint ??= node.sources[0]?.label;
+            }
+            if (node.children.length > 0) visit(node);
+        });
     };
-    visit(root, true);
+    visit(root);
+    for (const entry of reusableById.values()) {
+        const consumed = byId.get(entry.itemId);
+        if (!consumed) {
+            byId.set(entry.itemId, entry);
+        } else {
+            consumed.required += entry.required;
+            consumed.owned += entry.owned;
+            consumed.pending += entry.pending;
+            consumed.missing += entry.missing;
+            consumed.sourceHint ??= entry.sourceHint;
+        }
+    }
     return Array.from(byId.values()).sort((a, b) => b.missing - a.missing || a.name.localeCompare(b.name));
 }
 
@@ -861,27 +695,29 @@ function openCatalogDetail(itemId: string): void {
 
 function CraftingTreeRow(props: {
     node: RequirementPlanNode;
+    blueprintConsumption?: BlueprintConsumption;
     path: string;
     depth: number;
     expandedPaths: Set<string>;
     onToggle: (path: string) => void;
 }) {
-    const { node, path, depth, expandedPaths, onToggle } = props;
+    const { node, blueprintConsumption, path, depth, expandedPaths, onToggle } = props;
     const expanded = expandedPaths.has(path);
-    const completion = node.requested > 0
-        ? Math.min(100, Math.round(((node.owned + node.pending + node.planned) / node.requested) * 100))
-        : 100;
-    const complete = node.remaining <= 0;
+    const completion = node.requested > 0 ? Math.round((node.owned / node.requested) * 100) : 100;
+    const complete = node.status === "complete";
+    const ready = complete || node.status === "craftable-now";
+    const waiting = node.status === "pending";
+    const blocked = !ready && !waiting && node.status !== "missing-inputs";
     const canOpenDetail = Boolean(getSearchDetailRefForCatalogId(node.itemId as CatalogId));
-    const statusLabel = complete
-        ? "Ready"
-        : node.status === "progression-locked" || node.status === "unavailable" || node.status === "cycle" || node.status === "work-limit"
-            ? "Blocked"
-            : "Needs materials";
+    const recipe = getPlannedRecipe(node);
+    const context = blueprintConsumption ? BLUEPRINT_LABELS[blueprintConsumption]
+        : recipe?.outputQuantity != null ? `Recipe · ${fmtI(recipe.outputQuantity)} per craft`
+            : node.action === "acquire" ? "Acquisition" : undefined;
 
     return (
         <>
-            <div
+            <article
+                aria-label={node.name}
                 className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-3 sm:px-4"
                 style={{ marginLeft: `${Math.min(depth, 5) * 1.1}rem` }}
             >
@@ -916,21 +752,21 @@ function CraftingTreeRow(props: {
                             <span
                                 className={[
                                     "shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold",
-                                    complete
-                                        ? "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                        : statusLabel === "Blocked"
-                                            ? "border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]"
-                                            : "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]",
+                                    ready ? "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                        : waiting ? "border-[color:var(--wf-info)]/50 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]"
+                                            : blocked ? "border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]"
+                                                : "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]",
                                 ].join(" ")}
                             >
-                                {statusLabel}
+                                {getTreeStatusLabel(node)}
                             </span>
                         </div>
+                        {context ? <div className="mt-1 text-[11px] text-[color:var(--wf-text-muted)]">{context}</div> : null}
                         <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
                             <span>Need {fmtI(node.requested)}</span>
                             <span>Have {fmtI(node.owned)}</span>
                             {node.pending > 0 ? <span>Pending {fmtI(node.pending)}</span> : null}
-                            <span className={complete ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-warning)]"}>
+                            <span title="Not yet owned, including pending output" className={complete ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-warning)]"}>
                                 Left {fmtI(node.remaining)}
                             </span>
                         </div>
@@ -940,33 +776,43 @@ function CraftingTreeRow(props: {
                                 style={{ width: `${completion}%` }}
                             />
                         </div>
+                        {node.uncertainties.map((note) => (
+                            <div key={note} className="mt-1 text-[11px] text-[color:var(--wf-text-muted)]">{note}</div>
+                        ))}
                     </div>
                 </div>
-            </div>
+            </article>
             {expanded && node.children.length > 0 ? (
                 <div className="mt-2 space-y-2">
-                    {node.children.map((child, index) => (
-                        <CraftingTreeRow
+                    {node.children.map((child, index) => {
+                        const blueprint = recipe?.blueprints[index];
+                        return <CraftingTreeRow
                             key={`${child.itemId}:${index}`}
                             node={child}
+                            blueprintConsumption={blueprint?.itemId === child.itemId ? blueprint.consumption : undefined}
                             path={`${path}.${index}`}
                             depth={depth + 1}
                             expandedPaths={expandedPaths}
                             onToggle={onToggle}
-                        />
-                    ))}
+                        />;
+                    })}
                 </div>
             ) : null}
         </>
     );
 }
 
-export function CraftingTreeModal({ title, subtitle, root, onClose }: { title: string; subtitle?: string; root: RequirementPlanNode; onClose: () => void }) {
+export function CraftingTreeModal({ title, inactivePreview, root, onClose }: {
+    title: string;
+    inactivePreview: boolean;
+    root: RequirementPlanNode;
+    onClose: () => void;
+}) {
     const setCount = useTrackerStore((state) => state.setCount);
     const inventoryCounts = useTrackerStore((state) => state.state.inventory.counts);
     const [expandedPaths, setExpandedPaths] = useState<Set<string>>(() => new Set(["0"]));
     const shopping = useMemo(() => collectShoppingList(root), [root]);
-    const missingEntries = useMemo(() => shopping.filter((entry) => entry.missing > 0), [shopping]);
+    const missingCount = useMemo(() => shopping.reduce((count, entry) => count + Number(entry.missing > 0), 0), [shopping]);
     const allPaths = useMemo(() => collectTreePaths(root), [root]);
     const canOpenRootDetail = Boolean(getSearchDetailRefForCatalogId(root.itemId as CatalogId));
 
@@ -1012,11 +858,13 @@ export function CraftingTreeModal({ title, subtitle, root, onClose }: { title: s
                 onClick={(event) => event.stopPropagation()}
             >
                 <header className="flex flex-wrap items-start justify-between gap-3 border-b border-[color:var(--wf-border-subtle)] px-4 py-3 sm:px-5">
-                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <div className="flex min-w-[200px] flex-1 items-center gap-3">
                         <CatalogThumb catalogId={root.itemId} name={title} size="md" />
                         <div className="min-w-0 flex-1">
                             <h2 className="truncate text-base font-semibold text-[color:var(--wf-text-strong)]">{title} · Crafting Tree</h2>
-                            <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{subtitle ?? "Plan every component and resource in this build."}</p>
+                            <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                                {inactivePreview ? "Inactive goal preview · standalone stock" : "Stock allocated across active goals"}
+                            </p>
                         </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -1048,9 +896,9 @@ export function CraftingTreeModal({ title, subtitle, root, onClose }: { title: s
                             <div>
                                 <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Still Needed</div>
                                 <div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">
-                                    {missingEntries.length === 0
-                                        ? "Ready to Craft!"
-                                        : `${missingEntries.length} resource${missingEntries.length === 1 ? "" : "s"} still needed`}
+                                    {missingCount > 0
+                                        ? `${fmtI(missingCount)} item${missingCount === 1 ? "" : "s"} still needed`
+                                        : getTreeStatusLabel(root)}
                                 </div>
                             </div>
                             <div className="flex flex-wrap gap-2">
@@ -1071,17 +919,13 @@ export function CraftingTreeModal({ title, subtitle, root, onClose }: { title: s
                             </div>
                         </div>
 
-                        {missingEntries.length === 0 ? (
-                            <div className="mt-3 rounded-xl border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-3 py-3 text-sm font-medium text-[color:var(--wf-success)]">
-                                Ready to Craft! All required components and resources are covered.
-                            </div>
-                        ) : (
-                            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                        {shopping.length > 0 ? (
+                            <div className="mt-3 grid min-w-0 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                                 {shopping.map((entry) => {
                                     const actualOwned = safeInt(inventoryCounts?.[entry.itemId] ?? 0, 0);
                                     const canOpenDetail = Boolean(getSearchDetailRefForCatalogId(entry.itemId as CatalogId));
                                     return (
-                                        <div key={entry.itemId} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
+                                        <article key={entry.itemId} aria-label={`${entry.name} inventory`} className="min-w-0 max-w-full overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                                             <div className="flex items-start justify-between gap-2">
                                                 <div className="flex min-w-0 items-center gap-2">
                                                     <CatalogThumb catalogId={entry.itemId} name={entry.name} size="sm" />
@@ -1098,12 +942,12 @@ export function CraftingTreeModal({ title, subtitle, root, onClose }: { title: s
                                                     )}
                                                 </div>
                                                 <span className={entry.missing > 0 ? "shrink-0 text-xs font-semibold text-[color:var(--wf-warning)]" : "shrink-0 text-xs font-semibold text-[color:var(--wf-success)]"}>
-                                                    {entry.missing > 0 ? `${entry.missing.toLocaleString()} needed` : "Ready to Craft!"}
+                                                    {entry.missing > 0 ? `${fmtI(entry.missing)} needed` : "Covered"}
                                                 </span>
                                             </div>
-                                            <div className="mt-1 text-[11px] text-[color:var(--wf-text-muted)]">
-                                                Owned {entry.owned.toLocaleString()} / {entry.required.toLocaleString()}
-                                                {entry.pending > 0 ? ` · Pending ${entry.pending.toLocaleString()}` : ""}
+                                            <div className="mt-1 text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                                Owned {fmtI(entry.owned)} / {fmtI(entry.required)}
+                                                {entry.pending > 0 ? ` · Pending ${fmtI(entry.pending)}` : ""}
                                             </div>
                                             {entry.sourceHint ? (
                                                 <div className="mt-1 truncate text-[10px] text-[color:var(--wf-text-dim)]">Source: {entry.sourceHint}</div>
@@ -1127,11 +971,11 @@ export function CraftingTreeModal({ title, subtitle, root, onClose }: { title: s
                                                     +
                                                 </button>
                                             </div>
-                                        </div>
+                                        </article>
                                     );
                                 })}
                             </div>
-                        )}
+                        ) : null}
                     </section>
 
                     <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 sm:p-4">

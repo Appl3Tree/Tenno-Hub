@@ -7,13 +7,13 @@
     "wikiCircuitRevision": 2832575,
     "wikiNormalCircuitRevision": 2832575
   },
-  "totalOccurrences": 81433,
-  "distinctResolvedExactItems": 12219,
+  "totalOccurrences": 81199,
+  "distinctResolvedExactItems": 12162,
   "countsByDataset": {
     "official_drop_tables": 44250,
     "public_export_regions": 123,
     "public_export_syndicates": 1933,
-    "public_export_recipes": 2183,
+    "public_export_recipes": 1949,
     "public_export_relics": 20168,
     "public_export_market": 4057,
     "wiki_circuit_rewards": 255,
@@ -37,7 +37,7 @@
     "DeimosBounties": 893,
     "EnemySpecialDrops": 4,
     "EntratiLabBounties": 41,
-    "FoundryRecipes": 1867,
+    "FoundryRecipes": 1633,
     "HexBounties": 59,
     "IronWakeFlawedMods": 103,
     "JunctionRewards": 42,
@@ -68,10 +68,10 @@
     "ZarimanBounties": 43
   },
   "countsByResolutionStatus": {
-    "resolved_exact": 77324,
+    "resolved_exact": 77173,
     "resolved_multi_variant_explicit": 41,
     "ambiguous_candidates": 46,
-    "unmatched_label": 4022
+    "unmatched_label": 3939
   },
   "countsByDatasetAndResolutionStatus": {
     "official_drop_tables": {
@@ -93,10 +93,10 @@
       "unmatched_label": 36
     },
     "public_export_recipes": {
-      "resolved_exact": 2101,
+      "resolved_exact": 1949,
       "resolved_multi_variant_explicit": 0,
       "ambiguous_candidates": 0,
-      "unmatched_label": 82
+      "unmatched_label": 0
     },
     "public_export_relics": {
       "resolved_exact": 20168,
@@ -117,10 +117,10 @@
       "unmatched_label": 0
     },
     "syndicate_vendor_catalog": {
-      "resolved_exact": 5617,
+      "resolved_exact": 5618,
       "resolved_multi_variant_explicit": 30,
       "ambiguous_candidates": 33,
-      "unmatched_label": 131
+      "unmatched_label": 130
     },
     "wiki_primary_mechanics": {
       "resolved_exact": 2643,
@@ -137,16 +137,16 @@
     "mission_only_pickup_or_lore": 20,
     "internal_engine_or_delivery_item": 37,
     "retired_or_historical_entry": 0,
-    "missing_catalog_entry": 402
+    "missing_catalog_entry": 319
   },
   "slotMultiplicity": {
-    "totalPools": 12952,
-    "singleSlotOccurrences": 79378,
+    "totalPools": 12718,
+    "singleSlotOccurrences": 79144,
     "multiSlotOccurrences": 2055,
     "multiSlotGroups": 903,
     "maxSlotCountInSinglePool": 7,
     "countsBySlotMultiplicity": {
-      "1": 79378,
+      "1": 79144,
       "2": 1498,
       "3": 321,
       "4": 76,

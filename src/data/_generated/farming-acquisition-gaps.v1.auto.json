@@ -3,13 +3,13 @@
   "methodology": "Displayable catalog IDs; direct means a normalized noncrafting route, including paid and unknown availability routes. Exalted weapons are inherent to their Warframe. Craftable only is indirect. Legacy hints are unverified and are not equivalent to direct routes. Categories may overlap; source counts are distinct items per kind.",
   "totals": {
     "displayable": 6866,
-    "legacyItemsWithHints": 4970,
-    "direct": 4648,
-    "craftableOnly": 920,
-    "internal": 949,
+    "legacyItemsWithHints": 4966,
+    "direct": 4642,
+    "craftableOnly": 936,
+    "internal": 948,
     "inherent": 41,
     "explicitlyUnavailable": 115,
-    "unresolved": 193
+    "unresolved": 184
   },
   "byCategory": {
     "Arch-Gun": {
@@ -59,9 +59,9 @@
     },
     "blueprint": {
       "total": 749,
-      "direct": 601,
+      "direct": 596,
       "craftableOnly": 0,
-      "unresolved": 12,
+      "unresolved": 17,
       "internal": 127,
       "inherent": 0,
       "unavailable": 9
@@ -69,17 +69,17 @@
     "component": {
       "total": 1376,
       "direct": 868,
-      "craftableOnly": 460,
-      "unresolved": 23,
+      "craftableOnly": 475,
+      "unresolved": 8,
       "internal": 0,
       "inherent": 0,
       "unavailable": 25
     },
     "Components": {
       "total": 2120,
-      "direct": 1622,
-      "craftableOnly": 413,
-      "unresolved": 25,
+      "direct": 1618,
+      "craftableOnly": 428,
+      "unresolved": 14,
       "internal": 39,
       "inherent": 0,
       "unavailable": 21
@@ -409,11 +409,11 @@
       "unavailable": 33
     },
     "MiscItems": {
-      "total": 2,
-      "direct": 1,
-      "craftableOnly": 0,
+      "total": 1,
+      "direct": 0,
+      "craftableOnly": 1,
       "unresolved": 0,
-      "internal": 1,
+      "internal": 0,
       "inherent": 0,
       "unavailable": 0
     },
@@ -423,6 +423,15 @@
       "craftableOnly": 0,
       "unresolved": 0,
       "internal": 3,
+      "inherent": 0,
+      "unavailable": 0
+    },
+    "OperatorAmps": {
+      "total": 1,
+      "direct": 1,
+      "craftableOnly": 0,
+      "unresolved": 0,
+      "internal": 0,
       "inherent": 0,
       "unavailable": 0
     },
@@ -563,9 +572,9 @@
     },
     "Recipes": {
       "total": 213,
-      "direct": 115,
+      "direct": 114,
       "craftableOnly": 0,
-      "unresolved": 6,
+      "unresolved": 7,
       "internal": 89,
       "inherent": 0,
       "unavailable": 3
@@ -680,9 +689,9 @@
     },
     "unclassified": {
       "total": 444,
-      "direct": 443,
+      "direct": 442,
       "craftableOnly": 0,
-      "unresolved": 0,
+      "unresolved": 1,
       "internal": 0,
       "inherent": 0,
       "unavailable": 1
@@ -745,23 +754,22 @@
   "bySourceKind": {
     "alert": 2,
     "circuit": 229,
-    "clan": 222,
-    "enemy": 299,
+    "clan": 219,
+    "enemy": 296,
     "event": 66,
     "invasion": 37,
     "market": 678,
     "mission": 621,
     "nightwave": 207,
-    "other": 712,
-    "quest": 97,
+    "other": 713,
+    "quest": 96,
     "relic": 607,
-    "vendor": 1772
+    "vendor": 1773
   },
   "unresolvedByCause": {
-    "legacy-source-without-exact-route": 38,
+    "legacy-source-without-exact-route": 23,
     "no-source-evidence": 146,
-    "recipe-input-without-source": 3,
-    "unclassified-blueprint": 6
+    "unclassified-blueprint": 15
   },
   "gaps": [
     {
@@ -18131,20 +18139,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem",
-      "name": "Grustrag Bolt Release",
-      "categories": [
-        "MiscItems"
-      ],
-      "cause": "internal",
-      "rootCause": "internal",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/Components/ControlModuleResourceBlueprint",
       "name": "Control Module Blueprint",
       "categories": [
@@ -18153,7 +18147,7 @@
       "cause": "unresolved",
       "rootCause": "legacy-source-without-exact-route",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:bounty/cetus/level-10-30-cetus-bounty",
         "data:node/neptune/cephalon-capture",
@@ -18196,7 +18190,7 @@
       "cause": "unresolved",
       "rootCause": "legacy-source-without-exact-route",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:bounty/cetus/level-5-15-cetus-bounty",
         "data:node/ceres/ker-caches",
@@ -18248,7 +18242,7 @@
       "cause": "unresolved",
       "rootCause": "legacy-source-without-exact-route",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:bounty/cetus/level-5-15-cetus-bounty",
         "data:node/mars/gradivus-caches",
@@ -18287,15 +18281,29 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Recipes/Components/VorBoltRemoverFakeItem",
+      "name": "Ascaris Negator",
+      "categories": [
+        "MiscItems"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:blueprint/unclassified"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Recipes/LandingCraftRecipes/BlueSky/BlueSkyAvionicsComponent",
       "name": "Scimitar Avionics",
       "categories": [
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:zanuka-hunter"
@@ -18308,9 +18316,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:enemy/protector-stalker",
@@ -18326,9 +18334,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:vem-tabook"
@@ -18341,9 +18349,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:caches/kuva-fortress/dakata",
@@ -18395,9 +18403,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:caches/ceres/ker",
@@ -18437,9 +18445,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:caches/mars/gradivus",
@@ -18467,9 +18475,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:rare-corpus-storage-container"
@@ -18482,9 +18490,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:forgotten-grineer-storage-container",
@@ -18498,9 +18506,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:rare-orokin-storage-container"
@@ -18513,9 +18521,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:crafting"
@@ -18528,9 +18536,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:crafting"
@@ -18543,9 +18551,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "recipe-input-without-source",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:crafting"
@@ -18558,9 +18566,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:reinforced-carrypod"
@@ -18573,9 +18581,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:reinforced-carrypod"
@@ -18588,9 +18596,9 @@
         "Components",
         "component"
       ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
       "usedInRecipe": true,
       "legacyHints": [
         "data:wfitems:loc:reinforced-carrypod"
@@ -18604,11 +18612,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:missionreward/lua/apollo/rotationc"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -18619,11 +18627,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:missionreward/lua/apollo/rotationc"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -18634,11 +18642,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:missionreward/lua/apollo/rotationc"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -18649,11 +18657,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:missionreward/lua/apollo/rotationc"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -18664,11 +18672,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:missionreward/lua/apollo/rotationc"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -18696,7 +18704,7 @@
       "cause": "unavailable",
       "rootCause": "unavailable",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:node/neptune/arva-vector-extra",
         "data:node/neptune/brom-cluster-extra",
@@ -18790,7 +18798,7 @@
       "cause": "unavailable",
       "rootCause": "unavailable",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:legacy/railjack-resource/general",
         "data:unobtainable/legacy"
@@ -18805,7 +18813,7 @@
       "cause": "unavailable",
       "rootCause": "unavailable",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:node/earth/bendar-cluster-extra",
         "data:node/earth/iota-temple-extra",
@@ -18910,7 +18918,7 @@
       "cause": "unavailable",
       "rootCause": "unavailable",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:legacy/railjack-resource/copernics",
         "data:unobtainable/legacy"
@@ -18925,7 +18933,7 @@
       "cause": "unavailable",
       "rootCause": "unavailable",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:node/neptune/arva-vector-extra",
         "data:node/neptune/brom-cluster-extra",
@@ -19042,7 +19050,7 @@
       "cause": "unavailable",
       "rootCause": "unavailable",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:legacy/railjack-resource/general",
         "data:unobtainable/legacy"
@@ -19057,7 +19065,7 @@
       "cause": "unavailable",
       "rootCause": "unavailable",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:node/earth/bendar-cluster-extra",
         "data:node/earth/iota-temple-extra",
@@ -19141,7 +19149,7 @@
       "cause": "unavailable",
       "rootCause": "unavailable",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:node/neptune/arva-vector-extra",
         "data:node/neptune/brom-cluster-extra",
@@ -19236,7 +19244,7 @@
       "cause": "unavailable",
       "rootCause": "unavailable",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:legacy/railjack-resource/general",
         "data:unobtainable/legacy"
@@ -19251,7 +19259,7 @@
       "cause": "unavailable",
       "rootCause": "unavailable",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:node/earth/bendar-cluster-extra",
         "data:node/earth/iota-temple-extra",
@@ -19330,7 +19338,7 @@
       "cause": "unavailable",
       "rootCause": "unavailable",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:legacy/railjack-resource/pustrels",
         "data:unobtainable/legacy"
@@ -19345,7 +19353,7 @@
       "cause": "unavailable",
       "rootCause": "unavailable",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:legacy/railjack-resource/general",
         "data:unobtainable/legacy"
@@ -25357,9 +25365,23 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:market/credits"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint",
+      "name": "Detron Blueprint",
+      "categories": [
+        "unclassified"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:enemydrop/zanuka-hunter"
       ]
     },
     {
@@ -25372,7 +25394,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25387,7 +25409,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25402,9 +25424,24 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/GrineerHandcannonBlueprint",
+      "name": "Brakk Blueprint",
+      "categories": [
+        "Recipes",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:enemydrop/vem-tabook"
       ]
     },
     {
@@ -25417,7 +25454,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25432,7 +25469,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25447,7 +25484,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25462,7 +25499,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25477,7 +25514,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25492,7 +25529,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25507,7 +25544,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25522,7 +25559,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25537,7 +25574,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25552,7 +25589,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25567,7 +25604,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25582,7 +25619,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25597,7 +25634,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25612,7 +25649,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25627,7 +25664,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25642,7 +25679,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25657,7 +25694,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25672,7 +25709,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25687,7 +25724,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25702,7 +25739,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25717,7 +25754,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:lich/kuva"
       ]
@@ -25731,7 +25768,7 @@
       "cause": "unresolved",
       "rootCause": "legacy-source-without-exact-route",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:market/credits"
       ]
@@ -25746,7 +25783,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25761,7 +25798,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25776,7 +25813,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25791,7 +25828,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25806,7 +25843,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25821,7 +25858,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25836,7 +25873,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25851,7 +25888,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25866,7 +25903,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25881,7 +25918,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25896,7 +25933,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25911,7 +25948,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -25926,7 +25963,7 @@
       "cause": "internal",
       "rootCause": "internal",
       "craftable": false,
-      "usedInRecipe": true,
+      "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
@@ -28707,6 +28744,66 @@
       "legacyHints": [
         "data:market/credits",
         "data:unobtainable/legacy"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint",
+      "name": "Squad Ammo Restore (Small) Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "unclassified-blueprint",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:blueprint/unclassified"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint",
+      "name": "Squad Energy Restore (Small) Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "unclassified-blueprint",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:blueprint/unclassified"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint",
+      "name": "Squad Health Restore (Small) Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "unclassified-blueprint",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:blueprint/unclassified"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint",
+      "name": "Squad Shield Restore (Small) Blueprint",
+      "categories": [
+        "Components",
+        "blueprint"
+      ],
+      "cause": "unresolved",
+      "rootCause": "unclassified-blueprint",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -35048,8 +35145,9 @@
   "blueprintDiagnostics": {
     "methodology": "Candidates for review only; matching names do not establish identical identities or availability.",
     "byReason": {
+      "recipe-input": 5,
       "same-name-unresolved": 5,
-      "same-name-with-direct-route": 1
+      "same-name-with-direct-route": 5
     },
     "records": [
       {
@@ -35111,6 +35209,51 @@
         "craftable": false
       },
       {
+        "id": "items:/Lotus/Types/Recipes/Lens/AttackLensLuaBlueprint",
+        "name": "Lua Madurai Lens Blueprint",
+        "reason": "recipe-input",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": true,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/DefenseLensLuaBlueprint",
+        "name": "Lua Vazarin Lens Blueprint",
+        "reason": "recipe-input",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": true,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/PowerLensLuaBlueprint",
+        "name": "Lua Zenurik Lens Blueprint",
+        "reason": "recipe-input",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": true,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/TacticLensLuaBlueprint",
+        "name": "Lua Naramon Lens Blueprint",
+        "reason": "recipe-input",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": true,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/WardLensLuaBlueprint",
+        "name": "Lua Unairu Lens Blueprint",
+        "reason": "recipe-input",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": true,
+        "craftable": false
+      },
+      {
         "id": "items:/Lotus/Types/Recipes/Weapons/LowKatanaBlueprint",
         "name": "Dragon Nikana Blueprint",
         "reason": "same-name-with-direct-route",
@@ -35119,6 +35262,58 @@
         ],
         "sameNameWithDirectRoute": [
           "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint",
+        "name": "Squad Ammo Restore (Small) Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint",
+        "name": "Squad Energy Restore (Small) Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint",
+        "name": "Squad Health Restore (Small) Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint",
+        "name": "Squad Shield Restore (Small) Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint"
         ],
         "usedInRecipe": false,
         "craftable": false

@@ -13,55 +13,58 @@ export const BufferedSearchInput = forwardRef<HTMLInputElement, BufferedSearchIn
         { value, onValueChange, onImmediateChange, resetSeq, ...rest },
         forwardedRef,
     ) {
-        const [draft, setDraft] = useState(value);
+        const [state, setState] = useState(() => ({
+            draft: value,
+            syncedValue: value,
+            syncedResetSeq: resetSeq,
+            inFlight: [] as string[],
+        }));
         const latestCallbackRef = useRef(onValueChange);
-        const latestTypedRef = useRef(value);
-        const inFlightValuesRef = useRef<Set<string>>(new Set());
-        const prevResetSeqRef = useRef(resetSeq);
 
         useEffect(() => {
             latestCallbackRef.current = onValueChange;
         }, [onValueChange]);
 
-        useEffect(() => {
-            if (prevResetSeqRef.current !== resetSeq) {
-                prevResetSeqRef.current = resetSeq;
-                inFlightValuesRef.current.clear();
-                latestTypedRef.current = value;
-                setDraft(value);
-                return;
+        let activeState = state;
+        if (state.syncedResetSeq !== resetSeq) {
+            activeState = { draft: value, syncedValue: value, syncedResetSeq: resetSeq, inFlight: [] };
+            setState(activeState);
+        } else if (state.syncedValue !== value) {
+            if (value === state.draft) {
+                activeState = { ...state, syncedValue: value, inFlight: [] };
+            } else {
+                const idx = state.inFlight.indexOf(value);
+                activeState = idx !== -1
+                    ? {
+                        ...state,
+                        syncedValue: value,
+                        inFlight: [...state.inFlight.slice(0, idx), ...state.inFlight.slice(idx + 1)],
+                    }
+                    : { draft: value, syncedValue: value, syncedResetSeq: resetSeq, inFlight: [] };
             }
-            if (value === latestTypedRef.current) {
-                inFlightValuesRef.current.clear();
-                return;
-            }
-            if (inFlightValuesRef.current.has(value)) {
-                inFlightValuesRef.current.delete(value);
-                return;
-            }
-            inFlightValuesRef.current.clear();
-            latestTypedRef.current = value;
-            setDraft(value);
-        }, [value, resetSeq]);
+            setState(activeState);
+        }
 
         return (
             <input
                 {...rest}
                 ref={forwardedRef}
-                value={draft}
+                value={activeState.draft}
                 onChange={(event) => {
                     const next = event.target.value;
-                    latestTypedRef.current = next;
-                    setDraft(next);
                     onImmediateChange?.(next);
 
                     if (next === "") {
-                        inFlightValuesRef.current.clear();
+                        setState((prev) => ({ ...prev, draft: "", inFlight: [] }));
                         latestCallbackRef.current("");
                         return;
                     }
 
-                    inFlightValuesRef.current.add(next);
+                    setState((prev) => ({
+                        ...prev,
+                        draft: next,
+                        inFlight: prev.inFlight.includes(next) ? prev.inFlight : [...prev.inFlight, next],
+                    }));
                     startTransition(() => {
                         latestCallbackRef.current(next);
                     });

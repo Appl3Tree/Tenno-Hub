@@ -3,10 +3,10 @@
   "source": "wfcd",
   "dataset": "external/warframe-items/raw/All.json",
   "observedDate": "2026-12-13",
-  "sha256": "55becd8e1dde799568d3858501a64c49b2fa9d8e561af067a0b651cc5a75e47b",
+  "sha256": "d7fe0c803838beef3c72b00413cfcf4ea803b998061a85c40c92e98f410e7105",
   "sourceUrl": "https://github.com/WFCD/warframe-items",
   "maintainerOverrideRevision": "2026-12-18",
-  "appliedOverrideCount": 1,
+  "appliedOverrideCount": 0,
   "recipes": [
     {
       "id": "wfcd:/Lotus/Powersuits/Alchemist/Alchemist",
@@ -7689,330 +7689,6 @@
       "sourceCategory": "Misc.json"
     },
     {
-      "id": "wfcd:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-      "outputItemId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
-          "count": 350
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-          "count": 5500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/Research/EnergyFragment",
-          "count": 300
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/AucruxBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 1000,
-      "buildTimeSeconds": 120,
-      "blueprintConsumed": false,
-      "sourceCategory": "Resources.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
-      "outputItemId": "items:/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-          "count": 13000
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-          "count": 75
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
-          "count": 20
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/BracoidBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 1000,
-      "buildTimeSeconds": 120,
-      "blueprintConsumed": false,
-      "sourceCategory": "Resources.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-      "outputItemId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-          "count": 26000
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-          "count": 8500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-          "count": 4000
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CarbidesBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 1000,
-      "buildTimeSeconds": 120,
-      "blueprintConsumed": false,
-      "sourceCategory": "Resources.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
-      "outputItemId": "items:/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
-          "count": 800
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-          "count": 8500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
-          "count": 13000
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CopernicsBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 1000,
-      "buildTimeSeconds": 120,
-      "blueprintConsumed": false,
-      "sourceCategory": "Resources.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-      "outputItemId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-          "count": 5500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-          "count": 8500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-          "count": 9500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CubicsBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 1000,
-      "buildTimeSeconds": 120,
-      "blueprintConsumed": false,
-      "sourceCategory": "Resources.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/RailjackMiscItems/FresnelsRailjackItem",
-      "outputItemId": "items:/Lotus/Types/Items/RailjackMiscItems/FresnelsRailjackItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
-          "count": 200
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-          "count": 40
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-          "count": 50
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/FresnelsBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 1000,
-      "buildTimeSeconds": 120,
-      "blueprintConsumed": false,
-      "sourceCategory": "Resources.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-      "outputItemId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-          "count": 18500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-          "count": 1500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
-          "count": 750
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/GallosBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 1000,
-      "buildTimeSeconds": 120,
-      "blueprintConsumed": false,
-      "sourceCategory": "Resources.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-      "outputItemId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-          "count": 3000
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-          "count": 7500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/Research/EnergyFragment",
-          "count": 500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/IsosBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 1000,
-      "buildTimeSeconds": 120,
-      "blueprintConsumed": false,
-      "sourceCategory": "Resources.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/RailjackMiscItems/KesslersRailjackItem",
-      "outputItemId": "items:/Lotus/Types/Items/RailjackMiscItems/KesslersRailjackItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
-          "count": 400
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-          "count": 65
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
-          "count": 4500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/KesslersBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 1000,
-      "buildTimeSeconds": 120,
-      "blueprintConsumed": false,
-      "sourceCategory": "Resources.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-      "outputItemId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-          "count": 9000
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
-          "count": 100
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
-          "count": 350
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/KommsBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 1000,
-      "buildTimeSeconds": 120,
-      "blueprintConsumed": false,
-      "sourceCategory": "Resources.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
-      "outputItemId": "items:/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-          "count": 8500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-          "count": 52000
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-          "count": 2500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/PustrelsBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 1000,
-      "buildTimeSeconds": 120,
-      "blueprintConsumed": false,
-      "sourceCategory": "Resources.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
-      "outputItemId": "items:/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-          "count": 26000
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-          "count": 1500
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
-          "count": 45
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/TrachonsBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 1000,
-      "buildTimeSeconds": 120,
-      "blueprintConsumed": false,
-      "sourceCategory": "Resources.json"
-    },
-    {
       "id": "wfcd:/Lotus/Types/Items/RelayRebuild/PhaseOneClanItem",
       "outputItemId": "items:/Lotus/Types/Items/RelayRebuild/PhaseOneClanItem",
       "outputQuantity": 1,
@@ -9848,96 +9524,6 @@
       ],
       "buildCredits": 100000,
       "buildTimeSeconds": 3600,
-      "blueprintConsumed": true,
-      "sourceCategory": "Misc.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItem",
-      "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItemBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Misc.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItem",
-      "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItemBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Misc.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItem",
-      "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItemBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Misc.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItem",
-      "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItemBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Misc.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItem",
-      "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItemBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Misc.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItem",
-      "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItem",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItemBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
       "blueprintConsumed": true,
       "sourceCategory": "Misc.json"
     },
@@ -11962,94 +11548,6 @@
         }
       ],
       "buildCredits": 9000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": false,
-      "sourceCategory": "Gear.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Restoratives/TeamAmmoTotem",
-      "outputItemId": "items:/Lotus/Types/Restoratives/TeamAmmoTotem",
-      "outputQuantity": 50,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-          "count": 7200
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-          "count": 900
-        },
-        {
-          "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 36000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": false,
-      "sourceCategory": "Gear.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Restoratives/TeamEnergyTotem",
-      "outputItemId": "items:/Lotus/Types/Restoratives/TeamEnergyTotem",
-      "outputQuantity": 50,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-          "count": 9000
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-          "count": 900
-        },
-        {
-          "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 3600,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": false,
-      "sourceCategory": "Gear.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Restoratives/TeamHealTotem",
-      "outputItemId": "items:/Lotus/Types/Restoratives/TeamHealTotem",
-      "outputQuantity": 50,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-          "count": 108000
-        },
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-          "count": 1800
-        },
-        {
-          "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 36000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": false,
-      "sourceCategory": "Gear.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Types/Restoratives/TeamShieldTotem",
-      "outputItemId": "items:/Lotus/Types/Restoratives/TeamShieldTotem",
-      "outputQuantity": 50,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-          "count": 14400
-        },
-        {
-          "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 36000,
       "buildTimeSeconds": 60,
       "blueprintConsumed": false,
       "sourceCategory": "Gear.json"
@@ -22105,141 +21603,6 @@
       "sourceCategory": "Primary.json"
     },
     {
-      "id": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEArcaPlasmor/CrpBEArcaPlasmor",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEArcaPlasmor/CrpBEArcaPlasmor",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEArcaPlasmorBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFerrox/CrpBEFerrox",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFerrox/CrpBEFerrox",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEFerroxBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFluxRifle/CrpBEFluxRifle",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFluxRifle/CrpBEFluxRifle",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEFluxRifleBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEGlaxion/CrpBEGlaxion",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEGlaxion/CrpBEGlaxion",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEGlaxionBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEQuanta/CrpBEQuanta",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEQuanta/CrpBEQuanta",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEQuantaBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBETetra/CrpBETetra",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBETetra/CrpBETetra",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBETetraBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBECycron/CrpBECycron",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBECycron/CrpBECycron",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBECycronBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Secondary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEDetron/CrpBEDetron",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEDetron/CrpBEDetron",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEDetronBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Secondary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEPlinx/CrpBEPlinxWeapon",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEPlinx/CrpBEPlinxWeapon",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEPlinxBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Secondary.json"
-    },
-    {
       "id": "wfcd:/Lotus/Weapons/Corpus/Bow/Longbow/CrpBow",
       "outputItemId": "items:/Lotus/Weapons/Corpus/Bow/Longbow/CrpBow",
       "outputQuantity": 1,
@@ -22387,21 +21750,6 @@
       ],
       "buildCredits": 30000,
       "buildTimeSeconds": 86400,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Corpus/LongGuns/CrpBriefcaseLauncher/CrpBriefcaseLauncher",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/LongGuns/CrpBriefcaseLauncher/CrpBriefcaseLauncher",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseLauncherBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
       "blueprintConsumed": true,
       "sourceCategory": "Primary.json"
     },
@@ -22739,36 +22087,6 @@
       "sourceCategory": "Primary.json"
     },
     {
-      "id": "wfcd:/Lotus/Weapons/Corpus/Melee/CrpBriefcase2HKatana/CrpBriefcase2HKatana",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/Melee/CrpBriefcase2HKatana/CrpBriefcase2HKatana",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpBriefcase2HKatanaBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Melee.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Corpus/Melee/CrpBriefcaseScythe/CrpBriefcaseScythe",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/Melee/CrpBriefcaseScythe/CrpBriefcaseScythe",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseScytheBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Melee.json"
-    },
-    {
       "id": "wfcd:/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa",
       "outputItemId": "items:/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa",
       "outputQuantity": 1,
@@ -23009,25 +22327,6 @@
       ],
       "buildCredits": 20000,
       "buildTimeSeconds": 86400,
-      "blueprintConsumed": true,
-      "sourceCategory": "Melee.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Corpus/Melee/ShieldAndSword/CrpHammerShield/CrpHammerShield",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/Melee/ShieldAndSword/CrpHammerShield/CrpHammerShield",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-          "count": 1
-        },
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpHammerShieldBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
       "blueprintConsumed": true,
       "sourceCategory": "Melee.json"
     },
@@ -23516,21 +22815,6 @@
       "sourceCategory": "Secondary.json"
     },
     {
-      "id": "wfcd:/Lotus/Weapons/Corpus/Pistols/CrpBriefcaseAkimbo/CrpBriefcaseAkimboPistol",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpBriefcaseAkimbo/CrpBriefcaseAkimboPistol",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseAkimboPistolBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Secondary.json"
-    },
-    {
       "id": "wfcd:/Lotus/Weapons/Corpus/Pistols/CrpChargeGun/CrpChargeGun",
       "outputItemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpChargeGun/CrpChargeGun",
       "outputQuantity": 1,
@@ -23620,21 +22904,6 @@
       ],
       "buildCredits": 25000,
       "buildTimeSeconds": 86400,
-      "blueprintConsumed": true,
-      "sourceCategory": "Secondary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Corpus/Pistols/CrpIgniterPistol/CrpIgniterPistol",
-      "outputItemId": "items:/Lotus/Weapons/Corpus/Pistols/CrpIgniterPistol/CrpIgniterPistol",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpIgniterPistolBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
       "blueprintConsumed": true,
       "sourceCategory": "Secondary.json"
     },
@@ -23763,21 +23032,6 @@
       "sourceCategory": "Secondary.json"
     },
     {
-      "id": "wfcd:/Lotus/Weapons/Grineer/Bows/GrnBow/GrnBowWeapon",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/Bows/GrnBow/GrnBowWeapon",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGrnBowBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
       "id": "wfcd:/Lotus/Weapons/Grineer/GrineerPistol/GrineerAkimboPistol",
       "outputItemId": "items:/Lotus/Weapons/Grineer/GrineerPistol/GrineerAkimboPistol",
       "outputQuantity": 1,
@@ -23894,276 +23148,6 @@
       ],
       "buildCredits": 15000,
       "buildTimeSeconds": 43200,
-      "blueprintConsumed": true,
-      "sourceCategory": "Secondary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/HeavyWeapons/GrnHeavyGrenadeLauncher",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/HeavyWeapons/GrnHeavyGrenadeLauncher",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnHeavyGrenadeLauncherBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Arch-Gun.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/HeavyWeapons/Grattler/KuvaGrattler",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/HeavyWeapons/Grattler/KuvaGrattler",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGrattlerBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Arch-Gun.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Drakgoon/KuvaDrakgoon",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Drakgoon/KuvaDrakgoon",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaDrakgoonBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hek/KuvaHekWeapon",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hek/KuvaHekWeapon",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaHekBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hind/KuvaHind",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hind/KuvaHind",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaHindBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Karak/KuvaKarak",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Karak/KuvaKarak",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKarakBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Kohm/KuvaKohm",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Kohm/KuvaKohm",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKohmBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Ogris/KuvaOgris",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Ogris/KuvaOgris",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaOgrisBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Quartakk/KuvaQuartakk",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Quartakk/KuvaQuartakk",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaQuartakkBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Sobek/KuvaSobek",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Sobek/KuvaSobek",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaSobekBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Tonkor/KuvaTonkor",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Tonkor/KuvaTonkor",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaTonkorBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Zarr/KuvaZarr",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Zarr/KuvaZarr",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaZarrBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/Melee/Ghoulsaw/KuvaGhoulSaw",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/Melee/Ghoulsaw/KuvaGhoulSaw",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGhoulSawBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Melee.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Brakk/KuvaBrakk",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Brakk/KuvaBrakk",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaBrakkBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Secondary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Kraken/KuvaKraken",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Kraken/KuvaKraken",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKrakenBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Secondary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Nukor/KuvaNukor",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Nukor/KuvaNukor",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaNukorBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Secondary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Seer/KuvaSeer",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Seer/KuvaSeer",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaSeerBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Secondary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Stubba/KuvaStubba",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Stubba/KuvaStubba",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaStubbaBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
       "blueprintConsumed": true,
       "sourceCategory": "Secondary.json"
     },
@@ -24617,21 +23601,6 @@
       ],
       "buildCredits": 30000,
       "buildTimeSeconds": 86400,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/LongGuns/GrnKuvaLichRifle/GrnKuvaLichRifleWeapon",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/LongGuns/GrnKuvaLichRifle/GrnKuvaLichRifleWeapon",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnKuvaLichRifleWeaponBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
       "blueprintConsumed": true,
       "sourceCategory": "Primary.json"
     },
@@ -25143,21 +24112,6 @@
       ],
       "buildCredits": 15000,
       "buildTimeSeconds": 86400,
-      "blueprintConsumed": true,
-      "sourceCategory": "Melee.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Grineer/Melee/GrnKuvaLichScythe/GrnKuvaLichScytheWeapon",
-      "outputItemId": "items:/Lotus/Weapons/Grineer/Melee/GrnKuvaLichScythe/GrnKuvaLichScytheWeapon",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnKuvaLichScytheBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
       "blueprintConsumed": true,
       "sourceCategory": "Melee.json"
     },
@@ -35148,21 +34102,6 @@
       "sourceCategory": "Melee.json"
     },
     {
-      "id": "wfcd:/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash",
-      "outputItemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpBigSlashBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 10000,
-      "buildTimeSeconds": 60,
-      "blueprintConsumed": true,
-      "sourceCategory": "Melee.json"
-    },
-    {
       "id": "wfcd:/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/CutlassPoignardSwords",
       "outputItemId": "items:/Lotus/Weapons/Tenno/Melee/Swords/CutlassAndPoignard/CutlassPoignardSwords",
       "outputQuantity": 1,
@@ -36892,21 +35831,6 @@
       "sourceCategory": "Secondary.json"
     },
     {
-      "id": "wfcd:/Lotus/Weapons/Tenno/Pistol/Pistol",
-      "outputItemId": "items:/Lotus/Weapons/Tenno/Pistol/Pistol",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/LatoBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 15000,
-      "buildTimeSeconds": 43200,
-      "blueprintConsumed": true,
-      "sourceCategory": "Secondary.json"
-    },
-    {
       "id": "wfcd:/Lotus/Weapons/Tenno/Pistol/RevolverPistol",
       "outputItemId": "items:/Lotus/Weapons/Tenno/Pistol/RevolverPistol",
       "outputQuantity": 1,
@@ -38274,21 +37198,6 @@
         }
       ],
       "buildCredits": 15000,
-      "buildTimeSeconds": 43200,
-      "blueprintConsumed": true,
-      "sourceCategory": "Primary.json"
-    },
-    {
-      "id": "wfcd:/Lotus/Weapons/Tenno/Rifle/Rifle",
-      "outputItemId": "items:/Lotus/Weapons/Tenno/Rifle/Rifle",
-      "outputQuantity": 1,
-      "components": [
-        {
-          "itemId": "items:/Lotus/Types/Recipes/Weapons/BratonBlueprint",
-          "count": 1
-        }
-      ],
-      "buildCredits": 25000,
       "buildTimeSeconds": 43200,
       "blueprintConsumed": true,
       "sourceCategory": "Primary.json"

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "inventorySha256": "0704a393529a66bab121eec24fd6c403824fb681d8fa6f1b13ec2e9cb6c2d67c",
+  "inventorySha256": "7b47d32a3774d6ea4048cd65552b53a7b39ede9216515e2977421c3de559f621",
   "upstreamCommits": {
     "warframeItems": "a4ee6215fd471469ecf33df14d62a720bea37d61",
     "publicExportPlus": "8ca032d0c3379476c8623d7361ad057a569d0ecc"
@@ -8,11 +8,11 @@
   "totalRawInputIds": 32716,
   "rawInputCountByDataset": {
     "catalog-entry-inventory.baseline": 29947,
-    "catalog-search": 21029,
+    "catalog-search": 21031,
     "codex-index.v1": 19594,
-    "full-catalog": 24555,
+    "full-catalog": 24556,
     "prereq-registry": 183,
-    "production-crafting-recipes": 4419,
+    "production-crafting-recipes": 4303,
     "public-export:ExportArcanes": 177,
     "public-export:ExportAvionics": 82,
     "public-export:ExportBoosterPacks": 38,
@@ -31,9 +31,9 @@
     "syndicate-vendor-catalog": 2241
   },
   "accounting": {
-    "canonicalEntries": 25352,
+    "canonicalEntries": 25354,
     "aliases": 4927,
-    "excludedInternal": 2437,
+    "excludedInternal": 2435,
     "totalAccounted": 32716,
     "unaccountedCount": 0,
     "duplicateAccountingCount": 0
@@ -46,7 +46,7 @@
     "currency": 6,
     "enemy": 638,
     "focus_school": 5,
-    "item": 17994,
+    "item": 17996,
     "mod": 1560,
     "modset": 20,
     "prereq": 177,
@@ -82,6 +82,7 @@
     "codex-object": 3267,
     "companions": 84,
     "components": 1422,
+    "Components": 1,
     "Currencies": 6,
     "decorations": 1930,
     "Enemy": 638,
@@ -91,9 +92,11 @@
     "honoria": 236,
     "hub": 12,
     "Hubs": 7,
+    "MiscItems": 1,
     "mods": 1566,
     "modsets": 20,
     "Necramech": 4,
+    "OperatorAmps": 1,
     "packs": 33,
     "planet": 15,
     "Quests": 78,
@@ -111,33 +114,33 @@
     "Systems": 55,
     "vehicles": 19,
     "warframes": 123,
-    "weapons": 721,
+    "weapons": 720,
     "wrappers": 63
   },
   "byScopeDecision": {
-    "acquisition_bearing": 24386,
+    "acquisition_bearing": 24388,
     "inherent_or_base": 903,
     "redirected_wrapper": 63,
-    "excluded_internal": 2437
+    "excluded_internal": 2435
   },
   "byTradable": {
     "tradable": 7128,
-    "untradable": 12807,
-    "part_or_bp_only": 589,
+    "untradable": 12813,
+    "part_or_bp_only": 585,
     "not_applicable": 4828
   },
   "byUiSurface": {
     "codex": 19588,
-    "inventory": 5929,
+    "inventory": 5930,
     "mods": 1595,
     "arcanes": 179,
     "relics": 5752,
-    "search": 20246,
-    "dossier": 20397,
-    "goals": 12177,
-    "requirements": 9016,
-    "mastery": 947,
-    "syndicates": 2309,
+    "search": 20248,
+    "dossier": 20400,
+    "goals": 12178,
+    "requirements": 9011,
+    "mastery": 946,
+    "syndicates": 2308,
     "prereqs": 233,
     "starchart": 53,
     "challenges": 219,
@@ -145,14 +148,14 @@
     "build_planner": 2494
   },
   "byApplicableSourceFamily": {
-    "missions": 24202,
-    "bounties_open_world": 24131,
-    "enemies_containers_gathering": 23942,
+    "missions": 24204,
+    "bounties_open_world": 24133,
+    "enemies_containers_gathering": 23944,
     "relics_prime": 5649,
-    "shops_vendors_syndicates": 20255,
-    "quests_progression": 24413,
-    "crafting_research_conversions": 5986,
-    "specialist_systems": 24441,
-    "market_cosmetics_bundles_promos": 20023
+    "shops_vendors_syndicates": 20257,
+    "quests_progression": 24415,
+    "crafting_research_conversions": 5988,
+    "specialist_systems": 24443,
+    "market_cosmetics_bundles_promos": 20025
   }
 }

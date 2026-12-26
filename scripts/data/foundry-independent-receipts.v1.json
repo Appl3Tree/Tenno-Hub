@@ -1,0 +1,2991 @@
+[
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/Weapons/BrakkBlueprint",
+    "outputItemId": "items:/Lotus/Weapons/Grineer/Pistols/GrineerHandShotgun/GrineerHandCannon",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1276].uniqueName = /Lotus/Types/Recipes/Weapons/BrakkBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/Weapons/BrakkBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Blueprints[\"Brakk\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Brakk?oldid=2785519",
+        "revision": "oldid=2785519",
+        "locator": "Brakk#Characteristics (Acquisition and BuildAutomatic); Brakk#Patch_History (12.3, 13.0.1)",
+        "fields": [
+          "context",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Weapons/data/secondary?oldid=2830876",
+        "revision": "oldid=2830876",
+        "locator": "[\"Brakk\"].InternalName and .Mastery",
+        "fields": [
+          "outputItemId",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Mastery_Rank?oldid=2830371",
+        "revision": "oldid=2830371",
+        "locator": "Mastery Rank#Notes (minimum mastery lock applies to crafting from a blueprint)",
+        "fields": [
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html",
+        "revision": "2026-12-16; sha256:2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+        "locator": "Blueprint/Item Drops by Source :: Vem Tabook :: Brakk Blueprint; Shik Tal :: Brakk Barrel; Leekter :: Brakk Receiver",
+        "fields": [
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/BrakkBarrel",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/BrakkReceiver",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+          "count": 10
+        }
+      ],
+      "buildCredits": 15000,
+      "buildTimeSeconds": 43200
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Mastery Rank 6. The Grustrag Three drop the single-use blueprint and finished barrel and receiver; the Wiki excludes their A Man of Few Words and Pyrus Project encounters."
+    },
+    "note": "The matching manufacturing table uses the dropped parts, unlike the separately receipted Gradivus event blueprint. The export consumption flag is for the blueprint, not the output."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/Weapons/GrineerHandcannonBlueprint",
+    "outputItemId": "items:/Lotus/Weapons/Grineer/Pistols/GrineerHandShotgun/GrineerHandCannon",
+    "context": "foundry-historical",
+    "classification": "verified_retired_historical_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1391].uniqueName = /Lotus/Types/Recipes/Weapons/GrineerHandcannonBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/Weapons/GrineerHandcannonBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Brakk?oldid=2785519",
+        "revision": "oldid=2785519",
+        "locator": "Brakk#Trivia (Gradivus BuildRequire); Brakk#Notes (blueprint versus built grant)",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds",
+          "context",
+          "classification"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/news/gradivus-dilemma",
+        "revision": "2013-10-23 event announcement",
+        "locator": "End of Event Rewards > Tier Three Rewards",
+        "fields": [
+          "historicalDistributionRule"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/The_Gradivus_Dilemma?oldid=2785540",
+        "revision": "oldid=2785540",
+        "locator": "Overall Battle Results; End of Event Rewards > Tier 3",
+        "fields": [
+          "historicalDistributionRule",
+          "eventOutcome"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+          "count": 5
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
+          "count": 500
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+          "count": 700
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+          "count": 600
+        }
+      ],
+      "buildCredits": 25000,
+      "buildTimeSeconds": 86400
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Historical Gradivus tier three: 100 missions total and more missions for the Corpus when the Grineer won. Qualifying players who backed the Grineer received an already-built Brakk, not this blueprint."
+    },
+    "note": "The event distribution ended in 2013; this records the historical manufacturing requirements, not whether a retained legacy copy can be built now."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/Weapons/DetronBlueprint",
+    "outputItemId": "items:/Lotus/Weapons/Corpus/Pistols/CorpusHandShotgun/CorpusHandCannon",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1334].uniqueName = /Lotus/Types/Recipes/Weapons/DetronBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/Weapons/DetronBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Blueprints[\"Detron\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds",
+          "conflictingInternalName"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Detron?oldid=2785526",
+        "revision": "oldid=2785526",
+        "locator": "Detron#Lead; Detron#Characteristics (Acquisition and BuildAutomatic); Detron#Patch_History (11.5.5)",
+        "fields": [
+          "context",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Weapons/data/secondary?oldid=2830876",
+        "revision": "oldid=2830876",
+        "locator": "[\"Detron\"].InternalName and .Mastery",
+        "fields": [
+          "outputItemId",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Mastery_Rank?oldid=2830371",
+        "revision": "oldid=2830371",
+        "locator": "Mastery Rank#Notes (minimum mastery lock applies to crafting from a blueprint)",
+        "fields": [
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html",
+        "revision": "2026-12-16; sha256:2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+        "locator": "Blueprint/Item Drops by Source :: Zanuka Hunter :: Detron Blueprint, Detron Barrel, Detron Receiver",
+        "fields": [
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DetronBarrel",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DetronReceiver",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+          "count": 10
+        }
+      ],
+      "buildCredits": 15000,
+      "buildTimeSeconds": 43200
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Mastery Rank 6. The Zanuka Hunter drops the single-use blueprint and finished barrel and receiver; the Wiki documents Zanuka Hunter Beacons as another way to summon the same enemy."
+    },
+    "note": "Wiki Lua InternalName points to CorpusHandcannonBlueprint, but its manufacturing ingredients, credits and time match only DetronBlueprint in both exact exports. The CorpusHandcannonBlueprint record instead has a raw-resource list, 25,000 Credits and 24 hours. The Wiki key is not evidence for the active blueprint ID."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint",
+    "outputItemId": "items:/Lotus/Weapons/Corpus/Pistols/CorpusHandShotgun/CorpusHandCannon",
+    "context": "internal",
+    "classification": "unreleased_or_internal",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1297].uniqueName = /Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "unawardedExportRecipeParameters"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "unawardedExportRecipeParameters"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Detron?oldid=2785526",
+        "revision": "oldid=2785526",
+        "locator": "Detron#Trivia (Corpus loss and non-award); Detron#Patch_History (later Harvester release)",
+        "fields": [
+          "classification",
+          "historicalDistributionOutcome"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/news/gradivus-dilemma",
+        "revision": "2013-10-23 event announcement",
+        "locator": "End of Event Rewards > Tier Three Rewards",
+        "fields": [
+          "historicalDistributionRule"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/The_Gradivus_Dilemma?oldid=2785540",
+        "revision": "oldid=2785540",
+        "locator": "Overall Battle Results; End of Event Rewards > Tier 3",
+        "fields": [
+          "historicalDistributionRule",
+          "eventOutcome"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "status": "documented",
+      "note": "The planned 2013 event grant required a Corpus win for the blueprint to go to eligible players who did not support the Corpus. The Grineer won."
+    },
+    "note": "The export retains a distinct 25,000-Credit, 24-hour alternate with 5 Neurodes, 700 Circuits, 600 Salvage and 500 Polymer Bundle. The event did not award Detron, so these are unawarded record parameters, not a verified historical player craft. The later Zanuka Hunter recipe uses different ingredients and a different blueprint ID."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/StoreItems/Consumables/CipherBlueprint",
+    "outputItemId": "items:/Lotus/Types/Restoratives/Cipher",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1725].uniqueName = /Lotus/Types/StoreItems/Consumables/CipherBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/StoreItems/Consumables/CipherBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Cipher?oldid=2772339",
+        "revision": "oldid=2772339",
+        "locator": "Cipher#Lead; Cipher#Acquisition (+1x Cipher BuildRequire)",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds",
+          "outputQuantity",
+          "consumption",
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "reusable",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+          "count": 400
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+          "count": 400
+        }
+      ],
+      "buildCredits": 100,
+      "buildTimeSeconds": 60
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Obtain the reusable 1x blueprint from the Market for 500 Credits; that is separate from its 100-Credit Foundry cost."
+    },
+    "note": "The 1x, 10x and 100x are distinct blueprints for this one output item."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint",
+    "outputItemId": "items:/Lotus/Types/Restoratives/Cipher",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1729].uniqueName = /Lotus/Types/StoreItems/Consumables/TenCipherBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Cipher?oldid=2772339",
+        "revision": "oldid=2772339",
+        "locator": "Cipher#Lead; Cipher#Acquisition (+10x Cipher BuildRequire)",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds",
+          "outputQuantity",
+          "consumption",
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 10,
+      "blueprintCount": 1,
+      "consumption": "reusable",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+          "count": 3600
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+          "count": 3600
+        }
+      ],
+      "buildCredits": 9000,
+      "buildTimeSeconds": 60
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Obtain the reusable 10x blueprint from the Market for 250,000 Credits; that is not the Foundry cost."
+    }
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint",
+    "outputItemId": "items:/Lotus/Types/Restoratives/Cipher",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1726].uniqueName = /Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Cipher?oldid=2772339",
+        "revision": "oldid=2772339",
+        "locator": "Cipher#Lead; Cipher#Acquisition (+100x Cipher BuildRequire; separate research table)",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds",
+          "outputQuantity",
+          "consumption",
+          "context",
+          "prerequisites",
+          "blueprintAcquisition",
+          "reportedClanResearchMaterials"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/27-2-0",
+        "revision": "PC 27.2.0",
+        "locator": "100x Restore Blueprints (Scaling Costs) > Missed Note: 100x Cipher Blueprint in Clan Dojo Tenno Lab",
+        "fields": [
+          "outputQuantity",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Research/data?oldid=2707762",
+        "revision": "oldid=2707762",
+        "locator": "Research[\"Cipher x 100\"] (different clan research material list)",
+        "fields": [
+          "reportedClanResearchMaterials"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 100,
+      "blueprintCount": 1,
+      "consumption": "reusable",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+          "count": 36000
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+          "count": 36000
+        }
+      ],
+      "buildCredits": 90000,
+      "buildTimeSeconds": 60
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Replicate the reusable 100x blueprint from the Clan Dojo Tenno Lab after clan research. The Wiki lists 15,000 Credits to replicate; the Foundry cost is 90,000 Credits."
+    },
+    "note": "The Wiki article and its Research data module disagree on clan research materials: 3,500 Carbides / 3,500 Titanium / 100 Asterite versus 5,500 Copernics / 6,750 Titanium / 300 Asterite. Those are not Foundry inputs and are not resolved here."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportBlueprint",
+    "outputItemId": "items:/Lotus/Types/Restoratives/LisetAirSupport",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1727].uniqueName = /Lotus/Types/StoreItems/Consumables/LisetAirSupportBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/StoreItems/Consumables/LisetAirSupportBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Air_Support_Charges?oldid=2818541",
+        "revision": "oldid=2818541",
+        "locator": "Air Support Charges#10x_Blueprint (BuildRequire)",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds",
+          "outputQuantity",
+          "context",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/37-0-0",
+        "revision": "PC 37.0.0",
+        "locator": "New Player Experience Changes (10x Air Support Charges blueprint visibility and segment)",
+        "fields": [
+          "context",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 10,
+      "blueprintCount": 1,
+      "consumption": "reusable",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+          "count": 1200
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+          "count": 2000
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
+          "count": 700
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+          "count": 1
+        }
+      ],
+      "buildCredits": 4000,
+      "buildTimeSeconds": 60
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "The distinct 10x blueprint is supplied by the Foundry when the Landing Craft Foundry Segment is installed; no bought blueprint is required."
+    },
+    "note": "The numeric requirement is one reusable blueprint entry, not one unit of stock to spend. Public Export supplies consumeOnUse=false. The export alwaysAvailable flag does not override the documented segment gate."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportHundredBlueprint",
+    "outputItemId": "items:/Lotus/Types/Restoratives/LisetAirSupport",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1728].uniqueName = /Lotus/Types/StoreItems/Consumables/LisetAirSupportHundredBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/StoreItems/Consumables/LisetAirSupportHundredBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Air_Support_Charges?oldid=2818541",
+        "revision": "oldid=2818541",
+        "locator": "Air Support Charges#100x_Blueprint (BuildRequire and Tenno Lab)",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds",
+          "outputQuantity",
+          "consumption",
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Orbiter_Segments?oldid=2793156",
+        "revision": "oldid=2793156",
+        "locator": "Orbiter Segments#Landing_Craft_Foundry_Segment (unlocks Foundry construction of Air Support Charges)",
+        "fields": [
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/36-1-0",
+        "revision": "PC 36.1.0",
+        "locator": "Additions > 100 x Air Support Blueprint Recipe in Clan Dojo Tenno Lab",
+        "fields": [
+          "outputQuantity",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 100,
+      "blueprintCount": 1,
+      "consumption": "reusable",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+          "count": 12000
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+          "count": 20000
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
+          "count": 7000
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+          "count": 10
+        }
+      ],
+      "buildCredits": 40000,
+      "buildTimeSeconds": 60
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Replicate the reusable 100x blueprint after Clan Dojo Tenno Lab research. The Landing Craft Foundry Segment unlocks Air Support Charges crafting. The Wiki lists a separate 15,000-Credit replication price."
+    },
+    "note": "The 100x recipe is distinct from the automatically supplied 10x. Its export excludeFromCodex flag is not evidence against crafting."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiBlueprint",
+    "outputItemId": "items:/Lotus/Powersuits/Koumei/Koumei",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[754].uniqueName = /Lotus/Types/Recipes/WarframeRecipes/KoumeiBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/WarframeRecipes/KoumeiBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Suits[\"Koumei\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Koumei/Main?oldid=2824589",
+        "revision": "oldid=2824589",
+        "locator": "Koumei/Main#Lead (Acquisition); Koumei/Main#Crafting (BuildAutomatic)",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/37-0-0",
+        "revision": "PC 37.0.0",
+        "locator": "How to Acquire Koumei; New Game Mode: Shrine Defense > Pre-Requisites and How To Access",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html",
+        "revision": "2026-12-16; sha256:2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+        "locator": "Missions :: Earth/Saya's Visions (Shrine Defense) :: Koumei Blueprint",
+        "fields": [
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/37-0-0",
+        "revision": "PC 37.0.0",
+        "locator": "New Warframe: Koumei > Note on Koumei’s Foundry Craft Time",
+        "fields": [
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetComponent",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisComponent",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsComponent",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/ShrineFragment",
+          "count": 30
+        }
+      ],
+      "buildCredits": 25000,
+      "buildTimeSeconds": 86400
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Complete Once Awake and Saya’s Vigil, then speak to Saya in Cetus to unlock Saya’s Visions. This blueprint is a Shrine Defense reward or a Fate Pearl exchange at Koumei’s Shrine. The main build uses the three crafted components, not their blueprints."
+    }
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint",
+    "outputItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetComponent",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[756].uniqueName = /Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Suits[\"Koumei Neuroptics\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Koumei/Main?oldid=2824589",
+        "revision": "oldid=2824589",
+        "locator": "Koumei/Main#Lead (Acquisition); Koumei/Main#Crafting (BuildAutomatic)",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/37-0-0",
+        "revision": "PC 37.0.0",
+        "locator": "How to Acquire Koumei; New Game Mode: Shrine Defense > Pre-Requisites and How To Access",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html",
+        "revision": "2026-12-16; sha256:2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+        "locator": "Missions :: Earth/Saya's Visions (Shrine Defense) :: Koumei Neuroptics Blueprint",
+        "fields": [
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/ShrineFragment",
+          "count": 24
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+          "count": 100
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/IraditeItem",
+          "count": 50
+        }
+      ],
+      "buildCredits": 15000,
+      "buildTimeSeconds": 43200
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Complete Once Awake and Saya’s Vigil, then speak to Saya in Cetus to unlock Saya’s Visions. This blueprint is a Shrine Defense reward or a Fate Pearl exchange at Koumei’s Shrine."
+    }
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint",
+    "outputItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisComponent",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[755].uniqueName = /Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Suits[\"Koumei Chassis\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Koumei/Main?oldid=2824589",
+        "revision": "oldid=2824589",
+        "locator": "Koumei/Main#Lead (Acquisition); Koumei/Main#Crafting (BuildAutomatic)",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/37-0-0",
+        "revision": "PC 37.0.0",
+        "locator": "How to Acquire Koumei; New Game Mode: Shrine Defense > Pre-Requisites and How To Access",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html",
+        "revision": "2026-12-16; sha256:2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+        "locator": "Missions :: Earth/Saya's Visions (Shrine Defense) :: Koumei Chassis Blueprint",
+        "fields": [
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/ShrineFragment",
+          "count": 24
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+          "count": 300
+        },
+        {
+          "itemId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
+          "count": 30
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonGemBCutAItem",
+          "count": 10
+        }
+      ],
+      "buildCredits": 15000,
+      "buildTimeSeconds": 43200
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Complete Once Awake and Saya’s Vigil, then speak to Saya in Cetus to unlock Saya’s Visions. This blueprint is a Shrine Defense reward or a Fate Pearl exchange at Koumei’s Shrine."
+    }
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint",
+    "outputItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsComponent",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[757].uniqueName = /Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Suits[\"Koumei Systems\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Koumei/Main?oldid=2824589",
+        "revision": "oldid=2824589",
+        "locator": "Koumei/Main#Lead (Acquisition); Koumei/Main#Crafting (BuildAutomatic)",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/37-0-0",
+        "revision": "PC 37.0.0",
+        "locator": "How to Acquire Koumei; New Game Mode: Shrine Defense > Pre-Requisites and How To Access",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html",
+        "revision": "2026-12-16; sha256:2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+        "locator": "Missions :: Earth/Saya's Visions (Shrine Defense) :: Koumei Systems Blueprint",
+        "fields": [
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/ShrineFragment",
+          "count": 24
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
+          "count": 150
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonGemACutAItem",
+          "count": 10
+        }
+      ],
+      "buildCredits": 15000,
+      "buildTimeSeconds": 43200
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Complete Once Awake and Saya’s Vigil, then speak to Saya in Cetus to unlock Saya’s Visions. This blueprint is a Shrine Defense reward or a Fate Pearl exchange at Koumei’s Shrine."
+    }
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+    "outputItemId": "items:/Lotus/Powersuits/Rhino/Rhino",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[910].uniqueName = /Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Suits[\"Rhino\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Rhino/Main?oldid=2777232",
+        "revision": "oldid=2777232",
+        "locator": "Rhino/Main#Lead (Acquisition); Rhino/Main#Crafting (BuildAutomatic)",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+        "revision": "PC 39.0.0",
+        "locator": "New Player Experience Changes > Rhino Crafting Cost Changes",
+        "fields": [
+          "ingredientChanges"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/38-5-0",
+        "revision": "PC 38.5.0",
+        "locator": "New Player Experience Improvements (Rhino craft time reduced from 72 hours to 24)",
+        "fields": [
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetComponent",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisComponent",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsComponent",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+          "count": 1
+        }
+      ],
+      "buildCredits": 25000,
+      "buildTimeSeconds": 86400
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "The main blueprint is sold in the Market for 35,000 Credits. Craft the three components from Jackal’s Fossa, Venus blueprints; the final manufacturing cost is 25,000 Credits."
+    }
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint",
+    "outputItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetComponent",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[912].uniqueName = /Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Suits[\"Rhino Neuroptics\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Rhino/Main?oldid=2777232",
+        "revision": "oldid=2777232",
+        "locator": "Rhino/Main#Lead (Acquisition); Rhino/Main#Crafting (BuildAutomatic)",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+        "revision": "PC 39.0.0",
+        "locator": "New Player Experience Changes > Rhino Crafting Cost Changes",
+        "fields": [
+          "ingredientChanges"
+        ]
+      },
+      {
+        "url": "https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html",
+        "revision": "2026-12-16; sha256:2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+        "locator": "Missions :: Venus/Fossa (Assassination) :: Rhino Neuroptics Blueprint",
+        "fields": [
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+          "count": 150
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+          "count": 150
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+          "count": 500
+        }
+      ],
+      "buildCredits": 15000,
+      "buildTimeSeconds": 43200
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Obtain this component blueprint from Jackal on Fossa, Venus. This is separate from the Market main blueprint."
+    }
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint",
+    "outputItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisComponent",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[911].uniqueName = /Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Suits[\"Rhino Chassis\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Rhino/Main?oldid=2777232",
+        "revision": "oldid=2777232",
+        "locator": "Rhino/Main#Lead (Acquisition); Rhino/Main#Crafting (BuildAutomatic)",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+        "revision": "PC 39.0.0",
+        "locator": "New Player Experience Changes > Rhino Crafting Cost Changes",
+        "fields": [
+          "ingredientChanges"
+        ]
+      },
+      {
+        "url": "https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html",
+        "revision": "2026-12-16; sha256:2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+        "locator": "Missions :: Venus/Fossa (Assassination) :: Rhino Chassis Blueprint",
+        "fields": [
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
+          "count": 450
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+          "count": 1000
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+          "count": 300
+        }
+      ],
+      "buildCredits": 15000,
+      "buildTimeSeconds": 43200
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Obtain this component blueprint from Jackal on Fossa, Venus. This is separate from the Market main blueprint."
+    }
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint",
+    "outputItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsComponent",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[917].uniqueName = /Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Suits[\"Rhino Systems\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Rhino/Main?oldid=2777232",
+        "revision": "oldid=2777232",
+        "locator": "Rhino/Main#Lead (Acquisition); Rhino/Main#Crafting (BuildAutomatic)",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+        "revision": "PC 39.0.0",
+        "locator": "New Player Experience Changes > Rhino Crafting Cost Changes",
+        "fields": [
+          "ingredientChanges"
+        ]
+      },
+      {
+        "url": "https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html",
+        "revision": "2026-12-16; sha256:2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+        "locator": "Missions :: Venus/Fossa (Assassination) :: Rhino Systems Blueprint",
+        "fields": [
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+          "count": 500
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
+          "count": 250
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+          "count": 100
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+          "count": 400
+        }
+      ],
+      "buildCredits": 15000,
+      "buildTimeSeconds": 43200
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Obtain this component blueprint from Jackal on Fossa, Venus. This is separate from the Market main blueprint."
+    }
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/Weapons/AFurisBlueprint",
+    "outputItemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboAutoPistols",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1231].uniqueName = /Lotus/Types/Recipes/Weapons/AFurisBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/Weapons/AFurisBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Blueprints[\"Afuris\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds",
+          "blueprintAcquisitionPrice"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Afuris?oldid=2784076",
+        "revision": "oldid=2784076",
+        "locator": "Afuris#Acquisition (BuildAutomatic)",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Weapons/data/secondary?oldid=2830876",
+        "revision": "oldid=2830876",
+        "locator": "[\"Afuris\"].InternalName and .Mastery",
+        "fields": [
+          "outputItemId",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Mastery_Rank?oldid=2830371",
+        "revision": "oldid=2830371",
+        "locator": "Mastery Rank#Notes (minimum mastery lock applies to crafting from a blueprint)",
+        "fields": [
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Weapons/Tenno/Pistol/AutoPistol",
+          "count": 2
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+          "count": 1
+        }
+      ],
+      "buildCredits": 20000,
+      "buildTimeSeconds": 43200
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Mastery Rank 4. Market blueprint for 15,000 Credits; two built Furis are ingredients."
+    },
+    "note": "Two separate count-one weapon slots in the source represent two copies of the same exact built weapon, totaling two; neither slot is a weapon blueprint."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/Weapons/AklexPrimeBlueprint",
+    "outputItemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkLexPrimePistols",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1241].uniqueName = /Lotus/Types/Recipes/Weapons/AklexPrimeBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/Weapons/AklexPrimeBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Blueprints[\"Aklex Prime\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Aklex_Prime?oldid=2796784",
+        "revision": "oldid=2796784",
+        "locator": "Aklex Prime#Acquisition (BuildAutomatic and PrimeTable)",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Weapons/data/secondary?oldid=2830876",
+        "revision": "oldid=2830876",
+        "locator": "[\"Aklex Prime\"].InternalName and .Mastery",
+        "fields": [
+          "outputItemId",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Mastery_Rank?oldid=2830371",
+        "revision": "oldid=2830371",
+        "locator": "Mastery Rank#Notes (minimum mastery lock applies to crafting from a blueprint)",
+        "fields": [
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html",
+        "revision": "2026-12-16; sha256:2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+        "locator": "Relics :: Axi A2 Relic (Intact) :: Aklex Prime Link and Blueprint; Neo O1 Relic (Intact) :: Aklex Prime Blueprint",
+        "fields": [
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Weapons/Tenno/Pistols/PrimeLex/PrimeLex",
+          "count": 2
+        },
+        {
+          "itemId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/AklexPrimeLink",
+          "count": 1
+        }
+      ],
+      "buildCredits": 15000,
+      "buildTimeSeconds": 43200
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Mastery Rank 15. The blueprint is documented in Axi A2 and Neo O1; the Link is documented in Axi A2. The Wiki lists the relics as rotating Baro wares, not a guarantee for a particular visit. The build uses two built Lex Prime."
+    },
+    "note": "Two separate count-one weapon slots in the source represent two copies of the same exact built weapon, totaling two; neither slot is a weapon blueprint."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint",
+    "outputItemId": "items:/Lotus/Weapons/Tenno/Akimbo/AkimboBolto",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1235].uniqueName = /Lotus/Types/Recipes/Weapons/AkBoltoBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/Weapons/AkBoltoBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Blueprints/data?oldid=2830333",
+        "revision": "oldid=2830333",
+        "locator": "Blueprints[\"Akbolto\"]",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds",
+          "blueprintAcquisitionPrice"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Akbolto?oldid=2785047",
+        "revision": "oldid=2785047",
+        "locator": "Akbolto#Acquisition (BuildAutomatic)",
+        "fields": [
+          "context",
+          "prerequisites",
+          "blueprintAcquisition"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Weapons/data/secondary?oldid=2830876",
+        "revision": "oldid=2830876",
+        "locator": "[\"Akbolto\"].InternalName and .Mastery",
+        "fields": [
+          "outputItemId",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Mastery_Rank?oldid=2830371",
+        "revision": "oldid=2830371",
+        "locator": "Mastery Rank#Notes (minimum mastery lock applies to crafting from a blueprint)",
+        "fields": [
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Weapons/Tenno/Pistol/CrossBow",
+          "count": 2
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+          "count": 1
+        }
+      ],
+      "buildCredits": 20000,
+      "buildTimeSeconds": 43200
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "Mastery Rank 8. Market blueprint for 15,000 Credits; two built Bolto are ingredients."
+    },
+    "note": "Two separate count-one weapon slots in the source represent two copies of the same exact built weapon, totaling two; neither slot is a weapon blueprint."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/Weapons/LatoBlueprint",
+    "outputItemId": "items:/Lotus/Weapons/Tenno/Pistol/Pistol",
+    "context": "market-prebuilt",
+    "classification": "direct_purchase_or_grant_no_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1461].uniqueName = /Lotus/Types/Recipes/Weapons/LatoBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/Weapons/LatoBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Lato?oldid=2817277",
+        "revision": "oldid=2817277",
+        "locator": "Lato#Acquisition (prebuilt Market purchase)",
+        "fields": [
+          "context",
+          "classification",
+          "directPurchasePrice"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Awakening?oldid=2804583",
+        "revision": "oldid=2804583",
+        "locator": "Awakening#Walkthrough; Awakening#Patch_History (built starter weapons)",
+        "fields": [
+          "directGrant"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Weapons/data/secondary?oldid=2830876",
+        "revision": "oldid=2830876",
+        "locator": "[\"Lato\"].InternalName",
+        "fields": [
+          "outputItemId"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "status": "not-applicable",
+      "note": "The documented Market transaction buys the already-built base weapon for 10,000 Credits. Awakening offers the built Lato or Kunai. No Foundry prerequisite applies to either route."
+    },
+    "note": "The cited export key is an excluded, empty-ingredient stub, not a blueprint used to buy or receive the built weapon. The stub values must not be used as a Foundry recipe or as the Market purchase price."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/Weapons/BratonBlueprint",
+    "outputItemId": "items:/Lotus/Weapons/Tenno/Rifle/Rifle",
+    "context": "market-prebuilt",
+    "classification": "direct_purchase_or_grant_no_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[1277].uniqueName = /Lotus/Types/Recipes/Weapons/BratonBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Recipes/Weapons/BratonBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Braton?oldid=2816872",
+        "revision": "oldid=2816872",
+        "locator": "Braton#Acquisition (prebuilt Market purchase)",
+        "fields": [
+          "context",
+          "classification",
+          "directPurchasePrice"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Awakening?oldid=2804583",
+        "revision": "oldid=2804583",
+        "locator": "Awakening#Walkthrough; Awakening#Patch_History (built starter weapons)",
+        "fields": [
+          "directGrant"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Module:Weapons/data/primary?oldid=2836741",
+        "revision": "oldid=2836741",
+        "locator": "[\"Braton\"].InternalName",
+        "fields": [
+          "outputItemId"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "status": "not-applicable",
+      "note": "The documented Market transaction buys the already-built base weapon for 25,000 Credits. Awakening documents a built starter Braton, not a blueprint. No Foundry prerequisite applies to either route."
+    },
+    "note": "The cited export key is an excluded, empty-ingredient stub, not a blueprint used to buy or receive the built weapon. The stub values must not be used as a Foundry recipe or as the Market purchase price."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItemBlueprint",
+    "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItem",
+    "context": "dry-dock-quest-repair",
+    "classification": "unreleased_or_internal",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[52].uniqueName = /Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItemBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItemBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportResources.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportResources.json[\"/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItem\"].name = /Lotus/Language/Railjack/RailjackHullName",
+        "fields": [
+          "outputItemId",
+          "localizationKey"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/dict.en.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "dict.en.json[\"/Lotus/Language/Railjack/RailjackHullName\"] = FUSELAGE",
+        "fields": [
+          "outputName"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Rising_Tide?oldid=2830201",
+        "revision": "oldid=2830201",
+        "locator": "Rising Tide#Recover_the_Railjack's_Fuselage:_Ares,_Mars; Rising Tide#Repair_the_Railjack_Fuselage_in_the_Dry_Dock",
+        "fields": [
+          "context",
+          "prerequisites",
+          "repairCredits",
+          "repairMaterials",
+          "disputedRepairTime"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/26-1-0",
+        "revision": "PC 26.1.0",
+        "locator": "Rising Tide > The Broken Vessel (six recovered components restored at the Dry Dock)",
+        "fields": [
+          "context",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+        "revision": "PC 39.0.0",
+        "locator": "Quest Changes > The Rising Tide Quest Order Changes (requires The War Within)",
+        "fields": [
+          "prerequisites"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "status": "documented",
+      "note": "Complete The War Within, progress Rising Tide to recover the Fuselage at Ares, Mars, and deposit resources at the Dry Dock after installing Cephalon Cy."
+    },
+    "note": "The excluded export record has no ingredients, 10,000 Credits and 60 seconds. The separate quest repair documents 25,000 Credits plus 250 Plastids, 1,250 Rubedo and 3 Neural Sensors, after the component has been recovered. These are Dry Dock repair requirements, not Orbiter Foundry inputs. The Wiki’s table says 2 minutes while its prose says 1 minute; no exact repair time is asserted."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItemBlueprint",
+    "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItem",
+    "context": "dry-dock-quest-repair",
+    "classification": "unreleased_or_internal",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[50].uniqueName = /Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItemBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItemBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportResources.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportResources.json[\"/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItem\"].name = /Lotus/Language/Railjack/RailjackHoodBraceName",
+        "fields": [
+          "outputItemId",
+          "localizationKey"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/dict.en.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "dict.en.json[\"/Lotus/Language/Railjack/RailjackHoodBraceName\"] = PROPULSION SYSTEMS",
+        "fields": [
+          "outputName"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Rising_Tide?oldid=2830201",
+        "revision": "oldid=2830201",
+        "locator": "Rising Tide#Recover_the_Railjack_Propulsion_System:_Cervantes,_Earth; Rising Tide#Repair_the_Railjack_Propulsion_System_in_the_Dry_Dock",
+        "fields": [
+          "context",
+          "prerequisites",
+          "repairCredits",
+          "repairMaterials"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/26-1-0",
+        "revision": "PC 26.1.0",
+        "locator": "Rising Tide > The Broken Vessel (six recovered components restored at the Dry Dock)",
+        "fields": [
+          "context",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+        "revision": "PC 39.0.0",
+        "locator": "Quest Changes > The Rising Tide Quest Order Changes (requires The War Within)",
+        "fields": [
+          "prerequisites"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "status": "documented",
+      "note": "Complete The War Within, progress Rising Tide to recover the Propulsion Systems at Cervantes, Earth, and deposit resources at the Dry Dock after installing Cephalon Cy."
+    },
+    "note": "The excluded export record has no ingredients, 10,000 Credits and 60 seconds. The separate quest repair documents 25,000 Credits plus 250 Cryotic, 1 Orokin Cell and 1,250 Nano Spores, after the component has been recovered. These are Dry Dock repair requirements, not Orbiter Foundry inputs."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItemBlueprint",
+    "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItem",
+    "context": "dry-dock-quest-repair",
+    "classification": "unreleased_or_internal",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[53].uniqueName = /Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItemBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItemBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportResources.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportResources.json[\"/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItem\"].name = /Lotus/Language/Railjack/RailjackNacelleLeftName",
+        "fields": [
+          "outputItemId",
+          "localizationKey"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/dict.en.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "dict.en.json[\"/Lotus/Language/Railjack/RailjackNacelleLeftName\"] = PORT NACELLE",
+        "fields": [
+          "outputName"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Rising_Tide?oldid=2830201",
+        "revision": "oldid=2830201",
+        "locator": "Rising Tide#Recover_the_Port_Nacelle:_Plato,_Lua; Rising Tide#Repair_the_Port_Nacelle_in_the_Dry_Dock",
+        "fields": [
+          "context",
+          "prerequisites",
+          "repairCredits",
+          "repairMaterials"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/26-1-0",
+        "revision": "PC 26.1.0",
+        "locator": "Rising Tide > The Broken Vessel (six recovered components restored at the Dry Dock)",
+        "fields": [
+          "context",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+        "revision": "PC 39.0.0",
+        "locator": "Quest Changes > The Rising Tide Quest Order Changes (requires The War Within)",
+        "fields": [
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/38-5-6",
+        "revision": "PC 38.5.6",
+        "locator": "Changes (Rising Tide nacelles: 5 Control Modules replaced by 500 Polymer Bundles)",
+        "fields": [
+          "repairMaterialChange"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "status": "documented",
+      "note": "Complete The War Within, progress Rising Tide to recover the Port Nacelle at Plato, Lua, and deposit resources at the Dry Dock after installing Cephalon Cy."
+    },
+    "note": "The excluded export record has no ingredients, 10,000 Credits and 60 seconds. The separate quest repair documents 25,000 Credits plus 400 Circuits, 2,000 Alloy Plate and 500 Polymer Bundle, after the component has been recovered. These are Dry Dock repair requirements, not Orbiter Foundry inputs."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItemBlueprint",
+    "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItem",
+    "context": "dry-dock-quest-repair",
+    "classification": "unreleased_or_internal",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[54].uniqueName = /Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItemBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItemBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportResources.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportResources.json[\"/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItem\"].name = /Lotus/Language/Railjack/RailjackNacelleRightName",
+        "fields": [
+          "outputItemId",
+          "localizationKey"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/dict.en.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "dict.en.json[\"/Lotus/Language/Railjack/RailjackNacelleRightName\"] = STARBOARD NACELLE",
+        "fields": [
+          "outputName"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Rising_Tide?oldid=2830201",
+        "revision": "oldid=2830201",
+        "locator": "Rising Tide#Recover_the_Starboard_Nacelle:_Tessera,_Venus; Rising Tide#Repair_the_Starboard_Nacelle_in_the_Dry_Dock",
+        "fields": [
+          "context",
+          "prerequisites",
+          "repairCredits",
+          "repairMaterials"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/26-1-0",
+        "revision": "PC 26.1.0",
+        "locator": "Rising Tide > The Broken Vessel (six recovered components restored at the Dry Dock)",
+        "fields": [
+          "context",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+        "revision": "PC 39.0.0",
+        "locator": "Quest Changes > The Rising Tide Quest Order Changes (requires The War Within)",
+        "fields": [
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/38-5-6",
+        "revision": "PC 38.5.6",
+        "locator": "Changes (Rising Tide nacelles: 5 Control Modules replaced by 500 Polymer Bundles)",
+        "fields": [
+          "repairMaterialChange"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "status": "documented",
+      "note": "Complete The War Within, progress Rising Tide to recover the Starboard Nacelle at Tessera, Venus, and deposit resources at the Dry Dock after installing Cephalon Cy."
+    },
+    "note": "The excluded export record has no ingredients, 10,000 Credits and 60 seconds. The separate quest repair documents 25,000 Credits plus 400 Circuits, 2,000 Alloy Plate and 500 Polymer Bundle, after the component has been recovered. These are Dry Dock repair requirements, not Orbiter Foundry inputs."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItemBlueprint",
+    "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItem",
+    "context": "dry-dock-quest-repair",
+    "classification": "unreleased_or_internal",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[55].uniqueName = /Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItemBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItemBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportResources.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportResources.json[\"/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItem\"].name = /Lotus/Language/Railjack/RailjackTailName",
+        "fields": [
+          "outputItemId",
+          "localizationKey"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/dict.en.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "dict.en.json[\"/Lotus/Language/Railjack/RailjackTailName\"] = TAIL SECTION",
+        "fields": [
+          "outputName"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Rising_Tide?oldid=2830201",
+        "revision": "oldid=2830201",
+        "locator": "Rising Tide#Recover_the_Tail_Section:_Berehynia,_Sedna; Rising Tide#Repair_the_Tail_Section_in_the_Dry_Dock",
+        "fields": [
+          "context",
+          "prerequisites",
+          "repairCredits",
+          "repairMaterials"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/26-1-0",
+        "revision": "PC 26.1.0",
+        "locator": "Rising Tide > The Broken Vessel (six recovered components restored at the Dry Dock)",
+        "fields": [
+          "context",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+        "revision": "PC 39.0.0",
+        "locator": "Quest Changes > The Rising Tide Quest Order Changes (requires The War Within)",
+        "fields": [
+          "prerequisites"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "status": "documented",
+      "note": "Complete The War Within, progress Rising Tide to recover the Tail Section at Berehynia, Sedna, and deposit resources at the Dry Dock after installing Cephalon Cy."
+    },
+    "note": "The excluded export record has no ingredients, 10,000 Credits and 60 seconds. The separate quest repair documents 25,000 Credits plus 750 Ferrite, 300 Polymer Bundle and 250 Cryotic, after the component has been recovered. These are Dry Dock repair requirements, not Orbiter Foundry inputs."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItemBlueprint",
+    "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItem",
+    "context": "dry-dock-quest-repair",
+    "classification": "unreleased_or_internal",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[51].uniqueName = /Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItemBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItemBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "exportVisibility",
+          "stubIngredients",
+          "stubBuildCredits",
+          "stubBuildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportResources.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportResources.json[\"/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItem\"].name = /Lotus/Language/Railjack/RailjackHoodName",
+        "fields": [
+          "outputItemId",
+          "localizationKey"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/dict.en.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "dict.en.json[\"/Lotus/Language/Railjack/RailjackHoodName\"] = ENGINE COWLING",
+        "fields": [
+          "outputName"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Rising_Tide?oldid=2830201",
+        "revision": "oldid=2830201",
+        "locator": "Rising Tide#Recover_the_Engine_Cowling:_Orias,_Europa; Rising Tide#Repair_the_Engine_Cowling_in_the_Dry_Dock",
+        "fields": [
+          "context",
+          "prerequisites",
+          "repairCredits",
+          "repairMaterials"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/26-1-0",
+        "revision": "PC 26.1.0",
+        "locator": "Rising Tide > The Broken Vessel (six recovered components restored at the Dry Dock)",
+        "fields": [
+          "context",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+        "revision": "PC 39.0.0",
+        "locator": "Quest Changes > The Rising Tide Quest Order Changes (requires The War Within)",
+        "fields": [
+          "prerequisites"
+        ]
+      }
+    ],
+    "prerequisites": {
+      "status": "documented",
+      "note": "Complete The War Within, progress Rising Tide to recover the Engine Cowling at Orias, Europa, and deposit resources at the Dry Dock after installing Cephalon Cy."
+    },
+    "note": "The excluded export record has no ingredients, 10,000 Credits and 60 seconds. The separate quest repair documents 25,000 Credits plus 10 Detonite Ampule, 750 Ferrite and 1,000 Salvage, after the component has been recovered. These are Dry Dock repair requirements, not Orbiter Foundry inputs."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint",
+    "outputItemId": "items:/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem",
+    "context": "orbiter-foundry",
+    "classification": "verified_foundry_recipe",
+    "provenanceTier": "published-plus-disputed-credits",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/8ca032d0c3379476c8623d7361ad057a569d0ecc/ExportRecipes.json",
+        "revision": "8ca032d0c3379476c8623d7361ad057a569d0ecc",
+        "locator": "/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint (0 build Credits, 10s, consumeOnUse=true, num=1)",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/guides/quest-guide/rising-tide",
+        "revision": "2026-12-25 official quest guide",
+        "locator": "Quest Info — Craft Your Railjack Cephalon in the Orbiter Foundry",
+        "fields": [
+          "context",
+          "prerequisites"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Rising_Tide?oldid=2830201#Walkthrough",
+        "revision": "oldid=2830201",
+        "locator": "Walkthrough, Railjack Cephalon manufacturing table (15 Mutagen Sample, 15 Detonite Ampule, 15 Fieldron Sample, 10s; lists 5,000 Credits)",
+        "fields": [
+          "ingredients",
+          "buildTimeSeconds",
+          "context"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used per build)",
+        "fields": [
+          "blueprintCount"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/35-5-0",
+        "revision": "PC 35.5.0",
+        "locator": "Quest Blueprint Build Times: 10 seconds and free rush",
+        "fields": [
+          "buildTimeSeconds",
+          "rushPlatinum"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/38-5-0",
+        "revision": "PC 38.5.0",
+        "locator": "New Player Experience Improvements — Railjack Cephalon Blueprint: Removed Orokin Cell",
+        "fields": [
+          "ingredients"
+        ]
+      },
+      {
+        "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+        "revision": "PC 39.0.0",
+        "locator": "Quest progression changes: The War Within before Rising Tide",
+        "fields": [
+          "prerequisites"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
+          "count": 15
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+          "count": 15
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/Research/EnergyFragment",
+          "count": 15
+        }
+      ],
+      "buildCredits": 0,
+      "buildTimeSeconds": 10
+    },
+    "prerequisites": {
+      "status": "documented",
+      "note": "The War Within gates Rising Tide. The blueprint is granted by inbox at the start of Rising Tide and built in the Orbiter Foundry before installing it at the Dry Dock."
+    },
+    "note": "Published with 0 build Credits from pinned Public Export Plus (commit 3701c02e / 8ca032d0) per user decision, with explicit UI disclosure that DE's official manifest omits this quest blueprint and Warframe Wiki (oldid=2830201) lists 5,000 Credits. Materials (15 Mutagen Sample, 15 Detonite Ampule, 15 Fieldron Sample) and 10s build time are corroborated by DE PC 35.5.0 / 38.5.0 and Wiki."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Items/Research/CaptureKeyBlueprint",
+    "outputItemId": "items:/Lotus/Types/Keys/CorpusCaptureKey",
+    "context": "foundry-historical",
+    "classification": "verified_retired_historical_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[47].uniqueName = /Lotus/Types/Items/Research/CaptureKeyBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Items/Research/CaptureKeyBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Corpus_Void_Key?oldid=2294975",
+        "revision": "oldid=2294975",
+        "locator": "Corpus Void Key#Acquisition (Manufacturing Requirements: 1,500 Credits, 1 Corpus Cipher, 1 Corpus Datamass, 1 min; Operation: Arid Fear U9.0)",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds",
+          "context",
+          "classification"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; consumed on build)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "consumed",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/Research/CipherPlus",
+          "count": 1
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/Research/DataMassPlus",
+          "count": 1
+        }
+      ],
+      "buildCredits": 1500,
+      "buildTimeSeconds": 60
+    },
+    "note": "Retired Operation: Arid Fear (Update 9.0, 2013-07-13) event key blueprint. Kept strictly separate from active Orbiter crafting."
+  },
+  {
+    "blueprintId": "items:/Lotus/Types/Keys/NightmareRetrievalKeyBlueprint",
+    "outputItemId": "items:/Lotus/Types/Keys/NightmareKeyShipyardsRetrieval",
+    "context": "foundry-historical",
+    "classification": "verified_retired_historical_recipe",
+    "reviewer": "FoundryIndependentEvidence",
+    "sources": [
+      {
+        "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+        "revision": "sha256:998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+        "locator": "ExportRecipes[75].uniqueName = /Lotus/Types/Keys/NightmareRetrievalKeyBlueprint",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924/ExportRecipes.json",
+        "revision": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+        "locator": "ExportRecipes.json[\"/Lotus/Types/Keys/NightmareRetrievalKeyBlueprint\"]",
+        "fields": [
+          "blueprintId",
+          "outputItemId",
+          "outputQuantity",
+          "consumption",
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Tethra_Shield_Cipher?oldid=2244680",
+        "revision": "oldid=2244680",
+        "locator": "Tethra Shield Cipher (Manufacturing Requirements: 5,000 Credits, 1,000 Alloy Plate, 6 Tethra Data Fragments, 1 min; Tethra's Doom U12.4)",
+        "fields": [
+          "ingredients",
+          "buildCredits",
+          "buildTimeSeconds",
+          "context",
+          "classification"
+        ]
+      },
+      {
+        "url": "https://wiki.warframe.com/w/Foundry?oldid=2798732",
+        "revision": "oldid=2798732",
+        "locator": "Foundry#Blueprints_and_Materials (one blueprint used for a build; retained for reusable blueprints)",
+        "fields": [
+          "blueprintCount"
+        ]
+      }
+    ],
+    "expected": {
+      "outputQuantity": 1,
+      "blueprintCount": 1,
+      "consumption": "reusable",
+      "ingredients": [
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/DataFragment",
+          "count": 6
+        },
+        {
+          "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+          "count": 1000
+        }
+      ],
+      "buildCredits": 5000,
+      "buildTimeSeconds": 60
+    },
+    "note": "Retired Operation: Tethra's Doom (Update 12.4, 2014-03-05) event key blueprint. Kept strictly separate from active Orbiter crafting."
+  }
+]

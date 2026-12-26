@@ -4007,7 +4007,7 @@
           "version": "Checked-in regional pool snapshot"
         }
       ],
-      "fingerprint": "e5b810096ab9e4b57a07a806d00546facdf55b05fd9ee0e44cc048df0d87b5c4",
+      "fingerprint": "788b5aa92610297a8f89988e8b34955e590ac4b7506c93256425dd08d59dd1f5",
       "routeIds": [
         "route:01b0762ff4dfdc2a74c436a5",
         "route:02e11272cc96a09ed6ac5813",
@@ -4131,8 +4131,7 @@
           "routeId": "route:raptor-regional-resource/44918a00b37425901f87ce12",
           "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
         }
-      ],
-      "recipeDisposition": "resource blueprint projection outside acquisition scope"
+      ]
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
@@ -4450,7 +4449,7 @@
           "version": "Checked-in regional pool snapshot"
         }
       ],
-      "fingerprint": "e6e74fbe4d9e4b95703595cbbadfbd0e8b746faedb08010ec9bc8ea3c44512ae",
+      "fingerprint": "ac63b2212863c462c6d2b3ea7a41aa6db76669487be01ff187de883c0883b1ea",
       "routeIds": [
         "official-route:06c756c1e067e13265597d3b",
         "official-route:07a6db63ebf03973a523923f",
@@ -4652,8 +4651,7 @@
           "routeId": "route:f595e3201516c86af31bdbb4",
           "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
         }
-      ],
-      "recipeDisposition": "resource blueprint projection outside acquisition scope"
+      ]
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/KahlCreds",
@@ -5086,7 +5084,7 @@
           "version": "Checked-in regional pool snapshot"
         }
       ],
-      "fingerprint": "7642383e1a34e9a13acadca99fe4cabaef9381d37772c6a99f18808f046f4f12",
+      "fingerprint": "6ac8335581ab319b03f22ec49b5bde4287128c5c5dadc08ec47f7e8b1ab97d5b",
       "routeIds": [
         "official-route:02ddeb118e2cd9cd48fc85a6",
         "official-route:cd2d86d9625ee2b1af865c7f",
@@ -5310,8 +5308,7 @@
           "routeId": "route:raptor-regional-resource/d7402d33f6dcd937d24937e9",
           "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
         }
-      ],
-      "recipeDisposition": "resource blueprint projection outside acquisition scope"
+      ]
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",

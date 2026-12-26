@@ -4,7 +4,7 @@ import type {
     RequirementStatus,
     SharedRequirementPlan,
 } from "./sharedRequirementEngine";
-import type { SharedCatalogGoal, SharedCatalogPlanArgs } from "./sharedRequirementCatalog";
+import type { SharedCatalogPlanArgs } from "./sharedRequirementCatalog";
 
 export type FoundryCraftingSource = {
     label: string;
@@ -60,6 +60,15 @@ export type FoundryCraftingPlanSummary = {
     missingCredits: number;
     recipe: RequirementRecipe | null;
 };
+
+const RARE_RESOURCE_CONVERSION_OUTPUT_IDS = new Set<string>([
+    "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+    "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+    "items:/Lotus/Types/Items/MiscItems/Neurode",
+    "items:/Lotus/Types/Items/MiscItems/Morphic",
+    "items:/Lotus/Types/Items/MiscItems/ControlModule",
+    "items:/Lotus/Types/Items/MiscItems/Gallium",
+]);
 
 function isBlueprintDisplayName(name: string | null | undefined): boolean {
     if (!name) return false;
@@ -161,8 +170,7 @@ export function findRecipeForBlueprint(
  * When inspecting a blueprint that maps to a verified output recipe (e.g. Akbronco Prime Blueprint ->
  * Akbronco Prime), plans the output recipe directly (ignoring already-owned copies of the finished
  * output so crafting another copy from the blueprint checks blueprint ownership, sub-components,
- * and build Credits). Falls back to ingredient-only goals (with `rootStatus: undefined`) only when
- * no verified output recipe exists.
+ * and build Credits). An ambiguous or missing recipe does not produce a Foundry plan.
  */
 export function buildFoundryCraftingPlan(args: {
     catalogId: string;
@@ -170,11 +178,13 @@ export function buildFoundryCraftingPlan(args: {
     counts: Record<string, number>;
     credits: number;
     completedPrereqs: Record<string, boolean>;
+    explicitCompletedPrereqs?: Record<string, boolean>;
+    spoilerProtection?: boolean;
     vaultTrader?: SharedCatalogPlanArgs["vaultTrader"];
     recipesByOutput: Readonly<Record<string, readonly RequirementRecipe[]>>;
     buildPlan: (planArgs: SharedCatalogPlanArgs) => SharedRequirementPlan;
-    fallbackBlueprintRequirements?: ReadonlyArray<{ catalogId: string; count: number }>;
     getSourceGroup?: (label: string) => string;
+    preferredRecipeId?: string | null;
 }): FoundryCraftingPlanSummary {
     const {
         catalogId,
@@ -182,20 +192,35 @@ export function buildFoundryCraftingPlan(args: {
         counts,
         credits,
         completedPrereqs,
+        explicitCompletedPrereqs,
+        spoilerProtection,
         vaultTrader,
         recipesByOutput,
         buildPlan,
-        fallbackBlueprintRequirements = [],
         getSourceGroup,
+        preferredRecipeId,
     } = args;
 
+    // Never default planetary rare-resource Platinum/unreleased conversion recipes to "craft"
+    // when planning parent equipment dossiers — doing so charges phantom 15,000 Cr/unit and
+    // explodes Control Module / Gallium / Morphics into 55,000-material subtrees.
     const recipePreferences: Record<string, "acquire" | "craft"> = Object.fromEntries(
-        Object.keys(recipesByOutput).map((itemId) => [itemId, "craft" as const]),
+        Object.keys(recipesByOutput).map((itemId) => [
+            itemId,
+            RARE_RESOURCE_CONVERSION_OUTPUT_IDS.has(itemId) && itemId !== catalogId
+                ? ("acquire" as const)
+                : ("craft" as const),
+        ]),
     );
 
     const blueprintRecipe = isBlueprint ? findRecipeForBlueprint(recipesByOutput, catalogId) : null;
+    const sortedOutputRecipes = !isBlueprint
+        ? [...(recipesByOutput[catalogId] ?? [])].sort(
+            (a, b) => (a.outputQuantity ?? Number.MAX_SAFE_INTEGER) - (b.outputQuantity ?? Number.MAX_SAFE_INTEGER) || a.id.localeCompare(b.id),
+        )
+        : [];
     const outputRecipe = !isBlueprint
-        ? (recipesByOutput[catalogId]?.find((r) => r.outputItemId === catalogId) ?? recipesByOutput[catalogId]?.[0] ?? null)
+        ? (sortedOutputRecipes.find((r) => r.outputItemId === catalogId) ?? sortedOutputRecipes[0] ?? null)
         : blueprintRecipe;
 
     if (isBlueprint && blueprintRecipe) {
@@ -220,6 +245,8 @@ export function buildFoundryCraftingPlan(args: {
             }],
             inventory: { counts: countsForBlueprintCraft, credits },
             completedPrereqs,
+            explicitCompletedPrereqs,
+            spoilerProtection,
             vaultTrader,
             planPreferenceByItem: recipePreferences,
             preferredRecipeIdByItem: { [targetId]: blueprintRecipe.id },
@@ -234,44 +261,38 @@ export function buildFoundryCraftingPlan(args: {
         };
     }
 
-    if (isBlueprint) {
-        const goals: SharedCatalogGoal[] = fallbackBlueprintRequirements.map((requirement, index) => ({
-            id: `detail-blueprint-requirement-${index}`,
-            type: "item",
-            catalogId: String(requirement.catalogId),
-            qty: requirement.count,
-            isActive: true,
-        }));
-        const plan = buildPlan({
-            goals,
-            inventory: { counts, credits },
-            completedPrereqs,
-            vaultTrader,
-            planPreferenceByItem: recipePreferences,
-        });
-        const missingCredits = plan.currencyNeeds.find((entry) => entry.currencyId === "currency:credits")?.remaining ?? 0;
-        return {
-            nodes: plan.goals.map((goal) => toFoundryCraftingNode(goal.root, counts, getSourceGroup)),
-            missingCredits,
-            recipe: null,
-        };
-    }
+    if (!outputRecipe) return { nodes: [], missingCredits: 0, recipe: null };
 
+    const pinnedRecipe = preferredRecipeId
+        ? sortedOutputRecipes.find((r) => r.id === preferredRecipeId) ?? null
+        : null;
+    const effectiveRecipe = pinnedRecipe ?? outputRecipe;
+    const requestedQty = typeof effectiveRecipe.outputQuantity === "number" && effectiveRecipe.outputQuantity > 0
+        ? effectiveRecipe.outputQuantity
+        : 1;
     recipePreferences[catalogId] = "craft";
+    // Inspecting an output item's Crafting Tree asks "how do I craft 1 Foundry batch of this recipe?",
+    // so already owning the finished output must never collapse/hide the Crafting Tree tab or its batch picker.
+    const countsForOutputCraft: Record<string, number> = Object.prototype.hasOwnProperty.call(counts, catalogId)
+        ? { ...counts, [catalogId]: 0 }
+        : counts;
     const plan = buildPlan({
-        goals: [{ id: "detail-crafting-tree", type: "item", catalogId, qty: 1, isActive: true }],
-        inventory: { counts, credits },
+        goals: [{ id: "detail-crafting-tree", type: "item", catalogId, qty: requestedQty, isActive: true }],
+        inventory: { counts: countsForOutputCraft, credits },
         completedPrereqs,
+        explicitCompletedPrereqs,
+        spoilerProtection,
         vaultTrader,
         planPreferenceByItem: recipePreferences,
+        preferredRecipeIdByItem: { [catalogId]: effectiveRecipe.id },
     });
     const missingCredits = plan.currencyNeeds.find((entry) => entry.currencyId === "currency:credits")?.remaining ?? 0;
     const root = plan.goals[0]?.root;
     const selectedOutputRecipe = (root?.recipeId
-        ? recipesByOutput[catalogId]?.find((r) => r.id === root.recipeId)
-        : undefined) ?? outputRecipe;
+        ? sortedOutputRecipes.find((r) => r.id === root.recipeId)
+        : undefined) ?? effectiveRecipe;
     return {
-        nodes: root?.children.map((child) => toFoundryCraftingNode(child, counts, getSourceGroup)) ?? [],
+        nodes: root?.children.map((child) => toFoundryCraftingNode(child, countsForOutputCraft, getSourceGroup)) ?? [],
         rootStatus: root?.status,
         missingCredits,
         recipe: selectedOutputRecipe,

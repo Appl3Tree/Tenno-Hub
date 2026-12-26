@@ -20,7 +20,7 @@ import { loadItemAcquisitionMethodsData } from "../itemAcquisitionMethodsLoader"
 
 function stubBucketFetch() {
     const fetchMock = vi.fn(async (url: string) => {
-        const asset = url.match(/data\/acquisition-buckets\/v1\/\d{3}\.json\.gz$/)?.[0];
+        const asset = url.match(/data\/(?:acquisition-fp\/buckets\/\d{3}\.[0-9a-f]{12}|acquisition-buckets\/v1\/\d{3})\.json\.gz$/)?.[0];
         if (!asset) throw new Error(`Unexpected acquisition asset: ${url}`);
         return new Response(await readFile(new URL(`../../../../public/${asset}`, import.meta.url)));
     });

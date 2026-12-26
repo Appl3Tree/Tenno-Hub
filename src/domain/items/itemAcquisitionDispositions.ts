@@ -1,6 +1,7 @@
 import { alternatePrefixCatalogId } from "../../catalog/items/itemAcquisition";
 import { getCanonicalCatalogId } from "../catalog/catalogIdentity";
 import { FULL_CATALOG, type CatalogId } from "../catalog/loadFullCatalog";
+import { acquisitionDispositionsPath } from "./acquisitionRouteBuckets";
 
 export type ItemAcquisitionDispositionStatus =
     | "vaulted"
@@ -50,7 +51,7 @@ export function seedLoadedItemAcquisitionDispositions(
 async function fetchDispositionsJson(): Promise<Record<string, ItemAcquisitionDisposition>> {
     const rawBaseUrl = import.meta.env?.BASE_URL ?? "/";
     const baseUrl = rawBaseUrl.endsWith("/") ? rawBaseUrl : `${rawBaseUrl}/`;
-    const response = await fetch(`${baseUrl}data/acquisition-dispositions.v1.auto.json.gz`);
+    const response = await fetch(`${baseUrl}${acquisitionDispositionsPath()}`);
     if (!response.ok) throw new Error(`Failed to load acquisition dispositions (${response.status}).`);
     const body = response.body;
     if (!body) throw new Error("Acquisition dispositions snapshot has no response body.");

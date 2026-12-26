@@ -1,13 +1,14 @@
 // GoalCard — individual goal expansion card with tree view.
 // Extracted from Goals.tsx (Phase 5 decomposition).
 
-import { Suspense, lazy, memo, useState, useCallback } from "react";
+import { Suspense, lazy, memo, useState, useCallback, useMemo } from "react";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { ItemAcquisitionMethods } from "../../components/acquisition/ItemAcquisitionMethods";
 import { createPortal } from "react-dom";
 import { useTrackerStore } from "../../store/store";
 import { useShallow } from "zustand/react/shallow";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
+import { isNonPlayableCatalogRecord } from "../../domain/catalog/unreleasedCatalogRecords";
 import { CARD_STYLE, safeInt } from "./goalsUtils";
 
 const LazyCraftingTreeModal = lazy(() =>
@@ -60,15 +61,12 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
     const setGoalQty = useTrackerStore((s) => s.setGoalQty);
     const setGoalNote = useTrackerStore((s) => s.setGoalNote);
 
-    const [inactiveRoot, setInactiveRoot] = useState<RequirementPlanNode>();
     const [isTreeOpen, setIsTreeOpen] = useState(false);
     const [showDetails, setShowDetails] = useState(false);
-
-    const openTree = useCallback(() => {
-        if (!d?.catalogId) return;
-        if (!planRoot) setInactiveRoot(previewInactiveGoal(goalId));
-        setIsTreeOpen(true);
-    }, [d, goalId, planRoot, previewInactiveGoal]);
+    const closeTree = useCallback(() => setIsTreeOpen(false), []);
+    const isInactiveItem = d?.isActive === false && d.goalKind === "item";
+    const inactiveRoot = useMemo(() => isTreeOpen && isInactiveItem ? previewInactiveGoal(goalId) : undefined,
+        [isTreeOpen, isInactiveItem, goalId, previewInactiveGoal]);
 
     if (!d) return null;
 
@@ -82,7 +80,8 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
     const nearlyDone = !done && pct >= 90;
     const kindLabel = goalKind === "arcane" ? "Arcane" : goalKind === "mod" ? "Mod" : "Item";
     const detailRef = getSearchDetailRefForCatalogId(catalogId);
-    const activeTreeRoot = planRoot ?? inactiveRoot;
+    const canOpenTree = goalKind === "item" && (isActive ? Boolean(planRoot) : !isNonPlayableCatalogRecord(catalogId));
+    const treeRoot = isActive ? planRoot : inactiveRoot;
 
     return (
         <div
@@ -179,11 +178,11 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
                         onClick={() => setGoalQty(goalId, qty + 1)}
                     >+</button>
                 </div>
-                {goalKind === "item" && (
+                {canOpenTree && (
                     <button
                         type="button"
                         className="min-h-10 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:brightness-105"
-                        onClick={openTree}
+                        onClick={() => setIsTreeOpen(true)}
                     >
                         Crafting Tree
                     </button>
@@ -244,13 +243,13 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
                 </div>
             )}
 
-            {goalKind === "item" && isTreeOpen && activeTreeRoot && createPortal(
+            {canOpenTree && isTreeOpen && treeRoot && createPortal(
                 <Suspense fallback={null}>
                     <LazyCraftingTreeModal
                         title={name}
-                        subtitle={`Need ${qty.toLocaleString()} · Have ${have.toLocaleString()} · Remaining ${remaining.toLocaleString()}`}
-                        onClose={() => setIsTreeOpen(false)}
-                        root={activeTreeRoot}
+                        inactivePreview={!isActive}
+                        onClose={closeTree}
+                        root={treeRoot}
                     />
                 </Suspense>,
                 document.body

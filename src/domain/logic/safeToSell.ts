@@ -112,7 +112,7 @@ const ASSASSIN_DROP_PATH_FALLBACKS = [
     "/weapons/tenno/melee/scythe/stalkerscytheweapon",
     "/weapons/tenno/melee/swords/stalkertwo/stalkertwogreatsword",
     "/weapons/tenno/melee/swords/stalkertwo/stalkertwosmallsword",
-    "/weapons/corpus/pistols/corpushandshotgun/corphandcannon",
+    "/weapons/corpus/pistols/corpushandshotgun/corpushandcannon",
     "/weapons/grineer/pistols/grineerhandshotgun/grineerhandcannon",
     "/weapons/tenno/melee/hammer/throwinghammer",
     "/upgrades/skins/effects/avatarsmokea",

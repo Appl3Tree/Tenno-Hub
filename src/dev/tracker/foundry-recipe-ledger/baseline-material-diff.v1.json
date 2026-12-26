@@ -1,0 +1,2920 @@
+{
+  "baseline": {
+    "commit": "0f69ac0d405a25f905c0da81c19a963501abd180",
+    "deployedBuildId": "0f69ac0",
+    "sha256": "bf1762d008b72b47cf5773dbfb7ea5ff280b52e69059b769478669b6b572459e"
+  },
+  "entries": [
+    {
+      "key": "[\"items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItemBlueprint\",\"items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItemBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItemBlueprint\",\"items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItemBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItemBlueprint\",\"items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItemBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItemBlueprint\",\"items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItemBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItemBlueprint\",\"items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItemBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItemBlueprint\",\"items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItemBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/ArmourAttachments/DaedelusChestPlateBlueprint\",\"items:/Lotus/Upgrades/Skins/Armor/SetThreeWinged/SetThreeChestArmor\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Armor/SetThreeWinged/SetThreeChestArmor",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 350
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 500
+              }
+            ],
+            "buildCredits": 20000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/ArmourAttachments/DaedelusChestPlateBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/ArmourAttachments/DaedelusLeftLegBlueprint\",\"items:/Lotus/Upgrades/Skins/Armor/SetThreeWinged/SetThreeLegArmor\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Armor/SetThreeWinged/SetThreeLegArmor",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 350
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 500
+              }
+            ],
+            "buildCredits": 20000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/ArmourAttachments/DaedelusLeftLegBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/ArmourAttachments/DaedelusLeftShoulderBlueprint\",\"items:/Lotus/Upgrades/Skins/Armor/SetThreeWinged/SetThreeArmArmor\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Armor/SetThreeWinged/SetThreeArmArmor",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 350
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 500
+              }
+            ],
+            "buildCredits": 20000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/ArmourAttachments/DaedelusLeftShoulderBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/ArmourAttachments/EdoChestPlateBlueprint\",\"items:/Lotus/Upgrades/Skins/Armor/SetTwoSamurai/SetTwoChestArmor\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Armor/SetTwoSamurai/SetTwoChestArmor",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 350
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 500
+              }
+            ],
+            "buildCredits": 20000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/ArmourAttachments/EdoChestPlateBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/ArmourAttachments/EdoLeftLegBlueprint\",\"items:/Lotus/Upgrades/Skins/Armor/SetTwoSamurai/SetTwoLegArmor\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Armor/SetTwoSamurai/SetTwoLegArmor",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 350
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 500
+              }
+            ],
+            "buildCredits": 20000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/ArmourAttachments/EdoLeftLegBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/ArmourAttachments/EdoLeftShoulderBlueprint\",\"items:/Lotus/Upgrades/Skins/Armor/SetTwoSamurai/SetTwoArmArmor\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Armor/SetTwoSamurai/SetTwoArmArmor",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 350
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 500
+              }
+            ],
+            "buildCredits": 20000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/ArmourAttachments/EdoLeftShoulderBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/ArmourAttachments/EosChestPlateBlueprint\",\"items:/Lotus/Upgrades/Skins/Armor/SetOneChestArmor\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Armor/SetOneChestArmor",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 350
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 500
+              }
+            ],
+            "buildCredits": 20000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/ArmourAttachments/EosChestPlateBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/ArmourAttachments/EosLeftLegBlueprint\",\"items:/Lotus/Upgrades/Skins/Armor/SetOneLegArmor\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Armor/SetOneLegArmor",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 350
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 500
+              }
+            ],
+            "buildCredits": 20000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/ArmourAttachments/EosLeftLegBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/ArmourAttachments/EosLeftShoulderBlueprint\",\"items:/Lotus/Upgrades/Skins/Armor/SetOneArmArmor\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Armor/SetOneArmArmor",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 350
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 500
+              }
+            ],
+            "buildCredits": 20000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/ArmourAttachments/EosLeftShoulderBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/Components/BrandRemovalBlueprint\",\"items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem\",\"orbiter-foundry\"]",
+      "change": "added",
+      "fields": [],
+      "before": [],
+      "after": [
+        {
+          "recipeId": "public-export:/Lotus/Types/Recipes/Components/BrandRemovalBlueprint",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
+                "count": 20
+              }
+            ],
+            "buildCredits": 5000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/Components/BrandRemovalBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/Components/ControlModuleResourceBlueprint\",\"items:/Lotus/Types/Items/MiscItems/ControlModule\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "alecaframe:/Lotus/Types/Items/MiscItems/ControlModule",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 10000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 10000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+                "count": 25000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 10000
+              }
+            ],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 3600
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/Components/ControlModuleResourceBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/Components/GalliumResourceBlueprint\",\"items:/Lotus/Types/Items/MiscItems/Gallium\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "alecaframe:/Lotus/Types/Items/MiscItems/Gallium",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 10000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+                "count": 25000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "count": 5000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 10000
+              }
+            ],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 3600
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/Components/GalliumResourceBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/Components/MorphicsResourceBlueprint\",\"items:/Lotus/Types/Items/MiscItems/Morphic\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "alecaframe:/Lotus/Types/Items/MiscItems/Morphic",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 10000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+                "count": 25000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "count": 5000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 10000
+              }
+            ],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 3600
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/Components/MorphicsResourceBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint\",\"items:/Lotus/Types/Recipes/Components/VorBoltRemoverFakeItem\",\"orbiter-foundry\"]",
+      "change": "added",
+      "fields": [],
+      "before": [],
+      "after": [
+        {
+          "recipeId": "public-export:/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "count": 240
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 450
+              }
+            ],
+            "buildCredits": 100,
+            "buildTimeSeconds": 10
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelMaskBlueprint\",\"items:/Lotus/Upgrades/Skins/Sentinels/Masks/ThanoTechMask\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Sentinels/Masks/ThanoTechMask",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechPartSystemsItem",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
+                "count": 30
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem",
+                "count": 20
+              }
+            ],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelMaskBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelSkinBlueprint\",\"items:/Lotus/Upgrades/Skins/Sentinels/Skins/ThanotechSentinelSkin\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Sentinels/Skins/ThanotechSentinelSkin",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechPartSystemsItem",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
+                "count": 30
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem",
+                "count": 20
+              }
+            ],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelSkinBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelTailBlueprint\",\"items:/Lotus/Upgrades/Skins/Sentinels/Tails/ThanoTechTail\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Sentinels/Tails/ThanoTechTail",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechPartSystemsItem",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
+                "count": 30
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem",
+                "count": 20
+              }
+            ],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelTailBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelWingsBlueprint\",\"items:/Lotus/Upgrades/Skins/Sentinels/Wings/ThanoTechWings\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Sentinels/Wings/ThanoTechWings",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
+                "count": 2
+              },
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechPartSystemsItem",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
+                "count": 30
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem",
+                "count": 20
+              }
+            ],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelWingsBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageArmsBlueprint\",\"items:/Lotus/Upgrades/Skins/Operator/Armour/Mage/MageArmourArms\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Operator/Armour/Mage/MageArmourArms",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem",
+                "count": 15
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishScalesItem",
+                "count": 30
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreBAlloyBItem",
+                "count": 200
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Eidolonium",
+                "count": 30
+              }
+            ],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageArmsBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageBodyBlueprint\",\"items:/Lotus/Upgrades/Skins/Operator/Armour/Mage/MageArmourBody\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Operator/Armour/Mage/MageArmourBody",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem",
+                "count": 15
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishScalesItem",
+                "count": 30
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonOreAAlloyAItem",
+                "count": 70
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Eidolonium",
+                "count": 15
+              }
+            ],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageBodyBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageHeadBlueprint\",\"items:/Lotus/Upgrades/Skins/Operator/Armour/Mage/MageArmourHead\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Operator/Armour/Mage/MageArmourHead",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem",
+                "count": 10
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishScalesItem",
+                "count": 10
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/RareOreAAlloyAItem",
+                "count": 50
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Eidolonium",
+                "count": 35
+              }
+            ],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageHeadBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageHipBlueprint\",\"items:/Lotus/Upgrades/Skins/Operator/Skirts/SkirtG\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Operator/Skirts/SkirtG",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem",
+                "count": 5
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishScalesItem",
+                "count": 20
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonOreAAlloyAItem",
+                "count": 50
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Eidolonium",
+                "count": 10
+              }
+            ],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageHipBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageLegsBlueprint\",\"items:/Lotus/Upgrades/Skins/Operator/Armour/Mage/MageArmourLegs\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Upgrades/Skins/Operator/Armour/Mage/MageArmourLegs",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem",
+                "count": 15
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishScalesItem",
+                "count": 30
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem",
+                "count": 300
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Eidolonium",
+                "count": 30
+              }
+            ],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/OperatorArmour/OperatorArmourMageLegsBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint\",\"items:/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem\",\"orbiter-foundry\"]",
+      "change": "added",
+      "fields": [],
+      "before": [],
+      "after": [
+        {
+          "recipeId": "public-export-plus:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
+                "count": 15
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+                "count": 15
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Research/EnergyFragment",
+                "count": 15
+              }
+            ],
+            "buildCredits": 0,
+            "buildTimeSeconds": 10
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/RailjackResourceRecipes/AucruxBlueprint\",\"items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
+                "count": 350
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 5500
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Research/EnergyFragment",
+                "count": 300
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 120
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/AucruxBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/RailjackResourceRecipes/BracoidBlueprint\",\"items:/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+                "count": 13000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+                "count": 75
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
+                "count": 20
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 120
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/BracoidBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/RailjackResourceRecipes/CarbidesBlueprint\",\"items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "alecaframe:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 26000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 8500
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "count": 4000
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 120
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CarbidesBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/RailjackResourceRecipes/CopernicsBlueprint\",\"items:/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
+                "count": 800
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 8500
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+                "count": 13000
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 120
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CopernicsBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/RailjackResourceRecipes/CubicsBlueprint\",\"items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "alecaframe:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
+                "count": 5500
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 8500
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 9500
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 120
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CubicsBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/RailjackResourceRecipes/FresnelsBlueprint\",\"items:/Lotus/Types/Items/RailjackMiscItems/FresnelsRailjackItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/RailjackMiscItems/FresnelsRailjackItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
+                "count": 200
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+                "count": 40
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+                "count": 50
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 120
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/FresnelsBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/RailjackResourceRecipes/GallosBlueprint\",\"items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "alecaframe:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 18500
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "count": 1500
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+                "count": 750
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 120
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/GallosBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/RailjackResourceRecipes/IsosBlueprint\",\"items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "alecaframe:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
+                "count": 3000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 7500
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Research/EnergyFragment",
+                "count": 500
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 120
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/IsosBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/RailjackResourceRecipes/KesslersBlueprint\",\"items:/Lotus/Types/Items/RailjackMiscItems/KesslersRailjackItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/RailjackMiscItems/KesslersRailjackItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
+                "count": 400
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+                "count": 65
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+                "count": 4500
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 120
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/KesslersBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/RailjackResourceRecipes/KommsBlueprint\",\"items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+                "count": 9000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+                "count": 100
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
+                "count": 350
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 120
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/KommsBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/RailjackResourceRecipes/PustrelsBlueprint\",\"items:/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 8500
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+                "count": 52000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
+                "count": 2500
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 120
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/PustrelsBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/RailjackResourceRecipes/TrachonsBlueprint\",\"items:/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+                "count": 26000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
+                "count": 1500
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
+                "count": 45
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 120
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/TrachonsBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconABlueprint\",\"items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconAComponent\",\"orbiter-foundry\"]",
+      "change": "added",
+      "fields": [],
+      "before": [],
+      "after": [
+        {
+          "recipeId": "public-export:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconABlueprint",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 250
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/NavCode",
+                "count": 10
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "count": 100
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 1000
+              }
+            ],
+            "buildCredits": 5000,
+            "buildTimeSeconds": 10
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconABlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBBlueprint\",\"items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBComponent\",\"orbiter-foundry\"]",
+      "change": "added",
+      "fields": [],
+      "before": [],
+      "after": [
+        {
+          "recipeId": "public-export:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBBlueprint",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 250
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/NavCode",
+                "count": 10
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+                "count": 100
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 1000
+              }
+            ],
+            "buildCredits": 5000,
+            "buildTimeSeconds": 10
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCBlueprint\",\"items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCComponent\",\"orbiter-foundry\"]",
+      "change": "added",
+      "fields": [],
+      "before": [],
+      "after": [
+        {
+          "recipeId": "public-export:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCBlueprint",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
+                "count": 100
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 2000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconAComponent",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBComponent",
+                "count": 1
+              }
+            ],
+            "buildCredits": 5000,
+            "buildTimeSeconds": 10
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/Weapons/LatoBlueprint\",\"items:/Lotus/Weapons/Tenno/Pistol/Pistol\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "alecaframe:/Lotus/Weapons/Tenno/Pistol/Pistol",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [],
+            "buildCredits": 15000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/Recipes/Weapons/LatoBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportHundredBlueprint\",\"items:/Lotus/Types/Restoratives/LisetAirSupport\",\"orbiter-foundry\"]",
+      "change": "added",
+      "fields": [],
+      "before": [],
+      "after": [
+        {
+          "recipeId": "public-export:/Lotus/Types/StoreItems/Consumables/LisetAirSupportHundredBlueprint",
+          "fields": {
+            "outputQuantity": 100,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 12000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+                "count": 10
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
+                "count": 7000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+                "count": 20000
+              }
+            ],
+            "buildCredits": 40000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportHundredBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "[\"items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint\",\"items:/Lotus/Types/Restoratives/TeamAmmoTotem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Restoratives/TeamAmmoTotem",
+          "fields": {
+            "outputQuantity": 50,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+                "count": 7200
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "count": 900
+              }
+            ],
+            "buildCredits": 36000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint\",\"items:/Lotus/Types/Restoratives/TeamEnergyTotem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Restoratives/TeamEnergyTotem",
+          "fields": {
+            "outputQuantity": 50,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+                "count": 9000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "count": 900
+              }
+            ],
+            "buildCredits": 3600,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint\",\"items:/Lotus/Types/Restoratives/TeamHealTotem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Restoratives/TeamHealTotem",
+          "fields": {
+            "outputQuantity": 50,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+                "count": 108000
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "count": 1800
+              }
+            ],
+            "buildCredits": 36000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint\",\"items:/Lotus/Types/Restoratives/TeamShieldTotem\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Types/Restoratives/TeamShieldTotem",
+          "fields": {
+            "outputQuantity": 50,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+                "count": 14400
+              }
+            ],
+            "buildCredits": 36000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[\"items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint\",\"items:/Lotus/Types/Restoratives/TeamAmmoTotem\",\"orbiter-foundry\"]",
+      "change": "added",
+      "fields": [],
+      "before": [],
+      "after": [
+        {
+          "recipeId": "public-export:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 200
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "count": 25
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "[\"items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint\",\"items:/Lotus/Types/Restoratives/TeamEnergyTotem\",\"orbiter-foundry\"]",
+      "change": "added",
+      "fields": [],
+      "before": [],
+      "after": [
+        {
+          "recipeId": "public-export:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 250
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "count": 25
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "[\"items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint\",\"items:/Lotus/Types/Restoratives/TeamHealTotem\",\"orbiter-foundry\"]",
+      "change": "added",
+      "fields": [],
+      "before": [],
+      "after": [
+        {
+          "recipeId": "public-export:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 300
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+                "count": 50
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "[\"items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint\",\"items:/Lotus/Types/Restoratives/TeamShieldTotem\",\"orbiter-foundry\"]",
+      "change": "added",
+      "fields": [],
+      "before": [],
+      "after": [
+        {
+          "recipeId": "public-export:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "reusable",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+                "count": 400
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint",
+              "count": 1,
+              "consumption": "reusable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "[\"items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint\",\"items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon\",\"orbiter-foundry\"]",
+      "change": "added",
+      "fields": [],
+      "before": [],
+      "after": [
+        {
+          "recipeId": "public-export:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": 1,
+            "consumption": "consumed",
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem",
+                "count": 1
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishOilItem",
+                "count": 30
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonGemACutAItem",
+                "count": 20
+              },
+              {
+                "itemId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem",
+                "count": 10
+              }
+            ],
+            "buildCredits": 1000,
+            "buildTimeSeconds": 600
+          },
+          "blueprints": [
+            {
+              "itemId": "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint",
+              "count": 1,
+              "consumption": "consumed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEArcaPlasmor/CrpBEArcaPlasmor\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEArcaPlasmor/CrpBEArcaPlasmor",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEArcaPlasmorBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFerrox/CrpBEFerrox\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFerrox/CrpBEFerrox",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEFerroxBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEGlaxion/CrpBEGlaxion\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEGlaxion/CrpBEGlaxion",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEGlaxionBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEQuanta/CrpBEQuanta\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEQuanta/CrpBEQuanta",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEQuantaBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBETetra/CrpBETetra\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBETetra/CrpBETetra",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBETetraBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBECycron/CrpBECycron\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBECycron/CrpBECycron",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBECycronBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEPlinx/CrpBEPlinxWeapon\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEPlinx/CrpBEPlinxWeapon",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEPlinxBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Corpus/LongGuns/CrpBriefcaseLauncher/CrpBriefcaseLauncher\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Corpus/LongGuns/CrpBriefcaseLauncher/CrpBriefcaseLauncher",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseLauncherBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Corpus/Melee/CrpBriefcase2HKatana/CrpBriefcase2HKatana\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Corpus/Melee/CrpBriefcase2HKatana/CrpBriefcase2HKatana",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpBriefcase2HKatanaBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Corpus/Melee/CrpBriefcaseScythe/CrpBriefcaseScythe\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Corpus/Melee/CrpBriefcaseScythe/CrpBriefcaseScythe",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseScytheBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Corpus/Pistols/CrpIgniterPistol/CrpIgniterPistol\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Corpus/Pistols/CrpIgniterPistol/CrpIgniterPistol",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpIgniterPistolBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/Bows/GrnBow/GrnBowWeapon\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/Bows/GrnBow/GrnBowWeapon",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGrnBowBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/HeavyWeapons/GrnHeavyGrenadeLauncher\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/HeavyWeapons/GrnHeavyGrenadeLauncher",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnHeavyGrenadeLauncherBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/HeavyWeapons/Grattler/KuvaGrattler\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/HeavyWeapons/Grattler/KuvaGrattler",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGrattlerBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Drakgoon/KuvaDrakgoon\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Drakgoon/KuvaDrakgoon",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaDrakgoonBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hek/KuvaHekWeapon\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hek/KuvaHekWeapon",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaHekBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hind/KuvaHind\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hind/KuvaHind",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaHindBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Karak/KuvaKarak\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Karak/KuvaKarak",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKarakBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Kohm/KuvaKohm\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Kohm/KuvaKohm",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKohmBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Quartakk/KuvaQuartakk\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Quartakk/KuvaQuartakk",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaQuartakkBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Sobek/KuvaSobek\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Sobek/KuvaSobek",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaSobekBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Tonkor/KuvaTonkor\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Tonkor/KuvaTonkor",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaTonkorBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Zarr/KuvaZarr\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Zarr/KuvaZarr",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaZarrBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/Melee/Ghoulsaw/KuvaGhoulSaw\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/Melee/Ghoulsaw/KuvaGhoulSaw",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGhoulSawBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Kraken/KuvaKraken\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Kraken/KuvaKraken",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKrakenBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Nukor/KuvaNukor\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Nukor/KuvaNukor",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaNukorBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/LongGuns/GrnKuvaLichRifle/GrnKuvaLichRifleWeapon\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/LongGuns/GrnKuvaLichRifle/GrnKuvaLichRifleWeapon",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnKuvaLichRifleWeaponBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Grineer/Melee/GrnKuvaLichScythe/GrnKuvaLichScytheWeapon\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Grineer/Melee/GrnKuvaLichScythe/GrnKuvaLichScytheWeapon",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnKuvaLichScytheBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Tenno/Melee/Swords/CrpBigSlash/CrpBigSlash",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/CrpBigSlashBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 10000,
+            "buildTimeSeconds": 60
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    },
+    {
+      "key": "[null,\"items:/Lotus/Weapons/Tenno/Rifle/Rifle\",\"orbiter-foundry\"]",
+      "change": "removed",
+      "fields": [],
+      "before": [
+        {
+          "recipeId": "wfcd:/Lotus/Weapons/Tenno/Rifle/Rifle",
+          "fields": {
+            "outputQuantity": 1,
+            "blueprintCount": null,
+            "consumption": null,
+            "ingredients": [
+              {
+                "itemId": "items:/Lotus/Types/Recipes/Weapons/BratonBlueprint",
+                "count": 1
+              }
+            ],
+            "buildCredits": 25000,
+            "buildTimeSeconds": 43200
+          },
+          "blueprints": []
+        }
+      ],
+      "after": []
+    }
+  ]
+}

@@ -13,7 +13,8 @@ import {
 } from "../components/sources/groupedSourceHelpers";
 import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
 import { getAdversaryBlueprintWrapperInfo } from "../domain/catalog/adversaryBlueprintWrappers";
-import { getItemRequirements } from "../catalog/items/itemRequirements";
+import { getProductionCraftingUses, getProductionRecipesForBlueprint, PRODUCTION_CRAFTING_RECIPES } from "../domain/items/productionFarmingRecipes";
+import { formatFoundryDuration } from "../domain/items/foundryRecipePolicy";
 import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
 import { getSyndicateVendorPrice, parseSyndicateVendorLabel } from "../catalog/sources/syndicateVendorPricing";
 import { FULL_CATALOG, type CatalogId, type CatalogRecordBase } from "../domain/catalog/loadFullCatalog";
@@ -28,6 +29,7 @@ import { getHighestOwnedArcaneRankWithFallback } from "../domain/logic/arcaneInv
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { buildCatalogSharedRequirementPlan, getWfcdRequirementRecipes } from "../domain/logic/sharedRequirementCatalog";
 import { useWorldStateData } from "../lib/useWorldStateData";
+import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import type { VaultTrader } from "../lib/worldStateCache";
 import {
     computePlatPer100Ducats,
@@ -516,12 +518,7 @@ function formatPolarity(value: unknown): string {
 }
 
 function formatBuildDuration(seconds: number | null | undefined): string | null {
-    if (seconds == null || !Number.isFinite(seconds) || seconds <= 0) return null;
-    if (seconds < 60) return `${Math.round(seconds)}s`;
-    if (seconds < 3600) return `${Math.round(seconds / 60)}m`;
-    const hours = seconds / 3600;
-    if (hours >= 24 && hours % 24 === 0) return `${hours}h (${hours / 24}d)`;
-    return `${formatDecimal(hours, 1)}h`;
+    return formatFoundryDuration(seconds);
 }
 
 function buildWikiUrl(name: string, anchor?: string): string {
@@ -932,25 +929,26 @@ function buildCraftingTree(
     counts: Record<string, number>,
     credits: number,
     completedPrereqs: Record<string, boolean>,
+    explicitCompletedPrereqs: Record<string, boolean>,
+    spoilerProtection: boolean,
     vaultTrader?: VaultTrader | null,
+    preferredRecipeId?: string | null,
 ): FoundryCraftingPlanSummary {
-    const record = FULL_CATALOG.recordsById[catalogId as keyof typeof FULL_CATALOG.recordsById];
-    const isBlueprint = catalogId.toLowerCase().endsWith("blueprint") || (record?.displayName ?? "").toLowerCase().endsWith(" blueprint");
-    const fallbackBlueprintRequirements = isBlueprint
-        ? getItemRequirements(catalogId as never).map((req) => ({ catalogId: String(req.catalogId), count: req.count }))
-        : [];
-
+    const isBlueprint = getProductionRecipesForBlueprint(catalogId).length > 0;
+    if (!isBlueprint && !PRODUCTION_CRAFTING_RECIPES[catalogId]?.length) return EMPTY_CRAFTING_PLAN;
     return buildFoundryCraftingPlan({
         catalogId,
         isBlueprint,
         counts,
         credits,
         completedPrereqs,
+        explicitCompletedPrereqs,
+        spoilerProtection,
         vaultTrader,
-        recipesByOutput: getWfcdRequirementRecipes(),
+        recipesByOutput: PRODUCTION_CRAFTING_RECIPES,
         buildPlan: buildCatalogSharedRequirementPlan,
-        fallbackBlueprintRequirements,
         getSourceGroup,
+        preferredRecipeId,
     });
 }
 
@@ -960,30 +958,23 @@ function computeCraftedWithEntries(catalogId: string): CraftedWithEntry[] {
     const cached = CRAFTED_WITH_CACHE.get(catalogId);
     if (cached) return cached;
 
-    const displayableOutputs = new Set((FULL_CATALOG.displayableInventoryItemIds ?? []).map(String));
     const usesByOutput = new Map<string, { counts: number[]; usages: Set<string> }>();
-    for (const recipes of Object.values(getWfcdRequirementRecipes())) {
-        for (const recipe of recipes) {
-            if (!displayableOutputs.has(recipe.outputItemId) || recipe.outputItemId === catalogId) continue;
-            const matchingIngredients = recipe.ingredients.filter((ingredient) => ingredient.itemId === catalogId);
-            const matchingBlueprints = recipe.blueprints.filter((blueprint) => blueprint.itemId === catalogId);
-            if (matchingIngredients.length === 0 && matchingBlueprints.length === 0) continue;
-
-            const use = usesByOutput.get(recipe.outputItemId) ?? { counts: [], usages: new Set<string>() };
-            for (const ingredient of matchingIngredients) {
-                use.counts.push(ingredient.count);
-                use.usages.add("ingredient");
-            }
-            for (const blueprint of matchingBlueprints) {
-                use.counts.push(blueprint.count);
-                use.usages.add(blueprint.consumption === "consumed"
-                    ? "consumed blueprint"
-                    : blueprint.consumption === "reusable"
-                        ? "reusable blueprint"
-                        : "blueprint; consumption unknown");
-            }
-            usesByOutput.set(recipe.outputItemId, use);
+    for (const revUse of getProductionCraftingUses(catalogId)) {
+        if (revUse.outputItemId === catalogId) continue;
+        const use = usesByOutput.get(revUse.outputItemId) ?? { counts: [], usages: new Set<string>() };
+        use.counts.push(revUse.count);
+        if (revUse.kind === "ingredient") {
+            use.usages.add("ingredient");
+        } else {
+            const recipe = PRODUCTION_CRAFTING_RECIPES[revUse.outputItemId]?.find((r) => r.id === revUse.recipeId);
+            const bp = recipe?.blueprints.find((b) => b.itemId === catalogId);
+            use.usages.add(bp?.consumption === "consumed"
+                ? "consumed blueprint"
+                : bp?.consumption === "reusable"
+                    ? "reusable blueprint"
+                    : "blueprint; consumption unknown");
         }
+        usesByOutput.set(revUse.outputItemId, use);
     }
 
     const entries = [...usesByOutput.entries()].map(([outputId, use]) => ({
@@ -1301,6 +1292,8 @@ function SearchDetailContent(props: SearchDetailProps) {
         () => deriveCompletedMap(baseCompletedPrereqs, syndicates, masteryRank, nodeCompleted, railjackIntrinsics, counts ?? {}),
         [baseCompletedPrereqs, syndicates, masteryRank, nodeCompleted, railjackIntrinsics, counts],
     );
+    const { spoilerProtection } = useFarmingPlannerPreferences();
+
     const activeGoalPlan = useMemo(() => buildCatalogSharedRequirementPlan({
         goals: (goals ?? [])
             .filter((goal) => goal && (goal.type === "item" || goal.type === "mod" || goal.type === "arcane"))
@@ -1313,8 +1306,10 @@ function SearchDetailContent(props: SearchDetailProps) {
             })),
         inventory: { counts: counts ?? {}, credits: inventoryCredits, arcaneRanks: inventoryArcaneRanks },
         completedPrereqs,
+        explicitCompletedPrereqs: baseCompletedPrereqs,
+        spoilerProtection,
         vaultTrader: worldState?.vaultTrader,
-    }), [goals, counts, inventoryCredits, inventoryArcaneRanks, completedPrereqs, worldState?.vaultTrader]);
+    }), [goals, counts, inventoryCredits, inventoryArcaneRanks, completedPrereqs, baseCompletedPrereqs, spoilerProtection, worldState?.vaultTrader]);
 
     const activeRequirementById = useMemo(() => {
         const goalNameById = new Map(activeGoalPlan.goals.map((goal) => [goal.goalId, goal.root.name]));
@@ -1541,11 +1536,27 @@ function SearchDetailContent(props: SearchDetailProps) {
         [realCodexDescription],
     );
 
+    const [selectedRecipeSelection, setSelectedRecipeSelection] = useState<{ catalogId: string; recipeId: string } | null>(null);
+    const availableOutputRecipes = useMemo(() => {
+        if (detailRef?.kind !== "item" || !catalogId) return [];
+        const rows = PRODUCTION_CRAFTING_RECIPES[catalogId] ?? [];
+        return [...rows].sort((a, b) => {
+            const qa = a.outputQuantity ?? Number.MAX_SAFE_INTEGER;
+            const qb = b.outputQuantity ?? Number.MAX_SAFE_INTEGER;
+            if (qa !== qb) return qa - qb;
+            return a.id.localeCompare(b.id);
+        });
+    }, [catalogId, detailRef?.kind]);
+    const preferredRecipeId =
+        catalogId && selectedRecipeSelection?.catalogId === catalogId
+            ? selectedRecipeSelection.recipeId
+            : null;
+
     const craftingPlan = useMemo(
         () => (detailRef?.kind === "item" && catalogId
-            ? buildCraftingTree(catalogId, counts, inventoryCredits, completedPrereqs, worldState?.vaultTrader)
+            ? buildCraftingTree(catalogId, counts, inventoryCredits, completedPrereqs, baseCompletedPrereqs, spoilerProtection, worldState?.vaultTrader, preferredRecipeId)
             : EMPTY_CRAFTING_PLAN),
-        [catalogId, counts, inventoryCredits, completedPrereqs, detailRef, worldState],
+        [catalogId, counts, inventoryCredits, completedPrereqs, baseCompletedPrereqs, spoilerProtection, detailRef, worldState, preferredRecipeId],
     );
     const craftingTree = craftingPlan.nodes;
     const stillNeededList = useMemo(() => collectStillNeededLeaves(craftingTree), [craftingTree]);
@@ -1663,14 +1674,14 @@ function SearchDetailContent(props: SearchDetailProps) {
         isPrime && !isTradable && !isBlueprint && detailRef?.kind === "item" && isBuiltPrimeEquipmentPath,
     );
     const marketPrice = useMemo(() => {
-        if (!marketIndex || nonPlayableInfo || !entity?.name) return null;
+        if (!marketIndex || nonPlayableInfo || !entity?.name || (!isTradable && !isPrimeEquipmentSetLink)) return null;
         return lookupMarketPrice(marketIndex, {
             catalogId,
             uniqueName: detailRef?.id,
             name: entity.name,
             allowPrimeSetFallback: isPrimeEquipmentSetLink || (isPrime && !isBlueprint),
         });
-    }, [catalogId, detailRef, entity, isBlueprint, isPrime, isPrimeEquipmentSetLink, marketIndex, nonPlayableInfo]);
+    }, [catalogId, detailRef, entity, isBlueprint, isPrime, isPrimeEquipmentSetLink, isTradable, marketIndex, nonPlayableInfo]);
     const ducats = useMemo(() => {
         const val = typeof entry?.ducats === "number" ? entry.ducats : Number(rawLotusData?.ducats ?? 0);
         if (Number.isFinite(val) && val > 0) return val;
@@ -1681,7 +1692,7 @@ function SearchDetailContent(props: SearchDetailProps) {
         () => computePlatPer100Ducats(marketPrice?.avgPrice, ducats),
         [ducats, marketPrice?.avgPrice],
     );
-    const showMarketLink = Boolean(entity?.name && !nonPlayableInfo && (isTradable || isPrimeEquipmentSetLink || marketPrice !== null));
+    const showMarketLink = Boolean(entity?.name && !nonPlayableInfo && (isTradable || isPrimeEquipmentSetLink));
     const marketUrl = showMarketLink && entity?.name
         ? (marketPrice?.marketUrl ?? buildWarframeMarketUrl(entity.name, isPrimeEquipmentSetLink))
         : null;
@@ -1867,8 +1878,8 @@ function SearchDetailContent(props: SearchDetailProps) {
             ? acquisitionSummary.routeCount + acquisitionSummary.blueprintRouteCount
             : sourceEntries.length;
 
-    const buildCredits = primaryRecipe?.buildCredits ?? (typeof rawLotusData?.buildPrice === "number" ? rawLotusData.buildPrice : null);
-    const buildTimeSeconds = primaryRecipe?.buildTimeSeconds ?? (typeof rawLotusData?.buildTime === "number" ? rawLotusData.buildTime : null);
+    const buildCredits = primaryRecipe?.buildCredits ?? null;
+    const buildTimeSeconds = primaryRecipe?.buildTimeSeconds ?? null;
     const buildDurationLabel = formatBuildDuration(buildTimeSeconds);
 
     const tabs: Array<{ id: DossierTab; label: string; count?: number }> = [
@@ -1881,7 +1892,7 @@ function SearchDetailContent(props: SearchDetailProps) {
     return (
         <div
             ref={rootRef}
-            className={mode === "panel" ? "flex h-full min-h-0 flex-col" : "flex min-h-0 flex-col"}
+            className={mode === "panel" ? "flex h-full min-h-0 flex-col max-sm:overflow-y-auto max-sm:overscroll-contain" : "flex min-h-0 flex-col"}
         >
             {/* Sticky Compact Header */}
             <header className="shrink-0 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-4 py-3 sm:px-6">
@@ -2310,7 +2321,7 @@ function SearchDetailContent(props: SearchDetailProps) {
             {/* Scrollable Tab Body */}
             <div
                 ref={tabBodyRef}
-                className={mode === "panel" ? "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5" : "min-h-0 space-y-5 py-4"}
+                className={mode === "panel" ? "min-h-0 flex-1 px-4 py-4 sm:overflow-y-auto sm:overscroll-contain sm:px-6 sm:py-5" : "min-h-0 space-y-5 py-4"}
             >
                 {/* TAB 1: OVERVIEW & STATS */}
                 <div role="tabpanel" className={activeTab === "overview" ? "block" : "hidden"}>
@@ -2869,19 +2880,63 @@ function SearchDetailContent(props: SearchDetailProps) {
                                                             : `Still Needed (${stillNeededList.length} item${stillNeededList.length === 1 ? "" : "s"})`}
                                     </h2>
                                 </div>
-                                <div className="flex flex-wrap items-center gap-2 text-xs">
+                                <div className="flex flex-wrap items-center gap-2 text-xs tabular-nums">
+                                    {primaryRecipe?.outputQuantity != null && primaryRecipe.outputQuantity > 1 ? (
+                                        <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 font-medium text-[color:var(--wf-text-strong)]">
+                                            Batch Yield: {primaryRecipe.outputQuantity.toLocaleString()}×
+                                        </span>
+                                    ) : null}
                                     {buildDurationLabel ? (
                                         <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 font-medium text-[color:var(--wf-text-strong)]">
                                             Build Time: {buildDurationLabel}
                                         </span>
                                     ) : null}
-                                    {buildCredits != null && buildCredits > 0 ? (
-                                        <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 font-medium text-[color:var(--wf-text-strong)]">
-                                            Build Cost: {buildCredits.toLocaleString()} Credits
+                                    {buildCredits != null ? (
+                                        <span
+                                            className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 font-medium text-[color:var(--wf-text-strong)]"
+                                            title={primaryRecipe?.blueprints.some((bp) => bp.itemId === "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint")
+                                                ? "Unconfirmed Credits: Public Export Plus lists 0 Credits while the Warframe Wiki lists 5,000 Credits (omitted from DE's official recipe manifest)."
+                                                : undefined}
+                                        >
+                                            Build Cost: {buildCredits === 0 ? "0 Credits" : `${buildCredits.toLocaleString()} Credits`}
+                                        </span>
+                                    ) : null}
+                                    {primaryRecipe?.blueprints.some((bp) => bp.itemId === "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint") ? (
+                                        <span className="rounded-full border border-[color:var(--wf-warning)]/35 bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-[11px] font-medium text-[color:var(--wf-warning)]">
+                                            Credits unconfirmed (Plus: 0 · Wiki: 5,000)
                                         </span>
                                     ) : null}
                                 </div>
                             </div>
+                            {availableOutputRecipes.length > 1 && catalogId ? (
+                                <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Select Foundry recipe batch">
+                                    <span className="text-[11px] font-medium text-[color:var(--wf-text-dim)]">Recipe:</span>
+                                    {availableOutputRecipes.map((rec, idx) => {
+                                        const isSelected = primaryRecipe?.id === rec.id;
+                                        const bpName = rec.blueprints[0]
+                                            ? (FULL_CATALOG.recordsById[rec.blueprints[0].itemId as CatalogId]?.displayName ?? `Recipe ${idx + 1}`)
+                                            : `Recipe ${idx + 1}`;
+                                        const qtyPrefix = rec.outputQuantity != null ? `${rec.outputQuantity.toLocaleString()}×` : `#${idx + 1}`;
+                                        const distinctQty = new Set(availableOutputRecipes.map((r) => r.outputQuantity)).size > 1;
+                                        const label = distinctQty ? `${qtyPrefix} Batch` : `${qtyPrefix} · ${bpName.replace(/\s+Blueprint$/i, "")}`;
+                                        return (
+                                            <button
+                                                key={rec.id}
+                                                type="button"
+                                                aria-pressed={isSelected}
+                                                onClick={() => setSelectedRecipeSelection({ catalogId, recipeId: rec.id })}
+                                                className={`rounded-md border px-2.5 py-1 text-xs font-medium tabular-nums transition-colors ${
+                                                    isSelected
+                                                        ? "border-[color:var(--wf-accent)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
+                                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                                                } ${FOCUS_RING}`}
+                                            >
+                                                {label}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            ) : null}
 
                             {foundryReadiness.state === "ready" ? (
                                 <div className="mt-3 rounded-xl border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-4 py-3 text-sm font-medium text-[color:var(--wf-success)]">
@@ -2911,13 +2966,13 @@ function SearchDetailContent(props: SearchDetailProps) {
                                     Materials accounted for — check the Component Tree below for remaining Foundry requirements.
                                 </div>
                             ) : (
-                                <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                                <div className="mt-3 grid min-w-0 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                                     {stillNeededList.map((need) => {
                                         const canOpenDetail = Boolean(getSearchDetailRefForCatalogId(need.catalogId as never));
                                         return (
                                             <div
                                                 key={need.catalogId}
-                                                className="flex items-center justify-between gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2.5"
+                                                className="flex min-w-0 max-w-full items-center justify-between gap-2 overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2.5"
                                             >
                                                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
                                                     <DossierCatalogThumb

@@ -6,7 +6,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
 
-const PREBUILT_FULL_CATALOG_TARGET = resolve("src/domain/catalog/loadFullCatalog.ts");
+const PREBUILT_FULL_CATALOG_TARGET = resolve("src/domain/catalog/loadFullCatalog.ts").replaceAll("\\", "/");
 
 function prebuildFullCatalog(): Plugin {
     let cachedModuleCode: string | null = null;
@@ -15,7 +15,7 @@ function prebuildFullCatalog(): Plugin {
         apply: "build",
         enforce: "pre",
         load(id) {
-            if (id !== PREBUILT_FULL_CATALOG_TARGET) return null;
+            if (id.replaceAll("\\", "/") !== PREBUILT_FULL_CATALOG_TARGET) return null;
             if (cachedModuleCode === null) {
                 cachedModuleCode = execFileSync(
                     process.execPath,

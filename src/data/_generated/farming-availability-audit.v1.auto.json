@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 10046,
-  "routeCount": 58716,
+  "routesWithInheritedGates": 10044,
+  "routeCount": 58715,
   "byAvailability": {
     "currently-inaccessible": 58,
     "event-limited": 1824,
-    "permanent": 51882,
+    "permanent": 51884,
     "retired": 939,
     "rotational": 2978,
-    "unknown": 1035
+    "unknown": 1032
   },
   "byPrerequisites": {
-    "known": 22249,
-    "partially-known": 7897,
-    "unknown": 28570
+    "known": 22246,
+    "partially-known": 7898,
+    "unknown": 28571
   },
   "bySourceKind": {
     "alert": {
@@ -25,7 +25,7 @@
       "rotational": 266
     },
     "clan": {
-      "permanent": 225,
+      "permanent": 222,
       "unknown": 1
     },
     "crafting": {
@@ -36,7 +36,7 @@
       "permanent": 8115,
       "retired": 1,
       "rotational": 584,
-      "unknown": 217
+      "unknown": 214
     },
     "event": {
       "currently-inaccessible": 55,
@@ -68,13 +68,13 @@
     },
     "other": {
       "event-limited": 2,
-      "permanent": 941,
+      "permanent": 942,
       "retired": 827,
       "rotational": 120,
       "unknown": 52
     },
     "quest": {
-      "permanent": 102,
+      "permanent": 104,
       "unknown": 1
     },
     "relic": {
@@ -82,7 +82,7 @@
     },
     "vendor": {
       "event-limited": 76,
-      "permanent": 3422,
+      "permanent": 3424,
       "rotational": 1400,
       "unknown": 42
     }
@@ -249,14 +249,6 @@
       "routes": 2
     },
     {
-      "sourceId": "data:enemydrop/vem-tabook",
-      "routes": 2
-    },
-    {
-      "sourceId": "data:enemydrop/zanuka-hunter",
-      "routes": 2
-    },
-    {
       "sourceId": "data:enemymod/asteroid-raknoid",
       "routes": 2
     },
@@ -286,6 +278,14 @@
     },
     {
       "sourceId": "data:enemymod/bloodfrenzy-ramsled",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemymod/bloodfrenzy-raptor",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemymod/bloodfrenzy-trencher",
       "routes": 2
     }
   ]

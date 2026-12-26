@@ -188,7 +188,7 @@ async function runConfig(engineName, launcher, base, port, vp, theme, captureSho
 
         await page.route("**/*", (route) => {
             const u = route.request().url();
-            if (failOneBlueprintBucket && /\/data\/acquisition-buckets\/v1\/\d+\.json\.gz/i.test(u) && failedBucketCount === 0) {
+            if (failOneBlueprintBucket && /\/data\/(?:acquisition-fp\/buckets\/\d{3}\.[0-9a-f]{12}|acquisition-buckets\/v1\/\d+)\.json\.gz/i.test(u) && failedBucketCount === 0) {
                 failedBucketCount += 1;
                 return route.fulfill({ status: 503, contentType: "text/plain", body: "Simulated bucket 503" });
             }
@@ -375,7 +375,7 @@ async function runConfig(engineName, launcher, base, port, vp, theme, captureSho
             let tripped = false;
             await retryPage.route("**/*", (route) => {
                 const u = route.request().url();
-                if (!tripped && /\/data\/acquisition-buckets\/v1\/\d+\.json\.gz/i.test(u)) {
+                if (!tripped && /\/data\/(?:acquisition-fp\/buckets\/\d{3}\.[0-9a-f]{12}|acquisition-buckets\/v1\/\d+)\.json\.gz/i.test(u)) {
                     tripped = true;
                     return route.fulfill({ status: 503, contentType: "text/plain", body: "Simulated transient 503" });
                 }

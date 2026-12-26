@@ -5,6 +5,8 @@ import { gunzipSync, gzipSync } from "node:zlib";
 
 import { getCanonicalCatalogId } from "../src/domain/catalog/catalogIdentity";
 import { FULL_CATALOG, type CatalogId, type FullCatalog } from "../src/domain/catalog/loadFullCatalog";
+import { isNonPlayableCatalogRecord } from "../src/domain/catalog/unreleasedCatalogRecords";
+import { isExcludedFoundryBlueprintId, isNonFoundryOutputCatalogId } from "../src/domain/items/foundryRecipePolicy";
 import { buildCatalogAcquisitionAliases } from "./lib/catalogAcquisitionAliases";
 import { normalizeOfficialMissionRows, type OfficialRow } from "./lib/officialDropTables";
 import {
@@ -1809,13 +1811,6 @@ function enumerateExportRecipesOccurrences(params: {
 
     for (const [blueprintPath, rec] of Object.entries(exportRecipes)) {
         if (!rec.resultType) continue;
-        const bpRes = resolver.resolvePath(blueprintPath);
-        const resultRes = resolver.resolvePath(rec.resultType);
-        const outputCount = typeof rec.num === "number" && rec.num > 0 ? rec.num : 1;
-        const buildPrice = typeof rec.buildPrice === "number" ? rec.buildPrice : 0;
-        const buildTimeSeconds = typeof rec.buildTime === "number" ? rec.buildTime : 0;
-        const consumeOnUse = Boolean(rec.consumeOnUse);
-
         const overframeResearch = overframeItems[blueprintPath]?.data?.ResearchIngredients;
         const hasResearchIngredients = Array.isArray(overframeResearch) && overframeResearch.length > 0;
         const clanTechMatch = blueprintPath.match(/\/ClanTech\/([^/]+)\//)?.[1];
@@ -1831,7 +1826,19 @@ function enumerateExportRecipesOccurrences(params: {
         const clanLabSourceId = isClanResearch
             ? (clanTechMatch && DOJO_LAB_SOURCES[clanTechMatch]) || "data:dojo/research"
             : undefined;
+        const craftRowIndex = rowIndex++;
+        const replicationRowIndex = clanLabSourceId ? rowIndex++ : null;
+        const bpId = `items:${blueprintPath}`;
+        const outId = `items:${rec.resultType}`;
+        if (isExcludedFoundryBlueprintId(bpId) || isNonFoundryOutputCatalogId(outId)
+            || isNonPlayableCatalogRecord(bpId) || isNonPlayableCatalogRecord(outId)) continue;
 
+        const bpRes = resolver.resolvePath(blueprintPath);
+        const resultRes = resolver.resolvePath(rec.resultType);
+        const outputCount = typeof rec.num === "number" && rec.num > 0 ? rec.num : 1;
+        const buildPrice = typeof rec.buildPrice === "number" ? rec.buildPrice : 0;
+        const buildTimeSeconds = typeof rec.buildTime === "number" ? rec.buildTime : 0;
+        const consumeOnUse = Boolean(rec.consumeOnUse);
         const ingredients = (rec.ingredients ?? [])
             .filter((ing): ing is { ItemType: string; ItemCount: number } =>
                 typeof ing?.ItemType === "string" && typeof ing?.ItemCount === "number",
@@ -1897,11 +1904,11 @@ function enumerateExportRecipesOccurrences(params: {
 
         const section = isClanResearch ? "ClanResearchRecipes" : "FoundryRecipes";
         out.push({
-            occurrenceId: `export-recipes:craft:${blueprintPath}:${rowIndex}`,
+            occurrenceId: `export-recipes:craft:${blueprintPath}:${craftRowIndex}`,
             dataset: "public_export_recipes",
             section,
             rawSection: "ExportRecipes.json",
-            rowIndex: rowIndex++,
+            rowIndex: craftRowIndex,
             sourceId: blueprintPath,
             rawReward: rec.resultType,
             unwrappedPath: rec.resultType,
@@ -1917,13 +1924,13 @@ function enumerateExportRecipesOccurrences(params: {
             ...resultRes,
         });
 
-        if (isClanResearch && clanLabSourceId) {
+        if (clanLabSourceId && replicationRowIndex !== null) {
             out.push({
-                occurrenceId: `export-recipes:dojo-bp:${blueprintPath}:${rowIndex}`,
+                occurrenceId: `export-recipes:dojo-bp:${blueprintPath}:${replicationRowIndex}`,
                 dataset: "public_export_recipes",
                 section: "ClanDojoBlueprintReplication",
                 rawSection: "ExportRecipes.json#ClanTech",
-                rowIndex: rowIndex++,
+                rowIndex: replicationRowIndex,
                 sourceId: clanLabSourceId,
                 rawReward: blueprintPath,
                 unwrappedPath: blueprintPath,
@@ -3186,21 +3193,21 @@ function enumeratePrimaryMechanicAndPatchNoteOccurrences(params: {
             questName: "The New Strange",
             rewardName: "Scorched Beacon Blueprint",
             path: "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconABlueprint",
-            stage: "Quest Progression Reward",
+            stage: "Return to Cephalon Simaris after synthesizing three Arid Lancer targets on Mars",
         },
         {
             questSlug: "the-new-strange",
             questName: "The New Strange",
             rewardName: "Chroma Signal Blueprint",
             path: "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBBlueprint",
-            stage: "Quest Progression Reward",
+            stage: "Complete the quest mission at Morax, Europa",
         },
         {
             questSlug: "the-new-strange",
             questName: "The New Strange",
             rewardName: "Chroma Mark Blueprint",
             path: "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCBlueprint",
-            stage: "Quest Progression Reward",
+            stage: "Complete Revisit the Derelict at Alator, Mars",
         },
         {
             questSlug: "the-new-strange",

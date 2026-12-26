@@ -1,6 +1,7 @@
 import { readFile, readdir, rename, writeFile, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { isExcludedFoundryBlueprintId, isNonFoundryOutputCatalogId } from "../../src/domain/items/foundryRecipePolicy";
 
 export type WarframeItemRecord = Record<string, unknown> & {
     uniqueName: string;
@@ -209,6 +210,8 @@ export function buildWfcdRequirements(files: WarframeItemsFileMap): Record<strin
 
     for (const { file, record } of entriesSortedByFile(files)) {
         if (!Array.isArray(record.components) || record.components.length === 0) continue;
+        const outputCatalogId = `items:${record.uniqueName}`;
+        if (isNonFoundryOutputCatalogId(outputCatalogId)) continue;
         const components = record.components.map((rawComponent, index) => {
             if (!isRecord(rawComponent) || !nonEmptyString(rawComponent.uniqueName)) {
                 throw new Error(`${file} (${record.uniqueName}).components[${index}] has no valid uniqueName`);
@@ -224,6 +227,7 @@ export function buildWfcdRequirements(files: WarframeItemsFileMap): Record<strin
             }
             return { catalogId: `items:${rawComponent.uniqueName}`, count };
         });
+        if (components.some((c) => isExcludedFoundryBlueprintId(c.catalogId))) continue;
         const catalogId = `items:${record.uniqueName}`;
         if (output[catalogId]) throw new Error(`Duplicate requirements output ${catalogId} (${file})`);
         output[catalogId] = {
@@ -275,6 +279,8 @@ export function buildWfcdCraftingProducts(files: WarframeItemsFileMap): WfcdCraf
 
     for (const { file, record } of records) {
         if (!Array.isArray(record.components) || record.components.length === 0) continue;
+        const outputItemId = `items:${record.uniqueName}`;
+        if (isNonFoundryOutputCatalogId(outputItemId)) continue;
         const componentCounts = new Map<string, number>();
 
         for (const [index, rawComponent] of record.components.entries()) {
@@ -301,6 +307,7 @@ export function buildWfcdCraftingProducts(files: WarframeItemsFileMap): WfcdCraf
             itemId: `items:${itemPath}`,
             count,
         })).sort((a, b) => a.itemId.localeCompare(b.itemId));
+        if (components.some((c) => isExcludedFoundryBlueprintId(c.itemId))) continue;
 
         const outputQuantity = nullablePositiveInteger(record.buildQuantity, `${file} (${record.uniqueName}).buildQuantity`);
         const buildCredits = nullableNonnegativeNumber(record.buildPrice, `${file} (${record.uniqueName}).buildPrice`);

@@ -1,261 +1,116 @@
+import { readFileSync } from "node:fs";
+import { FULL_CATALOG_BASE } from "../../src/domain/catalog/loadFullCatalog";
+import { isNonPlayableCatalogRecord } from "../../src/domain/catalog/unreleasedCatalogRecords";
+import { isExcludedFoundryBlueprintId, isExcludedFoundryRecipe, isNonFoundryOutputCatalogId } from "../../src/domain/items/foundryRecipePolicy";
+import { validateFoundryRecipeGraphInvariants } from "../../src/domain/items/foundryRecipeValidation";
+import { WfcdCraftingProductsSchema, NormalizedRecipeSchema } from "../../src/domain/items/normalizedFarmingData";
+import type { RequirementRecipe } from "../../src/domain/logic/sharedRequirementEngine";
+import craftingProductsJson from "../../src/data/_generated/wfcd-crafting-products.v1.auto.json";
+import approvedRecipes from "../../src/data/_generated/farming-recipes.v1.auto.json";
 import { buildRestorativeBatchRecipes } from "./restorativeBatchRecipes";
 import { buildLandingCraftRecipes } from "./landingCraftRewardIndex";
 import { buildExportedFoundryRecipes } from "./exportedFoundryRecipes";
-import { isAdversaryBlueprintWrapperId } from "../../src/domain/catalog/adversaryBlueprintWrappers";
-import { FULL_CATALOG } from "../../src/domain/catalog/loadFullCatalog";
-import craftingProductsJson from "../../src/data/_generated/wfcd-crafting-products.v1.auto.json";
-import approvedRecipes from "../../src/data/_generated/farming-recipes.v1.auto.json";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { getItemRequirements, getPublicCraftingBlueprintCatalogIdForOutput, resolveItemRequirementGraph } from "../../src/catalog/items/itemRequirements";
-import { getAllWikiBlueprintReferencedCatalogIds, getWikiBlueprintCraftingMetadata } from "../../src/catalog/items/wikiBlueprintRequirements";
-import { WfcdCraftingProductsSchema, NormalizedRecipeSchema } from "../../src/domain/items/normalizedFarmingData";
 import { applyFarmingPlannerOverrides, FarmingPlannerOverrideSetSchema } from "./farmingPlannerOverrides";
-import type { CatalogId } from "../../src/domain/catalog/loadFullCatalog";
-import type { RequirementBlueprint, RequirementRecipe } from "../../src/domain/logic/sharedRequirementEngine";
-export type ExportRecipeConsumptionRecord = {
-    consumeOnUse?: boolean;
-    resultType?: string;
-};
+import { loadFoundryRecipeExports, projectExportRecipe } from "./foundryRecipeExports";
 
-/**
- * Update 45 (Tau) Warframe and Sentient weapon component blueprints verified
- * in WFCD All.json, DE official PC drop tables, and Warframe Wiki (Brysko,
- * Kullervo Prime, Vondar, Rain & Shine, Dabormu), whose Public Export Plus
- * ExportRecipes.json snapshot at commit 8ca032d0 predates Update 45.
- * ExportRecipes[path] always takes precedence once synced.
- */
-const UPDATE_45_CONSUMED_COMPONENT_BLUEPRINT_PATHS: Readonly<Record<string, true>> = {
-    "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisBlueprint": true,
-    "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetBlueprint": true,
-    "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsBlueprint": true,
-    "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisBlueprint": true,
-    "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetBlueprint": true,
-    "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsBlueprint": true,
-    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrelBlueprint": true,
-    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiverBlueprint": true,
-    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStockBlueprint": true,
-    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntletBlueprint": true,
-    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntletBlueprint": true,
-    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBladeBlueprint": true,
-    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandleBlueprint": true,
-};
+// Live Foundry recipes missing from the approved and WFCD candidate inputs.
+const REVIEWED_OFFICIAL_PAIRS = [
+    ["/Lotus/Types/Recipes/Components/BrandRemovalBlueprint", "/Lotus/Types/Recipes/Components/BrandRemovalFakeItem"],
+    ["/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint", "/Lotus/Types/Recipes/Components/VorBoltRemoverFakeItem"],
+    ["/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconABlueprint", "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconAComponent"],
+    ["/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBBlueprint", "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBComponent"],
+    ["/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCBlueprint", "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCComponent"],
+    ["/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint",
+        "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon"],
+] as const;
 
-type CatalogRecipeIndex = { recipesByOutput: Record<string, RequirementRecipe[]>; blueprintIds: Set<string>; itemIds: Set<string>; revision: number };
-const asCatalogId = (value: string) => value as CatalogId;
-
-export function buildProductionCraftingCatalog(
-    exportRecipes: Readonly<Record<string, ExportRecipeConsumptionRecord>> = {},
-): CatalogRecipeIndex {
-    const hasExportRecipes = Object.keys(exportRecipes).length > 0;
-    const resolveExportBlueprintConsumption = (
-        blueprintItemId: string,
-        outputItemId: string,
-    ): RequirementBlueprint["consumption"] => {
-        const blueprintPath = blueprintItemId.replace(/^(?:items|mods|modsets|rivens):/, "");
-        const outputPath = outputItemId.replace(/^(?:items|mods|modsets|rivens):/, "");
-        const exported = exportRecipes[blueprintPath];
-        if (exported && typeof exported.consumeOnUse === "boolean") {
-            if (exported.resultType === undefined || exported.resultType === outputPath) {
-                return exported.consumeOnUse ? "consumed" : "reusable";
-            }
-        }
-        if (hasExportRecipes && UPDATE_45_CONSUMED_COMPONENT_BLUEPRINT_PATHS[blueprintPath]) {
-            return "consumed";
-        }
-        return "unknown";
-    };
+/** Only exact blueprint/output joins contribute fields. Neither the runtime graph nor a name fallback is an input. */
+export function buildProductionCraftingCatalog(): Record<string, RequirementRecipe[]> {
+    const exports = loadFoundryRecipeExports();
     const overrides = FarmingPlannerOverrideSetSchema.parse(JSON.parse(readFileSync(
-        fileURLToPath(new URL("../data/farmingPlannerOverrides.v1.json", import.meta.url)), "utf8",
+        new URL("../data/farmingPlannerOverrides.v1.json", import.meta.url), "utf8",
     )));
-    const recipeOverrides = { ...overrides, overrides: overrides.overrides.filter((entry) => entry.entity === "recipe" && entry.targetKey.startsWith("alecaframe:")) };
+    // Acquisition generation consumes the recipe graph and emits the runtime item overrides.
+    // Use the item override source here so a new exact identity is available on the first pass.
     const applied = applyFarmingPlannerOverrides({
-        recipe: Object.fromEntries(approvedRecipes.map((recipe) => [recipe.id, recipe])),
-    }, recipeOverrides, { onlyEntities: ["recipe"] });
-    const stale = applied.diagnostics.filter((entry) => entry.status === "stale");
-    if (stale.length) throw new Error(`Stale AlecaFrame recipe overrides: ${stale.map((entry) => entry.id).join(", ")}`);
-    const PRODUCTION_FARMING_RECIPES = Object.values(applied.collections.recipe ?? {}).map((recipe) => NormalizedRecipeSchema.parse(recipe));
-    const data = WfcdCraftingProductsSchema.parse(craftingProductsJson);
-    const recipesByOutput: Record<string, RequirementRecipe[]> = Object.create(null) as Record<string, RequirementRecipe[]>;
-    const blueprintIds = new Set<string>();
-    const itemIds = new Set<string>();
-    const outputBlueprints = new Map<string, { itemId: string; count: number }>();
+        item: FULL_CATALOG_BASE.recordsById,
+        recipe: Object.fromEntries(approvedRecipes.map(recipe => [recipe.id, recipe])),
+    }, { ...overrides, overrides: overrides.overrides.filter(entry => entry.entity === "item"
+        || (entry.entity === "recipe" && entry.targetKey.startsWith("alecaframe:"))) }, { onlyEntities: ["item", "recipe"] });
+    const stale = applied.diagnostics.filter(entry => entry.status === "stale");
+    if (stale.length) throw new Error(`Stale Foundry input overrides: ${stale.map(entry => entry.id).join(", ")}`);
+    const catalog = applied.collections.item!;
+    const recipes: Record<string, RequirementRecipe[]> = Object.create(null);
+    const selectedPairs = new Set<string>();
+    const pairKey = (blueprintId: string, outputItemId: string) => JSON.stringify([blueprintId, outputItemId]);
 
-    for (const product of data.recipes) {
-        itemIds.add(product.outputItemId);
-        for (const component of product.components) itemIds.add(component.itemId);
-
-        const resolution = resolveItemRequirementGraph(asCatalogId(product.outputItemId), { publicOnly: true });
-        const blueprintEdge = resolution.edges.find((edge) =>
-            edge.provenance === "wfcd-output-blueprint" || edge.provenance === "derived-output-blueprint",
-        );
-        if (blueprintEdge) {
-            outputBlueprints.set(product.outputItemId, { itemId: String(blueprintEdge.catalogId), count: blueprintEdge.count });
-            blueprintIds.add(String(blueprintEdge.catalogId));
-            itemIds.add(String(blueprintEdge.catalogId));
+    const append = (recipe: RequirementRecipe) => {
+        if (isExcludedFoundryRecipe(recipe) || isNonPlayableCatalogRecord(recipe.outputItemId)
+            || recipe.blueprints.some(bp => isNonPlayableCatalogRecord(bp.itemId))) return;
+        const keys = recipe.blueprints.map(bp => pairKey(bp.itemId, recipe.outputItemId));
+        if (keys.every(key => selectedPairs.has(key))) return;
+        for (const key of keys) {
+            if (selectedPairs.has(key)) throw new Error(`Overlapping blueprint requirements on ${recipe.id}: ${key}`);
+            selectedPairs.add(key);
         }
-    }
+        (recipes[recipe.outputItemId] ??= []).push(recipe);
+    };
 
-    const localOutputIds = new Set(PRODUCTION_FARMING_RECIPES.map((recipe) => recipe.outputItemId));
-    const publicProductsByOutput = new Map(data.recipes.map((product) => [product.outputItemId, product]));
-    // The local AlecaFrame recipe record has higher field priority than Wiki
-    // and WFCD fallbacks for the same exact output identity. Other outputs
-    // remain on the public sources.
-    for (const outputId of localOutputIds) {
-        recipesByOutput[outputId] = [];
-        outputBlueprints.delete(outputId);
-    }
-    for (const recipe of PRODUCTION_FARMING_RECIPES) {
-        itemIds.add(recipe.outputItemId);
-        const publicProduct = publicProductsByOutput.get(recipe.outputItemId);
-        const publicBlueprint = getPublicCraftingBlueprintCatalogIdForOutput(recipe.outputItemId as CatalogId);
-        const blueprints: RequirementBlueprint[] = recipe.blueprintRequirements.map((blueprint) => {
-            const itemId = String(blueprint.itemId);
-            itemIds.add(itemId);
-            blueprintIds.add(itemId);
-            return {
-                itemId,
-                count: blueprint.count,
-                consumption: blueprint.consumedOnBuild === "yes"
-                    ? "consumed"
-                    : blueprint.consumedOnBuild === "no"
-                        ? "reusable"
-                        : publicBlueprint === itemId && publicProduct?.blueprintConsumed != null
-                            ? publicProduct.blueprintConsumed ? "consumed" : "reusable"
-                            : resolveExportBlueprintConsumption(itemId, String(recipe.outputItemId)),
-            };
-        });
-        const ingredients = recipe.ingredients.map((ingredient) => {
-            itemIds.add(ingredient.itemId);
-            return { itemId: String(ingredient.itemId), count: ingredient.count };
-        });
-        const localRecipe: RequirementRecipe = {
-            id: recipe.id,
-            outputItemId: String(recipe.outputItemId),
-            outputQuantity: recipe.outputQuantity,
-            ingredients,
-            blueprints,
-            buildCredits: recipe.craftingCredits ?? publicProduct?.buildCredits ?? null,
-            buildTimeSeconds: recipe.craftingTimeSeconds ?? publicProduct?.buildTimeSeconds ?? null,
-        };
-        (recipesByOutput[recipe.outputItemId] ??= []).push(localRecipe);
-    }
+    const appendExact = (id: string, blueprintId: string, outputItemId: string) => {
+        if (isExcludedFoundryBlueprintId(blueprintId) || isNonFoundryOutputCatalogId(outputItemId)
+            || isNonPlayableCatalogRecord(blueprintId)) return;
+        const row = exports.lookup(blueprintId, outputItemId);
+        if (!row) throw new Error(`Recipe source has no exact blueprint/output match: ${blueprintId} -> ${outputItemId}`);
+        append(projectExportRecipe(id, blueprintId, row));
+    };
 
-    for (const product of data.recipes) {
-        if (localOutputIds.has(product.outputItemId)) continue;
-        const blueprint = outputBlueprints.get(product.outputItemId);
-        const componentsById = new Map(product.components.map((component) => [component.itemId, component.count]));
-        const blueprints: RequirementBlueprint[] = [];
-        const ingredients = [] as RequirementRecipe["ingredients"];
-
-        if (blueprint) {
-            const exactCount = componentsById.get(blueprint.itemId) ?? blueprint.count;
-            blueprints.push({
-                itemId: blueprint.itemId,
-                count: exactCount,
-                consumption: product.blueprintConsumed === true
-                    ? "consumed"
-                    : product.blueprintConsumed === false
-                        ? "reusable"
-                        : resolveExportBlueprintConsumption(blueprint.itemId, product.outputItemId),
-            });
+    for (const [blueprintPath, outputPath] of REVIEWED_OFFICIAL_PAIRS) {
+        const row = exports.official.get(blueprintPath);
+        if (!row || row.resultType !== outputPath) {
+            throw new Error(`Official ExportRecipes has no exact blueprint/output match: ${blueprintPath} -> ${outputPath}`);
         }
+        // Brand Removal's zero-count secret PowerSuit is not a material.
+        append(projectExportRecipe(`public-export:${blueprintPath}`, `items:${blueprintPath}`, row));
+    }
 
-        for (const component of product.components) {
-            if (blueprint?.itemId === component.itemId) continue;
-            ingredients.push({ itemId: component.itemId, count: component.count });
+    // User-approved Plus candidate (DE official manifest omits RailjackCephalonBlueprint;
+    // 0 build Credits is disclosed in UI as unconfirmed vs. Wiki's 5,000 Credits).
+    const cephalonPath = "/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint";
+    const cephalonRow = exports.plus[cephalonPath];
+    if (!cephalonRow || cephalonRow.resultType !== "/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem") {
+        throw new Error(`Public Export Plus has no exact blueprint/output match: ${cephalonPath}`);
+    }
+    append(projectExportRecipe(`public-export-plus:${cephalonPath}`, `items:${cephalonPath}`, cephalonRow));
+
+    for (const candidate of Object.values(applied.collections.recipe ?? {})) {
+        const recipe = NormalizedRecipeSchema.parse(candidate);
+        if (recipe.blueprintRequirements.length !== 1 || recipe.blueprintRequirements[0]!.count !== 1) {
+            throw new Error(`Unreconciled blueprint requirement on ${recipe.id}`);
         }
-
-        const recipe: RequirementRecipe = {
-            id: product.id,
-            outputItemId: product.outputItemId,
-            outputQuantity: product.outputQuantity,
-            ingredients,
-            blueprints,
-            buildCredits: product.buildCredits,
-            buildTimeSeconds: product.buildTimeSeconds,
-        };
-        (recipesByOutput[product.outputItemId] ??= []).push(recipe);
+        appendExact(recipe.id, recipe.blueprintRequirements[0]!.itemId, recipe.outputItemId);
     }
 
-    const wfcdOutputIds = new Set(data.recipes.map((product) => product.outputItemId));
-    for (const outputId of getAllWikiBlueprintReferencedCatalogIds()) {
-        const outputItemId = String(outputId);
-        if (wfcdOutputIds.has(outputItemId) || localOutputIds.has(outputItemId)) continue;
-        const resolution = resolveItemRequirementGraph(outputId, { publicOnly: true });
-        const blueprintEdge = resolution.edges.find((edge) =>
-            edge.provenance === "wfcd-output-blueprint" || edge.provenance === "derived-output-blueprint",
-        );
-        if (!blueprintEdge) continue;
-        const blueprintItemId = String(blueprintEdge.catalogId);
-        const materialRequirements = getItemRequirements(blueprintEdge.catalogId, { publicOnly: true });
-        if (materialRequirements.length === 0) continue;
-
-        itemIds.add(outputItemId);
-        itemIds.add(blueprintItemId);
-        blueprintIds.add(blueprintItemId);
-        for (const material of materialRequirements) itemIds.add(String(material.catalogId));
-        const metadata = getWikiBlueprintCraftingMetadata(blueprintEdge.catalogId);
-        // Wiki's manufacturing tables give one named result per component
-        // blueprint. WFCD supplies batch quantities whenever an output is a
-        // multi-unit recipe; this supplemental path is for missing nested parts.
-        const recipe: RequirementRecipe = {
-            id: `warframe-wiki:${blueprintItemId}`,
-            outputItemId,
-            outputQuantity: 1,
-            ingredients: materialRequirements.map((material) => ({ itemId: String(material.catalogId), count: material.count })),
-            blueprints: [{
-                itemId: blueprintItemId,
-                count: blueprintEdge.count,
-                consumption: resolveExportBlueprintConsumption(blueprintItemId, outputItemId),
-            }],
-            buildCredits: metadata?.buildCredits ?? null,
-            buildTimeSeconds: metadata?.buildTimeSeconds ?? null,
-        };
-        (recipesByOutput[outputItemId] ??= []).push(recipe);
+    for (const product of WfcdCraftingProductsSchema.parse(craftingProductsJson).recipes) {
+        if (isNonFoundryOutputCatalogId(product.outputItemId)) continue;
+        // A blueprint-shaped ingredient is not a recipe identity unless its exact export result is this output.
+        const candidates = product.components.filter(component => exports.lookup(component.itemId, product.outputItemId));
+        if (candidates.length !== 1) throw new Error(`Unresolved WFCD recipe identity: ${product.outputItemId} (${candidates.length} exact matches)`);
+        const bp = candidates[0]!;
+        appendExact(product.id, bp.itemId, product.outputItemId);
     }
 
-    for (const recipe of buildExportedFoundryRecipes(FULL_CATALOG.recordsById)) {
-        const existing = recipesByOutput[recipe.outputItemId] ?? [];
-        const blueprint = recipe.blueprints[0]!.itemId;
-        if (!existing.some(row => row.blueprints.some(part => part.itemId === blueprint))) {
-            (recipesByOutput[recipe.outputItemId] ??= []).push(recipe);
-            blueprintIds.add(blueprint);
-            for (const part of recipe.ingredients) itemIds.add(part.itemId);
-            itemIds.add(recipe.outputItemId);
-        }
+    const supplemental = [
+        ...buildExportedFoundryRecipes(catalog),
+        ...buildRestorativeBatchRecipes(Buffer.from(JSON.stringify(exports.plus)), catalog),
+        ...buildLandingCraftRecipes(catalog, exports.plus),
+    ];
+    for (const row of supplemental) appendExact(row.id, row.blueprints[0]!.itemId, row.outputItemId);
+
+    for (const rows of Object.values(recipes)) rows.sort((a, b) => a.id.localeCompare(b.id));
+    const violations = validateFoundryRecipeGraphInvariants({ recipesByOutput: recipes, catalog });
+    if (violations.length) {
+        const preview = violations.slice(0, 10).map(v => `[${v.code}] ${v.recipeId}: ${v.detail}`).join("\n");
+        throw new Error(`Foundry recipe graph invariant check failed (${violations.length} violations):\n${preview}`);
     }
-    const restorativeBytes = readFileSync(new URL("../../external/warframe-public-export-plus/raw/ExportRecipes.json", import.meta.url));
-    for (const recipe of buildRestorativeBatchRecipes(restorativeBytes, FULL_CATALOG.recordsById)) {
-        const blueprint = recipe.blueprints[0]!.itemId;
-        const existing = recipesByOutput[recipe.outputItemId] ?? [];
-        const matches = existing.filter(row => row.blueprints.some(part => part.itemId === blueprint));
-        if (matches.length > 1 || (matches[0] && (matches[0].outputQuantity !== recipe.outputQuantity
-            || matches[0].buildCredits !== recipe.buildCredits || matches[0].buildTimeSeconds !== recipe.buildTimeSeconds)))
-            throw new Error("Conflicting restorative recipe: " + blueprint);
-        if (!matches.length) (recipesByOutput[recipe.outputItemId] ??= []).push(recipe);
-        blueprintIds.add(blueprint);
-        itemIds.add(blueprint);
-        itemIds.add(recipe.outputItemId);
-        for (const part of recipe.ingredients) itemIds.add(part.itemId);
-    }
-    for (const recipe of buildLandingCraftRecipes(FULL_CATALOG.recordsById)) {
-        if (recipesByOutput[recipe.outputItemId]?.length) throw new Error("Duplicate landing craft recipe: " + recipe.outputItemId);
-        recipesByOutput[recipe.outputItemId] = [recipe];
-        for (const blueprint of recipe.blueprints) blueprintIds.add(blueprint.itemId);
-    }
-    // Remove internal Kuva/Tenet Foundry-delivery wrapper recipes: adversary
-    // vanquishes and Ergo Glast deliver the built weapon directly, not a craftable blueprint.
-    for (const [outputId, recipes] of Object.entries(recipesByOutput)) {
-        const filtered = recipes.filter(
-            (recipe) => !recipe.blueprints.some((bp) => isAdversaryBlueprintWrapperId(bp.itemId)),
-        );
-        if (filtered.length === 0) delete recipesByOutput[outputId];
-        else recipesByOutput[outputId] = filtered;
-    }
-    for (const id of [...blueprintIds]) {
-        if (isAdversaryBlueprintWrapperId(id)) blueprintIds.delete(id);
-    }
-    for (const recipes of Object.values(recipesByOutput)) recipes.sort((a, b) => a.id.localeCompare(b.id));
-    return { recipesByOutput, blueprintIds, itemIds, revision: 0 };
+    return recipes;
 }

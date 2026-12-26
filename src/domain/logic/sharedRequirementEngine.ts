@@ -1187,10 +1187,15 @@ function planItem(args: {
     const availableSources = selectableAcquisitions(item, input, state, ancestry);
     const priorUnknownBlueprintCrafts = item?.isBlueprint ? state.unknownBlueprintCraftRuns.get(itemId) ?? 0 : 0;
     const blueprintGoalHasConsumptionUncertainty = usage === "goal" && priorUnknownBlueprintCrafts > 0;
-    const preference = input.planPreferenceByItem?.[itemId] ?? "acquire";
     const pinnedRecipeId = input.preferredRecipeIdByItem?.[itemId];
     const matchingOutputRecipes = (input.recipesByOutput[itemId] ?? [])
         .filter((recipe) => recipe.outputItemId === itemId);
+    const isCraftedFrameOrArchwingComponent =
+        /^items:\/Lotus\/Types\/Recipes\/(?:WarframeRecipes|ArchwingRecipes)\/.+Component$/.test(itemId) &&
+        matchingOutputRecipes.some((recipe) =>
+            recipe.blueprints.some((bp) => bp.itemId === `${itemId.slice(0, -"Component".length)}Blueprint`),
+        );
+    const preference = input.planPreferenceByItem?.[itemId] ?? (isCraftedFrameOrArchwingComponent ? "craft" : "acquire");
     const pinnedMatches = pinnedRecipeId
         ? matchingOutputRecipes.filter((recipe) => recipe.id === pinnedRecipeId)
         : [];

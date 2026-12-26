@@ -146,8 +146,8 @@ export function reconcileCatalogAcquisitionCoverage(args: {
     // 1. Exact official DE drop-table matches for high-value unrouted gameplay records.
     // Note: /Lotus/Upgrades/Mods/Nemesis/AvatarSentientArmourMod is excluded as an internal duplicate of Adaptation.
     const officialExactTargets: Array<{ itemId: string; label: string; sourceKind: AcquisitionRoute["sourceKind"] }> = [
-        { itemId: "items:/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint", label: "Detron Blueprint", sourceKind: "enemy" },
-        { itemId: "items:/Lotus/Types/Recipes/Weapons/GrineerHandcannonBlueprint", label: "Brakk Blueprint", sourceKind: "enemy" },
+        { itemId: "items:/Lotus/Types/Recipes/Weapons/DetronBlueprint", label: "Detron Blueprint", sourceKind: "enemy" },
+        { itemId: "items:/Lotus/Types/Recipes/Weapons/BrakkBlueprint", label: "Brakk Blueprint", sourceKind: "enemy" },
     ];
     for (const target of officialExactTargets) {
         if (args.certifiedItems.has(target.itemId) || routedIds.has(target.itemId)) continue;
@@ -1305,6 +1305,38 @@ export function buildRuntimeAcquisitionDispositions(args: {
                 label: "Inherent Tenno Tool",
                 reason: "Universal Tenno Parazon hacking and Mercy finisher blade equipped innately on every account from Awakening.",
                 fallback: PINNED_FALLBACKS.codex,
+            });
+            continue;
+        }
+        if (rawPath === "/Lotus/Types/Recipes/Weapons/GrineerHandcannonBlueprint") {
+            byCatalogId[catalogId] = finalize({
+                status: "retired",
+                label: "Retired Event Blueprint",
+                reason: "This Brakk Blueprint was a reward from The Gradivus Dilemma. It is separate from the Brakk Blueprint you can earn today.",
+                fallback: { url: `${WIKI}The_Gradivus_Dilemma?oldid=2785540#Tier_3`, locator: "Gradivus Dilemma • Tier 3 rewards" },
+            });
+            continue;
+        }
+        if (rawPath === "/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint") {
+            byCatalogId[catalogId] = finalize({
+                status: "unreleased",
+                label: "Unreleased Blueprint",
+                reason: "This blueprint would have been awarded if the Corpus had won The Gradivus Dilemma. It was never distributed. The current Detron Blueprint is a separate item.",
+                fallback: { url: `${WIKI}The_Gradivus_Dilemma?oldid=2785540#Tier_3`, locator: "Gradivus Dilemma • Tier 3 rewards" },
+            });
+            continue;
+        }
+        if (
+            rawPath === "/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint"
+            || rawPath === "/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint"
+            || rawPath === "/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint"
+            || rawPath === "/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint"
+        ) {
+            byCatalogId[catalogId] = finalize({
+                status: "unreleased",
+                label: "Unreleased Blueprint",
+                reason: "This blueprint is not obtainable. The Market sells 1× and 10× Small Squad Restore blueprints. The 100× Dojo blueprints are for Large Squad Restores.",
+                fallback: { url: `${WIKI}Team_Bonus_Consumables#Squad_Restores`, locator: "Squad Restore batch sizes" },
             });
             continue;
         }

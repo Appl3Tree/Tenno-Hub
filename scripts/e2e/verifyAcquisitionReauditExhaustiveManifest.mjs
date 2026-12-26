@@ -11,7 +11,7 @@ import { chromium, webkit } from "playwright";
 import sharp from "sharp";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const DIST_DIR = path.join(ROOT, "dist");
+const DIST_DIR = path.resolve(process.env.ACQ_MANIFEST_DIST_DIR ?? path.join(ROOT, "dist"));
 const OUT_DIR = process.env.ACQ_MANIFEST_OUT_DIR || path.join(ROOT, "docs/product/evidence/browser-manifest");
 const SHOTS_DIR = process.env.ACQ_MANIFEST_SHOTS_DIR || "/tmp/tenno-acq-reaudit-manifest-shots";
 const SUMMARY_OUT = process.env.ACQ_MANIFEST_SUMMARY_OUT || path.join(ROOT, "docs/product/evidence/acquisition-reaudit-browser-receipts.v2.json");
@@ -243,24 +243,13 @@ async function buildContactSheet(shotPaths, outPath) {
     return outPath;
 }
 
-async function verifyRowOnPage(page, base, row, vp, theme, captureShot, shotOutPath) {
+async function verifyRowOnPage(page, base, row, vp, captureShot, shotOutPath) {
     const targetHash = `#search-detail?kind=${row.kind}&id=${encodeURIComponent(row.path)}`;
     const currentUrl = page.url();
     const prevTitle = currentUrl.startsWith(base)
         ? await page.evaluate(() => (document.querySelector("#search-detail-title")?.textContent || "").trim())
         : "";
-    if (!currentUrl.startsWith(base)) {
-        await page.goto(`${base}${targetHash}`, { waitUntil: "domcontentloaded" });
-    } else {
-        await page.evaluate((h) => {
-            window.location.hash = h;
-        }, targetHash);
-    }
-    if (theme === "light") {
-        await page.evaluate(() => document.documentElement.classList.add("theme-light"));
-    } else {
-        await page.evaluate(() => document.documentElement.classList.remove("theme-light"));
-    }
+    await page.goto(`${base}${targetHash}`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(
         ({ expectedName, prev }) => {
             const el = document.querySelector("#search-detail-title");
@@ -297,12 +286,14 @@ async function verifyRowOnPage(page, base, row, vp, theme, captureShot, shotOutP
         );
     }
 
+    const disclosure = dialog.locator("details:not([open]) > summary:visible").first();
+    while (await disclosure.count()) {
+        if (vp.mobile) await disclosure.tap();
+        else await disclosure.click();
+    }
+
     const domCheck = await page.evaluate(() => {
         const root = document.querySelector('[role="dialog"]') || document.body;
-        // Exercise collapsed <details> / expandable route accordions so hidden route content is verified too
-        for (const det of root.querySelectorAll("details:not([open])")) {
-            det.setAttribute("open", "");
-        }
         const title = (document.querySelector("#search-detail-title")?.textContent || "").trim();
         const bodyText = root.innerText || "";
         const links = [...root.querySelectorAll("a[href]")].map((a) => ({
@@ -410,9 +401,14 @@ async function main() {
     const gitHeadSha = execSync("git rev-parse HEAD", { cwd: ROOT, encoding: "utf8" }).trim();
     const scopeDoc = readJsonGz(path.join(ROOT, "scripts/data/acquisition-verification/canonical-entry-inventory.v1.json.gz"));
     const candidateRev = scopeDoc?.upstreamCommits?.publicExportPlus || gitHeadSha;
-    const dispSha = sha256File(path.join(ROOT, "public/data/acquisition-dispositions.v1.auto.json.gz"));
-    const routesSha = sha256File(path.join(ROOT, "public/data/acquisition-routes.v2.auto.json.gz"));
-    const dataFingerprintSha256 = routesSha;
+    const dispositionFile = "data/acquisition-dispositions.v1.auto.json.gz";
+    const routeFile = "data/acquisition-routes.v2.auto.json.gz";
+    const dispSha = sha256File(path.join(DIST_DIR, dispositionFile));
+    const dataFingerprintSha256 = sha256File(path.join(DIST_DIR, routeFile));
+    if (dispSha !== sha256File(path.join(ROOT, "public", dispositionFile))
+        || dataFingerprintSha256 !== sha256File(path.join(ROOT, "public", routeFile))) {
+        throw new Error("The served acquisition assets differ from the verification inputs. Rebuild the candidate before capturing evidence.");
+    }
 
     const fullManifest = buildManifestEntries(args.mode);
     let shardRows = fullManifest.filter((_, idx) => idx % args.shardCount === args.shardIndex);
@@ -476,7 +472,13 @@ async function main() {
                             viewport: { width: cfg.vp.width, height: cfg.vp.height },
                             hasTouch: cfg.vp.mobile,
                             isMobile: cfg.vp.mobile,
+                            colorScheme: cfg.theme,
                         });
+                        await context.addInitScript(({ origin, theme }) => {
+                            if (location.origin === origin && localStorage.getItem("wft_theme_v1") === null) {
+                                localStorage.setItem("wft_theme_v1", theme);
+                            }
+                        }, { origin: new URL(base).origin, theme: cfg.theme });
                         page = await context.newPage();
                         await page.route("**/*", (route) => {
                             const u = route.request().url();
@@ -508,12 +510,12 @@ async function main() {
                         const row = queue[idx];
                         if (!row) break;
                         const shouldShot = args.captureShots && (row.priority || (cfg.engine === "chromium" && idx % 500 === 0));
-                        const safeName = row.canonicalId.replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 80);
+                        const safeName = `${row.canonicalId.replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 68)}-${crypto.createHash("sha256").update(row.canonicalId).digest("hex").slice(0, 16)}`;
                         const shotPath = shouldShot ? path.join(SHOTS_DIR, `${cfg.engine}-${cfg.vp.name}-${cfg.theme}-${safeName}.png`) : null;
                         let res;
                         for (let attempt = 0; attempt < 2; attempt++) {
                             try {
-                                res = await verifyRowOnPage(page, base, row, cfg.vp, cfg.theme, shouldShot, shotPath);
+                                res = await verifyRowOnPage(page, base, row, cfg.vp, shouldShot, shotPath);
                                 itemsOnPage++;
                                 if (res.passed) break;
                             } catch (err) {
@@ -630,12 +632,24 @@ async function main() {
         byId.set(rec.canonicalId, cur);
     }
 
+    const portableArtifactRef = (p) => {
+        if (!p) return null;
+        return `tenno-acq-reaudit-shots/${path.basename(p)}`;
+    };
     const contactSheets = [];
+    const contactSheetMembers = {};
+    const shotToSheet = new Map();
     const shotPool = collectedShots.length ? collectedShots : priorityShotPaths;
     for (let i = 0; i < shotPool.length; i += 16) {
+        const chunk = shotPool.slice(i, i + 16);
         const sheetPath = path.join(SHOTS_DIR, `contact-sheet-${Math.floor(i / 16) + 1}.png`);
-        await buildContactSheet(shotPool.slice(i, i + 16), sheetPath);
-        contactSheets.push(sheetPath);
+        await buildContactSheet(chunk, sheetPath);
+        const portableSheet = portableArtifactRef(sheetPath);
+        contactSheets.push(portableSheet);
+        contactSheetMembers[portableSheet] = chunk.map((s) => portableArtifactRef(s));
+        for (const s of chunk) {
+            shotToSheet.set(path.basename(s), portableSheet);
+        }
     }
 
     const records = [...byId.values()].map((r) => ({
@@ -647,7 +661,10 @@ async function main() {
         viewports: [...r.viewports].sort(),
         themes: [...r.themes].sort(),
         matrixTuples: [...r.matrixTuples].sort(),
-        capturePath: r.capturePath,
+        capturePath: portableArtifactRef(r.capturePath),
+        ...(r.capturePath && shotToSheet.has(path.basename(r.capturePath))
+            ? { assignedContactSheet: shotToSheet.get(path.basename(r.capturePath)) }
+            : {}),
         renderedPassed: r.renderedPassed,
         visuallyInspectedPassed: r.visuallyInspectedPassed,
         ...(r.errors.length ? { errors: r.errors } : {}),
@@ -692,6 +709,7 @@ async function main() {
         renderedFailedCount: failedRecords.length,
         visuallyInspectedCount: records.filter((r) => r.visuallyInspectedPassed).length,
         contactSheets,
+        contactSheetMembers,
         sampleFailures: failedRecords.slice(0, 20),
         records,
     };

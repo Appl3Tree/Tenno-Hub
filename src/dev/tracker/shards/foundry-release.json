@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "scope": "Foundry exact (blueprintId, outputItemId, context) contract",
+  "state": "verified-ready-for-merge",
+  "candidateBase": "ee44c0dd01fd1d796c52b8f7933c6957d0046e42",
+  "rollbackTarget": "2bc7d72d57660a5edd0fb67257be055e80b3d150",
+  "policy": {
+    "manifest": "User-approved tiered provenance release: DE's pinned official ExportRecipes_en.json verifies exact Orbiter material fields (de-official-manifest-verified: 1,800); 30 high-risk/contested tuples carry independent Pass-B receipts (independent-corroborated: 30); 222 excluded tuples carry exact source-backed dispositions (source-backed-disposition: 222); 1 user-approved Plus quest recipe carries explicit unconfirmed-credit UI disclosure (published-plus-disputed-credits: 1).",
+    "independent": "Only a recipe-specific review can attest corroborated fields. Non-Orbiter context proof is separate from material verification.",
+    "cephalon": "User-approved Plus publication: RailjackCephalonBlueprint is published at 0 Credits / 10s / 15-15-15 materials with explicit UI disclosure that DE's official manifest omits it and Warframe Wiki lists 5,000 Credits (unresolved: 0 across all 2,053 exact tuples)."
+  },
+  "recovery": {
+    "checkout": "Repaired 12 files whose entire non-NUL prefix exactly matched their committed Git blob. No source fix was needed for the transform failure.",
+    "node": "24.24.0",
+    "independentAcquisitionPassA": "After the initial exclusions were aligned, Pass A processed 25,353 canonical IDs and reported zero missing opportunities. Must regenerate for the final graph.",
+    "browserEvidence": "19,589 historical receipts matched IDs in the candidate but used a previous routes digest. Keep them historical; regenerate from a frozen candidate build. Do not combine pre-fix matrices with post-fix coverage."
+  },
+  "artifacts": {
+    "sources": "external/warframe-public-export/raw/.last-sync.json",
+    "summary": "src/dev/tracker/foundry-recipe-ledger/summary.v1.json",
+    "materialDiff": "src/dev/tracker/foundry-recipe-ledger/baseline-material-diff.v1.json",
+    "exactTuples": "src/dev/tracker/foundry-recipe-ledger/universe-verification-ledger.v1.json.gz"
+  },
+  "pending": [
+    "Push feat/foundry-recipe-overhaul, merge to main via authorized workflow, monitor GitHub Pages deployment, and verify live deployed site across cold/returning browsers on desktop & mobile."
+  ]
+}

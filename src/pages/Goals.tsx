@@ -1,9 +1,8 @@
 // Goals page — shell component.
 // Heavy rendering lives in ./goals/ subdirectory:
-//   goalsUtils.ts       — constants, cache, pure helpers
-//   GoalsTreeView.tsx   — ZoomableTreeViewport + TreeNode + TreeStyles
-//   GoalCard.tsx        — individual goal expansion card
-//   GoalsModal.tsx      — full-screen overlay tree modal
+//   goalsUtils.ts      — constants and display helpers
+//   GoalsTreeView.tsx  — shared-plan tree and crafting modal
+//   GoalCard.tsx       — individual goal expansion card
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { CatalogThumb } from "../components/media/CatalogThumb";
@@ -238,8 +237,9 @@ export default function Goals() {
     [goals, completedPrereqs, spoilerProtection]);
     const planContext = useMemo(() => ({ inventory, completedPrereqs: effectiveCompletedPrereqs,
         explicitCompletedPrereqs: completedPrereqs, accessibilityMode, spoilerProtection,
+        syndicates: Object.fromEntries(syndicates.map((syndicate) => [syndicate.id, syndicate])),
         vaultTrader: worldState?.vaultTrader }),
-    [inventory, effectiveCompletedPrereqs, completedPrereqs, accessibilityMode, spoilerProtection, worldState?.vaultTrader]);
+    [inventory, effectiveCompletedPrereqs, completedPrereqs, accessibilityMode, spoilerProtection, syndicates, worldState?.vaultTrader]);
     const goalRoots = useMemo(() => visiblePlanGoals.length === 0 ? new Map<string, RequirementPlanNode>() : new Map(
         buildCatalogSharedRequirementPlan({ ...planContext, goals: visiblePlanGoals })
             .goals.map((goal) => [goal.goalId, goal.root])), [planContext, visiblePlanGoals]);
