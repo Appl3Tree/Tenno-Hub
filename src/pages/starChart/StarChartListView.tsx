@@ -85,7 +85,7 @@ export function StarChartListView({
                                             className="min-h-11 min-w-0 flex-1 rounded px-2 py-2 text-left hover:bg-[color:var(--wf-hover)] focus-visible:outline-offset-2">
                                             <span className="block break-words text-sm font-semibold text-[color:var(--wf-text-strong)]">{group.displayName}</span>
                                             <span className="flex flex-wrap gap-x-2 gap-y-0.5 text-xs text-[color:var(--wf-text-muted)]">
-                                                {node?.missionType && <span>{node.missionType}</span>}{node?.faction && <span>{node.faction}</span>}
+                                                {node?.missionType && <span>{node.tileset?.startsWith("Archwing") && !/\bArchwing\b/i.test(node.missionType) ? `${node.missionType} (Archwing)` : node.missionType}</span>}{node?.faction && <span>{node.faction}</span>}
                                                 {status?.lockReason && <span>{status.lockReason}</span>}
                                                 {badges?.map((badge) => <span key={badge}>{badge}</span>)}
                                             </span>

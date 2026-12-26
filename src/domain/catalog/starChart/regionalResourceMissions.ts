@@ -1,6 +1,6 @@
 import type { StarChartNode } from "../../models/starChart";
 
-const groundModes = new Set(["Capture", "Exterminate", "Survival", "Defense", "Mobile Defense", "Spy", "Sabotage",
+const groundModes = new Set(["Capture", "Exterminate", "Survival", "Hell-Scrub", "Defense", "Mobile Defense", "Spy", "Sabotage",
     "Rescue", "Hijack", "Interception", "Excavation", "Disruption", "Assassination", "Defection", "Hive", "Alchemy", "Assault"]);
 
 /** Regional pickups also occur in Dark Sectors. Archwing and special modes use separate pools. */

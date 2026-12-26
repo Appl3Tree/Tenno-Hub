@@ -629,10 +629,13 @@ function LocationProgress({ node, planet, steelPathMode, lockReason, prerequisit
     const manuallyMarked = steelPathMode ? steel : normal;
     const canUnmark = allAvailableMarked && availableBulkIds.some((id) => manuallyMarked[id]);
     const levels = node ? getSteelPathEnemyLevels(node, steelPathMode) : null;
+    const displayMissionType = node?.missionType && node.tileset?.startsWith("Archwing") && !/\bArchwing\b/i.test(node.missionType)
+        ? `${node.missionType} (Archwing)`
+        : node?.missionType;
 
     return <>
-        {node && (node.missionType || node.faction || node.targetLabel || levels) && <div className="flex flex-wrap gap-1.5">
-            {node.missionType && <span className={CHIP}>{node.missionType}</span>}
+        {node && (displayMissionType || node.faction || node.targetLabel || levels) && <div className="flex flex-wrap gap-1.5">
+            {displayMissionType && <span className={CHIP}>{displayMissionType}</span>}
             {node.faction && <span className={CHIP}>{node.faction}</span>}
             {levels && <span className={CHIP}>Enemy levels {levels.min}–{levels.max}{levels.levelDelta > 0 && ` (${path} +${levels.levelDelta})`}</span>}
             {node.targetLabel && <span className={CHIP}>Target: {node.targetLabel}</span>}

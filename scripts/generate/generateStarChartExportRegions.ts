@@ -161,7 +161,7 @@ async function main() {
         const mode = titleCaseMission(dict[rec.missionName] ?? rec.missionType);
         const missionType = rec.nodeType === 3 || rec.nodeType === 6 || rec.nodeType === 7
             ? undefined
-            : rec.tileset?.startsWith("Archwing") && !/\bArchwing\b/i.test(mode) ? `${mode} (Archwing)` : mode;
+            : mode;
         const faction = rec.faction ? (FACTION_LABELS[rec.faction] ?? rec.faction) : undefined;
 
         const projected: Record<string, unknown> = {

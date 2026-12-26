@@ -1556,7 +1556,7 @@
       "ClanNode10",
       "ClanNode11"
     ],
-    "missionType": "Rush (Archwing)",
+    "missionType": "Rush",
     "tileset": "ArchwingCorpusTrenchrunTileset",
     "faction": "Corpus"
   },
@@ -4897,7 +4897,7 @@
     "maxEnemyLevel": 8,
     "masteryExp": 18,
     "nextNodes": [],
-    "missionType": "Exterminate (Archwing)",
+    "missionType": "Exterminate",
     "tileset": "ArchwingCorpusTrenchrunTileset",
     "faction": "Corpus"
   },
@@ -4911,7 +4911,7 @@
     "nextNodes": [
       "SolNode24"
     ],
-    "missionType": "Mobile Defense (Archwing)",
+    "missionType": "Mobile Defense",
     "tileset": "ArchwingGrineerSpaceTileset",
     "faction": "Grineer"
   },
@@ -4923,7 +4923,7 @@
     "maxEnemyLevel": 13,
     "masteryExp": 51,
     "nextNodes": [],
-    "missionType": "Exterminate (Archwing)",
+    "missionType": "Exterminate",
     "tileset": "ArchwingGrineerSpaceTileset",
     "faction": "Grineer"
   },
@@ -4935,7 +4935,7 @@
     "maxEnemyLevel": 20,
     "masteryExp": 51,
     "nextNodes": [],
-    "missionType": "Sabotage (Archwing)",
+    "missionType": "Sabotage",
     "tileset": "ArchwingCorpusTrenchrunTileset",
     "faction": "Corpus"
   },
@@ -4949,7 +4949,7 @@
     "nextNodes": [
       "ClanNode12"
     ],
-    "missionType": "Pursuit (Archwing)",
+    "missionType": "Pursuit",
     "tileset": "ArchwingGrineerSpaceTileset",
     "faction": "Grineer"
   },
@@ -4961,7 +4961,7 @@
     "maxEnemyLevel": 29,
     "masteryExp": 69,
     "nextNodes": [],
-    "missionType": "Interception (Archwing)",
+    "missionType": "Interception",
     "tileset": "ArchwingGrineerSpaceTileset",
     "faction": "Grineer"
   },
@@ -4975,7 +4975,7 @@
     "nextNodes": [
       "ClanNode20"
     ],
-    "missionType": "Mobile Defense (Archwing)",
+    "missionType": "Mobile Defense",
     "tileset": "ArchwingCorpusTrenchrunTileset",
     "faction": "Corpus"
   },
