@@ -8,6 +8,12 @@ import {
     type InvasionRewardMasteryLike,
 } from "../../domain/logic/invasionRewards";
 import type { InvasionReward } from "../../lib/worldStateCache";
+import {
+    compareInvasionRewardPrices,
+    formatMarketPriceTooltip,
+    formatPlatPrice,
+    type InvasionMarketPriceSnapshot,
+} from "../../lib/warframeMarket";
 
 export interface InvasionRewardInventoryBadgesProps {
     entry: InvasionRewardEntry;
@@ -168,5 +174,123 @@ export function InvasionRewardList({
                 );
             })}
         </div>
+    );
+}
+
+export interface InvasionSideRewardsProps {
+    attacker: string;
+    defender: string;
+    attackerReward: string;
+    defenderReward: string;
+    attackerRewardData: InvasionReward | null;
+    defenderRewardData: InvasionReward | null;
+    vsInfestation: boolean;
+    marketPrices: InvasionMarketPriceSnapshot | null;
+    inventory?: InvasionRewardInventoryLike | null;
+    mastery?: InvasionRewardMasteryLike | null;
+    resolveFallbackThumb?: (label: string) => { name: string; catalogId?: string } | null;
+    surfaceClassName?: string;
+}
+
+/** Shared attacker/defender invasion reward pills with inventory badges and Warframe.market price comparison. */
+export function InvasionSideRewards({
+    attacker,
+    defender,
+    attackerReward,
+    defenderReward,
+    attackerRewardData,
+    defenderRewardData,
+    vsInfestation,
+    marketPrices,
+    inventory,
+    mastery,
+    resolveFallbackThumb,
+    surfaceClassName = "bg-[color:var(--wf-surface-soft)]",
+}: InvasionSideRewardsProps) {
+    if (vsInfestation) {
+        return (
+            <span className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] ${surfaceClassName} px-2 py-1 text-[color:var(--wf-text)]`}>
+                <span>Run 3 missions against Infested →</span>
+                <InvasionRewardList
+                    reward={defenderRewardData}
+                    fallbackLabel={defenderReward || "Battle Pay"}
+                    inventory={inventory}
+                    mastery={mastery}
+                    variant="pill"
+                    resolveFallbackThumb={resolveFallbackThumb}
+                />
+            </span>
+        );
+    }
+
+    const priceCmp = compareInvasionRewardPrices(
+        attackerReward,
+        defenderReward,
+        marketPrices,
+    );
+    const atkBetter = priceCmp.betterSide === "attacker";
+    const defBetter = priceCmp.betterSide === "defender";
+
+    return (
+        <>
+            <span
+                className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-[color:var(--wf-text)] ${
+                    atkBetter
+                        ? "border-emerald-500/50 bg-emerald-500/10"
+                        : `border-[color:var(--wf-border-subtle)] ${surfaceClassName}`
+                }`}
+            >
+                <span>Support {attacker} (3 runs) →</span>
+                <InvasionRewardList
+                    reward={attackerRewardData}
+                    fallbackLabel={attackerReward || "No item reward"}
+                    inventory={inventory}
+                    mastery={mastery}
+                    variant="pill"
+                    resolveFallbackThumb={resolveFallbackThumb}
+                />
+                {priceCmp.attackerPrice?.avgPrice != null ? (
+                    <a
+                        href={priceCmp.attackerPrice.marketUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={formatMarketPriceTooltip(priceCmp.attackerPrice, marketPrices?.generatedAtIso)}
+                        className={`font-mono text-[10px] hover:underline ${atkBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
+                    >
+                        ~{formatPlatPrice(priceCmp.attackerPrice.avgPrice)}
+                        {atkBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
+                    </a>
+                ) : null}
+            </span>
+            <span
+                className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-[color:var(--wf-text)] ${
+                    defBetter
+                        ? "border-emerald-500/50 bg-emerald-500/10"
+                        : `border-[color:var(--wf-border-subtle)] ${surfaceClassName}`
+                }`}
+            >
+                <span>Support {defender} (3 runs) →</span>
+                <InvasionRewardList
+                    reward={defenderRewardData}
+                    fallbackLabel={defenderReward || "No item reward"}
+                    inventory={inventory}
+                    mastery={mastery}
+                    variant="pill"
+                    resolveFallbackThumb={resolveFallbackThumb}
+                />
+                {priceCmp.defenderPrice?.avgPrice != null ? (
+                    <a
+                        href={priceCmp.defenderPrice.marketUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={formatMarketPriceTooltip(priceCmp.defenderPrice, marketPrices?.generatedAtIso)}
+                        className={`font-mono text-[10px] hover:underline ${defBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
+                    >
+                        ~{formatPlatPrice(priceCmp.defenderPrice.avgPrice)}
+                        {defBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
+                    </a>
+                ) : null}
+            </span>
+        </>
     );
 }

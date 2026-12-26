@@ -1230,6 +1230,34 @@ async function run() {
           throw new Error("Expected bell button aria-expanded=false after Escape");
         }
 
+        await bellPage.getByRole("tablist", { name: "Today's plan tabs" }).getByRole("tab", { name: /^Mastery\b/ }).click();
+
+        const liveCard = bellPage.locator('[aria-labelledby="live-activities-title"]');
+        // Live opportunities only render after the catalog-enriched data reaches the Dashboard.
+        const enrichedInvasionOpp = liveCard.getByRole("button", { name: /Invasion · Seimeni \(Ceres\)/i });
+        await enrichedInvasionOpp.waitFor({ state: "visible", timeout: DEFAULT_TIMEOUT_MS });
+        const dashInvasionsTab = liveCard.getByRole("tab", { name: /^Invasions\b/i });
+        await liveCard.getByRole("tab", { name: "Invasions 1", exact: true }).waitFor(visible);
+        await dashInvasionsTab.click();
+        const dashDoneBtn = liveCard.getByRole("button", { name: "Mark invasion done: Seimeni (Ceres)", exact: true });
+        const dashUndoBtn = liveCard.getByRole("button", { name: "Mark invasion not done: Seimeni (Ceres)", exact: true });
+        await dashDoneBtn.click();
+        await Promise.all([
+          liveCard.getByRole("tab", { name: "Invasions 0", exact: true }).waitFor(visible),
+          bellBtn.getByText("3", { exact: true }).waitFor(visible),
+          dashDoneBtn.waitFor(hidden),
+          enrichedInvasionOpp.waitFor(hidden),
+          liveCard.getByRole("button", { ...completedDrawer, expanded: false }).waitFor(visible),
+        ]);
+        await liveCard.getByRole("button", { ...completedDrawer, expanded: false }).click();
+        await dashUndoBtn.click();
+        await Promise.all([
+          liveCard.getByRole("tab", { name: "Invasions 1", exact: true }).waitFor(visible),
+          bellBtn.getByText("4", { exact: true }).waitFor(visible),
+          dashDoneBtn.waitFor(visible),
+          enrichedInvasionOpp.waitFor(visible),
+        ]);
+
         await bellBtn.click();
         await popover.waitFor({ state: "visible", timeout: 5_000 });
         await popover.getByRole("button", { name: /Open World State/i }).click();
@@ -1237,7 +1265,7 @@ async function run() {
         await bellPage.waitForFunction(() => window.location.hash === "#/world-state", undefined, { timeout: 5_000 });
         await assertPageHealthy(bellPage, /World State/i);
 
-        return { bellLabel, tabbedBellVerified: true, navigatedToWorldState: true };
+        return { bellLabel, tabbedBellVerified: true, enrichedDashboardDoneUndoVerified: true, navigatedToWorldState: true };
       } finally {
         await bellCtx.close();
       }

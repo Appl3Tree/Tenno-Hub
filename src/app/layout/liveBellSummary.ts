@@ -116,11 +116,34 @@ function collectInvasionRewards(invasion: Invasion): string {
         .join(" · ");
 }
 
-function resolveRareHighlightTag(rewardText: string): string | null {
+export function resolveRareHighlightTag(rewardText: string): string | null {
     for (const entry of URGENT_REWARD_PATTERNS) {
         if (entry.pattern.test(rewardText)) return entry.tag;
     }
     return null;
+}
+
+export function resolveInvasionHighlightTag(
+    invasion: Pick<Invasion, "attackerReward" | "defenderReward" | "rewardTypes">,
+    inventory?: InvasionRewardInventoryLike | null,
+    mastery?: InvasionRewardMasteryLike | null,
+): string | null {
+    const rewardSummary = [
+        invasion.attackerReward?.asString,
+        invasion.defenderReward?.asString,
+        ...invasion.rewardTypes,
+    ]
+        .filter(Boolean)
+        .join(" · ");
+    const rareTag = resolveRareHighlightTag(rewardSummary);
+    if (rareTag) return rareTag;
+    return hasUnownedInvasionWeaponPart(
+        [invasion.attackerReward, invasion.defenderReward],
+        inventory,
+        mastery,
+    )
+        ? "Weapon Part"
+        : null;
 }
 
 function resolveFactionTone(value: string): BellFactionTone {
@@ -180,15 +203,7 @@ export function buildLiveBellSummary(input: {
     for (const invasion of input.invasions) {
         if (invasion.completed) continue;
         const rewardSummary = collectInvasionRewards(invasion);
-        const rareTag = resolveRareHighlightTag(rewardSummary);
-        const weaponPartTag = !rareTag && hasUnownedInvasionWeaponPart(
-            [invasion.attackerReward, invasion.defenderReward],
-            input.inventory,
-            input.mastery,
-        )
-            ? "Weapon Part"
-            : null;
-        const highlightTag = rareTag ?? weaponPartTag;
+        const highlightTag = resolveInvasionHighlightTag(invasion, input.inventory, input.mastery);
         const completion = Math.max(0, Math.min(100, getInvasionCompletionPercent(invasion)));
         const attackerReward = invasion.attackerReward?.asString ?? "";
         const defenderReward = invasion.defenderReward?.asString ?? "";
