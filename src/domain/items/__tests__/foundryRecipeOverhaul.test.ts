@@ -4,6 +4,8 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 
 import { FULL_CATALOG, type CatalogId } from "../../catalog/loadFullCatalog";
+import { isRecordUnresolvedReleaseHold } from "../../catalog/unreleasedCatalogRecords";
+import { getAcquisitionByCatalogId } from "../../../catalog/items/itemAcquisition";
 import { PRODUCTION_CRAFTING_RECIPES, getProductionCraftingUses } from "../productionFarmingRecipes";
 import {
     buildReverseCraftingDependencies,
@@ -19,11 +21,8 @@ import { resolveItemRequirementGraph } from "../../../catalog/items/itemRequirem
 import { buildCatalogSharedRequirementPlan } from "../../logic/sharedRequirementCatalog";
 import { buildFoundryCraftingPlan } from "../../logic/foundryCraftingSummary";
 import { buildWeaponIngredientIndex } from "../../logic/safeToSell";
-import {
-    ACQUISITION_BUCKET_COUNT,
-    acquisitionBucketPath,
-    acquisitionDispositionsPath,
-} from "../acquisitionRouteBuckets";
+import { ACQUISITION_BUCKET_COUNT } from "../acquisitionRouteBuckets";
+import { ACQUISITION_BUILD_MANIFEST } from "../acquisitionAssetManifestData";
 import inventoryFastIndex from "../../../data/_generated/inventory-fast-index.v1.auto.json";
 import type { RequirementRecipe } from "../../logic/sharedRequirementEngine";
 
@@ -484,13 +483,6 @@ describe("Foundry Recipe Overhaul — Canonical Production Store Verification", 
         const cipher = PRODUCTION_CRAFTING_RECIPES["items:/Lotus/Types/Restoratives/Cipher"] ?? [];
         expect(cipher.map((r) => r.outputQuantity).sort((a, b) => (a ?? 0) - (b ?? 0))).toEqual([1, 10, 100]);
 
-        // Active Arbitration Honors repeatable decoration: Vitus Illumina (25 Vitus Essence, 100,000 Cr, 8h, reusable)
-        const vitusIllumina = PRODUCTION_CRAFTING_RECIPES["items:/Lotus/Types/Items/ShipDecos/EliteAlertShipDeco"]?.[0];
-        expect(vitusIllumina).toBeDefined();
-        expect(vitusIllumina?.buildCredits).toBe(100000);
-        expect(vitusIllumina?.buildTimeSeconds).toBe(28800);
-        expect(vitusIllumina?.blueprints[0]?.consumption).toBe("reusable");
-
         // Owning finished output stock must never collapse Dossier Crafting Tree or pick 100x batch by default
         const ownedCipherPlan = buildFoundryCraftingPlan({
             catalogId: "items:/Lotus/Types/Restoratives/Cipher",
@@ -515,6 +507,16 @@ describe("Foundry Recipe Overhaul — Canonical Production Store Verification", 
         });
         expect(ownedAirSupportPlan.nodes.length).toBeGreaterThan(0);
         expect(ownedAirSupportPlan.recipe?.outputQuantity).toBe(10);
+    });
+
+    it("keeps the held Vitus Illumina blueprint out of Foundry without hiding the finished vendor decoration", () => {
+        const blueprintId = "items:/Lotus/Types/Recipes/Components/EliteAlertShipDecoBlueprint";
+        const decorationId = "items:/Lotus/Types/Items/ShipDecos/EliteAlertShipDeco";
+        expect(isRecordUnresolvedReleaseHold(blueprintId)).toBe(true);
+        expect(PRODUCTION_CRAFTING_RECIPES[decorationId]).toBeUndefined();
+        expect(getProductionCraftingUses(blueprintId)).toEqual([]);
+        expect(getAcquisitionByCatalogId(blueprintId)).toBeNull();
+        expect(getAcquisitionByCatalogId(decorationId)?.sources).toEqual(["data:vendor/arbitrations/galatea"]);
     });
 
     it("preserves exact active Brakk & Detron (15,000 Cr / 12h), Akimbo summed 2x counts, and 24h Warframes", () => {
@@ -707,19 +709,18 @@ describe("Foundry Recipe Overhaul — Canonical Production Store Verification", 
         expect(akvastoProtections).not.toContain("weaponIngredients");
     });
 
-    it("binds all 128 fetched acquisition buckets and dispositions to content-fingerprinted public assets", () => {
-        const dispRel = acquisitionDispositionsPath();
-        expect(dispRel).toMatch(/^data\/acquisition-fp\/dispositions\.[0-9a-f]{12}\.json\.gz$/);
-        const dispHash = dispRel.match(/\.([0-9a-f]{12})\.json\.gz$/)?.[1];
-        const dispActual = createHash("sha256").update(fs.readFileSync(path.join(ROOT, "public", dispRel))).digest("hex").slice(0, 12);
-        expect(dispActual).toBe(dispHash);
-
+    it("binds all fetched acquisition buckets and dispositions to content-fingerprinted public assets", () => {
+        const { dispositions, buckets } = ACQUISITION_BUILD_MANIFEST.assets;
+        expect(Object.keys(buckets)).toHaveLength(ACQUISITION_BUCKET_COUNT);
+        const checkAsset = (stem: string, asset: typeof dispositions) => {
+            const actual = createHash("sha256").update(fs.readFileSync(path.join(ROOT, "public", asset.path))).digest("hex");
+            expect(asset.path).toBe(`data/acquisition-fp/${stem}.${actual.slice(0, 12)}.json.gz`);
+            expect(asset.sha256).toBe(actual);
+        };
+        checkAsset("dispositions", dispositions);
         for (let b = 0; b < ACQUISITION_BUCKET_COUNT; b++) {
-            const rel = acquisitionBucketPath(b);
-            expect(rel).toMatch(new RegExp(`^data/acquisition-fp/buckets/${String(b).padStart(3, "0")}\\.[0-9a-f]{12}\\.json\\.gz$`));
-            const hash = rel.match(/\.([0-9a-f]{12})\.json\.gz$/)?.[1];
-            const actual = createHash("sha256").update(fs.readFileSync(path.join(ROOT, "public", rel))).digest("hex").slice(0, 12);
-            expect(actual).toBe(hash);
+            const key = String(b).padStart(3, "0");
+            checkAsset(`buckets/${key}`, buckets[key]!);
         }
     });
 });

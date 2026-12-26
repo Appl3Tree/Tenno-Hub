@@ -37,6 +37,10 @@ const fragmentInputs = [
     { itemId: "items:/Lotus/Types/Items/MiscItems/LastWishItems/BlueCrystal", count: 60 },
     { itemId: "items:/Lotus/Types/Items/MiscItems/LastWishItems/RedCrystal", count: 60 },
 ];
+const fragmentNames = ["Belric Crystal Fragment", "Rania Crystal Fragment"] as const;
+const remnantVariant = (quantity: number) =>
+    `Collect 50 Citrine's Remnants to earn ${quantity} fragments. Awarded fragment type alternates between Belric and Rania.`;
+const remnantCondition = (name: string) => `The next alternating fragment reward is ${name}.`;
 
 interface VerifiedTyanaFragmentCorpusEvidence {
     deDropTableEvidence: SourceEvidence;
@@ -365,7 +369,7 @@ export function reconcileIdentifiedModRewards(
     ];
 
     const fragments: AcquisitionRoute[] = fragmentInputs.flatMap(({ itemId }, index) => {
-        const name = index === 0 ? "Belric Crystal Fragment" : "Rania Crystal Fragment";
+        const name = fragmentNames[index]!;
         const alias = {
             value: name,
             scope: "exact-source" as const,
@@ -429,7 +433,7 @@ export function reconcileIdentifiedModRewards(
                     difficulty,
                     locationLabel: "Tyana Pass, Mars",
                     stageLabel: "Citrine's Remnants",
-                    variant: `Collect 50 Citrine's Remnants to earn ${quantity} fragments. Awarded fragment type alternates between Belric and Rania.`,
+                    variant: remnantVariant(quantity),
                 },
                 quantityMin: quantity,
                 quantityMax: quantity,
@@ -437,7 +441,7 @@ export function reconcileIdentifiedModRewards(
                     kind: "conditional",
                     value: 1,
                     semantics: "independent-roll",
-                    condition: "The next alternating fragment reward is " + name + ".",
+                    condition: remnantCondition(name),
                     trigger: { kind: "unknown", reason: "The awarded type depends on the collection sequence." },
                 },
                 inputDisposition: "none",
@@ -520,6 +524,7 @@ export function auditIdentifiedModRewards(routes: readonly AcquisitionRoute[], r
                 rotationMatch.quantityMin !== expectedRotationQty ||
                 rotationMatch.quantityMax !== expectedRotationQty ||
                 rotationMatch.chance.kind !== "known" ||
+                rotationMatch.chance.semantics !== "guaranteed" ||
                 rotationMatch.chance.value !== 1 ||
                 (difficulty === "Steel Path" &&
                     !rotationMatch.prerequisites.some((p) => p.id === PR.ACTIVITY_STEEL_PATH))
@@ -527,11 +532,18 @@ export function auditIdentifiedModRewards(routes: readonly AcquisitionRoute[], r
                 throw new Error(`Invalid Tyana ${difficulty} rotation fragment route: ${index}`);
             }
 
+            // The pinned reward is certain at its own alternating milestone, not at every collection for either item.
+            const remnantChance = remnantMatch?.chance;
+            const exactMilestone = remnantChance && remnantChance.kind !== "unknown" && remnantChance.value === 1
+                && (remnantChance.kind === "known" ? remnantChance.semantics === "guaranteed"
+                    : remnantChance.semantics === "independent-roll"
+                        && remnantChance.condition === remnantCondition(fragmentNames[index]!) && remnantChance.trigger.kind === "unknown");
             if (
                 !remnantMatch ||
                 remnantMatch.quantityMin !== expectedRemnantQty ||
                 remnantMatch.quantityMax !== expectedRemnantQty ||
-                remnantMatch.chance.kind !== "conditional" ||
+                remnantMatch.context.variant !== remnantVariant(expectedRemnantQty) ||
+                !exactMilestone ||
                 (difficulty === "Steel Path" &&
                     !remnantMatch.prerequisites.some((p) => p.id === PR.ACTIVITY_STEEL_PATH))
             ) {

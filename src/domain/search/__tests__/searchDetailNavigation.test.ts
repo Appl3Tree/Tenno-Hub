@@ -20,6 +20,16 @@ describe("catalog inspector navigation history", () => {
         expect(syncSearchDetailStack([], buildSearchDetailHash(itemB))).toEqual([itemB]);
     });
 
+    it("restores the exact trail across a repeated item on Back, Forward and reload", () => {
+        const visited = [itemA, itemB, itemA];
+        const root = { tennoHubDossierTrail: [itemA] };
+        const nested = { tennoHubDossierTrail: visited };
+        expect(syncSearchDetailStack(visited, buildSearchDetailHash(itemA), root)).toEqual([itemA]);
+        expect(syncSearchDetailStack([itemA, itemB], buildSearchDetailHash(itemA), nested)).toEqual(visited);
+        expect(syncSearchDetailStack([], buildSearchDetailHash(itemA), nested)).toEqual(visited);
+        expect(syncSearchDetailStack([], buildSearchDetailHash(itemB), nested)).toEqual([itemB]);
+    });
+
     it("does not duplicate the currently selected inspector entry", () => {
         const stack = appendSearchDetailRef([itemA], itemA);
         expect(stack).toEqual([itemA]);

@@ -1,4 +1,5 @@
 import { FACTION_INITIATIONS } from "../../src/domain/catalog/syndicates/factionAugmentRanks";
+import { PR } from "../../src/domain/ids/prereqIds";
 import type { AcquisitionRoute, SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import { researchFingerprint } from "./researchFingerprint";
 
@@ -20,6 +21,12 @@ const labels: Record<string, string> = {
     "cephalon-suda": "Cephalon Suda Sigil", "the-perrin-sequence": "Perrin Sequence Sigil",
     "red-veil": "Red Veil Sigil", "new-loka": "New Loka Sigil",
 };
+
+export function initialFactionSigilPurchaseScope(sourceId: string, itemId: string | null) {
+    const faction = FACTION_INITIATIONS.find(f => sourceId === `data:vendor/syndicate/${f.slug}`
+        && itemId === `items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigil${paths[f.slug]}A`);
+    return faction && { ...faction, label: labels[faction.slug]! };
+}
 
 function makeRoutes(data: OfferData, items: readonly Item[], dropCommit: string, itemCommit: string): AcquisitionRoute[] {
     return FACTION_INITIATIONS.flatMap(faction => {
@@ -66,7 +73,7 @@ function makeRoutes(data: OfferData, items: readonly Item[], dropCommit: string,
     });
 }
 
-/** Replace duplicate listing projections with the rank-zero purchase, retaining their original facts. */
+/** Build listing and initiation projections before corroborating the rank in the primary storefront. */
 export function reconcileInitialFactionSigils(routes: readonly AcquisitionRoute[], data: OfferData, items: readonly Item[],
     protectedItems: ReadonlySet<string>, dropCommit: string, itemCommit: string) {
     const additions = makeRoutes(data, items, dropCommit, itemCommit).filter(r => !protectedItems.has(r.rewardItemId));
@@ -89,12 +96,44 @@ export function buildInitialFactionSigilReviews(routes: readonly AcquisitionRout
         }));
 }
 
+function isVerifiedPromotedFactionSigil(actual: AcquisitionRoute, baseline: AcquisitionRoute): boolean {
+    if (actual.id !== baseline.id || actual.rewardItemId !== baseline.rewardItemId || actual.sourceId !== baseline.sourceId
+        || actual.sourceKind !== baseline.sourceKind || actual.availability !== "available"
+        || actual.quantityMin !== 1 || actual.quantityMax !== 1
+        || actual.chance.kind !== "known" || actual.chance.value !== 1 || actual.chance.semantics !== "guaranteed"
+        || actual.costsDisposition !== "known" || actual.inputDisposition !== baseline.inputDisposition
+        || actual.prerequisitesDisposition !== "known"
+        || JSON.stringify(actual.costs) !== JSON.stringify(baseline.costs)
+        || JSON.stringify(actual.inputs) !== JSON.stringify(baseline.inputs)) return false;
+    const purchase = baseline.sourceKind === "vendor";
+    const faction = FACTION_INITIATIONS.find(f => baseline.sourceId === (purchase ? "data:vendor/syndicate/" : "data:syndicate/first-initiation/") + f.slug);
+    if (!faction) return false;
+    const itemPath = baseline.rewardItemId.slice("items:".length);
+    const exportPath = purchase ? itemPath.replace(/^\/Lotus\//, "/Lotus/StoreItems/") : itemPath;
+    const hasExport = actual.evidence.some(e => e.source === "public-export" && e.recordPath === exportPath
+        && e.dataset === "Warframe Public Export: ExportSyndicates.json" && e.confidence === "verified"
+        && (purchase ? e.locator?.endsWith(`.favours[${exportPath}]`) : e.locator?.endsWith(".initiationSacrifice")));
+    const hasWiki = actual.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
+        && e.sourceRevision?.startsWith("revid:") === true && e.locator === `${faction.name}#${purchase ? "Offerings" : "Ranks"}`);
+    if (!hasExport || !hasWiki) return false;
+    if (purchase) {
+        return actual.prerequisites.some(p => p.kind === "syndicate-rank" && p.id === faction.syndicateId && p.minimum === 1)
+            && actual.prerequisites.some(p => p.kind === "other" && p.id === PR.HUB_RELAY);
+    }
+    return actual.repeatability === "one-time" && actual.context.availabilityWindow === "First initiation"
+        && actual.prerequisites.some(p => p.id === faction.firstInitiationId && p.minimum === undefined);
+}
+
 export function auditInitialFactionSigils(routes: readonly AcquisitionRoute[], data: OfferData, items: readonly Item[],
     dropCommit: string, itemCommit: string) {
     const expected = makeRoutes(data, items, dropCommit, itemCommit);
+    const dropUrl = `https://github.com/WFCD/warframe-drop-data/blob/${dropCommit}/data/syndicates.json`;
+    const itemUrl = `https://github.com/WFCD/warframe-items/blob/${itemCommit}/data/json/All.json`;
     for (const route of expected) {
         const matches = routes.filter(r => r.rewardItemId === route.rewardItemId && r.sourceId === route.sourceId);
-        if (matches.length !== 1 || researchFingerprint(matches) !== researchFingerprint([route]))
-            throw new Error("Invalid initial faction Sigil purchase: " + route.id);
+        const actual = matches[0];
+        if (matches.length !== 1 || !actual || !isVerifiedPromotedFactionSigil(actual, route)
+            || !actual.evidence.some(e => e.sourceUrl === dropUrl) || !actual.evidence.some(e => e.sourceUrl === itemUrl))
+            throw new Error("Invalid initial faction Sigil route: " + route.id);
     }
 }

@@ -97,6 +97,7 @@ function createMockElement(options: MockElementOptions = {}): MockElement {
                         (node.tagName === "SELECT" && !node.disabled) ||
                         (node.tagName === "TEXTAREA" && !node.disabled) ||
                         (node.tagName === "A" && node.hasAttribute("href")) ||
+                        node.tagName === "SUMMARY" ||
                         (node.hasAttribute("tabindex") && node.getAttribute("tabindex") !== "-1");
                     if (matchesControl) {
                         results.push(node);
@@ -460,5 +461,39 @@ describe("useAccessibleDialog helpers & stack invariants", () => {
         expect(detachedInnerBtn.focus).not.toHaveBeenCalled();
         expect(lowerPrimaryBtn.focus).toHaveBeenCalledTimes(2);
         closeLower();
+    });
+
+    it("excludes non-summary controls inside closed details so Tab wraps at the last visible summary", () => {
+        const dialog = createMockElement({ tagName: "DIV" });
+        const closeBtn = dialog.appendChild(createMockElement({ tagName: "BUTTON" }));
+        const closedDetails = dialog.appendChild(createMockElement({ tagName: "DETAILS" }));
+        (closedDetails as unknown as { open: boolean }).open = false;
+        const summary = closedDetails.appendChild(createMockElement({ tagName: "SUMMARY" }));
+        const hiddenBody = closedDetails.appendChild(createMockElement({ tagName: "DIV" }));
+        const hiddenLink = hiddenBody.appendChild(createMockElement({ tagName: "A", attributes: { href: "https://wiki.warframe.com/w/Harrow" } }));
+
+        const closedFocusable = getFocusableElements(dialog as unknown as HTMLElement);
+        expect(closedFocusable).toEqual([closeBtn, summary]);
+        expect(closedFocusable).not.toContain(hiddenLink);
+
+        const wrap = resolveDialogTabTarget({
+            container: dialog as unknown as HTMLElement,
+            focusable: closedFocusable,
+            activeElement: summary as unknown as Element,
+            shiftKey: false,
+        });
+        expect(wrap).toEqual({ preventDefault: true, target: closeBtn });
+
+        (closedDetails as unknown as { open: boolean }).open = true;
+        const openFocusable = getFocusableElements(dialog as unknown as HTMLElement);
+        expect(openFocusable).toEqual([closeBtn, summary, hiddenLink]);
+
+        // Programmatically focus trailing anchor targets so WebKit does not skip <a> and escape the dialog.
+        expect(resolveDialogTabTarget({
+            container: dialog as unknown as HTMLElement,
+            focusable: openFocusable,
+            activeElement: summary as unknown as Element,
+            shiftKey: false,
+        })).toEqual({ preventDefault: true, target: hiddenLink });
     });
 });

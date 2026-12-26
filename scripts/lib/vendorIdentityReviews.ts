@@ -2,6 +2,7 @@ import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingD
 import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import vendorIdentities from "../data/vendor-identity-crosswalk.v1.json";
 import { researchFingerprint } from "./researchFingerprint";
+import { FERGOLYTE } from "./nokkoBlueprints";
 
 export function buildVendorIdentityReviews(routes: readonly AcquisitionRoute[]) {
     return routes.filter(r => r.evidence.some(e => e.dataset === "Warframe Wiki: Vendor identity crosswalk"
@@ -30,12 +31,12 @@ export function auditVendorIdentityOffers(routes: readonly AcquisitionRoute[], r
                 || recipe.num !== (offer.offer === "Vapor Specter x10 Blueprint" ? 10 : 1))
                 throw new Error("Changed vendor recipe: " + offer.path);
         }
+        const price = r.costsDisposition === "known" && r.costs.length === 1 && r.inputs.length === 0
+            && r.inputDisposition === "none" && r.costs[0]?.currencyId === FERGOLYTE ? r.costs[0].amount : null;
         if (offer.offer === "Kuva" && (r.quantityMin !== 14000 || r.quantityMax !== 14000
-            || r.context.availabilityWindow !== "Weekly limit 3" || r.inputs.length !== 1
-            || r.inputs[0]?.itemId !== "items:/Lotus/Types/Items/MiscItems/MushroomFood" || r.inputs[0].count !== 75))
+            || r.context.availabilityWindow !== "Weekly limit 3" || price !== 75))
             throw new Error("Invalid Nightcap Kuva offer.");
-        if (offer.offer === "Vapor Specter x10 Blueprint" && (r.inputs.length !== 1
-            || r.inputs[0]?.itemId !== "items:/Lotus/Types/Items/MiscItems/MushroomFood" || r.inputs[0].count !== 50
+        if (offer.offer === "Vapor Specter x10 Blueprint" && (price !== 50
             || r.context.availabilityWindow !== "Blueprint; weekly limit 7; rank disputed"
             || r.prerequisitesDisposition !== "partially-known" || !r.context.variant?.includes("rank disputed")))
             throw new Error("Invalid Nightcap Vapor Specter offer.");

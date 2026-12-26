@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { auditBlueprintRoutes, publishedBlueprintOffer } from "./auditWarframeBlueprintRoutes";
 
 export const voxBlueprints = [
     { itemId: "items:/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint", result: "/Lotus/Powersuits/Pacifist/Pacifist", name: "Baruuk" },
@@ -22,7 +23,8 @@ export function reconcileVoxWarframeBlueprints(routes: readonly AcquisitionRoute
         if (recipe?.resultType !== entry.result || recipe.excludeFromMarket !== true || vendor.length !== 1
             || vendor[0]!.costs[0]?.amount !== 5000) throw new Error("Review Vox blueprint: " + entry.itemId);
         const route = vendor[0]!;
-        updated.set(route.id, { ...route, context: { vendorId: route.sourceId, locationLabel: "Little Duck, Fortuna",
+        updated.set(route.id, { ...route, sourceKind: "vendor", rewardAlias: { ...route.rewardAlias, value: `${entry.name} Blueprint` },
+            context: { vendorId: route.sourceId, locationLabel: "Little Duck, Fortuna",
             variant: "Vox Solaris Rank 2: Agent" }, quantityMin: 1, quantityMax: 1,
             chance: { kind: "known", value: 1, semantics: "guaranteed" }, inputDisposition: "none", inputs: [],
             costsDisposition: "known", costs: [{ currencyId: "currency:standing/vox-solaris", amount: 5000 }],
@@ -45,8 +47,9 @@ export function reconcileVoxWarframeBlueprints(routes: readonly AcquisitionRoute
 }
 
 export function auditVoxWarframeBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer) {
-    const actual = new Map(routes.map(r => [r.id, r]));
-    for (const route of reconcileVoxWarframeBlueprints(routes, recipes))
-        if (JSON.stringify(route) !== JSON.stringify(actual.get(route.id)))
-            throw new Error("Vox blueprint acquisition changed: " + route.rewardItemId);
+    auditBlueprintRoutes("Vox blueprint", routes, voxBlueprints.map(({ itemId }) => itemId), scoped => {
+        if (scoped.length !== voxBlueprints.length * 2) throw new Error("Unexpected Vox blueprint acquisition count.");
+        return reconcileVoxWarframeBlueprints(scoped, recipes);
+    }, (expected, shipped) => expected.sourceKind === "vendor"
+        ? publishedBlueprintOffer(expected, shipped, "Vox Solaris", { Standing: "currency:standing/vox-solaris" }) : expected);
 }

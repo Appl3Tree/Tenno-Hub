@@ -31,7 +31,7 @@ import {
     type MarketPriceIndex,
 } from "../lib/warframeMarket";
 import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
-import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
+import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import { useVaultTraderData } from "../lib/useVaultTraderData";
 import { getPendingRelicSearch } from "../store/starChartNav";
 import { useWorldStateData } from "../lib/useWorldStateData";
@@ -838,7 +838,7 @@ export default function RelicPlanner() {
                                             <button
                                                 key={catalogId}
                                                 type="button"
-                                                onClick={() => { window.location.hash = buildSearchDetailHash(ref); }}
+                                                onClick={() => openSearchDetailFromWorkspace(ref)}
                                                 className="min-h-9 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1 text-xs font-medium text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)]"
                                             >
                                                 {name}

@@ -1,22 +1,54 @@
 import { readFile } from "node:fs/promises";
+import { load } from "cheerio";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getAcquisitionByCatalogId, getAcquisitionRoutesByCatalogId } from "../../../catalog/items/itemAcquisition";
 import { ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS } from "../../../domain/catalog/adversaryBlueprintWrappers";
 import type { CatalogId } from "../../../domain/catalog/loadFullCatalog";
-import type { AcquisitionRoute } from "../../../domain/items/normalizedFarmingData";
+import { PR } from "../../../domain/ids/prereqIds";
+import { getRelicInventoryIds } from "../../../domain/items/relicInventory";
+import { CETUS_DAYLIGHT_WINDOW, NARMER_BOUNTIES_ALL_DAY, NARMER_THUMPER_ENCOUNTER } from "../../../domain/items/thumperResourceAccess";
+import type { AcquisitionRoute, SourceEvidence } from "../../../domain/items/normalizedFarmingData";
 import { getCatalogSearchEntries } from "../../../domain/search/globalSearch";
 import { AcquisitionRouteList } from "../AcquisitionRouteList";
 import {
+    computeEffectiveRouteChance,
+    describeAcquisitionAction,
     describeAcquisitionPrerequisite,
     describeItemBalanceRequirement,
+    evaluateRoutePlayerAccess,
     formatEvidenceAuthorityLabel,
+    isCetusDaylightFarmableRoute,
+    isRouteExcludedWhenHidingVaulted,
+    isRouteFarmableNow,
     selectPlayerFacingEvidenceLinks,
     summarizeAcquisitionRoutes,
 } from "../acquisitionPresentation";
 import { ItemAcquisitionMethodsBody } from "../ItemAcquisitionMethods";
 import { loadItemAcquisitionMethodsData } from "../itemAcquisitionMethodsLoader";
+
+const STANDARD = "mods:/Lotus/Upgrades/Mods/Shotgun/WeaponCritChanceMod";
+const FLAWED = "mods:/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponCritChanceModBeginner";
+const PRIMED = "mods:/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert";
+const LIVE_DROP_EVIDENCE: SourceEvidence = {
+    source: "official", dataset: "Digital Extremes published drop tables", recordKey: "Missions",
+    sourceUrl: "https://www.warframe.com/droptables", confidence: "verified",
+};
+const MISSION_ROUTE: AcquisitionRoute = {
+    id: "route:test/tyana-pass-live",
+    rewardItemId: STANDARD,
+    rewardAlias: { value: "Blunderbuss", scope: "exact-source", sourceDataset: LIVE_DROP_EVIDENCE.dataset,
+        rationale: "Example rotation reward", evidence: LIVE_DROP_EVIDENCE },
+    sourceKind: "mission",
+    sourceId: "data:node/mars/tyana-pass",
+    context: { nodeId: "data:node/mars/tyana-pass", isEvent: false, gameMode: "Mirror Defense", rotation: "C" },
+    quantityMin: 1, quantityMax: 1,
+    chance: { kind: "known", value: 0.0862, semantics: "table-slot" },
+    inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
+    prerequisitesDisposition: "none", prerequisites: [],
+    availability: "available", repeatability: "repeatable", evidence: [LIVE_DROP_EVIDENCE],
+};
 
 function stubBucketFetch() {
     const fetchMock = vi.fn(async (url: string) => {
@@ -49,6 +81,16 @@ describe("ItemAcquisitionMethods blueprint and vendor resolution", () => {
         expect(html).not.toContain("No structured acquisition methods are recorded.");
     });
 
+    it("labels a blueprint purchase by canonical name when the source alias is a raw path", async () => {
+        stubBucketFetch();
+        const data = await loadItemAcquisitionMethodsData("items:/Lotus/Types/Items/MiscItems/OrokinCell");
+        const $ = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, { loading: false, ...data })));
+        const blueprintSection = $("h4").filter((_, node) => $(node).text().startsWith("Crafted in Foundry — Blueprint acquisition:")).parent();
+        const purchase = blueprintSection.find("details > summary").filter((_, node) => $(node).text().includes("100 Platinum"));
+        expect(purchase.text()).toContain("Orokin Cell Blueprint");
+        expect(purchase.text()).not.toContain("/Lotus/");
+    });
+
     it("renders vendor routes for vendor-only items without showing false empty state", async () => {
         const qorvexChassis = "items:/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisComponent";
         const data = await loadItemAcquisitionMethodsData(qorvexChassis);
@@ -75,6 +117,13 @@ describe("ItemAcquisitionMethods blueprint and vendor resolution", () => {
         expect(html).toContain("Foundry crafting");
         expect(html).toContain("Crafted in Foundry — Blueprint acquisition:");
         expect(html).toContain("Market / Platinum purchase");
+
+        const filtered = renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, ...data, initialFilterState: { methodFilter: "market", query: "Market" },
+        }));
+        expect(filtered).toContain("Buy from the Market");
+        expect(filtered).toContain("Foundry crafting");
+        expect(filtered).not.toContain("Crafted in Foundry — Blueprint acquisition:");
     });
 
     it("renders a structured disposition status card when an item has no routes or crafting recipes", () => {
@@ -137,7 +186,7 @@ describe("ItemAcquisitionMethods blueprint and vendor resolution", () => {
             expect(data.routes.every((route) => route.rewardItemId === testCase.parentWeaponId)).toBe(true);
 
             // 3. Rendered UI states built-weapon delivery and never renders "<Weapon> Blueprint" as a literal reward.
-            const html = renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, { loading: false, ...data }));
+            const html = renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, { loading: false, catalogId: testCase.wrapperId, ...data }));
             expect(html).toContain(`Internal Foundry delivery record for ${testCase.weaponName}`);
             expect(html).toContain("not a standalone Blueprint");
             expect(html).toContain(testCase.expectedText);
@@ -214,6 +263,7 @@ describe("ItemAcquisitionMethods blueprint and vendor resolution", () => {
         expect(html).toContain("GeodeBlueprint");
         expect(html).toContain(">Retry</button>");
         expect(html).not.toContain("No direct drop table route verified");
+        expect(html).toContain("325 Platinum");
     });
 
     it("renders true authority labels, locators, revisions, and disagreement disclosures without mislabeling repos or patch notes as Wiki", () => {
@@ -324,6 +374,10 @@ describe("ItemAcquisitionMethods blueprint and vendor resolution", () => {
         ]);
         expect(selected.some((link) => link.url.includes("github.com/Appl3Tree/Tenno-Hub"))).toBe(false);
         expect(selected.some((link) => link.url.includes("warplantool.com"))).toBe(false);
+        const mirrorUrls = ["warplantool.com", "www.warframe-tracker.com", "timesaver.gg", "www.gamers.wiki"];
+        expect(selectPlayerFacingEvidenceLinks(mirrorUrls.map(host => ({
+            ...LIVE_DROP_EVIDENCE, sourceUrl: `https://${host}/?claimed=wiki.warframe.com`,
+        })))).toEqual([]);
 
         const html = renderToStaticMarkup(createElement(AcquisitionRouteList, { routes: [citrineBpRoute] }));
         expect(html).toContain("DE drop table");
@@ -483,7 +537,7 @@ describe("ItemAcquisitionMethods blueprint and vendor resolution", () => {
         expect(redirectHtml).toContain("Warframe Wiki");
     });
 
-    it("does not silently truncate at 5 grouped methods and exposes Show all N methods when exceeding 12 historical groups", () => {
+    it("windows across route sections without losing search matches or the full SSR evidence", () => {
         const historicalRoutes: AcquisitionRoute[] = Array.from({ length: 14 }, (_, index) => ({
             id: `route:test/historical-${index}`,
             rewardItemId: "items:/Lotus/Powersuits/Geode/Geode",
@@ -510,9 +564,405 @@ describe("ItemAcquisitionMethods blueprint and vendor resolution", () => {
             evidence: [{ source: "official", dataset: "Test", sourceUrl: "https://www.warframe.com/droptables", confidence: "verified" }],
         }));
 
-        const html = renderToStaticMarkup(createElement(AcquisitionRouteList, { routes: historicalRoutes }));
-        expect(html).toContain("(showing 12)");
-        expect(html).toContain('aria-expanded="false"');
-        expect(html).toContain("Show all 14 methods");
+        const routes = [MISSION_ROUTE, ...historicalRoutes];
+        const render = (query?: string, showAll?: boolean) => load(renderToStaticMarkup(createElement(AcquisitionRouteList, { routes, query, showAll })));
+        expect(render()("details > summary")).toHaveLength(15);
+        vi.stubGlobal("window", {});
+        const $ = render();
+        expect($("h4").map((_, node) => $(node).text()).get()).toEqual([
+            "Current methods · 1", "Unavailable methods · 14 (showing 11)",
+        ]);
+        expect($("details > summary")).toHaveLength(12);
+        expect($("button[aria-expanded=false]").text()).toBe("Show all 15 methods");
+        const filtered = render("Historical Node");
+        expect(filtered("details > summary")).toHaveLength(12);
+        expect(filtered("button[aria-expanded=false]").text()).toBe("Show all 14 methods");
+        const restored = render("Historical Node", true);
+        expect(restored("details > summary")).toHaveLength(14);
+        expect(restored("button[aria-expanded=true]").text()).toBe("Show fewer methods");
+        const miss = load(renderToStaticMarkup(createElement(AcquisitionRouteList, {
+            routes, query: "no-such-route", onResetFilters: () => undefined,
+        })));
+        expect(miss("details > summary")).toHaveLength(0);
+        expect(miss("[role=status]").text()).toContain("No routes match the active filters");
+        expect(miss("[role=status] button").text()).toBe("Clear filters");
+        const cleared = render("   ");
+        expect(cleared("h4").map((_, node) => cleared(node).text()).get()).toEqual([
+            "Current methods · 1", "Unavailable methods · 14 (showing 11)",
+        ]);
+        expect(cleared("details > summary")).toHaveLength(12);
+        expect(cleared("button[aria-expanded=false]").text()).toBe("Show all 15 methods");
+    });
+
+    it("keeps distinct reward facts for the same source without listing identical routes twice", () => {
+        const rotationA: AcquisitionRoute = {
+            ...MISSION_ROUTE,
+            id: "rotation-a",
+            context: { ...MISSION_ROUTE.context, rotation: "A" },
+        };
+        const unrelated: AcquisitionRoute = { ...rotationA, id: "other-mission", sourceId: "data:node/mars/wahiba" };
+        const $ = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, error: false, blueprintRoutes: [], recipes: [],
+            routes: [MISSION_ROUTE, rotationA, { ...rotationA, id: "duplicate-a" }, unrelated],
+        })));
+        expect($("[aria-live=polite]").text()).toBe("3 routes");
+        expect($("details > summary").filter((_, row) => $(row).text().includes("Rotation C"))).toHaveLength(1);
+        expect($("details > summary").filter((_, row) => $(row).text().includes("Rotation A"))).toHaveLength(2);
+    });
+
+    it("preserves sorted order, lead exclusion, and distinct-source preview across query and methodFilter transitions", () => {
+        const makeRoute = (id: string, sourceId: string, sourceKind: AcquisitionRoute["sourceKind"], rate: number, label: string): AcquisitionRoute => ({
+            ...MISSION_ROUTE,
+            id,
+            sourceId,
+            sourceKind,
+            context: { locationLabel: label, isEvent: false, ...(sourceKind === "mission" ? { nodeId: sourceId } : {}) },
+            chance: { kind: "known", value: rate, semantics: "table-slot" },
+        });
+        const lead = makeRoute("route:lead", "data:node/mars/alpha", "mission", 0.5, "Mars / Alpha");
+        const repeat = makeRoute("route:repeat", "data:node/mars/alpha", "mission", 0.4, "Mars / Alpha");
+        const enemy = makeRoute("route:enemy", "data:enemymod/beta", "enemy", 0.3, "Mars / Beta");
+        const extras = Array.from({ length: 12 }, (_, index) => makeRoute(
+            `route:extra-${index}`,
+            `data:node/mars/extra-${index}`,
+            "mission",
+            0.2 - index * 0.01,
+            `Mars / Extra ${index}`,
+        ));
+        const routes = [repeat, ...extras, enemy, lead];
+        vi.stubGlobal("window", {});
+        const render = (props: Partial<Parameters<typeof AcquisitionRouteList>[0]> = {}) => load(
+            renderToStaticMarkup(createElement(AcquisitionRouteList, {
+                routes, leadRouteId: lead.id, sortMode: "recommended", ...props,
+            })),
+        );
+
+        const initial = render();
+        const initialSummaries = initial("details > summary").map((_, node) => initial(node).text()).get();
+        expect(initialSummaries).toHaveLength(13); // 1 lead + 12 preview rows
+        expect(initialSummaries[0]).toContain("Lead route");
+        expect(initialSummaries[0]).toContain("Alpha");
+        // Distinct sources appear before repeating the lead source in the 12-row preview.
+        expect(initialSummaries.slice(1).some(text => text.includes("Alpha"))).toBe(false);
+        const matchingMissions = render({ query: "Extra", methodFilter: "mission" });
+        const matchingRows = matchingMissions("details > summary");
+        expect(matchingRows).toHaveLength(12);
+        expect(matchingRows.first().text()).toContain("Extra 0");
+        expect(matchingRows.last().text()).toContain("Extra 11");
+
+        const enemyOnly = render({ methodFilter: "enemy" });
+        expect(enemyOnly("details > summary")).toHaveLength(1);
+        expect(enemyOnly("details > summary").text()).toContain("Beta");
+
+        const miss = render({ query: "nonmatching" });
+        expect(miss("details > summary")).toHaveLength(0);
+
+        const cleared = render({ query: "" });
+        expect(cleared("details > summary").map((_, node) => cleared(node).text()).get()).toEqual(initialSummaries);
+    });
+
+    it("presents a single Flawed Blunderbuss purchase instead of a farming workbench", async () => {
+        stubBucketFetch();
+        const data = await loadItemAcquisitionMethodsData(FLAWED);
+        expect(data.routes).toHaveLength(1);
+        const $ = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, ...data, catalogId: FLAWED, initialFilterState: { filtersOpen: true },
+        })));
+        const card = $("section[aria-label='Purchase route']");
+        expect(card.text()).toContain("Visit Iron Wake on Earth");
+        expect(card.text()).toContain("Mod Storage Box near Cressa Tal");
+        expect(card.text()).toContain("Requires Chains of Harrow");
+        expect(card.text()).toContain("10,000 Cr");
+        expect(card.find("details summary").text()).toContain("Details & sources");
+        expect(card.find("details").text()).toContain("10,000 Credits per purchase");
+        expect(card.find("details").text()).toContain("Untradeable");
+        expect(card.find("a[href='https://www.warframe.com/en/patch-notes/pc/34-0-0']")).toHaveLength(1);
+        expect($("select, input, button")).toHaveLength(0);
+        expect(card.text()).not.toContain("Guaranteed reward");
+    });
+
+    it("shows one set of filters and the compound Jackal and Arid Butcher rates for Standard Blunderbuss", async () => {
+        stubBucketFetch();
+        const data = await loadItemAcquisitionMethodsData(STANDARD);
+        const render = (initialFilterState?: { filtersOpen: boolean; query?: string }) => load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, ...data, catalogId: STANDARD, initialFilterState,
+        })));
+        const unfiltered = render();
+        expect(unfiltered("button").first().text()).toBe("Find routes");
+        expect(unfiltered("select")).toHaveLength(0);
+        const lead = unfiltered("details > summary").first().text();
+        expect(lead).toContain("Lead route");
+        expect(lead).toContain("Defeat Jackal");
+        expect(lead).toContain("Fossa, Venus · Assassination");
+        expect(lead).toContain("75.88% · per kill");
+        const jackal = data.routes.find(route => route.sourceId === "data:enemymod/jackal")!;
+        expect(jackal.context.tableId).toMatch(/\/9fd531ec185b75e7b4f91700eef72478$/);
+        expect(evaluateRoutePlayerAccess(jackal, {
+            hasAccountData: true, completedPrereqs: { [PR.JUNCTION_VENUS_EARTH]: false }, masteryRank: null,
+        }).status).toBe("locked");
+
+        const $ = render({ filtersOpen: true });
+        const summary = $("details > summary");
+        expect($("select").filter((_, element) => $(element).parent().contents().first().text().trim() === "Sort")).toHaveLength(1);
+        expect($("input[type=search]")).toHaveLength(1);
+        expect($("input[type=checkbox]").toArray().map(element => $(element).parent().text().trim()))
+            .toEqual(["Farmable now", "Exclude vaulted", "Accessible to me"]);
+        expect(summary.filter((_, element) => $(element).text().includes("Defeat Jackal"))).toHaveLength(1);
+        expect(summary.map((_, element) => $(element).text()).get()).toEqual(unfiltered("details > summary").map((_, element) => unfiltered(element).text()).get());
+        expect($("[aria-live=polite]").text()).toBe(`${data.routes.length} routes`);
+        const arid = summary.filter((_, element) => $(element).text().includes("Defeat Arid Butcher"));
+        expect(arid.text()).toContain("1.14% · per kill");
+        expect(arid.parent().text()).toContain("3% enemy mod roll × 37.94% table share = 1.138% per kill");
+        expect(arid.parent().find("a").map((_, element) => $(element).attr("href")).get()).toEqual(["https://www.warframe.com/droptables"]);
+
+        const search = render({ filtersOpen: true, query: "Defeat Jackal" });
+        expect(search("details > summary").text()).toContain("Defeat Jackal");
+        expect(search("details > summary").text()).not.toContain("Arid Butcher");
+        expect(search("[aria-live=polite]").text()).toBe(`1 of ${data.routes.length} routes`);
+    });
+
+    it("keeps a promoted blueprint named alongside its unlock requirement", () => {
+        const blueprintId = "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint";
+        const route: AcquisitionRoute = { ...MISSION_ROUTE, rewardItemId: blueprintId,
+            prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: PR.HEART_OF_DEIMOS }] };
+        const $ = load(renderToStaticMarkup(createElement(AcquisitionRouteList, {
+            routes: [route], leadRouteId: route.id, blueprintRouteIds: new Set([route.id]),
+        })));
+        const lead = $("details > summary").first().text();
+        expect(lead).toContain("Citrine Blueprint");
+        expect(lead).toContain("Requires Heart of Deimos");
+    });
+
+    it("shows both fragment payments on the actionable Otak exchange row", () => {
+        const route: AcquisitionRoute = { ...MISSION_ROUTE, sourceKind: "vendor", sourceId: "data:vendor/deimos/otak",
+            inputDisposition: "known", inputs: [
+                { itemId: "items:/Lotus/Types/Items/MiscItems/LastWishItems/BlueCrystal", count: 60 },
+                { itemId: "items:/Lotus/Types/Items/MiscItems/LastWishItems/RedCrystal", count: 60 },
+            ],
+        };
+        const $ = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, error: false, routes: [route], blueprintRoutes: [], recipes: [],
+        })));
+        const purchase = $("section[aria-label='Purchase route']").find(".tabular-nums").first().text();
+        expect(purchase).toMatch(/60 Belric Crystal Fragment[s]? \+ 60 Rania Crystal Fragment[s]?/);
+    });
+
+    it("shows Dry Dock crafting and its cost without calling it blueprint replication", () => {
+        const sigma: AcquisitionRoute = { ...MISSION_ROUTE, sourceKind: "clan", sourceId: "data:dojo/dry-dock",
+            context: { variant: "Sigma" }, costsDisposition: "known", costs: [{ currencyId: "currency:credits", amount: 10_000 }],
+            chance: { kind: "known", value: 1, semantics: "guaranteed" },
+        };
+        const $ = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, error: false, routes: [sigma], blueprintRoutes: [], recipes: [],
+        })));
+        const row = $("section[aria-label='Purchase route']");
+        expect(row.text()).toContain("Craft a Sigma armament at the Clan Dojo Dry Dock");
+        expect(row.text()).not.toContain("Replicate at");
+        expect(row.find(".tabular-nums").first().text()).toBe("10,000 Cr");
+    });
+
+    it("keeps a rate conditional when the trigger is unknown and sorts by effective chance when the trigger is known", () => {
+        const chance: AcquisitionRoute["chance"] = {
+            kind: "conditional", value: 0.9, semantics: "table-slot", condition: "The enemy drop-table roll occurs.",
+            trigger: { kind: "unknown", reason: "No published trigger" },
+        };
+        expect(computeEffectiveRouteChance(chance)).toMatchObject({
+            effectiveValue: null, formattedPrimary: "90%", unit: "of conditional table",
+            breakdownText: "The enemy drop-table roll occurs. · trigger chance not established",
+        });
+        const enemyA: AcquisitionRoute = { ...MISSION_ROUTE, id: "a", sourceKind: "enemy", sourceId: "data:enemymod/arid-butcher", context: {},
+            chance: { ...chance, trigger: { kind: "known", value: 0.03, semantics: "independent-roll" } } };
+        const enemyB: AcquisitionRoute = { ...enemyA, id: "b", sourceId: "data:enemymod/jackal",
+            context: { nodeId: "data:node/venus/fossa" }, chance: { ...chance, value: 0.4, trigger: { kind: "known", value: 0.5, semantics: "independent-roll" } } };
+        expect(describeAcquisitionAction(enemyB)).toMatchObject({ action: "Defeat Jackal", destination: "Fossa, Venus · Assassination", condition: "20% · per kill" });
+        const $ = load(renderToStaticMarkup(createElement(AcquisitionRouteList, { routes: [enemyA, enemyB], sortMode: "chance_desc" })));
+        expect($("details > summary").map((_, element) => $(element).text()).get().join("|")).toMatch(/Defeat Jackal.*20%.*\|Defeat Arid Butcher.*2\.7%/);
+    });
+
+    it("limits Farmable now to verified permanent repeatable gameplay sources", () => {
+        const validEnemy: AcquisitionRoute = { ...MISSION_ROUTE, sourceKind: "enemy", sourceId: "data:enemymod/arid-butcher", context: {} };
+        const wiki = { ...LIVE_DROP_EVIDENCE, source: "warframe-wiki" as const };
+        const vendor: AcquisitionRoute = { ...MISSION_ROUTE, sourceKind: "vendor", sourceId: "data:vendor/deimos/otak", context: {},
+            evidence: [{ ...wiki, dataset: "Warframe Wiki: Otak" }] };
+        const market: AcquisitionRoute = { ...MISSION_ROUTE, sourceKind: "market", sourceId: "data:market/credits", context: {},
+            evidence: [{ ...wiki, dataset: "Warframe Wiki: Market revision" }] };
+        const clan: AcquisitionRoute = { ...MISSION_ROUTE, sourceKind: "clan", sourceId: "data:clan/tenno-lab", context: {},
+            evidence: [{ ...wiki, dataset: "Warframe Wiki: Tenno Lab Warframe blueprint" }], prerequisites: [{ kind: "clan-research", id: "clan_research_volt" }] };
+        const vaulted: AcquisitionRoute = { ...MISSION_ROUTE, rewardItemId: getRelicInventoryIds("data:relic/lith/e2")[0]! };
+        const enemyUnverified: AcquisitionRoute = { ...validEnemy, availability: "unknown", evidence: [{ ...LIVE_DROP_EVIDENCE, confidence: "inferred" }] };
+        expect([MISSION_ROUTE, validEnemy].map(route => isRouteFarmableNow(route))).toEqual([true, true]);
+        for (const route of [vendor, market, clan, vaulted, enemyUnverified,
+            { ...MISSION_ROUTE, repeatability: "one-time" }, { ...MISSION_ROUTE, repeatability: "event-limited" },
+            { ...MISSION_ROUTE, availability: "retired" }, { ...MISSION_ROUTE, availability: "temporarily-unavailable" },
+        ] satisfies AcquisitionRoute[]) expect(isRouteFarmableNow(route)).toBe(false);
+    });
+
+    it("gates Farmable now on live Cetus daylight only for verified rotational Tusk Thumper resource routes", () => {
+        const tuskBull: AcquisitionRoute = {
+            ...MISSION_ROUTE,
+            id: "route:test/tusk-thumper-bull-resource",
+            sourceKind: "enemy",
+            sourceId: "data:enemydrop/tusk-thumper-bull",
+            context: { availabilityWindow: CETUS_DAYLIGHT_WINDOW, locationLabel: "Plains of Eidolon" },
+        };
+        const tuskDoma: AcquisitionRoute = {
+            ...tuskBull,
+            id: "route:test/tusk-thumper-doma-resource",
+            sourceId: "data:enemydrop/tusk-thumper-doma",
+        };
+        const tuskModTable: AcquisitionRoute = {
+            ...tuskBull,
+            id: "route:test/tusk-thumper-bull-mod",
+            sourceId: "data:enemymod/tusk-thumper-bull",
+        };
+        const tuskWithoutExactWindow: AcquisitionRoute = {
+            ...tuskBull,
+            id: "route:test/tusk-thumper-bull-no-window",
+            context: { locationLabel: "Plains of Eidolon" },
+        };
+        const narmerPermanent: AcquisitionRoute = {
+            ...MISSION_ROUTE,
+            id: "route:test/narmer-thumper-permanent",
+            sourceKind: "enemy",
+            sourceId: "data:resourcebyavatar/narmer-thumper",
+            context: { enemyId: "data:resourcebyavatar/narmer-thumper", tableId: "narmer-thumper-table", locationLabel: "Plains of Eidolon" },
+            prerequisitesDisposition: "known",
+            prerequisites: [{ kind: "other", id: PR.HUB_CETUS }, { kind: "quest", id: PR.NEW_WAR }],
+            evidence: [
+                { ...LIVE_DROP_EVIDENCE, locator: "narmer-thumper-table" },
+                { source: "warframe-wiki", dataset: "Warframe Wiki: Module:DropTables/data", confidence: "verified" },
+                { source: "warframe-wiki", dataset: "Warframe Wiki: Tusk Thumper", field: NARMER_THUMPER_ENCOUNTER, confidence: "verified" },
+                { source: "warframe-wiki", dataset: "Warframe Wiki: Bounty", field: NARMER_BOUNTIES_ALL_DAY, confidence: "verified" },
+            ],
+        };
+        const narmerRotational: AcquisitionRoute = {
+            ...tuskBull,
+            id: "route:test/narmer-thumper-doma-rotational",
+            sourceId: "data:enemydrop/narmer-thumper-doma",
+        };
+        const unrelatedRotational: AcquisitionRoute = {
+            ...tuskBull,
+            id: "route:test/eidolon-vomvalyst",
+            sourceId: "data:resourcebyavatar/eidolon-vomvalyst",
+        };
+        const ghoulRotational: AcquisitionRoute = {
+            ...tuskBull,
+            id: "route:test/ghoul-auger-alpha",
+            sourceId: "data:enemydrop/ghoul-auger-alpha",
+        };
+        const vaulted: AcquisitionRoute = {
+            ...MISSION_ROUTE,
+            id: "route:test/vaulted-drop",
+            rewardItemId: getRelicInventoryIds("data:relic/lith/e2")[0]!,
+            context: { ...MISSION_ROUTE.context, availabilityWindow: CETUS_DAYLIGHT_WINDOW },
+        };
+
+        // Verified rotational Tusk Thumper resource routes require live Cetus daylight.
+        for (const route of [tuskBull, tuskDoma]) {
+            expect(isCetusDaylightFarmableRoute(route)).toBe(true);
+            expect(isRouteFarmableNow(route)).toBe(false);
+            expect(isRouteFarmableNow(route, false)).toBe(false);
+            expect(isRouteFarmableNow(route, true)).toBe(true);
+        }
+
+        // Permanent Narmer routes stay farmable regardless of Cetus daylight.
+        expect(isCetusDaylightFarmableRoute(narmerPermanent)).toBe(false);
+        expect(isRouteFarmableNow(narmerPermanent, false)).toBe(true);
+        expect(isRouteFarmableNow(narmerPermanent, true)).toBe(true);
+
+        // Non-Tusk, mod-table, missing-window, event, vaulted, retired, one-time, or unverified routes stay excluded.
+        for (const route of [
+            tuskModTable,
+            tuskWithoutExactWindow,
+            narmerRotational,
+            { ...narmerPermanent, evidence: narmerPermanent.evidence.slice(0, -1) },
+            unrelatedRotational,
+            ghoulRotational,
+            vaulted,
+            { ...tuskBull, context: { ...tuskBull.context, isEvent: true } },
+            { ...tuskBull, availability: "retired" },
+            { ...tuskBull, availability: "temporarily-unavailable" },
+            { ...tuskBull, availability: "unknown" },
+            { ...tuskBull, repeatability: "one-time" },
+            { ...tuskBull, repeatability: "event-limited" },
+            { ...tuskBull, repeatability: "unknown" },
+            { ...tuskBull, evidence: [{ ...LIVE_DROP_EVIDENCE, confidence: "inferred" }] },
+        ] satisfies AcquisitionRoute[]) {
+            expect(isCetusDaylightFarmableRoute(route)).toBe(false);
+            expect(isRouteFarmableNow(route, false)).toBe(false);
+            expect(isRouteFarmableNow(route, true)).toBe(false);
+        }
+    });
+
+    it("does not guess lock state without recorded progress and filters to confirmed access", () => {
+        const gatedRoute: AcquisitionRoute = { ...MISSION_ROUTE, id: "gated", sourceKind: "enemy", sourceId: "data:enemymod/jackal", context: {},
+            prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_chains_of_harrow" }, { kind: "mastery", id: "mastery_rank_5" }] };
+        const noData = { hasAccountData: false, completedPrereqs: {}, masteryRank: null };
+        const locked = { hasAccountData: true, completedPrereqs: { quest_chains_of_harrow: true }, masteryRank: 4 };
+        const unlocked = { ...locked, masteryRank: 5 };
+        expect(evaluateRoutePlayerAccess(gatedRoute, noData)).toEqual({ status: "requirements-unverified", missingLabels: ["Chains of Harrow", "Mastery Rank 5"] });
+        expect(evaluateRoutePlayerAccess({ ...MISSION_ROUTE, prerequisitesDisposition: "unknown" }, noData).status).toBe("requirements-unverified");
+        expect(evaluateRoutePlayerAccess(gatedRoute, locked)).toEqual({ status: "locked", missingLabels: ["Mastery Rank 5"] });
+        expect(evaluateRoutePlayerAccess(gatedRoute, unlocked)).toEqual({ status: "accessible", missingLabels: [] });
+        expect(evaluateRoutePlayerAccess(gatedRoute, { ...unlocked, completedPrereqs: { quest_chains_of_harrow: false } }))
+            .toEqual({ status: "locked", missingLabels: ["Chains of Harrow"] });
+        const render = (playerProgress: typeof noData | typeof unlocked, accessibleOnly: boolean) => load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, error: false, routes: [MISSION_ROUTE, gatedRoute], blueprintRoutes: [], recipes: [], playerProgress,
+            initialFilterState: { accessibleOnly, filtersOpen: true },
+        })));
+        const unverifiedUi = render(noData, false);
+        expect(unverifiedUi("details").text()).toContain("Requirements unverified");
+        expect(unverifiedUi("details").text()).not.toContain("Locked");
+        expect(render(locked, false)("details").text()).toContain("Locked");
+        const filteredWithoutData = render(noData, true);
+        expect(filteredWithoutData("fieldset").next("p").text()).toContain("Without recorded progress");
+        expect(filteredWithoutData("details > summary").text()).not.toContain("Jackal");
+        expect(render(locked, true)("details > summary").text()).not.toContain("Jackal");
+        expect(render(unlocked, true)("details").text()).toContain("Requirements met");
+    });
+
+    it("hides vaulted drops and unstocked vaulted openings without hiding unrelated history", () => {
+        const itemId = getRelicInventoryIds("data:relic/lith/e2")[0]!;
+        const historical: AcquisitionRoute = { ...MISSION_ROUTE, id: "history", sourceId: "data:node/phobos/opik", context: {}, availability: "retired" };
+        const vaultedDrop: AcquisitionRoute = { ...MISSION_ROUTE, id: "vaultedDrop", rewardItemId: itemId };
+        const opening: AcquisitionRoute = { ...MISSION_ROUTE, id: "opening", sourceKind: "relic", sourceId: "data:relic/lith/e2",
+            inputDisposition: "known", inputs: [{ itemId, count: 1 }], context: { baseRelicId: itemId, refinement: "intact" } };
+        const unrecorded = { hasAccountData: false, completedPrereqs: {}, masteryRank: null };
+        const stocked = { ...unrecorded, hasAccountData: true, inventoryCounts: { [itemId]: 1 } };
+        expect(evaluateRoutePlayerAccess(opening, unrecorded).status).toBe("requirements-unverified");
+        expect(evaluateRoutePlayerAccess(opening, { ...stocked, inventoryCounts: { [itemId]: 0 } }).status).toBe("locked");
+        expect(evaluateRoutePlayerAccess(opening, stocked).status).toBe("accessible");
+        expect(isRouteExcludedWhenHidingVaulted(vaultedDrop, stocked)).toBe(true);
+        expect(isRouteExcludedWhenHidingVaulted(opening, unrecorded)).toBe(true);
+        expect(isRouteExcludedWhenHidingVaulted(opening, stocked)).toBe(false);
+        expect(isRouteExcludedWhenHidingVaulted(historical, stocked)).toBe(false);
+        const render = (query: string) => load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, error: false, routes: [MISSION_ROUTE, historical, vaultedDrop, opening], blueprintRoutes: [], recipes: [],
+            initialFilterState: { query, excludeVaulted: true }, playerProgress: stocked,
+        })));
+        const $ = render("");
+        expect($("[aria-live=polite]").text()).toBe("3 of 4 routes");
+        expect($("h4").text()).toContain("Relic openings");
+        expect($("details > summary").text()).toContain("Opik");
+        const empty = render("No such source");
+        expect(empty("[role=status]").text()).toContain("No routes match the active filters");
+        expect(empty("[role=status] button").text()).toBe("Clear filters");
+    });
+
+    it("uses authoritative Primed Blunderbuss release eligibility even if routes or filters are present", async () => {
+        const data = await loadItemAcquisitionMethodsData(PRIMED);
+        expect(data.disposition?.status).toBe("unresolved");
+        const $ = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, ...data, catalogId: PRIMED, initialFilterState: { filtersOpen: true },
+            routes: [{ ...MISSION_ROUTE, sourceKind: "vendor", sourceId: "data:vendor/iron-wake/steel-meridian-surplus" }],
+            playableVariants: [{ ref: { kind: "mod", id: STANDARD.slice(5) }, name: "Blunderbuss" }],
+        })));
+        const card = $("section[aria-label='Acquisition status']");
+        expect(card.text()).toContain("Release Status Unverified");
+        expect(card.text()).toContain("held out of playable catalog until confirmed");
+        expect(card.find("[aria-label='Evidence sources']")).toHaveLength(0);
+        expect(card.find("a[href^='#search-detail']").text()).toBe("Blunderbuss");
+        expect($("select, input, button, details, [role=tab]")).toHaveLength(0);
+        expect(card.text()).not.toContain("Iron Wake");
     });
 });

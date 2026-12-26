@@ -2,78 +2,83 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 2074,
   "structuralPaths": {
-    "permanent": 9455,
-    "conditional": 5041,
-    "unproven": 10060
+    "permanent": 9431,
+    "conditional": 1411,
+    "unproven": 13674
   },
   "plannerObtainability": {
-    "total": 6866,
-    "candidateDenominator": 5762,
-    "supported": 5573,
+    "total": 6867,
+    "candidateDenominator": 5792,
+    "supported": 4883,
     "byStatus": {
-      "alternative": 2053,
-      "craftable": 589,
+      "alternative": 1765,
+      "craftable": 726,
       "currently-inaccessible": 5,
-      "direct": 1694,
-      "event-or-rotation": 1237,
-      "inherent": 41,
-      "internal": 948,
-      "unavailable": 115,
-      "unknown": 184
+      "direct": 1832,
+      "event-or-rotation": 560,
+      "inherent": 42,
+      "internal": 950,
+      "owned-blueprint-required": 1,
+      "retired-event-required": 1,
+      "unavailable": 83,
+      "unknown": 371,
+      "vaulted-relic-required": 531
     }
   },
-  "routeSnapshotSha256": "88192c86d95ed6ace8e805cf15cd07a51f672d16787a782b4cb5f5ffd99ee5a0",
-  "totalIdentities": 24556,
-  "canonicalCatalog": 24556,
-  "displayableInventory": 6866,
+  "routeSnapshotSha256": "95085aa080019d60afff237de6a7b4a3c6137c5d683b3b68004b54b9a82314aa",
+  "recipeSnapshotSha256": "46f78b6589cdae8ea3872e5985120a82a0531562c287ef729f0b5dffc45505ee",
+  "totalIdentities": 24516,
+  "canonicalCatalog": 24516,
+  "displayableInventory": 6867,
   "missingCatalogReferences": [],
-  "totalRoutes": 58715,
-  "recipeCount": 1819,
+  "totalRoutes": 57526,
+  "recipeCount": 1784,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
-      "mission": 12880,
+      "mission": 13003,
       "relic": 20144,
-      "enemy": 9007,
-      "vendor": 4942,
-      "other": 1943,
-      "market": 3613,
-      "event": 210,
-      "nightwave": 297,
+      "enemy": 9487,
+      "vendor": 3792,
+      "other": 1376,
+      "market": 3653,
+      "event": 200,
+      "nightwave": 234,
       "clan": 223,
-      "quest": 105,
-      "circuit": 266,
-      "invasion": 49,
+      "circuit": 221,
+      "invasion": 47,
+      "quest": 109,
+      "crafting": 5034,
       "alert": 2,
-      "crafting": 5034
+      "unknown": 1
     },
     "chance": {
-      "known": 46467,
-      "conditional": 9564,
-      "unknown": 2684
+      "known": 46485,
+      "conditional": 10179,
+      "unknown": 862
     },
     "availability": {
-      "available": 39430,
-      "unknown": 18294,
-      "retired": 933,
-      "temporarily-unavailable": 58
+      "available": 38948,
+      "unknown": 18372,
+      "retired": 74,
+      "temporarily-unavailable": 132
     },
     "cost": {
-      "none": 44624,
-      "known": 13074,
-      "unknown": 839,
-      "partially-known": 178
+      "none": 44549,
+      "known": 12446,
+      "unknown": 345,
+      "partially-known": 186
     },
     "prerequisites": {
-      "partially-known": 23924,
-      "unknown": 11967,
-      "known": 17234,
-      "none": 5590
+      "partially-known": 23915,
+      "unknown": 11585,
+      "known": 18538,
+      "none": 3488
     },
     "quantity": {
-      "unrecorded": 8682,
-      "recorded": 50033
+      "unrecorded": 7484,
+      "recorded": 50042
     },
     "categories": {
       "Skins": 6879,
@@ -102,7 +107,7 @@
       "Timed effects": 5,
       "archgun": 21,
       "Recipes": 213,
-      "blueprint": 925,
+      "blueprint": 885,
       "pet-kubrow": 9,
       "Primary": 223,
       "sentinel-weapon": 16,
@@ -169,18 +174,18 @@
       "arcane": 140
     },
     "itemRoutePresence": {
-      "direct": 14864,
-      "neither": 8621,
-      "recipe-only": 1071
+      "direct": 13870,
+      "neither": 9510,
+      "recipe-only": 1136
     }
   },
   "sourceDiagnostics": {
     "byDataset": {
       "external/warframe-drop-data/raw/missionRewards.json": {
         "rows": 11186,
-        "resolved": 10008,
+        "resolved": 10012,
         "missing": 1173,
-        "ambiguous": 5,
+        "ambiguous": 1,
         "missingLabelCounts": {
           "2,000 Credits Cache": 38,
           "100 Endo": 132,
@@ -233,8 +238,7 @@
           "5X 5,000 Bits Cache": 3
         },
         "ambiguousLabelCounts": {
-          "Wrath Blade Blueprint": 1,
-          "Sagek Prime Barrel Blueprint": 4
+          "Wrath Blade Blueprint": 1
         }
       },
       "external/warframe-drop-data/raw/transientRewards.json": {
@@ -593,8 +597,8 @@
     },
     "officialBySection": {
       "Missions": {
-        "matched": 7691,
-        "unmatched": 2860,
+        "matched": 7687,
+        "unmatched": 2864,
         "ambiguous": 0
       },
       "Relics": {
@@ -677,17 +681,17 @@
   },
   "note": "Candidate duplicates require context review. Existing evidence is indexed, not independently verified. Categories overlap.",
   "research": {
-    "regionalEnemySourcesWithRoutes": 147,
+    "regionalEnemySourcesWithRoutes": 211,
     "regionalEnemySourceCount": 710,
     "sourceWorkStatuses": {
       "blocked": 15,
-      "in progress": 257,
-      "pending": 555,
+      "in progress": 323,
+      "pending": 489,
       "verified": 14
     },
-    "verifiedNonItemEntities": 920,
-    "verifiedAcquisitionItems": 2429,
-    "fieldReviews": 15443,
+    "verifiedNonItemEntities": 921,
+    "verifiedAcquisitionItems": 2420,
+    "fieldReviews": 15230,
     "identifiedModReviews": 15,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -699,18 +703,18 @@
     "factionSigilReviews": 60,
     "factionRestoreReviews": 6,
     "factionWeaponAugmentReviews": 24,
-    "officialItemQuantityReviews": 369,
+    "officialItemQuantityReviews": 365,
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2517,
     "officialModQuantityReviews": 4093,
-    "reviewedRoutes": 35381,
+    "reviewedRoutes": 35841,
     "itemStatuses": {
-      "pending": 17079,
-      "in progress": 4125,
-      "verified": 3349,
+      "pending": 17052,
+      "in progress": 4120,
+      "verified": 3341,
       "blocked": 3
     },
-    "queuedItems": 24556,
+    "queuedItems": 24516,
     "firstItem": "items:/Lotus/Types/Items/MiscItems/Salvage"
   }
 }

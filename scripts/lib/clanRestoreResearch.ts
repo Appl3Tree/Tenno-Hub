@@ -1,5 +1,5 @@
 import { researchFingerprint } from "./researchFingerprint";
-import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import { CLAN_RESTORE_BLUEPRINTS } from "../../src/domain/items/clanRestoreBlueprints";
 import { AcquisitionRouteSchema, type AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 
@@ -32,7 +32,7 @@ const RESTORE_WIKI_REVISIONS: Readonly<Record<string, {
 /** Replication buys the reusable blueprint, independently of its Foundry output. */
 export function buildClanRestoreResearchRoutes(bytes: Buffer, catalog: Readonly<Record<string, { displayName?: string }>>) {
     const recipes = JSON.parse(bytes.toString("utf8")) as Record<string, Recipe>;
-    const sha = createHash("sha256").update(bytes).digest("hex");
+    const sha = sha256SourceText(bytes);
     return CLAN_RESTORE_BLUEPRINTS.map(b => {
         const recipe = recipes[b.path];
         if (!recipe || recipe.resultType !== b.outputPath || recipe.num !== b.quantity

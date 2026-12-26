@@ -13,9 +13,22 @@ describe("regional resource mission scope", () => {
             expect(isRegionalResourceMission(get(id))).toBe(true);
         }
     });
-    it("excludes Archwing and preserves the Eris source namespace", () => {
-        const node = get("node:mr/saturn/cassini");
-        expect(isRegionalResourceMission({ ...node, missionType: "Mobile Defense (Archwing)" })).toBe(false);
-        expect(regionalResourceSourceId({ ...node, id: "node:mr/eris/akkad" })).toBe("data:node/eris-mortem/akkad");
+    it("does not treat Archwing missions as ground pickups after applying Public Export metadata", () => {
+        for (const [id, tag, mode, tileset] of [
+            ["node:mr/earth/erpo", "SolNode903", "Mobile Defense", "ArchwingGrineerSpaceTileset"],
+            ["node:mr/mars/syrtis", "SolNode904", "Exterminate", "ArchwingGrineerSpaceTileset"],
+            ["node:mr/jupiter/galilea", "SolNode905", "Sabotage", "ArchwingCorpusTrenchrunTileset"],
+            ["node:mr/neptune/salacia", "SolNode908", "Mobile Defense", "ArchwingCorpusTrenchrunTileset"],
+        ] as const) {
+            const node = get(id);
+            expect(node).toMatchObject({ sourceUniqueName: tag, tileset, sourceMissionType: mode, missionType: `${mode} (Archwing)` });
+            expect(isRegionalResourceMission(node)).toBe(false);
+            expect(isRegionalResourceMission({ ...node, missionType: mode })).toBe(false);
+            expect(isRegionalResourceMission({ ...node, tileset: "GrineerAsteroidTileset", missionType: mode })).toBe(true);
+        }
+    });
+
+    it("preserves the Eris source namespace", () => {
+        expect(regionalResourceSourceId(get("node:mr/eris/akkad"))).toBe("data:node/eris-mortem/akkad");
     });
 });

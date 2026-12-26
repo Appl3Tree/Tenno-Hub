@@ -4,7 +4,7 @@
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
       "status": "in progress",
-      "routeFingerprint": "44fc49889a39f4bc60f5a612a531db9185b00c5724732d735fdb22e385594970",
+      "routeFingerprint": "43eb1ced5c978cbbdd805f3e89106329b62ff3e754322144b3351afd63441a42",
       "sources": [
         {
           "sourceId": "data:conclave",
@@ -540,7 +540,7 @@
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
       "status": "in progress",
-      "routeFingerprint": "7d35bb8f936f9dc982d268ddde2db087142ef7211693b5b4f49bf445cd0a51d7",
+      "routeFingerprint": "222de6b42b6ab2b211d24f21ddfc868bdf6bfe249d28e8289474157c8387d44a",
       "sources": [
         {
           "sourceId": "data:bounty/solaris/level-10-30-orb-vallis-bounty",
@@ -987,7 +987,7 @@
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
       "status": "in progress",
-      "routeFingerprint": "13d6659d0c37493e8fcaded25715a53a11ed0857c184ed282e82c5ae833f3174",
+      "routeFingerprint": "ba1d4606c919aedac1c79c3c7782b7104fb0a4298cdaa3f3afc94a478a772824",
       "sources": [
         {
           "sourceId": "data:conclave",
@@ -1614,7 +1614,7 @@
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
       "status": "in progress",
-      "routeFingerprint": "f31ce731dca4c1c59a0e70e7fba30482e540e6a50f9dd321c021edc545a532ea",
+      "routeFingerprint": "90d2c195f594d44037a286d8b057892953b207ab08a1726fe176e04890670c5d",
       "sources": [
         {
           "sourceId": "data:conclave",
@@ -2112,7 +2112,7 @@
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
       "status": "in progress",
-      "routeFingerprint": "1bb2348d17e2c24b47943f7a1ac3306b279ed30ee7b8326f06af3d8c913b05e1",
+      "routeFingerprint": "69612e10a12e6af4a3204a87c43bda7e3a392378e13ac17de198086059ae47d1",
       "sources": [
         {
           "sourceId": "data:conclave",

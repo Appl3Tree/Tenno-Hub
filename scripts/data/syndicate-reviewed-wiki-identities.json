@@ -548,8 +548,8 @@
     "source": "https://wiki.warframe.com/w/Decorations/Orbiter_Decorations"
   },
   "syndicate_nightwave::main::Wukong Macak Helmet Blueprint": {
-    "id": "items:/Lotus/Types/Recipes/Helmets/WukongAltBHelmetBlueprint",
-    "source": "https://wiki.warframe.com/w/Nightwave/Offerings"
+    "id": "items:/Lotus/Types/Recipes/Helmets/MonkeyKingAltBHelmetBlueprint",
+    "source": "https://wiki.warframe.com/w/Nightwave/Offerings?oldid=2827162#Alternate_Helmets_Blueprints_(35_each)"
   },
   "syndicate_operational_supply::main::Cetus Wisp": {
     "id": "items:/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem",

@@ -319,6 +319,15 @@ export function isExcludedFoundryRecipe(recipe: Pick<RequirementRecipe, "outputI
     return false;
 }
 
+export function orderFoundryRecipeBatches(recipes: readonly RequirementRecipe[]): readonly RequirementRecipe[] {
+    return recipes.length < 2 ? recipes : [...recipes].sort((a, b) =>
+        (a.outputQuantity ?? Number.MAX_SAFE_INTEGER) - (b.outputQuantity ?? Number.MAX_SAFE_INTEGER)
+        || a.id.localeCompare(b.id));
+}
+
+export function hasUnconfirmedFoundryCredits(recipe: RequirementRecipe): boolean {
+    return recipe.blueprints.some(bp => bp.itemId === "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint");
+}
 /**
  * Format a Foundry build duration cleanly (e.g. `Instant`, `10s`, `1m`, `12h`, `24h (1d)`, `72h (3d)`).
  */

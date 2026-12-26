@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
+import { SY } from "../../src/domain/ids/syndicateIds";
 import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import { auditQorvexBlueprints, qorvexBlueprints } from "./qorvexBlueprints";
 
@@ -17,7 +18,7 @@ describe("Qorvex acquisitions", () => {
             expect(current.every(r => classifyRouteAvailability(r) === "permanent")).toBe(true);
             const vendor = current.find(r => r.sourceKind === "vendor");
             expect(vendor?.costs[0]?.amount).toBe(entry.standing);
-            expect(vendor?.prerequisites[0]?.id).toBe(entry.rank);
+            expect(vendor?.prerequisites).toEqual([{ kind: "syndicate-rank", id: SY.CAVIA, minimum: entry.bounty ? 2 : 4 }]);
             if (entry.bounty) expect(current.find(r => r.sourceKind === "mission")?.chance)
                 .toEqual({kind: "known", value: entry.chance, semantics: "table-slot"});
             else expect(current.some(r => r.sourceKind === "quest")).toBe(true);

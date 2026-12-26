@@ -79,7 +79,7 @@
     {
       "sourceId": "data:enemymod/cannon-battery",
       "fingerprint": "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
-      "sourceTableId": "c1f63667723c1a88594bf98fe2874459",
+      "sourceTableId": "c1f63667723c1a88594bf98fe2874459-0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
       "rows": 7
     },
     {
@@ -91,7 +91,7 @@
     {
       "sourceId": "data:enemymod/cannon-battery",
       "fingerprint": "da7419f15553f1074fd34ffd8dc6d1e63c5e9e5ef10c5d9de684d618bccdd323",
-      "sourceTableId": "c1f63667723c1a88594bf98fe2874459",
+      "sourceTableId": "c1f63667723c1a88594bf98fe2874459-da7419f15553f1074fd34ffd8dc6d1e63c5e9e5ef10c5d9de684d618bccdd323",
       "rows": 7
     },
     {

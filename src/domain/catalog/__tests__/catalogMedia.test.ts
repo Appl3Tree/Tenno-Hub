@@ -1,11 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
-import { beforeAll, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { SY } from "../../ids/syndicateIds";
 import {
     buildSameOriginMediaUrls,
     clearCatalogMediaManifestCache,
+    loadCatalogMediaManifest,
     resolveCatalogMediaEntry,
     seedCatalogMediaManifest,
 } from "../catalogMedia";
@@ -199,5 +200,41 @@ describe("catalogMedia resolution & visual treatment contract", () => {
         seedCatalogMediaManifest(JSON.parse(raw));
         const restored = resolveCatalogMediaEntry({ name: "Ash Prime" });
         expect(restored.status).toBe("resolved");
+    });
+});
+
+describe("catalog media asset loading", () => {
+    const doc = {
+        schemaVersion: 1, assets: ["abcdef0123456789+"], spoilerPrereqs: [], relicEraAssets: {}, aliases: {},
+        entries: { "items:test": [0, 0] }, uniqueNames: { "test item": "items:test" },
+    };
+
+    afterEach(() => {
+        clearCatalogMediaManifestCache();
+        vi.unstubAllGlobals();
+    });
+
+    it("resolves art when the browser has already decoded the HTTP body", async () => {
+        clearCatalogMediaManifestCache();
+        vi.stubGlobal("fetch", async () => new Response(JSON.stringify(doc), { headers: { "content-encoding": "gzip" } }));
+
+        await loadCatalogMediaManifest();
+        expect(resolveCatalogMediaEntry({ id: "items:test" })).toMatchObject({
+            canonicalId: "items:test", status: "resolved", assetKey: "abcdef0123456789",
+        });
+    });
+
+    it("can retry an unavailable asset and resolve art from raw gzip", async () => {
+        clearCatalogMediaManifestCache();
+        vi.stubGlobal("fetch", vi.fn()
+            .mockResolvedValueOnce(new Response(null, { status: 503 }))
+            .mockResolvedValueOnce(new Response(zlib.gzipSync(JSON.stringify(doc)))));
+        expect(await loadCatalogMediaManifest()).toBeNull();
+        expect(resolveCatalogMediaEntry({ name: "Test Item" }).status).toBe("loading");
+
+        await loadCatalogMediaManifest();
+        expect(resolveCatalogMediaEntry({ name: "Test Item" })).toMatchObject({
+            canonicalId: "items:test", status: "resolved", assetKey: "abcdef0123456789",
+        });
     });
 });

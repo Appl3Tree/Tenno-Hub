@@ -1,11 +1,19 @@
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
+import { buildFullCatalog, FULL_CATALOG_BASE } from "../../src/domain/catalog/loadFullCatalog";
+import { SOURCE_INDEX_BASE } from "../../src/catalog/sources/sourceCatalogBuilder";
+import { PR } from "../../src/domain/ids/prereqIds";
+import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 import {
     buildExactCatalogAliasIndex,
     buildNormalizedMarketRoutes,
     buildNormalizedResearchRoutes,
     buildMaintainerSourceRoutes,
     buildNormalizedAcquisitionRoutes,
+    collapseDuplicateStructuralOffers,
     dataSourceId,
+    isFalseDerivedCatalogAlias,
     modDropIdentityKey,
     reconcileSemanticRouteDuplicates,
     resolveExactCatalogAlias,
@@ -13,6 +21,13 @@ import {
     vendorListingPrerequisites,
     type CatalogAliasCandidate,
 } from "../lib/normalizedAcquisitionRoutes";
+import {
+    applyOfficialDropPatches,
+    buildOfficialRouteAdditionReport,
+    reconcileOfficialDropTables,
+    type OfficialRow,
+} from "../lib/officialDropTables";
+import { reconcileMilestone6Routes } from "../lib/reconcileMilestone6";
 
 function alias(catalogId: string, name: string): CatalogAliasCandidate {
     return {
@@ -120,6 +135,16 @@ describe("normalized acquisition routes", () => {
             }),
         ]));
         expect(routes.every((route) => route.evidence.every((row) => row.dataset === "external/overframe-gg/items.json"))).toBe(true);
+    });
+
+    it("does not translate a dev-only catalog hint into a retired acquisition route", () => {
+        const id = "items:/Lotus/Types/Items/MiscItems/FormaOmega";
+        const devOnly = "data:unobtainable/dev-only";
+        const routes = buildMaintainerSourceRoutes(
+            { [id]: [devOnly] }, { [devOnly]: { label: "Developer-only item", type: "other" } },
+            { [id]: { displayName: "Test Forma", path: id.slice(6) } },
+        );
+        expect(routes).toEqual([]);
     });
 
     it("retains exact maintainer quest, clan and retired routes without inventing prices or probabilities", () => {
@@ -267,6 +292,67 @@ describe("normalized acquisition routes", () => {
         expect(conflictResult.probabilityConflicts).toBe(1);
         expect(conflictResult.acquisitionRoutes[0]?.chance).toMatchObject({ kind: "unknown", reason: expect.any(String) });
         expect(conflictResult.acquisitionRoutes[0]?.evidence.filter((row) => row.field === "itemName")).toHaveLength(2);
+    });
+    it("retains distinct site-scoped quest payouts while still merging true duplicate offers", () => {
+        const evidence = (locator: string, field: string) => ({
+            source: "official" as const,
+            dataset: "Digital Extremes published drop tables",
+            confidence: "verified" as const,
+            locator,
+            field,
+        });
+        const makeSite = (site: string, source: "official" | "warframe-wiki" = "official") => {
+            const tier = `Level 55 - 60 Tau Fornax ${site} Bounty`;
+            const tableId = `Tau Fornax Bounty Rewards :: ${tier} :: Final stage :: row[0]`;
+            const row = {
+                id: `route:${site}:${source}`,
+                rewardItemId: "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResourceChips",
+                rewardAlias: {
+                    value: "270000X Chips",
+                    scope: "exact-source" as const,
+                    sourceDataset: "Digital Extremes published drop tables",
+                    rationale: "Fornax tutorial",
+                    evidence: evidence(tableId, `${tier} | Final stage | 270000X Chips — Very Common (100.00%)`),
+                },
+                sourceId: "data:quest/tau",
+                sourceKind: "quest" as const,
+                context: {
+                    tableId,
+                    bountyTier: tier,
+                    stageLabel: "Final stage",
+                    locationLabel: tier,
+                    availabilityWindow: "Tau quest — Earn 1,000,000 Chips, then Visit Albrecht",
+                },
+                quantityMin: 270000,
+                quantityMax: 270000,
+                chance: { kind: "known" as const, value: 1, semantics: "table-slot" as const },
+                inputDisposition: "none" as const,
+                inputs: [],
+                costsDisposition: "none" as const,
+                costs: [],
+                prerequisitesDisposition: "known" as const,
+                prerequisites: [{ kind: "quest" as const, id: "quest_tau_prologue_eris_mortem" }],
+                availability: "available" as const,
+                repeatability: "one-time" as const,
+                evidence: [source === "official"
+                    ? evidence(tableId, `${tier} | Final stage | 270000X Chips — Very Common (100.00%)`)
+                    : { source: "warframe-wiki" as const, dataset: "Warframe Wiki: Tau (Quest)", confidence: "verified" as const, field: `${site} tutorial` }],
+            };
+            return row;
+        };
+        const merged = collapseDuplicateStructuralOffers([
+            makeSite("Docks"),
+            makeSite("Docks", "warframe-wiki"),
+            makeSite("Junkyard"),
+            makeSite("Casino"),
+        ]);
+        expect(merged).toHaveLength(3);
+        expect(merged.map((r) => r.context.bountyTier)).toEqual([
+            "Level 55 - 60 Tau Fornax Docks Bounty",
+            "Level 55 - 60 Tau Fornax Junkyard Bounty",
+            "Level 55 - 60 Tau Fornax Casino Bounty",
+        ]);
+        expect(merged[0]?.evidence).toHaveLength(2);
     });
 
     it("merges resolved aliases of one opportunity without merging different rotations", () => {
@@ -559,5 +645,148 @@ describe("normalized acquisition routes", () => {
             expect.objectContaining({ rewardItemId: "items:/Lotus/Test/Resource", chance: { kind: "unknown", reason: expect.any(String) } }),
         ]));
         expect(result.diagnosticsByDataset["external/warframe-drop-data/raw/resourceByAvatar.json"]).toMatchObject({ rows: 2, resolved: 2, missing: 0 });
+    });
+
+    it("projects the four official Dark Refractory Sagek Prime Barrel Blueprint slots to Barrel with The Old Peace gate and never misprojects to Stock", () => {
+        const barrelId = "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeBarrelBlueprint";
+        const stockId = "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeStockBlueprint";
+        const darkRefractoryNodes = [
+            "data:node/dark-refractory-deimos/recall-dactolyst",
+            "data:node/dark-refractory-deimos/recall-hunhullus",
+            "data:node/dark-refractory-deimos/recall-vanguard",
+            "data:node/dark-refractory-deimos/the-guilty",
+        ];
+
+        // Scope check: only the broken ExportRecipes-derived alias on Stock is excluded.
+        expect(isFalseDerivedCatalogAlias(stockId, "Sagek Prime Barrel Blueprint")).toBe(true);
+        expect(isFalseDerivedCatalogAlias(barrelId, "Sagek Prime Barrel Blueprint")).toBe(false);
+        expect(isFalseDerivedCatalogAlias(stockId, "Sagek Prime Stock Blueprint")).toBe(false);
+        expect(isFalseDerivedCatalogAlias("items:/Lotus/Types/Recipes/Weapons/WeaponParts/OtherStockBlueprint", "Other Barrel Blueprint")).toBe(false);
+
+        const publicCatalog = buildFullCatalog(false);
+        const barrelRecord = publicCatalog.recordsById[barrelId];
+        const stockRecord = publicCatalog.recordsById[stockId];
+        expect(barrelRecord?.displayName).toBe("Sagek Prime Barrel Blueprint");
+        expect(stockRecord?.displayName).toBe("Sagek Prime Barrel Blueprint");
+
+        const aliases = buildExactCatalogAliasIndex([
+            alias(barrelId, barrelRecord!.displayName),
+            alias(stockId, stockRecord!.displayName),
+            alias(stockId, "Sagek Prime Stock Blueprint"),
+            alias(stockId, "/Lotus/Types/Recipes/Weapons/WeaponParts/SagekPrimeStockBlueprint"),
+        ]);
+        expect(resolveExactCatalogAlias(aliases, "Sagek Prime Barrel Blueprint")).toMatchObject({
+            kind: "resolved",
+            candidate: { catalogId: barrelId },
+        });
+        expect(resolveExactCatalogAlias(aliases, "Sagek Prime Stock Blueprint")).toMatchObject({
+            kind: "resolved",
+            candidate: { catalogId: stockId },
+        });
+
+        const missionRewards = JSON.parse(readFileSync("external/warframe-drop-data/raw/missionRewards.json", "utf8")) as {
+            missionRewards: Record<string, Record<string, unknown>>;
+        };
+        const built = buildNormalizedAcquisitionRoutes({
+            "missionRewards.json": {
+                missionRewards: { "Dark Refractory, Deimos": missionRewards.missionRewards["Dark Refractory, Deimos"] },
+            },
+        }, aliases);
+
+        // Preserve a synthetic legitimate non-Dark-Refractory Stock route to ensure Stock's other routes remain untouched.
+        const validStockRoute: AcquisitionRoute = {
+            id: "route:stock-valid-control",
+            rewardItemId: stockId,
+            rewardAlias: {
+                value: "Sagek Prime Stock Blueprint",
+                scope: "exact-source",
+                sourceDataset: "test",
+                rationale: "control fixture",
+                evidence: { source: "warframe-wiki", dataset: "test", confidence: "verified" },
+            },
+            sourceId: "data:vendor/test/control",
+            sourceKind: "vendor",
+            context: { vendorId: "data:vendor/test/control" },
+            quantityMin: 1,
+            quantityMax: 1,
+            chance: { kind: "known", value: 1, semantics: "guaranteed" },
+            inputDisposition: "none",
+            inputs: [],
+            costsDisposition: "none",
+            costs: [],
+            prerequisitesDisposition: "none",
+            prerequisites: [],
+            availability: "available",
+            evidence: [{ source: "warframe-wiki", dataset: "test", confidence: "verified" }],
+        };
+
+        const officialSnapshot = JSON.parse(
+            gunzipSync(readFileSync("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8"),
+        ) as { rows: OfficialRow[] };
+        const officialBarrelRows = officialSnapshot.rows.filter(
+            (row) => row.label === "Sagek Prime Barrel Blueprint" || row.label === "Sagek Prime Stock Blueprint",
+        );
+        expect(officialBarrelRows).toHaveLength(4);
+        expect(officialBarrelRows.every((row) => row.label === "Sagek Prime Barrel Blueprint")).toBe(true);
+
+        // Mirror generateNormalizedAcquisitionRoutes.ts name index + official resolver.
+        const names = new Map<string, string[]>();
+        for (const record of [FULL_CATALOG_BASE.recordsById[barrelId]!, FULL_CATALOG_BASE.recordsById[stockId]!]) {
+            if (isFalseDerivedCatalogAlias(record.id, record.displayName)) continue;
+            const key = record.displayName.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+            names.set(key, [...(names.get(key) ?? []), record.id]);
+        }
+        const resolveOfficial = (name: string) => {
+            const direct = names.get(name.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase()) ?? [];
+            if (direct.length === 1) {
+                return {
+                    id: direct[0]!,
+                    evidence: { source: "public-export" as const, dataset: "Tenno-Hub canonical catalog", confidence: "verified" as const },
+                };
+            }
+            const resolved = resolveExactCatalogAlias(aliases, name);
+            return resolved.kind === "resolved"
+                ? { id: resolved.candidate.catalogId, evidence: resolved.candidate.evidence }
+                : null;
+        };
+
+        const initialRoutes = [...built.acquisitionRoutes, validStockRoute];
+        const officialCheck = reconcileOfficialDropTables(
+            initialRoutes,
+            officialBarrelRows,
+            (name) => {
+                const resolved = resolveOfficial(name);
+                return resolved ? { status: "resolved", id: resolved.id } : { status: "missing" };
+            },
+            (sourceId) => Boolean(SOURCE_INDEX_BASE[sourceId as keyof typeof SOURCE_INDEX_BASE]),
+        );
+        expect(officialCheck.report.matched).toBe(4);
+        expect(officialCheck.gaps).toHaveLength(0);
+
+        const verifiedRoutes = applyOfficialDropPatches(initialRoutes, officialCheck.patches, officialCheck.verified);
+        const unmatchedIndexes = new Set(officialCheck.gaps.filter((g) => g.rowIndex !== undefined).map((g) => g.rowIndex!));
+        const additions = buildOfficialRouteAdditionReport(verifiedRoutes, officialBarrelRows, resolveOfficial, SOURCE_INDEX_BASE, unmatchedIndexes);
+        expect(additions.routes).toHaveLength(0);
+
+        const finalRoutes = reconcileMilestone6Routes([...verifiedRoutes, ...additions.routes], officialBarrelRows, new Set());
+        const barrelRoutes = finalRoutes.filter((r) => r.rewardItemId === barrelId);
+        const stockRoutes = finalRoutes.filter((r) => r.rewardItemId === stockId);
+
+        expect(barrelRoutes.map((r) => r.sourceId).sort()).toEqual(darkRefractoryNodes);
+        for (const route of barrelRoutes) {
+            expect(route.sourceKind).toBe("mission");
+            expect(route.context.rotation).toBe("A");
+            expect(route.context.gameMode).toBe("The Perita Rebellion");
+            expect(route.context.isEvent).toBe(false);
+            expect(route.chance).toEqual({ kind: "known", value: 0.0571, semantics: "table-slot" });
+            expect(route.quantityMin).toBe(1);
+            expect(route.quantityMax).toBe(1);
+            expect(route.prerequisites).toEqual([{ kind: "quest", id: PR.THE_OLD_PEACE }]);
+            expect(route.prerequisites.some((p) => p.id === PR.TAU_QUEST)).toBe(false);
+            expect(route.evidence.some((e) => e.source === "official")).toBe(true);
+        }
+
+        // No Dark Refractory / official-route projection to Stock, and the valid control Stock route is preserved once.
+        expect(stockRoutes).toEqual([validStockRoute]);
     });
 });

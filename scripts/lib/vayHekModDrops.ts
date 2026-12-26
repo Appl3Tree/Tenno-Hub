@@ -2,6 +2,7 @@ import type { AcquisitionRoute, SourceEvidence } from "../../src/domain/items/no
 import { PR } from "../../src/domain/ids/prereqIds";
 import type { OfficialRow } from "./officialDropTables";
 import { researchFingerprint } from "./researchFingerprint";
+import { auditReviewedBossModReward } from "./distinctEnemyModTables";
 
 const sourceId = "data:enemymod/councilor-vay-hek";
 const mods = [
@@ -43,14 +44,18 @@ export function reconcileVayHekMods(routes: readonly AcquisitionRoute[], rows: r
 export function buildVayHekModReviews(routes: readonly AcquisitionRoute[]) {
     return routes.filter(r => r.sourceId === sourceId && mods.some(m => m.id === r.rewardItemId))
         .sort((a,b) => a.id.localeCompare(b.id, "en")).map(r => ({
-            key: r.rewardItemId + "|" + sourceId + "|vay-hek-mod-slot", itemId: r.rewardItemId, sourceId,
-            routeIds: [r.id], fingerprint: researchFingerprint([r]), scope: "vay-hek-mod-slot", status: "in progress",
-            nextAction: "Verify remaining methods and source variants for this mod." }));
+            key: `${r.rewardItemId}|${sourceId}|${r.context.tableId ?? r.id}|vay-hek-mod-slot`, itemId: r.rewardItemId, sourceId,
+            routeIds: [r.id], fingerprint: researchFingerprint([r]), scope: "vay-hek-mod-slot",
+            status: r.availability === "available" ? "in progress" : "blocked",
+            nextAction: r.availability === "available"
+                ? "Verify remaining methods and source variants for this mod."
+                : "Resolve enemy variant access for this published mod table." }));
 }
 export function auditVayHekMods(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
     for (const mod of mods) {
         checkSlots(rows, mod.name);
-        const found = routes.filter(r => r.sourceId === sourceId && r.rewardItemId === mod.id);
+        auditReviewedBossModReward(routes, rows, sourceId, mod.id);
+        const found = routes.filter(r => r.sourceId === sourceId && r.rewardItemId === mod.id && r.availability === "available");
         const r = found[0];
         if (found.length !== 1 || !r || r.chance.kind !== "conditional" || Math.abs(r.chance.value - .0442) > 1e-8
             || r.chance.trigger.kind !== "known" || r.chance.trigger.value !== 1 || r.quantityMin !== 1 || r.quantityMax !== 1

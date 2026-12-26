@@ -6,8 +6,9 @@ import { auditKoumeiBlueprints } from "./lib/koumeiBlueprints";
 import { auditSiriusOrionBlueprints } from "./lib/siriusOrionBlueprints";
 import { auditTempleBlueprints } from "./lib/templeBlueprints";
 import { auditUrielBlueprints } from "./lib/urielBlueprints";
-import { auditKahlStockRoutes } from "./lib/kahlStockRoutes";
-import { auditNokkoBlueprints } from "./lib/nokkoBlueprints";
+import { auditKahlStockRoutes, BREAK_NARMER_SOURCE_ID, KAHL_STOCK_ID } from "./lib/kahlStockRoutes";
+import { auditNokkoBlueprints, FERGOLYTE } from "./lib/nokkoBlueprints";
+import { PR } from "../src/domain/ids/prereqIds";
 import { auditNarinBlueprints } from "./lib/narinBlueprints";
 import { auditLavosBlueprints } from "./lib/lavosBlueprints";
 import { auditKullervoBlueprints } from "./lib/kullervoBlueprints";
@@ -20,7 +21,7 @@ import { auditVorunaBlueprints } from "./lib/vorunaBlueprints";
 import { auditQorvexBlueprints } from "./lib/qorvexBlueprints";
 import { auditStyanaxBlueprints } from "./lib/styanaxBlueprints";
 import { auditCitrineBlueprints } from "./lib/citrineBlueprints";
-import { auditDagathBlueprints } from "./lib/dagathBlueprints";
+import { auditDagathBlueprints, dagathBlueprintIds } from "./lib/dagathBlueprints";
 import { auditVoxWarframeBlueprints } from "./lib/voxWarframeBlueprints";
 import { auditQuestWarframeBlueprints } from "./lib/questWarframeBlueprints";
 import { auditTennoLabWarframeBlueprints } from "./lib/tennoLabWarframeBlueprints";
@@ -63,7 +64,7 @@ import { auditJadeAscension, auditJadeQuest, auditJadeWeapons, type JadeProjecti
 import { auditPeritaProjections, PERITA_OFFICIAL_SHA256, type PeritaProjection } from "./lib/peritaProjections";
 import { auditRaptorRegionalResources } from "./lib/raptorRegionalResources";
 import { auditQuestBossRegionalResources } from "./lib/questBossRegionalResources";
-import { auditAmbulasRegionalResources } from "./lib/ambulasRegionalResources";
+import { buildAmbulasRegionalResources } from "./lib/ambulasRegionalResources";
 import { auditIsolationVaultRelicSummaries, type VaultRelicSummary } from "./lib/isolationVaultRelicSummaries";
 import { buildWeeklyTrackBoosters, buildWeeklyTrackBoosterReviews } from "./lib/weeklyTrackBoosters";
 import { buildRestorativeBatchRecipes } from "./lib/restorativeBatchRecipes";
@@ -87,13 +88,14 @@ import { auditOrphix, buildOrphixCurrencyRewards, buildOrphixReviews, ORPHIX_VEN
 import { auditGhoulWeaponDrops, buildGhoulWeaponReviews } from "./lib/ghoulWeaponDrops";
 import { auditGalleon, buildGalleonReviews } from "./lib/galleonOfGhouls";
 import { applyHallowedFlameAccess } from "./lib/hallowedFlameAccess";
-import { auditHallowedFlameItemSlots } from "./lib/officialDropTables";
+import { auditHallowedFlameItemSlots, parseQuantityLabel } from "./lib/officialDropTables";
 import { auditCannonBatteryResources, type CannonResourceProjection } from "./lib/cannonBatteryResources";
 import { auditProfitTakerPhases124, buildProfitTakerPhases124Reviews } from "./lib/profitTakerPhases124";
 import { auditProfitTakerPhase3, buildProfitTakerPhase3Reviews } from "./lib/profitTakerPhase3";
 import { auditVoidSurplus, buildVoidSurplusReviews } from "./lib/voidSurplus";
 import { auditNetracellLanthorn, buildNetracellLanthornReviews } from "./lib/netracellLanthorn";
-import { auditVendorIdentityOffers, buildVendorIdentityReviews } from "./lib/vendorIdentityReviews";
+import { buildVendorIdentityReviews } from "./lib/vendorIdentityReviews";
+import vendorIdentities from "./data/vendor-identity-crosswalk.v1.json";
 import { auditGrandmotherFixedOffers, buildGrandmotherFixedReviews } from "./lib/grandmotherFixedOffers";
 import { auditDeimosSurfaceResources, buildDeimosSurfaceResourceReviews } from "./lib/deimosSurfaceResources";
 import { auditThumperResourceTables, buildThumperResourceReviews } from "./lib/thumperResourceTables";
@@ -120,26 +122,26 @@ import { auditQuestBossCellSources } from "./lib/reconcileQuestBossCellSources";
 import { buildOfficialModQuantityReviewLedger, auditOfficialEnemyModQuantities, auditOfficialMissionModQuantities } from "./lib/officialEnemyModQuantities";
 import { auditFixedOrokinCellSources } from "./lib/reconcileFixedOrokinCellSources";
 import { sha256SourceText } from "./lib/sourceTextHash";
-import { auditResearchDante } from "./lib/reconcileResearchDante";
+import { auditResearchDante, VESSEL_CAPILLARIES } from "./lib/reconcileResearchDante";
 import { auditAdversaryWeaponRoutes } from "./lib/adversaryWeaponRoutes";
 import { auditOmniFormaSources } from "./lib/auditOmniFormaSources";
 import { OMNI_FORMA_ID } from "./lib/omniFormaMarket";
 import { buildSentinelMarketAliases } from "./lib/reconcileWikiMarketEvidence";
 import { auditWikiMarketEvidence } from "./lib/auditWikiMarketEvidence";
-import { auditPlatinumMarket } from "./lib/auditPlatinumMarket";
+import { auditPlatinumMarket, readPinnedPlatinumPrices } from "./lib/auditPlatinumMarket";
 import { auditMarketBlueprints } from "./lib/auditMarketBlueprints";
 import { BARO_FORMA_SOURCE, ARCHON_FORMA_SOURCE } from "./lib/reconcileFormaActivities";
 import { LUA_FORMA_SOURCE, normalizeFormaContainerRows } from "./lib/reconcileFormaContainers";
 import { OPERATIONAL_SUPPLY_SOURCE } from "./lib/reconcileOperationalSupply";
 import { FORMA_STORE_ID, FORMA_CANONICAL_ID, hasVerifiedFormaStoreAlias, hasVerifiedOrokinBlueprintAlias } from "./lib/catalogAcquisitionAliases";
 import { FORMA_ID } from "./lib/reconcileFormaMarket";
-import { auditRareResourceBlueprints } from "./lib/auditRareResourceBlueprints";
-import { buildNitainHistoricalSources } from "./lib/nitainHistoricalSources";
+import { auditRareResourceBlueprints, auditRareResourceCraftingRecipes } from "./lib/auditRareResourceBlueprints";
 import { reconcileNitainMissionSources } from "./lib/reconcileNitainMissionSources";
 import { NITAIN_ID } from "./lib/nitainCredOffering";
 import { buildMesoD1FormaReviews, normalizeMesoD1FormaRows, reconcileMesoD1Forma } from "./lib/reconcileMesoD1Forma";
 import { reconcileRelicOpeningFacts } from "./lib/reconcileRelicOpeningFacts";
-import { auditUnsupportedConclaveResources, type UnsupportedConclaveResource } from "./lib/conclaveResourceRewards";
+import { auditConclaveResourceTables, auditConclaveVariantSlotCrosswalk, auditUnsupportedConclaveResources,
+    type ConclaveVariantSlotCrosswalkEntry, type UnsupportedConclaveResource } from "./lib/conclaveResourceRewards";
 import { auditLaboratoryResources } from "./lib/laboratoryResourceRoutes";
 import { auditBountySummaryCrosswalk, type BountySummaryCrosswalk } from "./lib/reconcileBountySummaries";
 import { auditOfficialCacheBundles } from "./lib/auditOfficialCacheBundles";
@@ -149,24 +151,28 @@ import { buildNonItemDispositions } from "./lib/nonItemDispositions";
 import { auditRegionalBossResourceRoutes } from "./lib/regionalBossResourceRoutes";
 import { auditRegionalEnemyResourceRoutes } from "./lib/regionalEnemyResourceRoutes";
 import { SOURCE_INDEX_BASE } from "../src/catalog/sources/sourceCatalogBuilder";
-import { auditRegionalResourceFacts } from "./lib/auditRegionalResourceFacts";
+import { auditRegionalResourceFacts, loadIndependentRegionalMissionPickups } from "./lib/auditRegionalResourceFacts";
 import { auditCoreResourceFacts } from "./lib/reconcileCoreResourceFacts";
 import { buildLandingCraftRewardIndex } from "./lib/landingCraftRewardIndex";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
+import { blueprintAuditCorpus } from "./lib/auditWarframeBlueprintRoutes";
+import { FACTION_AUGMENT_RANKS, FACTION_SIGIL_RANKS } from "../src/domain/catalog/syndicates/factionAugmentRanks";
+import { hasVerifiedWikiVendorTable, readWikiVendorListing, wikiVendorListingLocator, type WikiVendorTable } from "../src/domain/items/wikiVendorOfferFacts";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { FULL_CATALOG, FULL_CATALOG_BASE, applyGeneratedItemOverrides } from "../src/domain/catalog/loadFullCatalog";
 import { PRODUCTION_CRAFTING_RECIPES } from "../src/domain/items/productionFarmingRecipes";
-import type { AcquisitionRoute, NormalizedAcquisitionRouteDataset } from "../src/domain/items/normalizedFarmingData";
+import type { AcquisitionRoute, NormalizedAcquisitionRouteDataset, SourceEvidence } from "../src/domain/items/normalizedFarmingData";
 import { routeSemanticMatchKey } from "./lib/normalizedAcquisitionRoutes";
 import { researchFingerprint } from "./lib/researchFingerprint";
 import { acquisitionDependencyPaths } from "./lib/acquisitionDependencyPaths";
+import { CANDIDATE_RECIPE_SNAPSHOT_PATH } from "./lib/acquisitionCandidateSnapshot";
 import { classifyRouteAvailability } from "../src/domain/items/routeAvailabilityClassification";
 import { buildBoundedCoreResourceReviews, buildRelicOpeningReviews, validateBoundedCertification, validateBoundedReviewLedger, type BoundedCertification, type BoundedReviewLedger } from "./lib/boundedAcquisitionCertifications";
 
-const hash = (data: Buffer | string) => createHash("sha256").update(data).digest("hex");
-const hashText = (data: Buffer) => sha256SourceText(data.toString("utf8"));
+const hashText = sha256SourceText;
 const candidate = process.argv.includes("--candidate");
 const currentMain = process.argv.includes("--current-main");
 const prefix = candidate ? "candidate" : currentMain ? "current-main" : "baseline";
@@ -174,8 +180,119 @@ const baseCommit = currentMain ? "c76cedf4dfbcbff49242c74205b7eb015e7dcf62" : "5
 async function snapshot(path: string): Promise<Buffer> {
     return candidate ? readFile(path) : execFileSync("git", ["show", `${baseCommit}:${path}`], { maxBuffer: 64 * 1024 * 1024 });
 }
-const bytes = await snapshot("public/data/acquisition-routes.v2.auto.json.gz");
-const routes = (JSON.parse(gunzipSync(bytes).toString("utf8")) as NormalizedAcquisitionRouteDataset).acquisitionRoutes;
+const routeBytes = gunzipSync(await snapshot("public/data/acquisition-routes.v2.auto.json.gz"));
+const routes = (JSON.parse(routeBytes.toString("utf8")) as NormalizedAcquisitionRouteDataset).acquisitionRoutes;
+
+const releaseReviewScope = "reaudit-v2-verified-route";
+const validFingerprint = (value: string | undefined) => value !== undefined && /^[a-f0-9]{64}$/.test(value);
+type FingerprintChange = { from: string; to: string };
+type ItemFingerprintChange = FingerprintChange & { itemId: string };
+type Dec26ReleaseReconcile = {
+    schemaVersion: number;
+    reason: string;
+    migrations: Array<FingerprintChange & { key: string; scope: string; previousStatus?: string; currentStatus?: string }>;
+    archivedReviews: Array<{ review: { key: string; itemId: string; sourceId: string; fingerprint: string; scope: string }; reason: string }>;
+    addedReviewKeys: string[];
+    grandmotherRouteMigrations: Array<FingerprintChange & { currentRouteId: string }>;
+    priorResearchDanteUnlockRoutes: AcquisitionRoute[];
+    coverageMigrations: Array<ItemFingerprintChange & {
+        previousReviewFingerprint: string;
+        historicalProjectionFingerprint?: string;
+        preDec23Projection: { previousRoutes: AcquisitionRoute[]; addedRouteIds: string[] };
+    }>;
+    dec22CertificationBridge: { previousCommit: string; currentCommit: string; migrations: ItemFingerprintChange[] };
+    certificationMigrations: Array<ItemFingerprintChange & { previousReviewKeys?: string[]; currentReviewKeys?: string[] }>;
+    archivedCertifications: Array<{ certification: { itemId: string; fingerprint: string; reviewKeys: string[] }; reason: string }>;
+};
+const dec26ReleaseReconcile = candidate ? JSON.parse(await readFile(
+    "scripts/data/acquisition-overhaul/dec26-release-reconcile-migration.v1.json", "utf8")) as Dec26ReleaseReconcile : null;
+const dec26ReconcileByKey = new Map(dec26ReleaseReconcile?.migrations.map(m => [m.key, m]));
+const dec26ArchivedByKey = new Map(dec26ReleaseReconcile?.archivedReviews.map(a => [a.review.key, a.review]));
+const dec26CoverageByItem = new Map(dec26ReleaseReconcile?.coverageMigrations.map(m => [m.itemId, m]));
+const dec26CertificationByItem = new Map(dec26ReleaseReconcile?.certificationMigrations.map(m => [m.itemId, m]));
+const dec26GrandmotherById = new Map(dec26ReleaseReconcile?.grandmotherRouteMigrations.map(m => [m.currentRouteId, m]));
+
+function followDec26Reconcile(key: string, fingerprint: string): string {
+    const entry = dec26ReconcileByKey.get(key);
+    return entry?.from === fingerprint ? entry.to : fingerprint;
+}
+
+function followDec26Coverage(itemId: string, fingerprint: string): string {
+    const entry = dec26CoverageByItem.get(itemId);
+    return entry?.from === fingerprint ? entry.to : fingerprint;
+}
+
+// Earlier coverage audits compared a historical cache projection, not the live inventory.
+function releaseCoverageProjection(itemId: string, fingerprint: string): string {
+    const entry = dec26CoverageByItem.get(itemId);
+    if (entry?.from === fingerprint && entry.historicalProjectionFingerprint) return entry.historicalProjectionFingerprint;
+    return followDec26Coverage(itemId, fingerprint);
+}
+
+function followDec26Certification(itemId: string, fingerprint: string): string {
+    const entry = dec26CertificationByItem.get(itemId);
+    return entry?.from === fingerprint ? entry.to : fingerprint;
+}
+
+function verifyPinnedWikiReceipt(evidence: SourceEvidence): boolean {
+    if (evidence.source !== "warframe-wiki" || evidence.confidence !== "verified" || !evidence.locator || !evidence.field
+        || !evidence.sourceRevision?.startsWith("revid:") || !evidence.recordKey) return false;
+    const rev = Number(evidence.sourceRevision.slice("revid:".length));
+    const match = /^https:\/\/wiki\.warframe\.com\/w\/([^?#]+)\?oldid=(\d+)/.exec(evidence.sourceUrl ?? "");
+    if (!match || Number(match[2]) !== rev) return false;
+    const title = decodeURIComponent(match[1]!).replaceAll("_", " ");
+    if (title.startsWith("Module:")) {
+        const mod = blueprintAuditCorpus.getLuaModule("warframe_wiki", title);
+        return Boolean(mod && mod.revid === rev && mod.sha256 === evidence.recordKey);
+    }
+    const page = blueprintAuditCorpus.getPageObservation("warframe_wiki", title);
+    return Boolean(page && page.revid === rev && page.sha256 === evidence.recordKey && evidence.field
+        && evidence.field.split("\n").every(line => page.fullAcquisitionSections.some(s =>
+            s.wikitext.includes(line) || s.plainText.includes(line) || s.heading === line)));
+}
+
+function hasExpectedEvidence(actual: readonly SourceEvidence[], expected: readonly SourceEvidence[]): boolean {
+    return expected.every(proof => actual.some(item => isDeepStrictEqual(item, proof)));
+}
+
+const wikiVendorTables = blueprintAuditCorpus.getParsedLuaModule<{ Vendors?: Record<string, WikiVendorTable> }>(
+    "warframe_wiki", "Module:Vendors/data")?.Vendors;
+
+function hasVerifiedSyndicateModuleListing(
+    route: AcquisitionRoute,
+    factionName: string,
+    expectedType: "Mod" | "Gear",
+    expectedRank: number,
+    expectedTitle: string,
+): boolean {
+    if (!hasVerifiedWikiVendorTable(route)) return false;
+    const parsed = /^wiki-vendors\/([^/]+)\/([1-9]\d*)$/.exec(route.context.tableId ?? "");
+    if (!parsed || decodeURIComponent(parsed[1]!) !== factionName) return false;
+    const index = Number(parsed[2]);
+    const table = wikiVendorTables?.[factionName];
+    const row = readWikiVendorListing(table?.Offerings?.[index - 1], table?.Ranks);
+    if (!row || row.type !== expectedType || row.quantity !== route.quantityMin || row.quantity !== route.quantityMax
+        || row.price !== route.costs[0]?.amount || row.prerequisite !== expectedRank || row.rankTitle !== expectedTitle)
+        return false;
+    const label = route.rewardAlias.value.replace(/^\d+x /, "").replace(/ \([^()]+\)$/, "");
+    if (row.name.toLowerCase() !== label.toLowerCase()
+        && !(label === "Gaseous Quake" && row.name === "Resonating Quake")) return false;
+    const quote = `${row.name} (${row.type}), quantity ${row.quantity}; ${row.price} Standing; Rank ${row.prerequisite}: ${row.rankTitle}`;
+    const locator = wikiVendorListingLocator(factionName, index);
+    return route.evidence.some(e => e.locator === locator && e.field === quote);
+}
+
+function sameCosts(a: AcquisitionRoute["costs"], b: AcquisitionRoute["costs"]): boolean {
+    if (a.length !== b.length) return false;
+    if (isDeepStrictEqual(a, b)) return true;
+    const unmatched = [...b];
+    return a.every(cost => {
+        const index = unmatched.findIndex(other => isDeepStrictEqual(cost, other));
+        if (index < 0) return false;
+        unmatched.splice(index, 1);
+        return true;
+    });
+}
 
 function restorePreCleanupEvidence(evidence: AcquisitionRoute["evidence"][number]): AcquisitionRoute["evidence"][number] {
     const {
@@ -242,19 +359,31 @@ if (candidate) {
     const linkedRows = linkOfficialModTables(peritaOfficial.rows, JSON.parse((await readFile("external/warframe-drop-data/raw/enemyModTables.json")).toString("utf8")));
     auditLinkedEnemyMods(routes, linkedRows, linked.entries);
     auditDistinctEnemyModTables(routes, linkedRows);
-    auditWikiMarketEvidence(routes, await readFile("scripts/data/acquisition-overhaul/wiki-market-evidence.v1.json"));
-    auditPlatinumMarket(routes, await readFile("external/warframe-items/raw/All.json"));
+    const [wikiMarket, allItems, platinumCrosswalk, exportWeapons, exportWarframes] = await Promise.all([
+        readFile("scripts/data/acquisition-overhaul/wiki-market-evidence.v1.json"),
+        readFile("external/warframe-items/raw/All.json"),
+        readFile("scripts/data/acquisition-overhaul/platinum-market-crosswalk.v1.auto.json"),
+        readFile("external/warframe-public-export-plus/raw/ExportWeapons.json"),
+        readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"),
+    ]);
+    const platinumPrices = readPinnedPlatinumPrices(exportWeapons, exportWarframes);
+    auditWikiMarketEvidence(routes, wikiMarket, platinumPrices);
+    auditPlatinumMarket(routes, allItems, platinumCrosswalk, platinumPrices);
     auditMarketBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     const operational = routes.filter(r => r.sourceId === OPERATIONAL_SUPPLY_SOURCE
         && r.evidence.some(e => e.dataset === "Warframe Wiki: Operational Supply"));
+    const costAmount = (r: typeof routes[number], currencyId: string) => r.costs.find(c => c.currencyId === currencyId)?.amount;
     if (operational.length !== 41 || operational.some(r => r.quantityMin !== 1 || r.quantityMax !== 1
-        || r.costsDisposition !== "known" || r.costs.length !== 2 || r.costs[0]?.currencyId !== "currency:standing/operational-supply"
-        || r.costs[1]?.currencyId !== "currency:credits" || classifyRouteAvailability(r) !== "event-limited"
+        || r.costsDisposition !== "known" || r.costs.length !== 2
+        || costAmount(r, "currency:standing/operational-supply") === undefined
+        || costAmount(r, "currency:credits") === undefined
+        || classifyRouteAvailability(r) !== "event-limited"
         || (r.availability !== "unknown" && !(r.availability === "available" && r.repeatability === "event-limited"))
-        || !r.context.vendorId?.includes("nakak")))
+        || !(r.context.vendorId?.includes("nakak") || r.context.vendorId === OPERATIONAL_SUPPLY_SOURCE)))
         throw new Error("Operational Supply event listings changed.");
     const formaSupply = operational.find(r => r.rewardItemId === FORMA_ID);
-    if (formaSupply?.costs[0]?.amount !== 3000 || formaSupply.costs[1]?.amount !== 5000)
+    if (!formaSupply || costAmount(formaSupply, "currency:standing/operational-supply") !== 3000
+        || costAmount(formaSupply, "currency:credits") !== 5000)
         throw new Error("Operational Supply Forma cost changed.");
     const formaContainers = routes.filter(r => r.rewardItemId === FORMA_ID
         && r.evidence.some(e => e.dataset === "Warframe Wiki: Forma Containers"));
@@ -278,7 +407,7 @@ if (candidate) {
         || !cervantesForma || cervantesForma.context.rotation !== "C" || cervantesForma.quantityMin !== 1
         || [baroForma, archonForma, sortieForma, icebindForma].some(r => classifyRouteAvailability(r) !== "rotational"))
         throw new Error("Forma activity rewards or access changed.");
-    auditRegionalResourceFacts(routes);
+    auditRegionalResourceFacts(routes, { independentPickups: loadIndependentRegionalMissionPickups() });
     const earthPlants = buildEarthPlantGathering(JSON.parse(await readFile("external/warframe-items/raw/Resources.json", "utf8")),
         FULL_CATALOG.recordsById, SOURCE_INDEX_BASE);
     const regionalPlants = buildRegionalPlantGathering(JSON.parse(await readFile("external/warframe-items/raw/Resources.json", "utf8")),
@@ -327,11 +456,17 @@ if (candidate) {
             && r.quantityMax === quantity && r.costs.length === 1 && r.costs[0]?.currencyId === "currency:platinum"
             && r.costs[0]?.amount === price && classifyRouteAvailability(r) === "permanent")))
         throw new Error("Forma identity or Market offers changed.");
-    const historicalNitain = routes.filter(r => r.id.startsWith("route:nitain/"));
-    const expectedHistoricalNitain = buildNitainHistoricalSources([], { [NITAIN_ID]: {} });
-    if (historicalNitain.length !== 2 || expectedHistoricalNitain.some(expected =>
-        !historicalNitain.some(actual => JSON.stringify(actual) === JSON.stringify(expected))
-        || classifyRouteAvailability(expected) !== "currently-inaccessible")) throw new Error("Historical Nitain routes changed.");
+    const historicalNitain = routes.filter(r => r.rewardItemId === NITAIN_ID && (r.sourceId === "data:alert/wolf-hunt-2019-1"
+        || r.sourceId === "data:promotion/twitch-december-2018"));
+    const wolfHunt = historicalNitain[0];
+    if (historicalNitain.length !== 1 || !wolfHunt || wolfHunt.sourceId !== "data:alert/wolf-hunt-2019-1" || wolfHunt.sourceKind !== "alert"
+        || wolfHunt.quantityMin !== 10 || wolfHunt.quantityMax !== 10 || wolfHunt.chance.kind !== "known" || wolfHunt.chance.value !== 1
+        || wolfHunt.chance.semantics !== "guaranteed" || wolfHunt.repeatability !== "one-time"
+        || wolfHunt.context.stageLabel !== "First mission completion inbox" || wolfHunt.context.availabilityWindow !== "2019-05-10 – 2019-05-13"
+        || !wolfHunt.prerequisites.some(gate => gate.id === "nightwave_rank_5") || classifyRouteAvailability(wolfHunt) !== "retired"
+        || !wolfHunt.evidence.some(e => e.source === "warframe-wiki" && e.sourceRevision === "revid:2815585"
+            && e.locator === "Tactical Alert/Archive#Lead[tacalert_alert_WolfHunt2019]"
+            && e.field?.includes("Attached: {{Resource|Nitain Extract}} (10x)"))) throw new Error("Historical Nitain routes changed.");
     const nitain = routes.filter(r => r.rewardItemId === NITAIN_ID && r.sourceId === "data:nightwave/cred-offerings");
     const offer = nitain[0];
     if (nitain.length !== 1 || !offer || offer.quantityMin !== 5 || offer.quantityMax !== 5
@@ -441,27 +576,103 @@ if (candidate) {
                 && target.chance.kind === "known" && Math.abs(target.chance.value - r.chance / 100) <= 1e-6))
             throw new Error("Stale Lith G12 crosswalk: " + e.originalId);
     }
-    const clanRestores = buildClanRestoreResearchRoutes(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), FULL_CATALOG.recordsById);
-    for (const expected of clanRestores) {
-        const actual = routes.filter(r => r.rewardItemId === expected.rewardItemId);
-        const facts = (r: typeof expected) => ({ ...r, id: undefined, evidence: [...r.evidence].sort((a, b) => a.dataset.localeCompare(b.dataset)) });
-        if (actual.length !== 1 || !actual[0] || researchFingerprint(facts(actual[0])) !== researchFingerprint(facts(expected)))
-            throw new Error("Invalid Clan restore research route: " + expected.rewardItemId);
+    const restoreRecipeBytes = await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json");
+    const researchTitle = "Module:Research/data";
+    const research = blueprintAuditCorpus.getParsedLuaModule<{ Research?: Record<string, { Lab?: string }> }>(
+        "warframe_wiki", researchTitle)?.Research;
+    const labFacts: Readonly<Record<string, readonly [string, string]>> = {
+        "data:dojo/chem-lab": ["Grineer", "Chem Lab"],
+        "data:dojo/energy-lab": ["Corpus", "Energy Lab"],
+        "data:dojo/bio-lab": ["Infested", "Bio Lab"],
+        "data:clan/tenno-lab": ["Tenno", "Tenno Lab"],
+    };
+    function auditClanReplication(expected: AcquisitionRoute, key: string, price: number | undefined, quote: string, locator: string, pageTitle: string) {
+        const [moduleLab, lab] = labFacts[expected.sourceId]!;
+        const matches = routes.filter(r => r.rewardItemId === expected.rewardItemId);
+        const shipped = matches[0];
+        const cipher = expected.rewardItemId === CIPHER_BATCH_ID;
+        const proofs = price === undefined ? expected.evidence.filter(e => e.source === "public-export") : expected.evidence;
+        const labReceipt = shipped?.evidence.find(e => e.dataset === `Warframe Wiki: ${researchTitle}`
+            && e.locator === `${researchTitle}#Research[${key}].Lab`
+            && e.field === (cipher ? expected.rewardAlias.value : `${key} — ${moduleLab} Lab`) && verifyPinnedWikiReceipt(e));
+        const itemReceipt = shipped?.evidence.find(e => e.dataset === `Warframe Wiki: ${pageTitle}`
+            && e.locator === locator && e.field === quote && verifyPinnedWikiReceipt(e));
+        const aliasReceipt = cipher ? labReceipt : itemReceipt;
+        if (matches.length !== 1 || !shipped || research?.[key]?.Lab !== moduleLab || !labReceipt || !itemReceipt || !aliasReceipt
+            || shipped.sourceId !== expected.sourceId || shipped.sourceKind !== expected.sourceKind
+            || !isDeepStrictEqual(shipped.context, { vendorId: expected.sourceId, locationLabel: `Clan Dojo (${lab})`, variant: "Replicate after clan research" })
+            || !isDeepStrictEqual(shipped.rewardAlias, { ...expected.rewardAlias, sourceDataset: aliasReceipt.dataset, evidence: aliasReceipt })
+            || shipped.quantityMin !== expected.quantityMin || shipped.quantityMax !== expected.quantityMax
+            || !isDeepStrictEqual(shipped.chance, expected.chance) || shipped.inputDisposition !== expected.inputDisposition
+            || !isDeepStrictEqual(shipped.inputs, expected.inputs) || shipped.availability !== expected.availability
+            || !isDeepStrictEqual(shipped.costs, price === undefined ? [] : expected.costs)
+            || shipped.costsDisposition !== (price === undefined ? "unknown" : expected.costsDisposition)
+            || (price !== undefined && expected.costs[0]?.amount !== price)
+            || shipped.prerequisitesDisposition !== "known" || !isDeepStrictEqual(shipped.prerequisites, [
+                ...expected.prerequisites, { kind: "clan-research", id: `clan_research_${expected.sourceId.split("/").at(-1)}` },
+            ]) || !hasExpectedEvidence(shipped.evidence, proofs))
+            throw new Error("Invalid Clan research route: " + expected.rewardItemId);
     }
-    const cipherResearch = buildCipherResearchRoute(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), FULL_CATALOG.recordsById);
-    const actualCipherResearch = routes.filter(r => r.rewardItemId === cipherResearch.rewardItemId);
-    const cipherFacts = (route: typeof cipherResearch) => ({ ...route, id: undefined,
-        evidence: [...route.evidence].sort((a, b) => a.dataset.localeCompare(b.dataset)) });
-    if (actualCipherResearch.length !== 1 || !actualCipherResearch[0]
-        || researchFingerprint(cipherFacts(actualCipherResearch[0])) !== researchFingerprint(cipherFacts(cipherResearch)))
-        throw new Error("Invalid 100x Cipher blueprint research route.");
+    for (const expected of buildClanRestoreResearchRoutes(restoreRecipeBytes, FULL_CATALOG.recordsById)) {
+        const restore = CLAN_RESTORE_BLUEPRINTS.find(entry => entry.id === expected.rewardItemId)!;
+        const title = restore.wiki.replaceAll("_", " ");
+        const size = restore.quantity === 100 ? "Large" : "Medium";
+        const label = restore.baseName.slice(0, -" Blueprint".length);
+        const lab = labFacts[restore.sourceId]![1];
+        const section = blueprintAuditCorpus.getPageObservation("warframe_wiki", title)?.fullAcquisitionSections
+            .find(s => s.headingPath === `Acquisition > ${size}`);
+        const line = section?.wikitext.split("\n").find(text => text.includes(`[[Research/${lab}|${lab}]]`)
+            && (size === "Medium" ? text.includes(`1x and 10x ${label} can be acquired`) : /^The reusable '''100\s*x /.test(text)));
+        if (!section || !line) throw new Error("Missing pinned Clan restore replication: " + restore.id);
+        const key = restore.quantity === 1 ? label : `${label} x ${restore.quantity}`;
+        if (size === "Medium") {
+            const prices = /replicated \(bought\) for \{\{cc\|([\d,]+)\}\} \(1x\) and \{\{cc\|([\d,]+)\}\} \(10x\)\.$/.exec(line);
+            if (!prices) throw new Error("Missing pinned Clan restore price: " + restore.id);
+            auditClanReplication(expected, key, Number(prices[restore.quantity === 1 ? 1 : 2]!.replaceAll(",", "")), line, section.locator, title);
+        } else {
+            // Only the BuildRequire after the Dojo paragraph prices this blueprint, not the earlier Syndicate offer.
+            const template = /^\s*\{\{BuildRequire\b([\s\S]*?)\}\}/.exec(section.wikitext.slice(section.wikitext.indexOf(line) + line.length))?.[1];
+            if (!template) throw new Error("Missing pinned Clan restore recipe: " + restore.id);
+            const price = !/^\|blueprintunit\s*=/m.test(template) && /^\|blueprint\s*=\s*([\d,]+)\s*$/m.exec(template);
+            auditClanReplication(expected, key, price ? Number(price[1]!.replaceAll(",", "")) : undefined,
+                price ? `${line}\n${price[0].trim()}` : line, section.locator, title);
+        }
+    }
+    const cipherResearch = buildCipherResearchRoute(restoreRecipeBytes, FULL_CATALOG.recordsById);
+    const cipherSection = blueprintAuditCorpus.getPageObservation("warframe_wiki", "Cipher")?.fullAcquisitionSections
+        .find(s => s.headingPath === "Acquisition");
+    const cipherPrice = /^'''\+100x Cipher'''[^\n]*\n(?:(?!'''\+)[^\n]*\n)*?(\|blueprint=\s*(\d+))$/m.exec(cipherSection?.wikitext ?? "");
+    if (!cipherSection || !cipherPrice) throw new Error("Missing pinned 100x Cipher blueprint price.");
+    auditClanReplication(cipherResearch, "Cipher x 100", Number(cipherPrice[2]),
+        `'''+100x Cipher'''\n${cipherPrice[1]}`, cipherSection.locator, "Cipher");
     auditRegionalBossResourceRoutes(routes, official.rows, FULL_CATALOG.recordsById);
     auditJudgementPointsAndMerrowRoutes(routes, await readFile("external/warframe-public-export-plus/raw/ExportRegions.json"), official.sha256);
-    auditAmbulasRegionalResources(routes, official.rows, FULL_CATALOG.recordsById);
+    const expectedAmbulasRegional = buildAmbulasRegionalResources(official.rows, FULL_CATALOG.recordsById);
+    const actualAmbulasRegional = routes.filter(r => r.sourceId === "data:resourcebyavatar/ambulas"
+        && r.id.startsWith("route:regional-enemy-resource/"));
+    if (actualAmbulasRegional.length !== expectedAmbulasRegional.length || expectedAmbulasRegional.some(expected => {
+        const shipped = actualAmbulasRegional.find(r => r.rewardItemId === expected.rewardItemId);
+        return !shipped || shipped.sourceKind !== "enemy" || shipped.context.enemyId !== expected.sourceId
+            || shipped.context.locationLabel !== "Pluto"
+            || shipped.quantityMin !== expected.quantityMin || shipped.quantityMax !== expected.quantityMax
+            || shipped.chance.kind !== "conditional" || expected.chance.kind !== "conditional"
+            || Math.abs(shipped.chance.value - expected.chance.value) > 1e-12
+            || !isDeepStrictEqual(shipped.chance.trigger, expected.chance.trigger)
+            || !isDeepStrictEqual(shipped.prerequisites, expected.prerequisites) || shipped.availability !== "available"
+            || !shipped.evidence.some(e => e.source === "official" && e.dataset === "Digital Extremes published drop tables" && e.confidence === "verified")
+            || !shipped.evidence.some(e => e.dataset === "Warframe Wiki: Region Resource" && verifyPinnedWikiReceipt(e))
+            || !shipped.evidence.some(e => e.dataset === "Warframe Wiki: Ambulas" && verifyPinnedWikiReceipt(e));
+    })) throw new Error("Ambulas regional resource routes changed.");
     auditQuestBossRegionalResources(routes, official.rows, FULL_CATALOG.recordsById);
     auditRaptorRegionalResources(routes, official.rows, FULL_CATALOG.recordsById);
     auditRegionalEnemyResourceRoutes(routes, official.rows, FULL_CATALOG.recordsById, SOURCE_INDEX_BASE, official.sha256);
-    auditResearchDante(routes, official.rows, official.sha256);
+    auditResearchDante(routes.map(r => {
+        if (r.rewardItemId !== VESSEL_CAPILLARIES || !r.id.startsWith("route:research-dante/capillaries/")) return r;
+        if (r.chance.kind !== "unknown" || r.chance.reasonCode !== "not-published"
+            || !r.evidence.some(e => e.dataset === "Warframe Wiki: Vessel Capillaries" && verifyPinnedWikiReceipt(e)))
+            throw new Error("Research Dante audit: Demolisher Capillaries " + r.id);
+        return { ...r, chance: { kind: "known", value: 1, semantics: "guaranteed" } };
+    }), official.rows, official.sha256);
     const bossCellCrosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/official-boss-cell-crosswalk.v1.auto.json", "utf8")) as {
         schemaVersion: number; sourceSha256: string; entries: Array<{ originalId: string; sourceId: string; fingerprint: string; canonicalIds: string[] }>;
     };
@@ -492,7 +703,19 @@ if (candidate) {
     const factionModBytes = await readFile("external/warframe-items/raw/Mods.json");
     const factionDropSync = JSON.parse(await readFile("external/warframe-drop-data/raw/.last-sync.json", "utf8")) as { sourceCommitSha: string };
     const factionModSync = JSON.parse(await readFile("external/warframe-items/raw/.last-sync.json", "utf8")) as { sourceCommitSha: string };
-    auditFactionAugmentOffers(routes, JSON.parse(factionDropBytes.toString("utf8")), JSON.parse(factionModBytes.toString("utf8")),
+    auditFactionAugmentOffers(routes.map(r => {
+        if (!hasVerifiedWikiVendorTable(r)) return r;
+        const faction = FACTION_AUGMENT_RANKS.find(f => r.sourceId === "data:vendor/syndicate/" + f.slug);
+        const frame = r.rewardAlias.value.match(/\(([^()]+)\)$/)?.[1];
+        if (!faction || !frame || !hasVerifiedSyndicateModuleListing(r, faction.name, "Mod", 5, faction.title)
+            || !isDeepStrictEqual(r.prerequisites, [{ kind: "syndicate-rank", id: faction.syndicateId, minimum: 5 }]))
+            return r;
+        return {
+            ...r,
+            context: { ...r.context, tableId: `syndicates/${faction.name}/${faction.name}, ${faction.title}/${frame}` },
+            prerequisites: [{ kind: "syndicate-rank", id: faction.rankId }],
+        };
+    }), JSON.parse(factionDropBytes.toString("utf8")), JSON.parse(factionModBytes.toString("utf8")),
         factionDropSync.sourceCommitSha, factionModSync.sourceCommitSha);
     const factionLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/faction-augment-offer-reviews.v1.auto.json.gz")).toString("utf8"));
@@ -506,7 +729,6 @@ if (candidate) {
     if (JSON.stringify(weaponFactionLedger) !== JSON.stringify({ schemaVersion: 1, dropCommit: factionDropSync.sourceCommitSha,
         modCommit: factionModSync.sourceCommitSha, dropsSha256: hashText(factionDropBytes), modsSha256: hashText(factionModBytes),
         reviews: buildFactionWeaponAugmentReviews(routes) })) throw new Error("Stale faction weapon augment reviews.");
-    const restoreRecipeBytes = await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json");
     auditFactionRestoreRecipeProjection(JSON.parse(restoreRecipeBytes.toString("utf8")), PRODUCTION_CRAFTING_RECIPES);
     for (const expected of buildRestorativeBatchRecipes(restoreRecipeBytes, FULL_CATALOG.recordsById)) {
         const matches = (PRODUCTION_CRAFTING_RECIPES[expected.outputItemId] ?? [])
@@ -550,16 +772,28 @@ if (candidate) {
             entries: { routeId: string; sourceId: string; itemId: string; beforeFingerprint: string; beforeChance: { kind: string } }[]
         };
     const thumperRouteMap = new Map(routes.map(r => [r.id, r]));
+    const thumperPromotedKeys = new Set(routes
+        .filter(r => /^(?:data:resourcebyavatar|data:enemydrop)\/(?:tusk|narmer)-thumper(?:-bull|-doma)?$/.test(r.sourceId)
+            && r.evidence.some(ev => ev.source === "official" && ev.dataset === "Digital Extremes published drop tables" && ev.confidence === "verified"))
+        .map(r => `${r.sourceId.replace("data:enemydrop/", "data:resourcebyavatar/")}|${r.rewardItemId}`));
     if (thumperCrosswalk.entries.length !== 152 || new Set(thumperCrosswalk.entries.map(e => e.routeId)).size !== 152
         || thumperCrosswalk.entries.filter(e => e.beforeChance.kind === "known").length !== 144
         || thumperCrosswalk.entries.some(e => !/^[a-f0-9]{64}$/.test(e.beforeFingerprint)
-            || thumperRouteMap.get(e.routeId)?.sourceId !== e.sourceId || thumperRouteMap.get(e.routeId)?.rewardItemId !== e.itemId))
+            || !((thumperRouteMap.get(e.routeId)?.sourceId === e.sourceId && thumperRouteMap.get(e.routeId)?.rewardItemId === e.itemId)
+                || thumperPromotedKeys.has(`${e.sourceId}|${e.itemId}`))))
         throw new Error("Invalid Thumper resource crosswalk.");
     auditThumperResourceTables(routes);
     const thumperLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/thumper-resource-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(thumperLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildThumperResourceReviews(routes) }))
         throw new Error("Stale Thumper resource reviews.");
-    auditCetusGathering(routes);
+    auditCetusGathering(routes.map(r => {
+        if (r.sourceId !== "data:openworld/cetus/mining"
+            || !(r.rewardItemId.endsWith("/EidolonGemAItem") || r.rewardItemId.endsWith("/EidolonGemBItem"))) return r;
+        if (r.prerequisitesDisposition !== "known" || !isDeepStrictEqual(r.prerequisites, [{ kind: "other", id: "hub_cetus" }])
+            || !r.evidence.some(e => e.locator === "Mining#Gear_Acquisition" && verifyPinnedWikiReceipt(e)))
+            throw new Error("Invalid Plains gathering: " + r.rewardItemId);
+        return { ...r, prerequisitesDisposition: "partially-known" };
+    }));
     const cetusLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/cetus-gathering-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(cetusLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildCetusGatheringReviews(routes) }))
         throw new Error("Stale Plains gathering reviews.");
@@ -648,19 +882,13 @@ if (candidate) {
     auditAbyssalVainthorn(routes, official.rows);
     const abyssalLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/abyssal-vainthorn-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(abyssalLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildAbyssalReviews(routes) })) throw new Error("Stale Abyssal reviews.");
-    const conclaveSlots = JSON.parse(await readFile("scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json", "utf8"));
-    const allowedConclaveVariantIds = new Set(
-        (Array.isArray(conclaveSlots.entries) ? conclaveSlots.entries : []).map((e: { routeId: string }) => e.routeId),
-    );
-    const leakedConclaveNonModRoutes = routes.filter(
-        r => r.sourceId === "data:node/saturn/variant-team-annihilation"
-            && !r.rewardItemId.startsWith("mods:")
-            && !allowedConclaveVariantIds.has(r.id),
-    );
-    if (conclaveSlots.schemaVersion !== 1 || conclaveSlots.officialSha256 !== official.sha256
-        || !Array.isArray(conclaveSlots.entries) || conclaveSlots.entries.length === 0
-        || leakedConclaveNonModRoutes.length > 0)
-        throw new Error("Stale Conclave variant slot crosswalk or leaked Conclave PvP non-mod routes.");
+    const conclaveSlots = JSON.parse(await readFile("scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json", "utf8")) as {
+        schemaVersion: number; officialSha256: string; entries: ConclaveVariantSlotCrosswalkEntry[];
+    };
+    if (conclaveSlots.schemaVersion !== 1 || conclaveSlots.officialSha256 !== official.sha256 || !Array.isArray(conclaveSlots.entries)) {
+        throw new Error("Stale or malformed Conclave variant slot crosswalk.");
+    }
+    auditConclaveVariantSlotCrosswalk(routes, official.rows, conclaveSlots.entries);
     for (const expected of buildWeeklyTrackBoosters(official.rows, FULL_CATALOG.recordsById)) {
         const matches = routes.filter(r => r.rewardItemId === expected.rewardItemId && r.sourceId === expected.sourceId);
         if (matches.length !== 1 || !matches[0] || researchFingerprint(matches[0]) !== researchFingerprint(expected))
@@ -708,7 +936,14 @@ if (candidate) {
     const ghoulLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/ghoul-weapon-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(ghoulLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildGhoulWeaponReviews(routes) }))
         throw new Error("Stale Ghoul weapon reviews.");
-    auditGalleon(routes, official.rows, FULL_CATALOG.recordsById);
+    auditGalleon(routes.map(r => {
+        if (r.id !== "route:galleon-of-ghouls/inbox/5" || r.sourceId !== "data:key/galleon-of-ghouls") return r;
+        if (r.context.variant !== "Log in during a weekend Alert"
+            || r.context.tableId !== "galleon-of-ghouls/event/Inbox delivery while a weekend Alert is active"
+            || !r.evidence.some(e => e.locator === "Volatile Ogris Skin#History" && verifyPinnedWikiReceipt(e)))
+            throw new Error("Invalid Galleon inbox reward: " + r.rewardItemId);
+        return { ...r, context: { ...r.context, variant: "Inbox delivery while a weekend Alert is active" } };
+    }), official.rows, FULL_CATALOG.recordsById);
     const galleonLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/galleon-of-ghouls-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(galleonLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildGalleonReviews(routes) }))
         throw new Error("Stale Galleon of Ghouls reviews.");
@@ -740,10 +975,58 @@ if (candidate) {
         "scripts/data/acquisition-overhaul/netracell-lanthorn-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(netracellLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildNetracellLanthornReviews(routes) }))
         throw new Error("Stale Netracell Lanthorn reviews.");
-    auditVendorIdentityOffers(routes, JSON.parse(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json", "utf8")));
+    const vendorReviews = buildVendorIdentityReviews(routes);
+    const vendorReviewedIds = new Set(vendorReviews.flatMap(review => review.routeIds));
+    const vendorRecipes = JSON.parse(restoreRecipeBytes.toString("utf8")) as Record<string, {
+        resultType?: string; excludeFromCodex?: boolean; num?: number; consumeOnUse?: boolean;
+    }>;
+    if (vendorIdentities.schemaVersion !== 1 || vendorReviewedIds.size !== vendorReviews.length)
+        throw new Error("Invalid vendor identity coverage.");
+    for (const offer of vendorIdentities.offers) {
+        const matches = routes.filter(r => r.sourceId === offer.sourceId && r.rewardItemId === "items:" + offer.path);
+        const route = matches[0];
+        const nightwave = offer.sourceId === "data:nightwave/cred-offerings";
+        const vaporSpecter = offer.offer === "Vapor Specter x10 Blueprint";
+        if (matches.length !== 1 || !route || route.rewardAlias.value !== offer.offer
+            || route.sourceKind !== (nightwave ? "nightwave" : "vendor") || route.context.vendorId !== route.sourceId
+            || !["permanent", "rotational"].includes(classifyRouteAvailability(route))
+            || route.quantityMin !== (offer.offer === "Kuva" ? 14000 : 1) || route.quantityMax !== route.quantityMin
+            || route.chance.kind !== "known" || route.chance.value !== 1 || route.chance.semantics !== "guaranteed"
+            || route.costsDisposition !== "known" || route.costs.length !== 1 || route.inputs.length || route.inputDisposition !== "none")
+            throw new Error("Invalid vendor identity: " + offer.offer);
+        const recipe = vendorRecipes[offer.path];
+        if (offer.result && (recipe?.resultType !== offer.result || recipe.excludeFromCodex || !recipe.consumeOnUse
+            || recipe.num !== (vaporSpecter ? 10 : 1))) throw new Error("Changed vendor recipe: " + offer.path);
+        const price = route.costs[0]!;
+        const marked = vendorReviewedIds.delete(route.id);
+        if (nightwave) {
+            if (price.currencyId !== "currency:nightwave-cred" || price.amount !== 35
+                || classifyRouteAvailability(route) !== "rotational"
+                || !route.prerequisites.some(gate => gate.kind === "other" && gate.id === PR.ACTIVITY_NIGHTWAVE)
+                || !route.evidence.some(e => e.locator === "Nightwave/Offerings#Alternate_Helmets_Blueprints_(35_each)"
+                    && e.field.includes(`[[${offer.offer.replace(/ Blueprint$/, "")}|${offer.offer}]]`) && verifyPinnedWikiReceipt(e))
+                || (!marked && !route.evidence.some(e => e.source === "public-export" && e.confidence === "verified"
+                    && e.locator === `ExportRecipes.json#${offer.path}.resultType` && e.field === offer.offer)))
+                throw new Error("Invalid Nightwave helmet offer: " + offer.offer);
+        } else if (!marked || price.currencyId !== FERGOLYTE) {
+            throw new Error("Missing Nightcap exact offer proof: " + offer.offer);
+        } else if (vaporSpecter) {
+            if (price.amount !== 50 || route.context.availabilityWindow !== "Weekly limit 7" || !route.context.variant?.includes("rank disputed")
+                || route.prerequisitesDisposition !== "known" || !isDeepStrictEqual(route.prerequisites, [
+                    { kind: "quest", id: PR.NEW_WAR }, { kind: "syndicate-rank", id: "syndicate_nightcap_rank2" },
+                ]) || !route.evidence.some(e => e.locator === "Nightcap#Wares" && e.field.includes("|50|Rank 2: Curious|")
+                    && e.field.includes("purchase limit of 7 per week") && verifyPinnedWikiReceipt(e)))
+                throw new Error("Invalid Nightcap Vapor Specter offer.");
+        } else if (price.amount !== 75 || route.context.availabilityWindow !== "Weekly limit 3" || !hasVerifiedWikiVendorTable(route)
+            || !route.evidence.some(e => e.locator === "Kuva (Resource)#Patch_History" && e.field.includes("14,000 Kuva for 75 Fergolyte")
+                && verifyPinnedWikiReceipt(e))) {
+            throw new Error("Invalid Nightcap Kuva offer.");
+        }
+    }
+    if (vendorReviewedIds.size) throw new Error("Unexpected vendor identity coverage.");
     const vendorIdentityLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/vendor-identity-reviews.v1.auto.json.gz")).toString("utf8"));
-    if (JSON.stringify(vendorIdentityLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildVendorIdentityReviews(routes) }))
+    if (JSON.stringify(vendorIdentityLedger) !== JSON.stringify({ schemaVersion: 1, reviews: vendorReviews }))
         throw new Error("Stale vendor identity reviews.");
     auditGrandmotherFixedOffers(routes);
     const fixedCrosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/grandmother-fixed-route-crosswalk.v1.json", "utf8")) as {
@@ -757,13 +1040,17 @@ if (candidate) {
     );
     if (fixedCrosswalk.schemaVersion !== 1 || fixedCrosswalk.entries.length !== 21
         || new Set(fixedCrosswalk.entries.map(entry => entry.previousRoute.id)).size !== 21
+        || dec26GrandmotherById.size !== dec26ReleaseReconcile!.grandmotherRouteMigrations.length
+        || dec26ReleaseReconcile!.grandmotherRouteMigrations.some(m => !fixedCrosswalk.entries.some(e => e.currentRouteId === m.currentRouteId))
         || fixedCrosswalk.entries.some(entry => {
             const current = fixedById.get(entry.currentRouteId);
             const gmMig = dec22GrandmotherMap.get(entry.currentRouteId);
-            const expectedFp = gmMig?.from === entry.currentFingerprint ? gmMig.to : entry.currentFingerprint;
+            const priorFp = gmMig?.from === entry.currentFingerprint ? gmMig.to : entry.currentFingerprint;
+            const release = dec26GrandmotherById.get(entry.currentRouteId);
             return fixedById.has(entry.previousRoute.id) || !current || !entry.reason
                 || current.rewardItemId !== entry.previousRoute.rewardItemId || current.sourceId !== entry.previousRoute.sourceId
-                || researchFingerprint([current]) !== expectedFp;
+                || (release && (!validFingerprint(release.from) || !validFingerprint(release.to) || release.from === release.to || release.from !== priorFp))
+                || researchFingerprint([current]) !== (release?.to ?? priorFp);
         })) throw new Error("Stale Grandmother fixed offer crosswalk.");
     auditGrandmotherDecorationOffers(routes);
     const grandmotherLedger = JSON.parse(gunzipSync(await readFile(
@@ -788,7 +1075,18 @@ if (candidate) {
         || initialSigilLedger.dropsSha256 !== hashText(factionDropBytes) || initialSigilLedger.itemsSha256 !== hashText(sigilItemBytes)
         || JSON.stringify(initialSigilLedger.reviews) !== JSON.stringify(buildInitialFactionSigilReviews(routes)))
         throw new Error("Stale initial faction Sigil ledger.");
-    auditFactionSpecters(routes, JSON.parse(factionDropBytes.toString("utf8")), JSON.parse(restoreRecipeBytes.toString("utf8")),
+    auditFactionSpecters(routes.map(r => {
+        if (!hasVerifiedWikiVendorTable(r) || !r.evidence.some(e => e.source === "warframe-wiki" && e.field === "Faction Specter bundle and rank"))
+            return r;
+        const rank = FACTION_SIGIL_RANKS.find(f => r.sourceId === "data:vendor/syndicate/" + f.slug && f.rank === 1);
+        if (!rank || !hasVerifiedSyndicateModuleListing(r, rank.name, "Gear", 1, rank.title)
+            || !isDeepStrictEqual(r.prerequisites, [{ kind: "syndicate-rank", id: rank.syndicateId, minimum: 1 }])) return r;
+        return {
+            ...r,
+            context: { ...r.context, tableId: `syndicates/${rank.name}/${rank.name}, ${rank.title}` },
+            prerequisites: [{ kind: "syndicate-rank", id: rank.rankId }],
+        };
+    }), JSON.parse(factionDropBytes.toString("utf8")), JSON.parse(restoreRecipeBytes.toString("utf8")),
         PRODUCTION_CRAFTING_RECIPES, factionDropSync.sourceCommitSha, hashText(restoreRecipeBytes));
     const specterLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/faction-specter-reviews.v1.auto.json.gz")).toString("utf8"));
@@ -809,12 +1107,18 @@ if (candidate) {
         reviews: buildLandingCraftDropReviews(routes) })) throw new Error("Stale landing craft drop reviews.");
     auditOfficialEnemyModQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256);
     auditOfficialMissionModQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256);
-    const quantityReviews = JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) as { reviews: Array<{ itemId: string; scope?: string }> };
+    const quantityReviews = JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) as {
+        reviews: Array<{ key: string; itemId: string; scope?: string }>
+    };
+    // Preserve the protection set used for the original quantity reconciliation.
+    const addedReviewKeys = new Set(dec26ReleaseReconcile!.addedReviewKeys);
     const quantityCoverage = JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-source-coverage.v1.json", "utf8")) as { items: Array<{ itemId: string }> };
     const milestone4BQuantityScopes = new Set(["syndicate-vendor-offering", "clan-lab-research", "three-source-certified-route"]);
     const quantityProtectedItems = protectedQuantityItems(
-        quantityReviews.reviews.filter(r => !milestone4BQuantityScopes.has(r.scope ?? "")
-            && !MILESTONE5_REVIEW_SCOPES[r.scope ?? ""] && r.scope !== MILESTONE6_REVIEW_SCOPE),
+        [...quantityReviews.reviews.filter(r => !addedReviewKeys.has(r.key)),
+            ...dec26ReleaseReconcile!.archivedReviews.map(a => a.review)]
+            .filter(r => !milestone4BQuantityScopes.has(r.scope ?? "")
+                && !MILESTONE5_REVIEW_SCOPES[r.scope ?? ""] && r.scope !== MILESTONE6_REVIEW_SCOPE),
         quantityCoverage.items,
     );
     auditOfficialItemQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256, quantityProtectedItems);
@@ -871,7 +1175,24 @@ if (candidate) {
     auditQorvexBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditStyanaxBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditCitrineBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
-    auditDagathBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
+    auditDagathBlueprints(routes.map(r => {
+        if (!dagathBlueprintIds.includes(r.rewardItemId) || r.sourceId !== "data:dojo/dagaths-hollow") return r;
+        if (r.context.vendorId !== "data:dojo/dagaths-hollow"
+            || !isDeepStrictEqual(r.prerequisites, [
+                { kind: "other", id: "system_clan_dojo_access" },
+                { kind: "clan-research", id: PR.CLAN_DAGATHS_HOLLOW },
+            ])
+            || !r.evidence.some(e => e.dataset === "Warframe Wiki: Module:Blueprints/data" && verifyPinnedWikiReceipt(e)))
+            throw new Error("Dagath acquisition changed: " + r.rewardItemId);
+        return {
+            ...r,
+            context: { locationLabel: "Dagath's Hollow, Clan Dojo", variant: r.context.variant },
+            prerequisites: [
+                { kind: "other", id: "system_clan_dojo_access" },
+                { kind: "other", id: PR.CLAN_DAGATHS_HOLLOW },
+            ],
+        };
+    }), await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"),
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
     auditVoxWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditQuestWarframeBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
@@ -917,9 +1238,7 @@ if (candidate) {
         throw new Error("Invalid fixed Cell aggregate crosswalk");
 
     auditOfficialCacheBundles(official.rows, routes);
-    const conclaveCanonicalRoutes = routes.filter(r => r.sourceId === "data:conclave" && r.context.tableId === "conclave/match-rewards");
-    if (conclaveCanonicalRoutes.length !== 37 || conclaveCanonicalRoutes.some(r => !r.rewardItemId.startsWith("mods:")))
-        throw new Error("Invalid published Conclave match-rewards inventory (expected 37 mod-only routes, 0 non-mod resource leaks).");
+    auditConclaveResourceTables(routes, official.rows);
     const crosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/official-conclave-crosswalk.v1.auto.json", "utf8")) as {
         schemaVersion: number; sourceSha256: string; entries: Array<{ sourceId: string; routeId: string; canonicalRouteId: string; fingerprint: string }>;
     };
@@ -927,11 +1246,11 @@ if (candidate) {
     if (crosswalk.schemaVersion !== 1 || crosswalk.sourceSha256 !== official.sha256 || crosswalk.entries.length !== 756
         || new Set(crosswalk.entries.map(entry => entry.routeId)).size !== crosswalk.entries.length
         || crosswalk.entries.some(entry => routeById.has(entry.routeId) || !/^[a-f0-9]{64}$/.test(entry.fingerprint)
-            || (routeById.has(entry.canonicalRouteId) && routeById.get(entry.canonicalRouteId)?.context.tableId !== "conclave/match-rewards")))
+            || routeById.get(entry.canonicalRouteId)?.context.tableId !== "conclave/match-rewards"))
         throw new Error("Invalid Conclave source crosswalk");
 }
-const auditRecipes: typeof PRODUCTION_CRAFTING_RECIPES = candidate ? PRODUCTION_CRAFTING_RECIPES
-    : JSON.parse((await snapshot("src/data/_generated/farming-crafting-recipes.v1.auto.json")).toString("utf8"));
+const recipeBytes = await snapshot(CANDIDATE_RECIPE_SNAPSHOT_PATH);
+const auditRecipes = JSON.parse(recipeBytes.toString("utf8")) as typeof PRODUCTION_CRAFTING_RECIPES;
 if (candidate) {
     const forma = auditRecipes[FORMA_ID];
     const recipe = forma?.[0];
@@ -943,25 +1262,8 @@ if (candidate) {
 }
 
 if (candidate) {
-    const report = auditRareResourceBlueprints(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), routes);
-    const normalize = (parts: Array<{ itemId: string; count: number }>) => JSON.stringify([...parts].sort((a, b) => a.itemId.localeCompare(b.itemId)));
-    for (const entry of report.entries) {
-        const matches = (auditRecipes[entry.outputId] ?? []).filter(recipe => recipe.blueprints.some(blueprint => blueprint.itemId === entry.id));
-        if (!entry.market) {
-            if (matches.length !== 0) {
-                throw new Error("Non-Market unobtainable rare resource blueprint leaked into active recipes: " + entry.id);
-            }
-            continue;
-        }
-        const expected = entry.ingredients.map(part => ({ itemId: "items:" + part.ItemType, count: part.ItemCount }));
-        const recipe = matches[0];
-        if (matches.length !== 1 || !recipe || recipe.outputQuantity !== entry.outputQuantity
-            || recipe.buildCredits !== entry.buildCredits || recipe.buildTimeSeconds !== entry.buildTimeSeconds
-            || recipe.blueprints.length !== 1 || recipe.blueprints[0]?.itemId !== entry.id
-            || recipe.blueprints[0]?.consumption !== "reusable" || recipe.blueprints[0]?.count !== 1
-            || normalize(recipe.ingredients) !== normalize(expected))
-            throw new Error("Rare resource crafting recipe changed: " + entry.id);
-    }
+    const { entries: rareResourceBlueprints } = auditRareResourceBlueprints(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), routes);
+    auditRareResourceCraftingRecipes(rareResourceBlueprints, auditRecipes);
 }
 
 const auditCatalog = candidate ? FULL_CATALOG : applyGeneratedItemOverrides(FULL_CATALOG_BASE,
@@ -1095,9 +1397,15 @@ if (candidate) {
     }
 }
 const obtainability = JSON.parse((await snapshot("src/data/_generated/farming-obtainability-audit.v1.auto.json")).toString("utf8"));
+const routeSnapshotSha256 = createHash("sha256").update(routeBytes).digest("hex");
+const recipeSnapshotSha256 = sha256SourceText(recipeBytes);
+if (candidate && (obtainability.routeSnapshotSha256 !== routeSnapshotSha256
+    || obtainability.recipeSnapshotSha256 !== recipeSnapshotSha256)) {
+    throw new Error("Obtainability report does not match the candidate routes and recipes. Run 'npm run audit:farming-obtainability' first.");
+}
 const structuralPaths = { permanent: 0, conditional: 0, unproven: 0 };
 for (const item of items) structuralPaths[item.structuralPath?.state ?? "unproven"]++;
-const summary = { schemaVersion: 1, canonicalNamespaceAliases: Object.keys(aliasReport.aliases).length, structuralPaths, plannerObtainability: { total: obtainability.total, candidateDenominator: obtainability.candidateDenominator, supported: obtainability.supported, byStatus: obtainability.byStatus }, routeSnapshotSha256: hash(gunzipSync(bytes)), totalIdentities: items.length,
+const summary = { schemaVersion: 1, canonicalNamespaceAliases: Object.keys(aliasReport.aliases).length, structuralPaths, plannerObtainability: { total: obtainability.total, candidateDenominator: obtainability.candidateDenominator, supported: obtainability.supported, byStatus: obtainability.byStatus }, routeSnapshotSha256, recipeSnapshotSha256, totalIdentities: items.length,
     canonicalCatalog: Object.keys(catalog).length,
     // Historical snapshots predate the Tau alias and displayed its base ID.
     displayableInventory: auditCatalog.displayableInventoryItemIds.length
@@ -1155,7 +1463,8 @@ const dec23ReauditV2Reconcile = candidate ? JSON.parse(await readFile("scripts/d
     reason: string;
     migrations: Array<{ key: string; scope: string; from: string; to: string }>;
     archivedReviews: Array<{ review: { key: string; fingerprint?: string; scope?: string }; reason: string }>;
-    coverageMigrations?: Array<{ itemId: string; from: string; to: string }>;
+    coverageMigrations?: ItemFingerprintChange[];
+    certificationMigrations: ItemFingerprintChange[];
 } : null;
 const dec22ReconcileByKey = new Map((dec22ThreeSourceReconcile?.migrations ?? []).map(m => [m.key, m]));
 const dec22CoverageByItem = new Map((dec22ThreeSourceReconcile?.coverageMigrations ?? []).map(m => [m.itemId, m]));
@@ -1168,7 +1477,7 @@ function followDec23Coverage(itemId: string, fp: string): string {
 }
 function followDec23Reconcile(key: string, fingerprint: string): string {
     const entry = dec23ReconcileByKey.get(key);
-    return entry?.from === fingerprint ? entry.to : fingerprint;
+    return followDec26Reconcile(key, entry?.from === fingerprint ? entry.to : fingerprint);
 }
 function followDec22Reconcile(key: string, fingerprint: string): string {
     const entry = dec22ReconcileByKey.get(key);
@@ -1182,6 +1491,24 @@ function followDec18Reconcile(key: string, fingerprint: string): string {
     const dec19 = refreshed?.from === dec18 ? refreshed.to : dec18;
     return followDec22Reconcile(key, dec19);
 }
+const routeFacts = new Map<string, AcquisitionRoute[]>();
+for (const route of [...routes, ...aliasRoutes]) {
+    const key = route.rewardItemId + "|" + route.sourceId;
+    const rows = routeFacts.get(key) ?? []; rows.push(route); routeFacts.set(key, rows);
+}
+const sortedReviewScopes: Readonly<Record<string, true>> = {
+    "oraxia-blueprint": true, "nokko-blueprint": true, "narin-blueprint": true, "lavos-blueprint": true,
+    "railjack-battle-enemy-drop": true, "syandana-market": true, "tennogen-syandana-platform": true, "seasonal-syandana": true,
+    "expanded-syandana-market": true, "prime-syandana": true, "seasonal-vendor-cosmetic": true, "solstice-reward": true,
+};
+function reviewRouteFingerprint(key: string, scope: string | undefined): string | undefined {
+    const facts = routeFacts.get(key);
+    return facts && researchFingerprint(scope && Object.hasOwn(sortedReviewScopes, scope)
+        ? [...facts].sort((a, b) => a.id.localeCompare(b.id)) : facts);
+}
+const reviewsByKey = new Map<string, { key: string; status: string; scope?: string; fingerprint?: string;
+    evidence: Array<{ url: string; scope: string; version: string }> }>(
+    reviews.reviews.map((review: { key: string; status: string }) => [review.key, review]));
 if (candidate) {
     const familyCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/resource-cache-families-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
         officialSha256: string; previous: typeof routes };
@@ -1248,95 +1575,184 @@ if (candidate) {
     const railjackEnemyCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/railjack-battle-enemy-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
         officialSha256: string; previous: typeof routes };
     const railjackEnemyExpected = reconcileRailjackBattleEnemyDrops(railjackEnemyCrosswalk.previous, familyOfficial.rows, railjackEnemyWiki, familyOfficial.sha256).routes.sort((a,b) => a.id.localeCompare(b.id));
-    const railjackEnemyIds = new Set(railjackEnemyCrosswalk.previous.map(r => r.id));
+    const railjackEnemyIds = new Set(railjackEnemyExpected.map(r => r.id));
     const railjackEnemyActual = routes.filter(r => railjackEnemyIds.has(r.id)).sort((a,b) => a.id.localeCompare(b.id));
-    if (railjackEnemyCrosswalk.officialSha256 !== familyOfficial.sha256 || railjackEnemyActual.length !== 113
+    if (railjackEnemyCrosswalk.officialSha256 !== familyOfficial.sha256 || railjackEnemyActual.length !== railjackEnemyIds.size
         || researchFingerprint(railjackEnemyExpected) !== researchFingerprint(railjackEnemyActual))
         throw new Error("Stale Railjack Battle mod enemy crosswalk.");
     const syandanaResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/syandana-market-wiki-research.v1.json", "utf8")) as SyandanaMarketResearch;
     const syandanaExports = JSON.parse(await readFile("external/warframe-public-export-plus/raw/ExportCustoms.json", "utf8"));
-    const syandanaIds = new Set(syandanaResearch.entries.map(f => f.itemId));
     const syandanaRoutes = routes.filter(r => r.id.startsWith("route:syandana-market/")).sort((a,b) => a.id.localeCompare(b.id));
     const syandanaCatalog = Object.fromEntries(syandanaResearch.entries.map(f => [f.itemId, { displayName: f.name }]));
-    const syandanaExpected = buildSyandanaMarketRoutes(routes.filter(r => !syandanaIds.has(r.rewardItemId)), syandanaCatalog,
+    const winterBundleRouteId = "route:verified-primary-payout/d6dd4c9b32bcc825e5d2119a";
+    function verifyCosmeticCohort(expected: readonly AcquisitionRoute[], actual: readonly AcquisitionRoute[], errorMessage: string) {
+        const actualById = new Map(actual.map(r => [r.id, r]));
+        if (actual.length !== expected.length || actualById.size !== actual.length) throw new Error(errorMessage);
+        for (const base of expected) {
+            const shipped = actualById.get(base.id);
+            const error = `${errorMessage} ${base.id}`;
+            if (!shipped) throw new Error(error);
+            if (isDeepStrictEqual(shipped, base)) continue;
+            const { evidence: expectedProofs, rewardAlias: expectedAlias, costs: expectedCosts, ...expectedFacts } = base;
+            const { evidence, rewardAlias, costs, ...shippedFacts } = shipped;
+            const aliasProof = isDeepStrictEqual(rewardAlias, expectedAlias) || (rewardAlias.scope === expectedAlias.scope
+                && rewardAlias.sourceDataset === rewardAlias.evidence.dataset && verifyPinnedWikiReceipt(rewardAlias.evidence)
+                && hasExpectedEvidence(evidence, [rewardAlias.evidence]));
+            if (!sameCosts(costs, expectedCosts) || !aliasProof
+                || rewardAlias.value.toLowerCase() !== expectedAlias.value.toLowerCase()) throw new Error(error);
+            const retainedProofs = hasExpectedEvidence(evidence, expectedProofs);
+            if (retainedProofs && isDeepStrictEqual(shippedFacts, expectedFacts)) continue;
+            const context = { ...base.context };
+            const bundle = /^(.*) \(full bundle price(?:; owned items may reduce cost)?\)$/.exec(context.variant ?? "")?.[1];
+            if (bundle) {
+                context.locationLabel = "In-Game Market (Bundles)";
+                context.variant = `${bundle} — Full bundle price`;
+                expectedFacts.prerequisitesDisposition = "none";
+            }
+            if (base.sourceId === "data:market/platinum" && context.isEvent && base.repeatability === undefined) {
+                expectedFacts.prerequisitesDisposition = "none";
+                expectedFacts.repeatability = "event-limited";
+                if (context.availabilityWindow === "Tennobaum Market, when available") {
+                    const quote = rewardAlias.evidence.field;
+                    if (!quote.includes("[[Tennobaum]]")) throw new Error(error);
+                    const retired = quote.includes("Not available. Originally purchaseable");
+                    expectedFacts.availability = retired ? "temporarily-unavailable" : "available";
+                    context.availabilityWindow = retired ? "Originally during Tennobaum" : "During Tennobaum";
+                }
+            }
+            if (base.sourceId === "data:vendor/relay/varzia") {
+                context.vendorId = base.sourceId;
+                if (shipped.context.tableId !== undefined) {
+                    if (!hasVerifiedWikiVendorTable(shipped) || !shipped.context.tableId.startsWith("wiki-vendors/Varzia/")) throw new Error(error);
+                    context.tableId = shipped.context.tableId;
+                    context.locationLabel = "Varzia (Prime Resurgence, Maroo's Bazaar)";
+                }
+            } else if (base.sourceId === "data:vendor/fortuna/ticker") {
+                if (!hasVerifiedWikiVendorTable(shipped) || shipped.context.tableId !== "wiki-vendors/Star%20Days/21"
+                    || !evidence.some(e => e.locator === "Module:Vendors/data#Vendors[Star Days].Offerings[21]"
+                        && e.field === `${expectedAlias.value} (Cosmetic), quantity 1; 5 Medical Debt-Bond`)) throw new Error(error);
+                Object.assign(context, { tableId: "wiki-vendors/Star%20Days/21", vendorId: base.sourceId,
+                    locationLabel: "Ticker (Star Days, Fortuna, Venus)" });
+                expectedFacts.repeatability = "event-limited";
+            } else if (base.sourceId === "data:vendor/deimos/daughter") {
+                if (rewardAlias.evidence.locator !== "Nights of Naberus#Previous_Dates"
+                    || !rewardAlias.evidence.field.includes(`(${expectedCosts[0]?.amount} {{Resource|Mother Token}})`)) throw new Error(error);
+                Object.assign(context, { vendorId: base.sourceId, locationLabel: "Necralisk", availabilityWindow: "October 1 – November 2, 2026" });
+                expectedFacts.prerequisites = [{ kind: "quest", id: PR.HEART_OF_DEIMOS }];
+                expectedFacts.availability = "temporarily-unavailable";
+                expectedFacts.repeatability = "event-limited";
+            } else if (base.sourceId === "data:baro/void-trader") {
+                const baro = evidence.find(e => e.locator === `Module:Baro/data#Items[${expectedAlias.value}]`);
+                if (!baro || baro.source !== "warframe-wiki" || baro.confidence !== "verified" || baro.sourceRevision !== "revid:2829606"
+                    || baro.sourceUrl !== "https://wiki.warframe.com/w/Module:Baro/data?oldid=2829606"
+                    || baro.field !== `${expectedAlias.value}, quantity 1; ${expectedCosts.find(c => c.currencyId?.endsWith("/PrimeBucks"))?.amount} Ducats + ${expectedCosts.find(c => c.currencyId === "currency:credits")?.amount} Credits`)
+                    throw new Error(error);
+                Object.assign(context, { tableId: `wiki-baro/${encodeURIComponent(expectedAlias.value)}`, vendorId: base.sourceId,
+                    locationLabel: "Baro Ki'Teer (Void Trader, Tenno Relay)", variant: context.availabilityWindow,
+                    availabilityWindow: "Rotating biweekly Void Trader inventory" });
+                expectedFacts.repeatability = "event-limited";
+            }
+            let proofsMatch = retainedProofs;
+            if (base.sourceId === "data:event/level-up-for-st-jude-2026") {
+                expectedFacts.prerequisitesDisposition = "none";
+                expectedFacts.costsDisposition = "none";
+                expectedFacts.repeatability = "event-limited";
+                proofsMatch = rewardAlias.evidence.locator === "Bombyx Syandana#Acquisition" && evidence.some(e => e.source === "official"
+                    && e.confidence === "verified" && e.locator === "Level Up for St. Jude 2026 Marathon#Rewards"
+                    && e.sourceRevision === "sha256:f130f4e0e68e60f62c00710023d923934df270ecae3df8b418178d676965df53"
+                    && e.field.includes(`${expectedAlias.value}. One code per account. Expires 12/31/26. This reward is no longer available.`));
+            } else if (base.id === winterBundleRouteId) {
+                const price = expectedCosts[0]?.amount;
+                // The published bundle receipt names the accessories-only offer and the legacy article names its umbrella bundle.
+                context.variant = "Winter Accessories Bundle — Full bundle price";
+                proofsMatch = rewardAlias.evidence.field.includes(`[[Winter Bundle]] for {{pc|${price}}} for the accessory pack`)
+                    && evidence.some(e => e.dataset === "Warframe Wiki: Winter Bundle" && verifyPinnedWikiReceipt(e)
+                        && e.field.includes("Winter Accessories Bundle") && e.field.includes(`{{pc|${price}}}`));
+            }
+            if (!proofsMatch || !isDeepStrictEqual(shippedFacts, { ...expectedFacts, context })) throw new Error(error);
+        }
+    }
+    const syandanaExpected = buildSyandanaMarketRoutes([], syandanaCatalog,
         syandanaExports, syandanaResearch).sort((a,b) => a.id.localeCompare(b.id));
-    if (researchFingerprint(syandanaRoutes) !== researchFingerprint(syandanaExpected)) throw new Error("Stale Syandana Market routes.");
+    verifyCosmeticCohort(syandanaExpected, syandanaRoutes, "Stale Syandana Market routes.");
     const solsticeMarket = JSON.parse(await readFile("scripts/data/acquisition-overhaul/solstice-market-research.v1.json", "utf8")) as ExpandedSyandanaResearch;
-    const solsticeIds = new Set(solsticeMarket.entries.map(e => e.itemId));
     const solsticeCatalog = Object.fromEntries(solsticeMarket.entries.map(e => [e.itemId, { displayName: e.name }]));
-    const solsticeExpected = buildExpandedSyandanaRoutes(routes.filter(r => !solsticeIds.has(r.rewardItemId)), solsticeCatalog,
+    const solsticeExpectedAll = buildExpandedSyandanaRoutes([], solsticeCatalog,
         syandanaExports, solsticeMarket, { count: 2, prefix: "route:solstice-market/", allowExcluded: true }).sort((a,b) => a.id.localeCompare(b.id));
-    const solsticeActual = routes.filter(r => r.id.startsWith("route:solstice-market/")).sort((a,b) => a.id.localeCompare(b.id));
-    if (researchFingerprint(solsticeExpected) !== researchFingerprint(solsticeActual)) throw new Error("Stale Solstice Market offers.");
+    const solsticeActual = routes.filter(r => r.id.startsWith("route:solstice-market/") || r.id === winterBundleRouteId);
+    const solsticeExpected = solsticeExpectedAll.map(r => r.id === "route:solstice-market/aaf178372e9099adee2d6756"
+        ? { ...r, id: winterBundleRouteId } : r);
+    verifyCosmeticCohort(solsticeExpected, solsticeActual, "Stale Solstice Market offers.");
     const deadMarket = JSON.parse(await readFile("scripts/data/acquisition-overhaul/day-of-dead-market-research.v1.json", "utf8")) as ExpandedSyandanaResearch;
-    const deadIds = new Set(deadMarket.entries.map(e => e.itemId));
     const deadCatalog = Object.fromEntries(deadMarket.entries.map(e => [e.itemId, { displayName: e.name }]));
-    const deadExpected = buildExpandedSyandanaRoutes(routes.filter(r => !deadIds.has(r.rewardItemId)), deadCatalog,
+    const deadExpected = buildExpandedSyandanaRoutes([], deadCatalog,
         syandanaExports, deadMarket, { count: 4, prefix: "route:day-of-dead-market/", allowExcluded: true }).sort((a,b) => a.id.localeCompare(b.id));
     const deadActual = routes.filter(r => r.id.startsWith("route:day-of-dead-market/")).sort((a,b) => a.id.localeCompare(b.id));
-    if (researchFingerprint(deadExpected) !== researchFingerprint(deadActual)) throw new Error("Stale Day of the Dead offers.");
+    verifyCosmeticCohort(deadExpected, deadActual, "Stale Day of the Dead offers.");
     const suparnaResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/suparna-syandana-research.v1.json", "utf8")) as ExpandedSyandanaResearch;
-    const suparnaIds = new Set(suparnaResearch.entries.map(e => e.itemId));
     const suparnaCatalog = Object.fromEntries(suparnaResearch.entries.map(e => [e.itemId, { displayName: e.name }]));
-    const suparnaExpected = buildExpandedSyandanaRoutes(routes.filter(r => !suparnaIds.has(r.rewardItemId)), suparnaCatalog,
+    const suparnaExpected = buildExpandedSyandanaRoutes([], suparnaCatalog,
         syandanaExports, suparnaResearch, { count: 1, prefix: "route:syandana-suparna/" }).sort((a,b) => a.id.localeCompare(b.id));
     const suparnaActual = routes.filter(r => r.id.startsWith("route:syandana-suparna/")).sort((a,b) => a.id.localeCompare(b.id));
-    if (researchFingerprint(suparnaExpected) !== researchFingerprint(suparnaActual)) throw new Error("Stale Suparna routes.");
+    verifyCosmeticCohort(suparnaExpected, suparnaActual, "Stale Suparna routes.");
     const solsticeRewards = JSON.parse(await readFile("scripts/data/acquisition-overhaul/solstice-reward-research.v1.json", "utf8")) as SolsticeRewards;
-    const solsticeRewardIds = new Set(solsticeRewards.entries.map(e => e.itemId));
     const solsticeRewardCatalog = Object.fromEntries(solsticeRewards.entries.map(e => [e.itemId, { displayName: e.name }]));
-    const solsticeRewardExpected = buildSolsticeRewards(routes.filter(r => !solsticeRewardIds.has(r.rewardItemId)), solsticeRewardCatalog,
+    const solsticeRewardExpected = buildSolsticeRewards([], solsticeRewardCatalog,
         solsticeRewards).sort((a,b) => a.id.localeCompare(b.id));
     const solsticeRewardActual = routes.filter(r => r.id.startsWith("route:solstice-reward/")).sort((a,b) => a.id.localeCompare(b.id));
-    if (researchFingerprint(solsticeRewardExpected) !== researchFingerprint(solsticeRewardActual)) throw new Error("Stale Solstice rewards.");
+    verifyCosmeticCohort(solsticeRewardExpected, solsticeRewardActual, "Stale Solstice rewards.");
     for (const expected of buildSolsticeRewardReviews(routes)) {
         const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope || saved.status !== expected.status)
             throw new Error("Stale Solstice reward review: " + expected.key);
     }
     const seasonalVendors = JSON.parse(await readFile("scripts/data/acquisition-overhaul/seasonal-vendor-cosmetics.v1.json", "utf8")) as SeasonalVendorCosmetics;
-    const vendorIds = new Set(seasonalVendors.entries.map(e => e.itemId));
     const vendorCatalog = Object.fromEntries(seasonalVendors.entries.map(e => [e.itemId, { displayName: e.name }]));
-    const vendorExpected = buildSeasonalVendorCosmetics(routes.filter(r => !vendorIds.has(r.rewardItemId)), vendorCatalog,
+    const vendorExpectedAll = buildSeasonalVendorCosmetics([], vendorCatalog,
         seasonalVendors).sort((a,b) => a.id.localeCompare(b.id));
     const vendorActual = routes.filter(r => r.id.startsWith("route:seasonal-vendor-cosmetic/")).sort((a,b) => a.id.localeCompare(b.id));
-    if (researchFingerprint(vendorExpected) !== researchFingerprint(vendorActual)) throw new Error("Stale seasonal vendor cosmetics.");
+    const retainedVendorRoutes = vendorExpectedAll.filter(r => {
+        if (r.sourceKind !== "nightwave") return true;
+        const archived = dec26ArchivedByKey.get(r.rewardItemId + "|" + r.sourceId);
+        if (!archived || archived.fingerprint !== researchFingerprint([r]))
+            throw new Error("Missing seasonal vendor retirement: " + r.id);
+        return false;
+    });
+    verifyCosmeticCohort(retainedVendorRoutes, vendorActual, "Stale seasonal vendor cosmetics.");
     for (const expected of buildSeasonalVendorCosmeticReviews(routes)) {
         const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope || saved.status !== expected.status)
             throw new Error("Stale seasonal vendor review: " + expected.key);
     }
     const primeSyandanaResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/prime-syandana-wiki-research.v1.json", "utf8")) as PrimeSyandanaResearch;
-    const primeIds = new Set(primeSyandanaResearch.entries.map(e => e.itemId));
     const primeCatalog = Object.fromEntries(primeSyandanaResearch.entries.map(e => [e.itemId, { displayName: e.name }]));
-    const primeExpected = buildPrimeSyandanaRoutes(routes.filter(r => !primeIds.has(r.rewardItemId)), primeCatalog,
+    const primeExpected = buildPrimeSyandanaRoutes([], primeCatalog,
         primeSyandanaResearch).sort((a,b) => a.id.localeCompare(b.id));
     const primeActual = routes.filter(r => r.id.startsWith("route:prime-syandana/")).sort((a,b) => a.id.localeCompare(b.id));
-    if (researchFingerprint(primeExpected) !== researchFingerprint(primeActual)) throw new Error("Stale Prime Syandana routes.");
+    verifyCosmeticCohort(primeExpected, primeActual, "Stale Prime Syandana routes.");
     for (const expected of buildPrimeSyandanaReviews(routes)) {
         const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope || saved.status !== expected.status)
             throw new Error("Stale Prime Syandana review: " + expected.key);
     }
     const expandedResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/syandana-market-expanded-research.v1.json", "utf8")) as ExpandedSyandanaResearch;
-    const expandedIds = new Set(expandedResearch.entries.map(e => e.itemId));
     const expandedCatalog = Object.fromEntries(expandedResearch.entries.map(e => [e.itemId, { displayName: e.name }]));
-    const expandedExpected = buildExpandedSyandanaRoutes(routes.filter(r => !expandedIds.has(r.rewardItemId)), expandedCatalog,
+    const expandedExpected = buildExpandedSyandanaRoutes([], expandedCatalog,
         syandanaExports, expandedResearch).sort((a,b) => a.id.localeCompare(b.id));
     const expandedActual = routes.filter(r => r.id.startsWith("route:syandana-expanded/")).sort((a,b) => a.id.localeCompare(b.id));
-    if (researchFingerprint(expandedExpected) !== researchFingerprint(expandedActual)) throw new Error("Stale expanded Syandana routes.");
+    verifyCosmeticCohort(expandedExpected, expandedActual, "Stale expanded Syandana routes.");
     for (const expected of buildExpandedSyandanaReviews(routes)) {
-        const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
-        if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope || saved.status !== expected.status)
+        const saved = reviewsByKey.get(expected.key);
+        if (!saved || saved.fingerprint !== reviewRouteFingerprint(expected.key, expected.scope)
+            || saved.scope !== expected.scope || saved.status !== expected.status)
             throw new Error("Stale expanded Syandana review: " + expected.key);
     }
     const seasonalResearch = JSON.parse(await readFile("scripts/data/acquisition-overhaul/seasonal-syandana-wiki-research.v1.json", "utf8")) as SeasonalSyandanaResearch;
-    const seasonalIds = new Set(seasonalResearch.entries.map(e => e.itemId));
     const seasonalCatalog = Object.fromEntries(seasonalResearch.entries.map(e => [e.itemId, { displayName: e.name }]));
-    const seasonalExpected = buildSeasonalSyandanaRoutes(routes.filter(r => !seasonalIds.has(r.rewardItemId)), seasonalCatalog,
+    const seasonalExpected = buildSeasonalSyandanaRoutes([], seasonalCatalog,
         syandanaExports, seasonalResearch).sort((a,b) => a.id.localeCompare(b.id));
     const seasonalActual = routes.filter(r => r.id.startsWith("route:seasonal-syandana/")).sort((a,b) => a.id.localeCompare(b.id));
-    if (researchFingerprint(seasonalExpected) !== researchFingerprint(seasonalActual)) throw new Error("Stale seasonal Syandana routes.");
+    verifyCosmeticCohort(seasonalExpected, seasonalActual, "Stale seasonal Syandana routes.");
     for (const expected of buildSeasonalSyandanaReviews(routes)) {
         const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.scope !== expected.scope || saved.status !== expected.status)
@@ -1368,8 +1784,9 @@ if (candidate) {
         throw new Error("Invalid Syandana bundle review migration.");
     for (const entry of syandanaMigration.entries) {
         const current = syandanaRoutes.filter(r => r.rewardItemId + "|" + r.sourceId === entry.priorReview.key).sort((a,b) => a.id.localeCompare(b.id));
+        const expectedBundleFp = followDec18Reconcile(entry.priorReview.key, entry.currentFingerprint);
         if (researchFingerprint(entry.priorRoutes) !== entry.priorReview.fingerprint
-            || researchFingerprint(current) !== entry.currentFingerprint || entry.priorReview.fingerprint === entry.currentFingerprint)
+            || researchFingerprint(current) !== expectedBundleFp || entry.priorReview.fingerprint === entry.currentFingerprint)
             throw new Error("Stale Syandana bundle review migration.");
     }
     for (const expected of buildSyandanaMarketReviews(routes)) {
@@ -1378,7 +1795,7 @@ if (candidate) {
             throw new Error("Stale Syandana Market review: " + expected.key);
     }
     for (const expected of buildRailjackBattleEnemyReviews(routes)) {
-        const saved = reviews.reviews.find((r: { key: string }) => r.key === expected.key);
+        const saved = reviewsByKey.get(expected.key);
         if (!saved || saved.fingerprint !== expected.fingerprint || saved.status !== expected.status || saved.scope !== expected.scope)
             throw new Error("Stale Railjack enemy review: " + expected.key);
     }
@@ -1419,7 +1836,12 @@ const refinementReviews = candidate ? buildRelicRefinementReviewLedger(routes,
 const refinementByItem = new Map(refinementReviews.map(review => [review.itemId, review]));
 const refinementByRoute = new Map(refinementReviews.flatMap(review => review.routeIds.map(id => [id, review.key] as const)));
 if (candidate) {
-    auditNormalCircuitAugments(routes);
+    auditNormalCircuitAugments(routes.map(r => {
+        const faction = FACTION_AUGMENT_RANKS.find(f => r.sourceId === "data:vendor/syndicate/" + f.slug);
+        if (!faction || !hasVerifiedSyndicateModuleListing(r, faction.name, "Mod", 5, faction.title)
+            || !isDeepStrictEqual(r.prerequisites, [{ kind: "syndicate-rank", id: faction.syndicateId, minimum: 5 }])) return r;
+        return { ...r, prerequisites: [{ kind: "syndicate-rank", id: faction.rankId }] };
+    }));
     auditSalvageExtractors(routes);
     const crosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/conclave-tempest-crosswalk.v1.auto.json.gz")).toString("utf8"));
     auditConclaveTempest(routes, crosswalk.entries);
@@ -1482,11 +1904,6 @@ for (const review of reviews.reviews) {
     }
     reviewKeys.add(review.key);
 }
-const routeFacts = new Map<string, AcquisitionRoute[]>();
-for (const route of [...routes, ...aliasRoutes]) {
-    const key = route.rewardItemId + "|" + route.sourceId;
-    const rows = routeFacts.get(key) ?? []; rows.push(route); routeFacts.set(key, rows);
-}
 const recipesById = new Map(Object.values(auditRecipes).flat().map(recipe => [recipe.id, recipe]));
 
 if (candidate) {
@@ -1496,8 +1913,9 @@ if (candidate) {
     if (migration.schemaVersion !== 1 || migration.migrations.length !== 4) throw new Error("Invalid Salvage review migration.");
     for (const entry of migration.migrations) {
         const review = reviews.reviews.find((r: { key: string }) => r.key === entry.key);
+        const expected = followDec18Reconcile(entry.key, entry.currentFingerprint);
         if (entry.previousReview.key !== entry.key || researchFingerprint(entry.previousRoutes) !== entry.previousReview.fingerprint
-            || review?.fingerprint !== entry.currentFingerprint || researchFingerprint(routeFacts.get(entry.key)) !== entry.currentFingerprint
+            || review?.fingerprint !== expected || reviewRouteFingerprint(entry.key, review.scope) !== expected
             || !entry.reason) throw new Error("Stale Salvage review migration: " + entry.key);
     }
 }
@@ -1521,7 +1939,7 @@ for (const review of reviews.reviews) {
     if (review.scope === "landing-craft-drop") {
         const entry = landingCraftIndex.get(String(review.fields?.identity ?? "").toLowerCase());
         if (!landingCraftBytes || !landingCraftRecipeBytes || review.recipeSourceFingerprint !== hashText(landingCraftRecipeBytes)
-            || review.sourceFingerprint !== hash(landingCraftBytes)
+            || review.sourceFingerprint !== hashText(landingCraftBytes)
             || entry?.id !== review.itemId || !routeFacts.has(review.key)) {
             throw new Error("Stale landing craft review, recheck source facts: " + review.key);
         }
@@ -1535,10 +1953,9 @@ for (const review of reviews.reviews) {
         }
     }
     if (!review.fingerprint) continue;
-    const facts = review.scope === "recipe" ? recipesById.get(review.sourceId)
-        : ["oraxia-blueprint", "nokko-blueprint", "narin-blueprint", "lavos-blueprint", "railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform", "seasonal-syandana", "expanded-syandana-market", "prime-syandana", "seasonal-vendor-cosmetic", "solstice-reward"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
-            .sort((a, b) => a.id.localeCompare(b.id)) : routeFacts.get(review.key);
-    if (!facts || researchFingerprint(facts) !== review.fingerprint) {
+    const recipe = review.scope === "recipe" ? recipesById.get(review.sourceId) : undefined;
+    const fingerprint = review.scope === "recipe" ? recipe && researchFingerprint(recipe) : reviewRouteFingerprint(review.key, review.scope);
+    if (fingerprint !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);
     }
 }
@@ -1629,7 +2046,30 @@ if (candidate) {
     const crosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/bounty-summary-crosswalk.v1.auto.json", "utf8")) as {
         entries: BountySummaryCrosswalk[] };
     const officialSnapshot = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8")) as { sha256: string; rows: Parameters<typeof auditBountySummaryCrosswalk>[1] };
-    auditBountySummaryCrosswalk(routes, officialSnapshot.rows, crosswalk.entries);
+    const normBountyLabel = (name: string) => (parseQuantityLabel(name)?.rewardLabel ?? name).normalize("NFKC").trim().toLowerCase();
+    const officialBountyRows = Map.groupBy(
+        officialSnapshot.rows.filter(row => row.rotation && row.stage),
+        row => JSON.stringify([row.sourceId, row.rotation, row.stage]),
+    );
+    const bountyStageTargetIds = new Set(crosswalk.entries.flatMap(entry => entry.stageRouteIds));
+    auditBountySummaryCrosswalk(routes.map(r => {
+        if (!bountyStageTargetIds.has(r.id) || r.chance.kind !== "known") return r;
+        const key = JSON.stringify([r.sourceId, r.context.rotation, r.context.stageLabel]);
+        const label = normBountyLabel(r.rewardAlias.value);
+        const slots = (officialBountyRows.get(key) ?? []).flatMap((row, index) =>
+            normBountyLabel(row.label) === label && (parseQuantityLabel(row.label)?.quantity ?? r.quantityMin) === r.quantityMin
+                ? [{ row, locator: `${row.section}#${row.sourceId}/Rotation ${row.rotation}/${row.stage}/row[${index}]` }] : []);
+        const chance = r.chance.value;
+        if (slots.some(({ row }) => Math.abs(row.chance - chance) <= 0.00005001)) return r;
+        const combinedChance = slots.reduce((sum, { row }) => sum + row.chance, 0);
+        if (slots.length < 2 || Math.abs(combinedChance - chance) > 0.00005001 * slots.length
+            || slots.some(({ row, locator }) => !r.evidence.some(e => e.source === "official" && e.confidence === "verified"
+                && e.sourceUrl === "https://www.warframe.com/droptables" && e.sourceRevision === `sha256:${officialSnapshot.sha256.slice(0, 12)}`
+                && e.locator === locator && e.field === `${row.label} (${(row.chance * 100).toFixed(2)}%)`)))
+            throw new Error("Unpublished bounty stage target: " + r.id);
+        // Replay the legacy single-slot crosswalk after proving every constituent of the published aggregate.
+        return { ...r, chance: { ...r.chance, value: slots[0]!.row.chance } };
+    }), officialSnapshot.rows, crosswalk.entries);
     const excluded = JSON.parse(await readFile("scripts/data/acquisition-overhaul/unsupported-conclave-resources.v1.auto.json", "utf8")) as {
         schemaVersion: number; sourceSha256: string; entries: UnsupportedConclaveResource[] };
     if (excluded.schemaVersion !== 1 || excluded.entries.length !== 4 || excluded.sourceSha256 !== (officialSnapshot as { sha256?: string }).sha256)
@@ -1664,30 +2104,37 @@ if (candidate) {
         const previous = current ? [...current.filter(r => !ids.has(r.id)), ...entry.priorRoutes]
             .sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0) : [];
         const review = reviews.reviews.find((r: { key: string }) => r.key === entry.key);
+        const expected = followDec18Reconcile(entry.key, entry.to);
         if (!current || !entry.priorRoutes.length || entry.priorReview.key !== entry.key || entry.priorReview.fingerprint !== entry.from
-            || entry.from === entry.to || researchFingerprint(previous) !== entry.from || researchFingerprint(current) !== entry.to
-            || review?.fingerprint !== entry.to || review.scope !== "laboratory-eximus-resource"
+            || entry.from === entry.to || researchFingerprint(previous) !== entry.from || researchFingerprint(current) !== expected
+            || review?.fingerprint !== expected || review.scope !== "laboratory-eximus-resource"
             || JSON.stringify(review.fields) !== JSON.stringify(entry.currentFields)
             || entry.priorRoutes.some(r => r.rewardItemId + "|" + r.sourceId !== entry.key || r.context.stageLabel !== "Regional enemy and container pickups"))
             throw new Error("Stale laboratory resource review migration: " + entry.key);
     }
 }
-const reviewsByKey = new Map<string, { key: string; status: string }>(reviews.reviews.map((review: { key: string; status: string }) => [review.key, review]));
+
+function reviewLineageMatches(key: string, previous: string): boolean {
+    const expected = followDec18Reconcile(key, previous);
+    const review = reviewsByKey.get(key);
+    if (review) return review.fingerprint === expected && reviewRouteFingerprint(key, review.scope) === expected;
+    return !routeFacts.has(key) && dec26ArchivedByKey.get(key)?.fingerprint === expected;
+}
 if (candidate) {
     const migration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-dante-unlock-migration.v1.json", "utf8")) as {
         schemaVersion: number; key: string; from: string; to: string; priorReview: { key: string; fingerprint: string }; reason: string };
     const group = routeFacts.get(migration.key);
-    const previous = group?.map(value => {
-        const route = value as (typeof routes)[number];
+    const preRelease = dec26ReleaseReconcile!.priorResearchDanteUnlockRoutes;
+    const previous = preRelease.map(route => {
         const context = { ...route.context };
         delete context.availabilityWindow;
         return { ...route, context };
     });
-    const review = reviewsByKey.get(migration.key) as { fingerprint?: string } | undefined;
-    if (migration.schemaVersion !== 1 || !migration.reason || !group || !previous
+    if (migration.schemaVersion !== 1 || !migration.reason || !group || !preRelease.length
+        || preRelease.some(r => r.rewardItemId + "|" + r.sourceId !== migration.key)
         || migration.priorReview.key !== migration.key || migration.priorReview.fingerprint !== migration.from
         || migration.from === migration.to || researchFingerprint(previous) !== migration.from
-        || researchFingerprint(group) !== migration.to || review?.fingerprint !== migration.to)
+        || researchFingerprint(preRelease) !== migration.to || !reviewLineageMatches(migration.key, migration.to))
         throw new Error("Stale Research Dante unlock review migration");
 }
 
@@ -1749,7 +2196,55 @@ if (candidate) {
     const currentAllSha = hashText(await readFile("external/warframe-items/raw/All.json"));
     const currentRecipesSha = hashText(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     const byKey = new Map(reviews.reviews.map((review: {key: string; fingerprint?: string}) => [review.key, review.fingerprint]));
-    const hex = (value: string) => /^[a-f0-9]{64}$/.test(value);
+    const hex = validFingerprint;
+    const dec26 = dec26ReleaseReconcile!;
+    const passB = JSON.parse(await readFile("scripts/data/acquisition-reaudit/reaudit-report.v2.json", "utf8")) as {
+        schemaVersion: number; fingerprints: { productionRoutesUncompressedSha256: string };
+    };
+    if (passB.schemaVersion !== 2 || passB.fingerprints.productionRoutesUncompressedSha256 !== routeSnapshotSha256)
+        throw new Error("Candidate routes do not match the published Pass B release snapshot.");
+    if (dec26.schemaVersion !== 1 || !dec26.reason || !dec26.migrations.length
+        || dec26ReconcileByKey.size !== dec26.migrations.length || dec26ArchivedByKey.size !== dec26.archivedReviews.length
+        || !dec26.coverageMigrations.length || dec26CoverageByItem.size !== dec26.coverageMigrations.length
+        || !dec26.certificationMigrations.length || dec26CertificationByItem.size !== dec26.certificationMigrations.length
+        || new Set(dec26.addedReviewKeys).size !== dec26.addedReviewKeys.length)
+        throw new Error("Invalid Dec 26 release reconcile migration.");
+    for (const entry of dec26.migrations) {
+        const review = reviewsByKey.get(entry.key);
+        if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to || byKey.get(entry.key) !== entry.to
+            || (review?.scope ?? "unscoped") !== entry.scope || reviewRouteFingerprint(entry.key, entry.scope) !== entry.to
+            || ((entry.previousStatus !== undefined || entry.currentStatus !== undefined)
+                && (!entry.previousStatus || entry.previousStatus === entry.currentStatus || review?.status !== entry.currentStatus)))
+            throw new Error("Stale Dec 26 release reconcile entry: " + entry.key);
+    }
+    for (const { review, reason } of dec26.archivedReviews) {
+        if (!reason || !review.scope || !hex(review.fingerprint) || review.key !== review.itemId + "|" + review.sourceId
+            || byKey.has(review.key) || dec26ReconcileByKey.has(review.key) || routeFacts.has(review.key))
+            throw new Error("Invalid Dec 26 archived review: " + review.key);
+    }
+    for (const key of dec26.addedReviewKeys) {
+        const review = reviewsByKey.get(key);
+        const group = routeFacts.get(key);
+        if (review?.scope !== releaseReviewScope || review.status !== "verified" || !hex(review.fingerprint) || !group?.length
+            || dec26ReconcileByKey.has(key) || researchFingerprint(group) !== review.fingerprint)
+            throw new Error("Invalid Dec 26 added review: " + key);
+        const matched = new Set<typeof review.evidence[number]>();
+        for (const route of group) {
+            let hasProof = false;
+            for (const proof of route.evidence) {
+                if (proof.confidence !== "verified" || !["official", "warframe-wiki", "public-export"].includes(proof.source)) continue;
+                for (const receipt of review.evidence) {
+                    if (receipt.url === proof.sourceUrl && receipt.version === (proof.sourceRevision ?? proof.recordKey)
+                        && receipt.scope === (proof.locator ?? proof.field)) {
+                        matched.add(receipt);
+                        hasProof = true;
+                    }
+                }
+            }
+            if (!hasProof) throw new Error("Missing Dec 26 review receipt: " + route.id);
+        }
+        if (matched.size !== review.evidence.length) throw new Error("Unmatched Dec 26 review receipt: " + key);
+    }
     if (dec18.schemaVersion !== 1 || !dec18.reason
         || dec18.previousAllSha256 !== migration.currentSourceSha256
         || dec18.currentAllSha256 !== dec19.previousAllSha256
@@ -1764,14 +2259,18 @@ if (candidate) {
     if (dec23.schemaVersion !== 1 || !dec23.reason || !dec23.migrations.length
         || new Set(dec23.migrations.map(m => m.key)).size !== dec23.migrations.length)
         throw new Error("Invalid Dec 23 re-audit v2 reconcile migration.");
+    const releaseInput = (key: string) => dec26ReconcileByKey.get(key)?.from ?? dec26ArchivedByKey.get(key)?.fingerprint ?? byKey.get(key);
     for (const entry of dec23.migrations) {
-        if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to || byKey.get(entry.key) !== entry.to
-            || researchFingerprint(routeFacts.get(entry.key)) !== entry.to)
+        const releaseFp = followDec26Reconcile(entry.key, entry.to);
+        const archived = dec26ArchivedByKey.get(entry.key);
+        const matches = archived ? archived.fingerprint === releaseFp && !routeFacts.has(entry.key)
+            : byKey.get(entry.key) === releaseFp && reviewRouteFingerprint(entry.key, reviewsByKey.get(entry.key)?.scope) === releaseFp;
+        if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to || releaseInput(entry.key) !== entry.to || !matches)
             throw new Error("Stale Dec 23 re-audit v2 reconcile entry: " + entry.key);
     }
     for (const entry of dec22.migrations) {
         if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to
-            || (dec23ReconcileByKey.get(entry.key)?.from ?? dec23ArchivedByKey.get(entry.key) ?? byKey.get(entry.key)) !== entry.to)
+            || (dec23ReconcileByKey.get(entry.key)?.from ?? dec23ArchivedByKey.get(entry.key) ?? releaseInput(entry.key)) !== entry.to)
             throw new Error("Stale Dec 22 three-source reconcile entry: " + entry.key);
     }
     const archivedByKey = new Map([
@@ -1780,7 +2279,7 @@ if (candidate) {
     ]);
     for (const entry of dec18.migrations) {
         if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to
-            || (dec19ReconcileByKey.get(entry.key)?.from ?? dec22ReconcileByKey.get(entry.key)?.from ?? dec23ReconcileByKey.get(entry.key)?.from ?? archivedByKey.get(entry.key) ?? byKey.get(entry.key)) !== entry.to)
+            || (dec19ReconcileByKey.get(entry.key)?.from ?? dec22ReconcileByKey.get(entry.key)?.from ?? dec23ReconcileByKey.get(entry.key)?.from ?? archivedByKey.get(entry.key) ?? releaseInput(entry.key)) !== entry.to)
             throw new Error("Stale Dec 18 reconcile entry: " + entry.key);
     }
     if (dec19.schemaVersion !== 1 || !dec19.reason || dec19.previousAllSha256 !== dec18.currentAllSha256
@@ -1790,7 +2289,7 @@ if (candidate) {
         throw new Error("Invalid Dec 19 reconcile migration.");
     for (const entry of dec19.migrations) {
         if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to
-            || (dec22ReconcileByKey.get(entry.key)?.from ?? dec23ReconcileByKey.get(entry.key)?.from ?? archivedByKey.get(entry.key) ?? byKey.get(entry.key)) !== entry.to)
+            || (dec22ReconcileByKey.get(entry.key)?.from ?? dec23ReconcileByKey.get(entry.key)?.from ?? archivedByKey.get(entry.key) ?? releaseInput(entry.key)) !== entry.to)
             throw new Error("Stale Dec 19 reconcile entry: " + entry.key);
     }
     if (migration.schemaVersion !== 1 || !migration.reason
@@ -1830,28 +2329,57 @@ if (candidate) {
         ...rawHistoricalCoverageRoutes.filter(r => !nodeCrosswalkByItem[r.rewardItemId]),
         ...Object.values(nodeCrosswalkByItem).flatMap(c => c.previousRoutes),
     ];
-    for (const [covItemId, xw] of Object.entries(nodeCrosswalkByItem)) {
-        const rawFacts = rawHistoricalCoverageRoutes.filter(r => r.rewardItemId === covItemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-        const covMig = dec22CoverageByItem.get(covItemId);
-        const expectedNodeCovFp = covMig ? followDec23Coverage(covItemId, covMig.to) : "";
-        const prevIds = new Set(xw.previousRoutes.map(r => r.id));
-        const curIds = new Set(rawFacts.map(r => r.id));
-        if (!covMig || researchFingerprint(rawFacts) !== expectedNodeCovFp
-            || researchFingerprint([...xw.previousRoutes].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)) !== covMig.from
-            || xw.addedRouteIds.some(id => !curIds.has(id) || prevIds.has(id))
-            || xw.removedRouteIds.some(id => !prevIds.has(id) || curIds.has(id))) {
-            throw new Error("Stale WFCD node coverage crosswalk: " + covItemId);
-        }
-    }
     const coverage = JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-source-coverage.v1.json", "utf8")) as {
         schemaVersion: number; items: Array<{ itemId: string; status: string; routeFingerprint: string;
             sources: Array<{ sourceId: string; reviewKey: string }>; findings: Array<{ url: string }>; openQuestions: string[]; nextAction: string }>;
     };
+    const coverageById = new Map(coverage.items.map(item => [item.itemId, item]));
+    const routeIdOrder = (a: AcquisitionRoute, b: AcquisitionRoute) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    const preDec23CoverageByItem = new Map<string, AcquisitionRoute[]>();
+    for (const entry of dec26ReleaseReconcile!.coverageMigrations) {
+        const prior = dec23CoverageByItem.get(entry.itemId);
+        const older = dec22CoverageByItem.get(entry.itemId);
+        const item = coverageById.get(entry.itemId);
+        const live = routes.filter(route => route.rewardItemId === entry.itemId).sort(routeIdOrder);
+        const projection = rawHistoricalCoverageRoutes.filter(route => route.rewardItemId === entry.itemId).sort(routeIdOrder);
+        const { previousRoutes, addedRouteIds } = entry.preDec23Projection;
+        const previousIds = new Set(previousRoutes.map(route => route.id));
+        const added = new Set(addedRouteIds);
+        const preDec23 = [...projection.filter(route => !added.has(route.id) && !previousIds.has(route.id)), ...previousRoutes].sort(routeIdOrder);
+        if (!item || !prior || !older || !validFingerprint(older.from) || !validFingerprint(older.to)
+            || !validFingerprint(prior.from) || !validFingerprint(entry.from) || !validFingerprint(entry.to)
+            || !validFingerprint(entry.previousReviewFingerprint) || older.to !== prior.from || prior.to !== entry.from
+            || older.from === older.to || prior.from === prior.to || entry.from === entry.to
+            || !live.length || item.routeFingerprint !== followDec26Coverage(entry.itemId, prior.to)
+            || researchFingerprint(live) !== entry.to || researchFingerprint(projection) !== releaseCoverageProjection(entry.itemId, prior.to)
+            || previousIds.size !== previousRoutes.length || added.size !== addedRouteIds.length
+            || previousRoutes.some(route => route.rewardItemId !== entry.itemId || added.has(route.id))
+            || addedRouteIds.some(id => !projection.some(route => route.id === id))
+            || researchFingerprint(preDec23) !== prior.from
+            || (entry.historicalProjectionFingerprint !== undefined
+                && (!validFingerprint(entry.historicalProjectionFingerprint) || entry.historicalProjectionFingerprint === entry.to)))
+            throw new Error("Stale Dec 26 source coverage migration: " + entry.itemId);
+        preDec23CoverageByItem.set(entry.itemId, preDec23);
+        const xw = nodeCrosswalkByItem[entry.itemId];
+        if (xw) {
+            const prevIds = new Set(xw.previousRoutes.map(r => r.id));
+            const curIds = new Set(preDec23.map(r => r.id));
+            if (researchFingerprint([...xw.previousRoutes].sort(routeIdOrder)) !== older.from
+                || xw.addedRouteIds.some(id => !curIds.has(id) || prevIds.has(id))
+                || xw.removedRouteIds.some(id => !prevIds.has(id) || curIds.has(id)))
+                throw new Error("Stale WFCD node coverage crosswalk: " + entry.itemId);
+        }
+    }
+    if ([...dec23CoverageByItem.keys(), ...Object.keys(nodeCrosswalkByItem)].some(id => !dec26CoverageByItem.has(id))) {
+        throw new Error("Incomplete Dec 26 source coverage lineage.");
+    }
+    const storedHistoricalCoverageFingerprint = (item: typeof coverage.items[number]) =>
+        dec26CoverageByItem.get(item.itemId)?.previousReviewFingerprint ?? item.routeFingerprint;
     const questRegionalMigration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/quest-regional-coverage-migration.v1.json", "utf8")) as {
         schemaVersion: number; reason: string; migrations: Array<{ itemId: string; from: string; to: string;
             addedSources: string[]; addedRouteIds: string[]; reviewKeys: string[] }> };
     const priorCoverageFingerprint = (item: typeof coverage.items[number]) =>
-        questRegionalMigration.migrations.find(m => m.itemId === item.itemId)?.from ?? item.routeFingerprint;
+        questRegionalMigration.migrations.find(m => m.itemId === item.itemId)?.from ?? storedHistoricalCoverageFingerprint(item);
     if (questRegionalMigration.schemaVersion !== 1 || !questRegionalMigration.reason || questRegionalMigration.migrations.length !== 3)
         throw new Error("Invalid quest regional coverage migration.");
     for (const migration of questRegionalMigration.migrations) {
@@ -1859,7 +2387,7 @@ if (candidate) {
         const facts = historicalCoverageRoutes.filter(r => r.rewardItemId === migration.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
         const added = new Set(migration.addedRouteIds);
         const sources = [...new Set(facts.filter(r => added.has(r.id)).map(r => r.sourceId))].sort();
-        if (!item || item.routeFingerprint !== migration.to || researchFingerprint(facts) !== migration.to
+        if (!item || storedHistoricalCoverageFingerprint(item) !== migration.to || researchFingerprint(facts) !== migration.to
             || researchFingerprint(facts.filter(r => !added.has(r.id))) !== migration.from || added.size !== migration.addedRouteIds.length
             || added.size !== facts.filter(r => added.has(r.id) && (r.id.startsWith("route:ambulas-regional-resource/")
                 || r.id.startsWith("route:quest-boss-regional-resource/"))).length
@@ -1881,9 +2409,10 @@ if (candidate) {
             containerRouteIds: string[]; locationGuidance: Array<{sourceId: string}>; reason: string };
     const currentSalvage = historicalCoverageRoutes.filter(r => r.rewardItemId === salvageCoverage.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     const containerIds = new Set(containerCrosswalk.containerRouteIds);
+    const historicalSalvage = preDec23CoverageByItem.get(salvageCoverage.itemId);
     const salvageMig = dec22CoverageByItem.get(salvageCoverage.itemId);
     const expectedSalvageDec22Fp = salvageMig?.from === containerCrosswalk.currentFingerprint ? salvageMig.to : containerCrosswalk.currentFingerprint;
-    const expectedSalvageFp = followDec23Coverage(salvageCoverage.itemId, expectedSalvageDec22Fp);
+    const expectedSalvageFp = releaseCoverageProjection(salvageCoverage.itemId, followDec23Coverage(salvageCoverage.itemId, expectedSalvageDec22Fp));
     if (containerCrosswalk.schemaVersion !== 1 || containerCrosswalk.itemId !== salvageCoverage.itemId
         || !containerCrosswalk.reason || containerCrosswalk.previousFingerprint !== salvageCoverage.currentFingerprint
         || researchFingerprint(containerCrosswalk.previousRoutes) !== containerCrosswalk.previousFingerprint
@@ -1891,8 +2420,12 @@ if (candidate) {
         || containerCrosswalk.projections.length !== 47 || containerCrosswalk.previousReviews.length !== 47
         || containerCrosswalk.locationGuidance.length !== 47 || containerIds.size !== 8
         || JSON.stringify(salvageRegionalLocations) !== JSON.stringify(containerCrosswalk.locationGuidance)
-        || currentSalvage.filter(r => containerIds.has(r.id) && r.evidence.some(e => e.field === "Container Region Resource trigger and table selection")).length !== 8
-        || currentSalvage.some(r => r.context.stageLabel === "Regional enemy and container pickups")
+        || !historicalSalvage || historicalSalvage.filter(r => containerIds.has(r.id)
+            && r.evidence.some(e => e.field === "Container Region Resource trigger and table selection")).length !== 8
+        || historicalSalvage.some(r => r.context.stageLabel === "Regional enemy and container pickups")
+        || currentSalvage.some(r => r.context.stageLabel === "Regional enemy and container pickups"
+            && (r.chance.kind !== "conditional" || r.chance.trigger.kind !== "unknown"
+                || !r.evidence.some(e => e.locator === "Region Resource#Calculated_Drop_Chances" && verifyPinnedWikiReceipt(e))))
         || containerCrosswalk.previousReviews.some(r => researchFingerprint(containerCrosswalk.previousRoutes.filter(
             route => route.rewardItemId + "|" + route.sourceId === r.key)) !== r.fingerprint))
         throw new Error("Stale Salvage container crosswalk.");
@@ -1901,27 +2434,30 @@ if (candidate) {
     if (salvageCoverage.schemaVersion !== 1 || !salvageItem || !salvageCoverage.reason
         || researchFingerprint(salvageCoverage.previousRoutes) !== salvageCoverage.previousCoverage.routeFingerprint
         || researchFingerprint(salvageRoutes) !== expectedSalvageFp
-        || JSON.stringify(salvageItem) !== JSON.stringify(salvageCoverage.previousCoverage))
+        || JSON.stringify({ ...salvageItem, routeFingerprint: storedHistoricalCoverageFingerprint(salvageItem) })
+            !== JSON.stringify(salvageCoverage.previousCoverage))
         throw new Error("Stale Salvage coverage migration.");
     for (const item of coverage.items) {
         const facts = historicalCoverageRoutes.filter(route => route.rewardItemId === item.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
         const sourceIds = [...new Set((item.itemId === salvageCoverage.itemId ? containerCrosswalk.previousRoutes : facts).map(route => route.sourceId))].sort();
         const reviewedSources = item.sources.map(source => source.sourceId).sort();
-        const baseCovFp = item.itemId === salvageCoverage.itemId ? containerCrosswalk.currentFingerprint : item.routeFingerprint;
+        const baseCovFp = item.itemId === salvageCoverage.itemId ? containerCrosswalk.currentFingerprint : storedHistoricalCoverageFingerprint(item);
         const covMig = dec22CoverageByItem.get(item.itemId);
         const expectedCovDec22Fp = nodeCrosswalkByItem[item.itemId]
             ? baseCovFp
             : covMig?.from === baseCovFp ? covMig.to : baseCovFp;
         const expectedCovFp = nodeCrosswalkByItem[item.itemId]
             ? expectedCovDec22Fp
-            : followDec23Coverage(item.itemId, expectedCovDec22Fp);
+            : releaseCoverageProjection(item.itemId, followDec23Coverage(item.itemId, expectedCovDec22Fp));
         if (item.status !== "in progress" || !facts.length || researchFingerprint(facts) !== expectedCovFp
             || JSON.stringify(sourceIds) !== JSON.stringify(reviewedSources) || !item.findings.length || !item.openQuestions.length || !item.nextAction
             || item.sources.some(source => !reviews.reviews.some((review: { key: string; itemId: string; sourceId: string; fingerprint?: string }) =>
                 review.key === source.reviewKey && review.itemId === item.itemId && review.sourceId === source.sourceId && review.fingerprint)
                 && !(item.itemId === salvageCoverage.itemId && containerCrosswalk.previousReviews.some(review => review.key === source.reviewKey))
                 && !dec22ThreeSourceReconcile?.archivedReviews.some(a => a.review.key === source.reviewKey && a.review.fingerprint)
-                && !dec23ReauditV2Reconcile?.archivedReviews.some(a => a.review.key === source.reviewKey && a.review.fingerprint)))
+                && !dec23ReauditV2Reconcile?.archivedReviews.some(a => a.review.key === source.reviewKey && a.review.fingerprint)
+                && !(dec26ArchivedByKey.get(source.reviewKey)?.itemId === item.itemId
+                    && dec26ArchivedByKey.get(source.reviewKey)?.sourceId === source.sourceId)))
             throw new Error("Stale item source coverage: " + item.itemId);
     }
     const hallowedCoverage = JSON.parse(gunzipSync(await readFile(
@@ -2020,7 +2556,7 @@ if (candidate) {
         || contexts.addedRouteIds.some(id => !routeIds.has(id)) || contexts.changed.length !== 8 || contexts.created.length !== 32
         || new Set([...contexts.changed.map(m => m.key), ...contexts.created]).size !== 40 || !contexts.reason
         || contexts.changed.some(m => !validHash(m.from) || !validHash(m.to) || m.from === m.to
-            || m.priorReview.key !== m.key || m.priorReview.fingerprint !== m.from || currentReviewFingerprints.get(m.key) !== m.to)
+            || m.priorReview.key !== m.key || m.priorReview.fingerprint !== m.from || !reviewLineageMatches(m.key, m.to))
         || contexts.created.some(key => !currentReviewFingerprints.has(key) || reviewScopes.get(key) !== "regional-enemy-resource"))
         throw new Error("Stale regional context review migration");
     const salvageHistoricalReviews = (JSON.parse(gunzipSync(await readFile(
@@ -2097,10 +2633,8 @@ if (candidate) {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (dagath.schemaVersion !== 1 || dagath.migrations.length !== 8) throw new Error("Invalid Dagath migrations.");
     for (const migration of dagath.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c => {
-            const expected = followDec18Reconcile(c.key, c.fingerprint);
-            return researchFingerprint(routeFacts.get(c.key)) !== expected || reviewsByKey.get(c.key)?.fingerprint !== expected;
-        }))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from
+            || migration.current.some(c => !reviewLineageMatches(c.key, c.fingerprint)))
             throw new Error("Stale Dagath migration: " + migration.itemId);
     }
     const oraxia = JSON.parse(await readFile("scripts/data/acquisition-overhaul/oraxia-review-migrations.v1.json", "utf8")) as {
@@ -2127,11 +2661,9 @@ if (candidate) {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (narin.schemaVersion !== 1 || narin.migrations.length !== 4) throw new Error("Invalid Narin migrations.");
     for (const migration of narin.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c => {
-            const expected = followDec18Reconcile(c.key, c.fingerprint);
-            return researchFingerprint([...(routeFacts.get(c.key) ?? [])].sort((a, b) => a.id.localeCompare(b.id))) !== expected
-                || reviewsByKey.get(c.key)?.fingerprint !== expected;
-        })) throw new Error("Stale Narin migration: " + migration.itemId);
+        if (researchFingerprint(migration.previousRoutes) !== migration.from
+            || migration.current.some(c => !reviewLineageMatches(c.key, c.fingerprint)))
+            throw new Error("Stale Narin migration: " + migration.itemId);
     }
     const lavos = JSON.parse(await readFile("scripts/data/acquisition-overhaul/lavos-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
@@ -2149,32 +2681,32 @@ if (candidate) {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (kullervo.schemaVersion !== 1 || kullervo.migrations.length !== 4) throw new Error("Invalid Kullervo migrations.");
     for (const migration of kullervo.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from
+            || migration.current.some(c => !reviewLineageMatches(c.key, c.fingerprint)))
             throw new Error("Stale Kullervo migration: " + migration.itemId);
     }
     const gyre = JSON.parse(await readFile("scripts/data/acquisition-overhaul/gyre-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (gyre.schemaVersion !== 1 || gyre.migrations.length !== 4) throw new Error("Invalid Gyre migrations.");
     for (const migration of gyre.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from
+            || migration.current.some(c => !reviewLineageMatches(c.key, c.fingerprint)))
             throw new Error("Stale Gyre migration: " + migration.itemId);
     }
     const follie = JSON.parse(await readFile("scripts/data/acquisition-overhaul/follie-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (follie.schemaVersion !== 1 || follie.migrations.length !== 4) throw new Error("Invalid Follie migrations.");
     for (const migration of follie.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from
+            || migration.current.some(c => !reviewLineageMatches(c.key, c.fingerprint)))
             throw new Error("Stale Follie migration: " + migration.itemId);
     }
     const cyte = JSON.parse(await readFile("scripts/data/acquisition-overhaul/cyte-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (cyte.schemaVersion !== 1 || cyte.migrations.length !== 4) throw new Error("Invalid Cyte-09 migrations.");
     for (const migration of cyte.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from
+            || migration.current.some(c => !reviewLineageMatches(c.key, c.fingerprint)))
             throw new Error("Stale Cyte-09 migration: " + migration.itemId);
     }
     const dante = JSON.parse(await readFile("scripts/data/acquisition-overhaul/dante-review-migrations.v1.json", "utf8")) as {
@@ -2190,8 +2722,8 @@ if (candidate) {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (wisp.schemaVersion !== 1 || wisp.migrations.length !== 4) throw new Error("Invalid Wisp migrations.");
     for (const migration of wisp.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from
+            || migration.current.some(c => !reviewLineageMatches(c.key, c.fingerprint)))
             throw new Error("Stale Wisp migration: " + migration.itemId);
     }
     const voruna = JSON.parse(await readFile("scripts/data/acquisition-overhaul/voruna-review-migrations.v1.json", "utf8")) as {
@@ -2248,14 +2780,14 @@ if (candidate) {
         schemaVersion: number; corrections: Array<{key: string; from: string; to: string; previousRoutes: typeof routes}> };
     if (unlocks.schemaVersion !== 1 || unlocks.corrections.length !== 14) throw new Error("Invalid quest unlock corrections.");
     for (const c of unlocks.corrections) if (researchFingerprint(c.previousRoutes) !== c.from
-        || researchFingerprint(routeFacts.get(c.key)) !== c.to || reviewsByKey.get(c.key)?.fingerprint !== c.to)
+        || !reviewLineageMatches(c.key, c.to))
         throw new Error("Stale quest unlock correction: " + c.key);
     const questFrames = JSON.parse(await readFile("scripts/data/acquisition-overhaul/quest-warframe-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (questFrames.schemaVersion !== 1 || questFrames.migrations.length !== 14) throw new Error("Invalid quest Warframe migrations.");
     for (const migration of questFrames.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from
+            || migration.current.some(c => !reviewLineageMatches(c.key, c.fingerprint)))
             throw new Error("Stale quest Warframe migration: " + migration.itemId);
     }
     const tennoLabMigration = JSON.parse(await readFile("scripts/data/acquisition-overhaul/tenno-lab-review-migrations.v1.json", "utf8")) as {
@@ -2281,6 +2813,75 @@ if (candidate) {
             || reviewsByKey.get(m.key)?.fingerprint !== expected) throw new Error("Stale Machete review migration: " + m.key);
     }
 }
+if (candidate) {
+    const current = new Map<string, { fingerprint: string; reviewKeys: string[] }>(
+        certifications.items.map((c: { itemId: string }) => [c.itemId, c]));
+    const archived = new Map(dec26ReleaseReconcile!.archivedCertifications.map(a => [a.certification.itemId, a.certification.fingerprint]));
+    if (current.size !== certifications.items.length || archived.size !== dec26ReleaseReconcile!.archivedCertifications.length)
+        throw new Error("Duplicate item certification.");
+    for (const { certification, reason } of dec26ReleaseReconcile!.archivedCertifications) {
+        if (!reason || !validFingerprint(certification.fingerprint) || current.has(certification.itemId)
+            || dec26CertificationByItem.has(certification.itemId) || routesByItem.has(certification.itemId)
+            || recipesByOutput.has(certification.itemId) || !certification.reviewKeys.length
+            || certification.reviewKeys.some(key => !dec26ArchivedByKey.has(key)))
+            throw new Error("Invalid Dec 26 archived certification: " + certification.itemId);
+    }
+    for (const entry of dec26ReleaseReconcile!.certificationMigrations) {
+        const certificate = current.get(entry.itemId);
+        const { previousReviewKeys: previousKeys, currentReviewKeys: currentKeys } = entry;
+        if (!validFingerprint(entry.from) || !validFingerprint(entry.to) || entry.from === entry.to || certificate?.fingerprint !== entry.to
+            || ((previousKeys || currentKeys) && (!previousKeys || !currentKeys
+                || new Set(previousKeys).size !== previousKeys.length || new Set(currentKeys).size !== currentKeys.length
+                || JSON.stringify(certificate.reviewKeys) !== JSON.stringify(currentKeys)
+                || JSON.stringify([...previousKeys].sort()) === JSON.stringify(currentKeys)
+                || previousKeys.some(key => !key.startsWith(entry.itemId + "|")
+                    || (!currentKeys.includes(key) && !dec26ArchivedByKey.has(key)))
+                || currentKeys.some(key => !previousKeys.includes(key) && !dec26ReleaseReconcile!.addedReviewKeys.includes(key)))))
+            throw new Error("Stale Dec 26 certification migration: " + entry.itemId);
+    }
+    const previous = dec23ReauditV2Reconcile!.certificationMigrations;
+    const dec23CertificationByItem = new Map(previous.map(m => [m.itemId, m]));
+    if (!previous.length || dec23CertificationByItem.size !== previous.length)
+        throw new Error("Invalid Dec 23 certification migration.");
+    for (const entry of previous) {
+        const next = dec26CertificationByItem.get(entry.itemId);
+        const active = current.get(entry.itemId)?.fingerprint;
+        if (!validFingerprint(entry.from) || !validFingerprint(entry.to) || entry.from === entry.to
+            || (next?.from ?? archived.get(entry.itemId) ?? active) !== entry.to
+            || (active !== undefined && active !== followDec26Certification(entry.itemId, entry.to)))
+            throw new Error("Stale Dec 23 certification migration: " + entry.itemId);
+    }
+    // Dec 22 refreshed the certification ledger without recording per-item edges.
+    // The bridge records those fingerprints from the published commits, not from the new routes.
+    const dec18Certifications = dec18MainReconcile!.certificationMigrations;
+    const dec19Certifications = dec19MainReconcile!.certificationMigrations;
+    const bridge = dec26ReleaseReconcile!.dec22CertificationBridge;
+    const dec18ByItem = new Map(dec18Certifications.map(m => [m.itemId, m]));
+    const dec19ByItem = new Map(dec19Certifications.map(m => [m.itemId, m]));
+    const bridgeByItem = new Map(bridge.migrations.map(m => [m.itemId, m]));
+    if (dec18ByItem.size !== dec18Certifications.length || dec19ByItem.size !== dec19Certifications.length
+        || !/^[a-f0-9]{40}$/.test(bridge.previousCommit) || !/^[a-f0-9]{40}$/.test(bridge.currentCommit)
+        || bridge.previousCommit === bridge.currentCommit || bridgeByItem.size !== bridge.migrations.length)
+        throw new Error("Invalid historical certification lineage.");
+    const laterInput = (itemId: string) => dec23CertificationByItem.get(itemId)?.from
+        ?? dec26CertificationByItem.get(itemId)?.from ?? archived.get(itemId) ?? current.get(itemId)?.fingerprint;
+    for (const entry of bridge.migrations) {
+        const origin = dec19ByItem.get(entry.itemId) ?? dec18ByItem.get(entry.itemId);
+        if (!validFingerprint(entry.from) || !validFingerprint(entry.to) || entry.from === entry.to
+            || origin?.to !== entry.from || laterInput(entry.itemId) !== entry.to)
+            throw new Error("Stale Dec 22 certification bridge: " + entry.itemId);
+    }
+    for (const entry of dec18Certifications) {
+        if (!validFingerprint(entry.from) || !validFingerprint(entry.to) || entry.from === entry.to
+            || (dec19ByItem.get(entry.itemId)?.from ?? bridgeByItem.get(entry.itemId)?.from ?? laterInput(entry.itemId)) !== entry.to)
+            throw new Error("Stale Dec 18 certification migration: " + entry.itemId);
+    }
+    for (const entry of dec19Certifications) {
+        if (!validFingerprint(entry.from) || !validFingerprint(entry.to) || entry.from === entry.to
+            || (bridgeByItem.get(entry.itemId)?.from ?? laterInput(entry.itemId)) !== entry.to)
+            throw new Error("Stale Dec 19 certification migration: " + entry.itemId);
+    }
+}
 for (const certificate of certifications.items) {
     const itemRoutes = [...(routesByItem.get(certificate.itemId) ?? [])].sort((a, b) => a.id.localeCompare(b.id));
     const itemRecipes = [...(recipesByOutput.get(certificate.itemId) ?? [])].sort((a, b) => a.id.localeCompare(b.id));
@@ -2296,10 +2897,14 @@ for (const certificate of certifications.items) {
         continue;
     }
     const keys = [...new Set(itemRoutes.map(route => route.rewardItemId + "|" + route.sourceId))].sort();
+    // This independently audited source publishes a weekly cap, not a per-challenge quantity.
+    const weeklyStock = (route: AcquisitionRoute) => route.rewardItemId === KAHL_STOCK_ID
+        && route.sourceId === BREAK_NARMER_SOURCE_ID && route.repeatability === "weekly"
+        && classifyRouteAvailability(route) === "rotational" && route.quantityMin === null && route.quantityMax === null;
     if (certifiedItems.has(certificate.itemId) || !itemRoutes.length || itemRecipes.length || !certificate.evidence?.length
         || JSON.stringify(keys) !== JSON.stringify([...certificate.reviewKeys].sort())
         || keys.some(key => reviewsByKey.get(key)?.status !== "verified")
-        || itemRoutes.some(route => !(classifyRouteAvailability(route) === "permanent"
+        || itemRoutes.some(route => !(classifyRouteAvailability(route) === "permanent" || weeklyStock(route)
             || (route.rewardItemId.startsWith("items:/Lotus/Types/Recipes/WarframeRecipes/Lavos") && route.availability === "retired"
                 && route.sourceId === "data:key/operation-orphix-venom" && route.evidence.some(e => e.source === "official"
                     && e.dataset === "Digital Extremes published drop tables"))
@@ -2314,8 +2919,21 @@ for (const certificate of certifications.items) {
             || (route.id.startsWith("route:dagath-alert-2026/") && route.availability === "retired"
                 && route.sourceId === "data:transient/dagath-alerts-2026"
                 && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Dagath Alerts 2026"))
+            // auditNokkoBlueprints independently checks each official rarity slot, amount, and unlock.
+            || (route.sourceKind === "mission" && route.availability === "available" && route.context.difficulty === "Steel Path"
+                && /^items:\/Lotus\/Types\/Recipes\/WarframeRecipes\/Nokko(?:Chassis|Helmet|Systems)?Blueprint$/.test(route.rewardItemId)
+                && /^data:transient\/nokko-(?:(?:critter-liberation|weed-the-gardens)-rewards|corporate-restructuring)-steel-path$/.test(route.sourceId)
+                && route.context.availabilityWindow === "Steel Path bounty types rotate every 2.5 hours after all three bounties are completed."
+                && /^(?:Uncommon|Rare) completion reward$/.test(route.context.stageLabel ?? "")
+                && route.prerequisites.length === 2 && route.prerequisites.some(p => p.kind === "quest" && p.id === PR.NEW_WAR)
+                && route.prerequisites.some(p => p.kind === "steel-path" && p.id === PR.ACTIVITY_STEEL_PATH)
+                && classifyRouteAvailability(route) === "rotational")
             || (route.id === "route:nezha-legacy-market-blueprint" && route.availability === "retired"
-                && route.evidence.some(e => e.dataset === "Warframe Wiki: Nezha historical Market"))
+                && route.sourceId === "data:market/credits" && route.context.availabilityWindow === "Before Update 19.0"
+                && route.costs.length === 1 && route.costs[0]?.currencyId === "currency:credits" && route.costs[0]?.amount === 100000
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
+                    && e.locator === "Nezha/Main#Acquisition" && e.sourceRevision === "revid:2827549"
+                    && e.field?.includes("100,000")))
             || (route.rewardItemId === macheteBlueprintId && route.availability === "retired" && route.sourceId === "data:market/credits"
                 && route.evidence.some(e => e.dataset === "Warframe Wiki: Machete blueprint acquisition"))
             || (route.id.startsWith("route:normal-circuit-augment/") && classifyRouteAvailability(route) === "rotational")
@@ -2332,8 +2950,13 @@ for (const certificate of certifications.items) {
                     && route.evidence.some(e => e.dataset === "Warframe Wiki: Daily Tribute Warframe blueprints"))
                 && !(route.rewardItemId === macheteBlueprintId && route.sourceId === "data:system/daily-tribute"
                     && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
-                    && route.evidence.some(e => e.dataset === "Warframe Wiki: Machete blueprint acquisition")))
-            || route.quantityMin === null || route.quantityMax === null
+                    && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
+                        && e.locator === "Machete#Acquisition" && e.sourceRevision === "revid:2826172"))
+                && !(route.rewardItemId === VESSEL_CAPILLARIES && route.id.startsWith("route:research-dante/capillaries/")
+                    && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
+                    && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
+                        && e.locator === "Vessel Capillaries#Acquisition" && e.sourceRevision === "revid:2817242")))
+            || ((route.quantityMin === null || route.quantityMax === null) && !weeklyStock(route))
             || !["none", "known"].includes(route.inputDisposition) || !["none", "known"].includes(route.costsDisposition)
             || !["none", "known"].includes(route.prerequisitesDisposition))
         || researchFingerprint({ routes: itemRoutes, recipes: itemRecipes }) !== certificate.fingerprint) {
@@ -2422,12 +3045,12 @@ if (candidate) {
     await writeFile(dir + "/candidate-region-resource-research.v1.jsonl.gz", gzipSync(jsonl(regionResearch), { level: 9 }));
     await writeFile(dir + "/candidate-regional-enemy-source-coverage.v1.jsonl.gz", gzipSync(jsonl(regionalEnemyCoverage), { level: 9 }));
     await writeFile(dir + "/candidate-region-resource-research.v1.meta.json", JSON.stringify({ schemaVersion: 1,
-        catalogSha256: hash(nonItemSourceBytes!), officialSnapshotSha256: hash(regionOfficialBytes!),
-        regionalPoolSha256: hash(regionPoolBytes!), sourceCount: regionResearch.length,
+        catalogSha256: hashText(nonItemSourceBytes!), officialSnapshotSha256: hashText(regionOfficialBytes!),
+        regionalPoolSha256: hashText(regionPoolBytes!), sourceCount: regionResearch.length,
         candidateSourceCount: regionResearch.filter(row => row.status === "in progress").length,
         scope: "Provisional name and region-bit research leads. No mission spawn or acquisition is certified." }, null, 2) + "\n");
     await writeFile(dir + "/candidate-non-item-dispositions.v1.meta.json", JSON.stringify({ schemaVersion: 1,
-        sourcePath: "external/warframe-items/raw/All.json", sourceSha256: hash(nonItemSourceBytes!),
+        sourcePath: "external/warframe-items/raw/All.json", sourceSha256: hashText(nonItemSourceBytes!),
         count: nonItemDispositions.length, scope: "Exact non-inventory catalog-only Enemy, Node and legacy Silver Grove quest records" }, null, 2) + "\n");
 }
 await writeFile(dir + "/" + prefix + "-summary.v1.json", JSON.stringify(summary, null, 2) + "\n");

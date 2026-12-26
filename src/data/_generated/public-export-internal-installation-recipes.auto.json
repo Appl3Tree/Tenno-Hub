@@ -1,0 +1,182 @@
+{
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/AckAndBruntIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/AckAndBruntIncarnonUnlocker",
+    "resultName": "Ack & Brunt Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/AngstrumIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/AngstrumIncarnonUnlocker",
+    "resultName": "Angstrum Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/AnkuIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/AnkuIncarnonUnlocker",
+    "resultName": "Anku Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/AtomosIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/AtomosIncarnonUnlocker",
+    "resultName": "Atomos Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BallisticaIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/BallisticaIncarnonUnlocker",
+    "resultName": "Ballistica Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BoarIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/BoarIncarnonUnlocker",
+    "resultName": "Boar Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BoIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/BoIncarnonUnlocker",
+    "resultName": "Bo Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BoltorIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/BoltorIncarnonUnlocker",
+    "resultName": "Boltor Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BratonIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/BratonIncarnonUnlocker",
+    "resultName": "Braton Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BroncoIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/BroncoIncarnonUnlocker",
+    "resultName": "Bronco Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/BurstonIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/BurstonIncarnonUnlocker",
+    "resultName": "Burston Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/CeramicDaggerIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/CeramicDaggerIncarnonUnlocker",
+    "resultName": "Ceramic Dagger Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/CestraIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/CestraIncarnonUnlocker",
+    "resultName": "Cestra Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DeraIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/DeraIncarnonUnlocker",
+    "resultName": "Dera Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DespairIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/DespairIncarnonUnlocker",
+    "resultName": "Despair Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DestrezaIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/DestrezaIncarnonUnlocker",
+    "resultName": "Destreza Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DreadIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/DreadIncarnonUnlocker",
+    "resultName": "Dread Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DualIchorIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/DualIchorIncarnonUnlocker",
+    "resultName": "Dual Ichor Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/DualToxocystIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/DualToxocystIncarnonUnlocker",
+    "resultName": "Dual Toxocyst Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/FuraxIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/FuraxIncarnonUnlocker",
+    "resultName": "Furax Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/FurisIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/FurisIncarnonUnlocker",
+    "resultName": "Furis Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/GammacorIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/GammacorIncarnonUnlocker",
+    "resultName": "Gammacor Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/GorgonIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/GorgonIncarnonUnlocker",
+    "resultName": "Gorgon Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/HateIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/HateIncarnonUnlocker",
+    "resultName": "Hate Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/KunaiIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/KunaiIncarnonUnlocker",
+    "resultName": "Kunai Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/LatoIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/LatoIncarnonUnlocker",
+    "resultName": "Lato Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/LatronIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/LatronIncarnonUnlocker",
+    "resultName": "Latron Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/LexIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/LexIncarnonUnlocker",
+    "resultName": "Lex Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/MagistarIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/MagistarIncarnonUnlocker",
+    "resultName": "Magistar Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/MiterIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/MiterIncarnonUnlocker",
+    "resultName": "Miter Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/NamiSoloIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/NamiSoloIncarnonUnlocker",
+    "resultName": "Nami Solo Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/ObexIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/ObexIncarnonUnlocker",
+    "resultName": "Obex Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/OkinaIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/OkinaIncarnonUnlocker",
+    "resultName": "Okina Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/ParisIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/ParisIncarnonUnlocker",
+    "resultName": "Paris Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SibearIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/SibearIncarnonUnlocker",
+    "resultName": "Sibear Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SicarusIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/SicarusIncarnonUnlocker",
+    "resultName": "Sicarus Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SkanaIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Melee/SkanaIncarnonUnlocker",
+    "resultName": "Skana Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SomaIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/SomaIncarnonUnlocker",
+    "resultName": "Soma Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/StrunIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/StrunIncarnonUnlocker",
+    "resultName": "Strun Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/StugIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/StugIncarnonUnlocker",
+    "resultName": "Stug Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/SybarisIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/SybarisIncarnonUnlocker",
+    "resultName": "Sybaris Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/ToridIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/ToridIncarnonUnlocker",
+    "resultName": "Torid Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/VastoIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/VastoIncarnonUnlocker",
+    "resultName": "Vasto Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/VectisIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Primary/VectisIncarnonUnlocker",
+    "resultName": "Vectis Incarnon Genesis"
+  },
+  "/Lotus/Types/Items/MiscItems/IncarnonAdapters/UnlockerBlueprints/ZylokIncarnonBlueprint": {
+    "resultType": "/Lotus/Types/Items/MiscItems/IncarnonAdapters/Secondary/ZylokIncarnonUnlocker",
+    "resultName": "Zylok Incarnon Genesis"
+  }
+}

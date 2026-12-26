@@ -92,17 +92,16 @@ async function openCraft(s, c) {
 }
 
 async function openAcquisition(s, dialog) {
-    const { panel, elapsedMs } = await openTab(s, dialog, "How to Get", "Acquisition & Farming Routes");
-    // Loading is rendered by ItemAcquisitionMethods from mount through its final
-    // bucket response. A terminal summary/disposition or a visible failure must
-    // be present before checking absence; a missing panel is never a negative pass.
-    const region = panel.getByRole("region", { name: "Acquisition & Farming Routes" });
+    const target = dialog.getByRole("tab", { name: /^How to Get(?:\s+[\d,]+)?$/ });
+    const started = performance.now();
+    if ((await target.getAttribute("aria-selected")) !== "true") await act(s, target);
+    await visible(target.and(dialog.getByRole("tab", { selected: true })));
+    const region = dialog.getByRole("tabpanel").getByRole("region", { name: "Acquisition methods", exact: true });
     s.anchor = region;
-    await hidden(region.getByText(/^Loading acquisition methods/));
+    await visible(region.and(s.page.locator('[aria-busy="false"]')));
     const errors = await region.getByRole("alert").allInnerTexts();
     assert.deepEqual(errors, [], "Acquisition route load failed");
-    await visible(region.locator(":scope > div:nth-child(2)")); // WorkspaceSection's rendered body, not its heading.
-    return { region, elapsedMs };
+    return { region, elapsedMs: Math.round(performance.now() - started) };
 }
 
 function batchButtons(panel) {
@@ -120,7 +119,7 @@ async function recipeSelector(s, c) {
 
 function requirementOwnedText(section, entry, count) {
     const group = button(section, `Increase owned ${entry.name}`).locator("xpath=../..");
-    return group.getByText(new RegExp(`^[\\d,]+ / ${escapeRegex(fmt(count))} owned$`)).first();
+    return group.getByText(new RegExp(`^(?:[\\d,]+ / ${escapeRegex(fmt(count))} owned|Stock unrecorded · Requires ${escapeRegex(fmt(count))})$`)).first();
 }
 
 async function verifyTreeRecipe(s, c, r) {
@@ -335,8 +334,9 @@ async function verifySellSafety(s, edge) {
 
 async function pinGoal(s, c) {
     const dialog = await openDossier(s, c.output);
-    await act(s, button(dialog, "+ Pin Goal"));
-    await visible(button(dialog, "✓ Goal Pinned").and(dialog.locator('[aria-pressed="true"]')));
+    await act(s, dialog.locator("summary").filter({ hasText: /^Item actions$/ }));
+    await act(s, button(dialog, "Pin goal"));
+    await visible(button(dialog, "Remove pinned goal").and(dialog.locator('[aria-pressed="true"]')));
 }
 
 async function closeGoalTree(s) {

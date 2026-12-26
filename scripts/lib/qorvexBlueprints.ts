@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { auditBlueprintRoutes, publishedBlueprintOffer, publishedQuestBlueprint } from "./auditWarframeBlueprintRoutes";
 
 const base = "items:/Lotus/Types/Recipes/WarframeRecipes/";
 export const qorvexBlueprints = [
@@ -69,9 +70,11 @@ export function reconcileQorvexBlueprints(routes: readonly AcquisitionRoute[], r
 
 export function auditQorvexBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer,
     rows: Parameters<typeof reconcileQorvexBlueprints>[2], officialHash: string) {
-    const actual = new Map(routes.map(r => [r.id, r]));
-    for (const route of reconcileQorvexBlueprints(routes, recipes, rows, officialHash))
-        if (JSON.stringify(route) !== JSON.stringify(actual.get(route.id))) throw new Error("Qorvex acquisition changed: " + route.rewardItemId);
-    for (const entry of qorvexBlueprints) if (routes.filter(r => r.rewardItemId === base + entry.stem + "Blueprint").length !== 2)
-        throw new Error("Duplicate Qorvex acquisition: " + entry.stem);
+    auditBlueprintRoutes("Qorvex", routes, qorvexBlueprints.map(({ stem }) => `${base}${stem}Blueprint`),
+        scoped => reconcileQorvexBlueprints(scoped, recipes, rows, officialHash), (expected, shipped) => {
+            if (expected.sourceKind === "quest") return publishedQuestBlueprint(expected, "Whispers in the Walls", 2824289);
+            return expected.sourceKind === "vendor" ? publishedBlueprintOffer(expected, shipped, "Bird 3", {
+                Standing: "currency:standing/cavia",
+            }) : expected;
+        });
 }

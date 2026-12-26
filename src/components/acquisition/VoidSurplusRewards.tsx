@@ -1,5 +1,5 @@
 import { VOID_SURPLUS_REWARDS } from "../../domain/items/voidSurplus";
-import { CatalogThumb } from "../media/CatalogThumb";
+import { DossierDeferredThumb } from "../dossier/DossierDeferredThumb";
 
 const VOID_SURPLUS_MEDIA_HINTS: Readonly<Record<string, { catalogId?: string; name: string }>> = {
     "2X Forma": { name: "Forma" },
@@ -32,7 +32,7 @@ export function VoidSurplusRewards() {
                 const hint = VOID_SURPLUS_MEDIA_HINTS[key];
                 return (
                     <li key={key} className="flex items-center gap-2">
-                        <CatalogThumb
+                        <DossierDeferredThumb
                             catalogId={hint?.catalogId}
                             name={hint?.name ?? label}
                             size="xs"

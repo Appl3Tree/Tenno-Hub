@@ -5,6 +5,7 @@ interface Props {
     children: ReactNode;
     /** Page name shown in the error UI. */
     page?: string;
+    fallback?: ReactNode;
 }
 
 interface State {
@@ -27,6 +28,7 @@ export default class ErrorBoundary extends Component<Props, State> {
     override render() {
         const { error } = this.state;
         if (!error) return this.props.children;
+        if (this.props.fallback !== undefined) return this.props.fallback;
 
         return (
             <section aria-labelledby="page-error-title" className="flex min-h-[60vh] flex-col items-center justify-center gap-6 p-8 text-center">

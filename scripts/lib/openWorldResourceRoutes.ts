@@ -119,82 +119,61 @@ export function auditFortunaGathering(routes: readonly AcquisitionRoute[]) {
     }
 }
 
-/** Fish processing yields from the Wiki's size table. Keep each fish identity as an input. */
-export function buildCetusFishProcessingRoutes(catalog: Readonly<Record<string, unknown>>): AcquisitionRoute[] {
+export function buildCetusFishCatchRoutes(catalog: Readonly<Record<string, unknown>>): AcquisitionRoute[] {
     const prefix = "items:/Lotus/Types/Items/Fish/Eidolon/";
     const fish = ["BothCommonFishAItem", "BothCommonFishAItemMedium", "BothCommonFishAItemLarge"];
-    const products = [{ id: "FishParts/EidolonFishMeatItem", yields: [3, 3, 5] }, { id: "FishParts/EidolonFishOilItem", yields: [1, 2, 3] }];
     const routes: AcquisitionRoute[] = [];
-    const evidence = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: Fishing", recordKey: "Plains of Eidolon Fish Products",
-        field: "Charc Eel location and processing yields", sourceUrl: "https://wiki.warframe.com/w/Fishing", confidence: "verified" as const };
-    const alias = (value: string) => ({ value, scope: "exact-source" as const, sourceDataset: evidence.dataset,
-        rationale: "Exact fish and product identities match the documented processing table.", evidence });
-    const routeId = (value: string) => `route:fish/${createHash("sha256").update(value).digest("hex").slice(0, 24)}`;
-    for (const [index, leaf] of fish.entries()) {
+    const evidence = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: Fishing", recordKey: "Plains of Eidolon fish locations",
+        field: "Charc Eel lake habitat", sourceUrl: "https://wiki.warframe.com/w/Fishing?oldid=2822651#Fishing_Locations_and_Biomes",
+        sourceRevision: "revid:2822651", retrievedAt: "2026-12-22T23:43:04.759Z", locator: "Fishing Locations and Biomes · Plains of Eidolon", confidence: "verified" as const };
+    for (const leaf of fish) {
         const fishId = prefix + leaf;
         if (!catalog[fishId]) continue;
-        routes.push(AcquisitionRouteSchema.parse({ id: routeId(fishId), rewardItemId: fishId, rewardAlias: alias("Charc Eel"),
+        routes.push(AcquisitionRouteSchema.parse({
+            id: `route:fish/${createHash("sha256").update(fishId).digest("hex").slice(0, 24)}`,
+            rewardItemId: fishId, rewardAlias: { value: "Charc Eel", scope: "exact-source", sourceDataset: evidence.dataset,
+                rationale: "The location table names Charc Eel.", evidence },
             sourceId: "data:fishing/cetus/charc-eel", sourceKind: "other", context: { locationLabel: "Gara Toht Lake", variant: leaf },
             quantityMin: 1, quantityMax: 1, chance: { kind: "unknown", reason: "Fish spawning and catch probability are not specified." },
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [], prerequisitesDisposition: "partially-known",
-            prerequisites: [], availability: "available", evidence: [evidence] }));
-        for (const product of products) {
-            const itemId = prefix + product.id;
-            if (!catalog[itemId]) continue;
-            const quantity = product.yields[index]!;
-            routes.push(AcquisitionRouteSchema.parse({ id: routeId(`${fishId}/${itemId}`), rewardItemId: itemId,
-                rewardAlias: alias(product.id.includes("Meat") ? "Fish Meat" : "Fish Oil"), sourceId: "data:fishing/cetus/processing",
-                sourceKind: "other", context: { variant: leaf, stageLabel: "Process Charc Eel with Hai-Luk" },
-                quantityMin: quantity, quantityMax: quantity, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-                inputDisposition: "known", inputs: [{ itemId: fishId, count: 1 }], costsDisposition: "none", costs: [],
-                prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [evidence] }));
-        }
+            prerequisites: [], availability: "available", evidence: [evidence],
+        }));
     }
     return routes;
 }
 
-/** Documented servofish provide Scrap and species parts at The Business. */
-export function buildFortunaFishProcessingRoutes(catalog: Readonly<Record<string, unknown>>): AcquisitionRoute[] {
+export function buildFortunaFishCatchRoutes(catalog: Readonly<Record<string, unknown>>): AcquisitionRoute[] {
     const prefix = "items:/Lotus/Types/Items/Fish/Solaris/";
     const species = [
-        { name: "Scrubber", fish: "SolarisBothCommonFishA", part: "FishParts/CorpusFishExaBrainItem", scrap: [1, 2, 3], source: "data:fishing/fortuna/caves", weather: null as "Warm weather" | "Cold weather" | null },
-        { name: "Mirewinder", fish: "CorpusBothUncommonFishA", part: "FishParts/CorpusFishParralelBiodeItem", scrap: [4, 5, 6], source: "data:fishing/fortuna/caves", weather: null as "Warm weather" | "Cold weather" | null },
-        { name: "Echowinder", fish: "CorpusWarmCommonFishA", part: "FishParts/CorpusFishAnoscopicSensorItem", scrap: [2, 3, 4], source: "data:fishing/fortuna/warm-lakes", weather: "Warm weather" as "Warm weather" | "Cold weather" | null },
-        { name: "Eye-Eye", fish: "CorpusCoolUncommonFishA", part: "FishParts/CorpusFishRotobladeItem", scrap: [3, 4, 5], source: "data:fishing/fortuna/warm-ponds", weather: "Warm weather" as "Warm weather" | "Cold weather" | null },
-        { name: "Kriller", fish: "CorpusWarmUncommonFishA", part: "FishParts/CorpusFishThermalLaserItem", scrap: [1, 2, 3], source: "data:fishing/fortuna/warm-lakes", weather: "Warm weather" as "Warm weather" | "Cold weather" | null },
-        { name: "Charamote", fish: "OrokinBothRareFishA", part: "FishParts/OrokinFishSaganModuleItem", scrap: [4, 5, 6], source: "data:fishing/fortuna/caves", weather: null as "Warm weather" | "Cold weather" | null },
-        { name: "Synathid", fish: "OrokinBothLegendaryFishA", part: "FishParts/OrokinFishEcosynthAnalyzerItem", scrap: [6, 7, 8], source: "data:fishing/fortuna/caves", weather: null as "Warm weather" | "Cold weather" | null },
-        { name: "Tromyzon", fish: "OrokinCoolRareFishA", part: "FishParts/OrokinFishEntroplasmaItem", scrap: [4, 5, 6], source: "data:fishing/fortuna/cold-ponds", weather: "Cold weather" as "Warm weather" | "Cold weather" | null },
-        { name: "Longwinder", fish: "SolarisWarmRareFishA", part: "FishParts/SolarisFishLatheCoogulantItem", scrap: [4, 5, 6], source: "data:fishing/fortuna/warm-lakes", weather: "Warm weather" as "Warm weather" | "Cold weather" | null },
-    ];
+        ["Scrubber", "SolarisBothCommonFishA", "data:fishing/fortuna/caves", null],
+        ["Mirewinder", "CorpusBothUncommonFishA", "data:fishing/fortuna/caves", null],
+        ["Echowinder", "CorpusWarmCommonFishA", "data:fishing/fortuna/warm-lakes", "Warm weather"],
+        ["Eye-Eye", "CorpusCoolUncommonFishA", "data:fishing/fortuna/warm-ponds", "Warm weather"],
+        ["Kriller", "CorpusWarmUncommonFishA", "data:fishing/fortuna/warm-lakes", "Warm weather"],
+        ["Charamote", "OrokinBothRareFishA", "data:fishing/fortuna/caves", null],
+        ["Synathid", "OrokinBothLegendaryFishA", "data:fishing/fortuna/caves", null],
+        ["Tromyzon", "OrokinCoolRareFishA", "data:fishing/fortuna/cold-ponds", "Cold weather"],
+        ["Longwinder", "SolarisWarmRareFishA", "data:fishing/fortuna/warm-lakes", "Warm weather"],
+    ] as const;
     const routes: AcquisitionRoute[] = [];
-    const evidence = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: Fishing", recordKey: "Orb Vallis fish products",
-        field: "Orb Vallis locations and The Business dismantling yields", sourceUrl: "https://wiki.warframe.com/w/Fishing?oldid=2822651",
-        sourceRevision: "revid:2822651", retrievedAt: "2026-12-22T23:43:04.759Z", locator: "Fishing#Orb_Vallis_Fish", authorityLabel: "Warframe Wiki", confidence: "verified" as const };
-    const fandomEvidence = { source: "fandom-wiki" as const, dataset: "Warframe Fandom Wiki: Fishing", recordKey: "Orb Vallis fish products",
-        field: "Orb Vallis locations and The Business dismantling yields", sourceUrl: "https://warframe.fandom.com/wiki/Fishing?oldid=2660887",
-        sourceRevision: "revid:2660887", retrievedAt: "2026-12-22T23:44:56.643Z", locator: "Fishing#Orb_Vallis_Fish", authorityLabel: "Fandom archive", confidence: "verified" as const };
-    const alias = (value: string) => ({ value, scope: "exact-source" as const, sourceDataset: evidence.dataset,
-        rationale: "Exact fish and product identities match the documented processing table.", evidence });
-    const routeId = (value: string) => `route:fortuna-fish/${createHash("sha256").update(value).digest("hex").slice(0, 24)}`;
-    for (const entry of species) for (const [index, suffix] of ["Item", "MediumItem", "LargeItem"].entries()) {
-        const fishId = prefix + entry.fish + suffix;
+    const evidence = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: Fishing", recordKey: "Orb Vallis fish locations",
+        field: "Orb Vallis catch locations and weather", sourceUrl: "https://wiki.warframe.com/w/Fishing?oldid=2822651#Fishing_Locations_and_Biomes",
+        sourceRevision: "revid:2822651", retrievedAt: "2026-12-22T23:43:04.759Z", locator: "Fishing Locations and Biomes · Orb Vallis", authorityLabel: "Warframe Wiki", confidence: "verified" as const };
+    const fandomEvidence = { source: "fandom-wiki" as const, dataset: "Warframe Fandom Wiki: Fishing", recordKey: "Orb Vallis fish locations",
+        field: "Orb Vallis catch locations and weather", sourceUrl: "https://warframe.fandom.com/wiki/Fishing?oldid=2660887#Fishing_Locations_and_Biomes",
+        sourceRevision: "revid:2660887", retrievedAt: "2026-12-22T23:44:56.643Z", locator: "Fishing Locations and Biomes · Orb Vallis", authorityLabel: "Fandom archive", confidence: "verified" as const };
+    for (const [name, fish, sourceId, weather] of species) for (const suffix of ["Item", "MediumItem", "LargeItem"]) {
+        const fishId = prefix + fish + suffix;
         if (!catalog[fishId]) continue;
-        routes.push(AcquisitionRouteSchema.parse({ id: routeId(fishId), rewardItemId: fishId, rewardAlias: alias(entry.name),
-            sourceId: entry.source, sourceKind: "other", context: { locationLabel: entry.weather ? "Orb Vallis" : "Orb Vallis cave pools", variant: suffix,
-                ...(entry.weather ? { availabilityWindow: entry.weather } : {}) },
+        routes.push(AcquisitionRouteSchema.parse({
+            id: `route:fortuna-fish/${createHash("sha256").update(fishId).digest("hex").slice(0, 24)}`, rewardItemId: fishId,
+            rewardAlias: { value: name, scope: "exact-source", sourceDataset: evidence.dataset, rationale: "The Orb Vallis location table names this species.", evidence },
+            sourceId, sourceKind: "other", context: { locationLabel: weather ? "Orb Vallis" : "Orb Vallis cave pools", variant: suffix,
+                ...(weather ? { availabilityWindow: weather } : {}) },
             quantityMin: 1, quantityMax: 1, chance: { kind: "unknown", reason: "Fish spawning and catch probability are not specified." },
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [], prerequisitesDisposition: "known",
-            prerequisites: [], availability: "available", evidence: [evidence, fandomEvidence] }));
-        for (const [product, quantity, label] of [["FishParts/GenericFishScrapItem", entry.scrap[index]!, "Scrap"], [entry.part, 1, `${entry.name} part`]] as const) {
-            const itemId = prefix + product;
-            if (!catalog[itemId]) continue;
-            routes.push(AcquisitionRouteSchema.parse({ id: routeId(`${fishId}/${itemId}`), rewardItemId: itemId, rewardAlias: alias(label),
-                sourceId: "data:fishing/fortuna/processing", sourceKind: "other", context: { variant: suffix, stageLabel: `Process ${entry.name} with The Business` },
-                quantityMin: quantity, quantityMax: quantity, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-                inputDisposition: "known", inputs: [{ itemId: fishId, count: 1 }], costsDisposition: "none", costs: [],
-                prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [evidence, fandomEvidence] }));
-        }
+            prerequisites: [], availability: "available", evidence: [evidence, fandomEvidence],
+        }));
     }
     return routes;
 }

@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { isRouteFarmableNow } from "../../src/components/acquisition/acquisitionPresentation";
 import { PR } from "../../src/domain/ids/prereqIds";
 import { buildCatalogSharedRequirementPlan } from "../../src/domain/logic/sharedRequirementCatalog";
 import { SOURCE_INDEX_BASE } from "../../src/catalog/sources/sourceCatalogBuilder";
@@ -38,7 +41,7 @@ describe("Thumper resource table reconciliation", () => {
     it("classifies supported resource tiers and preserves the Narmer story gate", () => {
         const original = { ...fixture(), rewardItemId: "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAItem" };
         const tusk = reconcileThumperResourceTables([original]).routes[0]!;
-        expect(classifyRouteAvailability(tusk)).toBe("permanent");
+        expect(classifyRouteAvailability(tusk)).toBe("rotational");
         const narmer = reconcileThumperResourceTables([{ ...original, sourceId: "data:resourcebyavatar/narmer-thumper" }]).routes[0]!;
         expect(classifyRouteAvailability(narmer)).toBe("rotational");
         expect(Object.values(SOURCE_INDEX_BASE).find(s => s.id === narmer.sourceId)?.prereqIds).toEqual([PR.HUB_CETUS, PR.NEW_WAR]);
@@ -50,15 +53,32 @@ describe("Thumper resource table reconciliation", () => {
         expect(doma.availability).toBe("available");
         expect(doma.prerequisitesDisposition).toBe("partially-known");
     });
-    it("exposes the generated Tusk route only after Cetus access", () => {
-        const plan = (completedPrereqs: Record<string, boolean>) => buildCatalogSharedRequirementPlan({
-            goals: [{ id: "g", type: "item", catalogId: "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAItem", qty: 1, isActive: true }],
-            inventory: {}, completedPrereqs, spoilerProtection: false,
-        }).goals[0]!.root;
+    it("offers Pyrol mining after Cetus access but only recommends Tusk Thumpers in verified daylight", () => {
+        const itemId = "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAItem";
         const source = "data:resourcebyavatar/tusk-thumper";
-        expect(plan({}).sources.find(s => s.sourceId === source)?.state).not.toBe("available");
-        expect(plan({ [PR.HUB_CETUS]: true }).sources.find(s => s.sourceId === source))
-            .toMatchObject({ state: "available", availability: "permanent" });
+        const plan = (cetus: boolean) => buildCatalogSharedRequirementPlan({
+            goals: [{ id: "g", type: "item", catalogId: itemId, qty: 1, isActive: true }],
+            inventory: {}, completedPrereqs: { [PR.HUB_CETUS]: cetus, [PR.NEW_WAR]: false }, spoilerProtection: false,
+        }).goals[0]!.root;
+        expect(plan(false).sources.find(s => s.sourceId === source))
+            .toMatchObject({ state: "progression-locked", availability: "rotational", missingPrereqs: [PR.HUB_CETUS] });
+        const accessible = plan(true);
+        expect(accessible.action).toBe("acquire");
+        expect(accessible.sources).toEqual([
+            expect.objectContaining({ sourceId: "data:openworld/cetus/mining", state: "available", availability: "permanent" }),
+        ]);
+
+        const { acquisitionRoutes }: { acquisitionRoutes: AcquisitionRoute[] } = JSON.parse(
+            gunzipSync(readFileSync("public/data/acquisition-routes.v2.auto.json.gz")).toString("utf8"),
+        );
+        const tusk = acquisitionRoutes.find(r => r.sourceId === source && r.rewardItemId === itemId)!;
+        expect(tusk).toMatchObject({ context: { availabilityWindow: "Daytime on the Plains of Eidolon" },
+            chance: { kind: "unknown", reasonCode: "unresolved" }, evidence: expect.arrayContaining([
+                expect.objectContaining({ source: "warframe-wiki", sourceRevision: "revid:2815864", locator: "Tusk Thumper#Lead" }),
+                expect.objectContaining({ source: "official", locator: "Resource Drops by Source :: Tusk Thumper :: row[7]" }),
+            ]) });
+        expect(isRouteFarmableNow(tusk)).toBe(false);
+        expect(isRouteFarmableNow(tusk, true)).toBe(true);
     });
     it("rejects changed known rates and leaves unrelated tables alone", () => {
         const original = fixture();

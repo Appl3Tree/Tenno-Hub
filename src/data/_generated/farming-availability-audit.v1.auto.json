@@ -1,28 +1,29 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 10044,
-  "routeCount": 58715,
+  "routesWithInheritedGates": 7934,
+  "routeCount": 57526,
   "byAvailability": {
-    "currently-inaccessible": 58,
-    "event-limited": 1824,
-    "permanent": 51884,
-    "retired": 939,
-    "rotational": 2978,
-    "unknown": 1032
+    "currently-inaccessible": 132,
+    "event-limited": 1749,
+    "permanent": 52038,
+    "retired": 80,
+    "rotational": 2266,
+    "unknown": 1261
   },
   "byPrerequisites": {
-    "known": 22246,
-    "partially-known": 7898,
-    "unknown": 28571
+    "known": 21309,
+    "partially-known": 7702,
+    "unknown": 28515
   },
   "bySourceKind": {
     "alert": {
-      "currently-inaccessible": 1,
+      "retired": 1,
       "rotational": 1
     },
     "circuit": {
-      "rotational": 266
+      "permanent": 7,
+      "rotational": 214
     },
     "clan": {
       "permanent": 222,
@@ -32,59 +33,65 @@
       "permanent": 5034
     },
     "enemy": {
-      "event-limited": 93,
-      "permanent": 8115,
+      "event-limited": 90,
+      "permanent": 8588,
       "retired": 1,
-      "rotational": 584,
+      "rotational": 594,
       "unknown": 214
     },
     "event": {
-      "currently-inaccessible": 55,
-      "event-limited": 120,
-      "retired": 34,
-      "unknown": 1
+      "currently-inaccessible": 53,
+      "event-limited": 56,
+      "retired": 32,
+      "rotational": 59
     },
     "invasion": {
-      "rotational": 49
+      "rotational": 47
     },
     "market": {
-      "event-limited": 14,
-      "permanent": 3345,
-      "retired": 41,
+      "currently-inaccessible": 40,
+      "event-limited": 13,
+      "permanent": 3375,
+      "retired": 12,
       "unknown": 213
     },
     "mission": {
-      "event-limited": 1519,
-      "permanent": 10548,
-      "retired": 10,
-      "rotational": 295,
-      "unknown": 508
+      "event-limited": 1462,
+      "permanent": 10503,
+      "retired": 6,
+      "rotational": 427,
+      "unknown": 605
     },
     "nightwave": {
-      "currently-inaccessible": 2,
+      "event-limited": 15,
       "permanent": 6,
-      "retired": 26,
-      "rotational": 263
+      "retired": 3,
+      "rotational": 210
     },
     "other": {
       "event-limited": 2,
-      "permanent": 942,
-      "retired": 827,
-      "rotational": 120,
-      "unknown": 52
+      "permanent": 1076,
+      "retired": 17,
+      "rotational": 68,
+      "unknown": 213
     },
     "quest": {
-      "permanent": 104,
-      "unknown": 1
+      "permanent": 107,
+      "unknown": 2
     },
     "relic": {
       "permanent": 20144
     },
+    "unknown": {
+      "unknown": 1
+    },
     "vendor": {
-      "event-limited": 76,
-      "permanent": 3424,
-      "rotational": 1400,
-      "unknown": 42
+      "currently-inaccessible": 39,
+      "event-limited": 111,
+      "permanent": 2976,
+      "retired": 8,
+      "rotational": 646,
+      "unknown": 12
     }
   },
   "unknownSources": [
@@ -129,15 +136,47 @@
       "routes": 62
     },
     {
-      "sourceId": "data:vendor/cetus/nakak/dog-days",
-      "routes": 19
+      "sourceId": "data:node/phobos/opik",
+      "routes": 62
     },
     {
-      "sourceId": "data:resourcebyavatar/tusk-thumper",
-      "routes": 11
+      "sourceId": "data:node/saturn/aegaeon",
+      "routes": 39
+    },
+    {
+      "sourceId": "data:conclave/tempest",
+      "routes": 26
+    },
+    {
+      "sourceId": "data:fishing/deimos/surface",
+      "routes": 21
+    },
+    {
+      "sourceId": "data:fishing/deimos/caves",
+      "routes": 18
+    },
+    {
+      "sourceId": "data:enemymod/cannon-battery",
+      "routes": 13
+    },
+    {
+      "sourceId": "data:fishing/fortuna/caves",
+      "routes": 12
+    },
+    {
+      "sourceId": "data:openworld/duviri",
+      "routes": 10
     },
     {
       "sourceId": "data:enemymod/coolant-raknoid",
+      "routes": 9
+    },
+    {
+      "sourceId": "data:fishing/fortuna/cold-ponds",
+      "routes": 9
+    },
+    {
+      "sourceId": "data:fishing/fortuna/warm-lakes",
       "routes": 9
     },
     {
@@ -153,31 +192,15 @@
       "routes": 8
     },
     {
-      "sourceId": "data:vendor/deimos/grandmother",
-      "routes": 8
-    },
-    {
-      "sourceId": "data:resourcebyavatar/tusk-thumper-bull",
+      "sourceId": "data:container/deimos/isolation-vault",
       "routes": 7
     },
     {
-      "sourceId": "data:resourcebyavatar/ambulas",
-      "routes": 6
+      "sourceId": "data:enemymod/orm-basilisk",
+      "routes": 7
     },
     {
-      "sourceId": "data:resourcebyavatar/mutalist-alad-v",
-      "routes": 6
-    },
-    {
-      "sourceId": "data:resourcebyavatar/raptor-mt",
-      "routes": 6
-    },
-    {
-      "sourceId": "data:resourcebyavatar/raptor-ns",
-      "routes": 6
-    },
-    {
-      "sourceId": "data:resourcebyavatar/raptor-rv",
+      "sourceId": "data:fishing/fortuna/warm-ponds",
       "routes": 6
     },
     {
@@ -185,11 +208,15 @@
       "routes": 5
     },
     {
+      "sourceId": "data:relay/kronia",
+      "routes": 5
+    },
+    {
       "sourceId": "data:resourcebyavatar/councilor-vay-hek",
       "routes": 5
     },
     {
-      "sourceId": "data:vendor/earth/ordis/vestigial-motes",
+      "sourceId": "data:resourcebyavatar/mutalist-alad-v",
       "routes": 5
     },
     {
@@ -197,19 +224,19 @@
       "routes": 5
     },
     {
-      "sourceId": "data:enemymod/elite-exo-flak",
+      "sourceId": "data:enemymod/comet-shredder-captain",
       "routes": 4
     },
     {
-      "sourceId": "data:junction/earth-mars",
+      "sourceId": "data:enemymod/elite-exo-cutter",
       "routes": 4
     },
     {
-      "sourceId": "data:junction/pluto-sedna",
+      "sourceId": "data:enemymod/mawbound-director",
       "routes": 4
     },
     {
-      "sourceId": "data:lich/tenet",
+      "sourceId": "data:openworld/deimos/entrati-lab",
       "routes": 4
     },
     {
@@ -217,76 +244,56 @@
       "routes": 4
     },
     {
+      "sourceId": "data:vendor/hollvania/amir",
+      "routes": 4
+    },
+    {
       "sourceId": "data:activity/tau/fornax-resources",
       "routes": 3
     },
     {
-      "sourceId": "data:enemymod/corpus-ramsled",
+      "sourceId": "data:fishing/cetus/charc-eel",
       "routes": 3
     },
     {
-      "sourceId": "data:junction/europa-saturn",
+      "sourceId": "data:fishing/cetus/cuthol",
       "routes": 3
     },
     {
-      "sourceId": "data:junction/sedna-eris",
+      "sourceId": "data:fishing/cetus/khutkhut",
       "routes": 3
     },
     {
-      "sourceId": "data:activity/archon-hunt",
-      "routes": 2
+      "sourceId": "data:fishing/cetus/mawfish",
+      "routes": 3
     },
     {
-      "sourceId": "data:bounty/solaris/level-40-60-profittaker-phase-3",
-      "routes": 2
+      "sourceId": "data:fishing/cetus/mortus-lungfish",
+      "routes": 3
     },
     {
-      "sourceId": "data:enemydrop/tusk-thumper-bull",
-      "routes": 2
+      "sourceId": "data:fishing/cetus/norg",
+      "routes": 3
     },
     {
-      "sourceId": "data:enemydrop/tusk-thumper-doma",
-      "routes": 2
+      "sourceId": "data:fishing/cetus/yogwun",
+      "routes": 3
     },
     {
-      "sourceId": "data:enemymod/asteroid-raknoid",
-      "routes": 2
+      "sourceId": "data:fishing/fortuna/cold-lakes",
+      "routes": 3
     },
     {
-      "sourceId": "data:enemymod/bloodfrenzy-dreg",
-      "routes": 2
+      "sourceId": "data:key/the-xoris",
+      "routes": 3
     },
     {
-      "sourceId": "data:enemymod/bloodfrenzy-elite-outrider",
-      "routes": 2
+      "sourceId": "data:resourcebyavatar/apex-membroid-level-51-75",
+      "routes": 3
     },
     {
-      "sourceId": "data:enemymod/bloodfrenzy-exo-cutter",
-      "routes": 2
-    },
-    {
-      "sourceId": "data:enemymod/bloodfrenzy-gox",
-      "routes": 2
-    },
-    {
-      "sourceId": "data:enemymod/bloodfrenzy-harpi",
-      "routes": 2
-    },
-    {
-      "sourceId": "data:enemymod/bloodfrenzy-orm-gox",
-      "routes": 2
-    },
-    {
-      "sourceId": "data:enemymod/bloodfrenzy-ramsled",
-      "routes": 2
-    },
-    {
-      "sourceId": "data:enemymod/bloodfrenzy-raptor",
-      "routes": 2
-    },
-    {
-      "sourceId": "data:enemymod/bloodfrenzy-trencher",
-      "routes": 2
+      "sourceId": "data:resourcebyavatar/mature-membroid-level-51-75",
+      "routes": 3
     }
   ]
 }

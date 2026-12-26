@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import { FACTION_OFFER_RANK_IDS } from "../../src/domain/catalog/syndicates/factionAugmentRanks";
 import { PR } from "../../src/domain/ids/prereqIds";
 import type { AcquisitionRoute, SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
@@ -60,10 +61,10 @@ const SYNDICATE_SPECS: ReadonlyArray<{
         ranks: { 1: PR.SYNDICATE_QUILLS_RANK1, 2: PR.SYNDICATE_QUILLS_RANK2, 3: PR.SYNDICATE_QUILLS_RANK3, 4: PR.SYNDICATE_QUILLS_RANK4, 5: PR.SYNDICATE_QUILLS_RANK5 } },
     { exportKey: "VoxSyndicate", sourceId: "data:vendor/syndicate/vox-solaris", standingSlug: "vox-solaris",
         basePrereqs: [{ kind: "quest", id: PR.VOX_SOLARIS }, { kind: "other", id: PR.HUB_FORTUNA }],
-        ranks: { 1: PR.SYNDICATE_VOX_SOLARIS_RANK1, 2: PR.SYNDICATE_VOX_SOLARIS_RANK2 } },
+        ranks: { 1: PR.SYNDICATE_VOX_SOLARIS_RANK1, 2: PR.SYNDICATE_VOX_SOLARIS_RANK2, 3: PR.SYNDICATE_VOX_SOLARIS_RANK3, 4: PR.SYNDICATE_VOX_SOLARIS_RANK4, 5: PR.SYNDICATE_VOX_SOLARIS_RANK5 } },
     { exportKey: "ConclaveSyndicate", sourceId: "data:vendor/syndicate/conclave", standingSlug: "conclave",
         basePrereqs: [{ kind: "other", id: PR.HUB_RELAY }],
-        ranks: { 3: PR.SYNDICATE_CONCLAVE_RANK3 } },
+        ranks: { 1: PR.SYNDICATE_CONCLAVE_RANK1, 2: PR.SYNDICATE_CONCLAVE_RANK2, 3: PR.SYNDICATE_CONCLAVE_RANK3, 4: PR.SYNDICATE_CONCLAVE_RANK4, 5: PR.SYNDICATE_CONCLAVE_RANK5 } },
     { exportKey: "SolarisSyndicate", sourceId: "data:vendor/syndicate/solaris-united", standingSlug: "solaris-united",
         basePrereqs: [{ kind: "quest", id: PR.VOX_SOLARIS }, { kind: "other", id: PR.HUB_FORTUNA }],
         ranks: { 1: PR.SYNDICATE_SOLARIS_RANK1, 2: PR.SYNDICATE_SOLARIS_RANK2, 3: PR.SYNDICATE_SOLARIS_RANK3, 4: PR.SYNDICATE_SOLARIS_RANK4, 5: PR.SYNDICATE_SOLARIS_RANK5 } },
@@ -139,9 +140,9 @@ function parseWikiBpCosts(bpDbText: string): Map<string, number> {
 /** Reconcile exact checked-in Clan Lab and ExportSyndicates vendor listings without mutating protected reviews. */
 export function reconcileMilestone4B(routes: readonly AcquisitionRoute[], inputs: Milestone4BInputs): Milestone4BResult {
     const recipes = JSON.parse(inputs.recipeBytes.toString("utf8")) as Record<string, ExportRecipe>;
-    const recipeSha = createHash("sha256").update(inputs.recipeBytes).digest("hex");
+    const recipeSha = sha256SourceText(inputs.recipeBytes);
     const exportSyndicates = JSON.parse(inputs.syndicateBytes.toString("utf8")) as Record<string, ExportSyndicate>;
-    const syndicateSha = createHash("sha256").update(inputs.syndicateBytes).digest("hex");
+    const syndicateSha = sha256SourceText(inputs.syndicateBytes);
     const allRecords = JSON.parse(inputs.allItemsBytes.toString("utf8")) as WfcdRecord[];
     const nameByPath = new Map(allRecords.filter(r => r.uniqueName && r.name).map(r => [r.uniqueName!, r.name!]));
     const wikiBpCosts = parseWikiBpCosts(inputs.blueprintsDbText);
@@ -188,7 +189,8 @@ export function reconcileMilestone4B(routes: readonly AcquisitionRoute[], inputs
 
     const equivalentVendorSource = (sourceId: string): string =>
         sourceId.startsWith("data:syndicate/holdfasts/") ? "data:vendor/syndicate/the-holdfasts"
-        : sourceId === "data:vendor/sanctum/loid" ? "data:vendor/syndicate/necraloid"
+        : sourceId === "data:vendor/deimos/necraloid" ? "data:vendor/syndicate/necraloid"
+        : sourceId === "data:vendor/fortuna/ventkids" ? "data:vendor/syndicate/ventkids"
         : sourceId === "data:vendor/fortuna/smokefinger" ? "data:vendor/syndicate/solaris-united"
         : ["data:vendor/cetus/hok", "data:vendor/cetus/suumbaat", "data:vendor/cetus/teasonai", "data:vendor/cetus/hai-luk"].includes(sourceId)
             ? "data:vendor/syndicate/ostron"
@@ -232,6 +234,7 @@ export function reconcileMilestone4B(routes: readonly AcquisitionRoute[], inputs
                 const exportEvidence: SourceEvidence = {
                     source: "public-export", dataset: "Warframe Public Export: ExportSyndicates.json",
                     recordPath: favour.storeItem, recordKey: syndicateSha,
+                    locator: `ExportSyndicates.json#${spec.exportKey}.favours[${favour.storeItem}]`,
                     field: "favours standingCost, creditsCost and requiredLevel", sourceUrl: EXPORT_URL, confidence: "verified",
                 };
                 const identityEvidence: SourceEvidence = {
@@ -257,35 +260,33 @@ export function reconcileMilestone4B(routes: readonly AcquisitionRoute[], inputs
 
     if (inputs.sentinelBytes && catalogItemIds.size > 0) {
         const sentinels = JSON.parse(inputs.sentinelBytes.toString("utf8")) as Record<string, { name?: string; defaultWeapon?: string }>;
-        const sentinelSha = createHash("sha256").update(inputs.sentinelBytes).digest("hex");
-        for (const [sentinelPath, sentinel] of Object.entries(sentinels)) {
-            if (!sentinel.defaultWeapon) continue;
+        const sentinelSha = sha256SourceText(inputs.sentinelBytes);
+        const craftable = new Set(Object.values(recipes).map(recipe => recipe.resultType));
+        for (const [sentinelPath, { defaultWeapon }] of Object.entries(sentinels)) {
+            if (!sentinelPath.startsWith("/Lotus/Types/Sentinels/SentinelPowersuits/") || !craftable.has(sentinelPath)
+                || !defaultWeapon?.startsWith("/Lotus/Types/Sentinels/SentinelWeapons/")) continue;
             const sentinelId = `items:${sentinelPath}`;
-            const rewardItemId = `items:${sentinel.defaultWeapon}`;
-            if (!catalogItemIds.has(sentinelId) || !catalogItemIds.has(rewardItemId)
-                || isProtectedItem(rewardItemId)
-                || routes.some(route => route.rewardItemId === rewardItemId)
-                || missingExportVendorRoutes.some(route => route.rewardItemId === rewardItemId)) continue;
+            const rewardItemId = `items:${defaultWeapon}`;
+            // A vendor bundle and a parent's inherent weapon are different methods.
+            if (!catalogItemIds.has(sentinelId) || !catalogItemIds.has(rewardItemId) || inputs.protectedItems.has(rewardItemId)
+                || routes.some(route => route.rewardItemId === rewardItemId && route.sourceId === "data:sentinel/inherent"
+                    && route.prerequisites.some(gate => gate.kind === "item-balance" && gate.id === sentinelId))) continue;
             const sentinelName = nameByPath.get(sentinelPath) ?? sentinelPath;
             const exportEvidence: SourceEvidence = {
                 source: "public-export", dataset: "Warframe Public Export: ExportSentinels.json",
-                recordPath: sentinelPath, recordKey: sentinelSha, field: "defaultWeapon inherent Sentinel weapon",
-                sourceUrl: EXPORT_URL, confidence: "verified",
-            };
-            const identityEvidence: SourceEvidence = {
-                source: "wfcd", dataset: "external/warframe-items/raw/All.json",
-                recordPath: sentinel.defaultWeapon, field: "name", sourceUrl: "https://github.com/WFCD/warframe-items", confidence: "verified",
+                recordPath: sentinelPath, recordKey: sentinelSha, locator: `ExportSentinels.json#${sentinelPath}.defaultWeapon`,
+                field: `defaultWeapon: ${defaultWeapon}`, authorityLabel: "DE Public Export", confidence: "verified",
             };
             missingExportVendorRoutes.push({
                 id: `route:milestone5/sentinel-default/${createHash("sha256").update(sentinelPath).digest("hex").slice(0, 24)}`,
                 rewardItemId, sourceId: "data:sentinel/inherent", sourceKind: "other",
-                rewardAlias: { value: nameByPath.get(sentinel.defaultWeapon) ?? sentinel.defaultWeapon, scope: "exact-source",
-                    sourceDataset: identityEvidence.dataset, rationale: "ExportSentinels links this exact weapon as the Sentinel's inherent default weapon.", evidence: identityEvidence },
+                rewardAlias: { value: nameByPath.get(defaultWeapon) ?? defaultWeapon, scope: "exact-source",
+                    sourceDataset: exportEvidence.dataset, rationale: "ExportSentinels links this exact weapon as the Sentinel's inherent default weapon.", evidence: exportEvidence },
                 context: { locationLabel: `Inherent with ${sentinelName}`, variant: "Sentinel default weapon" },
                 quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-                inputDisposition: "known", inputs: [{ itemId: sentinelId, count: 1 }],
-                costsDisposition: "none", costs: [], prerequisitesDisposition: "known", prerequisites: [],
-                availability: "available", evidence: [identityEvidence, exportEvidence],
+                inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
+                prerequisitesDisposition: "known", prerequisites: [{ kind: "item-balance", id: sentinelId, minimum: 1 }],
+                availability: "available", evidence: [exportEvidence],
             });
         }
     }
@@ -373,7 +374,7 @@ export function reconcileMilestone4B(routes: readonly AcquisitionRoute[], inputs
             continue;
         }
 
-        if (!isProtected(route) && !isAlreadyComplete(route) && route.sourceKind === "vendor") {
+        if (!isProtected(route) && route.sourceKind === "vendor") {
             const spec = specBySource.get(route.sourceId);
             const favours = favoursBySource.get(route.sourceId);
             if (spec && favours && route.context.tableId?.startsWith("syndicates/")) {
@@ -394,14 +395,36 @@ export function reconcileMilestone4B(routes: readonly AcquisitionRoute[], inputs
                         ...spec.basePrereqs,
                         ...(rankGate ? [{ kind: "syndicate-rank" as const, id: rankGate }] : []),
                     ];
+                    const complete = isAlreadyComplete(route);
+                    if (complete && (route.inputs.length !== 0 || route.quantityMin !== 1 || route.quantityMax !== 1
+                        || route.chance.kind !== "known" || route.chance.semantics !== "guaranteed" || route.chance.value !== 1
+                        || route.costs.length !== costs.length || !costs.every(cost => route.costs.some(old =>
+                            old.currencyId === cost.currencyId && old.amount === cost.amount))
+                        || (level > 0 ? !route.prerequisites.some(gate => gate.kind === "syndicate-rank"
+                            && (gate.id === rankGate || gate.id === `syndicate_${spec.standingSlug.replaceAll("-", "_")}` && gate.minimum === level))
+                            : route.prerequisites.some(gate => gate.kind === "syndicate-rank")))) {
+                        result.push(route);
+                        continue;
+                    }
                     const exportEvidence: SourceEvidence = {
                         source: "public-export", dataset: "Warframe Public Export: ExportSyndicates.json",
                         recordPath: favour.storeItem, recordKey: syndicateSha,
-                        field: "favours standingCost, creditsCost and requiredLevel", sourceUrl: EXPORT_URL, confidence: "verified",
+                        locator: `ExportSyndicates.json#${spec.exportKey}.favours[${favour.storeItem}]`,
+                        field: "favours standingCost, creditsCost and requiredLevel", authorityLabel: "DE Public Export", confidence: "verified",
                     };
+                    const stageLabel = route.context.stageLabel ?? route.context.tableId.split("/")[2];
+                    const context = stageLabel?.includes(", ") ? { ...route.context, stageLabel } : route.context;
+                    const evidence = route.evidence.some(e => e.source === exportEvidence.source
+                        && e.locator === exportEvidence.locator && e.recordPath === exportEvidence.recordPath)
+                        ? route.evidence : [...route.evidence, exportEvidence];
+                    if (complete) {
+                        result.push(context === route.context && evidence === route.evidence ? route : { ...route, context, evidence });
+                        continue;
+                    }
                     vendorReconciled++;
                     result.push({
                         ...route,
+                        context,
                         quantityMin: 1,
                         quantityMax: 1,
                         chance: { kind: "known", value: 1, semantics: "guaranteed" },
@@ -412,7 +435,7 @@ export function reconcileMilestone4B(routes: readonly AcquisitionRoute[], inputs
                         prerequisitesDisposition: rankComplete ? "known" : "partially-known",
                         prerequisites,
                         availability: "available",
-                        evidence: [...route.evidence.filter(e => e.dataset !== exportEvidence.dataset), exportEvidence],
+                        evidence,
                     });
                     continue;
                 }

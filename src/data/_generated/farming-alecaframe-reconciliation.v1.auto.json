@@ -5,9 +5,9 @@
     "items": 20260,
     "recipes": 1326,
     "inputRoutes": 61172,
-    "unclassifiedRoutes": 5234,
+    "unclassifiedRoutes": 5212,
     "unclassifiedRoutesBeforeNormalization": 16531,
-    "sourceRoutesResolvedByExactIdentity": 11297,
+    "sourceRoutesResolvedByExactIdentity": 11319,
     "sourceNormalizationByFamily": {
       "Arcanes.json": {
         "before": 602,
@@ -21,11 +21,11 @@
       },
       "Components.json": {
         "before": 1814,
-        "resolved": 600,
-        "remaining": 1214,
+        "resolved": 601,
+        "remaining": 1213,
         "resolvedBySourceKind": {
           "enemy": 116,
-          "mission": 260,
+          "mission": 261,
           "vendor": 224
         }
       },
@@ -75,12 +75,12 @@
       },
       "Mods.json": {
         "before": 4964,
-        "resolved": 4549,
-        "remaining": 415,
+        "resolved": 4555,
+        "remaining": 409,
         "resolvedBySourceKind": {
           "enemy": 3625,
           "vendor": 168,
-          "mission": 756
+          "mission": 762
         }
       },
       "Pets.json": {
@@ -173,42 +173,42 @@
       },
       "relic-location//Lotus/Types/Game/Projections/T2VoidProjectionCitrinePrimeABronze": {
         "before": 183,
-        "resolved": 155,
-        "remaining": 28,
+        "resolved": 156,
+        "remaining": 27,
         "resolvedBySourceKind": {
-          "mission": 155
+          "mission": 156
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T2VoidProjectionCitrinePrimeBBronze": {
         "before": 183,
-        "resolved": 151,
-        "remaining": 32,
+        "resolved": 152,
+        "remaining": 31,
         "resolvedBySourceKind": {
-          "mission": 151
+          "mission": 152
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T2VoidProjectionCitrinePrimeCBronze": {
         "before": 175,
-        "resolved": 144,
-        "remaining": 31,
+        "resolved": 145,
+        "remaining": 30,
         "resolvedBySourceKind": {
-          "mission": 144
+          "mission": 145
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T2VoidProjectionCitrinePrimeDBronze": {
         "before": 163,
-        "resolved": 134,
-        "remaining": 29,
+        "resolved": 135,
+        "remaining": 28,
         "resolvedBySourceKind": {
-          "mission": 134
+          "mission": 135
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T2VoidProjectionGyrePrimeABronze": {
         "before": 183,
-        "resolved": 151,
-        "remaining": 32,
+        "resolved": 152,
+        "remaining": 31,
         "resolvedBySourceKind": {
-          "mission": 151
+          "mission": 152
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T2VoidProjectionNyxValkyrRailjackABronze": {
@@ -221,74 +221,74 @@
       },
       "relic-location//Lotus/Types/Game/Projections/T2VoidProjectionStyanaxPrimeBBronze": {
         "before": 177,
-        "resolved": 145,
-        "remaining": 32,
+        "resolved": 146,
+        "remaining": 31,
         "resolvedBySourceKind": {
-          "mission": 145
+          "mission": 146
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T2VoidProjectionStyanaxPrimeDBronze": {
         "before": 179,
-        "resolved": 148,
-        "remaining": 31,
+        "resolved": 149,
+        "remaining": 30,
         "resolvedBySourceKind": {
-          "mission": 148
+          "mission": 149
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T2VoidProjectionVorunaPrimeCBronze": {
         "before": 185,
-        "resolved": 153,
-        "remaining": 32,
+        "resolved": 154,
+        "remaining": 31,
         "resolvedBySourceKind": {
-          "mission": 153
+          "mission": 154
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T3VoidProjectionCitrinePrimeABronze": {
         "before": 155,
-        "resolved": 125,
-        "remaining": 30,
+        "resolved": 126,
+        "remaining": 29,
         "resolvedBySourceKind": {
-          "mission": 125
+          "mission": 126
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T3VoidProjectionCitrinePrimeBBronze": {
         "before": 160,
-        "resolved": 129,
-        "remaining": 31,
+        "resolved": 130,
+        "remaining": 30,
         "resolvedBySourceKind": {
-          "mission": 129
+          "mission": 130
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T3VoidProjectionCitrinePrimeCBronze": {
         "before": 158,
-        "resolved": 127,
-        "remaining": 31,
+        "resolved": 128,
+        "remaining": 30,
         "resolvedBySourceKind": {
-          "mission": 127
+          "mission": 128
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T3VoidProjectionCitrinePrimeDBronze": {
         "before": 159,
-        "resolved": 128,
-        "remaining": 31,
+        "resolved": 129,
+        "remaining": 30,
         "resolvedBySourceKind": {
-          "mission": 128
+          "mission": 129
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T3VoidProjectionCitrinePrimeEBronze": {
         "before": 159,
-        "resolved": 128,
-        "remaining": 31,
+        "resolved": 129,
+        "remaining": 30,
         "resolvedBySourceKind": {
-          "mission": 128
+          "mission": 129
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T3VoidProjectionGyrePrimeCBronze": {
         "before": 168,
-        "resolved": 133,
-        "remaining": 35,
+        "resolved": 134,
+        "remaining": 34,
         "resolvedBySourceKind": {
-          "mission": 133
+          "mission": 134
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T3VoidProjectionNyxValkyrRailjackABronze": {
@@ -301,10 +301,10 @@
       },
       "relic-location//Lotus/Types/Game/Projections/T3VoidProjectionStyanaxPrimeBBronze": {
         "before": 176,
-        "resolved": 141,
-        "remaining": 35,
+        "resolved": 142,
+        "remaining": 34,
         "resolvedBySourceKind": {
-          "mission": 141
+          "mission": 142
         }
       },
       "relic-location//Lotus/Types/Game/Projections/T4VoidProjectionCitrinePrimeABronze": {
@@ -432,7 +432,7 @@
       }
     },
     "excludedRelicLocationVariants": 12225,
-    "mergedContexts": 47541,
+    "mergedContexts": 47556,
     "conflicts": 1009,
     "conflictsResolvedByPriority": 0
   },
@@ -11454,26 +11454,6 @@
         "local-route:6203246f0f047cc08ed28418"
       ]
     },
-    "Sedna/Tikoloshe (Spy), Rotation B": {
-      "count": 15,
-      "examples": [
-        "local-route:0858abe2afdc1d9be3791891",
-        "local-route:2b970ce91de5aecd41577b3b",
-        "local-route:409b3e9b6cd63f107cf8cc50",
-        "local-route:486afa598afaa364c163f0f4",
-        "local-route:5117012d616ffb88cf518b49"
-      ]
-    },
-    "Sedna/Tikoloshe (Spy), Rotation C": {
-      "count": 7,
-      "examples": [
-        "local-route:3a1cf6dac7ffbfdf49a2d456",
-        "local-route:60efa19615661e7c6afa9ff1",
-        "local-route:a4a70d367dc5ec5753023051",
-        "local-route:acbc8e657b2c9ca160f0a26e",
-        "local-route:b53ad65fa5214d22fd947566"
-      ]
-    },
     "Shock Draga": {
       "count": 1,
       "examples": [
@@ -12294,7 +12274,7 @@
     }
   },
   "unclassifiedDiagnostics": {
-    "total": 5234,
+    "total": 5212,
     "dimensions": {
       "locationSyntax": {
         "bounty or open-world activity": {
@@ -12448,7 +12428,7 @@
           ]
         },
         "region, node and mode": {
-          "count": 392,
+          "count": 370,
           "examples": [
             {
               "routeId": "local-route:00cd2d76e349a8e7ebd5c412",
@@ -12540,7 +12520,7 @@
           ]
         },
         "Components.json": {
-          "count": 1214,
+          "count": 1213,
           "examples": [
             {
               "routeId": "local-route:00ac3257cd3628ece9e0e4de",
@@ -12695,7 +12675,7 @@
           ]
         },
         "Mods.json": {
-          "count": 415,
+          "count": 409,
           "examples": [
             {
               "routeId": "local-route:003a7c539b37f76bb943a056",
@@ -12740,7 +12720,7 @@
           ]
         },
         "relic location records": {
-          "count": 763,
+          "count": 748,
           "examples": [
             {
               "routeId": "local-route:00054f64afd27b94b7efbc48",
@@ -12887,7 +12867,7 @@
           ]
         },
         "Lotus/Types/Game": {
-          "count": 780,
+          "count": 765,
           "examples": [
             {
               "routeId": "local-route:00054f64afd27b94b7efbc48",
@@ -12977,7 +12957,7 @@
           ]
         },
         "Lotus/Types/Recipes": {
-          "count": 2238,
+          "count": 2237,
           "examples": [
             {
               "routeId": "local-route:0006f18b5826c79ff0d49c62",
@@ -13167,7 +13147,7 @@
           ]
         },
         "Lotus/Upgrades/Mods": {
-          "count": 481,
+          "count": 475,
           "examples": [
             {
               "routeId": "local-route:003a7c539b37f76bb943a056",
@@ -13379,7 +13359,7 @@
       },
       "rewardIdentity": {
         "canonical identity found": {
-          "count": 5234,
+          "count": 5212,
           "examples": [
             {
               "routeId": "local-route:00054f64afd27b94b7efbc48",
@@ -13411,7 +13391,7 @@
       },
       "alternateRoute": {
         "another source covers this item": {
-          "count": 4997,
+          "count": 4975,
           "examples": [
             {
               "routeId": "local-route:00054f64afd27b94b7efbc48",

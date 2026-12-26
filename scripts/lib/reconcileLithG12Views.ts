@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 import { researchFingerprint } from "./researchFingerprint";
 
@@ -69,6 +69,6 @@ export function reconcileLithG12Views(routes: readonly AcquisitionRoute[], bytes
     }
     return { routes: routes.filter(r => !removed.has(r.id)).map(r => replacements.get(r.id) ?? r),
         inventoryIds: [...pairs.values()].flatMap(p => ["items:" + p.primary.uniqueName, "items:" + p.alternate.uniqueName]),
-        report: { schemaVersion: 1, sourceSha256: createHash("sha256").update(bytes).digest("hex"), marketId,
+        report: { schemaVersion: 1, sourceSha256: sha256SourceText(bytes), marketId,
             entries: entries.sort((a, b) => a.originalId.localeCompare(b.originalId)) } };
 }

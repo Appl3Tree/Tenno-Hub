@@ -251,5 +251,17 @@
       "DEF-ACQ-REAUDIT-SELF-CERTIFICATION-AND-EVIDENCE",
       "GATE-ACQUISITION-REAUDIT"
     ]
+  },
+  {
+    "id": "DEC-ACQUISITION-QUARANTINED-HOLDS",
+    "title": "Keep exact unresolved release holds outside playable surfaces",
+    "date": "2026-12-26",
+    "status": "accepted",
+    "context": "The user approved shipping with genuinely quarantined unresolved release records, not with invented release evidence or other validation failures. The prior candidate waived failures before proving the records were absent from applicable surfaces.",
+    "optionsConsidered": ["Require a release verdict for every hidden game export", "Permit only exact, tested quarantine holds while their evidence remains open"],
+    "chosenOption": "Leave approved exact holds unresolved and report them separately from confirmed Pass B records. Block release for any leaked acquisition, recipe, gameplay surface, goal, trading or optimizer action, bad evidence, or unrelated uncertainty.",
+    "consequences": "Rollback code and generated acquisition data together to 4ad36be6444a746921d6f85b18647a35650a2c01 through the Pages workflow. Live HTML reported 4ad36be; the live route and disposition gzip bytes matched both pinned Git objects. Pages run 51930436459 published artifact 17904513775 (SHA-256 a39e42881329a03e4a3ee0809b9e352a58751519148f191986269ca2a96151f3). The artifact is time-limited; the commit retains the code and data. This is the pre-acquisition rollback target, not a candidate certification.",
+    "requiresUserApproval": false,
+    "relatedIds": ["FEAT-ACQUISITION-VERIFICATION", "GATE-ACQUISITION-REAUDIT", "QA-ACQ-REAUDIT-EXHAUSTIVE-BROWSER-VISUAL"]
   }
 ]

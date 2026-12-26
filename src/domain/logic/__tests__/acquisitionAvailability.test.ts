@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { classifyRouteAvailability } from "../../items/routeAvailabilityClassification";
 import type { AcquisitionRoute } from "../../items/normalizedFarmingData";
+import { PR } from "../../ids/prereqIds";
 import { getAcquisitionSourceAvailability, isActiveRelicOffer } from "../acquisitionAvailability";
 import vaultStatus from "../../../data/_generated/relic-vault-status.v1.auto.json";
 import type { VaultTrader } from "../../../lib/worldStateCache";
@@ -29,7 +30,14 @@ describe("acquisition availability evidence", () => {
         expect(classifyRouteAvailability(encounter)).toBe("permanent");
         expect(classifyRouteAvailability({ ...encounter, availability: "retired" })).toBe("retired");
         expect(classifyRouteAvailability({ ...encounter, evidence: [] })).toBe("unknown");
-        expect(classifyRouteAvailability({ ...encounter, sourceId: "data:resourcebyavatar/mutalist-alad-v" })).toBe("unknown");
+
+        const mutalist = route({ ...encounter, sourceId: "data:resourcebyavatar/mutalist-alad-v",
+            context: { locationLabel: "Eris" }, prerequisites: [{ kind: "quest", id: PR.PATIENT_ZERO }],
+            evidence: [encounter.evidence[0]!, { source: "warframe-wiki", dataset: "Warframe Wiki: Mutalist_Alad_V",
+                field: "Encounter and access conditions", confidence: "verified" }] });
+        expect(classifyRouteAvailability(mutalist)).toBe("permanent");
+        expect(classifyRouteAvailability({ ...mutalist, evidence: [] })).toBe("unknown");
+        expect(classifyRouteAvailability({ ...encounter, sourceId: "data:resourcebyavatar/unverified-encounter" })).toBe("unknown");
     });
 
     it("does not infer permanent access from a mission name alone", () => {
@@ -54,7 +62,8 @@ describe("acquisition availability evidence", () => {
         expect(classifyRouteAvailability(route({ sourceKind: "invasion" }))).toBe("rotational");
         expect(classifyRouteAvailability(route({ availability: "retired" }))).toBe("retired");
         expect(getAcquisitionSourceAvailability("data:node/ceres/bode")).toBe("permanent");
-        expect(getAcquisitionSourceAvailability("data:events/naberus")).toBe("event-limited");
+        expect(getAcquisitionSourceAvailability("data:events/dog-days")).toBe("event-limited");
+        expect(getAcquisitionSourceAvailability("data:events/naberus")).toBe("unknown");
         expect(getAcquisitionSourceAvailability("data:nightwave/cred-offerings")).toBe("unknown");
         expect(getAcquisitionSourceAvailability("data:missing")).toBe("unknown");
     });

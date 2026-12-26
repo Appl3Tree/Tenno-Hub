@@ -11,10 +11,16 @@ import type { OfficialRow } from "../lib/officialDropTables";
 const readGzip = (path: string) => JSON.parse(gunzipSync(readFileSync(path)).toString("utf8"));
 const rows: OfficialRow[] = readGzip("scripts/data/official-drop-rows.v1.json.gz").rows;
 const dir = "public/data/acquisition-buckets/v1/";
-const routes: AcquisitionRoute[] = readdirSync(dir).filter(f => f.endsWith(".gz")).flatMap(f => readGzip(dir + f).routes)
-    .filter((r: AcquisitionRoute) => ["data:vendor/deimos/otak", "data:node/sedna/tikoloshe", "data:node/mars/tyana-pass",
-        "data:node/duviri/endless-tier-4", "data:node/duviri/endless-tier-6"].includes(r.sourceId)
-        && ["Scorch", "Arcane Steadfast", "Seeker", "Retribution"].includes(r.rewardAlias.value));
+const routes: AcquisitionRoute[] = [];
+const fragments: AcquisitionRoute[] = [];
+for (const file of readdirSync(dir).filter(f => f.endsWith(".gz"))) {
+    for (const r of readGzip(dir + file).routes as AcquisitionRoute[]) {
+        if (r.id.startsWith("route:tyana-fragment/")) fragments.push(r);
+        else if (["data:vendor/deimos/otak", "data:node/sedna/tikoloshe", "data:node/mars/tyana-pass",
+            "data:node/duviri/endless-tier-4", "data:node/duviri/endless-tier-6"].includes(r.sourceId)
+            && ["Scorch", "Arcane Steadfast", "Seeker", "Retribution"].includes(r.rewardAlias.value)) routes.push(r);
+    }
+}
 
 describe("identified mod reward contexts", () => {
     it("uses exact standard mod paths and excludes unrelated variants", () => {
@@ -28,10 +34,8 @@ describe("identified mod reward contexts", () => {
     });
     it("preserves weekly, Mirror Defense and event contexts", () => {
         expect(routes).toHaveLength(7);
-        const fragments: AcquisitionRoute[] = readdirSync(dir).filter(f => f.endsWith(".gz"))
-            .flatMap(f => readGzip(dir + f).routes).filter((r: AcquisitionRoute) => r.id.startsWith("route:tyana-fragment/"));
         expect(fragments).toHaveLength(8);
-        expect(() => auditIdentifiedModRewards([...routes, ...fragments], rows)).not.toThrow();
+        auditIdentifiedModRewards([...routes, ...fragments], rows);
         expect(buildIdentifiedModReviews([...routes, ...fragments])).toHaveLength(15);
         expect(fragments.every(r => classifyRouteAvailability(r) === "permanent")).toBe(true);
         expect(
@@ -49,5 +53,11 @@ describe("identified mod reward contexts", () => {
         expect(classifyRouteAvailability(scorch)).toBe("event-limited");
         expect(isActionableAcquisitionSource({ sourceId: scorch.sourceId, label: "Scorch", state: "available",
             availability: "event-limited" }, true)).toBe(false);
+    });
+    it("rejects a per-item guarantee detached from its alternating Remnant milestone", () => {
+        const altered = fragments.map(r => r.context.stageLabel === "Citrine's Remnants"
+            ? { ...r, context: { ...r.context, variant: "Collect 50 Citrine's Remnants to earn both fragments." } }
+            : r);
+        expect(() => auditIdentifiedModRewards([...routes, ...altered], rows)).toThrow(/Invalid Tyana Normal Citrine's Remnants fragment route/);
     });
 });

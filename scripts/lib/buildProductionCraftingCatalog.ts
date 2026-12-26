@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { FULL_CATALOG_BASE } from "../../src/domain/catalog/loadFullCatalog";
-import { isNonPlayableCatalogRecord } from "../../src/domain/catalog/unreleasedCatalogRecords";
+import { isNonPlayableCatalogRecord, isRecordUnresolvedReleaseHold } from "../../src/domain/catalog/unreleasedCatalogRecords";
 import { isExcludedFoundryBlueprintId, isExcludedFoundryRecipe, isNonFoundryOutputCatalogId } from "../../src/domain/items/foundryRecipePolicy";
 import { validateFoundryRecipeGraphInvariants } from "../../src/domain/items/foundryRecipeValidation";
 import { WfcdCraftingProductsSchema, NormalizedRecipeSchema } from "../../src/domain/items/normalizedFarmingData";
@@ -45,8 +45,10 @@ export function buildProductionCraftingCatalog(): Record<string, RequirementReci
     const pairKey = (blueprintId: string, outputItemId: string) => JSON.stringify([blueprintId, outputItemId]);
 
     const append = (recipe: RequirementRecipe) => {
-        if (isExcludedFoundryRecipe(recipe) || isNonPlayableCatalogRecord(recipe.outputItemId)
-            || recipe.blueprints.some(bp => isNonPlayableCatalogRecord(bp.itemId))) return;
+        if (isExcludedFoundryRecipe(recipe)
+            || isNonPlayableCatalogRecord(recipe.outputItemId) || isRecordUnresolvedReleaseHold(recipe.outputItemId)
+            || recipe.blueprints.some(bp => isNonPlayableCatalogRecord(bp.itemId) || isRecordUnresolvedReleaseHold(bp.itemId))
+            || recipe.ingredients.some(ing => isNonPlayableCatalogRecord(ing.itemId) || isRecordUnresolvedReleaseHold(ing.itemId))) return;
         const keys = recipe.blueprints.map(bp => pairKey(bp.itemId, recipe.outputItemId));
         if (keys.every(key => selectedPairs.has(key))) return;
         for (const key of keys) {
@@ -58,7 +60,8 @@ export function buildProductionCraftingCatalog(): Record<string, RequirementReci
 
     const appendExact = (id: string, blueprintId: string, outputItemId: string) => {
         if (isExcludedFoundryBlueprintId(blueprintId) || isNonFoundryOutputCatalogId(outputItemId)
-            || isNonPlayableCatalogRecord(blueprintId)) return;
+            || isNonPlayableCatalogRecord(blueprintId) || isRecordUnresolvedReleaseHold(blueprintId)
+            || isNonPlayableCatalogRecord(outputItemId) || isRecordUnresolvedReleaseHold(outputItemId)) return;
         const row = exports.lookup(blueprintId, outputItemId);
         if (!row) throw new Error(`Recipe source has no exact blueprint/output match: ${blueprintId} -> ${outputItemId}`);
         append(projectExportRecipe(id, blueprintId, row));

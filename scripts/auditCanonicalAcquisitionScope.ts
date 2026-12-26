@@ -6,13 +6,14 @@ import zlib from "node:zlib";
 
 import { PREREQ_REGISTRY, type PrereqDef } from "../src/catalog/prereqs/prereqRegistry";
 import inventoryMetaJson from "../src/data/_generated/inventory-item-meta.auto.json";
+import { CONCLAVE_STRIKE_VARIANTS, DELIVERY_REDIRECT_WRAPPERS } from "../src/domain/catalog/acquisitionEligibility";
 import { getAdversaryBlueprintWrapperInfo } from "../src/domain/catalog/adversaryBlueprintWrappers";
 import { getCanonicalCatalogId } from "../src/domain/catalog/catalogIdentity";
 import { seedInventoryMeta, type InventoryMetaRecord } from "../src/domain/catalog/inventoryMetaLoader";
 import { FULL_CATALOG, type CatalogId, type CatalogRecordBase } from "../src/domain/catalog/loadFullCatalog";
 import { getResourceRewardInventoryId } from "../src/domain/catalog/resourceRewardRecords";
 import { SYNDICATE_VENDOR_CATALOG } from "../src/domain/catalog/syndicates/syndicateVendorCatalog";
-import { getNonPlayableRecordInfo } from "../src/domain/catalog/unreleasedCatalogRecords";
+import { getNonPlayableRecordInfo, isInternalRelicTemplate, isRecordUnresolvedReleaseHold } from "../src/domain/catalog/unreleasedCatalogRecords";
 import type { CodexIndexEntry } from "../src/domain/codex/codexTypes";
 import { getSyndicateDisplayName } from "../src/domain/ids/syndicateIds";
 import {
@@ -25,6 +26,10 @@ import { TIMED_BOOSTER_EFFECT_IDS, TIMED_BOOSTER_EFFECTS } from "../src/domain/i
 import { getCatalogSearchEntries } from "../src/domain/search/globalSearch";
 import { EXCLUDED_INVENTORY_PATHS } from "../src/pages/inventory/inventoryClassification";
 import { classifyExclusionReason } from "./generate/generateCodexReleaseIndex";
+import type { ProviderEvidenceRecord } from "./lib/acquisitionReauditSchema";
+import { loadOnlineAcquisitionCorpus } from "./lib/onlineAcquisitionCorpus";
+import { buildPassBReleaseCorroboration } from "./lib/passBReleaseCorroboration";
+import { loadPassBNonPlayableEvidence, type PassBNonPlayableEvidenceLookup } from "./lib/passBRetiredAndExcerpts";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -119,6 +124,7 @@ export interface ExclusionEvidence {
     pathOrFlagRule: string;
     explanation: string;
     sourceDatasets: string[];
+    sourceProof?: ProviderEvidenceRecord;
 }
 
 export interface CanonicalEntryRecord {
@@ -208,15 +214,6 @@ export interface AcquisitionScopeSummary {
     byApplicableSourceFamily: Record<SourceFamilyId, number>;
 }
 
-const GENERIC_RELIC_TEMPLATE_PATHS: Readonly<Record<string, true>> = {
-    "/Lotus/Types/Game/Projections/T0VoidProjection": true,
-    "/Lotus/Types/Game/Projections/T1VoidProjection": true,
-    "/Lotus/Types/Game/Projections/T2VoidProjection": true,
-    "/Lotus/Types/Game/Projections/T3VoidProjection": true,
-    "/Lotus/Types/Game/Projections/T4VoidProjection": true,
-    "/Lotus/Types/Game/Projections/T5VoidProjectionImmortal": true,
-};
-
 const GENERIC_SLOT_BP_RE =
     /^(?:Chassis|Neuroptics|Helmet|Systems|Harness|Wings|Carapace|Cerebrum|Fuselage|Engines|Avionics|Barrel|Receiver|Stock|Blade|Handle|Hilt|Gauntlet|Disc|Link|Lower Limb|Upper Limb|Grip|String|Pouch|Stars|Head|Motor|Guard|Ornament|Chain|Boot|Band|Buckle|Subcortex|Shell|Blueprint)\s+Blueprint$/i;
 
@@ -302,6 +299,9 @@ const SYNTHETIC_PACKAGE_LABELS: Readonly<Record<string, { name: string; category
 };
 
 const STORE_WRAPPER_REDIRECTS: Readonly<Record<string, { targetId: string; explanation: string }>> = {
+    ...Object.fromEntries([...DELIVERY_REDIRECT_WRAPPERS].map(([id, { redirectTargetId, reason }]) => [id, {
+        targetId: redirectTargetId, explanation: reason,
+    }])),
     "items:/Lotus/Types/StoreItems/Boosters/AffinityBoosterStoreItem": {
         targetId: "items:/Lotus/Types/Boosters/AffinityBooster",
         explanation: "Market/reward store wrapper that activates the canonical Affinity Booster timed effect.",
@@ -334,29 +334,13 @@ const STORE_WRAPPER_REDIRECTS: Readonly<Record<string, { targetId: string; expla
         targetId: "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitA",
         explanation: "Duplicate internal Deimos wyrm-residue record redirecting to canonical Fass Residue (items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitA).",
     },
-    "items:/Lotus/StoreItems/Types/Items/FusionTreasures/OroFusexF": {
-        targetId: "items:/Lotus/Types/Items/FusionTreasures/OroFusexF",
-        explanation: "Digital Extremes StoreItem delivery wrapper that grants the canonical Ayatan Anasa Sculpture.",
-    },
     "items:/Lotus/StoreItems/Types/Recipes/Components/OrokinCatalystBlueprint": {
         targetId: "items:/Lotus/Types/Recipes/Components/OrokinCatalystBlueprint",
         explanation: "Digital Extremes StoreItem delivery wrapper that grants the canonical Orokin Catalyst Blueprint.",
     },
-    "items:/Lotus/StoreItems/Types/Recipes/Components/OrokinReactorBlueprint": {
-        targetId: "items:/Lotus/Types/Recipes/Components/OrokinReactorBlueprint",
-        explanation: "Digital Extremes StoreItem delivery wrapper that grants the canonical Orokin Reactor Blueprint.",
-    },
     "items:/Lotus/StoreItems/Types/Items/MiscItems/UtilityUnlocker": {
         targetId: "items:/Lotus/Types/Items/MiscItems/UtilityUnlocker",
         explanation: "Digital Extremes StoreItem delivery wrapper that grants the canonical Exilus Warframe Adapter.",
-    },
-    "items:/Lotus/StoreItems/Upgrades/Mods/FusionBundles/RareFusionBundle": {
-        targetId: "currency:endo",
-        explanation: "Sortie/mission FusionBundle reward wrapper that directly awards Endo to the player's account balance.",
-    },
-    "items:/Lotus/Upgrades/Mods/FusionBundles/RareFusionBundle": {
-        targetId: "currency:endo",
-        explanation: "FusionBundle reward wrapper that directly awards Endo to the player's account balance.",
     },
     "items:/Lotus/StoreItems/Upgrades/Mods/Randomized/RawMeleeRandomMod": {
         targetId: "rivens:/Lotus/Upgrades/Mods/Randomized/RawMeleeRandomMod",
@@ -426,7 +410,7 @@ const EXCLUSION_RULE_DESCRIPTIONS: Readonly<Record<string, { pathOrFlagRule: str
         explanation: "Internal Orbiter feature toggle or state flag rather than a collectible item.",
     },
     generic_relic_template: {
-        pathOrFlagRule: "GENERIC_RELIC_TEMPLATE_PATHS (/Lotus/Types/Game/Projections/T[0-5]VoidProjection base class)",
+        pathOrFlagRule: "isInternalRelicTemplate(path) for exact projection templates",
         explanation: "Abstract engine base class for Void/Requiem Relic projections rather than a named Relic.",
     },
     internal_dev_resource: {
@@ -521,7 +505,7 @@ function isArcaneCatalogRecord(pathStr: string, categories: readonly string[]): 
 }
 
 function extractRelicProjectionMeta(uniqueName: string): { isRelicProjection: boolean; isPrimeRelated: boolean } {
-    if (GENERIC_RELIC_TEMPLATE_PATHS[uniqueName]) {
+    if (isInternalRelicTemplate(uniqueName)) {
         return { isRelicProjection: false, isPrimeRelated: false };
     }
     const isProj = /^\/Lotus\/Types\/Game\/Projections\/.+?(?:Bronze|Silver|Gold|Platinum)$/.test(uniqueName);
@@ -1056,7 +1040,7 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
     seedInventoryMeta(inventoryMetaJson as InventoryMetaRecord[]);
 
     const wfcdSync = readJson<{ sourceCommitSha: string }>(path.join(ROOT, "external/warframe-items/raw/.last-sync.json"));
-    const peSync = readJson<{ sourceCommitSha: string }>(path.join(ROOT, "external/warframe-public-export-plus/raw/.last-sync.json"));
+    const peSync = readJson<{ sourceCommitSha: string; syncedAt: string }>(path.join(ROOT, "external/warframe-public-export-plus/raw/.last-sync.json"));
 
     const rawDatasetsById = new Map<string, Set<string>>();
     const datasetRawIdSets = new Map<string, Set<string>>();
@@ -1086,7 +1070,10 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
     const exportResources = readJson<Record<string, Record<string, unknown>>>(path.join(rawPeDir, "ExportResources.json"));
     const exportGear = readJson<Record<string, Record<string, unknown>>>(path.join(rawPeDir, "ExportGear.json"));
     const exportWarframes = readJson<Record<string, Record<string, unknown>>>(path.join(rawPeDir, "ExportWarframes.json"));
-    const exportWeapons = readJson<Record<string, Record<string, unknown>>>(path.join(rawPeDir, "ExportWeapons.json"));
+    const weaponSourceFiles = ["ExportVirtuals.json", "ExportWeapons.json", "ExportRecipes.json", "dict.en.json"].map(name => ({
+        name, text: fs.readFileSync(path.join(rawPeDir, name), "utf8"),
+    }));
+    const exportWeapons = JSON.parse(weaponSourceFiles[1]!.text) as Record<string, Record<string, unknown>>;
     const exportSentinels = readJson<Record<string, Record<string, unknown>>>(path.join(rawPeDir, "ExportSentinels.json"));
     const exportUpgrades = readJson<Record<string, Record<string, unknown>>>(path.join(rawPeDir, "ExportUpgrades.json"));
     const exportSyndicates = readJson<Record<string, Record<string, unknown>>>(path.join(rawPeDir, "ExportSyndicates.json"));
@@ -1446,6 +1433,21 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
         });
     };
 
+    const weaponBaseProofs = new Map<string, ProviderEvidenceRecord>();
+    const weaponBaseReview = buildPassBReleaseCorroboration({ identities: [], publicExport: { ...peSync, files: weaponSourceFiles } });
+    for (const gamePath of Object.keys(JSON.parse(weaponSourceFiles[0]!.text))) {
+        const info = getNonPlayableRecordInfo(gamePath);
+        if (info?.label !== "Internal Weapon Base Class") continue;
+        const canonicalId = `items:${gamePath}`;
+        const proof = weaponBaseReview.find({ canonicalId, gamePath, displayName: info.label });
+        if (proof.kind !== "internal_engine_record" || wfcdByPath.has(gamePath)) {
+            throw new Error(`Weapon base exclusion must be reviewed against the current exports: ${gamePath}`);
+        }
+        weaponBaseProofs.set(gamePath, proof.record);
+        recordRawInput(canonicalId, "public-export:ExportVirtuals");
+    }
+
+    let reviewNonPlayableExclusion: PassBNonPlayableEvidenceLookup | undefined;
     const registerExclusion = (
         id: string,
         gamePath: string,
@@ -1455,12 +1457,49 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
         ruleId: string,
         customExplanation?: string,
     ): void => {
-        const meta = EXCLUSION_RULE_DESCRIPTIONS[ruleId] ?? EXCLUSION_RULE_DESCRIPTIONS.internal_farming_record!;
         const ds = [...(rawDatasetsById.get(id) ?? ["derived"])].sort();
+        const heldId = isRecordUnresolvedReleaseHold(id);
+        const held = heldId || isRecordUnresolvedReleaseHold(gamePath);
+        // An excluded alias can have the target's path here. Do not let that
+        // obscure an explicit hold or a separate registry entry on the raw ID.
+        const declared = getNonPlayableRecordInfo(id) ?? getNonPlayableRecordInfo(gamePath);
+        gamePath = heldId ? id.slice(id.indexOf(":") + 1) : declared?.path ?? gamePath;
+        displayName ||= gamePath;
+        let sourceProof: ProviderEvidenceRecord | null = null;
+        if (declared && !held) {
+            sourceProof = weaponBaseProofs.get(gamePath) ?? null;
+            if (!sourceProof) {
+                reviewNonPlayableExclusion ??= loadPassBNonPlayableEvidence(ROOT, loadOnlineAcquisitionCorpus());
+                sourceProof = reviewNonPlayableExclusion({ canonicalId: id, gamePath, displayName }, declared);
+            }
+            ruleId = declared.status === "unreleased_unverified" ? "unreleased_non_playable" : declared.status;
+            customExplanation = `${declared.reason} (${declared.evidenceLabel}: ${declared.evidenceUrl})`;
+        }
+        if (held || (declared && !sourceProof)) {
+            // A policy label is not a proof of non-release. Keep the record in
+            // the blind research inventory without asserting a playable UI surface.
+            const scopeDecision = "acquisition_bearing" as const;
+            const fam = computeApplicableSourceFamilies({
+                canonicalId: id, entityKind, category, subcategory: category, gamePath, displayName, scopeDecision,
+                isRelicRewardItem: relicRewardItemIds.has(id), isPrimeRelated: /\bPrime\b/.test(displayName),
+                hasCraftingOrConversion: Boolean(exportRecipes[gamePath]) || entityKind === "mod" || entityKind === "arcane",
+                isRequiemMod: entityKind === "mod" && /\/Immortal\//.test(gamePath),
+            });
+            canonicalMap.set(id, {
+                canonicalId: id, gamePath, displayName, entityKind, category, subcategory: category,
+                tradable: "not_applicable", aliases: [], aliasIds: [], localizedNames: [], scopeDecision, uiSurfaces: [],
+                applicableSourceFamilies: fam.applicable,
+                inapplicableSourceFamilyReasons: fam.inapplicableReasons,
+                wikiCandidateTitles: buildWikiCandidateTitles({ displayName, entityKind, category, subcategory: category, gamePath }),
+                sourceDatasets: ds,
+            });
+            return;
+        }
+        const meta = EXCLUSION_RULE_DESCRIPTIONS[ruleId] ?? EXCLUSION_RULE_DESCRIPTIONS.internal_farming_record!;
         excludedMap.set(id, {
             id,
             gamePath,
-            displayName: displayName || gamePath,
+            displayName,
             entityKind,
             category: category || "Internal",
             scopeDecision: "excluded_internal",
@@ -1469,6 +1508,7 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
                 pathOrFlagRule: meta.pathOrFlagRule,
                 explanation: customExplanation ?? meta.explanation,
                 sourceDatasets: ds,
+                ...(sourceProof && { sourceProof }),
             },
         });
     };
@@ -1782,6 +1822,11 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
             continue;
         }
 
+        if (b.entityKind === "codex_scan" && getNonPlayableRecordInfo(b.rawPathOrKey)) {
+            registerExclusion(b.canonicalId, b.rawPathOrKey, b.displayName, "codex_scan", b.category, "internal_engine_record");
+            continue;
+        }
+
         // `currency:judgement-points` represents the exact same player token as `items:/Lotus/Types/Items/MiscItems/KelaArenaToken`
         if (b.canonicalId === "currency:judgement-points") {
             registerAlias(
@@ -1985,10 +2030,16 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
     // Step 2B: FULL_CATALOG records (items, mods, modsets, rivens)
     // -----------------------------------------------------------------------
     const lithAlternateSet = new Set(LITH_G12_PAIRS.map((p) => p.alternate));
+    for (const gamePath of weaponBaseProofs.keys()) {
+        const id = `items:${gamePath}` as CatalogId;
+        const record = FULL_CATALOG.recordsById[id];
+        registerExclusion(id, gamePath, record?.displayName ?? "Internal Weapon Base Class", "item", record?.categories[0] ?? "Weapons", "internal_engine_record");
+    }
 
     for (const rec of Object.values(FULL_CATALOG.recordsById)) {
         const id = String(rec.id);
         const pathStr = rec.path;
+        if (excludedMap.has(id)) continue;
 
         // 1. Lith G12 alternate projection paths -> alias to primary
         if (lithAlternateSet.has(id)) {
@@ -2073,9 +2124,11 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
         if (!isArcane && rec.source === "items" && FULL_CATALOG.recordsById[`mods:${pathStr}` as CatalogId]) {
             const modCounterpartId = `mods:${pathStr}`;
             const modRec = FULL_CATALOG.recordsById[modCounterpartId as CatalogId]!;
-            const modExcl = !modRec.isDisplayable
-                ? "non_displayable"
-                : classifyExclusionReason(modCounterpartId, pathStr, modRec.displayName, undefined, modRec.categories);
+            // Keep counterpart resolution exact and let the canonical mod's
+            // registry proof determine whether both mirrors can be excluded.
+            const modExcl = getNonPlayableRecordInfo(pathStr) || isRecordUnresolvedReleaseHold(pathStr)
+                ? null : !modRec.isDisplayable ? "non_displayable"
+                    : classifyExclusionReason(modCounterpartId, pathStr, modRec.displayName, undefined, modRec.categories);
             if (!modExcl) {
                 registerAlias(
                     id,
@@ -2087,6 +2140,14 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
             }
             // Both mirrors represent an internal non-collectible mod record
             registerExclusion(id, pathStr, rec.displayName, "mod", "Mods", modExcl);
+            continue;
+        }
+
+        // The exact ExportWeapons parent is the collectible Zaw strike. The
+        // Conclave projection only carries its presentation, not its own reward.
+        const conclaveStrike = CONCLAVE_STRIKE_VARIANTS.get(id);
+        if (conclaveStrike) {
+            registerAlias(id, conclaveStrike.redirectTargetId, "catalog_entity_mirror", `${conclaveStrike.reason} (${conclaveStrike.wikiUrl})`);
             continue;
         }
 
@@ -2171,24 +2232,9 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
             rec.source === "items" &&
             /^\/Lotus\/Upgrades\/Focus\/(?:Attack|Defense|Power|Tactic|Ward)Lens(?:Greater|Ostron|Lua)?$/.test(pathStr);
 
-        // 6b. Confirmed non-playable / unreleased / retrieved / internal engine records ALWAYS excluded with explicit evidence
-        const nonPlayableInfo = getNonPlayableRecordInfo(pathStr);
-        if (nonPlayableInfo) {
-            const nonPlayableRuleId =
-                nonPlayableInfo.status === "retrieved_unobtainable"
-                    ? "retrieved_unobtainable"
-                    : nonPlayableInfo.status === "internal_engine_record"
-                        ? "internal_engine_record"
-                        : "unreleased_non_playable";
-            registerExclusion(
-                id,
-                pathStr,
-                rec.displayName,
-                entityKind,
-                rec.categories[0] ?? "Internal",
-                nonPlayableRuleId,
-                `${nonPlayableInfo.reason} (${nonPlayableInfo.evidenceLabel}: ${nonPlayableInfo.evidenceUrl})`,
-            );
+        // 6b. Drop declared non-playable records from research only with pinned proof.
+        if (getNonPlayableRecordInfo(pathStr)) {
+            registerExclusion(id, pathStr, rec.displayName, entityKind, rec.categories[0] ?? "Internal", "internal_engine_record");
             continue;
         }
 
@@ -2207,8 +2253,10 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
             continue;
         }
 
-        // 7. Non-displayable or internal engine exclusions (only when NOT in Codex, NOT TimedBooster, NOT SlotUnlocker, NOT FocusLens, NOT LegendaryCore, NOT Riven/Modset)
+        // 7. Internal exclusions. A release hold must remain in research scope
+        // even when the released-only Codex omits its exact record.
         if (
+            !isRecordUnresolvedReleaseHold(pathStr) &&
             !codexByCid.has(id) &&
             !isTimedBooster &&
             !isSlotUnlocker &&
@@ -2695,7 +2743,6 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
                 exportSentinels[pathStr] ??
                 exportRecipes[pathStr];
             const fallbackLabel = resolveLocalizedString(peAny?.name, dictEn) ?? humanizeLeaf(pathStr);
-            const fallbackNonPlayable = getNonPlayableRecordInfo(pathStr);
             const rawFallbackExcl =
                 getAbilityOverrideResult(rawId, { data: { ProductCategory: "Recipes", resultItemType: peAny?.resultType } })
                     ? "helminth_ability_override_script"
@@ -2708,7 +2755,6 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
                 "item",
                 "Internal",
                 fallbackExcl,
-                fallbackNonPlayable ? `${fallbackNonPlayable.reason} (${fallbackNonPlayable.evidenceLabel}: ${fallbackNonPlayable.evidenceUrl})` : undefined,
             );
             continue;
         }
@@ -2727,7 +2773,6 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
             }
             const upg = exportUpgrades[pathStr] ?? exportAvionics[pathStr];
             const upgName = resolveLocalizedString(upg?.name, dictEn) ?? humanizeLeaf(pathStr);
-            const modNonPlayable = getNonPlayableRecordInfo(pathStr);
             const excl = classifyExclusionReason(rawId, pathStr, upgName, "Mods", ["Mods"]) ?? "internal_untranslated";
             registerExclusion(
                 rawId,
@@ -2736,7 +2781,6 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
                 "mod",
                 "Mods",
                 excl,
-                modNonPlayable ? `${modNonPlayable.reason} (${modNonPlayable.evidenceLabel}: ${modNonPlayable.evidenceUrl})` : undefined,
             );
             continue;
         }
@@ -2769,6 +2813,7 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
                     orig.entityKind,
                     orig.category,
                     orig.exclusionEvidence.ruleId,
+                    orig.exclusionEvidence.explanation,
                 );
                 continue;
             }
@@ -2803,6 +2848,7 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
                     exclTarget.entityKind,
                     exclTarget.category,
                     exclTarget.exclusionEvidence.ruleId,
+                    exclTarget.exclusionEvidence.explanation,
                 );
             } else {
                 throw new Error(`Alias ${aliasId} points to missing canonical target ${resolvedTarget}`);
@@ -2959,6 +3005,8 @@ export function validateCanonicalAcquisitionScopeAccounting(inventory: Canonical
     for (const excl of inventory.excludedInternal) {
         if (
             excl.scopeDecision !== "excluded_internal" ||
+            isRecordUnresolvedReleaseHold(excl.id) || isRecordUnresolvedReleaseHold(excl.gamePath) ||
+            ((getNonPlayableRecordInfo(excl.id) || getNonPlayableRecordInfo(excl.gamePath)) && !excl.exclusionEvidence?.sourceProof) ||
             !excl.exclusionEvidence?.ruleId ||
             !excl.exclusionEvidence?.pathOrFlagRule ||
             !excl.exclusionEvidence?.explanation ||

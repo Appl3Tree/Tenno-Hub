@@ -1,13 +1,5 @@
-import { canonicalizeVendorSourceId } from "../../domain/syndicates/vendorAcquisition";
+import { normalizeAcquisitionRouteVendorIds } from "../../domain/items/acquisitionBucketLoader";
 import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
-
-function canonicalizeRoute(route: AcquisitionRoute): AcquisitionRoute {
-    const sourceId = canonicalizeVendorSourceId(route.sourceId);
-    const vendorId = route.context.vendorId ? canonicalizeVendorSourceId(route.context.vendorId) : undefined;
-    return sourceId === route.sourceId && vendorId === route.context.vendorId
-        ? route
-        : { ...route, sourceId, context: { ...route.context, ...(vendorId ? { vendorId } : {}) } };
-}
 
 function routeFactsKey(route: AcquisitionRoute): string {
     return JSON.stringify([route.rewardItemId, route.sourceId, route.sourceKind, route.context, route.availability,
@@ -15,17 +7,32 @@ function routeFactsKey(route: AcquisitionRoute): string {
         route.costs, route.costsDisposition, route.prerequisites, route.prerequisitesDisposition]);
 }
 
+const dedupeCache = new WeakMap<readonly AcquisitionRoute[], AcquisitionRoute[]>();
+
 /** Remove duplicate route rows after vendor source aliases are canonicalized. */
 export function dedupeAcquisitionRoutes(routes: readonly AcquisitionRoute[]): AcquisitionRoute[] {
-    const seen = new Set<string>();
+    const cached = dedupeCache.get(routes);
+    if (cached) return cached;
+    const seen = new Map<string, AcquisitionRoute | Set<string>>();
     const result: AcquisitionRoute[] = [];
     for (const original of routes) {
-        const route = canonicalizeRoute(original);
-        const key = routeFactsKey(route);
-        if (seen.has(key)) continue;
-        seen.add(key);
+        const route = normalizeAcquisitionRouteVendorIds(original);
+        let source = seen.get(route.sourceId);
+        if (source === undefined) {
+            seen.set(route.sourceId, route);
+        } else {
+            // Distinct sources cannot be duplicates. Only serialize facts for collisions.
+            if (!(source instanceof Set)) {
+                source = new Set([routeFactsKey(source)]);
+                seen.set(route.sourceId, source);
+            }
+            const key = routeFactsKey(route);
+            if (source.has(key)) continue;
+            source.add(key);
+        }
         result.push(route);
     }
+    dedupeCache.set(routes, result);
     return result;
 }
 

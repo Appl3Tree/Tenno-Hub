@@ -1,0 +1,722 @@
+{
+  "syndicate_arbiters_of_hexis": {
+    "bin": "STANDING_LIMIT_BIN_NORMAL",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      },
+      {
+        "level": -1,
+        "minStanding": -27000,
+        "maxStanding": -5000
+      },
+      {
+        "level": -2,
+        "minStanding": -71000,
+        "maxStanding": -27000
+      }
+    ]
+  },
+  "syndicate_cephalon_suda": {
+    "bin": "STANDING_LIMIT_BIN_NORMAL",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      },
+      {
+        "level": -1,
+        "minStanding": -27000,
+        "maxStanding": -5000
+      },
+      {
+        "level": -2,
+        "minStanding": -71000,
+        "maxStanding": -27000
+      }
+    ]
+  },
+  "syndicate_conclave": {
+    "bin": "STANDING_LIMIT_BIN_PVP",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      }
+    ]
+  },
+  "syndicate_entrati": {
+    "bin": "STANDING_LIMIT_BIN_ENTRATI",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      }
+    ]
+  },
+  "syndicate_necraloid": {
+    "bin": "STANDING_LIMIT_BIN_NECRALOID",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      }
+    ]
+  },
+  "syndicate_cavia": {
+    "bin": "STANDING_LIMIT_BIN_CAVIA",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      }
+    ]
+  },
+  "syndicate_operational_supply": {
+    "bin": "STANDING_LIMIT_BIN_NONE",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 3,
+        "minStanding": 6000,
+        "maxStanding": 500000
+      },
+      {
+        "level": 2,
+        "minStanding": 3000,
+        "maxStanding": 6000
+      },
+      {
+        "level": 1,
+        "minStanding": 1000,
+        "maxStanding": 3000
+      }
+    ]
+  },
+  "syndicate_hex_1999": {
+    "bin": "STANDING_LIMIT_BIN_HEX",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      }
+    ]
+  },
+  "syndicate_kahls_garrison": {
+    "bin": "STANDING_LIMIT_BIN_KAHL",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 4,
+        "maxStanding": 5
+      },
+      {
+        "level": 4,
+        "minStanding": 3,
+        "maxStanding": 4
+      },
+      {
+        "level": 3,
+        "minStanding": 2,
+        "maxStanding": 3
+      },
+      {
+        "level": 2,
+        "minStanding": 1,
+        "maxStanding": 2
+      },
+      {
+        "level": 1,
+        "minStanding": 0,
+        "maxStanding": 1
+      }
+    ]
+  },
+  "syndicate_new_loka": {
+    "bin": "STANDING_LIMIT_BIN_NORMAL",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      },
+      {
+        "level": -1,
+        "minStanding": -27000,
+        "maxStanding": -5000
+      },
+      {
+        "level": -2,
+        "minStanding": -71000,
+        "maxStanding": -27000
+      }
+    ]
+  },
+  "syndicate_nightcap": {
+    "bin": "STANDING_LIMIT_BIN_KAHL",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 4,
+        "maxStanding": 5
+      },
+      {
+        "level": 4,
+        "minStanding": 3,
+        "maxStanding": 4
+      },
+      {
+        "level": 3,
+        "minStanding": 2,
+        "maxStanding": 3
+      },
+      {
+        "level": 2,
+        "minStanding": 1,
+        "maxStanding": 2
+      },
+      {
+        "level": 1,
+        "minStanding": 0,
+        "maxStanding": 1
+      }
+    ]
+  },
+  "syndicate_ostron": {
+    "bin": "STANDING_LIMIT_BIN_CETUS",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      }
+    ]
+  },
+  "syndicate_quills": {
+    "bin": "STANDING_LIMIT_BIN_QUILLS",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      }
+    ]
+  },
+  "syndicate_perrin_sequence": {
+    "bin": "STANDING_LIMIT_BIN_NORMAL",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      },
+      {
+        "level": -1,
+        "minStanding": -27000,
+        "maxStanding": -5000
+      },
+      {
+        "level": -2,
+        "minStanding": -71000,
+        "maxStanding": -27000
+      }
+    ]
+  },
+  "syndicate_red_veil": {
+    "bin": "STANDING_LIMIT_BIN_NORMAL",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      },
+      {
+        "level": -1,
+        "minStanding": -27000,
+        "maxStanding": -5000
+      },
+      {
+        "level": -2,
+        "minStanding": -71000,
+        "maxStanding": -27000
+      }
+    ]
+  },
+  "syndicate_solaris_united": {
+    "bin": "STANDING_LIMIT_BIN_SOLARIS",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      }
+    ]
+  },
+  "syndicate_ventkids": {
+    "bin": "STANDING_LIMIT_BIN_VENTKIDS",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      }
+    ]
+  },
+  "syndicate_vox_solaris": {
+    "bin": "STANDING_LIMIT_BIN_VOX",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      }
+    ]
+  },
+  "syndicate_steel_meridian": {
+    "bin": "STANDING_LIMIT_BIN_NORMAL",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      },
+      {
+        "level": -1,
+        "minStanding": -27000,
+        "maxStanding": -5000
+      },
+      {
+        "level": -2,
+        "minStanding": -71000,
+        "maxStanding": -27000
+      }
+    ]
+  },
+  "syndicate_holdfasts": {
+    "bin": "STANDING_LIMIT_BIN_ZARIMAN",
+    "source": "https://browse.wf/warframe-public-export-plus/ExportSyndicates.json",
+    "titles": [
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      }
+    ]
+  },
+  "syndicate_fornax_alliance": {
+    "source": "https://wiki.warframe.com/w/Fornax_Alliance",
+    "titles": [
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      }
+    ]
+  },
+  "syndicate_cleaving_glaive": {
+    "source": "https://wiki.warframe.com/w/Cleaving_Glaive",
+    "titles": [
+      {
+        "level": 1,
+        "minStanding": 5000,
+        "maxStanding": 27000
+      },
+      {
+        "level": 2,
+        "minStanding": 27000,
+        "maxStanding": 71000
+      },
+      {
+        "level": 3,
+        "minStanding": 71000,
+        "maxStanding": 141000
+      },
+      {
+        "level": 4,
+        "minStanding": 141000,
+        "maxStanding": 240000
+      },
+      {
+        "level": 5,
+        "minStanding": 240000,
+        "maxStanding": 372000
+      }
+    ]
+  }
+}

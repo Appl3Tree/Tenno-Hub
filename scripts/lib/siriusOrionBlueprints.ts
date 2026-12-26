@@ -1,5 +1,7 @@
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { auditBlueprintRoutes, blueprintAuditCorpus, withBlueprintReceipt } from "./auditWarframeBlueprintRoutes";
+import { readPinnedRouteEvidence } from "./verifiedPrimaryPayoutRoutes";
 import type { OfficialRow } from "./officialDropTables";
 
 export const siriusOrionBlueprints = [
@@ -57,7 +59,8 @@ export function reconcileSiriusOrionBlueprints(
         for (const nodeId of missions) {
             const published = rows.filter((r) => r.sourceId === nodeId && r.label === entry.label + " Blueprint");
             const matches = current.filter((r) => r.sourceId === nodeId);
-            if (published.length !== 1 || Math.abs(published[0]!.chance - 0.1429) > 1e-9 || matches.length !== 1) {
+            if (published.length !== 1 || published[0]?.gameMode !== "Skirmish" || published[0].rotation !== undefined
+                || Math.abs(published[0].chance - 0.1429) > 1e-9 || matches.length !== 1) {
                 throw new Error("Review Sirius & Orion mission drop: " + id + " " + nodeId);
             }
             const route = matches[0]!;
@@ -71,6 +74,8 @@ export function reconcileSiriusOrionBlueprints(
             };
             updates.set(route.id, AcquisitionRouteSchema.parse({
                 ...route,
+                sourceKind: "mission",
+                rewardAlias: { ...route.rewardAlias, value: `${entry.label} Blueprint` },
                 quantityMin: 1,
                 quantityMax: 1,
                 chance: { kind: "known", value: published[0]!.chance, semantics: "table-slot" },
@@ -90,13 +95,15 @@ export function reconcileSiriusOrionBlueprints(
         }
         const vendorRoutes = current.filter((r) => r.sourceId === "data:vendor/uranus-proxima/hunhow");
         if (vendorRoutes.length !== 2) throw new Error("Review Sirius & Orion Hunhow routes: " + id);
-        for (const route of vendorRoutes) {
-            const currency = route.costs[0]?.currencyId;
-            if ((currency !== EMERALD_TALENT && currency !== CRIMSON_TALENT) || route.costs[0]?.amount !== entry.cost) {
-                throw new Error("Review Sirius & Orion Hunhow cost: " + id);
-            }
+        for (const currency of [EMERALD_TALENT, CRIMSON_TALENT]) {
+            const matches = vendorRoutes.filter(route => route.costs.length === 1
+                && route.costs[0]?.currencyId === currency && route.costs[0].amount === entry.cost);
+            if (matches.length !== 1) throw new Error("Review Sirius & Orion Hunhow cost: " + id);
+            const route = matches[0]!;
             updates.set(route.id, AcquisitionRouteSchema.parse({
                 ...route,
+                sourceKind: "vendor",
+                rewardAlias: { ...route.rewardAlias, value: `${entry.label} Blueprint` },
                 quantityMin: 1,
                 quantityMax: 1,
                 chance: { kind: "known", value: 1, semantics: "guaranteed" },
@@ -119,6 +126,8 @@ export function reconcileSiriusOrionBlueprints(
             const route = questRoutes[0]!;
             updates.set(route.id, AcquisitionRouteSchema.parse({
                 ...route,
+                sourceKind: "quest",
+                rewardAlias: { ...route.rewardAlias, value: `${entry.label} Blueprint` },
                 context: { ...route.context, locationLabel: "Jade Shadows: Constellations", availabilityWindow: "First quest completion" },
                 quantityMin: 1,
                 quantityMax: 1,
@@ -147,10 +156,22 @@ export function auditSiriusOrionBlueprints(
     rows: readonly OfficialRow[],
     officialHash: string,
 ) {
-    const actual = new Map(routes.map((r) => [r.id, r]));
-    for (const route of reconcileSiriusOrionBlueprints(routes, recipes, rows, officialHash)) {
-        if (JSON.stringify(route) !== JSON.stringify(actual.get(route.id))) {
-            throw new Error("Sirius & Orion acquisition changed: " + route.rewardItemId);
-        }
-    }
+    auditBlueprintRoutes("Sirius & Orion", routes, siriusOrionBlueprints.map(({ stem }) => `items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrion${stem}Blueprint`),
+        scoped => reconcileSiriusOrionBlueprints(scoped, recipes, rows, officialHash), expected => {
+            if (expected.sourceKind === "mission") return { ...expected, context: { tableId: expected.context.tableId,
+                nodeId: expected.sourceId, stageLabel: "Complete the Railjack mission", gameMode: "Skirmish", isEvent: false } };
+            if (expected.sourceKind === "quest") {
+                const proof = readPinnedRouteEvidence(blueprintAuditCorpus, "Jade Shadows: Constellations", "Walkthrough > Conclusion", text =>
+                    text.split("\n").find(line => line.startsWith("The player receives an inbox message from Hunhow,")
+                        && line.includes("awarding the {{WF|Sirius & Orion}} blueprint,")));
+                if (!proof || proof.sourceRevision !== "revid:2834935") throw new Error("Review pinned Constellations blueprint reward.");
+                return withBlueprintReceipt({ ...expected, context: { stageLabel: "Conclusion", availabilityWindow: "First playthrough" }, repeatability: "one-time" }, proof);
+            }
+            const proof = readPinnedRouteEvidence(blueprintAuditCorpus, "Sirius & Orion/Main", "Lead", text =>
+                /^Alternatively, the blueprints can also be purchased from \[\[Hunhow\]\] in \[\[Pontis Tower\]\] with \{\{Resource\|Emerald Talent\}\} or \{\{Resource\|Crimson Talent\}\}, .+ Each component blueprint requires 90 and the main blueprint requires 275, totaling 545 Emerald\/Crimson Talents\./m.exec(text)?.[0]);
+            if (!proof || proof.sourceRevision !== "revid:2836460") throw new Error("Review pinned Hunhow blueprint exchanges.");
+            const payment = expected.costs[0]!;
+            return withBlueprintReceipt({ ...expected, context: { tableId: `${proof.locator}/${payment.currencyId}:${payment.amount}`,
+                vendorId: expected.sourceId, variant: payment.currencyId === EMERALD_TALENT ? "Emerald Talent" : "Crimson Talent" } }, proof);
+        });
 }

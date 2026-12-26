@@ -14,7 +14,6 @@ const SOURCE_BY_PATH: ReadonlyArray<readonly [path: string, sources: string[]]> 
     ["/Lotus/Types/Recipes/Components/RelayThermicStrutBlueprint", ["data:events/pyrus-project"]],
     ["/Lotus/Types/Recipes/Components/RollerBallBlueprint", ["data:vendor/syndicate/steel-meridian"]],
     ["/Lotus/Types/Recipes/Components/ShieldDroneBallBlueprint", ["data:vendor/syndicate/cephalon-suda"]],
-    ["/Lotus/Types/Recipes/Components/StalkerBallBlueprint", ["data:nightwave/rank-reward"]],
     ["/Lotus/Types/Recipes/Components/UmbraFormaBlueprint", ["data:vendor/steel-path/teshin", "data:nightwave/rank-reward"]]
 ] as const;
 

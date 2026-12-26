@@ -5,6 +5,8 @@ import type {
     SharedRequirementPlan,
 } from "./sharedRequirementEngine";
 import type { SharedCatalogPlanArgs } from "./sharedRequirementCatalog";
+import { getCatalogIdentityIds, getRecordedOwnedStock } from "../catalog/catalogIdentity";
+import { orderFoundryRecipeBatches } from "../items/foundryRecipePolicy";
 
 export type FoundryCraftingSource = {
     label: string;
@@ -20,7 +22,7 @@ export type FoundryCraftingNode = {
     action: RequirementPlanNode["action"];
     count: number;
     owned: number;
-    inventoryQuantity: number;
+    inventoryQuantity: number | null;
     pending: number;
     planned: number;
     remaining: number;
@@ -34,7 +36,7 @@ export type FoundryStillNeededEntry = {
     catalogId: string;
     name: string;
     required: number;
-    owned: number;
+    owned: number | null;
     pending: number;
     missing: number;
     sourceHint?: string;
@@ -60,6 +62,15 @@ export type FoundryCraftingPlanSummary = {
     missingCredits: number;
     recipe: RequirementRecipe | null;
 };
+
+function omitOwnedRoot(counts: Record<string, number>, outputId: string): Record<string, number> {
+    let copy: Record<string, number> | undefined;
+    for (const id of getCatalogIdentityIds(outputId)) {
+        if (!Object.hasOwn(counts, id) || counts[id] === 0) continue;
+        (copy ??= { ...counts })[id] = 0;
+    }
+    return copy ?? counts;
+}
 
 const RARE_RESOURCE_CONVERSION_OUTPUT_IDS = new Set<string>([
     "items:/Lotus/Types/Items/MiscItems/OrokinCell",
@@ -106,6 +117,7 @@ export function toFoundryCraftingNode(
         ? node.children.map((child) => toFoundryCraftingNode(child, counts, getSourceGroup))
         : [];
     const craftChildren = isMarketOnlyBlueprintChild({ children: mappedChildren }) ? [] : mappedChildren;
+    const inventoryQuantity = getRecordedOwnedStock(node.itemId, { counts }) ?? (node.inventoryRecorded ? 0 : null);
 
     return {
         catalogId: node.itemId,
@@ -113,7 +125,7 @@ export function toFoundryCraftingNode(
         action: node.action,
         count: node.requested,
         owned: node.owned,
-        inventoryQuantity: Math.max(0, Math.floor(Number(counts[node.itemId] ?? 0) || 0)),
+        inventoryQuantity,
         pending: node.pending,
         planned: node.planned,
         remaining: node.remainingToPlan,
@@ -157,7 +169,7 @@ export function findRecipeForBlueprint(
     for (const recipes of Object.values(recipesByOutput)) {
         for (const recipe of recipes) {
             if (!recipe.blueprints.some((bp) => bp.itemId === blueprintId)) continue;
-            if (match && match.outputItemId !== recipe.outputItemId) return null;
+            if (match && match !== recipe) return null;
             match = recipe;
         }
     }
@@ -214,14 +226,8 @@ export function buildFoundryCraftingPlan(args: {
     );
 
     const blueprintRecipe = isBlueprint ? findRecipeForBlueprint(recipesByOutput, catalogId) : null;
-    const sortedOutputRecipes = !isBlueprint
-        ? [...(recipesByOutput[catalogId] ?? [])].sort(
-            (a, b) => (a.outputQuantity ?? Number.MAX_SAFE_INTEGER) - (b.outputQuantity ?? Number.MAX_SAFE_INTEGER) || a.id.localeCompare(b.id),
-        )
-        : [];
-    const outputRecipe = !isBlueprint
-        ? (sortedOutputRecipes.find((r) => r.outputItemId === catalogId) ?? sortedOutputRecipes[0] ?? null)
-        : blueprintRecipe;
+    const sortedOutputRecipes = isBlueprint ? [] : orderFoundryRecipeBatches(recipesByOutput[catalogId] ?? []);
+    const outputRecipe = sortedOutputRecipes[0] ?? null;
 
     if (isBlueprint && blueprintRecipe) {
         const targetId = blueprintRecipe.outputItemId;
@@ -232,9 +238,7 @@ export function buildFoundryCraftingPlan(args: {
         // Inspecting a blueprint asks "can I craft 1 Foundry batch using THIS specific blueprint?",
         // so already owning the finished output must not short-circuit the recipe check, and
         // multi-recipe outputs (e.g. 100x Cipher vs 1x Cipher) must pin the exact blueprint recipe.
-        const countsForBlueprintCraft: Record<string, number> = Object.prototype.hasOwnProperty.call(counts, targetId)
-            ? { ...counts, [targetId]: 0 }
-            : counts;
+        const countsForBlueprintCraft = omitOwnedRoot(counts, targetId);
         const plan = buildPlan({
             goals: [{
                 id: `detail-blueprint-output-recipe:${blueprintRecipe.id}`,
@@ -273,9 +277,7 @@ export function buildFoundryCraftingPlan(args: {
     recipePreferences[catalogId] = "craft";
     // Inspecting an output item's Crafting Tree asks "how do I craft 1 Foundry batch of this recipe?",
     // so already owning the finished output must never collapse/hide the Crafting Tree tab or its batch picker.
-    const countsForOutputCraft: Record<string, number> = Object.prototype.hasOwnProperty.call(counts, catalogId)
-        ? { ...counts, [catalogId]: 0 }
-        : counts;
+    const countsForOutputCraft = omitOwnedRoot(counts, catalogId);
     const plan = buildPlan({
         goals: [{ id: "detail-crafting-tree", type: "item", catalogId, qty: requestedQty, isActive: true }],
         inventory: { counts: countsForOutputCraft, credits },
@@ -331,7 +333,7 @@ export function collectFoundryStillNeeded(
             existing.pending = isReusable
                 ? Math.max(existing.pending, node.pending)
                 : existing.pending + node.pending;
-            existing.missing = Math.max(0, existing.required - existing.owned - existing.pending);
+            existing.missing = Math.max(0, existing.required - (existing.owned ?? 0) - existing.pending);
             if (!existing.sourceHint) {
                 const hint = node.acquisitionSources.find((s) => s.state === "available") ?? node.acquisitionSources[0];
                 if (hint?.label) existing.sourceHint = hint.label;
@@ -346,7 +348,7 @@ export function collectFoundryStillNeeded(
             required: node.count,
             owned: node.inventoryQuantity,
             pending: node.pending,
-            missing: Math.max(0, node.count - node.inventoryQuantity - node.pending),
+            missing: Math.max(0, node.count - (node.inventoryQuantity ?? 0) - node.pending),
             sourceHint: firstAvailable?.label,
         });
     }
@@ -381,7 +383,8 @@ export function summarizeFoundryReadiness(args: {
 
     const componentsToCraft: FoundryComponentToCraft[] = [];
     for (const node of nodes) {
-        const missingCount = Math.max(0, node.count - node.owned);
+        if (node.action !== "craft") continue;
+        const missingCount = node.count - node.owned - node.pending;
         if (missingCount > 0) {
             componentsToCraft.push({
                 catalogId: node.catalogId,

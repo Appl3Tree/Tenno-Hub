@@ -16,14 +16,25 @@ const cells = sources.map(([name, page]) => ({ id: "cell:" + name, sourceId: "da
     context: { enemyId: "data:resourcebyavatar/" + name, locationLabel: name === "councilor-vay-hek" ? "Earth" : "Eris", stageLabel: "Boss encounter" },
     prerequisites: [{ kind: "quest", id: "quest_" + name }], evidence: [{ source: "warframe-wiki", dataset: "Warframe Wiki: " + page, confidence: "verified", sourceUrl: "https://wiki.warframe.com/w/" + page }],
 }) as unknown as AcquisitionRoute);
-const catalog = Object.fromEntries(Object.values(pools.ids).map(path => ["items:/Lotus/Types/" + path, {}]));
+const MUTALIST_KEY_ID = "items:/Lotus/Types/Keys/InfestedAladVQuest/AssassinateInfestedAladVKey";
+const catalog = {
+    ...Object.fromEntries(Object.values(pools.ids).map(path => ["items:/Lotus/Types/" + path, {}])),
+    [MUTALIST_KEY_ID]: {},
+};
 
 describe("quest boss regional resources", () => {
     it("preserves distinct boss gates and the published regional roll", () => {
         const routes = buildQuestBossRegionalResources(cells, rows, catalog);
         expect(routes).toHaveLength(12);
-        expect(routes.filter(r => r.sourceId.endsWith("councilor-vay-hek"))).toHaveLength(4);
-        expect(routes.filter(r => r.sourceId.endsWith("mutalist-alad-v")).every(r => r.costsDisposition === "unknown")).toBe(true);
+        const oro = routes.filter(r => r.sourceId.endsWith("councilor-vay-hek"));
+        expect(oro).toHaveLength(4);
+        expect(oro.every(r => r.context.stageLabel === "Defeat Councilor Vay Hek on Oro"
+            && r.prerequisites.length === 1 && r.prerequisites[0]?.id === "mastery_rank_5")).toBe(true);
+        const mutalist = routes.filter(r => r.sourceId.endsWith("mutalist-alad-v"));
+        expect(mutalist).toHaveLength(4);
+        expect(mutalist.every(r => r.costsDisposition === "none" && r.inputDisposition === "known"
+            && r.inputs.length === 1 && r.inputs[0]?.itemId === MUTALIST_KEY_ID && r.inputs[0]?.count === 1
+            && r.context.availabilityWindow === "Host supplies and consumes one Mutalist Alad V Assassinate Key")).toBe(true);
         expect(routes.every(r => r.chance.kind === "conditional" && r.chance.trigger.kind === "known" && r.chance.trigger.value === 1)).toBe(true);
         expect(() => auditQuestBossRegionalResources([...cells, ...routes], rows, catalog)).not.toThrow();
     });

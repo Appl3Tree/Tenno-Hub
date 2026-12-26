@@ -1,5 +1,7 @@
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { hasWikiVendorListingEvidence, wikiVendorTableId } from "../../src/domain/items/wikiVendorOfferFacts";
+import { auditBlueprintRoutes, publishedBlueprintOffer } from "./auditWarframeBlueprintRoutes";
 import type { OfficialRow } from "./officialDropTables";
 
 export const nokkoBlueprints = [
@@ -8,14 +10,21 @@ export const nokkoBlueprints = [
     {stem: "Helmet", label: "Nokko Neuroptics", cost: 160, bounty: "weed-the-gardens"},
     {stem: "Systems", label: "Nokko Systems", cost: 160, bounty: "corporate-restructuring"}
 ] as const;
+const NIGHTCAP_ROWS = { "": 22, Chassis: 23, Helmet: 24, Systems: 25 } as const;
 export const FERGOLYTE = "items:/Lotus/Types/Items/MiscItems/MushroomFood";
 
 const official: SourceEvidence = {source: "official", dataset: "Warframe Update 40: The Vallis Undermind",
     field: "Deepmines bounty completion rewards, unlock order and Nightcap ranks", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/40-0-0", confidence: "verified"};
 const wiki: SourceEvidence = {source: "warframe-wiki", dataset: "Warframe Wiki: Nokko acquisition",
     field: "Nightcap's Gardener rank and Fergolyte prices", sourceUrl: "https://wiki.warframe.com/w/Nokko", confidence: "verified"};
-const sources = ["critter-liberation", "corporate-restructuring", "weed-the-gardens"];
-function sourceId(bounty: string, steel: boolean) {
+const bountyTables = {
+    "critter-liberation": "Critter Liberation",
+    "corporate-restructuring": "Corporate Restructuring",
+    "weed-the-gardens": "Weed The Gardens",
+} as const;
+type Bounty = keyof typeof bountyTables;
+const sources = Object.keys(bountyTables) as Bounty[];
+function sourceId(bounty: Bounty, steel: boolean) {
     return "data:transient/nokko-" + bounty + (steel ? bounty === "corporate-restructuring" ? "-steel-path" : "-rewards-steel-path" : "-rewards");
 }
 export function reconcileNokkoBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer, rows: OfficialRow[], officialHash: string) {
@@ -40,11 +49,14 @@ export function reconcileNokkoBlueprints(routes: readonly AcquisitionRoute[], re
             if (published.length !== slots.length || matches.length !== slots.length) throw new Error("Review Nokko slots: " + id + " " + source);
             for (const slot of slots) {
                 const row = published.find(r => r.rotation === slot.rotation && Math.abs(r.chance-slot.chance) < 1e-9);
-                const route = matches.find(r => r.context.tableId?.endsWith("/" + slot.rotation));
+                const suffix = steel && bounty === "corporate-restructuring" ? " (Steel Path)" : steel ? " Rewards (Steel Path)" : " Rewards";
+                const tableId = `transientRewards/Nokko: ${bountyTables[bounty]}${suffix}/${slot.rotation}`;
+                const route = matches.find(r => r.context.tableId === tableId);
                 if (!row || !route) throw new Error("Review Nokko reward: " + id + " " + source + slot.rotation);
                 const rarity = slot.rotation === "B" ? "Uncommon" : "Rare";
-                const name = bounty === "critter-liberation" ? "Critter Liberation" : bounty === "corporate-restructuring" ? "Corporate Restructuring" : "Weed the Garden";
-                updates.set(route.id, AcquisitionRouteSchema.parse({...route,
+                const name = bounty === "weed-the-gardens" ? "Weed the Garden" : bountyTables[bounty];
+                updates.set(route.id, AcquisitionRouteSchema.parse({...route, sourceKind: "mission",
+                    rewardAlias: { ...route.rewardAlias, value: `${entry.label} Blueprint` },
                     context: {tableId: route.context.tableId, difficulty: steel ? "Steel Path" : "Normal", locationLabel: "Deepmines, Fortuna",
                         stageLabel: rarity + " completion reward", variant: name + ". Complete The New War. Unlock bounties in order: Critter Liberation, Corporate Restructuring, Weed the Garden. Each completion grants one common, uncommon and rare reward.",
                         ...(steel ? {availabilityWindow: "Steel Path bounty types rotate every 2.5 hours after all three bounties are completed."} : {})},
@@ -58,20 +70,29 @@ export function reconcileNokkoBlueprints(routes: readonly AcquisitionRoute[], re
             }
         }
         const offer = vendor[0]!;
-        if (offer.inputs.length !== 1 || offer.inputs[0]?.itemId !== FERGOLYTE || offer.inputs[0]?.count !== entry.cost)
+        if (offer.inputDisposition !== "none" || offer.inputs.length || offer.costsDisposition !== "known"
+            || offer.costs.length !== 1 || offer.costs[0]?.currencyId !== FERGOLYTE || offer.costs[0]?.amount !== entry.cost)
             throw new Error("Review Nightcap price: " + id);
-        updates.set(offer.id, AcquisitionRouteSchema.parse({...offer, context: {vendorId: offer.sourceId,
-            locationLabel: "Nightcap, The Airlock, Fortuna", variant: "Gardener, Nightcap Rank 4"},
-            quantityMin: 1, quantityMax: 1, inputDisposition: "known", inputs: [{itemId: FERGOLYTE, count: entry.cost}],
-            costsDisposition: "none", costs: [], prerequisitesDisposition: "known",
+        const row = NIGHTCAP_ROWS[entry.stem];
+        const primaryTable = wikiVendorTableId("Nightcap", row);
+        const hasPrimaryTable = offer.context.tableId === primaryTable;
+        if (offer.context.tableId !== undefined && (!hasPrimaryTable
+            || !hasWikiVendorListingEvidence(offer.evidence, "Nightcap", row, 2834596)))
+            throw new Error("Review pinned Nightcap listing: " + id);
+        updates.set(offer.id, AcquisitionRouteSchema.parse({...offer, sourceKind: "vendor",
+            rewardAlias: { ...offer.rewardAlias, value: `${entry.label} Blueprint` }, context: {vendorId: offer.sourceId,
+            locationLabel: "Nightcap, The Airlock, Fortuna", variant: "Gardener, Nightcap Rank 4",
+            ...(hasPrimaryTable ? { tableId: primaryTable, stageLabel: "Nightcap, Gardener" } : {})},
+            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
+            inputDisposition: "none", inputs: [], prerequisitesDisposition: "known",
             prerequisites: [{kind: "quest", id: PR.NEW_WAR}, {kind: "syndicate-rank", id: "syndicate_nightcap", minimum: 4}],
             availability: "available", evidence: [...offer.evidence.filter(e => e.dataset !== official.dataset && e.dataset !== wiki.dataset), official, wiki]}));
     }
     return routes.map(r => updates.get(r.id) ?? r);
 }
 export function auditNokkoBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer, rows: OfficialRow[], officialHash: string) {
-    const expected = reconcileNokkoBlueprints(routes, recipes, rows, officialHash);
-    for (let i = 0; i < routes.length; i++)
-        if (routes[i]?.rewardItemId.startsWith("items:/Lotus/Types/Recipes/WarframeRecipes/Nokko")
-            && JSON.stringify(routes[i]) !== JSON.stringify(expected[i])) throw new Error("Nokko acquisition changed: " + routes[i]?.id);
+    auditBlueprintRoutes("Nokko", routes, nokkoBlueprints.map(({ stem }) => `items:/Lotus/Types/Recipes/WarframeRecipes/Nokko${stem}Blueprint`),
+        scoped => reconcileNokkoBlueprints(scoped, recipes, rows, officialHash),
+        (expected, shipped) => expected.sourceKind === "vendor"
+            ? publishedBlueprintOffer(expected, shipped, "Nightcap", { Fergolyte: FERGOLYTE }) : expected);
 }

@@ -9,6 +9,7 @@ import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } fr
 import { resolveExactCatalogAlias, type CatalogAliasCandidate } from "./normalizedAcquisitionRoutes";
 import offeringIdentities from "../../src/data/_generated/syndicate-offering-identities.auto.json";
 import { getProductionRecipesForBlueprint } from "../../src/domain/items/productionFarmingRecipes";
+import { FERGOLYTE } from "./nokkoBlueprints";
 
 type SourceRecord = { id: string; label: string; type: string; prereqIds?: string[] };
 type VendorRouteSource = {
@@ -92,26 +93,24 @@ function resolveCost(
 ): { input?: { itemId: string; count: number }; currency?: { currencyId: string; amount: number } } | VendorRouteDiagnostic["reason"] {
     if (cost.kind === "credits") return { currency: { currencyId: "currency:credits", amount: cost.amount } };
     if (cost.kind === "standing") return { currency: { currencyId: `currency:standing/${currencySlug(syndicateId.replace(/^syndicate_/, ""))}`, amount: cost.amount } };
+    if (cost.kind !== "currency" && cost.kind !== "item") return "unsupported-cost";
+    const amount = cost.kind === "item" ? cost.qty : cost.amount;
     if (cost.kind === "currency") {
         const currency = cost.name.trim().toLowerCase();
-        if (currency === "credit" || currency === "credits") return { currency: { currencyId: "currency:credits", amount: cost.amount } };
-        if (currency === "platinum") return { currency: { currencyId: "currency:platinum", amount: cost.amount } };
-        const resolution = resolveExactCatalogAlias(aliasIndex, cost.name);
-        if (resolution.kind === "missing") return "cost-missing";
-        if (resolution.kind === "ambiguous") return "cost-ambiguous";
-        return { input: { itemId: resolution.candidate.catalogId, count: cost.amount } };
+        if (currency === "credit" || currency === "credits") return { currency: { currencyId: "currency:credits", amount } };
+        if (currency === "platinum") return { currency: { currencyId: "currency:platinum", amount } };
     }
-    if (cost.kind === "item") {
-        // Series-specific Cred items are not interchangeable inventory identities.
-        if (syndicateId === SY.NIGHTWAVE && cost.name === "Nightwave Cred") {
-            return { currency: { currencyId: "currency:nightwave-cred", amount: cost.qty } };
-        }
-        const resolution = resolveExactCatalogAlias(aliasIndex, cost.name);
-        if (resolution.kind === "missing") return "cost-missing";
-        if (resolution.kind === "ambiguous") return "cost-ambiguous";
-        return { input: { itemId: resolution.candidate.catalogId, count: cost.qty } };
+    // Series-specific Cred items are not interchangeable inventory identities.
+    if (syndicateId === SY.NIGHTWAVE && cost.kind === "item" && cost.name === "Nightwave Cred") {
+        return { currency: { currencyId: "currency:nightwave-cred", amount } };
     }
-    return "unsupported-cost";
+    const resolution = resolveExactCatalogAlias(aliasIndex, cost.name);
+    if (resolution.kind === "missing") return "cost-missing";
+    if (resolution.kind === "ambiguous") return "cost-ambiguous";
+    const itemId = resolution.candidate.catalogId;
+    return syndicateId === SY.NIGHTCAP && itemId === FERGOLYTE
+        ? { currency: { currencyId: itemId, amount } }
+        : { input: { itemId, count: amount } };
 }
 
 function selectOfferings(source: VendorRouteSource) {

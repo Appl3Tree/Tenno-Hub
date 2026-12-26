@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import type { AcquisitionRoute, SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import snapshot from "../data/acquisition-overhaul/credit-blueprint-certifications.v1.json";
 import research from "../data/acquisition-overhaul/credit-weapon-blueprint-review-queue.v1.json";
@@ -9,7 +9,7 @@ type Recipe = { creditsCost?: number; excludeFromMarket?: boolean; resultType?: 
 /** Record exact Market blueprint purchases and reusable blueprint identity. */
 export function reconcileCreditBlueprintCertifications(routes: readonly AcquisitionRoute[], bytes: Buffer) {
     const recipes = JSON.parse(bytes.toString("utf8")) as Record<string, Recipe>;
-    const sha = createHash("sha256").update(bytes).digest("hex");
+    const sha = sha256SourceText(bytes);
     const updates = new Map<string, AcquisitionRoute>();
     const weaponEvidence = new Map(research.entries.map(e => [e.itemId, e]));
     const exceptionEvidence = new Map(exceptions.entries.map(e => [e.itemId, e]));

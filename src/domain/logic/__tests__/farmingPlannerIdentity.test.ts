@@ -1,12 +1,12 @@
 import { readFile } from "node:fs/promises";
-import { describe, expect, it } from "vitest";
-import { vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { resolveItemRequirementGraph } from "../../../catalog/items/itemRequirements";
 import { getAcquisitionByCatalogId, getAcquisitionRoutesByCatalogId } from "../../../catalog/items/itemAcquisition";
 import { FULL_CATALOG } from "../../../domain/catalog/loadFullCatalog";
 import { buildRelicGoalItemIds } from "../relicGoalExpansion";
 import { getAllRelics, scoreRelicsForItems } from "../../../domain/catalog/relicCatalog";
-import { acquisitionBucketForId, acquisitionBucketPath } from "../../items/acquisitionRouteBuckets";
+import { acquisitionBucketForId } from "../../items/acquisitionRouteBuckets";
+import { resolveAcquisitionAssetUrl } from "../../items/acquisitionAssetManifest";
 
 const FRAME_ID = "items:/Lotus/Powersuits/Rhino/RhinoPrime";
 const FRAME_BLUEPRINT_ID = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeBlueprint";
@@ -30,14 +30,19 @@ const PRIME_PARTS = [
 ] as const;
 
 describe("Rhino Prime exact component blueprint identities", () => {
-    it("loads the compressed public route snapshot only when exact routes are requested", async () => {
+    it("loads only the build's fingerprinted buckets for requested exact routes", async () => {
         const fetchMock = vi.fn(async (url: string) => {
-            const asset = url.match(/data\/(?:acquisition-fp\/buckets\/\d{3}\.[0-9a-f]{12}|acquisition-buckets\/v1\/\d{3})\.json\.gz$/)?.[0];
+            const asset = url.match(/data\/acquisition-fp\/buckets\/\d{3}\.[0-9a-f]{12}\.json\.gz$/)?.[0];
             if (!asset) throw new Error(`Unexpected acquisition asset: ${url}`);
             return new Response(await readFile(new URL(`../../../../public/${asset}`, import.meta.url)));
         });
         vi.stubGlobal("fetch", fetchMock);
         try {
+            for (const { blueprintId } of PRIME_PARTS) {
+                expect(getAcquisitionByCatalogId(blueprintId)?.sources.some((source) => source.startsWith("data:relic/"))).toBe(true);
+            }
+            expect(fetchMock).not.toHaveBeenCalled();
+
             for (const part of PRIME_PARTS) {
                 const routes = await getAcquisitionRoutesByCatalogId(part.blueprintId as never);
                 expect(routes.length).toBeGreaterThan(0);
@@ -78,9 +83,10 @@ describe("Rhino Prime exact component blueprint identities", () => {
                 }),
             ]));
             const expectedIds = [...PRIME_PARTS.map((part) => part.blueprintId), ticorPlateId, amberStarId, lavosId];
-            const expectedPaths = new Set(expectedIds.map((id) => acquisitionBucketPath(acquisitionBucketForId(id))));
-            expect(new Set(fetchMock.mock.calls.map(([url]) => url.replace(/^.*?(?=data\/(?:acquisition-fp|acquisition-buckets))/, "")))).toEqual(expectedPaths);
-            expect(fetchMock).toHaveBeenCalledTimes(expectedPaths.size);
+            const buckets = new Set(expectedIds.map(acquisitionBucketForId));
+            const expectedUrls = new Set(await Promise.all([...buckets].map((bucket) => resolveAcquisitionAssetUrl("bucket", bucket))));
+            expect(new Set(fetchMock.mock.calls.map(([url]) => url))).toEqual(expectedUrls);
+            expect(fetchMock).toHaveBeenCalledTimes(expectedUrls.size);
         } finally {
             vi.unstubAllGlobals();
         }

@@ -5561,7 +5561,7 @@
       "data:drop:8c9df595f6"
     ]
   },
-  "items:/Lotus/Types/Items/Fish/Deimos/InfestedCommonBFishItemLargeBlueprint": {
+  "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonBBlueprint": {
     "sources": [
       "data:drop:8c9df595f6"
     ]
@@ -5571,7 +5571,7 @@
       "data:drop:8c9df595f6"
     ]
   },
-  "items:/Lotus/Types/Items/Fish/Deimos/InfestedCommonDFishItemLargeBlueprint": {
+  "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyInfestedCommonDBlueprint": {
     "sources": [
       "data:drop:8c9df595f6"
     ]
@@ -5616,7 +5616,7 @@
       "data:drop:0b6e03919b"
     ]
   },
-  "items:/Lotus/Types/Items/Fish/Deimos/HybridRareAFishItemLargeBlueprint": {
+  "items:/Lotus/Types/Items/Fish/Deimos/TrophyBlueprints/FishTrophyHybridRareABlueprint": {
     "sources": [
       "data:drop:f230e2350c"
     ]

@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { auditFortunaGathering, buildFortunaGatheringReviews, FORTUNA_VEIN_CONTAINER_RESOURCES } from "../lib/openWorldResourceRoutes";
+import { auditFortunaGathering, buildCetusFishCatchRoutes, buildFortunaFishCatchRoutes, buildFortunaGatheringReviews, buildOpenWorldMiningRoutes, FORTUNA_VEIN_CONTAINER_RESOURCES } from "../lib/openWorldResourceRoutes";
+import { buildFishProcessingRoutes } from "../lib/fishProcessingRoutes";
 import { buildCatalogSharedRequirementPlan } from "../../src/domain/logic/sharedRequirementCatalog";
 import { PR } from "../../src/domain/ids/prereqIds";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 import { buildOfficialRelicAcquisitionRoutes } from "../lib/officialRelicAcquisition";
-import { buildCetusFishProcessingRoutes, buildFortunaFishProcessingRoutes, buildOpenWorldMiningRoutes } from "../lib/openWorldResourceRoutes";
 import { buildAcquisitionInputIndex } from "../lib/buildAcquisitionInputIndex";
 import { buildPlanetaryResourceRoutes } from "../lib/planetaryResourceRoutes";
 import { buildFarmingRouteAccess } from "../lib/buildFarmingRouteAccess";
 import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 
 describe("production acquisition source families", () => {
-    it("retains warm weather and exact inputs for Fortuna fish parts", () => {
+    it("keeps warm-weather catches separate from dismantling already owned Servofish", () => {
         const prefix = "items:/Lotus/Types/Items/Fish/Solaris/";
         const species = [
             ["CorpusWarmCommonFishA", "CorpusFishAnoscopicSensorItem", "data:fishing/fortuna/warm-lakes"],
@@ -22,24 +22,37 @@ describe("production acquisition source families", () => {
         const ids = species.flatMap(([fish, part]) => [
             ...["Item", "MediumItem", "LargeItem"].map((size) => prefix + fish + size), prefix + "FishParts/" + part,
         ]);
-        const routes = buildFortunaFishProcessingRoutes(Object.fromEntries(ids.map((id) => [id, {}])));
+        const catalog = Object.fromEntries(ids.map((id) => [id, {}]));
+        const catches = buildFortunaFishCatchRoutes(catalog);
+        const processing = buildFishProcessingRoutes(catalog);
         for (const [fish, part, source] of species) {
-            const fishRoutes = routes.filter((route) => route.rewardItemId.startsWith(prefix + fish));
+            const fishRoutes = catches.filter((route) => route.rewardItemId.startsWith(prefix + fish));
             expect(fishRoutes).toHaveLength(3);
             expect(fishRoutes.every((route) => route.sourceId === source && classifyRouteAvailability(route) === "rotational")).toBe(true);
-            expect(routes.filter((route) => route.rewardItemId === prefix + "FishParts/" + part)
-                .map((route) => route.inputs[0]?.itemId).sort()).toEqual(fishRoutes.map((route) => route.rewardItemId).sort());
+            const productRoutes = processing.filter((route) => route.rewardItemId === prefix + "FishParts/" + part);
+            expect(productRoutes.map((route) => route.inputs[0]?.itemId).sort()).toEqual(fishRoutes.map((route) => route.rewardItemId).sort());
+            for (const route of productRoutes) {
+                expect(route.sourceId).toBe("data:fishing/fortuna/processing");
+                expect(classifyRouteAvailability(route)).toBe("permanent");
+                expect(route.context.availabilityWindow).toBeUndefined();
+            }
         }
     });
     it("inherits complete node access only for standard official missions", () => {
-        const route = { id: "test:node", rewardItemId: "items:reward", sourceId: "data:node/test", sourceKind: "mission",
-            context: { nodeId: "data:node/test", gameMode: "Survival", isEvent: false }, prerequisites: [],
-            prerequisitesDisposition: "unknown", availability: "unknown",
-            evidence: [{ source: "official", recordKey: "Missions" }] } as unknown as AcquisitionRoute;
+        const evidence = { source: "official", dataset: "Digital Extremes published drop tables", recordKey: "Missions", confidence: "verified" } as const;
+        const rewardItemId = "items:/Lotus/Test/Reward";
+        const route: AcquisitionRoute = {
+            id: "test:node", rewardItemId, sourceId: "data:node/test", sourceKind: "mission",
+            rewardAlias: { value: "Reward", scope: "exact-source", sourceDataset: evidence.dataset, rationale: "Published mission reward", evidence },
+            context: { nodeId: "data:node/test", gameMode: "Survival", isEvent: false },
+            quantityMin: 1, quantityMax: 1, chance: { kind: "known", semantics: "table-slot", value: 0.1 },
+            inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
+            prerequisites: [], prerequisitesDisposition: "unknown", availability: "unknown", evidence: [evidence],
+        };
         const sources = { "data:node/test": { prereqIds: ["junction_earth_mars"] } };
-        expect(buildFarmingRouteAccess([route], sources)["items:reward"]?.[0]?.prerequisitesDisposition).toBe("known");
+        expect(buildFarmingRouteAccess([route], sources)[rewardItemId]?.[0]?.prerequisitesDisposition).toBe("known");
         const event = { ...route, context: { ...route.context, isEvent: true } };
-        expect(buildFarmingRouteAccess([event], sources)["items:reward"]?.[0]?.prerequisitesDisposition).toBe("partially-known");
+        expect(buildFarmingRouteAccess([event], sources)[rewardItemId]?.[0]?.prerequisitesDisposition).toBe("partially-known");
     });
     it("projects only registered regional pickups to existing missions", () => {
         const catalog = { "items:/Lotus/Types/Items/MiscItems/Nanospores": {}, "items:/Lotus/Types/Items/MiscItems/Plastids": {} };
@@ -91,22 +104,34 @@ describe("production acquisition source families", () => {
             ]));
         }
     });
-    it("preserves fish yields and inputs in the planner index", () => {
+    it("preserves the exact Charc Eel oil, meat and newly covered scale yields in the planner", () => {
         const prefix = "items:/Lotus/Types/Items/Fish/Eidolon/";
-        const ids = ["BothCommonFishAItem", "BothCommonFishAItemMedium", "BothCommonFishAItemLarge", "FishParts/EidolonFishOilItem", "FishParts/EidolonFishMeatItem"];
-        const routes = buildCetusFishProcessingRoutes(Object.fromEntries(ids.map((id) => [prefix + id, {}])));
-        expect(routes).toHaveLength(9);
-        const options = buildAcquisitionInputIndex(routes)[prefix + "FishParts/EidolonFishOilItem"]?.["data:fishing/cetus/processing"];
-        expect(options?.map((option) => option.outputQuantity).sort()).toEqual([1, 2, 3]);
-        expect(options?.every((option) => option.inputs.length === 1)).toBe(true);
+        const fish = ["BothCommonFishAItem", "BothCommonFishAItemMedium", "BothCommonFishAItemLarge"].map(id => prefix + id);
+        const parts = ["Oil", "Meat", "Scales"].map(part => `${prefix}FishParts/EidolonFish${part}Item`);
+        const catalog = Object.fromEntries([...fish, ...parts].map(id => [id, {}]));
+        expect(buildCetusFishCatchRoutes(catalog).map(route => route.rewardItemId)).toEqual(fish);
+        const planner = buildAcquisitionInputIndex(buildFishProcessingRoutes(catalog));
+        for (const [index, amounts] of [[1, 2, 3], [3, 4, 5], [2, 3, 4]].entries()) {
+            const options = planner[parts[index]!]?.["data:fishing/cetus/processing"];
+            expect(options).toHaveLength(fish.length);
+            for (const [size, outputQuantity] of amounts.entries()) {
+                expect(options).toContainEqual({ outputQuantity, inputs: [{ itemId: fish[size], count: 1 }] });
+            }
+        }
     });
-    it("preserves distinct Fortuna fish sizes and Scrap yields", () => {
+    it("keeps individual exact Synathid Scrap inputs and quantities in the planner", () => {
         const prefix = "items:/Lotus/Types/Items/Fish/Solaris/";
-        const ids = ["SolarisBothCommonFishA", "CorpusBothUncommonFishA"].flatMap((base) => ["Item", "MediumItem", "LargeItem"].map((size) => prefix + base + size));
-        ids.push(prefix + "FishParts/GenericFishScrapItem");
-        const routes = buildFortunaFishProcessingRoutes(Object.fromEntries(ids.map((id) => [id, {}])));
-        const options = buildAcquisitionInputIndex(routes)[prefix + "FishParts/GenericFishScrapItem"]?.["data:fishing/fortuna/processing"];
-        expect(options?.map((option) => option.outputQuantity).sort((a, b) => Number(a) - Number(b))).toEqual([1, 2, 3, 4, 5, 6]);
-        expect(options?.every((option) => option.inputs.length === 1)).toBe(true);
+        const fish = ["Item", "MediumItem", "LargeItem"].map(size => `${prefix}OrokinBothLegendaryFishA${size}`);
+        const scrap = `${prefix}FishParts/GenericFishScrapItem`;
+        const routes = buildFishProcessingRoutes(Object.fromEntries([...fish, scrap].map(id => [id, {}])));
+        const options = buildAcquisitionInputIndex(routes)[scrap]?.["data:fishing/fortuna/processing"];
+        expect(options).toHaveLength(3);
+        for (const [size, outputQuantity] of [4, 6, 8].entries()) {
+            expect(options).toContainEqual({ outputQuantity, inputs: [{ itemId: fish[size], count: 1 }] });
+        }
+        const adorned = routes.find(route => route.inputs[0]?.itemId === fish[1]);
+        expect(adorned?.context.variant).toBe("Adorned · undamaged");
+        expect(adorned?.prerequisites).toContainEqual({ kind: "quest", id: PR.VOX_SOLARIS });
+        expect(adorned?.costs).toEqual([]);
     });
 });

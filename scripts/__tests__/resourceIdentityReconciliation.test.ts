@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { resolveVerifiedOfficialIdentity } from "../lib/officialRewardIdentityOverrides";
 import { buildZarimanAndDeimosResourceRoutes } from "../lib/zarimanAndDeimosResourceRoutes";
+import { buildFishProcessingRoutes } from "../lib/fishProcessingRoutes";
 
 describe("verified resource identities", () => {
     it("keeps the individual Lanthorn separate from its bundle", () => {
@@ -17,12 +18,15 @@ describe("verified resource identities", () => {
         const quill = "items:/Lotus/Types/Gameplay/Zariman/Resources/ZarimanDogTagBounty";
         const fish = ["", "Medium", "Large"].map((suffix) => `${prefix}OrokinRareAFishItem${suffix}`);
         const tumor = `${prefix}FishParts/DeimosGenericSharedFishPartItem`;
-        const catalog = Object.fromEntries([quill, ...fish, tumor].map((id) => [id, {}]));
-        const routes = buildZarimanAndDeimosResourceRoutes(catalog);
-        expect(routes.filter((route) => route.rewardItemId === quill)).toHaveLength(2);
-        expect(routes.filter((route) => route.rewardItemId === tumor).map((route) => [route.inputs[0]?.itemId, route.quantityMin]))
-            .toEqual(fish.map((id, index) => [id, [2, 4, 6][index]]));
-        expect(new Set(routes.map((route) => route.id)).size).toBe(routes.length);
+        const gill = `${prefix}FishParts/DeimosGenericOrokinFishPartItem`;
+        const muscle = `${prefix}FishParts/DeimosInfestedFishCPartItem`;
+        const catalog = Object.fromEntries([quill, ...fish, tumor, gill, muscle].map((id) => [id, {}]));
+        expect(buildZarimanAndDeimosResourceRoutes(catalog).filter(route => route.rewardItemId === quill)).toHaveLength(2);
+        const routes = buildFishProcessingRoutes(catalog);
+        expect(routes.some(route => route.rewardItemId === muscle)).toBe(false);
+        for (const [index, itemId] of fish.entries()) for (const rewardItemId of [tumor, gill]) {
+            expect(routes).toContainEqual(expect.objectContaining({ rewardItemId, inputs: [{ itemId, count: 1 }], quantityMin: [2, 4, 6][index] }));
+        }
     });
 });
 

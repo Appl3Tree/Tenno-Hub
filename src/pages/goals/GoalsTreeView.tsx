@@ -8,7 +8,7 @@ import { getWfcdRequirementRecipes } from "../../domain/logic/sharedRequirementC
 import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { type ZoomState, safeInt, fmtI, clamp } from "./goalsUtils";
 import { useTrackerStore } from "../../store/store";
-import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
+import { openSearchDetailFromWorkspace } from "../../domain/search/searchDetailNavigation";
 import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { ItemAcquisitionMethods } from "../../components/acquisition/ItemAcquisitionMethods";
@@ -690,7 +690,7 @@ function collectTreePaths(root: RequirementPlanNode): string[] {
 
 function openCatalogDetail(itemId: string): void {
     const ref = getSearchDetailRefForCatalogId(itemId as CatalogId);
-    if (ref) window.location.hash = buildSearchDetailHash(ref);
+    if (ref) openSearchDetailFromWorkspace(ref);
 }
 
 function CraftingTreeRow(props: {
@@ -858,7 +858,7 @@ export function CraftingTreeModal({ title, inactivePreview, root, onClose }: {
                 onClick={(event) => event.stopPropagation()}
             >
                 <header className="flex flex-wrap items-start justify-between gap-3 border-b border-[color:var(--wf-border-subtle)] px-4 py-3 sm:px-5">
-                    <div className="flex min-w-[200px] flex-1 items-center gap-3">
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
                         <CatalogThumb catalogId={root.itemId} name={title} size="md" />
                         <div className="min-w-0 flex-1">
                             <h2 className="truncate text-base font-semibold text-[color:var(--wf-text-strong)]">{title} · Crafting Tree</h2>

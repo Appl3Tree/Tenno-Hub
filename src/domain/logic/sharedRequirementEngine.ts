@@ -1196,11 +1196,9 @@ function planItem(args: {
             recipe.blueprints.some((bp) => bp.itemId === `${itemId.slice(0, -"Component".length)}Blueprint`),
         );
     const preference = input.planPreferenceByItem?.[itemId] ?? (isCraftedFrameOrArchwingComponent ? "craft" : "acquire");
-    const pinnedMatches = pinnedRecipeId
-        ? matchingOutputRecipes.filter((recipe) => recipe.id === pinnedRecipeId)
-        : [];
-    const recipes = (pinnedMatches.length > 0 ? pinnedMatches : matchingOutputRecipes)
-        .slice()
+    const recipes = (pinnedRecipeId === undefined
+        ? matchingOutputRecipes
+        : matchingOutputRecipes.filter((recipe) => recipe.id === pinnedRecipeId))
         .sort((a, b) => a.id.localeCompare(b.id));
 
     if (availableSources.length > 0 && preference !== "craft") {

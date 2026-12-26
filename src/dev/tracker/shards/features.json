@@ -2474,8 +2474,8 @@
     "status": "verified",
     "verification": "independently_verified",
     "playerTask": "Inspect every verified acquisition method, alternative, cost, probability, non-consumed threshold, conflict disclosure, and authoritative source link for any catalog entry without unknown mechanisms or silent omissions.",
-    "priorBehavior": "Prior v1 audit failed acceptance with speculative Iron Wake /Expert/, Companion Precept /Pet|Sentinel|Beast/, and catch-all trade-only/Archived Game Record fallbacks (Primed Blunderbuss, Magnetic Might, 7 Lua Drift Mods, Adarza Claws), false exclusion of Update 37 Melee Galvanized mods, wiki-as-Official-Warframe-News mislabeling, self-signed receipts, and stale artifact hashes.",
-    "currentEvidence": "Full two-pass independent re-audit (Pass A AcquisitionBlindResearcher/PassA-v2 + distinct Pass B IndependentAcquisitionChallenger/PassB-v2): 25,352 canonical entries (24,386 acquisition_bearing, 903 inherent_or_base, 63 redirected_wrapper, 2,437 excluded non-playable/internal), 76,056 3-source provider checks (0 failed/missing), 25,352/25,352 confirmed (0 disputed, 69 released_retired validated with positive retirement evidence), 58,716 primary-verified routes (100%, 0 bare/forbidden URLs, 0 uncovered Codex, 0% core gameplay unknown), audit:acquisition-complete ok=true (0 violations), 10/10 fault-injection suites (45 tests), 19,601/19,601 real-browser rendered receipts (0 failed, exact routesSha256 508e56e9), 60 visually inspected dossiers across 9 contact sheets (Chromium & WebKit desktop dark + touch-mobile light), 10/10 multi-browser E2E matrix, 23-route smoke matrix (0 errors), 30-run paired benchmark passing all ceilings, and 0 dev leaks in dist/ (260.95 MiB).",
+    "priorBehavior": "The pre-overhaul audit counted evidence and browser results against older snapshots; those results do not verify the workbench candidate or its acquisition data.",
+    "currentEvidence": "Candidate 0d25c549 (dist artifact 2dc34b5c74dc, routes gzip SHA-256 612e88037790 / uncompressed 95085aa08001): 25,280 canonical entries, 75,840 Pass A provider pairs (0 missing/extra/fieldMismatch), 57,526 primary-verified routes (100%, 0 uncovered Codex, 0% core gameplay unknown), Pass B 24,963 confirmed / 0 disputed / 317 quarantined release holds (0 surface leaks), audit:acquisition-complete ok=true (0 violations), 4/4 Linux CI checks green, Chromium+WebKit matrix 8/8, Track B dossier workbench 740/740, priority 29x56 manifest 1,624/1,624, official 30-run desktop+throttled-mobile benchmark passing all budgets, and 103 genuinely inspected portable PNG cases (87 priority across 3 tuples + 16 full-res Track A/B captures). Owner-approved deferral: the 1,084,104-case --mode=full 56-tuple catalog visual matrix remains explicitly open post-release.",
     "entryPaths": [
       "#search-detail",
       "#/codex",
@@ -2550,13 +2550,17 @@
       "docs/product/evidence/baseline-87132c2-forensic-snapshot.json",
       "docs/product/ACQUISITION_VERIFICATION_MASTER_PROMPT.md",
       "docs/product/ACQUISITION_VERIFICATION_PLAN.md",
+      "docs/product/evidence/acquisition-reaudit-priority-browser-receipts.v2.json",
+      "docs/product/evidence/dossier-workbench-e2e.json",
+      "docs/product/evidence/acquisition-verification-e2e.json",
+      "docs/product/evidence/acquisition-verification-performance-30run.v2.json",
       "scripts/auditCompleteAcquisitionVerification.ts",
       "scripts/buildAcquisitionVerificationLedgers.ts",
       "scripts/refreshAcquisitionVerificationIncremental.ts",
       "src/dev/AcquisitionVerificationPanel.tsx"
     ],
-    "commitSha": null,
-    "nextAction": "All two-pass independent re-audit gates passed (25,352/25,352 confirmed, 0 disputed, 10/10 fault-injection suites, 19,601/19,601 rendered browser receipts, 60 visually inspected dossiers across 9 contact sheets, 10/10 multi-browser E2E matrix, 30-run paired benchmark); ready for protected PR merge and live GitHub Pages verification."
+    "commitSha": "0d25c54981e24b84ed7a00d17742d7e74cd86083",
+    "nextAction": "Merge PR #510, deploy via GitHub Pages, and verify live production; keep the 1,084,104-case --mode=full 56-tuple catalog visual matrix tracked as an explicit post-release follow-up."
   },
   {
     "id": "FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS",

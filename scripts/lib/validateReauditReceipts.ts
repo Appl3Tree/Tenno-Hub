@@ -2,6 +2,7 @@ import {
     ReauditReceiptRecordSchema,
     ReauditStageCountersSchema,
     computeReauditReceiptSha256,
+    type ConditionalClaimChance,
     type EvidenceRole,
     type InclusionDecision,
     type ProviderEvidenceRecord,
@@ -12,6 +13,7 @@ import {
     type RewardForm,
     type ScopedAcquisitionClaim,
 } from "./acquisitionReauditSchema.ts";
+import { dataSourceId } from "./normalizedAcquisitionRoutes";
 
 export const REQUIRED_ONLINE_PROVIDERS: readonly ProviderId[] = [
     "de_official",
@@ -54,6 +56,8 @@ const EXCLUDED_INCLUSION_DECISIONS: Partial<Record<InclusionDecision, true>> = {
     excluded_internal: true,
 };
 
+const EXCLUSION_EVIDENCE_ROLES = ["supports_identity_only", "supports_release", "historical_only"] as const;
+
 const GENERIC_ENTITY_NAMES: Readonly<Record<string, true>> = {
     mod: true,
     mods: true,
@@ -79,7 +83,14 @@ const GENERIC_OVERVIEW_PATH_REGEX = /\/(w|wiki)\/(Mod|Mods|Warframe|Warframes|We
 const GENERIC_OVERVIEW_LOCATOR_REGEX = /^(Mod#Acquisition|Mods#|Warframe#|Warframes#|Main_Page|Weapon#|Companion#)/i;
 const OFFICIAL_NEWS_LABEL_REGEX = /\b(official\s+warframe|official\s+de|official\s+news|de\s+official|de\s+patch\s+notes|official\s+patch\s+notes|official\s+announcement)\b/i;
 const ACCESS_ERROR_TEXT_REGEX = /\b(access_failed|timed?\s*out|rate[- ]?limit|http\s*(?:401|403|408|429|500|502|503|504)|cloudflare|blocked|econnrefused|econnreset|network error|failed retrieval)\b/i;
-const RETIREMENT_EVIDENCE_REGEX = /(\b(retired|removed|discontinued|no longer obtainable|no longer available|permanently removed|ended|replaced|succeededbysince)\b|\{\{\s*(?:Archived|NotAvailable)\b)/i;
+const RETIREMENT_EVIDENCE_REGEX = /\b(?:retired|removed|discontinued|no longer obtainable|no longer available|ended|replaced|succeededbysince|since the operation concluded|obtained the blueprint prior to its removal)\b|\{\{\s*(?:Archived|NotAvailable)\b/i;
+// The parameterless Wiki header explicitly says the event concluded on all platforms.
+// https://wiki.warframe.com/w/Template:EventOver?oldid=2089894
+const COMPLETED_EVENT_HEADER = /^\{\{EventOver\}\}(?=\r?$|\{\{Top\}\})/m;
+
+export function hasRetirementEvidenceWording(excerpt: string): boolean {
+    return RETIREMENT_EVIDENCE_REGEX.test(excerpt) || COMPLETED_EVENT_HEADER.test(excerpt);
+}
 const TRADABLE_POSITIVE_REGEX = /\b(tradable|can be traded|player trading|may be traded|tradeable)\b/i;
 const TRADABLE_NEGATIVE_REGEX = /\b(untradable|not tradable|cannot be traded|non-tradable|untradeable|not tradeable)\b/i;
 const BANNED_SIGNER_PREFIX_REGEX = /^(threesourceledgerengine|auto|self|generator)(?:[/:\s_-]|$)/i;
@@ -132,6 +143,7 @@ export const REAUDIT_FAILURE_CODES = [
     "unreleased_item_in_shipped_surface",
     "verified_released_expert_missing_from_shipped",
     "entity_classification_mismatch",
+    "pass_a_opportunity_unmapped",
     "shipped_missing_expected_claim",
     "shipped_extra_invented_claim",
     "shipped_duplicate_payout",
@@ -241,6 +253,8 @@ export interface ReauditValidationBundleInput {
     aliasResolutions?: ReauditAliasResolutionEntry[];
     domAssertions?: ReauditDomAssertionRecord[];
     artifactManifest: ReauditArtifactManifest;
+    /** Verified upstream slots for each distinct claim, established separately from receipt claims. */
+    independentClaimBindingsByCanonicalId?: ReadonlyMap<string, readonly ReauditClaimBinding[]>;
     independentExpectedClaimsByCanonicalId?: Record<string, ScopedAcquisitionClaim[]>;
 }
 
@@ -249,6 +263,27 @@ export interface ReauditValidationResult {
     failures: ReauditValidationFailure[];
     reopenedCanonicalIds: string[];
     stageCounters: ReauditStageCounters;
+}
+
+export interface ReviewedDeCategoricalPayout {
+    evidenceId: string;
+    locator: string;
+    payoutSlot: string;
+    sourceId: string;
+    sourceName: string;
+    section: string;
+    excerpt: string;
+    contentSha256: string;
+    quantity: number;
+    slotChance: number;
+    triggerChance: number | null;
+}
+
+export interface ReauditClaimBinding {
+    claimId: string;
+    opportunityIds: readonly string[];
+    /** The run must reproduce a full raw pool for these merged slots; null is a missing proof. */
+    deCategoricalPayout?: ReviewedDeCategoricalPayout | null;
 }
 
 function normalizeText(value: string): string {
@@ -350,6 +385,67 @@ function isValidEntityMentionedInExcerpt(
     return false;
 }
 
+// The publisher names the three blueprints in a shared sentence rather than repeating the suffix.
+// Treat that grammar as a typed offer, not a base-name alias for any blueprint or built item.
+function quotedFalseProfitBlueprintCredits(
+    record: ProviderEvidenceRecord, receipt: Pick<ReauditReceiptRecord, "canonicalId" | "displayName">,
+): number | undefined {
+    const tier = /^items:\/Lotus\/Types\/StoreItems\/Consumables\/Restoratives\/CreditChip(Small|Medium|Large)Blueprint$/.exec(receipt.canonicalId)?.[1];
+    const sizeName = tier === "Small" ? "Humble" : tier === "Medium" ? "Faithful" : tier === "Large" ? "Passionate" : undefined;
+    if (!sizeName) return undefined;
+    const name = `${sizeName} Void Offering`;
+    if (receipt.displayName !== `${name} Blueprint`) return undefined;
+    if (record.provider === "de_official"
+        && record.permanentUrl === "https://www.warframe.com/en/news/operation-false-profit-0"
+        && record.locator === "OPERATION FALSE PROFIT#HERE'S WHAT YOU'LL NEED TO DO") {
+        const list = /^Blueprints for three Void Offerings are available in the Market: ([^\n]+)\.$/.exec(record.excerpt)?.[1];
+        const amount = list?.split(/, (?=[A-Z])| and /).find(offer => offer.startsWith(`${name} (`))
+            ?.match(/\(([\d,]+) Credits\)$/)?.[1];
+        return amount === undefined ? undefined : Number(amount.replaceAll(",", ""));
+    }
+    const page = `https://wiki.warframe.com/w/${name.replaceAll(" ", "_")}?oldid=`;
+    if (record.provider !== "warframe_wiki" || record.evidenceRole !== "historical_only"
+        || !record.permanentUrl.startsWith(page) || record.locator !== `${name}#Acquisition`) return undefined;
+    const lines = record.excerpt.split("\n");
+    if (lines.length !== 2 || !lines[0]?.startsWith(`The ${name} could be purchased for `)
+        || !lines[0].endsWith("it was discontinued after the event officially ended.")
+        || !lines[1]?.startsWith("*Void Offerings were mistakenly released prior to the event as reusable [[blueprints]], rather than individual charges.")) return undefined;
+    const amount = /\{\{cc\|([\d,]+)\}\} from the \[\[Market\]\]/.exec(lines[0])?.[1];
+    return amount === undefined ? undefined : Number(amount.replaceAll(",", ""));
+}
+
+const CAVE_BLUEPRINT_RECIPES: Readonly<Record<string, string | undefined>> = {
+    DaxDuviriHammerBlueprint: "Sampotes",
+    DaxDuviriKatanaBlueprint: "Syam",
+    DaxDuviriMaceShieldBlueprint: "Argo & Vel",
+    DaxDuviriPolearmBlueprint: "Edun",
+    DaxDuviriTwoHandedKatanaBlueprint: "Azothane",
+};
+
+/** A first-unlock offer names the blueprint before the weapon, and quotes two distinct currencies. */
+export function quotedCaveBlueprintPathos(
+    record: Pick<ProviderEvidenceRecord, "provider" | "permanentUrl" | "locator" | "excerpt">,
+    entity: Pick<ReauditReceiptRecord, "canonicalId" | "displayName">,
+): number | undefined {
+    const leaf = /^items:\/Lotus\/Types\/Recipes\/Weapons\/(DaxDuviri\w+Blueprint)$/.exec(entity.canonicalId)?.[1];
+    const weapon = leaf && CAVE_BLUEPRINT_RECIPES[leaf];
+    if (!weapon || entity.displayName !== `${weapon} Blueprint` || record.provider !== "warframe_wiki"
+        || record.locator !== `${weapon}#Acquisition` || !URL.canParse(record.permanentUrl)) return undefined;
+    const article = new URL(record.permanentUrl);
+    const title = weapon.replaceAll(" ", "_");
+    if (article.origin !== "https://wiki.warframe.com" || !article.searchParams.has("oldid")
+        || (article.pathname !== `/w/${title}` && article.pathname !== `/w/${encodeURIComponent(title)}`)) return undefined;
+    const offer = /^The Blueprint for (.+?) can be purchased in \[\[Teshin's Cave\]\] for ([1-9]\d*) \{\{Resource\|Pathos Clamp\}\} or \{\{pc\|\d+\}\}\. Purchasing using the former will unlock the \[\[Drifter\]\]-compatible version and the (?:blueprint for a \[\[Warframes\|Warframe\]\]-compatible version|\[\[Warframes\|Warframe\]\]-compatible blueprint); purchasing using the latter will unlock both versions\.$/.exec(record.excerpt);
+    return offer?.[1] === weapon ? Number(offer[2]) : undefined;
+}
+
+export function evidenceNamesExactEntity(record: ProviderEvidenceRecord,
+    receipt: Pick<ReauditReceiptRecord, "canonicalId" | "displayName" | "aliases">): boolean {
+    return isValidEntityMentionedInExcerpt(receipt.displayName, receipt.aliases, record.excerpt)
+        || quotedFalseProfitBlueprintCredits(record, receipt) !== undefined
+        || quotedCaveBlueprintPathos(record, receipt) !== undefined;
+}
+
 function containsWholeNumberToken(text: string, value: number): boolean {
     const raw = String(value);
     const formatted = value.toLocaleString("en-US");
@@ -364,6 +460,176 @@ function containsWholeNumberToken(text: string, value: number): boolean {
         }
     }
     return false;
+}
+
+const IRON_WAKE_SOURCE_ID = "data:vendor/iron-wake/steel-meridian-surplus";
+
+function ironWakePriceIsSupported(claim: ScopedAcquisitionClaim, records: readonly ProviderEvidenceRecord[]): boolean {
+    if (claim.costs.length !== 1 || normalizeText(claim.costs[0]!.currency) !== "credits") return false;
+    const amount = claim.costs[0]!.amount;
+    const hotfixes = records.filter((record) => record.provider === "de_patch_notes"
+        && (record.permanentUrl === "https://www.warframe.com/en/patch-notes/pc/34-0-1"
+            || record.url === "https://www.warframe.com/en/patch-notes/pc/34-0-1"));
+    for (const { excerpt } of hotfixes) {
+        // The first amount is the erroneous Platinum price, not an alternate payment.
+        const correction = excerpt.match(/\binstead of ([\d,]+(?:\.\d+)?)(k)? Credits in the Steel Meridian Surplus\b/i);
+        if (correction) return amount === Number(correction[1]!.replace(/,/g, "")) * (correction[2] ? 1000 : 1);
+    }
+    if (hotfixes.length > 0) return false;
+    for (const record of records) {
+        if (record.provider !== "warframe_wiki" || record.locator !== "Flawed Mods#Details") continue;
+        const rarity = record.excerpt.match(/\bRarity\s*=\s*"(Common|Uncommon|Rare)"/i)?.[1];
+        if (!rarity) continue;
+        const tier = record.excerpt.match(new RegExp(`([\\d,]+) Credits for ${rarity}\\b`, "i"));
+        if (tier) return amount === Number(tier[1]!.replace(/,/g, ""));
+    }
+    return false;
+}
+
+function sameChance(left: number | null | undefined, right: number | null | undefined): boolean {
+    if (left == null || right == null) {
+        return left == null && right == null;
+    }
+    return Math.abs(left - right) < 1e-9;
+}
+
+const ENIGMA_MODULE = "Module:DropTables/data";
+
+/** Read the trigger and this blueprint's slot from one pinned, named Enigma deck. */
+export function readQuotedEnigmaBlueprint(
+    record: Pick<ProviderEvidenceRecord, "provider" | "permanentUrl" | "revision" | "contentSha256" | "section" | "locator" | "excerpt">,
+    canonicalId: string,
+): { sourceName: string; reward: string; trigger: number; slot: number } | null {
+    if (record.provider !== "warframe_wiki" || record.section !== ENIGMA_MODULE || !record.contentSha256) return null;
+    const revision = /^https:\/\/wiki\.warframe\.com\/w\/Module:DropTables\/data\?oldid=([1-9]\d*)$/.exec(record.permanentUrl)?.[1];
+    if (!revision || record.revision !== `revid:${revision}`) return null;
+    const recipe = /^items:\/Lotus\/Types\/Recipes\/Weapons\/(?:DaxDuviriAsymmetricalLongBowPlayerWeaponBlueprint|WeaponParts\/DaxDuviriAsymmetricalLongBow(Grip|LowerLimb|String|UpperLimb)Blueprint)$/.exec(canonicalId);
+    if (!recipe) return null;
+    const reward = recipe[1] ? `Cinta ${recipe[1].replace(/Limb$/, " Limb")} Blueprint` : "Cinta Blueprint";
+    const deck = /^\["(Duviri Enigma \((?:Archarbor|Multiplayer|Single Player)\))"\] = \{\s*BlueprintChance = ([1-9]\d*),\s*Blueprints = \{\s*([\s\S]+?)\r?\n[ \t]*\},\r?\n[ \t]*Name = "\1",$/.exec(record.excerpt);
+    if (!deck || record.locator !== `${ENIGMA_MODULE}#Containers[${deck[1]}].Blueprints`) return null;
+    const trigger = Number(deck[2]) / 100;
+    if (trigger > 1) return null;
+    const slots = new Map<string, number>();
+    let total = 0;
+    for (const line of deck[3]!.split(/\r?\n/)) {
+        const cell = /^\{ "(Cinta(?: (?:Grip|Lower Limb|String|Upper Limb))? Blueprint)", "Blueprint", ([1-9]\d*) \},?$/.exec(line.trim());
+        if (!cell || slots.has(cell[1]!)) return null;
+        const weight = Number(cell[2]);
+        slots.set(cell[1]!, weight);
+        total += weight;
+    }
+    const weight = slots.get(reward);
+    return slots.size === 5 && total === 100 && weight !== undefined
+        ? { sourceName: deck[1]!, reward, trigger, slot: weight / 100 } : null;
+}
+
+/** Alternation and pity curves establish a conditional payout, not fixed overall odds. */
+function supportsQuotedConditionalMechanic(
+    record: ProviderEvidenceRecord,
+    claim: ScopedAcquisitionClaim,
+    conditional: ConditionalClaimChance,
+): boolean {
+    if (record.provider !== "warframe_wiki" || conditional.slotSemantics !== "independent-roll") return false;
+    if (claim.sourceId === "data:node/mars/tyana-pass" && claim.methodKind === "mission_drop"
+        && record.locator === "Mirror Defense#Tyana_Pass" && conditional.slotChance === 1 && conditional.trigger.kind === "unknown") {
+        const slot = /^claim:route:tyana-fragment\/([01])\/remnants-(normal|steel-path)$/.exec(claim.claimId);
+        if (!slot) return false;
+        const [color, name] = slot[1] === "0" ? ["Blue", "Belric"] : ["Red", "Rania"];
+        const quantity = slot[2] === "normal" ? 5 : 7;
+        const lines = record.excerpt.split("\n");
+        if (lines.length !== 2) return false;
+        const [sourceLine, payoutLine] = lines;
+        return claim.canonicalId === `items:/Lotus/Types/Items/MiscItems/LastWishItems/${color}Crystal`
+            && claim.sourceName === "Tyana Pass" && claim.location === "Tyana Pass, Mars"
+            && normalizeText(conditional.condition).includes(normalizeText(`${name} Crystal Fragment`))
+            && claim.quantityMin === quantity && claim.quantityMax === quantity
+            && sourceLine!.startsWith("Tyana Pass is the primary source ")
+            && sourceLine!.includes(`{{Resource|${name} Crystal Fragment|`)
+            && payoutLine === "*Collecting 50 Citrine's Remnants awards 5 fragments (7 on [[The Steel Path]]), cycling between the two types.";
+    }
+    if (claim.sourceId !== "data:vendor/baro-ki-teer/void-surplus" || claim.methodKind !== "baro_kiteer"
+        || claim.claimId !== "claim:route:void-surplus/nobilis-signa"
+        || claim.canonicalId !== "items:/Lotus/Upgrades/Skins/Crowns/KiTeerSignaCrown"
+        || claim.sourceName !== "Void Surplus"
+        || !normalizeText(conditional.condition).includes("base chance")
+        || record.locator !== "Void Surplus#Legendary" || conditional.trigger.kind !== "known"
+        || conditional.trigger.semantics !== "guaranteed" || conditional.trigger.value !== 1) return false;
+    const lines = record.excerpt.split("\n");
+    if (lines.length !== 2) return false;
+    const [sourceLine, payoutLine] = lines;
+    const payout = /^\*\{\{Cosmetic\|Ki'Teer Nobilis Signa\}\} \((\d+(?:\.\d+)?)% drop rate \+ 4% per opened Void Surplus /.exec(payoutLine ?? "");
+    return payout !== null && sameChance(conditional.slotChance, Number(payout[1]) / 100)
+        && claim.quantityMin === 1 && claim.quantityMax === 1
+        && claim.costs.length === 1 && claim.costs[0]?.amount === 50_000 && normalizeText(claim.costs[0].currency) === "credits"
+        && sourceLine === "The '''Void Surplus''' is a lootbox sold by [[Baro Ki'Teer]] for {{cc|50,000}} once per visit.";
+}
+
+/** Read the separate percent literals in a single quoted DE source header and payout row. */
+export function readQuotedDropChances(rowExcerpt: string): { trigger: number | null; slot: number | null } {
+    const trigger = rowExcerpt.match(/\|\s*[^|\n]*?\bDrop Chance:\s*(\d+(?:\.\d+)?)%\s*\|/i)?.[1];
+    const slot = rowExcerpt.match(/\((\d+(?:\.\d+)?)%\)\s*$/)?.[1];
+    return {
+        trigger: trigger === undefined ? null : Number(trigger) / 100,
+        slot: slot === undefined ? null : Number(slot) / 100,
+    };
+}
+
+export interface RegionResourceSlot {
+    region: string;
+    reward: string;
+    quantityMin: number;
+    quantityMax: number;
+    chance: number;
+}
+
+/** Read the retained Wiki quantity cell and keep {{Math}}'s displayed rounding. */
+export function readRegionResourceSlot(row: string): RegionResourceSlot | null {
+    const cells = row.trim().split("||").map((cell) => cell.trim());
+    if (cells.length !== 5) return null;
+    const region = cells[0]!.match(/^\|\s*([^|]+)$/)?.[1];
+    const reward = cells[1]!.match(/^\{\{Resource\|([^|}]+)\}\}$/i)?.[1];
+    const quantity = cells[2]!.match(/^(\d+)(?:-(\d+))?x$/);
+    if (!region || !reward || !quantity) return null;
+    const quantityMin = Number(quantity[1]);
+    const quantityMax = Number(quantity[2] ?? quantity[1]);
+    if (quantityMin <= 0 || quantityMax < quantityMin || !Number.isSafeInteger(quantityMax)) return null;
+    const percent = cells[4]!.match(/^(\d+(?:\.\d+)?)%$/)?.[1];
+    if (percent !== undefined) return { region, reward, quantityMin, quantityMax, chance: Number(percent) / 100 };
+    const formula = cells[4]!.match(/^\{\{Math\|(\d+(?:\.\d+)?)%\s*\/\s*([1-9]\d*)\|p=y\|round=0\.01\}\}$/i);
+    if (!formula) return null;
+    return { region, reward, quantityMin, quantityMax, chance: Math.round(Number(formula[1]) * 100 / Number(formula[2])) / 10_000 };
+}
+
+export function matchesRegionResourceQuantity(
+    slot: RegionResourceSlot,
+    claim: Pick<ScopedAcquisitionClaim, "quantityMin" | "quantityMax">,
+): boolean {
+    if (slot.quantityMin !== slot.quantityMax) {
+        return slot.quantityMin === claim.quantityMin && slot.quantityMax === claim.quantityMax;
+    }
+    const quantityMin = claim.quantityMin ?? 1;
+    return slot.quantityMin === quantityMin && slot.quantityMax === (claim.quantityMax ?? quantityMin);
+}
+
+export function readRegionalTableRoll(record: ProviderEvidenceRecord, sourceId: string): { trigger: number; slot: number } | null {
+    if (record.provider !== "de_official" || record.evidenceRole !== "supports_table_trigger" || record.contentSha256 === null
+        || record.section !== "Resource Drops by Source" || !record.locator.startsWith("Resource Drops by Source :: ")) return null;
+    const [section, source, , payout] = record.excerpt.split(" | ");
+    if (section !== record.section || !source || dataSourceId(["resource-by-avatar", source]) !== sourceId
+        || !payout?.startsWith("Region Resource — ")) return null;
+    const { trigger, slot } = readQuotedDropChances(record.excerpt);
+    return trigger != null && slot != null ? { trigger, slot } : null;
+}
+
+function sameConditionalChance(left: ScopedAcquisitionClaim["conditionalChance"], right: ScopedAcquisitionClaim["conditionalChance"]): boolean {
+    if (!left || !right) return !left && !right;
+    if (left.slotSemantics !== right.slotSemantics || left.condition !== right.condition
+        || !sameChance(left.slotChance, right.slotChance) || !sameChance(left.effectiveChance, right.effectiveChance)) return false;
+    if (left.trigger.kind === "known" && right.trigger.kind === "known") {
+        return left.trigger.semantics === right.trigger.semantics && sameChance(left.trigger.value, right.trigger.value);
+    }
+    return left.trigger.kind === "unknown" && right.trigger.kind === "unknown" && left.trigger.reason === right.trigger.reason;
 }
 
 function containsDateInText(textLower: string, isoDate: string): boolean {
@@ -494,7 +760,7 @@ function isProviderRecordValidSupport(
     ) {
         return false;
     }
-    return isValidEntityMentionedInExcerpt(receipt.displayName, receipt.aliases, record.excerpt);
+    return evidenceNamesExactEntity(record, receipt);
 }
 
 function checkRewardFormAgainstExcerpt(
@@ -855,10 +1121,19 @@ export function validateReauditBundle(
         }
 
         // Release-status rules: affirmative release evidence vs unreleased/internal suppression
-        const isUnreleasedOrInternal = Boolean(
-            NON_PLAYABLE_RELEASE_STATUSES[receipt.passA.releaseStatus]
-            || EXCLUDED_INCLUSION_DECISIONS[receipt.passA.inclusionDecision],
-        );
+        const { releaseStatus, inclusionDecision } = receipt.passA;
+        const isNonPlayableRelease = NON_PLAYABLE_RELEASE_STATUSES[releaseStatus];
+        const isUnreleasedOrInternal = Boolean(isNonPlayableRelease || EXCLUDED_INCLUSION_DECISIONS[inclusionDecision]);
+        if (isNonPlayableRelease && releaseStatus !== "unresolved_release" && inclusionDecision === "playable_collectible") {
+            addFailure(
+                "entity_classification_mismatch",
+                canonicalId,
+                null,
+                `Non-playable release status "${releaseStatus}" for "${canonicalId}" contradicts Pass A inclusion as a playable collectible.`,
+                null,
+                true,
+            );
+        }
 
         const firstDistRecords = receipt.passA.firstDistribution.evidenceIds
             .map((id) => checksById.get(id))
@@ -919,6 +1194,28 @@ export function validateReauditBundle(
                     `Non-playable record "${canonicalId}" (${receipt.passA.releaseStatus}) leaked into shipped surface(s): ${leakedSurfaces.join(", ")}.`,
                 );
             }
+            if (releaseStatus === "unresolved_release") {
+                addFailure(
+                    "missing_affirmative_release_evidence",
+                    canonicalId,
+                    null,
+                    `Unresolved release status for "${canonicalId}" stays open and blocks certification until affirmative distribution or non-release evidence is verified.`,
+                );
+            } else if (!receipt.providerChecks.some((record) =>
+                // The receipt schema already validates the format of every non-null digest.
+                record.contentSha256 !== null && record.excerpt.trim().length > 0
+                && (record.httpStatus === undefined || (record.httpStatus >= 200 && record.httpStatus < 400))
+                && isProviderRecordValidSupport(record, receipt, EXCLUSION_EVIDENCE_ROLES)
+            )) {
+                addFailure(
+                    "missing_affirmative_release_evidence",
+                    canonicalId,
+                    null,
+                    `Non-playable status "${releaseStatus}" for "${canonicalId}" lacks pinned exact-entity evidence for the exclusion.`,
+                    null,
+                    true,
+                );
+            }
         }
 
         // Retired status requires BOTH prior distribution AND retirement update/event evidence
@@ -931,7 +1228,7 @@ export function validateReauditBundle(
                     "supports_acquisition",
                     "supports_release",
                     "historical_only",
-                ]) && RETIREMENT_EVIDENCE_REGEX.test(record.excerpt),
+                ]) && hasRetirementEvidenceWording(record.excerpt),
         );
         const hasPositiveRetirementEvidence =
             Boolean(receipt.passA.endOrReturnDates.retiredUpdate || receipt.passA.endOrReturnDates.retiredDate)
@@ -1005,6 +1302,17 @@ export function validateReauditBundle(
                     continue;
                 }
                 citedRecords.push(record);
+                if (record.evidenceRole === "supports_table_trigger") {
+                    // The trigger row pays a regional pool, not this item. It can
+                    // contribute as an exact component of a composed roll, or document
+                    // competing same-name container tables on an explicitly unknown payout.
+                    const allowedForClaim = claim.conditionalChance?.trigger.kind === "known"
+                        || (claim.availability === "unknown" && claim.chance == null && claim.conditionalChance == null);
+                    if (!allowedForClaim || !readRegionalTableRoll(record, claim.sourceId)) {
+                        failClaim("unsupported_claim_evidence_role", `Claim "${claim.claimId}" cites a trigger table for a different payout.`, evidenceId, true);
+                    }
+                    continue;
+                }
 
                 if (NON_SUPPORTING_EVIDENCE_ROLES[record.evidenceRole]) {
                     failClaim(
@@ -1045,7 +1353,7 @@ export function validateReauditBundle(
                         `Claim "${claim.claimId}" cites "${evidenceId}" matched to "${record.matchedEntityName ?? "null"}" instead of exact entity "${receipt.displayName}".`,
                         evidenceId,
                     );
-                } else if (!isValidEntityMentionedInExcerpt(receipt.displayName, receipt.aliases, record.excerpt)) {
+                } else if (!evidenceNamesExactEntity(record, receipt)) {
                     failClaim(
                         "evidence_excerpt_missing_exact_entity",
                         `Supporting excerpt in "${evidenceId}" does not mention exact entity "${receipt.displayName}".`,
@@ -1082,9 +1390,33 @@ export function validateReauditBundle(
                     .filter((part) => part.length > 0)
                     .join(" \n ");
 
-                // Material value checks against supporting excerpts:
+                // The exact Iron Wake offer is proved by the tier matching this mod's rarity,
+                // or by an item-specific DE correction. Unrelated numbers never prove it.
+                if (claim.sourceId === IRON_WAKE_SOURCE_ID && !ironWakePriceIsSupported(claim, validSupportingRecords)) {
+                    failClaim(
+                        "evidence_excerpt_omits_material_value",
+                        `Claim "${claim.claimId}" lacks an exact Iron Wake Credit price from the pinned Flawed Mods#Details rarity rule or DE Hotfix 34.0.1 correction.`,
+                        null,
+                        true,
+                    );
+                }
+
                 // 1) Costs
-                for (const cost of claim.costs) {
+                const cavePathos = validSupportingRecords.map(record => quotedCaveBlueprintPathos(record, receipt))
+                    .find(amount => amount !== undefined);
+                if (cavePathos !== undefined && (claim.sourceId !== "data:vendor/duviri/teshins-cave" || claim.methodKind !== "vendor_purchase"
+                    || claim.rewardForm !== "blueprint" || claim.repeatability !== "one-time" || claim.quantityMin !== 1 || claim.quantityMax !== 1
+                    || claim.costs.length !== 1 || claim.costs[0]?.amount !== cavePathos || normalizeText(claim.costs[0].currency) !== "pathos clamp")) {
+                    failClaim("evidence_excerpt_omits_material_value", `Claim "${claim.claimId}" does not match the Pathos Clamp first-unlock offer.`, null, true);
+                }
+                const offeringCredits = validSupportingRecords.map(record => quotedFalseProfitBlueprintCredits(record, receipt))
+                    .find(amount => amount !== undefined);
+                if (offeringCredits !== undefined && (claim.sourceId !== "data:market/credits" || claim.methodKind !== "vendor_purchase"
+                    || claim.availability !== "retired" || claim.rewardForm !== "blueprint" || claim.quantityMin !== 1 || claim.quantityMax !== 1
+                    || claim.costs.length !== 1 || claim.costs[0]?.amount !== offeringCredits || normalizeText(claim.costs[0].currency) !== "credits")) {
+                    failClaim("evidence_excerpt_omits_material_value", `Claim "${claim.claimId}" does not match the retired Market blueprint offer.`, null, true);
+                }
+                for (const cost of claim.sourceId === IRON_WAKE_SOURCE_ID ? [] : claim.costs) {
                     if (cost.amount > 0) {
                         const hasAmount = containsWholeNumberToken(supportingExcerptsLower, cost.amount);
                         const normCurrency = normalizeText(cost.currency);
@@ -1092,12 +1424,105 @@ export function validateReauditBundle(
                             ? normCurrency.slice(0, -1)
                             : normCurrency;
                         const hasCurrency = supportingExcerptsLower.includes(stem);
-                        if (!hasAmount || !hasCurrency) {
+                        const exactCreditTemplate = normCurrency === "credits" && validSupportingRecords.some(record =>
+                            record.provider === "warframe_wiki" && [...record.excerpt.matchAll(/\{\{\s*cc\s*\|\s*(\d[\d,]*)\s*\}\}/gi)]
+                                .some(([, amount]) => Number(amount!.replaceAll(",", "")) === cost.amount));
+                        if ((!hasAmount || !hasCurrency) && !exactCreditTemplate) {
                             failClaim(
                                 "evidence_excerpt_omits_material_value",
                                 `Claim "${claim.claimId}" cost (${cost.amount} ${cost.currency}) is not substantiated by supporting evidence excerpts.`,
                             );
                         }
+                    }
+                }
+
+                const conditional = claim.conditionalChance;
+                const categorical = input.independentClaimBindingsByCanonicalId?.get(canonicalId)
+                    ?.find(binding => binding.claimId === claim.claimId)?.deCategoricalPayout;
+                const matchedCategorical = categorical != null && claim.sourceId === categorical.sourceId
+                    && claim.sourceName === categorical.sourceName && claim.payoutSlot === categorical.payoutSlot
+                    && claim.quantityMin === categorical.quantity && claim.quantityMax === categorical.quantity
+                    && validSupportingRecords.some(record => record.evidenceId === categorical.evidenceId
+                        && record.provider === "de_official" && record.evidenceRole === "supports_acquisition"
+                        && record.section === categorical.section && record.locator === categorical.locator
+                        && record.contentSha256 === categorical.contentSha256 && record.revision === `sha256:${categorical.contentSha256}`
+                        && record.excerpt === categorical.excerpt);
+                if (categorical !== undefined && !matchedCategorical) {
+                    failClaim("evidence_excerpt_omits_material_value", "Merged DE slots must cite the exact independently replayed complete categorical pool.", null, true);
+                } else if (matchedCategorical && categorical.triggerChance === null
+                    && (conditional || claim.chanceSemantics !== "table-slot" || !sameChance(claim.chance, categorical.slotChance))) {
+                    failClaim("shipped_chance_value_mismatch", "Merged DE slots must use the sum of distinct categorical slots per payout.", null, true);
+                }
+                const enemyPayout = matchedCategorical && categorical.triggerChance !== null ? categorical : null;
+                if (!conditional && enemyPayout) {
+                    failClaim("shipped_chance_value_mismatch", "Merged enemy mod slots must keep the independent outer trigger separate.", null, true);
+                }
+                if (conditional) {
+                    const categoricalTrigger = enemyPayout?.triggerChance ?? null;
+                    const categoricalMatch = enemyPayout !== null && categoricalTrigger !== null && conditional.trigger.kind === "known"
+                        && conditional.trigger.semantics === "independent-roll" && conditional.slotSemantics === "table-slot"
+                        && sameChance(conditional.trigger.value, categoricalTrigger) && sameChance(conditional.slotChance, enemyPayout.slotChance);
+                    if (categoricalTrigger !== null && !categoricalMatch) {
+                        failClaim("shipped_chance_value_mismatch", "Merged enemy mod slots must preserve the printed conditional sum and independent outer trigger.", null, true);
+                    }
+                    let slotSupported = categoricalMatch;
+                    let statefulMechanicSupported = false;
+                    let effectiveChance: number | null = categoricalMatch ? categoricalTrigger * conditional.slotChance : null;
+                    for (const record of validSupportingRecords) {
+                        if (record.evidenceRole !== "supports_acquisition" || record.evidenceId === categorical?.evidenceId) continue;
+                        if (claim.sourceId === "data:duviri/enigma") {
+                            if (claim.methodKind !== "other" || claim.rewardForm !== "blueprint" || claim.location !== "Duviri"
+                                || claim.quantityMin !== 1 || claim.quantityMax !== 1 || claim.costs.length !== 0
+                                || claim.payoutSlot !== record.locator || conditional.slotSemantics !== "table-slot"
+                                || conditional.condition !== "The Enigma puzzle rolls a Cinta blueprint"
+                                || conditional.trigger.kind !== "known" || conditional.trigger.semantics !== "independent-roll") continue;
+                            const deck = readQuotedEnigmaBlueprint(record, claim.canonicalId);
+                            if (!deck || deck.sourceName !== claim.sourceName || !sameChance(deck.slot, conditional.slotChance)) continue;
+                            slotSupported = true;
+                            if (sameChance(deck.trigger, conditional.trigger.value)) effectiveChance = deck.trigger * deck.slot;
+                        } else if (record.provider === "de_official") {
+                            const header = record.excerpt.split("|", 2)[1];
+                            if (header === undefined || normalizeText(header) !== normalizeText(claim.sourceName)) continue;
+                            const { slot, trigger } = readQuotedDropChances(record.excerpt);
+                            if (slot == null || !sameChance(slot, conditional.slotChance)) continue;
+                            slotSupported = true;
+                            if (conditional.trigger.kind === "known" && trigger != null
+                                && conditional.trigger.semantics === "independent-roll" && conditional.slotSemantics === "table-slot"
+                                && sameChance(trigger, conditional.trigger.value)) {
+                                effectiveChance = trigger * slot;
+                            }
+                        } else if (record.provider === "warframe_wiki" && record.locator === "Region Resource#Calculated_Drop_Chances"
+                            && conditional.slotSemantics === "table-slot") {
+                            const cell = readRegionResourceSlot(record.excerpt);
+                            const region = claim.location === "Plains of Eidolon" ? "Earth" : claim.location;
+                            if (!cell || normalizeText(cell.region) !== normalizeText(region)
+                                || !isValidEntityMentionedInExcerpt(receipt.displayName, receipt.aliases, cell.reward)
+                                || !matchesRegionResourceQuantity(cell, claim)) continue;
+                            if (conditional.trigger.kind === "unknown") {
+                                slotSupported ||= sameChance(cell.chance, conditional.slotChance);
+                                continue;
+                            }
+                            if (conditional.trigger.semantics !== "independent-roll") continue;
+                            for (const triggerRecord of citedRecords) {
+                                const roll = readRegionalTableRoll(triggerRecord, claim.sourceId);
+                                if (!roll || !sameChance(roll.trigger, conditional.trigger.value)
+                                    || !sameChance(roll.slot * cell.chance, conditional.slotChance)) continue;
+                                slotSupported = true;
+                                effectiveChance = roll.trigger * roll.slot * cell.chance;
+                            }
+                        } else if (supportsQuotedConditionalMechanic(record, claim, conditional)) {
+                            slotSupported = true;
+                            statefulMechanicSupported = true;
+                        }
+                    }
+                    if (!slotSupported) {
+                        failClaim("evidence_excerpt_omits_material_value", `Conditional slot ${conditional.slotChance} lacks a matching source-scoped quote.`, null, true);
+                    }
+                    if (conditional.trigger.kind === "known" && effectiveChance == null && !statefulMechanicSupported) {
+                        failClaim("evidence_excerpt_omits_material_value", `Conditional trigger ${conditional.trigger.value} must be quoted with the exact payout slot, not an overall chance or another table.`, null, true);
+                    }
+                    if (claim.chance != null || claim.chanceBasis != null || claim.chanceSemantics || !sameChance(conditional.effectiveChance, effectiveChance)) {
+                        failClaim("shipped_chance_value_mismatch", "Conditional chance must keep the published values separate and only carry a verified derived product.", null, true);
                     }
                 }
 
@@ -1135,7 +1560,11 @@ export function validateReauditBundle(
                     && claim.methodKind !== "retired_historical"
                     && claim.methodKind !== "other"
                 ) {
-                    if (!supportingExcerptsLower.includes(normalizeText(claim.sourceName))) {
+                    const normSourceName = normalizeText(claim.sourceName);
+                    const corroboratedByRegionalTrigger = citedRecords.some(record =>
+                        readRegionalTableRoll(record, claim.sourceId) !== null
+                        && normalizeText(record.excerpt.split(" | ", 2)[1]!) === normSourceName);
+                    if (!supportingExcerptsLower.includes(normSourceName) && !corroboratedByRegionalTrigger) {
                         failClaim(
                             "evidence_excerpt_omits_material_value",
                             `Claim "${claim.claimId}" sourceName "${claim.sourceName}" is not substantiated by supporting evidence excerpts.`,
@@ -1164,7 +1593,11 @@ export function validateReauditBundle(
                 }
 
                 // 6) Reward form consistency with excerpt
-                const rewardFormError = checkRewardFormAgainstExcerpt(claim.rewardForm, supportingExcerptsLower);
+                const typedIdentity = receipt.providerChecks.find((record) => record.provider === "corroborating"
+                    && record.evidenceRole === "supports_identity_only" && record.locator === `All.json#${canonicalId.slice(canonicalId.indexOf(":") + 1)}`
+                    && isProviderRecordValidSupport(record, receipt, ["supports_identity_only"]));
+                const formExcerpts = typedIdentity ? `${supportingExcerptsLower} \n ${normalizeText(typedIdentity.excerpt)}` : supportingExcerptsLower;
+                const rewardFormError = checkRewardFormAgainstExcerpt(claim.rewardForm, formExcerpts);
                 if (rewardFormError) {
                     failClaim("evidence_excerpt_contradicts_reward_form", `Claim "${claim.claimId}": ${rewardFormError}`);
                 }
@@ -1281,9 +1714,48 @@ export function validateReauditBundle(
             releasedCount += 1;
         }
 
-        // 2. Reconcile shipped snapshot against receipt & independent expectations
+        // 2. Reconcile shipped snapshot against receipt & independent expectations.
+        const expectedClaimIds = new Set<string>();
+        const expectedOpportunityIds = new Set(receipt.passA.expectedClaimIds);
+        const seenIndependentIds = new Set<string>();
+        const bindings = input.independentClaimBindingsByCanonicalId?.get(canonicalId);
+        for (const { claimId, opportunityIds } of bindings ?? []) {
+            const uniqueIds = new Set(opportunityIds);
+            if (!claimId || expectedClaimIds.has(claimId) || opportunityIds.length === 0 || uniqueIds.size !== opportunityIds.length
+                || opportunityIds.some((id) => !expectedOpportunityIds.has(id) || seenIndependentIds.has(id))) {
+                addFailure("pass_a_opportunity_unmapped", canonicalId, claimId,
+                    `Pass A claim "${claimId}" has an invalid or repeated opportunity binding.`, null, true);
+                continue;
+            }
+            expectedClaimIds.add(claimId);
+            for (const id of opportunityIds) seenIndependentIds.add(id);
+        }
+        const seenExpectedIds = new Set<string>();
+        for (const independentId of receipt.passA.expectedClaimIds) {
+            if (seenExpectedIds.has(independentId) || (input.independentClaimBindingsByCanonicalId && !seenIndependentIds.has(independentId))) {
+                addFailure("pass_a_opportunity_unmapped", canonicalId, independentId,
+                    `Pass A expected ID "${independentId}" lacks a unique exact payout binding.`, null, true);
+            }
+            seenExpectedIds.add(independentId);
+            if (!input.independentClaimBindingsByCanonicalId) expectedClaimIds.add(independentId);
+        }
+        const receiptClaimIds = new Set(receipt.claims.map((claim) => claim.claimId));
+        for (const claimId of expectedClaimIds) {
+            if (!receiptClaimIds.has(claimId)) {
+                addFailure("shipped_missing_expected_claim", canonicalId, claimId, `Pass A expected claim "${claimId}" is missing from the receipt.`, null, true);
+            }
+        }
+        for (const claimId of receiptClaimIds) {
+            if (!expectedClaimIds.has(claimId)) {
+                addFailure("shipped_extra_invented_claim", canonicalId, claimId, `Receipt claim "${claimId}" has no exact independent Pass A expectation.`, null, true);
+            }
+        }
         const shipped = input.shippedByCanonicalId[canonicalId];
-        if (shipped) {
+        if (!shipped) {
+            for (const claimId of expectedClaimIds) {
+                addFailure("shipped_missing_expected_claim", canonicalId, claimId, `Expected claim "${claimId}" has no shipped entity.`, null, true);
+            }
+        } else {
             if (isUnreleasedOrInternal && shipped.claims.length > 0) {
                 for (const shippedClaim of shipped.claims) {
                     addFailure(
@@ -1377,6 +1849,10 @@ export function validateReauditBundle(
 
             const expectedById = new Map<string, ScopedAcquisitionClaim>();
             for (const claim of expectedClaims) {
+                if (!expectedClaimIds.has(claim.claimId) && input.independentExpectedClaimsByCanonicalId?.[canonicalId]) {
+                    addFailure("pass_a_opportunity_unmapped", canonicalId, claim.claimId,
+                        `Independently expected claim "${claim.claimId}" is missing from the Pass A mapping.`, null, true);
+                }
                 expectedById.set(claim.claimId, claim);
             }
 
@@ -1394,7 +1870,7 @@ export function validateReauditBundle(
                     normalizeText(claim.payoutSlot ?? ""),
                 ].join("|");
 
-            for (const claim of expectedClaims) {
+            for (const claim of expectedById.values()) {
                 const key = semanticPayoutKey(claim);
                 expectedSemanticCounts.set(key, (expectedSemanticCounts.get(key) ?? 0) + 1);
             }
@@ -1424,7 +1900,8 @@ export function validateReauditBundle(
                     seenShippedSemanticKeys.set(semKey, shippedClaim.claimId);
                 }
 
-                if (!expectedById.has(shippedClaim.claimId)) {
+                // The same extra ID can occur in both views; report it once.
+                if (!expectedClaimIds.has(shippedClaim.claimId) && !receiptClaimIds.has(shippedClaim.claimId)) {
                     addFailure(
                         "shipped_extra_invented_claim",
                         canonicalId,
@@ -1437,7 +1914,7 @@ export function validateReauditBundle(
             // Detect collapsed reward slots: expected has >=2 claims sharing (sourceId, methodKind) with distinct payoutSlots,
             // while shipped has fewer claims for that (sourceId, methodKind).
             const expectedSlotGroups = new Map<string, ScopedAcquisitionClaim[]>();
-            for (const expectedClaim of expectedClaims) {
+            for (const expectedClaim of expectedById.values()) {
                 if (expectedClaim.payoutSlot) {
                     const groupKey = `${expectedClaim.sourceId}|${expectedClaim.methodKind}`;
                     const list = expectedSlotGroups.get(groupKey) ?? [];
@@ -1467,16 +1944,16 @@ export function validateReauditBundle(
                 }
             }
 
-            // Compare each expected claim against shipped
-            for (const expectedClaim of expectedClaims) {
-                const shippedClaim = shippedById.get(expectedClaim.claimId);
+            // Compare each expected claim against shipped.
+            for (const claimId of expectedClaimIds) {
+                const shippedClaim = shippedById.get(claimId);
                 if (!shippedClaim) {
-                    addFailure(
-                        "shipped_missing_expected_claim",
-                        canonicalId,
-                        expectedClaim.claimId,
-                        `Expected claim "${expectedClaim.claimId}" (${expectedClaim.sourceName}) is missing from shipped claims.`,
-                    );
+                    addFailure("shipped_missing_expected_claim", canonicalId, claimId, `Expected claim "${claimId}" is missing from shipped claims.`, null, true);
+                    continue;
+                }
+                const expectedClaim = expectedById.get(claimId);
+                if (!expectedClaim) {
+                    addFailure("pass_a_opportunity_unmapped", canonicalId, claimId, `Expected claim "${claimId}" lacks material fields for comparison.`, null, true);
                     continue;
                 }
 
@@ -1492,7 +1969,7 @@ export function validateReauditBundle(
                     );
                 }
 
-                if (shippedClaim.chanceBasis !== expectedClaim.chanceBasis) {
+                if (shippedClaim.chanceBasis !== expectedClaim.chanceBasis || shippedClaim.chanceSemantics !== expectedClaim.chanceSemantics) {
                     addFailure(
                         "shipped_chance_basis_mismatch",
                         canonicalId,
@@ -1502,14 +1979,14 @@ export function validateReauditBundle(
                 }
 
                 if (
-                    shippedClaim.chance !== expectedClaim.chance
-                    && !(shippedClaim.chance == null && expectedClaim.chance == null)
+                    (shippedClaim.chance !== expectedClaim.chance && !(shippedClaim.chance == null && expectedClaim.chance == null))
+                    || !sameConditionalChance(shippedClaim.conditionalChance, expectedClaim.conditionalChance)
                 ) {
                     addFailure(
                         "shipped_chance_value_mismatch",
                         canonicalId,
                         expectedClaim.claimId,
-                        `Shipped chance (${String(shippedClaim.chance)}) mismatches expected (${String(expectedClaim.chance)}).`,
+                        `Shipped chance or conditional factors mismatch expected values for "${expectedClaim.claimId}".`,
                     );
                 }
 
@@ -1540,6 +2017,15 @@ export function validateReauditBundle(
                 if (shippedClaim.rewardForm !== expectedClaim.rewardForm) fieldMismatches.push("rewardForm");
                 if (shippedClaim.milestoneDay !== expectedClaim.milestoneDay) fieldMismatches.push("milestoneDay");
                 if (shippedClaim.tradable !== expectedClaim.tradable) fieldMismatches.push("tradable");
+                const shippedCostSig = shippedClaim.costs
+                    .map((cost) => `${normalizeText(cost.currency)}:${cost.amount}:${normalizeText(cost.unit ?? "")}`)
+                    .sort()
+                    .join("|");
+                const expectedCostSig = expectedClaim.costs
+                    .map((cost) => `${normalizeText(cost.currency)}:${cost.amount}:${normalizeText(cost.unit ?? "")}`)
+                    .sort()
+                    .join("|");
+                if (shippedCostSig !== expectedCostSig) fieldMismatches.push("costs");
                 if (
                     shippedClaim.availability !== expectedClaim.availability
                     && !(expectedClaim.availability === "rotating_inactive" && shippedClaim.availability === "retired")

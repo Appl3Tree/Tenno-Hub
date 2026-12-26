@@ -124,22 +124,6 @@
       "reviewedDate": "2026-12-23"
     },
     {
-      "itemId": "items:/Lotus/Types/Items/MiscItems/1999FixedStickersPack",
-      "name": "Owned Peely Pak",
-      "disposition": "auto-granted",
-      "reason": "Internal Peely Pix sticker pack container opened automatically when earning Pix Chips / Temporal Archimedea rewards from Kaya Velasco in Höllvania.",
-      "evidenceUrl": "https://www.warframe.com/en/patch-notes/pc/38-5-0",
-      "reviewedDate": "2026-12-22"
-    },
-    {
-      "itemId": "items:/Lotus/Types/Items/MiscItems/1999FreeStickersPack",
-      "name": "Owned Peely Pak",
-      "disposition": "auto-granted",
-      "reason": "Internal starter Peely Pix sticker pack container granted automatically when unlocking Kaya Velasco's Temporal Archimedea in Höllvania.",
-      "evidenceUrl": "https://www.warframe.com/en/patch-notes/pc/38-5-0",
-      "reviewedDate": "2026-12-22"
-    },
-    {
       "itemId": "items:/Lotus/Types/Items/MiscItems/AlphaCorruptorResource",
       "name": "Alpha Corruptor",
       "disposition": "retired",

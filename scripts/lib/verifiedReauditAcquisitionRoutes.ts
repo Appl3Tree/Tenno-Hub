@@ -12,8 +12,11 @@ import {
 const WIKI = "https://wiki.warframe.com/w/";
 const FANDOM = "https://warframe.fandom.com/wiki/";
 const PATCH_NOTES = "https://www.warframe.com/en/patch-notes/pc/";
-const GAMERS_WIKI_LUA_GUIDE =
-    "https://gamers.wiki/en/games/warframe/guides/warframe-lua-halls-of-ascension-find-and-solve-all-7-tests";
+const AUTHORITATIVE_EVIDENCE_HOSTS: Readonly<Record<string, true>> = {
+    "www.warframe.com": true,
+    "wiki.warframe.com": true,
+    "warframe.fandom.com": true,
+};
 
 const ITEM_ATRAMENTUM = "items:/Lotus/Types/Gameplay/Shadowgrapher/Resources/ShadowgrapherResource";
 const ITEM_VITUS_ESSENCE = "items:/Lotus/Types/Items/MiscItems/Elitium";
@@ -293,14 +296,14 @@ const GALVANIZED_MELEE_MODS: ReadonlyArray<{ rawPath: string; name: string; wiki
 const FLAWED_AMMO_DRUM_PATH = "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponAmmoMaxModBeginner";
 const FLAWED_ANTITOXIN_PATH = "/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarDamageResistancePoisonBeginner";
 
-type IronWakeFlawedTuple = readonly [
+export type IronWakeFlawedTuple = readonly [
     rawPath: string,
     flawedName: string,
     rarity: "COMMON" | "UNCOMMON" | "RARE",
     creditCost: 10000 | 20000 | 30000,
 ];
 
-const IRON_WAKE_FLAWED_MODS: readonly IronWakeFlawedTuple[] = [
+export const IRON_WAKE_FLAWED_MODS: readonly IronWakeFlawedTuple[] = [
     ["/Lotus/Upgrades/Mods/Melee/Beginner/WeaponArmorPiercingDamageModBeginner", "Flawed Sundering Strike", "RARE", 30000],
     ["/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritChanceModBeginner", "Flawed True Steel", "COMMON", 10000],
     ["/Lotus/Upgrades/Mods/Melee/Beginner/WeaponCritDamageModBeginner", "Flawed Organ Shatter", "COMMON", 10000],
@@ -676,6 +679,7 @@ const CONSERVATION_BEAST_MODS: ReadonlyArray<{
     wikiSlug: string;
     vendor: ConservationVendorKey;
     tagSummary: string;
+    competingTagQuote?: string;
     inputs: ReadonlyArray<{ itemId: string; count: number }>;
 }> = [
     {
@@ -876,9 +880,10 @@ const CONSERVATION_BEAST_MODS: ReadonlyArray<{
         name: "Immunity Resistance",
         wikiSlug: "Immunity_Resistance",
         vendor: "son",
-        tagSummary: "3 Amethyst Nexifera Tags + 1 Scarlet Nexifera Tag",
+        tagSummary: "1 Amethyst Nexifera Tag + 1 Scarlet Nexifera Tag",
+        competingTagQuote: "3 Amethyst Nexifera Tags + 1 Scarlet Nexifera Tag",
         inputs: [
-            { itemId: "items:/Lotus/Types/Items/Deimos/AnimalTagInfestedNexiferaCommon", count: 3 },
+            { itemId: "items:/Lotus/Types/Items/Deimos/AnimalTagInfestedNexiferaCommon", count: 1 },
             { itemId: "items:/Lotus/Types/Items/Deimos/AnimalTagInfestedNexiferaRare", count: 1 },
         ],
     },
@@ -909,9 +914,10 @@ const CONSERVATION_BEAST_MODS: ReadonlyArray<{
         name: "Burning Claws",
         wikiSlug: "Burning_Claws",
         vendor: "business",
-        tagSummary: "3 Fuming Dax Stover Tags + 3 Fire-Veined Stover Tags",
+        tagSummary: "5 Fuming Dax Stover Tags + 3 Fire-Veined Stover Tags",
+        competingTagQuote: "3 Fuming Dax Stover Tags + 3 Fire-Veined Stover Tags",
         inputs: [
-            { itemId: "items:/Lotus/Types/Items/Solaris/AnimalTagStoverUncommon", count: 3 },
+            { itemId: "items:/Lotus/Types/Items/Solaris/AnimalTagStoverUncommon", count: 5 },
             { itemId: "items:/Lotus/Types/Items/Solaris/AnimalTagStoverRare", count: 3 },
         ],
     },
@@ -932,7 +938,7 @@ const CONSERVATION_BEAST_MODS: ReadonlyArray<{
 // n. Nightwave Cred Offerings (26 mods @ 20 Creds + Wolf Hood BP @ 35 Creds)
 // ---------------------------------------------------------------------------
 const NIGHTWAVE_CRED_OFFERING_REAUDIT_ITEMS: ReadonlyArray<
-    readonly [rawPath: string, name: string, wikiSlug: string, credCost: 20 | 35 | null, preferPrefix: "mods" | "items", tradable: boolean]
+    readonly [rawPath: string, name: string, wikiSlug: string, credCost: 20 | 35, preferPrefix: "mods" | "items", tradable: boolean]
 > = [
     ["/Lotus/Upgrades/Mods/Aura/EnemyShieldReductionAuraMod", "Shield Disruption", "Shield_Disruption", 20, "mods", true],
     ["/Lotus/Upgrades/Mods/Aura/PlayerEnergyHealthRegenAuraMod", "Dreamer's Bond", "Dreamer%27s_Bond", 20, "mods", true],
@@ -960,7 +966,7 @@ const NIGHTWAVE_CRED_OFFERING_REAUDIT_ITEMS: ReadonlyArray<
     ["/Lotus/Upgrades/Mods/Rifle/Event/Nightwave/NightwaveZylokAugmentMod", "Eximus Advantage", "Eximus_Advantage", 20, "mods", true],
     ["/Lotus/Upgrades/Mods/Rifle/GrenadeLauncherProjectileMod", "Napalm Grenades", "Napalm_Grenades", 20, "mods", true],
     ["/Lotus/Upgrades/Mods/Shotgun/Event/Arbitration/CrpSplitLaserArbitrationMod", "Efficient Beams", "Efficient_Beams", 20, "mods", true],
-    ["/Lotus/Types/Recipes/OperatorArmour/Hood/RealOperatorWolfHoodBlueprint", "Wolf Hood", "Wolf_Hood", null, "items", false],
+    ["/Lotus/Types/Recipes/OperatorArmour/Hood/RealOperatorWolfHoodBlueprint", "Wolf Hood Blueprint", "Wolf_Hood", 35, "items", false],
 ];
 
 // ---------------------------------------------------------------------------
@@ -1281,6 +1287,7 @@ function makeReauditRoute(args: {
     availability?: AcquisitionRoute["availability"];
     tradeEligibility?: AcquisitionRoute["tradeEligibility"];
     repeatability?: AcquisitionRoute["repeatability"];
+    disagreements?: AcquisitionRoute["disagreements"];
     suffix?: string;
 }): AcquisitionRoute | null {
     if (isNonPlayableCatalogRecord(args.rewardItemId)) return null;
@@ -1320,6 +1327,7 @@ function makeReauditRoute(args: {
         availability: args.availability ?? "available",
         ...(args.tradeEligibility ? { tradeEligibility: args.tradeEligibility } : {}),
         ...(args.repeatability ? { repeatability: args.repeatability } : {}),
+        ...(args.disagreements ? { disagreements: args.disagreements } : {}),
         evidence: [...args.evidence],
     });
 }
@@ -1450,18 +1458,11 @@ export function buildVerifiedReauditAcquisitionRoutes(args: {
                 tradeEligibility: "tradable",
                 repeatability: "repeatable",
                 evidence: [
+                    patchNotesEv("18-0-0", "Update 18.0", `Halls of Ascension (${drift.roomName}) introduced on Lua with guaranteed ${drift.name} reward`),
                     wikiEv(drift.roomSlug, `${drift.name} guaranteed treasure portal reward from ${drift.roomName}`, `Orokin Moon/${drift.roomName}`),
                     wikiEv(drift.modSlug, `${drift.name} obtained from Lua ${drift.roomName}; tradeable`),
-                    wikiEv("Drift_Mods", "All 7 Lua Halls of Ascension Drift Mods and non-Defense Lua node spawn rules"),
-                    {
-                        source: "maintainer",
-                        dataset: "Gamers Wiki: Warframe Lua Halls of Ascension Guide",
-                        sourceUrl: GAMERS_WIKI_LUA_GUIDE,
-                        locator: `Halls_of_Ascension#${drift.roomName.replace(/\s+/g, "_")}`,
-                        authorityLabel: "Gamers Wiki Guide",
-                        confidence: "verified",
-                        field: `${drift.roomName} puzzle solution and ${drift.name} portal reward`,
-                    },
+                    wikiEv("Orokin_Moon", `Halls of Ascension ${drift.roomName} puzzle and non-Defense Lua node spawn rules`, "Orokin Moon", "Halls_of_Ascension"),
+                    fandomEv(drift.modSlug, `${drift.name} Lua ${drift.roomName} reward and tradability`),
                 ],
                 suffix: drift.roomSlug,
             }),
@@ -1612,7 +1613,7 @@ export function buildVerifiedReauditAcquisitionRoutes(args: {
 
     // i. Genuine Iron Wake Flawed Mods (103 exact mods at Steel Meridian Surplus)
     if (args.sourceIndex[REAUDIT_SOURCE_IDS.VENDOR_IRON_WAKE_SURPLUS]) {
-        for (const [rawPath, flawedName, rarity] of IRON_WAKE_FLAWED_MODS) {
+        for (const [rawPath, flawedName, rarity, creditCost] of IRON_WAKE_FLAWED_MODS) {
             const rewardItemId = resolveCatalogId(args.catalog, rawPath, "mods");
             if (!rewardItemId) continue;
             const antitoxinNote = rawPath === FLAWED_ANTITOXIN_PATH
@@ -1629,21 +1630,22 @@ export function buildVerifiedReauditAcquisitionRoutes(args: {
                     context: {
                         vendorId: REAUDIT_SOURCE_IDS.VENDOR_IRON_WAKE_SURPLUS,
                         locationLabel: "Steel Meridian Surplus (Mod Storage Box beside Cressa Tal, Iron Wake, Earth)",
-                        stageLabel: `${rarity.charAt(0)}${rarity.slice(1).toLowerCase()} Flawed Mod sold for Credits at Iron Wake (untradeable; cannot be dissolved for Endo or Transmuted).${antitoxinNote}`,
+                        stageLabel: `${rarity.charAt(0)}${rarity.slice(1).toLowerCase()} Flawed Mod sold for ${creditCost.toLocaleString()} Credits at Iron Wake (untradeable; cannot be dissolved for Endo or Transmuted).${antitoxinNote}`,
                     },
-                    costsDisposition: "unknown",
-                    costs: [],
+                    costsDisposition: "known",
+                    costs: [{ currencyId: "currency:credits", amount: creditCost }],
                     prerequisitesDisposition: "known",
                     prerequisites: [{ kind: "quest", id: PR.CHAINS_HARROW }],
                     tradeEligibility: "untradable",
                     repeatability: "repeatable",
                     evidence: [
-                        patchNotesEv("34-0-0", "Update 34.0", "103 Flawed Mods moved to Steel Meridian Surplus Mod Storage Box beside Cressa Tal in Iron Wake"),
+                        patchNotesEv("34-0-0", "Update 34.0", "103 Flawed Mods moved to the Mod Storage Box in Iron Wake"),
+                        patchNotesEv("42-0-0", "Update 42.0", "Canonical spelling: Cressa Tal (Iron Wake)"),
                         ...(rawPath === FLAWED_ANTITOXIN_PATH
                             ? [patchNotesEv("34-0-1", "Hotfix 34.0.1", "Flawed Antitoxin Credit cost fixed to 10k Credits")]
                             : []),
-                        wikiEv("Flawed_Mods", `${flawedName} (${rarity}) sold for Credits at Iron Wake; untradeable, non-transmutable`),
-                        wikiEv("Iron_Wake", "Steel Meridian Surplus Mod Storage Box beside Cressa Tal (requires Chains of Harrow)"),
+                        wikiEv("Flawed_Mods", `${flawedName} (${rarity}) sold for ${creditCost.toLocaleString()} Credits at Iron Wake; untradeable, non-transmutable`, "Flawed Mods", "Details"),
+                        wikiEv("Iron_Wake", "Mod Storage Box beside Cressa Tal (permanent hub unlock requires Chains of Harrow)"),
                     ],
                     suffix: "iron-wake-surplus",
                 }),
@@ -1731,6 +1733,8 @@ export function buildVerifiedReauditAcquisitionRoutes(args: {
                     stageLabel: `Rank ${nw.rank} Reward (${nw.standing}) for ${nw.weapon}; tradeable`,
                     availabilityWindow: "Active Nightwave: Amir's Shockwave series",
                 },
+                prerequisitesDisposition: "known",
+                prerequisites: [{ kind: "other", id: PR.ACTIVITY_NIGHTWAVE }],
                 tradeEligibility: "tradable",
                 repeatability: "one-time",
                 evidence: [
@@ -1855,6 +1859,17 @@ export function buildVerifiedReauditAcquisitionRoutes(args: {
         const rewardItemId = resolveCatalogId(args.catalog, mod.rawPath, "mods");
         if (!rewardItemId) continue;
         const vmeta = CONSERVATION_VENDOR_META[mod.vendor];
+        const priceDescription = `${mod.name} purchased from ${vmeta.vendorLabel} for ${mod.tagSummary}`;
+        const vendorPriceEvidence: SourceEvidence | null = mod.competingTagQuote ? {
+            source: "warframe-wiki",
+            dataset: "Warframe Wiki: Module:Vendors/data",
+            sourceUrl: `${WIKI}Module:Vendors/data?oldid=2834596`,
+            sourceRevision: "revid:2834596",
+            locator: `Module:Vendors/data#Vendors[${vmeta.vendorLabel}]`,
+            field: priceDescription,
+            authorityLabel: "Warframe Wiki",
+            confidence: "verified",
+        } : null;
         emit(
             makeReauditRoute({
                 catalog: args.catalog,
@@ -1874,8 +1889,17 @@ export function buildVerifiedReauditAcquisitionRoutes(args: {
                 prerequisites: [{ kind: "other", id: vmeta.prereqId }],
                 tradeEligibility: "tradable",
                 repeatability: "repeatable",
+                ...(mod.competingTagQuote && vendorPriceEvidence ? { disagreements: [{
+                    field: "Conservation Tag price",
+                    acceptedValue: mod.tagSummary,
+                    acceptedAuthority: vendorPriceEvidence.dataset,
+                    competingValue: mod.competingTagQuote,
+                    competingSources: [`${WIKI}${mod.wikiSlug}#Acquisition`],
+                    rationale: "The pinned named-vendor table, which supplies the mod's vendor infobox, supersedes the older acquisition prose for this fixed purchase.",
+                    reviewedDate: "2026-12-24",
+                }] } : {}),
                 evidence: [
-                    wikiEv(mod.wikiSlug, `${mod.name} purchased from ${vmeta.vendorLabel} for ${mod.tagSummary}`, mod.name),
+                    vendorPriceEvidence ?? wikiEv(mod.wikiSlug, priceDescription, mod.name),
                     wikiEv(vmeta.vendorWikiSlug, `${vmeta.vendorLabel} Conservation Tag Beast Companion mod offerings`, vmeta.vendorLabel, "Offerings"),
                 ],
                 suffix: `conservation-${mod.vendor}`,
@@ -2010,51 +2034,7 @@ export function buildVerifiedReauditAcquisitionRoutes(args: {
         }
     }
 
-    // o2. Vitus Illumina Blueprint — Arbitration Honors (15 Vitus Essence, grounds EliteAlertShipDeco recipe)
-    {
-        const rewardItemId = resolveCatalogId(args.catalog, "/Lotus/Types/Recipes/Components/EliteAlertShipDecoBlueprint", "items");
-        if (rewardItemId) {
-            emit(
-                makeReauditRoute({
-                    catalog: args.catalog,
-                    sourceIndex: args.sourceIndex,
-                    rewardItemId,
-                    sourceId: REAUDIT_SOURCE_IDS.VENDOR_ARBITRATION_HONORS,
-                    sourceKind: "vendor",
-                    alias: "Vitus Illumina Blueprint",
-                    context: {
-                        vendorId: REAUDIT_SOURCE_IDS.VENDOR_ARBITRATION_HONORS,
-                        locationLabel: "Arbitration Honors (Arbiters of Hexis, any Relay)",
-                        stageLabel: "Purchase for 15 Vitus Essence (repeatable)",
-                    },
-                    inputDisposition: "known",
-                    inputs: [{ itemId: ITEM_VITUS_ESSENCE, count: 15 }],
-                    prerequisitesDisposition: "known",
-                    prerequisites: [
-                        { kind: "other", id: PR.ACTIVITY_ARBITRATIONS },
-                        { kind: "other", id: PR.HUB_RELAY },
-                    ],
-                    tradeEligibility: "untradable",
-                    repeatability: "repeatable",
-                    evidence: [
-                        wikiEv("Arbitrations", "Arbitration Honors: Vitus Illumina (15 Vitus Essence)", "Arbitrations", "Arbitration_Honors"),
-                        {
-                            source: "public-export",
-                            dataset: "Warframe Public Export: ExportRecipes.json",
-                            recordPath: "/Lotus/Types/Recipes/Components/EliteAlertShipDecoBlueprint",
-                            field: "Vitus Illumina crafting blueprint",
-                            locator: "ExportRecipes.json#/Lotus/Types/Recipes/Components/EliteAlertShipDecoBlueprint",
-                            authorityLabel: "DE Public Export",
-                            confidence: "verified",
-                        },
-                    ],
-                    suffix: "arbitration-honors-vitus-illumina-bp",
-                }),
-            );
-        }
-    }
-
-    // o3. Bishamo Helmet Blueprint (Hawk Bishamo Helmet) — Teshin's Steel Path Honors (20 Steel Essence, grounds TeshinArmourHead recipe)
+    // Bishamo Helmet Blueprint (Hawk Bishamo Helmet) — Teshin's Steel Path Honors (20 Steel Essence, grounds TeshinArmourHead recipe)
     {
         const rewardItemId = resolveCatalogId(args.catalog, "/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinHeadBlueprint", "items");
         if (rewardItemId) {
@@ -2135,9 +2115,9 @@ export function buildVerifiedReauditAcquisitionRoutes(args: {
     ] as const) {
         const rewardItemId = resolveCatalogId(args.catalog, rawPath, "mods");
         if (!rewardItemId) continue;
-        for (const [sourceId, currencyId, synName, rankLabel, synSlug, suffix] of [
-            [REAUDIT_SOURCE_IDS.VENDOR_ARBITERS_OF_HEXIS, "currency:standing/arbiters-of-hexis", "Arbiters of Hexis", "Rank 5 (Maxim)", "Arbiters_of_Hexis", "arbiters-of-hexis"],
-            [REAUDIT_SOURCE_IDS.VENDOR_PERRIN_SEQUENCE, "currency:standing/the-perrin-sequence", "The Perrin Sequence", "Rank 5 (Partner)", "The_Perrin_Sequence", "the-perrin-sequence"],
+        for (const [sourceId, currencyId, synName, rankLabel, rankId, synSlug, suffix] of [
+            [REAUDIT_SOURCE_IDS.VENDOR_ARBITERS_OF_HEXIS, "currency:standing/arbiters-of-hexis", "Arbiters of Hexis", "Rank 5 (Maxim)", "syndicate_arbiters_of_hexis_rank5", "Arbiters_of_Hexis", "arbiters-of-hexis"],
+            [REAUDIT_SOURCE_IDS.VENDOR_PERRIN_SEQUENCE, "currency:standing/the-perrin-sequence", "The Perrin Sequence", "Rank 5 (Partner)", "syndicate_perrin_sequence_rank5", "The_Perrin_Sequence", "the-perrin-sequence"],
         ] as const) {
             emit(
                 makeReauditRoute({
@@ -2155,7 +2135,10 @@ export function buildVerifiedReauditAcquisitionRoutes(args: {
                     costsDisposition: "known",
                     costs: [{ currencyId, amount: 25000 }],
                     prerequisitesDisposition: "known",
-                    prerequisites: [{ kind: "other", id: PR.HUB_RELAY }],
+                    prerequisites: [
+                        { kind: "other", id: PR.HUB_RELAY },
+                        { kind: "syndicate-rank", id: rankId },
+                    ],
                     tradeEligibility: "tradable",
                     repeatability: "repeatable",
                     evidence: [
@@ -2266,6 +2249,141 @@ export function buildVerifiedReauditAcquisitionRoutes(args: {
 }
 
 /**
+ * Audit Iron Wake Flawed Mod routes against the 103-item Credit-cost oracle,
+ * verified Cressa Tal spelling, and strict authoritative citation host allowlist.
+ */
+export function auditIronWakeFlawedRoutes(routes: readonly AcquisitionRoute[]): void {
+    const ironWakeRoutes = routes.filter((route) => route.sourceId === REAUDIT_SOURCE_IDS.VENDOR_IRON_WAKE_SURPLUS);
+    for (const route of ironWakeRoutes) {
+        const rawPath = route.rewardItemId.replace(/^[a-z_]+:/i, "");
+        const expected = IRON_WAKE_FLAWED_BY_PATH.get(rawPath);
+        if (!expected) {
+            throw new Error(
+                `Iron Wake Flawed Mod route ${route.id} (${route.rewardItemId}) is not in the 103-item credit cost oracle`,
+            );
+        }
+        const [, flawedName, , expectedCost] = expected;
+        const creditCost = route.costs.length === 1 && route.costs[0]?.currencyId === "currency:credits"
+            ? route.costs[0].amount
+            : null;
+        if (route.costsDisposition !== "known" || creditCost !== expectedCost) {
+            throw new Error(
+                `Iron Wake Flawed Mod route ${route.id} (${flawedName}, ${route.rewardItemId}) has invalid credit cost: expected currency:credits=${expectedCost} with costsDisposition="known"`,
+            );
+        }
+        const textSurface = [
+            route.context.locationLabel ?? "",
+            route.context.stageLabel ?? "",
+            ...route.evidence.map((ev) => `${ev.dataset} ${ev.field ?? ""} ${ev.locator ?? ""}`),
+        ].join(" ");
+        if (/cressa\s+tel\b/i.test(textSurface) || !(route.context.locationLabel ?? "").includes("Cressa Tal")) {
+            throw new Error(
+                `Iron Wake Flawed Mod route ${route.id} (${flawedName}, ${route.rewardItemId}) must preserve verified Cressa Tal spelling`,
+            );
+        }
+        for (const ev of route.evidence) {
+            if (!ev.sourceUrl) continue;
+            let host = "";
+            try {
+                host = new URL(ev.sourceUrl).hostname.toLowerCase();
+            } catch {
+                throw new Error(
+                    `Iron Wake Flawed Mod route ${route.id} (${flawedName}, ${route.rewardItemId}) has malformed citation URL: ${ev.sourceUrl}`,
+                );
+            }
+            if (!AUTHORITATIVE_EVIDENCE_HOSTS[host]) {
+                throw new Error(
+                    `Iron Wake Flawed Mod route ${route.id} (${flawedName}, ${route.rewardItemId}) cites non-authoritative scraper URL: ${ev.sourceUrl}`,
+                );
+            }
+        }
+    }
+}
+
+const RETIRED_RAILJACK_RESOURCES: Readonly<Record<string, readonly [name: string, revision: number] | undefined>> = {
+    Bracoid: ["Bracoid", 2679031], Copernics: ["Copernics", 2679035], Fresnels: ["Fresnels", 2679036],
+    Kesslers: ["Kesslers", 2679034], Pustrels: ["Pustrels", 2679033], Trachons: ["Trachons", 2679030],
+};
+
+const RETIRED_QUEST_UNLOCK_RECIPE_NAMES: Readonly<Record<string, string | undefined>> = {
+    "/Lotus/Types/Keys/LimboQuestKeyBlueprint": "The Limbo Theorem",
+    "/Lotus/Types/Keys/MirageQuestKeyBlueprint": "Hidden Messages",
+    "/Lotus/Types/Keys/PatientZeroKeyBlueprint": "Patient Zero",
+    "/Lotus/Types/Keys/GolemQuestKeyBlueprint": "The Jordas Precept",
+};
+
+function retiredLegacyDisposition(rawPath: string): VerifiedReauditDispositionSpec | null {
+    if (/^\/Lotus\/Types\/Game\/SpectreArmies\/(?:Bronze|Silver|Gold|Platinum)SpectreArmy$/.test(rawPath)) {
+        const url = `${WIKI}Research/Orokin_Lab?oldid=2724945`;
+        return { status: "retired", label: "Retired Solar Rail Research",
+            reason: "Clans could research Specter Regiments for Solar Rail Conflicts. The Update 16 armistice stopped research; Update 29.10 removed it from the Orokin Lab menu.",
+            wikiUrl: url, originalRoute: "Orokin Lab Solar Rail research", changedIn: "Update 29.10",
+            evidenceLinks: [{ label: "Warframe Wiki (Orokin Lab Solar Rail research)", url, locator: "Research/Orokin Lab#Solar_Rail_Research" }],
+        };
+    }
+    const quest = RETIRED_QUEST_UNLOCK_RECIPE_NAMES[rawPath];
+    if (quest) {
+        const jordas = quest === "The Jordas Precept";
+        const url = jordas ? `${WIKI}Junction?oldid=2824150` : `${WIKI}Update_22?oldid=2824047`;
+        return { status: "retired", label: "Retired Quest Unlock Blueprint",
+            reason: jordas ? "The Eris Junction no longer awards The Jordas Precept Blueprint. The server grants the quest itself instead."
+                : `Update 22 removed the ${quest} quest unlock blueprint and granted the quest directly to players who held it.`,
+            wikiUrl: url, originalRoute: jordas ? "Eris Junction reward" : `Former blueprint to unlock ${quest}`,
+            changedIn: jordas ? "Specters of the Rail 1" : "Update 22",
+            evidenceLinks: [{ label: jordas ? "Warframe Wiki (Junction patch history)" : "Warframe Wiki (Update 22)",
+                url, locator: jordas ? "Junction#Patch_History" : "Update 22#Lead" }],
+        };
+    }
+    const railjack = /^\/Lotus\/Types\/Items\/RailjackMiscItems\/(.+)RailjackItem$/.exec(rawPath)?.[1];
+    const resource = railjack && Object.hasOwn(RETIRED_RAILJACK_RESOURCES, railjack) && RETIRED_RAILJACK_RESOURCES[railjack];
+    if (resource) {
+        const [name, revision] = resource;
+        const url = `${WIKI}${name}?oldid=${revision}`;
+        return { status: "retired", label: "Retired Railjack Resource",
+            reason: `${name} was a Railjack resource. Update 29.10 removed its drops; existing stock remained in inventory.`,
+            wikiUrl: url, originalRoute: "Empyrean resource drops", changedIn: "Update 29.10",
+            evidenceLinks: [{ label: `Warframe Wiki (${name})`, url, locator: `${name}#Patch_History` }],
+        };
+    }
+    const bait = rawPath === "/Lotus/Types/Items/Fish/Eidolon/Boosters/AnglerVisionBlueprint" ? ["Luminous Dye", "Luminous_Dye", 2723778]
+        : rawPath === "/Lotus/Types/Items/Fish/Eidolon/Boosters/SoftTouchBlueprint" ? ["Pharoma", "Pharoma", 2723779] : null;
+    if (bait) {
+        const [name, article, revision] = bait;
+        const url = `${WIKI}${article}?oldid=${revision}`;
+        return { status: "retired", label: "Retired Fishing Blueprint",
+            reason: `Fisher Hai-Luk sold this reusable ${name} Blueprint before Update 24.6; the current offering is the premade consumable.`,
+            wikiUrl: url, originalRoute: "Fisher Hai-Luk in Cetus", changedIn: "Update 24.6",
+            evidenceLinks: [{ label: `Warframe Wiki (${name})`, url, locator: `${name}#Trivia` },
+                { label: "DE Official Patch Notes (Update 24.6)", url: `${PATCH_NOTES}24-6-0`, locator: "PoE / Cetus Economy Remaster Lite" }],
+        };
+    }
+    if (rawPath === "/Lotus/Types/PickUps/Nightwave/CephalonFissureTimePointItem") {
+        const url = `${WIKI}Nightwave/Series_3?oldid=2815298`;
+        return { status: "retired", label: "Retired Nightwave Series 3 Pickup",
+            reason: "Cephalite Resonance dropped from glassed enemies during Nightwave: Series 3 — Glassmaker and is no longer obtainable after the season ended.",
+            wikiUrl: url, originalRoute: "Glassed enemies during Nightwave: Series 3 — Glassmaker", changedIn: "End of Nightwave: Series 3 — Glassmaker",
+            evidenceLinks: [
+                { label: "Warframe Wiki (Nightwave/Series 3 Mechanics)", url, locator: "Nightwave/Series 3#Mechanics" },
+                { label: "Warframe Wiki (Nightwave/Series 3 Lead)", url, locator: "Nightwave/Series 3#Lead" },
+            ],
+        };
+    }
+    if (rawPath === "/Lotus/Types/Recipes/Components/StalkerBallBlueprint") {
+        const nwUrl = `${WIKI}Nightwave/Nora's_Mix_Volume_7?oldid=2815355`;
+        const opUrl = `${WIKI}Operation:_Belly_of_the_Beast?oldid=2824461`;
+        return { status: "retired", label: "Historical Nightwave & Event Blueprint",
+            reason: "Awarded at Rank 6 in Nora's Mix Volume 7 and sold for 40 Volatile Motes in Operation: Belly of the Beast. Those distributions ended. An owned reusable blueprint still works in the Foundry.",
+            wikiUrl: nwUrl, originalRoute: "Nightwave: Nora's Mix Volume 7 Rank 6 / Operation: Belly of the Beast",
+            evidenceLinks: [
+                { label: "Warframe Wiki (Nora's Mix Volume 7 Ranking Rewards)", url: nwUrl, locator: "Nightwave/Nora's Mix Volume 7#Ranking_Rewards" },
+                { label: "Warframe Wiki (Operation: Belly of the Beast)", url: opUrl, locator: "Operation: Belly of the Beast#Commit_Volatile_Motes" },
+            ],
+        };
+    }
+    return null;
+}
+
+/**
  * Pure, zero-circular-ledger disposition overrides for independently verified
  * non-route items, Beast Companion Weapons, Companion Precepts, retired Flawed/Precept/
  * Beacon/Market-Pack/Corruptor records, active Chroma Beacons, Conclave Loadout Slot,
@@ -2277,6 +2395,8 @@ export function getVerifiedReauditDispositionOverride(
     rawPathInput?: string,
 ): VerifiedReauditDispositionSpec | null {
     const rawPath = rawPathInput ?? catalogId.replace(/^[a-z_]+:/i, "");
+    const retiredLegacy = retiredLegacyDisposition(rawPath);
+    if (retiredLegacy) return retiredLegacy;
 
     // d. All 17 Beast Companion Weapons (Claws (Beast)) — NEVER "Companion Precept"!
     const beastWeapon = BEAST_COMPANION_WEAPONS[rawPath];

@@ -1,6 +1,7 @@
 // ===== FILE: src/catalog/sources/curatedSources.ts =====
 
 import { PR } from "../../domain/ids/prereqIds";
+import { PEELY_PAK_CONVERSION_SOURCE, PIX_CHIP_ACCESS, TEMPORAL_ARCHIMEDEA_SOURCE } from "../../domain/items/pixChipPayoutScope";
 
 export type CuratedRawSource = {
     id: string;
@@ -22,10 +23,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:relic-refinement", label: "Void Relic Refinement", type: "crafting", prereqIds: [PR.SEGMENT_VOID_RELIC] },
     { id: "data:alert/wolf-hunt-2019-1", label: "The Wolf Hunt: Tactical Alert #1 (May 2019)", type: "drop" },
     { id: "data:promotion/twitch-december-2018", label: "Limited-Time Twitch Drops (December 2018)", type: "other" },
-    { id: "data:openworld/deimos/haptic-frond", label: "Collect Ganglion from Haptic Fronds (Cambion Drift)", type: "other", prereqIds: [PR.HUB_NECRALISK] },
-    { id: "data:openworld/deimos/vitrific-outcrop", label: "Break Vitrific Outcrops (Cambion Drift)", type: "other", prereqIds: [PR.HUB_NECRALISK] },
-    { id: "data:openworld/deimos/gravid-blastema", label: "Break Gravid Blastemata (Cambion Drift)", type: "other", prereqIds: [PR.HUB_NECRALISK] },
-    { id: "data:container/deimos/cambion-drift", label: "Open resource containers (Cambion Drift)", type: "other", prereqIds: [PR.HUB_NECRALISK] },
+    { id: "data:container/deimos/cambion-drift", label: "Break resource growths (Cambion Drift)", type: "other", prereqIds: [PR.HEART_OF_DEIMOS] },
     { id: "data:openworld/deimos/fass-residue", label: "Collect Fass Residue in Cambion Drift during Vome", type: "other", prereqIds: ["hub_necralisk"] },
     { id: "data:fishing/fortuna/cold-ponds", label: "Fish in Orb Vallis ponds during cold weather", type: "other", prereqIds: ["hub_fortuna"] },
     { id: "data:activity/cetus/shrine-defense", label: "Run Shrine Defense at Saya’s Visions", type: "drop", prereqIds: ["quest_once_awake", "quest_sayas_vigil"] },
@@ -43,6 +41,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:pets/helminth-charger", label: "Incubate a Helminth Charger", type: "other", prereqIds: ["quest_howl_of_the_kubrow", "segment_incubator"] },
     { id: "data:pets/moa", label: "Craft a MOA companion in Fortuna", type: "other", prereqIds: ["hub_fortuna"] },
     { id: "data:companions/hound-bhaira", label: "Claim a Hound with the Bhaira model (Sisters of Parvos)", type: "other", prereqIds: ["activity_sister_of_parvos"] },
+    { id: "data:companions/hound-dorma", label: "Claim a Hound with the Dorma model (Sisters of Parvos)", type: "other", prereqIds: [PR.ACTIVITY_SISTER_PARVOS] },
+    { id: "data:companions/hound-hec", label: "Claim a Hound with the Hec model (Sisters of Parvos)", type: "other", prereqIds: [PR.ACTIVITY_SISTER_PARVOS] },
     { id: "data:companions/precept-sentinel", label: "Granted upon obtaining the relevant Sentinel", type: "other" },
     { id: "data:companions/precept-moa", label: "Granted upon obtaining the relevant MOA companion", type: "other", prereqIds: ["hub_fortuna"] },
     { id: "data:companions/precept-kubrow", label: "Granted upon obtaining the relevant Kubrow breed", type: "other", prereqIds: ["quest_howl_of_the_kubrow", "segment_incubator"] },
@@ -119,6 +119,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:system/veiled-riven", label: "Receive as a Veiled Riven Mod", type: "other" },
     { id: "data:warframe/khora", label: "Receive with Khora", type: "other" },
     { id: "data:warframe/khora-prime", label: "Receive with Khora Prime", type: "other" },
+    { id: "data:weapon/vinquibus", label: "Use the melee form of the built Vinquibus", type: "other" },
+    { id: "data:relay/kronia", label: "Collect Prex cards in Kronia Relay (Saturn)", type: "other", prereqIds: [PR.JUNCTION_EUROPA_SATURN] },
     { id: "data:necramech/arquebex-archgun", label: "Receive when claiming any Necramech (Voidrig or Bonewidow)", type: "other", prereqIds: ["system_necramech_unlocked"] },
     { id: "data:necramech/first-claim", label: "Receive automatically after claiming your first Necramech", type: "other", prereqIds: ["system_necramech_unlocked"] },
     { id: "data:foundry/air-support-blueprint", label: "Instantly available in the Foundry for Air Support Charges", type: "other" },
@@ -134,6 +136,35 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:junction/venus-mercury", label: "Complete the Venus Junction", type: "other", prereqIds: ["junction_venus_earth"] },
     { id: "data:junction/mercury-venus", label: "Complete the Mercury Junction", type: "other", prereqIds: ["junction_mercury_venus"] },
     { id: "data:junction/earth-mars", label: "Complete the Mars Junction", type: "other", prereqIds: ["junction_earth_mars"] },
+    { id: "data:junction/task/venus/complete-quest", label: "Venus Junction: complete The Teacher", type: "other" },
+    { id: "data:junction/task/venus/equip-dreamers-bond-mod", label: "Venus Junction: equip Dreamer's Bond in the Aura slot", type: "other" },
+    { id: "data:junction/task/venus/upgrade-dreamers-bond-mod", label: "Venus Junction: upgrade Dreamer's Bond", type: "other" },
+    { id: "data:junction/task/venus/start-crafting-taxon", label: "Venus Junction: start building Taxon in the Foundry", type: "other" },
+    { id: "data:junction/task/mercury/complete-quest-vox", label: "Mercury Junction: complete Vox Solaris", type: "other" },
+    { id: "data:junction/task/mercury/purchase-rhino-blueprint", label: "Mercury Junction: buy a Rhino Blueprint for Credits", type: "other" },
+    { id: "data:junction/task/mercury/kill-boss-jackal", label: "Mercury Junction: defeat Jackal at Fossa, Venus", type: "other" },
+    { id: "data:junction/task/mars/complete-quest", label: "Mars Junction: complete Once Awake", type: "other" },
+    { id: "data:junction/task/mars/visit-side-quest", label: "Mars Junction: visit Side Quests in the Orbiter Codex", type: "other" },
+    { id: "data:junction/task/mars/purchase-weapon", label: "Mars Junction: buy a MK1 weapon from the Market", type: "other" },
+    { id: "data:junction/task/phobos/headshot-kills", label: "Phobos Junction: kill 10 enemies with headshots", type: "other" },
+    { id: "data:junction/task/phobos/visit-maroo", label: "Phobos Junction: speak to Maroo at her Bazaar", type: "other" },
+    { id: "data:junction/task/ceres/complete-treasure-hunt", label: "Ceres Junction: complete Maroo's weekly Ayatan Treasure Hunt", type: "other" },
+    { id: "data:junction/task/ceres/fill-treasure", label: "Ceres Junction: fill an Ayatan Sculpture with Stars", type: "other" },
+    { id: "data:junction/task/ceres/trade-treasure", label: "Ceres Junction: trade an Ayatan Sculpture to Maroo for Endo", type: "other" },
+    { id: "data:junction/task/ceres/pledge-syndicate", label: "Ceres Junction: pledge to a Syndicate", type: "other" },
+    { id: "data:junction/task/jupiter/complete-quest", label: "Jupiter Junction: complete Heart of Deimos", type: "other" },
+    { id: "data:junction/task/jupiter/randomized-wall-cling-killstreak", label: "Jupiter Junction: get a kill while Wall Latching", type: "other" },
+    { id: "data:junction/task/jupiter/upgrade-redirection-to-rank-five", label: "Jupiter Junction: upgrade Redirection to Rank 5", type: "other" },
+    { id: "data:junction/task/europa/learn-synthesis", label: "Europa Junction: learn Synthesis from Cephalon Simaris", type: "other" },
+    { id: "data:junction/task/europa/complete-nightmare", label: "Europa Junction: complete a Nightmare mission", type: "other" },
+    { id: "data:junction/task/saturn/complete-quest", label: "Saturn Junction: complete The Archwing", type: "other" },
+    { id: "data:junction/task/saturn/equip-codex-scanner", label: "Saturn Junction: equip a Codex Scanner in the Gear Wheel", type: "other" },
+    { id: "data:junction/task/uranus/kill-boss-sargas-ruk", label: "Uranus Junction: defeat Sargas Ruk at Tethys, Saturn", type: "other" },
+    { id: "data:junction/task/uranus/heavy-melee-kills", label: "Uranus Junction: kill 10 enemies with Heavy Melee attacks", type: "other" },
+    { id: "data:junction/task/neptune/kill-boss-tyl-regor", label: "Neptune Junction: defeat Tyl Regor at Titania, Uranus", type: "other" },
+    { id: "data:junction/task/pluto/kill-boss-hyena", label: "Pluto Junction: defeat the Hyena Pack at Psamathe, Neptune", type: "other" },
+    { id: "data:junction/task/eris/defense-waves", label: "Eris Junction: complete 6 Defense waves at Stöfler, Lua in one mission", type: "other" },
+    { id: "data:junction/task/sedna/get-kills", label: "Sedna Junction: defeat 5 Vomvalysts on the Plains of Eidolon", type: "other" },
     { id: "data:junction/task/saturn/scan-enemies", label: "Saturn Junction: scan an enemy type", type: "other" },
     { id: "data:junction/task/saturn/dissolve-mods", label: "Saturn Junction: dissolve 5 Mods", type: "other" },
     { id: "data:junction/task/uranus/survival-titan", label: "Uranus Junction: complete 20 minutes at Titan", type: "other" },
@@ -142,7 +173,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:junction/task/pluto/invasion", label: "Pluto Junction: support one faction in the same Invasion 3 times", type: "other" },
     { id: "data:junction/task/eris/war-within", label: "Eris Junction: complete The War Within", type: "other" },
     { id: "data:junction/task/sedna/ambulas", label: "Sedna Junction: defeat Ambulas at Hades", type: "other" },
-    { id: "data:junction/phobos/refine-relic", label: "Phobos Junction: refine a Void Relic", type: "other", prereqIds: ["junction_earth_mars"] },
+    { id: "data:junction/task/phobos/refine-relic", label: "Phobos Junction: refine a Void Relic", type: "other", prereqIds: ["junction_earth_mars"] },
     { id: "data:junction/mars-phobos", label: "Complete the Phobos Junction", type: "other", prereqIds: ["junction_mars_phobos"] },
     { id: "data:junction/mars-ceres", label: "Complete the Ceres Junction", type: "other", prereqIds: ["junction_mars_ceres"] },
     { id: "data:junction/ceres-jupiter", label: "Complete the Jupiter Junction on Deimos", type: "other", prereqIds: ["junction_ceres_jupiter"] },
@@ -186,6 +217,9 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:quest/whispers-in-the-walls", label: "Earn from completing Whispers in the Walls", type: "other", prereqIds: ["quest_heart_of_deimos", "quest_the_new_war"] },
     { id: "data:quest/the-waverider", label: "Earn from completing The Waverider", type: "other", prereqIds: ["quest_vox_solaris"] },
     { id: "data:quest/the-war-within", label: "Earn from completing The War Within", type: "other", prereqIds: ["quest_the_second_dream"] },
+    { id: "data:quest/the-new-war", label: "Earn from completing The New War", type: "other", prereqIds: [PR.PRELUDE_TO_WAR, PR.SYSTEM_OPERATOR_AMP, PR.SYSTEM_RAILJACK_OWNED] },
+    { id: "data:quest/angels-of-the-zariman", label: "Earn from completing Angels of the Zariman", type: "other", prereqIds: [PR.NEW_WAR] },
+    { id: "data:quest/the-lotus-eaters", label: "Earn from completing The Lotus Eaters", type: "other", prereqIds: [PR.WHISPERS_WALL] },
     { id: "data:quest/veilbreaker", label: "Earn from completing Veilbreaker", type: "other", prereqIds: ["quest_the_new_war"] },
     { id: "data:quest/the-old-peace", label: "Earn from completing The Old Peace", type: "other", prereqIds: ["quest_the_lotus_eaters"] },
     { id: "data:quest/the-teacher", label: "Earn from completing The Teacher", type: "other", prereqIds: ["quest_vors_prize"] },
@@ -238,6 +272,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     // Conclave (single buckets, no aliases)
     { id: "data:conclave", label: "Play Conclave (PvP)", type: "other", prereqIds: ["quest_awakening"] },
     { id: "data:events/plague-star", label: "Play Plague Star (event)", type: "other", prereqIds: ["hub_cetus"] },
+    { id: "data:events/dog-days", label: "Play Dog Days missions (Tactical Alert)", type: "drop" },
     { id: "data:requiem/oull", label: "Earn Oull from Requiem sources (Liches, Sisters, or Requiem relics)", type: "other" },
 
     // Open-world vendors
@@ -290,9 +325,24 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/fortuna/nightcap", label: "Buy from Nightcap (Fortuna Airlock)", type: "vendor", prereqIds: ["hub_fortuna", "quest_the_new_war"] },
     { id: "data:vendor/syndicate/the-hex", label: "Buy from The Hex (ExportSyndicates)", type: "vendor", prereqIds: ["hub_hollvania"] },
     { id: "data:sentinel/inherent", label: "Included with parent Sentinel", type: "other" },
+    ...([
+        [PR.THE_HEX, ["Amir", "Aoi", "Arthur", "Eleanor", "Lettie", "Quincy"]],
+        [PR.THE_OLD_PEACE, ["Lyon", "Marie", "Roathe"]],
+    ] as const).flatMap(([gate, partners]) => partners.map(partner => ({
+        id: `data:kim/date-scene/${partner.toLowerCase()}`,
+        label: `Receive a date scene from ${partner} through Kinemantik Instant Messenger`,
+        type: "other" as const,
+        prereqIds: [gate],
+    }))),
 
     // Update 45: Tau resources documented by Digital Extremes.
     { id: "data:activity/tau/fornax-resources", label: "Farm resources in Fornax missions and bounties", type: "drop", prereqIds: ["quest_tau"] },
+    ...["55-60", "65-70", "75-80", "85-90"].flatMap(level => ["Docks", "Junkyard", "Casino"].map(site => ({
+        id: `data:bounty/fornax/level-${level}-tau-fornax-${site.toLowerCase()}-bounty`,
+        label: `Fornax ${site} bounty (level ${level})`,
+        type: "drop" as const,
+        prereqIds: [PR.TAU_QUEST],
+    }))),
     { id: "data:enemy/tau/hive-drowned", label: "Defeat Fornax Vulchies and Black Rain-affected enemies", type: "drop", prereqIds: ["quest_tau"] },
     { id: "data:quest/tau", label: "Complete The Tau Quest", type: "other", prereqIds: ["quest_tau_prologue_eris_mortem"] },
     { id: "data:bounty/tau/lastbloom-lounge", label: "Fornax bounties — Lastbloom Lounge", type: "other", prereqIds: ["quest_tau"] },
@@ -301,6 +351,9 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/tau/catulast/arcanes", label: "Buy Arcanes from Catulast (World-Seeder Oasis)", type: "vendor", prereqIds: ["quest_tau"] },
     { id: "data:vendor/tau/vyathan", label: "Buy from Vyathan (Manifold 90-BF)", type: "vendor", prereqIds: ["quest_tau"] },
     { id: "data:vendor/tau/takkatamma", label: "Buy from Takkatamma (Lastbloom Lounge)", type: "vendor", prereqIds: ["quest_tau"] },
+    { id: "data:vendor/tau/helamek", label: "Buy from Helamek (Fornax, Tau)", type: "vendor", prereqIds: [PR.TAU_QUEST] },
+    { id: "data:vendor/hollvania/directgiftz", label: "Buy from DIRECTGIFTZ (Kinemantik Instant Messenger)", type: "vendor", prereqIds: [PR.THE_HEX] },
+    { id: "data:vendor/hollvania/amir", label: "Buy from Amir (Höllvandeim)", type: "vendor" },
     { id: "data:quest/jade-shadows", label: "Complete the Jade Shadows quest", type: "other", prereqIds: ["quest_the_new_war"] },
     { id: "data:quest/jade-shadows-constellations", label: "Earn from completing Jade Shadows: Constellations", type: "other", prereqIds: ["quest_jade_shadows_constellations"] },
     { id: "data:activity/kuva-siphon", label: "Harvest Kuva Siphons", type: "other", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
@@ -369,6 +422,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:node/murex/20-sentients", label: "Run Murex node (20 Sentients)", type: "drop" },
 
     // Dojo research
+    { id: "data:dojo/dry-dock", label: "Craft a Sigma armament at the Clan Dojo Dry Dock", type: "crafting", prereqIds: [PR.CLAN_DRY_DOCK] },
     { id: "data:dojo/chem-lab", label: "Research in Dojo Chem Lab", type: "vendor", prereqIds: ["system_clan_dojo_access"] },
     { id: "data:dojo/energy-lab", label: "Research in Dojo Energy Lab", type: "vendor", prereqIds: ["system_clan_dojo_access"] },
     { id: "data:dojo/bio-lab", label: "Research in Dojo Bio Lab", type: "vendor", prereqIds: ["system_clan_dojo_access"] },
@@ -402,6 +456,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:events/arid-fear", label: "Play Operation: Arid Fear event content", type: "other" },
     { id: "data:events/naberus", label: "Play Naberus event content", type: "drop", prereqIds: ["hub_necralisk"] },
     { id: "data:events/pyrus-project", label: "Progress through The Pyrus Project event", type: "other" },
+    { id: "data:events/blood-of-perita", label: "Complete a Blood of Perita operation mission", type: "other" },
+    { id: "data:events/eight-claw", label: "Complete an Eight Claw operation mission", type: "other" },
     { id: "data:events/razorback-armada", label: "Respond to a Razorback Armada event inbox", type: "other" },
     { id: "data:enemy/ambulas-units", label: "Defeat and hack Ambulas units on Pluto", type: "drop", prereqIds: ["junction_neptune_pluto"] },
     { id: "data:activity/hollvania/scaldra-paratroopers", label: "Capture Thermian RPGs from Scaldra paratroopers in Höllvania", type: "drop", prereqIds: ["hub_hollvania"] },
@@ -411,6 +467,12 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
 
     // Fishing processing: include the NPC name (so the user does not have to leave the app)
     { id: "data:fishing/cetus/charc-eel", label: "Fish for Charc Eel at Gara Toht Lake (Cetus)", type: "drop", prereqIds: ["hub_cetus"] },
+    { id: "data:fishing/cetus/mawfish", label: "Fish for Mawfish in Plains of Eidolon lakes", type: "drop", prereqIds: [PR.HUB_CETUS] },
+    { id: "data:fishing/cetus/norg", label: "Fish for Norg in Plains of Eidolon lakes", type: "drop", prereqIds: [PR.HUB_CETUS] },
+    { id: "data:fishing/cetus/khutkhut", label: "Fish for Khut-Khut in Plains of Eidolon ponds", type: "drop", prereqIds: [PR.HUB_CETUS] },
+    { id: "data:fishing/cetus/yogwun", label: "Fish for Yogwun in Plains of Eidolon ponds", type: "drop", prereqIds: [PR.HUB_CETUS] },
+    { id: "data:fishing/cetus/mortus-lungfish", label: "Fish for Mortus Lungfish in Plains of Eidolon ponds", type: "drop", prereqIds: [PR.HUB_CETUS] },
+    { id: "data:fishing/cetus/cuthol", label: "Fish for Cuthol in Plains of Eidolon ponds", type: "drop", prereqIds: [PR.HUB_CETUS] },
     { id: "data:fishing/fortuna/caves", label: "Fish in Orb Vallis cave pools", type: "drop", prereqIds: ["hub_fortuna"] },
     // (Open world fishing NPCs: Hai-Luk, The Business, Daughter)
     { id: "data:fishing/cetus/processing", label: "Process fish with Hai-Luk (Cetus)", type: "drop", prereqIds: ["hub_cetus"] },
@@ -453,6 +515,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/sanctum/arcane-dissolution", label: "Buy Arcane Collections with Vosfor from Loid (Sanctum Anatomica)", type: "vendor", prereqIds: ["quest_whispers_in_the_walls"] },
     { id: "data:foundry/mod-transmutation", label: "Craft via Mod Transmutation at the Orbiter Mod Bench", type: "other" },
     { id: "data:vendor/hollvania/peely-pak", label: "Buy Peely Paks from Kaya Velasco / Temporal Archimedea (Höllvania)", type: "vendor", prereqIds: ["quest_the_hex"] },
+    { id: TEMPORAL_ARCHIMEDEA_SOURCE, label: "Temporal Archimedea (Höllvania)", type: "drop", prereqIds: [...PIX_CHIP_ACCESS] },
+    { id: PEELY_PAK_CONVERSION_SOURCE, label: "Peely Pak: excess copy of a Chromatic Peely Pix", type: "other", prereqIds: [...PIX_CHIP_ACCESS] },
 
     { id: "data:node/deimos/albrechts-laboratories", label: "Node: Deimos - Albrecht’s Laboratories", type: "drop", prereqIds: ["hub_sanctum_anatomica"] },
     { id: "data:node/earth/cetus", label: "Node: Earth - Cetus", type: "drop", prereqIds: ["hub_cetus"] },

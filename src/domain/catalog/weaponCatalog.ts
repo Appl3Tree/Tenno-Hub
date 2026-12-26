@@ -4,6 +4,7 @@
 import ALL_RAW from "../../data/_generated/weapons-lean.auto.json";
 import OVERFRAME_SUPPLEMENTS_RAW from "../../data/_generated/overframe-weapon-supplements.auto.json";
 import { ITEMS_CATALOG } from "./itemsCatalog";
+import { isNonPlayableCatalogRecord, isRecordUnresolvedReleaseHold } from "./unreleasedCatalogRecords";
 
 const ALL = ALL_RAW as Record<string, unknown>[];
 const OVERFRAME_WEAPON_SUPPLEMENTS = OVERFRAME_SUPPLEMENTS_RAW as {
@@ -3559,14 +3560,15 @@ export function getWeaponCatalog(): WeaponEntry[] {
         const cat = resolveCategory(item, exaltedClass?.category ?? null);
         if (!cat) continue;
         if (!item.name) continue;
-        if (UNSUPPORTED_AMP_WEAPON_UNIQUE_NAMES.has(String(item.uniqueName ?? ""))) continue;
+        const uniqueName = String(item.uniqueName ?? "");
+        if (UNSUPPORTED_AMP_WEAPON_UNIQUE_NAMES.has(uniqueName)) continue;
+        if (uniqueName && (isNonPlayableCatalogRecord(uniqueName) || isRecordUnresolvedReleaseHold(uniqueName))) continue;
         // Must have some damage or be masterable to count as a real weapon
         if (!item.masterable && !item.wikiaUrl) continue;
 
         const family = exaltedClass ?? resolveWeaponFamily(cat, item);
         const weaponType = family.weaponType;
         const name = String(item.name);
-        const uniqueName = String(item.uniqueName ?? "");
         const trigger = VERIFIED_WEAPON_TRIGGER_OVERRIDES[uniqueName] ?? String(item.trigger ?? "Auto");
         const rawAttacks = Array.isArray(item.attacks) ? item.attacks as Record<string, unknown>[] : [];
 

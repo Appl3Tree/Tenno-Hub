@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { gzipSync } from "node:zlib";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
     ACQUISITION_QUARANTINE_PUBLIC_PATH,
@@ -9,6 +11,7 @@ import {
     type AcquisitionQuarantineLedger,
     type QuarantinedAcquisitionRoute,
 } from "../acquisitionQuarantine";
+import { getActiveAcquisitionManifest, resolveAcquisitionAssetUrl, setActiveAcquisitionManifestForTesting } from "../acquisitionAssetManifest";
 
 function makeEntry(overrides: Partial<QuarantinedAcquisitionRoute> = {}): QuarantinedAcquisitionRoute {
     return {
@@ -48,6 +51,7 @@ function makeRawLedger(entries: QuarantinedAcquisitionRoute[]): AcquisitionQuara
 
 describe("acquisitionQuarantine", () => {
     afterEach(() => {
+        setActiveAcquisitionManifestForTesting(null);
         vi.unstubAllGlobals();
     });
 
@@ -178,38 +182,44 @@ describe("acquisitionQuarantine", () => {
         ).toEqual([]);
     });
 
-    it("loads quarantine ledger lazily with graceful null fallback on HTTP/network failure", async () => {
+    it("loads the build-bound quarantine ledger lazily and returns null when reload cannot recover it", async () => {
         const sample = makeRawLedger([makeEntry({ routeId: "r-fetch-1" })]);
-        const fetchMock = vi.fn().mockResolvedValueOnce({
-            ok: true,
-            headers: new Headers({ "content-encoding": "gzip" }),
-            json: async () => sample,
+        const json = JSON.stringify(sample);
+        const gzip = gzipSync(json);
+        const base = getActiveAcquisitionManifest();
+        const quarantine = {
+            path: ACQUISITION_QUARANTINE_PUBLIC_PATH,
+            bytes: gzip.length,
+            sha256: createHash("sha256").update(gzip).digest("hex"),
+            uncompressedSha256: createHash("sha256").update(json).digest("hex"),
+        };
+        const activate = (variant: string) => setActiveAcquisitionManifestForTesting({
+            ...base,
+            manifestVersion: `${base.manifestVersion}-quarantine-test-${variant}`,
+            assets: { ...base.assets, quarantine },
         });
+        const url = await resolveAcquisitionAssetUrl("quarantine");
+        const fetchMock = vi.fn<typeof fetch>();
         vi.stubGlobal("fetch", fetchMock);
 
-        const loaded = await loadAcquisitionQuarantineLedger();
-        expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining(ACQUISITION_QUARANTINE_PUBLIC_PATH));
-        expect(loaded?.totalQuarantined).toBe(1);
-        expect(loaded?.entries[0]?.routeId).toBe("r-fetch-1");
+        activate("decoded");
+        fetchMock.mockResolvedValueOnce(new Response(json, { headers: { "content-encoding": "gzip" } }));
+        await expect(loadAcquisitionQuarantineLedger()).resolves.toEqual(sample);
+        await expect(loadAcquisitionQuarantineLedger()).resolves.toEqual(sample);
+        expect(fetchMock.mock.calls).toEqual([[url]]);
 
-        fetchMock.mockResolvedValueOnce({ ok: false, status: 404 });
-        expect(await loadAcquisitionQuarantineLedger()).toBeNull();
+        activate("gzip");
+        fetchMock.mockResolvedValueOnce(new Response(gzip));
+        await expect(loadAcquisitionQuarantineLedger()).resolves.toEqual(sample);
+        expect(fetchMock.mock.calls).toEqual([[url], [url]]);
 
-        if (typeof CompressionStream !== "undefined" && typeof DecompressionStream !== "undefined") {
-            const gzStream = new Blob([JSON.stringify(sample)])
-                .stream()
-                .pipeThrough(new CompressionStream("gzip"));
-            fetchMock.mockResolvedValueOnce({
-                ok: true,
-                headers: new Headers(),
-                body: gzStream,
-            });
-            const decompressed = await loadAcquisitionQuarantineLedger();
-            expect(decompressed?.totalQuarantined).toBe(1);
-            expect(decompressed?.entries[0]?.routeId).toBe("r-fetch-1");
-        }
+        activate("unavailable");
+        fetchMock.mockResolvedValue(new Response(null, { status: 404 }));
+        await expect(loadAcquisitionQuarantineLedger()).resolves.toBeNull();
+        expect(fetchMock.mock.calls.slice(2)).toEqual([[url], [url, { cache: "reload" }]]);
 
-        fetchMock.mockRejectedValueOnce(new Error("offline"));
-        expect(await loadAcquisitionQuarantineLedger()).toBeNull();
+        fetchMock.mockRejectedValue(new Error("offline"));
+        await expect(loadAcquisitionQuarantineLedger()).resolves.toBeNull();
+        expect(fetchMock.mock.calls.slice(4)).toEqual([[url], [url, { cache: "reload" }]]);
     });
 });

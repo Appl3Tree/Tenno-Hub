@@ -26,7 +26,7 @@ import {
   WorkspacePillButton,
   WorkspaceStat,
 } from "../components/workspace/WorkspaceChrome";
-import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
+import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import {
   CollectionChipRail,
   CollectionActiveFilterSummary,
@@ -1153,7 +1153,7 @@ function formatCustomRivenStatsLabel(stats: CustomRivenStatValue[]): string {
 // ─── Mod Detail Panel ─────────────────────────────────────────────────────────
 
 function openModDossier(entry: ModEntry) {
-  window.location.hash = buildSearchDetailHash({ kind: "mod", id: entry.path });
+  openSearchDetailFromWorkspace({ kind: "mod", id: entry.path });
 }
 
 function countTriStateFilters<T extends string>(filters: Partial<Record<T, TagFilterState>>) {

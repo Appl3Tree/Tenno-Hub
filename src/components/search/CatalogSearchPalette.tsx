@@ -3,7 +3,7 @@ import { buildRouteHash } from "../../app/routeHash";
 import { clearCodexReturnRestorePending, saveCodexHandoffContext } from "../../domain/codex/codexTypes";
 import { useTrackerStore } from "../../store/store";
 import { CatalogThumb } from "../media/CatalogThumb";
-import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
+import { openSearchDetailFromWorkspace } from "../../domain/search/searchDetailNavigation";
 import { createCatalogSearchClient } from "../../domain/search/catalogSearchClient";
 import type { SearchEntityResult } from "../../domain/search/globalSearch";
 import { isCatalogSearchShortcut } from "./keyboardShortcuts";
@@ -181,13 +181,7 @@ export default function CatalogSearchPalette({
     }
 
     function choose(result: SearchEntityResult) {
-        const state = window.history.state && typeof window.history.state === "object"
-            ? window.history.state as Record<string, unknown>
-            : {};
-        const nextState = { ...state, tennoHubSearchDetail: true };
-        const nextUrl = `${window.location.pathname}${window.location.search}${buildSearchDetailHash({ kind: result.kind, id: result.id })}`;
-        window.history.pushState(nextState, "", nextUrl);
-        window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
+        openSearchDetailFromWorkspace({ kind: result.kind, id: result.id });
         resetPalette();
     }
 

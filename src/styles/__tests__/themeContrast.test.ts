@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 type Rgb = { r: number; g: number; b: number; a: number };
 
-const stylesheet = readFileSync(new URL("../../styles.css", import.meta.url), "utf8");
+const stylesheet = readFileSync(new URL("../../styles.css", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
 function extractBlock(selector: string): string {
     const selectorIndex = stylesheet.indexOf(selector);

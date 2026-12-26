@@ -18,6 +18,32 @@ export const OFFICIAL_MOD_TABLE_DUPLICATE_ALIASES = [{
     rationale: "The five published slots and 3% trigger match the separately named Mutalist Cannon Battery table.",
 }] as const;
 
+const CANNON_BATTERY_SHARED_MOD_SLOTS: Readonly<Record<string, true>> = {
+    "Shatter Burst": true, "Breach Quanta": true, "Fire Suppression": true,
+    "Orgone Tuning Matrix": true, "Flow Burn": true, "Artillery Cheap Shot": true,
+};
+
+const CANNON_SOURCE = "data:enemymod/cannon-battery";
+const CANNON_SHARED_PARENT = "c1f63667723c1a88594bf98fe2874459";
+const CANNON_MIXED_POOL_FINGERPRINTS: readonly string[] = [
+    "da7419f15553f1074fd34ffd8dc6d1e63c5e9e5ef10c5d9de684d618bccdd323",
+    "0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18",
+];
+
+/** The two complete DE blocks have different membership but reuse one WFCD parent. */
+export function scopedCannonBatteryModTableId(fingerprint: string): string {
+    return `${CANNON_SHARED_PARENT}-${fingerprint}`;
+}
+
+export function isSharedCannonBatteryModSlot(sourceId: string, tableId: string | undefined, reward: string): boolean {
+    return sourceId === CANNON_SOURCE && tableId === CANNON_SHARED_PARENT
+        && Object.hasOwn(CANNON_BATTERY_SHARED_MOD_SLOTS, reward);
+}
+
+export function matchesLinkedEnemyModTable(tableId: string | undefined, label: string, parentId: string): boolean {
+    return tableId === `enemyModTables/${label}/${parentId}` || tableId === `enemyModTables/Enemy Mod Drop: ${label}/${parentId}`;
+}
+
 type RecordRow = Record<string, unknown>;
 const isRow = (value: unknown): value is RecordRow => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 
@@ -56,7 +82,12 @@ export function linkOfficialModTables(official: OfficialRow[], raw: unknown): Of
         if (suppressed.has(row)) return { ...row, suppressedDuplicate: true as const };
         if (!row.tableFingerprint) return row;
         const matches = index.get(JSON.stringify([row.sourceId, row.tableFingerprint])) ?? [];
-        if (matches.length === 1) return { ...row, sourceTableId: matches[0] };
+        if (matches.length === 1) {
+            const parent = matches[0]!;
+            return { ...row, sourceTableId: isSharedCannonBatteryModSlot(row.sourceId, parent, row.label)
+                && CANNON_MIXED_POOL_FINGERPRINTS.includes(row.tableFingerprint)
+                ? scopedCannonBatteryModTableId(row.tableFingerprint) : parent };
+        }
         // A pinned snapshot may contain a stale table ID. Never reuse it when
         // the current full distribution does not identify exactly one parent.
         const unlinked = { ...row };
@@ -87,6 +118,21 @@ export function removeCannonBatteryDuplicateProjections(routes: AcquisitionRoute
         removed.add(a.id);
         record?.({ removedId: a.id, targetId: b.id, itemId: a.rewardItemId, fingerprint: researchFingerprint(a),
             evidence: [...a.evidence, ...b.evidence], reason: "Misnamed Mutalist Cannon Battery table projection." });
+    }
+    // Exact official additions now own each printed pool. Remove a legacy parent
+    // projection only when every compatible pool contains an exact replacement.
+    const cannon = routes.filter(r => r.sourceId === CANNON_SOURCE && r.sourceKind === "enemy");
+    for (const route of cannon) {
+        const label = route.rewardAlias.value;
+        const table = route.context.tableId;
+        if (!matchesLinkedEnemyModTable(table, "Cannon Battery", CANNON_SHARED_PARENT)
+            || !isSharedCannonBatteryModSlot(CANNON_SOURCE, CANNON_SHARED_PARENT, label)) continue;
+        const replacements = CANNON_MIXED_POOL_FINGERPRINTS.map(fingerprint => cannon.filter(candidate => candidate.rewardItemId === route.rewardItemId
+            && candidate.rewardAlias.value === label && candidate.context.enemyId === CANNON_SOURCE
+            && matchesLinkedEnemyModTable(candidate.context.tableId, "Cannon Battery", scopedCannonBatteryModTableId(fingerprint))
+            && candidate.chance.kind === "conditional" && candidate.chance.trigger.kind === "known"
+            && candidate.chance.trigger.value === .15 && candidate.evidence.some(e => e.source === "official" && e.confidence === "verified")));
+        if (replacements.every(matches => matches.length === 1)) removed.add(route.id);
     }
     return routes.filter(r => !removed.has(r.id));
 }

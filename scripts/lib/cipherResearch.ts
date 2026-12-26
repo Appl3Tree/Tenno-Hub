@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import { AcquisitionRouteSchema, type AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 
 export const CIPHER_BATCH_PATH = "/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint";
@@ -19,7 +19,7 @@ export function buildCipherResearchRoute(bytes: Buffer, catalog: Readonly<Record
         authorityLabel: "Update notes",
         field: "100x Cipher Blueprint available in the Clan Dojo Tenno Lab", confidence: "verified" as const };
     const exported = { source: "public-export" as const, dataset: "Warframe Public Export: Cipher recipe",
-        recordPath: CIPHER_BATCH_PATH, recordKey: createHash("sha256").update(bytes).digest("hex"),
+        recordPath: CIPHER_BATCH_PATH, recordKey: sha256SourceText(bytes),
         sourceUrl: "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/770729f942d238a431d9e75df816730dfaf30c1c/ExportRecipes.json",
         authorityLabel: "Public Export",
         field: "Result, quantity and reusable blueprint", confidence: "verified" as const };

@@ -39,9 +39,14 @@ describe("Jade weapon blueprints", () => {
         const exchanges = routes.filter(
             r => r.sourceId === "data:vendor/earth/ordis/vestigial-motes"
                 && r.rewardItemId.startsWith("items:/Lotus/Types/Recipes/Weapons/")
-                && r.costs[0]?.amount === 150,
+                && r.costs[0]?.amount === 300,
         );
         expect(exchanges.map(r => r.rewardAlias.value).sort()).toEqual(["Cantare Blueprint", "Evensong Blueprint", "Harmony Blueprint"]);
+        for (const exchange of exchanges) {
+            expect(exchange.disagreements).toContainEqual(expect.objectContaining({
+                field: "costs", acceptedValue: "300 Vestigial Motes", competingValue: "150 Vestigial Motes",
+            }));
+        }
     });
     it("rejects changed published weapon slots", () => {
         const altered = official.rows.map((r: { sourceId: string; label: string; chance: number }) =>

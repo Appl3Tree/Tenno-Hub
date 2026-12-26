@@ -4,7 +4,7 @@ import { CatalogThumb } from "../../components/media/CatalogThumb";
 import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
 import type { RelicEntry, RelicRarity, RelicReward } from "../../domain/catalog/relicCatalog";
 import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
-import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
+import { openSearchDetailFromWorkspace } from "../../domain/search/searchDetailNavigation";
 import {
     compareDucatValue,
     comparePlatValue,
@@ -45,9 +45,7 @@ export function RelicRewardLink({
     return (
         <button
             type="button"
-            onClick={() => {
-                window.location.hash = buildSearchDetailHash(ref);
-            }}
+            onClick={() => openSearchDetailFromWorkspace(ref)}
             className={`min-h-9 min-w-0 truncate text-left underline-offset-2 transition-colors hover:text-[color:var(--wf-accent-text)] hover:underline ${className}`}
         >
             {content}

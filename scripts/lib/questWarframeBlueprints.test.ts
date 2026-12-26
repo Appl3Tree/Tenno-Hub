@@ -23,8 +23,10 @@ describe("quest Warframe blueprints", () => {
             const replacement = methods.find(r => r.sourceKind === "vendor")!;
             expect(quest.costs).toEqual([]);
             expect(replacement.costs).toEqual([{ currencyId: "currency:standing/cephalon-simaris", amount: 50000 }]);
-            expect(replacement.prerequisites[0]?.kind).toBe("quest");
-            expect(quest.prerequisites.some(p => p.id === replacement.prerequisites[0]?.id)).toBe(false);
+            const completion = PR[entry.prerequisite as keyof typeof PR];
+            expect(replacement.prerequisites).toContainEqual({ kind: "quest", id: completion });
+            expect(quest.repeatability).toBe("one-time");
+            expect(quest.prerequisites.some(p => p.id === completion)).toBe(false);
             expect(classifyRouteAvailability(quest)).toBe("permanent");
             expect(classifyRouteAvailability(replacement)).toBe("permanent");
             if (entry.circuitWeek !== null) {
@@ -46,6 +48,12 @@ describe("quest Warframe blueprints", () => {
             expect(deriveCompletedMap({ [path]: true }, [])[PR.SYSTEM_RAILJACK_OWNED]).toBe(true);
         }
         expect(deriveCompletedMap({}, [])[PR.SYSTEM_RAILJACK_OWNED]).toBeUndefined();
+    });
+    it("rejects a replacement without its quest completion gate", () => {
+        const atlas = snapshot.entries.find(entry => entry.name === "Atlas")!;
+        const changed = routes.map(route => route.rewardItemId === atlas.itemId && route.sourceKind === "vendor"
+            ? { ...route, prerequisites: [] } : route);
+        expect(() => auditQuestWarframeBlueprints(changed, recipes)).toThrow(/Quest blueprint acquisition changed: .*BrawlerBlueprint.*prerequisites/);
     });
     it("requires an existing source for each researched identity", () => {
         const id = snapshot.entries[0]!.itemId;

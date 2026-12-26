@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { PR } from "../../src/domain/ids/prereqIds";
+import { SY } from "../../src/domain/ids/syndicateIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
+import { auditBlueprintRoutes, publishedBlueprintOffer } from "./auditWarframeBlueprintRoutes";
 import type { OfficialRow } from "./officialDropTables";
 
 export const templeBlueprints = [
@@ -83,7 +85,9 @@ export function reconcileTempleBlueprints(
             };
             additions.push(AcquisitionRouteSchema.parse({
                 ...route,
-                context: { ...route.context, nodeId: "data:node/hollvania/solstice-square", rotation, gameMode: "Stage Defense", isEvent: false, locationLabel: "Solstice Square, Höllvania" },
+                sourceKind: "mission",
+                rewardAlias: { ...route.rewardAlias, value: `${entry.label} Blueprint` },
+                context: { tableId: route.context.tableId, nodeId: route.sourceId, rotation, gameMode: "Stage Defense", isEvent: false, locationLabel: "Solstice Square, Höllvania" },
                 quantityMin: 1,
                 quantityMax: 1,
                 chance: { kind: "known", value: published[0]!.chance, semantics: "table-slot" },
@@ -127,7 +131,7 @@ export function reconcileTempleBlueprints(
             costsDisposition: "none",
             costs: [],
             prerequisitesDisposition: "known",
-            prerequisites: [{ kind: "quest", id: PR.THE_HEX }],
+            prerequisites: [{ kind: "quest", id: PR.THE_HEX }, { kind: "syndicate-rank", id: SY.THE_HEX, minimum: 5 }],
             availability: "available",
             evidence: [official, wiki, heartstringsWiki],
         }));
@@ -141,10 +145,8 @@ export function auditTempleBlueprints(
     rows: readonly OfficialRow[],
     officialHash: string,
 ) {
-    const actual = new Map(routes.map((r) => [r.id, r]));
-    for (const route of reconcileTempleBlueprints(routes, recipes, rows, officialHash)) {
-        if (JSON.stringify(route) !== JSON.stringify(actual.get(route.id))) {
-            throw new Error("Temple acquisition changed: " + route.rewardItemId);
-        }
-    }
+    auditBlueprintRoutes("Temple", routes, templeBlueprints.map(({ stem }) => `items:/Lotus/Types/Recipes/WarframeRecipes/Temple${stem}Blueprint`),
+        scoped => reconcileTempleBlueprints(scoped, recipes, rows, officialHash),
+        (expected, shipped) => expected.sourceKind === "vendor"
+            ? publishedBlueprintOffer(expected, shipped, "Flare", { "Beating Heartstrings": BEATING_HEARTSTRINGS }) : expected);
 }

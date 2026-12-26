@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { linkOfficialModTables, OFFICIAL_MOD_TABLE_DUPLICATE_ALIASES, removeCannonBatteryDuplicateProjections } from "../lib/officialModTableCrosswalk";
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { parseOfficialDropTables, reconcileOfficialDropTables, buildOfficialRouteAdditionReport } from "../lib/officialDropTables";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 
@@ -38,6 +40,28 @@ describe("official mod table variants", () => {
             { "data:enemymod/test-enemy": { label: "Test Enemy" } });
         expect(additions.routes).toHaveLength(1);
         expect(additions.routes[0]?.context.tableId).toContain("/first");
+    });
+    it("keeps different full distributions when the exporter reuses one parent ID", () => {
+        const sameParent = raw.enemyModTables.map(parent => ({ ...parent, _id: "shared-parent" }));
+        const rows = linkOfficialModTables(parseOfficialDropTables(html).rows, { enemyModTables: sameParent });
+        expect(rows[0]?.sourceTableId).toBe("shared-parent");
+        expect(rows[2]?.sourceTableId).toBe("shared-parent");
+        expect(rows[0]?.tableFingerprint).not.toBe(rows[2]?.tableFingerprint);
+        expect(rows.some(row => row.suppressedDuplicate)).toBe(false);
+    });
+    it("links repeated Cannon Battery slots by the complete distribution, not the shared parent alone", () => {
+        const { rows: official } = JSON.parse(gunzipSync(readFileSync("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8"));
+        const parents = JSON.parse(readFileSync("external/warframe-drop-data/raw/enemyModTables.json", "utf8"));
+        const pinned = official.slice(36530, 36544);
+        const linked = linkOfficialModTables(pinned, parents);
+        const parentId = "c1f63667723c1a88594bf98fe2874459";
+        expect(linked[0]).toMatchObject({ label: "Shatter Burst", chance: .2529,
+            sourceTableId: `${parentId}-da7419f15553f1074fd34ffd8dc6d1e63c5e9e5ef10c5d9de684d618bccdd323` });
+        expect(linked[7]).toMatchObject({ label: "Shatter Burst", chance: .2529,
+            sourceTableId: `${parentId}-0c4aa56e067f3841001eeb2396fc09242ae74d2c2b9c2a1746ec88b043a4ba18` });
+        const wrongParent = parents.enemyModTables.map((table: { _id: string; enemyName: string }) =>
+            table._id === parentId ? { ...table, enemyName: "Other Enemy" } : table);
+        expect(linkOfficialModTables(pinned, { enemyModTables: wrongParent })[0]?.sourceTableId).toBeUndefined();
     });
     it("withholds unmatched or non-unique table identities", () => {
         const parsed = parseOfficialDropTables(html).rows;

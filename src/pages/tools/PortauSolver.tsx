@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties, type DragEvent } from "react";
+import "./miniGames.css";
 import {
     analyzePortauMoves,
     getPortauDeckAvailability,

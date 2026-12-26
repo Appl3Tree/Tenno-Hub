@@ -1,14 +1,25 @@
 import { describe, expect, it } from "vitest";
+import { getAcquisitionByCatalogId as buildAcquisitionByCatalogId } from "../../items/buildAcquisitionIndex";
 import { MANUAL_ACQUISITION_BY_CATALOG_ID } from "../../items/manualAcquisitionByCatalogId";
 import { getAcquisitionByCatalogId } from "../../items/itemAcquisition";
 import { PR } from "../../../domain/ids/prereqIds";
 import type { CatalogId } from "../../../domain/catalog/loadFullCatalog";
+import { getExactProductionRecipeForBlueprint } from "../../../domain/items/productionFarmingRecipes";
 import { CURATED_SOURCES } from "../curatedSources";
 import { validateSources } from "../validateSources";
 
 describe("curated acquisition source integrity", () => {
     it("keeps parent buckets out of item acquisitions and gives used leaves actionable labels", () => {
         expect(validateSources().issues).toEqual([]);
+    });
+
+    it("lists Bird 3 on the Coalescent blueprint but not the built Foundry product", () => {
+        const blueprint = "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardUpgradeFeatureBlueprint" as const;
+        const product = "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardUpgradeFeatureItem" as const;
+        const bird = "data:vendor/sanctum/bird-3/researcher";
+        expect(buildAcquisitionByCatalogId(blueprint)?.sources).toContain(bird);
+        expect(buildAcquisitionByCatalogId(product)?.sources ?? []).not.toContain(bird);
+        expect(getExactProductionRecipeForBlueprint(blueprint)?.outputItemId).toBe(product);
     });
 
     it("uses individual Grendel locator missions for component blueprints", () => {
@@ -22,11 +33,7 @@ describe("curated acquisition source integrity", () => {
             expect(getAcquisitionByCatalogId(id)?.sources).toEqual([source]);
         }
     });
-    it("maps current Nightwave and Cephalon Melica recipes to their actual blueprint vendors", () => {
-        const vendorId = "data:vendor/zariman/cephalon-melica";
-        expect(CURATED_SOURCES.find((source) => source.id === vendorId)?.prereqIds)
-            .toEqual([PR.ANGELS_ZARIMAN, PR.WHISPERS_WALL]);
-
+    it("keeps the Nightwave landing craft blueprints in Cred Offerings", () => {
         const expected = [
             "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipBlueprint",
             "items:/Lotus/Types/Recipes/LandingCraftRecipes/NightwaveShip/NoraShipAvionicsBlueprint",
@@ -37,20 +44,27 @@ describe("curated acquisition source integrity", () => {
             expect(MANUAL_ACQUISITION_BY_CATALOG_ID[catalogId]).toContain("data:nightwave/cred-offerings");
             expect(getAcquisitionByCatalogId(catalogId as CatalogId)?.sources).toContain("data:nightwave/cred-offerings");
         }
+    });
 
-        for (const catalogId of [
-            "items:/Lotus/Types/Recipes/Weapons/DuelistBowBlueprint",
-            "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowGrip",
-            "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowLowerLimb",
-            "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowString",
-            "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistBowUpperLimb",
-            "items:/Lotus/Types/Recipes/Weapons/DuelistPistolsBlueprint",
-            "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsBarrel",
-            "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsLink",
-            "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DuelistPistolsReceiver",
+    it("lists Cephalon Melica on exact weapon and part blueprints, not the crafted parts", () => {
+        const vendorId = "data:vendor/zariman/cephalon-melica";
+        const weapons = "items:/Lotus/Types/Recipes/Weapons/";
+        expect(CURATED_SOURCES.find((source) => source.id === vendorId)?.prereqIds)
+            .toEqual([PR.ANGELS_ZARIMAN, PR.WHISPERS_WALL]);
+
+        for (const weapon of ["DuelistBow", "DuelistPistols"]) {
+            const blueprintId = `${weapons}${weapon}Blueprint` as const;
+            expect(getAcquisitionByCatalogId(blueprintId)?.sources, blueprintId).toContain(vendorId);
+        }
+        for (const part of [
+            "DuelistBowGrip", "DuelistBowLowerLimb", "DuelistBowString", "DuelistBowUpperLimb",
+            "DuelistPistolsBarrel", "DuelistPistolsLink", "DuelistPistolsReceiver",
         ]) {
-            expect(MANUAL_ACQUISITION_BY_CATALOG_ID[catalogId]).toContain(vendorId);
-            expect(getAcquisitionByCatalogId(catalogId as CatalogId)?.sources).toContain(vendorId);
+            const partId = `${weapons}WeaponParts/${part}` as const;
+            const blueprintId = `${partId}Blueprint` as const;
+            expect(getAcquisitionByCatalogId(blueprintId)?.sources, blueprintId).toContain(vendorId);
+            expect(getAcquisitionByCatalogId(partId)?.sources ?? [], partId).not.toContain(vendorId);
+            expect(getExactProductionRecipeForBlueprint(blueprintId)?.outputItemId, blueprintId).toBe(partId);
         }
     });
 });

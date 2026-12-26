@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
-import { PR } from "../../src/domain/ids/prereqIds";
+import { SY } from "../../src/domain/ids/syndicateIds";
 import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import { auditVoxWarframeBlueprints, voxBlueprints } from "./voxWarframeBlueprints";
 
@@ -17,7 +17,7 @@ describe("Vox Solaris Warframe blueprints", () => {
             expect(methods).toHaveLength(2);
             const vendor = methods.find(r => r.sourceKind === "vendor")!;
             expect(vendor.costs).toEqual([{ currencyId: "currency:standing/vox-solaris", amount: 5000 }]);
-            expect(vendor.prerequisites).toEqual([{ kind: "syndicate-rank", id: PR.SYNDICATE_VOX_SOLARIS_RANK2 }]);
+            expect(vendor.prerequisites).toEqual([{ kind: "syndicate-rank", id: SY.VOX_SOLARIS, minimum: 2 }]);
             expect(classifyRouteAvailability(vendor)).toBe("permanent");
             const circuit = methods.find(r => r.sourceKind === "circuit")!;
             expect(circuit.context.rotation).toBe("Week 11");

@@ -6,7 +6,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 - **Defects:** 0 open (0 P0, 0 P1, 12 regressions)
 - **API Fields:** 30 tracked (27 integrated, 0 upgrade planned)
 - **QA Expectation Cases:** 45 expected (45 passed, 0 failed, 0 uncovered)
-- **Research & Decisions:** 23 primary citations, 13 architectural decisions
+- **Research & Decisions:** 23 primary citations, 14 architectural decisions
 - **Release Gates:** 18 / 18 passing
 
 ## Canonical Route & Overlay Coverage (23 Canonical Slugs + `#search-detail`)
@@ -205,7 +205,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `RES-WW-AND-FANDOM-THREE-SOURCE-CORPUS` | `fandom_wiki` | `45.0.5` | [Link](https://warframe.fandom.com/wiki/Rathuum?oldid=2649298) | Warframe Wiki (wiki.warframe.com) & Warframe Fandom Archive (warframe.fandom.com) Live Harvest Corpus |
 | `RES-WW-PRIME-LEGENDS-AND-MASTERY-ELIGIBILITY` | `warframe_wiki` | `45.0.5` | [Link](https://wiki.warframe.com/w/Prime_Legends?oldid=2835000) | Warframe Wiki Prime Vault, Prime Legends (Update 45 Perita), Vanguard Relics & Mastery Rank Eligibility Rules |
 
-## Architectural & Product Decisions (13)
+## Architectural & Product Decisions (14)
 
 | ID | Status | Date | Approval Needed | Title |
 |---|---|---|---|---|
@@ -222,6 +222,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `DEC-ACQUISITION-THREE-SOURCE-LEDGERS` | `accepted` | `2026-12-22` | `no` | Enforce Independent Bidirectional Three-Source Online Verification (DE Official + Warframe Wiki + Fandom Archive) with Auditable Ledgers |
 | `DEC-CODEX-TRI-STATE-AND-MASTERY-FILTERS` | `accepted` | `2026-12-23` | `no` | Adopt Tri-State Cycling Pills + Sibling +/- Direct Actions + Broad Hide-Mastered Default with Optional Equipment-Only Refinement |
 | `DEC-ACQUISITION-REAUDIT-TWO-PASS-RECEIPTS` | `accepted` | `2026-12-23` | `no` | Invalidate Automated Self-Certification and Require Distinct Pass A Blind Research + Pass B Independent Review Receipts with Passage-Level Claim Proof |
+| `DEC-ACQUISITION-QUARANTINED-HOLDS` | `accepted` | `2026-12-26` | `no` | Keep exact unresolved release holds outside playable surfaces |
 
 ## Performance Budgets (19)
 
@@ -267,5 +268,5 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `GATE-CODEX-RELEASE-AUDIT` | `M1` | `passing` | `yes` | `npm run audit:codex-releases && npm run verify:codex-records` |
 | `GATE-CATALOG-MEDIA-INTEGRITY` | `M1` | `passing` | `yes` | `npm run validate:catalog-media && npm run verify:dist-budget` |
 | `GATE-ACQUISITION-THREE-SOURCE-VERIFICATION` | `M2` | `passing` | `yes` | `npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run` |
-| `GATE-ACQUISITION-REAUDIT` | `M2` | `passing` | `yes` | `npx vitest run scripts/__tests__/acquisitionReauditFaultInjection.test.ts && npx tsx scripts/auditAcquisitionOverhaul.ts --candidate && npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run` |
+| `GATE-ACQUISITION-REAUDIT` | `M2` | `passing` | `yes` | `npx vitest run scripts/__tests__/acquisitionReauditFaultInjection.test.ts && npx tsx scripts/auditAcquisitionOverhaul.ts --candidate && npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && node scripts/e2e/verifyAcquisitionReauditExhaustiveManifest.mjs --mode=priority && node scripts/e2e/verifyDossierWorkbench.mjs && npm run benchmark:acquisition-30run` |
 | `GATE-CODEX-FILTER-MATRIX` | `M3` | `passing` | `yes` | `npm run verify:codex-filters` |

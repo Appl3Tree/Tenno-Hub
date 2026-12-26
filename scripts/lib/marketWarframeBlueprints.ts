@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import { PR } from "../../src/domain/ids/prereqIds";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import snapshot from "../data/acquisition-overhaul/market-warframe-blueprints.v1.json";
+import circuitSchedule from "../data/wiki-normal-circuit-augments.v1.json";
 
 type Recipe = { resultType?: string; creditsCost?: number; excludeFromMarket?: boolean };
 type Warframe = { productCategory?: string; variantType?: string };
@@ -13,9 +15,10 @@ const officialCircuit: SourceEvidence = { source: "official", dataset: "Warframe
 export function reconcileMarketWarframeBlueprints(routes: readonly AcquisitionRoute[], recipeBytes: Buffer, warframeBytes: Buffer) {
     const recipes = JSON.parse(recipeBytes.toString("utf8")) as Record<string, Recipe>;
     const frames = JSON.parse(warframeBytes.toString("utf8")) as Record<string, Warframe>;
-    const recipeSha = createHash("sha256").update(recipeBytes).digest("hex");
-    const frameSha = createHash("sha256").update(warframeBytes).digest("hex");
-    if (snapshot.schemaVersion !== 1 || snapshot.entries.length !== 25 || snapshot.entries.filter(e => e.circuit).length !== 21)
+    const recipeSha = sha256SourceText(recipeBytes);
+    const frameSha = sha256SourceText(warframeBytes);
+    if (snapshot.schemaVersion !== 1 || snapshot.entries.length !== 25 || snapshot.entries.filter(e => e.circuit).length !== 21
+        || circuitSchedule.revision !== snapshot.circuitRevision)
         throw new Error("Review Market Warframe blueprint cohort.");
     const updates = new Map<string, AcquisitionRoute>(), additions: AcquisitionRoute[] = [];
     for (const entry of snapshot.entries) {
@@ -50,13 +53,22 @@ export function reconcileMarketWarframeBlueprints(routes: readonly AcquisitionRo
                 variant: "Warframe not fully mastered; selected from eligible Market blueprints" },
             chance: { kind: "unknown", reason: "Individual blueprint selection probability is unpublished.", reasonCode: "not-published" },
             prerequisitesDisposition: "known", prerequisites: [], evidence: [dailyWiki, wiki, frameEvidence] }));
-        if (entry.circuit) additions.push(AcquisitionRouteSchema.parse({ ...common,
-            id: "route:normal-circuit-warframe-blueprint/" + suffix, sourceId: "data:node/duviri/the-circuit", sourceKind: "circuit",
-            context: { locationLabel: "The Circuit (Normal), Tier 10", difficulty: "Normal",
-                rotation: "Weekly Warframe choice", availabilityWindow: "Once per weekly Normal Circuit reward track",
-                variant: "Select this Warframe when offered" },
-            chance: { kind: "known", value: 1, semantics: "guaranteed" }, prerequisitesDisposition: "known",
-            prerequisites: [{ kind: "quest", id: PR.DUVIRI_PARADOX }], evidence: [officialCircuit, wiki, frameEvidence] }));
+        if (entry.circuit) {
+            const tracks = circuitSchedule.rewards.filter(({ warframe }) => `${warframe} Blueprint` === entry.name);
+            if (tracks.length !== 1 || !Number.isSafeInteger(tracks[0]!.week) || tracks[0]!.week < 1)
+                throw new Error("Review Normal Circuit Warframe track: " + entry.name);
+            const rotation = `Week ${tracks[0]!.week}`;
+            const scheduleEvidence: SourceEvidence = { source: "warframe-wiki", dataset: "Warframe Wiki: Normal Circuit Warframe rotation",
+                sourceRevision: `revid:${circuitSchedule.revision}`, sourceUrl: `https://wiki.warframe.com/w/The_Circuit?oldid=${circuitSchedule.revision}`,
+                locator: "The Circuit#Tiers_and_Weekly_Rewards", field: `${rotation}: ${entry.name} at Tier 10`, confidence: "verified" };
+            additions.push(AcquisitionRouteSchema.parse({ ...common,
+                id: "route:normal-circuit-warframe-blueprint/" + suffix, sourceId: "data:node/duviri/the-circuit", sourceKind: "circuit",
+                context: { locationLabel: "The Circuit (Normal), Tier 10", difficulty: "Normal", gameMode: "The Circuit",
+                    rotation, stageLabel: "Tier 10", availabilityWindow: "Once per weekly Normal Circuit reward track",
+                    variant: "Select this Warframe when offered" },
+                chance: { kind: "known", value: 1, semantics: "guaranteed" }, prerequisitesDisposition: "known",
+                prerequisites: [{ kind: "quest", id: PR.DUVIRI_PARADOX }], evidence: [officialCircuit, scheduleEvidence, wiki, frameEvidence] }));
+        }
     }
     const ids = new Set(additions.map(r => r.id));
     return [...routes.filter(r => !ids.has(r.id)).map(r => updates.get(r.id) ?? r), ...additions];

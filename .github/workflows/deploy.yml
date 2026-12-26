@@ -47,6 +47,15 @@ jobs:
           path: .cache/catalog-media-packs
           key: catalog-media-pack-${{ hashFiles('scripts/data/catalog-media/pack-lock.v1.json') }}
 
+      - name: Verify acquisition certification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          npm run corpus:restore
+          npm run audit:acquisition-complete
+          npx tsx scripts/runIndependentPassBReview.ts --check --allow-quarantined-holds
+
       - name: Build
         run: |
           for name in VITE_FIREBASE_API_KEY VITE_FIREBASE_AUTH_DOMAIN VITE_FIREBASE_PROJECT_ID VITE_FIREBASE_APP_ID; do

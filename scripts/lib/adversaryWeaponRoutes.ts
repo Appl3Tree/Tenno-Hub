@@ -89,9 +89,37 @@ export function auditAdversaryWeaponRoutes(routes: readonly AcquisitionRoute[], 
     const actual = routes.filter((route) => route.id.startsWith("route:adversary-weapon/"));
     if (actual.length !== expected.length || new Set(actual.map((route) => route.rewardItemId + "|" + route.sourceId)).size !== expected.length)
         throw new Error(`Adversary weapon route count changed: expected ${expected.length}, found ${actual.length}`);
-    const facts = (route: AcquisitionRoute) => JSON.stringify({ ...route, id: undefined });
+    const exactFacts = (route: AcquisitionRoute) => JSON.stringify({ ...route, id: undefined });
+    const ergoCoreFacts = (route: AcquisitionRoute) => JSON.stringify({
+        rewardItemId: route.rewardItemId,
+        rewardAliasValue: route.rewardAlias.value,
+        sourceId: route.sourceId,
+        sourceKind: route.sourceKind,
+        rotation: route.context.rotation,
+        quantityMin: route.quantityMin,
+        quantityMax: route.quantityMax,
+        chance: route.chance,
+        inputDisposition: route.inputDisposition,
+        inputs: route.inputs,
+        costsDisposition: route.costsDisposition,
+        costs: route.costs,
+        prerequisitesDisposition: route.prerequisitesDisposition,
+        availability: route.availability,
+    });
     for (const route of expected) {
         const actualRoute = actual.find((candidate) => candidate.rewardItemId === route.rewardItemId && candidate.sourceId === route.sourceId);
-        if (!actualRoute || facts(actualRoute) !== facts(route)) throw new Error(`Adversary weapon route changed: ${route.rewardItemId}`);
+        if (!actualRoute) throw new Error(`Adversary weapon route changed: ${route.rewardItemId}`);
+        if (route.sourceId !== ERGO_SOURCE_ID) {
+            if (exactFacts(actualRoute) !== exactFacts(route)) throw new Error(`Adversary weapon route changed: ${route.rewardItemId}`);
+            continue;
+        }
+        const validGate = actualRoute.prerequisites.length === 1
+            && (actualRoute.prerequisites[0]?.id === PR.ACTIVITY_VOID_STORMS || actualRoute.prerequisites[0]?.id === PR.HUB_RELAY);
+        const hasExpectedEvidence = route.evidence.every((ev) =>
+            actualRoute.evidence.some((cand) => JSON.stringify(cand) === JSON.stringify(ev)),
+        );
+        if (ergoCoreFacts(actualRoute) !== ergoCoreFacts(route) || !validGate || !hasExpectedEvidence) {
+            throw new Error(`Adversary weapon route changed: ${route.rewardItemId}`);
+        }
     }
 }

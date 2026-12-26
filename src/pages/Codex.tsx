@@ -89,7 +89,8 @@ import {
 } from "../domain/filters/triStateFilter";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import type { PageKey, UserGoalV1 } from "../domain/models/userState";
-import { buildSearchDetailHash, parseSearchDetailHash } from "../domain/search/searchDetailHash";
+import { parseSearchDetailHash } from "../domain/search/searchDetailHash";
+import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import { useTrackerStore } from "../store/store";
@@ -973,18 +974,7 @@ export default function Codex() {
         (entry: CodexIndexEntry) => {
             persistCodexSnapshot(entry.cid);
             wasSearchDetailOpenRef.current = true;
-            const currentHistoryState =
-                window.history.state && typeof window.history.state === "object"
-                    ? (window.history.state as Record<string, unknown>)
-                    : {};
-            const nextState = { ...currentHistoryState, tennoHubSearchDetail: true };
-            const detailHash = buildSearchDetailHash({
-                kind: entry.detailKind,
-                id: entry.path,
-            });
-            const nextUrl = `${window.location.pathname}${window.location.search}${detailHash}`;
-            window.history.pushState(nextState, "", nextUrl);
-            window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
+            openSearchDetailFromWorkspace({ kind: entry.detailKind, id: entry.path });
         },
         [persistCodexSnapshot],
     );

@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 
 type ExportRecipe = { creditsCost?: number; excludeFromMarket?: boolean; resultType?: string };
@@ -35,7 +35,7 @@ function exportEvidence(path: string, sha256: string): SourceEvidence {
 export function reconcileMarketBlueprints(routes: readonly AcquisitionRoute[], bytes: Buffer,
     catalog: Readonly<Record<string, CatalogRecord>>): AcquisitionRoute[] {
     const recipes = JSON.parse(bytes.toString("utf8")) as Record<string, ExportRecipe>;
-    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    const sha256 = sha256SourceText(bytes);
     const market = new Map<string, AcquisitionRoute[]>();
     for (const route of routes) if (route.sourceId === "data:market/credits") {
         const list = market.get(route.rewardItemId) ?? []; list.push(route); market.set(route.rewardItemId, list);

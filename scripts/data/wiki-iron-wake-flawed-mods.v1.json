@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "description": "Pinned independent primary evidence for Iron Wake Steel Meridian Surplus Flawed Mod Credit pricing tiers, Flawed Antitoxin Hotfix 34.0.1 exception, Flawed Ammo Drum exclusion, and Chains of Harrow access gate.",
+  "sources": {
+    "wikiFlawedModsDetails": {
+      "provider": "warframe_wiki",
+      "title": "Flawed Mods",
+      "section": "Details",
+      "revid": 2794394,
+      "revTimestamp": "2026-07-17T15:40:37Z",
+      "url": "https://wiki.warframe.com/w/Flawed_Mods",
+      "permanentUrl": "https://wiki.warframe.com/w/Flawed_Mods?oldid=2794394",
+      "pageSha256": "9a94c9a346daf0fe22a6ebf07815a395781bbfecf76a483083c8df6d24d1732e",
+      "excerptSha256": "ebbf3297a96a898179da875cff18a4bb57c897b707d73c686f14d5dd7094a5ca",
+      "excerpt": "Following Update 34.0 (2023-10-18), they were made untransmutable and are sold from the mod storage box near Cressa Tal in Iron Wake for 10,000 Credits for common rarity, 20,000 Credits for uncommon and 30,000 Credits for rare. With 20 rare, 56 uncommon and 27 common mods in the storage box, the total cost to buy one of each is 1,990,000 Credits."
+    },
+    "wikiFlawedModsNotes": {
+      "provider": "warframe_wiki",
+      "title": "Flawed Mods",
+      "section": "Notes",
+      "revid": 2794394,
+      "revTimestamp": "2026-07-17T15:40:37Z",
+      "url": "https://wiki.warframe.com/w/Flawed_Mods",
+      "permanentUrl": "https://wiki.warframe.com/w/Flawed_Mods?oldid=2794394",
+      "excerptSha256": "15e08ac11df879cb7688c0566f7b28bb17836a9f58ad698c321c922245fbc19a",
+      "excerpt": "Flawed Ammo Drum was available as a reward for a 1-hour Survival mission on April Fools 2016. This was the only way to obtain Flawed Ammo Drum, and it was the only Flawed Mod that did not drop from Vor's Prize or a Junction. As of Update 34.0, it is the only Flawed Mod that cannot be purchased at Iron Wake."
+    },
+    "dePatchNotesHotfix3401": {
+      "provider": "de_official",
+      "slug": "34-0-1",
+      "title": "Warframe: Abyss of Dagath: Hotfix 34.0.1",
+      "publishedDate": "2023-10-18",
+      "section": "Fixes",
+      "url": "https://www.warframe.com/en/patch-notes/pc/34-0-1",
+      "excerptSha256": "047c89a04c537efe0623ce19ae78885e98e3ee699eb14bb273c7e44aa2bbbd84",
+      "excerpt": "Fixed the Flawed Antitoxin Mod being 10k Platinum instead of 10k Credits in the Steel Meridian Surplus."
+    },
+    "wikiIronWakeLead": {
+      "provider": "warframe_wiki",
+      "title": "Iron Wake",
+      "section": "Lead",
+      "revid": 2816855,
+      "revTimestamp": "2026-10-08T08:24:15Z",
+      "url": "https://wiki.warframe.com/w/Iron_Wake",
+      "permanentUrl": "https://wiki.warframe.com/w/Iron_Wake?oldid=2816855",
+      "pageSha256": "cbdd590dcfc46ad0a767c6842d4bb758382e2b85cfc1089d845c7aa941abf873",
+      "excerptSha256": "ff59614cbe2577c66751dfdaa0da46727ee75c01ceb5171bb4d8143135b2bd42",
+      "excerpt": "Iron Wake is a Steel Meridian outpost on Earth. It is accessed during and after completion of the Chains of Harrow quest."
+    }
+  }
+}

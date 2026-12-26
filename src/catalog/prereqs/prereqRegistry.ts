@@ -1613,6 +1613,33 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Vox_Solaris_(Syndicate)?oldid=2805196", verifiedOn: "2026-12-18", classification: "required", note: "Both main blueprints cost 5,000 Standing at Agent rank." }]
     },
     {
+        id: PR.SYNDICATE_VOX_SOLARIS_RANK3,
+        validatedBySyndicate: { syndicateId: SY.VOX_SOLARIS, rank: 3 },
+        label: "Vox Solaris: Rank 3 (Hand)",
+        category: "Syndicates",
+        description: "Hand rank unlocks mid-tier Vox Solaris offerings from Little Duck, including Baruuk component blueprints.",
+        prerequisites: [PR.SYNDICATE_VOX_SOLARIS_RANK2],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Vox_Solaris_(Syndicate)?oldid=2805196", verifiedOn: "2026-12-25", classification: "required", note: "Hand is Vox Solaris Rank 3, following Rank 2 Agent, and unlocks Hand-ranked Little Duck offerings." }]
+    },
+    {
+        id: PR.SYNDICATE_VOX_SOLARIS_RANK4,
+        validatedBySyndicate: { syndicateId: SY.VOX_SOLARIS, rank: 4 },
+        label: "Vox Solaris: Rank 4 (Instrument)",
+        category: "Syndicates",
+        description: "Instrument rank unlocks higher-tier Vox Solaris Amp and Arcane offerings from Little Duck.",
+        prerequisites: [PR.SYNDICATE_VOX_SOLARIS_RANK3],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Vox_Solaris_(Syndicate)?oldid=2805196", verifiedOn: "2026-12-25", classification: "required", note: "Instrument is Vox Solaris Rank 4, following Rank 3 Hand, and unlocks Instrument-ranked Little Duck offerings." }]
+    },
+    {
+        id: PR.SYNDICATE_VOX_SOLARIS_RANK5,
+        validatedBySyndicate: { syndicateId: SY.VOX_SOLARIS, rank: 5 },
+        label: "Vox Solaris: Rank 5 (Shadow)",
+        category: "Syndicates",
+        description: "Maximum Vox Solaris rank. Unlocks Shadow-ranked offerings from Little Duck.",
+        prerequisites: [PR.SYNDICATE_VOX_SOLARIS_RANK4],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Vox_Solaris_(Syndicate)?oldid=2805196", verifiedOn: "2026-12-25", classification: "required", note: "Shadow is Vox Solaris Rank 5, following Rank 4 Instrument, and is the final Vox Solaris standing rank." }]
+    },
+    {
         id: PR.SYNDICATE_SOLARIS_RANK1,
         validatedBySyndicate: { syndicateId: SY.SOLARIS_UNITED, rank: 1 },
         label: "Solaris United: Rank 1 (Outworlder)",
@@ -1748,14 +1775,50 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Cavia", verifiedOn: "2026-11-14", classification: "required", note: "Researcher is Cavia Rank 2 and follows Cavia Rank 1; it unlocks Bird 3's Coalescent Segment blueprint." }]
     },
     {
+        id: PR.SYNDICATE_CONCLAVE_RANK1,
+        validatedBySyndicate: { syndicateId: SY.CONCLAVE, rank: 1 },
+        label: "Conclave: Rank 1 (Mistral)",
+        category: "Syndicates",
+        description: "Unlocks Mistral-rank Conclave offerings.",
+        prerequisites: [],
+        progressionAfter: [PR.AWAKENING],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Conclave?oldid=2813487", verifiedOn: "2026-12-25", classification: "required", note: "Mistral is Conclave Rank 1 and unlocks its vendor offerings." }]
+    },
+    {
+        id: PR.SYNDICATE_CONCLAVE_RANK2,
+        validatedBySyndicate: { syndicateId: SY.CONCLAVE, rank: 2 },
+        label: "Conclave: Rank 2 (Whirlwind)",
+        category: "Syndicates",
+        description: "Unlocks Whirlwind-rank Conclave offerings.",
+        prerequisites: [PR.SYNDICATE_CONCLAVE_RANK1],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Conclave?oldid=2813487", verifiedOn: "2026-12-25", classification: "required", note: "Whirlwind is Conclave Rank 2, following Rank 1 Mistral, and unlocks its vendor offerings." }]
+    },
+    {
         id: PR.SYNDICATE_CONCLAVE_RANK3,
         validatedBySyndicate: { syndicateId: SY.CONCLAVE, rank: 3 },
         label: "Conclave: Rank 3 (Tempest)",
         category: "Syndicates",
         description: "Unlocks Tempest-rank Conclave offerings.",
-        prerequisites: [],
-        progressionAfter: [PR.AWAKENING],
+        prerequisites: [PR.SYNDICATE_CONCLAVE_RANK2],
         evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Conclave?oldid=2813487", verifiedOn: "2026-12-18", classification: "required", note: "Tempest is rank 3 and unlocks its vendor offerings." }]
+    },
+    {
+        id: PR.SYNDICATE_CONCLAVE_RANK4,
+        validatedBySyndicate: { syndicateId: SY.CONCLAVE, rank: 4 },
+        label: "Conclave: Rank 4 (Hurricane)",
+        category: "Syndicates",
+        description: "Unlocks Hurricane-rank Conclave offerings.",
+        prerequisites: [PR.SYNDICATE_CONCLAVE_RANK3],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Conclave?oldid=2813487", verifiedOn: "2026-12-25", classification: "required", note: "Hurricane is Conclave Rank 4, following Rank 3 Tempest, and unlocks its vendor offerings." }]
+    },
+    {
+        id: PR.SYNDICATE_CONCLAVE_RANK5,
+        validatedBySyndicate: { syndicateId: SY.CONCLAVE, rank: 5 },
+        label: "Conclave: Rank 5 (Typhoon)",
+        category: "Syndicates",
+        description: "Maximum Conclave rank. Unlocks Typhoon-rank Conclave offerings.",
+        prerequisites: [PR.SYNDICATE_CONCLAVE_RANK4],
+        evidence: [{ kind: "wiki", url: "https://wiki.warframe.com/w/Conclave?oldid=2813487", verifiedOn: "2026-12-25", classification: "required", note: "Typhoon is Conclave Rank 5, following Rank 4 Hurricane, and unlocks its vendor offerings." }]
     },
     {
         id: PR.SYNDICATE_CAVIA_RANK3,

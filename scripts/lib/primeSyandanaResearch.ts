@@ -54,7 +54,7 @@ export function buildPrimeSyandanaRoutes(existing: readonly AcquisitionRoute[],
                 sourceKind: "market", context: { variant: e.access + " · Accessories", isEvent: true,
                     availabilityWindow: current ? "Kullervo Prime Access, observed " + research.observedAt : "Original Prime Access ended" },
                 costsDisposition: "unknown", costs: [], prerequisitesDisposition: "none", prerequisites: [],
-                availability: current ? "available" : "retired", evidence: current ? [evidence, official] : [evidence] }));
+                availability: current ? "available" : "temporarily-unavailable", evidence: current ? [evidence, official] : [evidence] }));
         }
     }
     return result;

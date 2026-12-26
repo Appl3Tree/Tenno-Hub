@@ -30,6 +30,11 @@ describe("Steel Essence acquisition", () => {
         expect(result).toHaveLength(13);
         expect(new Set(result.map(r => r.sourceId)).size).toBe(13);
         expect(result.find(r => r.sourceId.endsWith("/railjack"))).toMatchObject({ quantityMin: 2, availability: "available" });
+        expect(result.find(r => r.sourceId.endsWith("/perita-completion"))).toMatchObject({ quantityMin: 3, prerequisites: [
+            { kind: "steel-path", id: "activity_steel_path" }, { kind: "quest", id: "quest_the_old_peace" },
+        ] });
+        expect(result.find(r => r.sourceId.endsWith("/perita-commandeered"))?.prerequisites).toContainEqual({ kind: "quest", id: "quest_the_old_peace" });
+        expect(result.find(r => r.sourceId.endsWith("/fornax-bounties"))?.prerequisites).toContainEqual({ kind: "quest", id: "quest_tau" });
         expect(result.find(r => r.sourceId.endsWith("/void-fissures"))?.inputDisposition).toBe("partially-known");
         expect(reconcileSteelEssence([other], {})).toEqual([other]);
     });

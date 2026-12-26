@@ -3,7 +3,7 @@ import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 import { classifyRouteAvailability } from "../../src/domain/items/routeAvailabilityClassification";
-import { auditCitrineBlueprints, citrineBlueprints } from "./citrineBlueprints";
+import { auditCitrineBlueprints, BELRIC_CRYSTAL_ITEM_ID, citrineBlueprints, RANIA_CRYSTAL_ITEM_ID } from "./citrineBlueprints";
 
 const routes = JSON.parse(gunzipSync(readFileSync("public/data/acquisition-routes.v2.auto.json.gz")).toString("utf8")).acquisitionRoutes as AcquisitionRoute[];
 const official = JSON.parse(gunzipSync(readFileSync("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8")) as {
@@ -20,8 +20,12 @@ describe("Citrine blueprint acquisitions", () => {
             expect(current.every(r => classifyRouteAvailability(r) === "permanent")).toBe(true);
             expect(current.find(r => r.sourceId === "data:node/mars/tyana-pass")?.chance).toEqual({
                 kind: "known", value: entry.chance, semantics: "table-slot" });
-            expect(current.find(r => r.sourceId === "data:vendor/deimos/otak")?.costs.map(c => c.amount))
-                .toEqual([entry.belric, entry.rania]);
+            const costs = current.find(r => r.sourceId === "data:vendor/deimos/otak")!.costs;
+            expect(costs).toHaveLength(2);
+            expect(costs).toEqual(expect.arrayContaining([
+                { currencyId: BELRIC_CRYSTAL_ITEM_ID, amount: entry.belric },
+                { currencyId: RANIA_CRYSTAL_ITEM_ID, amount: entry.rania },
+            ]));
         }
     });
 });

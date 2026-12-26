@@ -1,3 +1,5 @@
+import { fetchAcquisitionAssetJson, getActiveAcquisitionManifest } from "./acquisitionAssetManifest";
+
 export type QuarantineReason =
     | "uncorroborated-secondary"
     | "invalid-source"
@@ -28,7 +30,7 @@ export interface AcquisitionQuarantineLedger {
     entries: QuarantinedAcquisitionRoute[];
 }
 
-export const ACQUISITION_QUARANTINE_PUBLIC_PATH = "data/acquisition-quarantine.v1.auto.json.gz";
+export const ACQUISITION_QUARANTINE_PUBLIC_PATH = getActiveAcquisitionManifest().assets.quarantine.path;
 
 export const QUARANTINE_REASONS: readonly QuarantineReason[] = [
     "uncorroborated-secondary",
@@ -185,33 +187,21 @@ export function filterQuarantinedRoutes(
     });
 }
 
-export async function loadAcquisitionQuarantineLedger(): Promise<AcquisitionQuarantineLedger | null> {
-    if (typeof fetch !== "function") {
-        return null;
-    }
-    try {
-        const rawBase = typeof import.meta !== "undefined" && import.meta.env?.BASE_URL
-            ? import.meta.env.BASE_URL
-            : "/";
-        const baseUrl = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
-        const response = await fetch(`${baseUrl}${ACQUISITION_QUARANTINE_PUBLIC_PATH}`);
-        if (!response.ok) {
-            return null;
-        }
+const quarantineByVersion = new Map<string, Promise<AcquisitionQuarantineLedger | null>>();
 
-        const contentEncoding = response.headers?.get?.("content-encoding")?.trim().toLowerCase();
-        let payload: unknown;
-        if (contentEncoding && contentEncoding !== "identity") {
-            payload = await response.json();
-        } else if (response.body && typeof DecompressionStream !== "undefined") {
-            const decompressed = response.body.pipeThrough(new DecompressionStream("gzip"));
-            payload = await new Response(decompressed).json();
-        } else {
-            payload = await response.json();
-        }
-
-        return parseAcquisitionQuarantineLedger(payload);
-    } catch {
-        return null;
+export function loadAcquisitionQuarantineLedger(): Promise<AcquisitionQuarantineLedger | null> {
+    if (typeof fetch !== "function") return Promise.resolve(null);
+    const manifest = getActiveAcquisitionManifest();
+    const version = manifest.manifestVersion;
+    let pending = quarantineByVersion.get(version);
+    if (!pending) {
+        pending = fetchAcquisitionAssetJson("quarantine", undefined, manifest)
+            .then(parseAcquisitionQuarantineLedger)
+            .catch(() => {
+                quarantineByVersion.delete(version);
+                return null;
+            });
+        quarantineByVersion.set(version, pending);
     }
+    return pending;
 }

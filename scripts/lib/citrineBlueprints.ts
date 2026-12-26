@@ -9,6 +9,7 @@ import {
     type SourceDisagreement,
     type SourceEvidence,
 } from "../../src/domain/items/normalizedFarmingData";
+import { auditBlueprintRoutes, publishedBlueprintOffer } from "./auditWarframeBlueprintRoutes";
 import { BANNED_EVIDENCE_URL_RE } from "./judgementPointsAcquisition";
 import { DEFAULT_CORPUS_OUT_DIR, loadOnlineAcquisitionCorpus } from "./onlineAcquisitionCorpus";
 
@@ -407,8 +408,10 @@ export function reconcileCitrineBlueprints(
             route.id,
             AcquisitionRouteSchema.parse({
                 ...route,
-                rewardAlias: cleanedRewardAlias,
-                context: { ...route.context, gameMode: "Mirror Defense" },
+                rewardAlias: { ...cleanedRewardAlias, value: `${entry.label} Blueprint` },
+                sourceKind: "mission",
+                context: { tableId: route.context.tableId, nodeId: route.sourceId, gameMode: "Mirror Defense",
+                    rotation: "C", isEvent: false, locationLabel: route.context.locationLabel },
                 quantityMin: 1,
                 quantityMax: 1,
                 chance: { kind: "known", value: entry.chance, semantics: "table-slot" },
@@ -863,11 +866,13 @@ export function auditCitrineBlueprints(
     officialHash: string,
     corpusDir = DEFAULT_CORPUS_OUT_DIR,
 ): void {
-    verifyCitrineAcquisitionCompleteness(routes);
-    const actual = new Map(routes.map((r) => [r.id, r]));
-    for (const route of reconcileCitrineBlueprints(routes, recipes, rows, officialHash, corpusDir)) {
-        if (JSON.stringify(route) !== JSON.stringify(actual.get(route.id))) {
-            throw new Error("Citrine acquisition changed: " + route.rewardItemId);
-        }
-    }
+    const ids = [...citrineBlueprints.map(({ stem }) => `${RECIPE_BASE}${stem}Blueprint`), CITRINE_FINISHED_ITEM_ID];
+    auditBlueprintRoutes("Citrine", routes, ids, scoped => {
+        verifyCitrineAcquisitionCompleteness(scoped);
+        if (scoped.length !== citrineBlueprints.length * 2 + 2) throw new Error("Unexpected Citrine acquisition route.");
+        return reconcileCitrineBlueprints(scoped, recipes, rows, officialHash, corpusDir);
+    }, (expected, shipped) => expected.sourceId === "data:vendor/deimos/otak" && shipped.context.tableId !== undefined
+        ? publishedBlueprintOffer(expected, shipped, "Unearth Citrine", {
+            "Belric Crystal Fragment": BELRIC_CRYSTAL_ITEM_ID, "Rania Crystal Fragment": RANIA_CRYSTAL_ITEM_ID,
+        }) : expected);
 }

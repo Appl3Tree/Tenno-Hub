@@ -1,5 +1,6 @@
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import { PR } from "../../src/domain/ids/prereqIds";
+import { hasWikiVendorListingEvidence, WIKI_VENDOR_DATASET, wikiVendorListingLocator, wikiVendorTableId } from "../../src/domain/items/wikiVendorOfferFacts";
 import type { OfficialRow } from "./officialDropTables";
 
 const prefix = "items:/Lotus/Types/";
@@ -8,21 +9,31 @@ export const RESEARCH_DANTE = "data:vendor/sanctum/loid";
 const armatus = "data:node/deimos/armatus";
 const enemies = ["bonewidow", "voidrig"].map(name => "data:activity/armatus/demolisher-" + name);
 const offerings = [
-    ["dante", "WarframeRecipes/PagemasterBlueprint", "Dante Blueprint", "C", .0682, 270],
-    ["dante-chassis", "WarframeRecipes/PagemasterChassisBlueprint", "Dante Chassis Blueprint", "C", .0455, 90],
-    ["dante-neuroptics", "WarframeRecipes/PagemasterHelmetBlueprint", "Dante Neuroptics Blueprint", "C", .0455, 90],
-    ["dante-systems", "WarframeRecipes/PagemasterSystemsBlueprint", "Dante Systems Blueprint", "C", .0455, 90],
-    ["onos", "Weapons/EntratiWristGunBlueprint", "Onos Blueprint", "B", .05, 360],
-    ["ruvox", "Weapons/EntFistIncarnonBlueprint", "Ruvox Blueprint", "B", .05, 180],
-    ["ruvox-blade", "Weapons/WeaponParts/EntFistIncarnonBladeBlueprint", "Ruvox Blade Blueprint", "B", .05, 45],
-    ["ruvox-glove", "Weapons/WeaponParts/EntFistIncarnonGloveBlueprint", "Ruvox Glove Blueprint", "B", .05, 45],
+    ["dante", "WarframeRecipes/PagemasterBlueprint", "Dante Blueprint", "C", .0682, 270, 1],
+    ["dante-chassis", "WarframeRecipes/PagemasterChassisBlueprint", "Dante Chassis Blueprint", "C", .0455, 90, 2],
+    ["dante-neuroptics", "WarframeRecipes/PagemasterHelmetBlueprint", "Dante Neuroptics Blueprint", "C", .0455, 90, 3],
+    ["dante-systems", "WarframeRecipes/PagemasterSystemsBlueprint", "Dante Systems Blueprint", "C", .0455, 90, 4],
+    ["onos", "Weapons/EntratiWristGunBlueprint", "Onos Blueprint", "B", .05, 360, 5],
+    ["ruvox", "Weapons/EntFistIncarnonBlueprint", "Ruvox Blueprint", "B", .05, 180, 6],
+    ["ruvox-blade", "Weapons/WeaponParts/EntFistIncarnonBladeBlueprint", "Ruvox Blade Blueprint", "B", .05, 45, 7],
+    ["ruvox-glove", "Weapons/WeaponParts/EntFistIncarnonGloveBlueprint", "Ruvox Glove Blueprint", "B", .05, 45, 8],
 ] as const;
 const extra = [
-    ["riven-transmuter", "Gameplay/Eidolon/Resources/SentientSecretItem", "Riven Transmuter", 180],
-    ["dantes-retreat", "Items/PhotoBooth/Entrati/PhotoboothTileDeadEndSecret", "Dante's Retreat Scene", 100],
-    ["abandoned-vessel", "Items/PhotoBooth/Entrati/PhotoboothTileIntFailureMITW", "The Abandoned Vessel Scene", 100],
-    ["sanctum-simulacrum", "Items/DangerRoom/DangerRoomTileEntrati", "Sanctum Simulacrum", 75],
+    ["riven-transmuter", "Gameplay/Eidolon/Resources/SentientSecretItem", "Riven Transmuter", 180, 9, "Resource"],
+    ["dantes-retreat", "Items/PhotoBooth/Entrati/PhotoboothTileDeadEndSecret", "Dante's Retreat Scene", 100, 10, "Captura"],
+    ["abandoned-vessel", "Items/PhotoBooth/Entrati/PhotoboothTileIntFailureMITW", "The Abandoned Vessel Scene", 100, 11, "Captura"],
+    ["sanctum-simulacrum", "Items/DangerRoom/DangerRoomTileEntrati", "Sanctum Simulacrum", 75, 12, "Key"],
 ] as const;
+const storefront = "Research Dante";
+const vendorRevision = 2834596;
+const vendorModule: SourceEvidence = {source: "warframe-wiki", dataset: WIKI_VENDOR_DATASET,
+    sourceUrl: `https://wiki.warframe.com/w/Module:Vendors/data?oldid=${vendorRevision}`, sourceRevision: `revid:${vendorRevision}`,
+    recordKey: "a04874d2bd3414effaddfd37361baa84986f39d5c714331ed0f2473328747181", confidence: "verified"};
+const simulacrumTrade: SourceEvidence = {source: "warframe-wiki", dataset: "Warframe Wiki: Simulacrum",
+    sourceUrl: "https://wiki.warframe.com/w/Simulacrum?oldid=2821896", sourceRevision: "revid:2821896",
+    recordKey: "e1a8d9181a6723137e51de3bc9ae44950cf574cc61b8bd294ea5120eeb946c09",
+    locator: "Simulacrum#Patch_History", confidence: "verified",
+    field: "These new Simulacrum Rooms and the Sanctum Simulacrum Room are also tradeable and sellable! This is so that players can trade between one another without having to switch around their Syndicate Pledges/acquire from Loid for Vessel Capillaries. The Citadel room remains untradeable as it is the default, as well as the Ballroom as it is an event-specific reward."};
 const wiki = (page: string, revision: number, field: string, dataset: string): SourceEvidence => ({
     source: "warframe-wiki", dataset, sourceUrl: "https://wiki.warframe.com/w/index.php?title=" + page + "&oldid=" + revision,
     field, confidence: "verified",
@@ -66,23 +77,29 @@ export function reconcileResearchDante(routes: readonly AcquisitionRoute[], rows
         });
         if (old) changes.set(old.id, route); else added.push(route);
     }
-    for (const [slug, path, label, , , price] of offerings) addVendor(slug, prefix + "Recipes/" + path, label, price);
-    for (const [slug, path, label, price] of extra) addVendor(slug, prefix + path, label, price);
-    function addVendor(slug: string, item: string, label: string, price: number) {
+    for (const [slug, path, label, , , price, listingIndex] of offerings) {
+        addVendor(slug, prefix + "Recipes/" + path, label, price, listingIndex, "Blueprint");
+    }
+    for (const [slug, path, label, price, listingIndex, type] of extra) addVendor(slug, prefix + path, label, price, listingIndex, type);
+    function addVendor(slug: string, item: string, label: string, price: number, listingIndex: number, type: string) {
         if (!catalog[item]) throw new Error("Missing Research Dante offering " + item);
         const matches = routes.filter(r => r.rewardItemId === item && r.sourceId === RESEARCH_DANTE);
         if (matches.length > 1 || (matches.length && slug !== "riven-transmuter")
             || (slug === "riven-transmuter" && matches[0]?.id !== "route:892f69102ed19ae5f0d03496"))
             throw new Error("Unexpected Loid offering " + label);
         const old = matches[0];
-        const evidence = vendorEvidence();
+        const listing: SourceEvidence = { ...vendorModule, locator: wikiVendorListingLocator(storefront, listingIndex),
+            field: `${label} (${type}), quantity 1; ${price} Vessel Capillaries` };
         const route = AcquisitionRouteSchema.parse({
             ...(old ?? { id: "route:research-dante/vendor/" + slug, rewardItemId: item, sourceId: RESEARCH_DANTE, sourceKind: "vendor" }),
-            rewardAlias: alias(label, evidence), context: { vendorId: RESEARCH_DANTE, locationLabel: "Loid, Sanctum Anatomica",
-                variant: "Research Dante", ...(slug === "sanctum-simulacrum" ? { availabilityWindow: "One-time access unlock" } : {}) }, quantityMin: 1, quantityMax: 1, chance: guaranteed,
+            rewardAlias: alias(label, listing), context: { tableId: wikiVendorTableId(storefront, listingIndex),
+                vendorId: RESEARCH_DANTE, locationLabel: "Loid (Research Dante, Sanctum Anatomica)", variant: storefront },
+            quantityMin: 1, quantityMax: 1, chance: guaranteed,
             inputDisposition: "none", inputs: [], costsDisposition: "known", costs: [{ currencyId: VESSEL_CAPILLARIES, amount: price }],
             prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: PR.HUB_SANCTUM }],
-            availability: "available", evidence: [...(old?.evidence ?? []), evidence, patch()],
+            // This offer sells a tradeable room, not a direct, one-time access grant.
+            availability: "available", evidence: [...(old?.evidence.filter(e => e.locator !== listing.locator) ?? []), listing,
+                vendorEvidence(), patch(), ...(slug === "sanctum-simulacrum" ? [simulacrumTrade] : [])],
         });
         if (old) changes.set(old.id, route); else added.push(route);
     }
@@ -115,7 +132,7 @@ export function auditResearchDante(routes: readonly AcquisitionRoute[], rows: re
     const assert = (condition: unknown, message: string) => { if (!condition) throw new Error("Research Dante audit: " + message); };
     const find = (item: string, source: string) => routes.filter(r => r.rewardItemId === item && r.sourceId === source
         && (source !== RESEARCH_DANTE || r.context.variant === "Research Dante"));
-    for (const [, path, label, rotation, chance, price] of offerings) {
+    for (const [, path, label, rotation, chance, price, listingIndex] of offerings) {
         const item = prefix + "Recipes/" + path;
         const matches = find(item, armatus);
         const official = rows.filter(r => r.section === "Missions" && r.sourceId === armatus && r.label === label);
@@ -126,16 +143,19 @@ export function auditResearchDante(routes: readonly AcquisitionRoute[], rows: re
             && r.chance.semantics === "table-slot" && r.availability === "available"
             && r.prerequisitesDisposition === "known" && questGates.every(g => r.prerequisites.some(p => p.kind === g.kind && p.id === g.id))
             && r.evidence.some(e => e.field === "Armatus reward and rotation" && e.recordKey === hash), "mission " + label);
-        checkVendor(item, label, price);
+        checkVendor(item, label, price, listingIndex);
     }
-    for (const [, path, label, price] of extra) checkVendor(prefix + path, label, price);
-    function checkVendor(item: string, label: string, price: number) {
+    for (const [, path, label, price, listingIndex] of extra) checkVendor(prefix + path, label, price, listingIndex);
+    function checkVendor(item: string, label: string, price: number, listingIndex: number) {
         const matches = find(item, RESEARCH_DANTE);
         const r = matches[0];
         assert(matches.length === 1 && r && r.sourceKind === "vendor" && r.quantityMin === 1 && r.quantityMax === 1
             && r.chance.kind === "known" && r.chance.semantics === "guaranteed" && r.chance.value === 1
             && r.costsDisposition === "known" && r.costs.length === 1 && r.costs[0]?.currencyId === VESSEL_CAPILLARIES
             && r.costs[0]?.amount === price && r.prerequisites.some(p => p.id === PR.HUB_SANCTUM)
+            && r.context.tableId === wikiVendorTableId(storefront, listingIndex)
+            && hasWikiVendorListingEvidence(r.evidence, storefront, listingIndex, vendorRevision)
+            && (label !== "Sanctum Simulacrum" || !r.context.availabilityWindow)
             && r.evidence.some(e => e.dataset === "Warframe Wiki: Research Dante" && e.sourceUrl?.includes("oldid=2829422")),
         "vendor " + label);
     }

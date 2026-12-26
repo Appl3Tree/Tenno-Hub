@@ -4,6 +4,7 @@ import type { StarChartNode, StarChartSourceEvidence } from "../../models/starCh
 import nodeJson from "../../../../external/warframe-items/raw/Node.json";
 import { AUTHORITATIVE_TAG_BY_NODE_ID, STAR_CHART_NODE_TOPOLOGY } from "./starChartTopology";
 import { getExportRegionByTag, type ExportRegionRecord } from "./exportRegions";
+import { isArchwingMissionTileset } from "./regionalResourceMissions";
 import { FORNAX_HUBS, FORNAX_ROUTE_LIST } from "./fornaxRotation";
 
 const EXPORT_REGIONS_EVIDENCE: StarChartSourceEvidence = {
@@ -5561,7 +5562,10 @@ export const STAR_CHART_NODES: StarChartNode[] = CURATED_STAR_CHART_NODES.map((n
     const topo = STAR_CHART_NODE_TOPOLOGY[node.id];
     const name = verified?.name ?? (tag && node.id.endsWith("-(caches)") ? node.name.replace(/ \(Caches\)$/i, "") : node.name);
     const sourceName = record?.name ?? source?.name;
-    const missionType = verified?.missionType ?? record?.missionType ?? node.missionType;
+    const tileset = verified?.tileset ?? node.tileset ?? record?.tileset;
+    const baseMissionType = verified?.missionType ?? record?.missionType ?? node.missionType;
+    const missionType = baseMissionType && isArchwingMissionTileset(record?.tileset ?? tileset) && !baseMissionType.endsWith(" (Archwing)")
+        ? `${baseMissionType} (Archwing)` : baseMissionType;
     return {
         ...node,
         ...(topo ? { pos: topo.pos, edges: topo.edges } : {}),
@@ -5569,7 +5573,7 @@ export const STAR_CHART_NODES: StarChartNode[] = CURATED_STAR_CHART_NODES.map((n
         missionType,
         faction: verified?.faction ?? record?.faction ?? node.faction,
         targetLabel: verified?.targetLabel ?? node.targetLabel,
-        tileset: verified?.tileset ?? node.tileset ?? record?.tileset,
+        tileset,
         minEnemyLevel: record?.minEnemyLevel ?? source?.minEnemyLevel ?? node.minEnemyLevel,
         maxEnemyLevel: record?.maxEnemyLevel ?? source?.maxEnemyLevel ?? node.maxEnemyLevel,
         masteryExp: node.masteryExp ?? record?.masteryExp ?? (node.nodeType === "junction" ? 1_000 : 0),

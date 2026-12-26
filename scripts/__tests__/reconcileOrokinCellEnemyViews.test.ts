@@ -28,6 +28,17 @@ describe("Orokin Cell enemy view reconciliation", () => {
         expect(result.crosswalk).toHaveLength(17);
         expect(result.crosswalk[0]!.canonicalIds[0]).toMatch(/^canonical-/);
     });
+    it("does not map a direct Cell view onto the regional slot of the same boss table", () => {
+        const { routes, official } = fixture();
+        const direct = routes[1]!;
+        const regionalId = "route:regional-boss-resource/abc/regional";
+        routes.push({ ...direct, id: regionalId, context: { ...direct.context, variant: "Regional Orokin Cell slot",
+            tableId: `official/Resource Drops by Source/${direct.sourceId}` }, chance: { kind: "conditional", value: .01958142,
+                semantics: "table-slot", condition: "Regional selection", trigger: { kind: "known", value: .5, semantics: "independent-roll" } } });
+        const result = reconcileOrokinCellEnemyViews(routes, official);
+        expect(result.crosswalk.find(entry => entry.originalId === "view-0")?.canonicalIds).toEqual([direct.id]);
+        expect(result.routes.some(route => route.id === regionalId)).toBe(true);
+    });
     it("rejects a changed official trigger or missing canonical source", () => {
         const { routes, official } = fixture();
         official[0]!.trigger = 1;

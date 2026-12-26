@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "corroborating",
+    "displayLabel": "Steam Community: Warframe Achievements",
+    "url": "https://steamcommunity.com/stats/230410/achievements?l=english",
+    "revision": "steam-achievements:230410:3c8b8fc7122f",
+    "retrievedAtUtc": "2026-12-25T17:19:40.304Z",
+    "contentSha256": "3c8b8fc7122f491f11fb81d0e9e7744063bd1fb8adf2e911884fde8aad4c4aa4",
+    "section": "Published achievements",
+    "evidenceRole": "supports_release",
+    "rows": [
+      {
+        "key": "ACHIEVEMENT_1",
+        "name": "We Shape Our Tools",
+        "objective": "Apply a Mod to a weapon or Warframe.",
+        "context": "internal_key: 2048; archived: false; global unlocks: 49.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_2",
+        "name": "Our Tools Shape Us",
+        "objective": "Apply 4 different Mods to a single weapon or Warframe.",
+        "context": "internal_key: 2049; archived: false; global unlocks: 38.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_3",
+        "name": "Blade Mastery I",
+        "objective": "Reach Rank 10 with any five Longsword or Dual Short Blades weapons.",
+        "context": "internal_key: 2050; archived: false; global unlocks: 17.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_4",
+        "name": "Blade Mastery II",
+        "objective": "Reach Rank 20 with any five Longsword or Dual Short Blades weapons.",
+        "context": "internal_key: 2051; archived: false; global unlocks: 15.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_5",
+        "name": "Blade Mastery III",
+        "objective": "Reach Rank 30 with any five Longsword or Dual Short Blades weapons.",
+        "context": "internal_key: 2052; archived: false; global unlocks: 12.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_6",
+        "name": "Blade Proficiency I",
+        "objective": "Reach Rank 10 with any Longsword or Dual Short Blades weapon.",
+        "context": "internal_key: 2053; archived: false; global unlocks: 34.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_7",
+        "name": "Blade Proficiency II",
+        "objective": "Reach Rank 20 with any Longsword or Dual Short Blades weapon.",
+        "context": "internal_key: 2054; archived: false; global unlocks: 27.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_8",
+        "name": "Blade Proficiency III",
+        "objective": "Reach Rank 30 with any Longsword or Dual Short Blades weapon.",
+        "context": "internal_key: 2055; archived: false; global unlocks: 23.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_9",
+        "name": "Bow Mastery I",
+        "objective": "Reach Rank 10 with any two Bow weapons.",
+        "context": "internal_key: 2057; archived: false; global unlocks: 17.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_10",
+        "name": "Bow Mastery II",
+        "objective": "Reach Rank 20 with any two Bow weapons.",
+        "context": "internal_key: 2058; archived: false; global unlocks: 14.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_11",
+        "name": "Bow Mastery III",
+        "objective": "Reach Rank 30 with any two Bow weapons.",
+        "context": "internal_key: 2059; archived: false; global unlocks: 12.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_12",
+        "name": "Bow Proficiency I",
+        "objective": "Reach Rank 10 with any Bow weapon.",
+        "context": "internal_key: 2060; archived: false; global unlocks: 28.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_13",
+        "name": "Bow Proficiency II",
+        "objective": "Reach Rank 20 with any Bow weapon.",
+        "context": "internal_key: 2061; archived: false; global unlocks: 20.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_14",
+        "name": "Bow Proficiency III",
+        "objective": "Reach Rank 30 with any Bow weapon.",
+        "context": "internal_key: 2062; archived: false; global unlocks: 17.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_15",
+        "name": "Brawler Mastery I",
+        "objective": "Reach Rank 10 with any three Gauntlets or Hand-to-Hand weapons.",
+        "context": "internal_key: 2063; archived: false; global unlocks: 9.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_16",
+        "name": "Brawler Mastery II",
+        "objective": "Reach Rank 20 with any three Gauntlets or Hand-to-Hand weapons.",
+        "context": "internal_key: 2064; archived: false; global unlocks: 8.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_17",
+        "name": "Brawler Mastery III",
+        "objective": "Reach Rank 30 with any three Gauntlets or Hand-to-Hand weapons.",
+        "context": "internal_key: 2065; archived: false; global unlocks: 7.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_18",
+        "name": "Brawler Proficiency I",
+        "objective": "Reach Rank 10 with any Gauntlets or Hand-to-Hand weapon.",
+        "context": "internal_key: 2066; archived: false; global unlocks: 13.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_19",
+        "name": "Brawler Proficiency II",
+        "objective": "Reach Rank 20 with any Gauntlets or Hand-to-Hand weapon.",
+        "context": "internal_key: 2067; archived: false; global unlocks: 12.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_20",
+        "name": "Brawler Proficiency III",
+        "objective": "Reach Rank 30 with any Gauntlets or Hand-to-Hand weapon.",
+        "context": "internal_key: 2068; archived: false; global unlocks: 12.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_21",
+        "name": "Weaponsmith",
+        "objective": "Build an item in the Foundry.",
+        "context": "internal_key: 2069; archived: false; global unlocks: 49.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_22",
+        "name": "Inventor",
+        "objective": "Build 10 items in the Foundry.",
+        "context": "internal_key: 2070; archived: false; global unlocks: 23.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_23",
+        "name": "Scientist",
+        "objective": "Build 20 items in the Foundry.",
+        "context": "internal_key: 2071; archived: false; global unlocks: 20.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_24",
+        "name": "Tailor Made",
+        "objective": "Customize the color of a Warframe.",
+        "context": "internal_key: 2072; archived: false; global unlocks: 33.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_25",
+        "name": "Dagger Mastery I",
+        "objective": "Reach Rank 10 with any three Dagger or Dual Daggers weapons.",
+        "context": "internal_key: 2073; archived: false; global unlocks: 11.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_26",
+        "name": "Dagger Mastery II",
+        "objective": "Reach Rank 20 with any three Dagger or Dual Daggers weapons.",
+        "context": "internal_key: 2074; archived: false; global unlocks: 11.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_27",
+        "name": "Dagger Mastery III",
+        "objective": "Reach Rank 30 with any three Dagger or Dual Daggers weapons.",
+        "context": "internal_key: 2075; archived: false; global unlocks: 10.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_28",
+        "name": "Dagger Proficiency I",
+        "objective": "Reach Rank 10 with any Dagger or Dual Daggers weapon.",
+        "context": "internal_key: 2077; archived: false; global unlocks: 14.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_29",
+        "name": "Dagger Proficiency II",
+        "objective": "Reach Rank 20 with any Dagger or Dual Daggers weapon.",
+        "context": "internal_key: 2078; archived: false; global unlocks: 14.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_30",
+        "name": "Dagger Proficiency III",
+        "objective": "Reach Rank 30 with any Dagger or Dual Daggers weapon.",
+        "context": "internal_key: 2079; archived: false; global unlocks: 14.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_31",
+        "name": "Payday",
+        "objective": "Earn 1,000 Credits.",
+        "context": "internal_key: 2304; archived: false; global unlocks: 60.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_32",
+        "name": "Nestegg",
+        "objective": "Earn 10,000 Credits.",
+        "context": "internal_key: 2305; archived: false; global unlocks: 46.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_33",
+        "name": "Where Credit is Due",
+        "objective": "Earn 100,000 Credits.",
+        "context": "internal_key: 2306; archived: false; global unlocks: 29.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_34",
+        "name": "Money is Power",
+        "objective": "Earn 1,000,000 Credits.",
+        "context": "internal_key: 2307; archived: false; global unlocks: 17.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_35",
+        "name": "Secrets of the Orokin",
+        "objective": "Find 1 Mod.",
+        "context": "internal_key: 2308; archived: false; global unlocks: 57.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_36",
+        "name": "Behold the Possibilities",
+        "objective": "Find 20 Mods.",
+        "context": "internal_key: 2309; archived: false; global unlocks: 38.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_37",
+        "name": "Collector",
+        "objective": "Find 100 Mods.",
+        "context": "internal_key: 2310; archived: false; global unlocks: 26.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_38",
+        "name": "So Many Choices",
+        "objective": "Find 1,000 Mods.",
+        "context": "internal_key: 2311; archived: false; global unlocks: 14.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_39",
+        "name": "Greater Than the Sum",
+        "objective": "Fuse mods together to create a more powerful mod.",
+        "context": "internal_key: 2312; archived: false; global unlocks: 37.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_40",
+        "name": "Heavy Weapon Mastery I",
+        "objective": "Reach Rank 10 with any two Heavy Axe, Heavy Hammer, or Heavy Sword weapons.",
+        "context": "internal_key: 2313; archived: false; global unlocks: 13.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_41",
+        "name": "Heavy Weapon Mastery II",
+        "objective": "Reach Rank 20 with any two Heavy Axe, Heavy Hammer, or Heavy Sword weapons.",
+        "context": "internal_key: 2314; archived: false; global unlocks: 12.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_42",
+        "name": "Heavy Weapon Mastery III",
+        "objective": "Reach Rank 30 with any two Heavy Axe, Heavy Hammer, or Heavy Sword weapons.",
+        "context": "internal_key: 2315; archived: false; global unlocks: 11.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_43",
+        "name": "Heavy Weapon Proficiency I",
+        "objective": "Reach Rank 10 with any Heavy Axe, Heavy Hammer, or Heavy Sword weapon.",
+        "context": "internal_key: 2316; archived: false; global unlocks: 17.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_44",
+        "name": "Heavy Weapon Proficiency II",
+        "objective": "Reach Rank 20 with any Heavy Axe, Heavy Hammer, or Heavy Sword weapon.",
+        "context": "internal_key: 2317; archived: false; global unlocks: 16.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_45",
+        "name": "Heavy Weapon Proficiency III",
+        "objective": "Reach Rank 30 with any Heavy Axe, Heavy Hammer, or Heavy Sword weapon.",
+        "context": "internal_key: 2318; archived: false; global unlocks: 15.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_46",
+        "name": "Angel of Death",
+        "objective": "Get 100 kills in a single mission.",
+        "context": "internal_key: 2319; archived: false; global unlocks: 38.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_47",
+        "name": "A Watchful Eye",
+        "objective": "Obtain a Sentinel.",
+        "context": "internal_key: 2320; archived: false; global unlocks: 25.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_48",
+        "name": "Building a Stable",
+        "objective": "Obtain 2 Warframes.",
+        "context": "internal_key: 2321; archived: false; global unlocks: 22.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_49",
+        "name": "The Right Tool for the Job",
+        "objective": "Obtain 5 Warframes.",
+        "context": "internal_key: 2322; archived: false; global unlocks: 14.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_50",
+        "name": "Each Tool with Its Own Purpose",
+        "objective": "Obtain 10 Warframes.",
+        "context": "internal_key: 2323; archived: false; global unlocks: 11.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_51",
+        "name": "Pistol Mastery I",
+        "objective": "Reach Rank 10 with any five Pistol or Akimbo Pistols weapons.",
+        "context": "internal_key: 2324; archived: false; global unlocks: 16.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_52",
+        "name": "Pistol Mastery II",
+        "objective": "Reach Rank 20 with any five Pistol or Akimbo Pistols weapons.",
+        "context": "internal_key: 2326; archived: false; global unlocks: 15.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_53",
+        "name": "Pistol Mastery III",
+        "objective": "Reach Rank 30 with any five Pistol or Akimbo Pistols weapons.",
+        "context": "internal_key: 2329; archived: false; global unlocks: 13.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_54",
+        "name": "Pistol Proficiency I",
+        "objective": "Reach Rank 10 with any Pistol or Akimbo Pistols weapon.",
+        "context": "internal_key: 2330; archived: false; global unlocks: 32.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_55",
+        "name": "Pistol Proficiency II",
+        "objective": "Reach Rank 20 with any Pistol or Akimbo Pistols weapon.",
+        "context": "internal_key: 2331; archived: false; global unlocks: 24.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_56",
+        "name": "Pistol Proficiency III",
+        "objective": "Reach Rank 30 with any Pistol or Akimbo Pistols weapon.",
+        "context": "internal_key: 2332; archived: false; global unlocks: 21.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_57",
+        "name": "Hooked",
+        "objective": "Play for 2 hours in missions in total.",
+        "context": "internal_key: 2333; archived: false; global unlocks: 40.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_58",
+        "name": "It Keeps Getting Better",
+        "objective": "Play for 10 hours in missions in total.",
+        "context": "internal_key: 2334; archived: false; global unlocks: 26.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_59",
+        "name": "Pride of The Lotus",
+        "objective": "Play for 100 hours in missions in total.",
+        "context": "internal_key: 2335; archived: false; global unlocks: 13.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_60",
+        "name": "Initiate",
+        "objective": "Achieve the rank of Initiate.",
+        "context": "internal_key: 2560; archived: false; global unlocks: 41.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_61",
+        "name": "Silver Initiate",
+        "objective": "Achieve the rank of Silver Initiate.",
+        "context": "internal_key: 2561; archived: false; global unlocks: 30.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_62",
+        "name": "Gold Initiate",
+        "objective": "Achieve the rank of Gold Initiate.",
+        "context": "internal_key: 2562; archived: false; global unlocks: 24.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_63",
+        "name": "Novice",
+        "objective": "Achieve the rank of Novice.",
+        "context": "internal_key: 2563; archived: false; global unlocks: 21.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_64",
+        "name": "Silver Novice",
+        "objective": "Achieve the rank of Silver Novice.",
+        "context": "internal_key: 2564; archived: false; global unlocks: 18.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_65",
+        "name": "Gold Novice",
+        "objective": "Achieve the rank of Gold Novice.",
+        "context": "internal_key: 2565; archived: false; global unlocks: 16.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_66",
+        "name": "Disciple",
+        "objective": "Achieve the rank of Disciple.",
+        "context": "internal_key: 2566; archived: false; global unlocks: 14.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_67",
+        "name": "Silver Disciple",
+        "objective": "Achieve the rank of Silver Disciple.",
+        "context": "internal_key: 2567; archived: false; global unlocks: 13.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_68",
+        "name": "Gold Disciple",
+        "objective": "Achieve the rank of Gold Disciple.",
+        "context": "internal_key: 2568; archived: false; global unlocks: 12.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_69",
+        "name": "Seeker",
+        "objective": "Achieve the rank of Seeker.",
+        "context": "internal_key: 2569; archived: false; global unlocks: 11.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_70",
+        "name": "Silver Seeker",
+        "objective": "Achieve the rank of Silver Seeker.",
+        "context": "internal_key: 2570; archived: false; global unlocks: 10.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_71",
+        "name": "Gold Seeker",
+        "objective": "Achieve the rank of Gold Seeker.",
+        "context": "internal_key: 2571; archived: false; global unlocks: 10.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_72",
+        "name": "Hunter",
+        "objective": "Achieve the rank of Hunter.",
+        "context": "internal_key: 2572; archived: false; global unlocks: 9.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_73",
+        "name": "Silver Hunter",
+        "objective": "Achieve the rank of Silver Hunter.",
+        "context": "internal_key: 2573; archived: false; global unlocks: 9.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_74",
+        "name": "Gold Hunter",
+        "objective": "Achieve the rank of Gold Hunter.",
+        "context": "internal_key: 2574; archived: false; global unlocks: 8.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_75",
+        "name": "Eagle",
+        "objective": "Achieve the rank of Eagle.",
+        "context": "internal_key: 2575; archived: false; global unlocks: 7.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_76",
+        "name": "Silver Eagle",
+        "objective": "Achieve the rank of Silver Eagle.",
+        "context": "internal_key: 2576; archived: false; global unlocks: 6.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_77",
+        "name": "Gold Eagle",
+        "objective": "Achieve the rank of Gold Eagle.",
+        "context": "internal_key: 2577; archived: false; global unlocks: 6.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_78",
+        "name": "Tiger",
+        "objective": "Achieve the rank of Tiger.",
+        "context": "internal_key: 2578; archived: false; global unlocks: 5.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_79",
+        "name": "Silver Tiger",
+        "objective": "Achieve the rank of Silver Tiger.",
+        "context": "internal_key: 2580; archived: false; global unlocks: 5.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_80",
+        "name": "Gold Tiger",
+        "objective": "Achieve the rank of Gold Tiger.",
+        "context": "internal_key: 2581; archived: false; global unlocks: 4.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_81",
+        "name": "Dragon",
+        "objective": "Achieve the rank of Dragon.",
+        "context": "internal_key: 2582; archived: false; global unlocks: 4.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_82",
+        "name": "Silver Dragon",
+        "objective": "Achieve the rank of Silver Dragon.",
+        "context": "internal_key: 2583; archived: false; global unlocks: 4.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_83",
+        "name": "Gold Dragon",
+        "objective": "Achieve the rank of Gold Dragon.",
+        "context": "internal_key: 2584; archived: false; global unlocks: 3.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_84",
+        "name": "Sage",
+        "objective": "Achieve the rank of Sage.",
+        "context": "internal_key: 2585; archived: false; global unlocks: 3.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_85",
+        "name": "Silver Sage",
+        "objective": "Achieve the rank of Silver Sage.",
+        "context": "internal_key: 2586; archived: false; global unlocks: 3.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_86",
+        "name": "Gold Sage",
+        "objective": "Achieve the rank of Gold Sage.",
+        "context": "internal_key: 2587; archived: false; global unlocks: 2.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_87",
+        "name": "Master",
+        "objective": "Achieve the rank of Master.",
+        "context": "internal_key: 2588; archived: false; global unlocks: 2.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_88",
+        "name": "Middle Master",
+        "objective": "Achieve the rank of Middle Master.",
+        "context": "internal_key: 2589; archived: false; global unlocks: 2.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_89",
+        "name": "True Master",
+        "objective": "Achieve the rank of True Master.",
+        "context": "internal_key: 2590; archived: false; global unlocks: 2.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_90",
+        "name": "Pole Weapon Mastery I",
+        "objective": "Reach Rank 10 with any three Scythe, Polearm or Staff weapons.",
+        "context": "internal_key: 2591; archived: false; global unlocks: 14.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_91",
+        "name": "Pole Weapon Mastery II",
+        "objective": "Reach Rank 20 with any three Scythe, Polearm or Staff weapons.",
+        "context": "internal_key: 2816; archived: false; global unlocks: 13.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_92",
+        "name": "Pole Weapon Mastery III",
+        "objective": "Reach Rank 30 with any three Scythe, Polearm or Staff weapons.",
+        "context": "internal_key: 2817; archived: false; global unlocks: 11.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_93",
+        "name": "Pole Weapon Proficiency I",
+        "objective": "Reach Rank 10 with any Scythe, Polearm or Staff weapon.",
+        "context": "internal_key: 2818; archived: false; global unlocks: 26.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_94",
+        "name": "Pole Weapon Proficiency II",
+        "objective": "Reach Rank 20 with any Scythe, Polearm or Staff weapon.",
+        "context": "internal_key: 2819; archived: false; global unlocks: 21.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_95",
+        "name": "Pole Weapon Proficiency III",
+        "objective": "Reach Rank 30 with any Scythe, Polearm or Staff weapon.",
+        "context": "internal_key: 2820; archived: false; global unlocks: 18.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_96",
+        "name": "All for One",
+        "objective": "Revive an ally.",
+        "context": "internal_key: 2821; archived: false; global unlocks: 31.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_97",
+        "name": "Healer",
+        "objective": "Revive 10 allies.",
+        "context": "internal_key: 2822; archived: false; global unlocks: 19.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_98",
+        "name": "Field Medic",
+        "objective": "Revive 100 allies.",
+        "context": "internal_key: 2823; archived: false; global unlocks: 11.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_99",
+        "name": "Cheater of Death",
+        "objective": "Revive 1,000 allies.",
+        "context": "internal_key: 2824; archived: false; global unlocks: 4.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_100",
+        "name": "Rifle Mastery I",
+        "objective": "Reach Rank 10 with any five Rifle or Machine Gun weapons.",
+        "context": "internal_key: 2825; archived: false; global unlocks: 17.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_101",
+        "name": "Rifle Mastery II",
+        "objective": "Reach Rank 20 with any five Rifle or Machine Gun weapons.",
+        "context": "internal_key: 2826; archived: false; global unlocks: 15.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_102",
+        "name": "Rifle Mastery III",
+        "objective": "Reach Rank 30 with any five Rifle or Machine Gun weapons.",
+        "context": "internal_key: 2827; archived: false; global unlocks: 13.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_103",
+        "name": "Rifle Proficiency I",
+        "objective": "Reach Rank 10 with any Rifle or Machine Gun weapon.",
+        "context": "internal_key: 2828; archived: false; global unlocks: 33.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_104",
+        "name": "Rifle Proficiency II",
+        "objective": "Reach Rank 20 with any Rifle or Machine Gun weapon.",
+        "context": "internal_key: 2829; archived: false; global unlocks: 25.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_105",
+        "name": "Rifle Proficiency III",
+        "objective": "Reach Rank 30 with any Rifle or Machine Gun weapon.",
+        "context": "internal_key: 2830; archived: false; global unlocks: 21.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_106",
+        "name": "Entrepreneur",
+        "objective": "Sell an item in the market.",
+        "context": "internal_key: 2831; archived: false; global unlocks: 23.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_107",
+        "name": "Merchant",
+        "objective": "Sell 10,000 credits' worth of items.",
+        "context": "internal_key: 2832; archived: false; global unlocks: 20.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_108",
+        "name": "Sentinel Mastery I",
+        "objective": "Reach Rank 10 with any three Sentinels.",
+        "context": "internal_key: 2833; archived: false; global unlocks: 15.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_109",
+        "name": "Sentinel Mastery II",
+        "objective": "Reach Rank 20 with any three Sentinels.",
+        "context": "internal_key: 2834; archived: false; global unlocks: 14.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_110",
+        "name": "Sentinel Mastery III",
+        "objective": "Reach Rank 30 with any three Sentinels.",
+        "context": "internal_key: 2835; archived: false; global unlocks: 12.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_111",
+        "name": "Sentinel Proficiency I",
+        "objective": "Reach Rank 10 with any Sentinel.",
+        "context": "internal_key: 2836; archived: false; global unlocks: 24.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_112",
+        "name": "Sentinel Proficiency II",
+        "objective": "Reach Rank 20 with any Sentinel.",
+        "context": "internal_key: 2837; archived: false; global unlocks: 22.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_113",
+        "name": "Sentinel Proficiency III",
+        "objective": "Reach Rank 30 with any Sentinel.",
+        "context": "internal_key: 2838; archived: false; global unlocks: 20.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_114",
+        "name": "Shotgun Mastery I",
+        "objective": "Reach Rank 10 with any two Shotgun weapons.",
+        "context": "internal_key: 2839; archived: false; global unlocks: 14.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_115",
+        "name": "Shotgun Mastery II",
+        "objective": "Reach Rank 20 with any two Shotgun weapons.",
+        "context": "internal_key: 2840; archived: false; global unlocks: 13.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_116",
+        "name": "Shotgun Mastery III",
+        "objective": "Reach Rank 30 with any two Shotgun weapons.",
+        "context": "internal_key: 2841; archived: false; global unlocks: 12.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_117",
+        "name": "Shotgun Proficiency I",
+        "objective": "Reach Rank 10 with any Shotgun weapon.",
+        "context": "internal_key: 2842; archived: false; global unlocks: 17.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_118",
+        "name": "Shotgun Proficiency II",
+        "objective": "Reach Rank 20 with any Shotgun weapon.",
+        "context": "internal_key: 2843; archived: false; global unlocks: 16.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_119",
+        "name": "Shotgun Proficiency III",
+        "objective": "Reach Rank 30 with any Shotgun weapon.",
+        "context": "internal_key: 2844; archived: false; global unlocks: 15.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_120",
+        "name": "Shuriken Mastery I",
+        "objective": "Reach Rank 10 with any three Boomerang, Throwing Discs or Throwing Daggers weapon.",
+        "context": "internal_key: 2845; archived: false; global unlocks: 12.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_121",
+        "name": "Shuriken Mastery II",
+        "objective": "Reach Rank 20 with any three Boomerang, Throwing Discs or Throwing Daggers weapon.",
+        "context": "internal_key: 2846; archived: false; global unlocks: 10.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_122",
+        "name": "Shuriken Mastery III",
+        "objective": "Reach Rank 30 with any three Boomerang, Throwing Discs or Throwing Daggers weapon.",
+        "context": "internal_key: 2847; archived: false; global unlocks: 8.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_123",
+        "name": "Shuriken Proficiency I",
+        "objective": "Reach Rank 10 with any Boomerang, Throwing Discs or Throwing Daggers weapon.",
+        "context": "internal_key: 3072; archived: false; global unlocks: 25.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_124",
+        "name": "Shuriken Proficiency II",
+        "objective": "Reach Rank 20 with any Boomerang, Throwing Discs or Throwing Daggers weapon.",
+        "context": "internal_key: 3073; archived: false; global unlocks: 18.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_125",
+        "name": "Shuriken Proficiency III",
+        "objective": "Reach Rank 30 with any Boomerang, Throwing Discs or Throwing Daggers weapon.",
+        "context": "internal_key: 3074; archived: false; global unlocks: 16.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_126",
+        "name": "Agent",
+        "objective": "Solve a Cipher.",
+        "context": "internal_key: 3075; archived: false; global unlocks: 65.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_127",
+        "name": "Special Agent",
+        "objective": "Solve 10 Ciphers.",
+        "context": "internal_key: 3076; archived: false; global unlocks: 49.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_128",
+        "name": "Operative",
+        "objective": "Solve 100 Ciphers.",
+        "context": "internal_key: 3077; archived: false; global unlocks: 23.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_129",
+        "name": "Cryptographer",
+        "objective": "Solve 1,000 Ciphers.",
+        "context": "internal_key: 3078; archived: false; global unlocks: 8.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_130",
+        "name": "Counter Intelligence",
+        "objective": "Solve a Cipher in under 5 seconds.",
+        "context": "internal_key: 3079; archived: false; global unlocks: 55.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_131",
+        "name": "No Longer a Rookie",
+        "objective": "Reach Rank 2 with any Warframe.",
+        "context": "internal_key: 3080; archived: false; global unlocks: 58.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_132",
+        "name": "Practice Makes Perfect",
+        "objective": "Reach Rank 2 with any weapon.",
+        "context": "internal_key: 3081; archived: false; global unlocks: 59.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_133",
+        "name": "Alchemist",
+        "objective": "Complete 10 successful Mod Transmutes.",
+        "context": "internal_key: 3082; archived: false; global unlocks: 9.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_134",
+        "name": "Combat Specialist",
+        "objective": "Complete 3 Sorties.",
+        "context": "internal_key: 3083; archived: false; global unlocks: 9.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_135",
+        "name": "Control Freak",
+        "objective": "Complete an Interception node and extract with the enemy capturing 40% or less territory.",
+        "context": "internal_key: 3084; archived: false; global unlocks: 20.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_136",
+        "name": "Dark Sectors",
+        "objective": "Complete 5 Dark Sector missions",
+        "context": "internal_key: 3085; archived: false; global unlocks: 17.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_137",
+        "name": "Egg Timer",
+        "objective": "Begin Genetic Lab Incubation for a Kubrow.",
+        "context": "internal_key: 3086; archived: false; global unlocks: 19.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_138",
+        "name": "Hats off to you!",
+        "objective": "Destroy 200 Corpus Crewman helmets.",
+        "context": "internal_key: 3087; archived: false; global unlocks: 20.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_139",
+        "name": "Hive Five!",
+        "objective": "Complete any 5 Hive Infestation missions.",
+        "context": "internal_key: 3088; archived: false; global unlocks: 8.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_140",
+        "name": "Into the Void",
+        "objective": "Complete 10 Void Fissure missions.",
+        "context": "internal_key: 3089; archived: false; global unlocks: 15.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_141",
+        "name": "KABOOM!",
+        "objective": "Kill 10 or more enemies with a single explosion (Tonkor, etc).",
+        "context": "internal_key: 3090; archived: false; global unlocks: 15.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_142",
+        "name": "Liberator",
+        "objective": "Set 10 hostages free without triggering the execution timer.",
+        "context": "internal_key: 3091; archived: false; global unlocks: 10.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_143",
+        "name": "Mercenary",
+        "objective": "Earn Battle Pay from 5 Unique Invasions.",
+        "context": "internal_key: 3092; archived: false; global unlocks: 8.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_144",
+        "name": "No Witnesses",
+        "objective": "Successfully perform 100 stealth kills.",
+        "context": "internal_key: 3093; archived: false; global unlocks: 24.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_145",
+        "name": "Polarize This",
+        "objective": "Polarize a Weapon, Companion, or Warframe.",
+        "context": "internal_key: 3094; archived: false; global unlocks: 12.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_146",
+        "name": "Polarize That",
+        "objective": "Reach Rank 30 with a polarized Weapon, Companion, or Warframe.",
+        "context": "internal_key: 3095; archived: false; global unlocks: 12.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_147",
+        "name": "Ride the Wave",
+        "objective": "Complete 20 waves of Defense and successfully extract.",
+        "context": "internal_key: 3096; archived: false; global unlocks: 15.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_148",
+        "name": "Saviour of Mercury",
+        "objective": "Kill the boss in the Mercury region and get to extraction.",
+        "context": "internal_key: 3097; archived: false; global unlocks: 16.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_149",
+        "name": "Saviour of Venus",
+        "objective": "Kill the boss in the Venus region and get to extraction.",
+        "context": "internal_key: 3098; archived: false; global unlocks: 24.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_150",
+        "name": "Saviour of Uranus",
+        "objective": "Kill the boss in the Uranus region and get to extraction.",
+        "context": "internal_key: 3099; archived: false; global unlocks: 14.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_151",
+        "name": "Saviour of Sedna",
+        "objective": "Kill the boss in the Sedna region and get to extraction.",
+        "context": "internal_key: 3100; archived: false; global unlocks: 10.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_152",
+        "name": "Shield Saver",
+        "objective": "Deflect 1,000 projectiles with your melee weapon.",
+        "context": "internal_key: 3101; archived: false; global unlocks: 16.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_153",
+        "name": "Tenno and Hooch",
+        "objective": "Complete any 10 missions with a Kubrow equipped.",
+        "context": "internal_key: 3102; archived: false; global unlocks: 15.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_154",
+        "name": "Tenno of all Trades",
+        "objective": "Score a kill with your equipped primary, secondary and melee weapons in 5 seconds or less.",
+        "context": "internal_key: 3103; archived: false; global unlocks: 11.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_155",
+        "name": "The 8-fold Path",
+        "objective": "Squad must survive 8 waves of Defense using only Melee Attacks.",
+        "context": "internal_key: 3584; archived: false; global unlocks: 7.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_156",
+        "name": "The Camera Adds 10 Pounds",
+        "objective": "Destroy 150 Security Cameras.",
+        "context": "internal_key: 3585; archived: false; global unlocks: 12.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_157",
+        "name": "The Sword Alone",
+        "objective": "Complete 10 missions without any primary or secondary weapons equipped.",
+        "context": "internal_key: 3586; archived: false; global unlocks: 9.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_158",
+        "name": "The War Within",
+        "objective": "Complete \"The War Within\" quest.",
+        "context": "internal_key: 3587; archived: false; global unlocks: 13.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_159",
+        "name": "This is What You Are",
+        "objective": "Fully unlock a Focus skill tree.",
+        "context": "internal_key: 3588; archived: false; global unlocks: 6.70%"
+      },
+      {
+        "key": "ACHIEVEMENT_160",
+        "name": "What a Nightmare",
+        "objective": "Complete 10 Nightmare missions.",
+        "context": "internal_key: 3589; archived: false; global unlocks: 8.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_161",
+        "name": "Without a Hitch",
+        "objective": "Complete a Hijack mission without allowing the payload to travel backwards.",
+        "context": "internal_key: 3590; archived: false; global unlocks: 13.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_162",
+        "name": "From on High",
+        "objective": "Kill 100 grounded enemies while in Archwing Mode above the Plains of Eidolon.",
+        "context": "internal_key: 3591; archived: false; global unlocks: 8.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_163",
+        "name": "Forged in Fire",
+        "objective": "Craft your first Zaw.",
+        "context": "internal_key: 3592; archived: false; global unlocks: 4.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_164",
+        "name": "Champion of the People",
+        "objective": "Complete 10 bounties given by Ostron townspeople.",
+        "context": "internal_key: 3593; archived: false; global unlocks: 10.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_165",
+        "name": "By the Dawn's Early Light",
+        "objective": "Survive a night on the Plains of Eidolon.",
+        "context": "internal_key: 3594; archived: false; global unlocks: 3.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_166",
+        "name": "Marathoner",
+        "objective": "Travel 100,000 metres across the Plains of Eidolon.",
+        "context": "internal_key: 3595; archived: false; global unlocks: 7.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_167",
+        "name": "Sleds of Sunshine",
+        "objective": "Travel over 500 metres in a single slide across the Plains of Eidolon.",
+        "context": "internal_key: 3596; archived: false; global unlocks: 2.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_168",
+        "name": "Master Angler",
+        "objective": "Catch 10 fish.",
+        "context": "internal_key: 3597; archived: false; global unlocks: 13.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_169",
+        "name": "Sharp Shooter",
+        "objective": "Kill an enemy from over 100 metres away across the Plains of Eidolon.",
+        "context": "internal_key: 3598; archived: false; global unlocks: 17.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_170",
+        "name": "Pest Control",
+        "objective": "Kill 100 Plains Beasts.",
+        "context": "internal_key: 3599; archived: false; global unlocks: 3.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_172",
+        "name": "Plains Prospector",
+        "objective": "Unearth 100 Deposits from the Plains of Eidolon.",
+        "context": "internal_key: 3601; archived: false; global unlocks: 8.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_173",
+        "name": "Tomb Looter",
+        "objective": "Explore all of the Eidolon Caves.",
+        "context": "internal_key: 3602; archived: false; global unlocks: 2.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_174",
+        "name": "The Great Eidolon Hunt",
+        "objective": "Defeat an Eidolon Teralyst.",
+        "context": "internal_key: 3603; archived: false; global unlocks: 9.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_175",
+        "name": "Saya's Vigil",
+        "objective": "Complete \"Saya's Vigil\" quest.",
+        "context": "internal_key: 3604; archived: false; global unlocks: 20.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_176",
+        "name": "The Sacrifice",
+        "objective": "Complete \"The Sacrifice\" quest.",
+        "context": "internal_key: 3605; archived: false; global unlocks: 11.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_177",
+        "name": "Joyride",
+        "objective": "Travel over 10,000 meters on a stolen Dargyn across the Plains of Eidolon",
+        "context": "internal_key: 3606; archived: false; global unlocks: 3.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_178",
+        "name": "Bounty Hunter",
+        "objective": "Complete 6 Bounties within 60 minutes while in Orb Vallis",
+        "context": "internal_key: 3607; archived: false; global unlocks: 2.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_179",
+        "name": "Airborne Exterminator",
+        "objective": "Destroy 10 Raknoids in Orb Vallis while airborn",
+        "context": "internal_key: 3608; archived: false; global unlocks: 5.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_180",
+        "name": "Ride or Die",
+        "objective": "Reach top standing with Ventkids",
+        "context": "internal_key: 3609; archived: false; global unlocks: 1.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_181",
+        "name": "Money Can't Buy Happiness",
+        "objective": "Reach top standing with Solaris United",
+        "context": "internal_key: 3610; archived: false; global unlocks: 5.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_182",
+        "name": "Moa Money, Moa Problems",
+        "objective": "Acquire a Moa pet",
+        "context": "internal_key: 3611; archived: false; global unlocks: 2.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_183",
+        "name": "K-Driven",
+        "objective": "Ride 1,000,000 meters on a K-Drive",
+        "context": "internal_key: 3612; archived: false; global unlocks: 0.80%"
+      },
+      {
+        "key": "ACHIEVEMENT_184",
+        "name": "Hang Tenno",
+        "objective": "Make a 50 meter jump on a K-Drive",
+        "context": "internal_key: 3613; archived: false; global unlocks: 16.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_185",
+        "name": "Stay Frosty",
+        "objective": "Fall in coolant on Orb Vallis from 275 meters while on a K-Drive",
+        "context": "internal_key: 3614; archived: false; global unlocks: 2.40%"
+      },
+      {
+        "key": "ACHIEVEMENT_186",
+        "name": "Vallis Spelunker",
+        "objective": "Explore all of the caves in Orb Vallis",
+        "context": "internal_key: 3615; archived: false; global unlocks: 1.10%"
+      },
+      {
+        "key": "ACHIEVEMENT_187",
+        "name": "Race Ace",
+        "objective": "Complete all of the K-Drive races in Orb Vallis",
+        "context": "internal_key: 3840; archived: false; global unlocks: 1.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_188",
+        "name": "Animal Lover",
+        "objective": "Complete 10 perfect Conservation captures in Orb Vallis",
+        "context": "internal_key: 3841; archived: false; global unlocks: 4.60%"
+      },
+      {
+        "key": "ACHIEVEMENT_189",
+        "name": "The Abyss Gazes Into You",
+        "objective": "Create a Kuva Lich",
+        "context": "internal_key: 3842; archived: false; global unlocks: 9.50%"
+      },
+      {
+        "key": "ACHIEVEMENT_190",
+        "name": "That Which Does Not Kill Us",
+        "objective": "Vanquish a Rank 5 Kuva Lich.",
+        "context": "internal_key: 3843; archived: false; global unlocks: 5.00%"
+      },
+      {
+        "key": "ACHIEVEMENT_191",
+        "name": "Gonna Need a Bigger Boat",
+        "objective": "Enter the Dry Dock",
+        "context": "internal_key: 3844; archived: false; global unlocks: 13.30%"
+      },
+      {
+        "key": "ACHIEVEMENT_192",
+        "name": "Some Assembly Required",
+        "objective": "Collect and assemble all Railjack components",
+        "context": "internal_key: 3845; archived: false; global unlocks: 9.90%"
+      },
+      {
+        "key": "ACHIEVEMENT_193",
+        "name": "From out of the Sun",
+        "objective": "Shoot down 100 enemies while in a Railjack",
+        "context": "internal_key: 3846; archived: false; global unlocks: 7.20%"
+      },
+      {
+        "key": "ACHIEVEMENT_194",
+        "name": "I'm the Captain Now",
+        "objective": "Pilot a hijacked enemy crewship during a Railjack mission",
+        "context": "internal_key: 3847; archived: false; global unlocks: 6.00%"
+      }
+    ]
+  }
+}

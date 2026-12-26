@@ -12,13 +12,11 @@ export const narinBlueprints = [
 export const ENTROPIC_KUVA = "items:/Lotus/Types/Gameplay/Zariman/Resources/EntropicKuvaItem";
 const official: SourceEvidence = {source: "official", dataset: "Warframe: Update 44: Iceblade of Narin",
     field: "Zariman mission rewards and Melica's Classroom Supplies exchanges", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/44-0-0", confidence: "verified"};
+const melica = "data:vendor/zariman/cephalon-melica";
 const wiki: SourceEvidence = {source: "warframe-wiki", dataset: "Warframe Wiki: Narin acquisition",
-    recordKey: "revision:2824363", sourceRevision: "2824363", authorityLabel: "Warframe Wiki",
-    locator: "Narin > Acquisition (Melica Classroom Supplies)",
-    field: "Narin blueprint acquisition and Melica's Entropic Kuva prices", sourceUrl: "https://wiki.warframe.com/w/Narin?oldid=2824363", confidence: "verified"};
-const prices: SourceEvidence = {source: "official", dataset: "Warframe: Update 44: Iceblade of Narin",
-    authorityLabel: "Update notes", locator: "Update 44.0.0 > Narin & Classroom Supplies",
-    field: "400 Entropic Kuva for the main blueprint and 130 per component blueprint", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/44-0-0", confidence: "verified"};
+    recordKey: "1cb64689695c56f718aa78c15110793803999314f3e6d463aed26290452d9692", sourceRevision: "revid:2825515",
+    locator: "Narin/Main#Lead", sourceUrl: "https://wiki.warframe.com/w/Narin/Main?oldid=2825515", confidence: "verified",
+    field: "Alternatively, they can be purchased from [[Cephalon Melica]] on [[Yuvan Peak]], or near the entrance of the [[Chrysalith]], for {{Resource|Entropic Kuva}}, which are dropped by [[Eximus#Entropic|Entropic Eximus]] in the [[Zariman Ten Zero]], 130 for the each component blueprint and 400 for the warframe blueprint, 790 in total. Access to [[Cephalon Melica]]'s wares requires the completion of [[Angels of the Zariman]] and [[Whispers in the Walls]]."};
 const suffix = (id: string) => createHash("sha256").update(id).digest("hex").slice(0, 24);
 export function reconcileNarinBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer, rows: OfficialRow[], officialHash: string) {
     const exported = JSON.parse(recipes.toString("utf8")) as Record<string, {resultType?: string; excludeFromMarket?: boolean}>;
@@ -29,7 +27,7 @@ export function reconcileNarinBlueprints(routes: readonly AcquisitionRoute[], re
         if (exported[path]?.resultType !== result || !exported[path]?.excludeFromMarket) throw new Error("Review Narin recipe: " + id);
         const nodes: string[] = entry.nodes.map(n => "data:node/zariman/" + n);
         const current = routes.filter(r => r.rewardItemId === id);
-        if (current.some(r => !nodes.includes(r.sourceId) && r.sourceId !== "data:vendor/zariman/melica"))
+        if (current.some(r => !nodes.includes(r.sourceId) && r.sourceId !== melica))
             throw new Error("Review Narin sources: " + id);
         ids.add(id);
         for (const node of nodes) {
@@ -51,14 +49,14 @@ export function reconcileNarinBlueprints(routes: readonly AcquisitionRoute[], re
             }
         }
         additions.push(AcquisitionRouteSchema.parse({id: "route:narin-melica/" + suffix(id), rewardItemId: id,
-            rewardAlias: {value: entry.label + " Blueprint", scope: "exact-source", sourceDataset: official.dataset,
-                rationale: "Melica offers the named blueprint in Classroom Supplies.", evidence: official},
-            sourceId: "data:vendor/zariman/melica", sourceKind: "vendor", context: {vendorId: "data:vendor/zariman/melica",
-                locationLabel: "Cephalon Melica, Chrysalith, Zariman", variant: "Classroom Supplies"},
+            rewardAlias: {value: entry.label + " Blueprint", scope: "exact-source", sourceDataset: wiki.dataset,
+                rationale: "Melica offers the named blueprint in Classroom Supplies.", evidence: wiki},
+            sourceId: melica, sourceKind: "vendor", context: {vendorId: melica,
+                locationLabel: "Yuvan Peak, Earth or Chrysalith, Zariman Ten Zero", variant: "Classroom Supplies"},
             quantityMin: 1, quantityMax: 1, chance: {kind: "known", value: 1, semantics: "guaranteed"},
             inputDisposition: "none", inputs: [], costsDisposition: "known", costs: [{currencyId: ENTROPIC_KUVA, amount: entry.cost}],
-            prerequisitesDisposition: "known", prerequisites: [{kind: "quest", id: PR.ANGELS_ZARIMAN}], availability: "available",
-            evidence: [official, wiki, prices]}));
+            prerequisitesDisposition: "known", prerequisites: [{kind: "quest", id: PR.ANGELS_ZARIMAN}, {kind: "quest", id: PR.WHISPERS_WALL}],
+            availability: "available", evidence: [official, wiki]}));
     }
     return [...routes.filter(r => !ids.has(r.rewardItemId)), ...additions];
 }

@@ -79,8 +79,25 @@ function isStyleHidden(element: object): boolean {
 }
 
 function isHiddenOrInertWithin(element: HTMLElement, container: ParentNode): boolean {
+    let previous: unknown = null;
     let current: unknown = element;
     while (current && typeof current === "object" && current !== container) {
+        if (
+            previous !== null &&
+            typeof previous === "object" &&
+            "tagName" in current &&
+            typeof current.tagName === "string" &&
+            current.tagName.toUpperCase() === "DETAILS" &&
+            !("open" in current && current.open === true)
+        ) {
+            const isDirectSummary =
+                "tagName" in previous &&
+                typeof previous.tagName === "string" &&
+                previous.tagName.toUpperCase() === "SUMMARY";
+            if (!isDirectSummary) {
+                return true;
+            }
+        }
         if (
             "hasAttribute" in current &&
             typeof current.hasAttribute === "function" &&
@@ -101,6 +118,7 @@ function isHiddenOrInertWithin(element: HTMLElement, container: ParentNode): boo
         if (isStyleHidden(current)) {
             return true;
         }
+        previous = current;
         current = "parentNode" in current ? current.parentNode : null;
     }
     return false;
@@ -178,6 +196,11 @@ export function resolveDialogTabTarget(params: {
     }
     if (!shiftKey && index === focusable.length - 1) {
         return { preventDefault: true, target: first };
+    }
+    const next = focusable[shiftKey ? index - 1 : index + 1];
+    const nextTag = next?.tagName?.toUpperCase();
+    if (next && (nextTag === "A" || nextTag === "AREA")) {
+        return { preventDefault: true, target: next };
     }
     return { preventDefault: false, target: null };
 }

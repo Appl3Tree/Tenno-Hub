@@ -907,6 +907,12 @@ describe("weapon catalog stance inference", () => {
         expect(getWeaponCatalog().some((weapon) => weapon.name === "Sirocco")).toBe(false);
     });
 
+    it("only offers the player Grimoire in the Build Planner", () => {
+        const weapons = getWeaponCatalog();
+        expect(weapons.some(weapon => weapon.uniqueName === "/Lotus/Weapons/Tenno/Grimoire/TnGrimoire")).toBe(true);
+        expect(weapons.some(weapon => weapon.uniqueName === "/Lotus/Weapons/Tenno/Grimoire/TnDoppelgangerGrimoire")).toBe(false);
+    });
+
     it("does not expose a training variant when its standard counterpart is incompatible", () => {
         const isTrainingVariant = (path: string) => /(?:^|\/)(?:Beginner|Intermediate|Expert)(?:\/|$)/i.test(path)
             || /(?:Beginner|Intermediate|Expert)$/i.test(path);

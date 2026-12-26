@@ -1,6 +1,7 @@
 import type { AcquisitionRoute, SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import type { OfficialRow } from "./officialDropTables";
 import { researchFingerprint } from "./researchFingerprint";
+import { auditReviewedBossModReward } from "./distinctEnemyModTables";
 
 const itemId = "mods:/Lotus/Upgrades/Mods/Warframe/AvatarPowerMaxMod";
 const sourceId = "data:enemymod/bailiff";
@@ -31,14 +32,17 @@ export function reconcileBailiffFlow(routes: readonly AcquisitionRoute[], rows: 
     return result;
 }
 export function buildBailiffFlowReviews(routes: readonly AcquisitionRoute[]) {
-    return routes.filter(r => r.rewardItemId === itemId && r.sourceId === sourceId && r.evidence.some(e => e.field === "Bailiff Flow mod slot and source roll"))
-        .map(r => ({ key: itemId + "|" + sourceId + "|bailiff-flow-slot", itemId, sourceId, routeIds: [r.id],
-            fingerprint: researchFingerprint([r]), scope: "bailiff-flow-slot", status: "in progress",
+    return routes.filter(r => r.rewardItemId === itemId && r.sourceId === sourceId && r.evidence.some(e => e.field === "Reviewed complete enemy mod pool"))
+        .sort((a, b) => a.id.localeCompare(b.id, "en"))
+        .map(r => ({ key: `${itemId}|${sourceId}|${r.context.tableId ?? r.id}|bailiff-flow-slot`, itemId, sourceId, routeIds: [r.id],
+            fingerprint: researchFingerprint([r]), scope: "bailiff-flow-slot",
+            status: r.availability === "available" ? "in progress" : "blocked",
             nextAction: "Resolve source variants and verify other Flow acquisition methods." }));
 }
 export function auditBailiffFlow(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
     checkSlots(rows);
-    const found = routes.filter(r => r.rewardItemId === itemId && r.sourceId === sourceId);
+    auditReviewedBossModReward(routes, rows, sourceId, itemId);
+    const found = routes.filter(r => r.rewardItemId === itemId && r.sourceId === sourceId && r.availability === "available");
     const r = found[0];
     if (found.length !== 1 || !r || r.chance.kind !== "conditional" || r.chance.value !== .0101
         || r.chance.trigger.kind !== "known" || r.chance.trigger.value !== .03 || r.quantityMin !== 1

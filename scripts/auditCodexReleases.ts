@@ -14,7 +14,9 @@ import {
     type CodexReleaseRecord,
 } from "../src/domain/codex/releaseVersion";
 import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../src/domain/items/internalFarmingRecord";
+import { getStandaloneCatalogRedirect } from "../src/domain/catalog/acquisitionEligibility";
 import { isAdversaryBlueprintWrapperId } from "../src/domain/catalog/adversaryBlueprintWrappers";
+import { isDeclaredQuarantinedHoldPath, isNonPlayableCatalogRecord } from "../src/domain/catalog/unreleasedCatalogRecords";
 import { getResourceRewardInventoryId } from "../src/domain/catalog/resourceRewardRecords";
 import { EXCLUDED_INVENTORY_PATHS } from "../src/pages/inventory/inventoryClassification";
 import {
@@ -283,6 +285,10 @@ export const REQUIRED_PRIMARY_ASSERTIONS: ReadonlyArray<{
     },
 ];
 
+function isRestrictedCodexPath(path: string): boolean {
+    return isDeclaredQuarantinedHoldPath(path) || isNonPlayableCatalogRecord(path) || Boolean(getStandaloneCatalogRedirect(path));
+}
+
 export function auditCodexDataset(
     timeline: readonly CodexReleaseRecord[],
     entries: readonly CodexIndexEntry[],
@@ -294,6 +300,13 @@ export function auditCodexDataset(
     const entryByPath = new Map<string, CodexIndexEntry>();
 
     for (const e of entries) {
+        if (isRestrictedCodexPath(e.path)) {
+            failures.push({
+                code: "NON_PLAYABLE_CODEX_LEAK",
+                message: `Held, restricted or redirected record '${e.cid}' leaked into the playable Codex index.`,
+                remediation: "Exclude the exact path from the playable index; keep its dossier available only under its eligibility restrictions.",
+            });
+        }
         if (entryByCid.has(e.cid)) {
             failures.push({
                 code: "DUPLICATE_CID",
@@ -316,7 +329,7 @@ export function auditCodexDataset(
     for (const invCid of FULL_CATALOG.displayableInventoryItemIds) {
         const rec = FULL_CATALOG.recordsById[invCid];
         if (!rec || rec.displayAliasOf) continue;
-        if (EXCLUDED_INVENTORY_PATHS.has(rec.path)) continue;
+        if (isRestrictedCodexPath(rec.path) || EXCLUDED_INVENTORY_PATHS.has(rec.path)) continue;
         if (isInternalFarmingRecord(invCid, rec.displayName) || isMissionLaunchDescriptor(invCid, rec.categories)) continue;
         if (isAdversaryBlueprintWrapperId(invCid) || getResourceRewardInventoryId(invCid)) continue;
         if (classifyExclusionReason(invCid, rec.path, rec.displayName, undefined, rec.categories)) continue;
@@ -331,6 +344,7 @@ export function auditCodexDataset(
 
     // Check all primary regression assertions
     for (const req of REQUIRED_PRIMARY_ASSERTIONS) {
+        if (isRestrictedCodexPath(req.cid.slice(req.cid.indexOf(":") + 1))) continue;
         const actual = entryByCid.get(req.cid);
         if (!actual) {
             failures.push({
@@ -420,21 +434,6 @@ export function auditCodexDataset(
             message: `Found ${focusLeaks.length} Operator Focus tree nodes leaked into Codex.`,
             remediation: "Keep /Lotus/Upgrades/Focus/ excluded in classifyExclusionReason.",
         });
-    }
-    const REQUIRED_EXCLUDED_NON_PLAYABLE = [
-        "mods:/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
-        "mods:/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponElectricityDamageModExpert",
-        "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarAbilityEfficiencyModExpert",
-        "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarSprintSpeedModExpert",
-    ];
-    for (const forbiddenCid of REQUIRED_EXCLUDED_NON_PLAYABLE) {
-        if (entryByCid.has(forbiddenCid)) {
-            failures.push({
-                code: "NON_PLAYABLE_CODEX_LEAK",
-                message: `Unreleased/non-playable record '${forbiddenCid}' leaked into playable Codex index.`,
-                remediation: "Keep isNonPlayableCatalogRecord excluded in classifyExclusionReason.",
-            });
-        }
     }
     const unverifiedEntries = entries.filter((e) => e.prec === "unverified");
     if (unverifiedEntries.length > 10) {

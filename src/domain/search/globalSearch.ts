@@ -1,7 +1,8 @@
 import { prepareCatalogSearchIndex, searchPreparedCatalogIndex } from "./catalogSearchIndex";
 import { isAdversaryBlueprintWrapperId } from "../catalog/adversaryBlueprintWrappers";
 import { getResourceRewardInventoryId } from "../catalog/resourceRewardRecords";
-import { isNonPlayableCatalogRecord, resolveVerifiedTradability } from "../catalog/unreleasedCatalogRecords";
+import { getStandaloneCatalogRedirect } from "../catalog/acquisitionEligibility";
+import { isNonPlayableCatalogRecord, isRecordUnresolvedReleaseHold, resolveVerifiedTradability } from "../catalog/unreleasedCatalogRecords";
 import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../items/internalFarmingRecord";
 import { TIMED_BOOSTER_EFFECT_IDS } from "../items/timedBoosterEffects";
 import { getInventoryMetaGeneration, getLoadedInventoryMeta, loadInventoryMeta } from "../catalog/inventoryMetaLoader";
@@ -75,7 +76,7 @@ function isNonPlayerInternalPath(path: string, displayName?: string | null, cate
     if (/(?:debug|placeholder|testitem)/i.test(path)) return true;
     if (/utilityunlocker/i.test(path) && !ALLOWED_UTILITY_UNLOCKER_PATHS.has(path)) return true;
     if (/\/ZanukaPet[ABC]PowerSuit$/i.test(path)) return false;
-    if (isNonPlayableCatalogRecord(path)) return true;
+    if (isNonPlayableCatalogRecord(path) || isRecordUnresolvedReleaseHold(path) || getStandaloneCatalogRedirect(path)) return true;
     const itemId = `items:${path}`;
     const record = FULL_CATALOG.recordsById[itemId as CatalogId];
     const effectiveCategories = categories ?? record?.categories ?? [];
@@ -183,7 +184,8 @@ function ensureHydratedMeta(): void {
                 if (!comp || typeof comp !== "object" || Array.isArray(comp)) continue;
                 const compRaw = comp as Record<string, unknown>;
                 const compId = typeof compRaw.uniqueName === "string" ? compRaw.uniqueName.trim() : "";
-                if (!compId || isAdversaryBlueprintWrapperId(compId) || isNonPlayableCatalogRecord(compId)) continue;
+                if (!compId || isAdversaryBlueprintWrapperId(compId) || isNonPlayableCatalogRecord(compId)
+                    || isRecordUnresolvedReleaseHold(compId) || getStandaloneCatalogRedirect(compId)) continue;
 
                 let compName = typeof compRaw.name === "string" ? compRaw.name.trim() : "";
                 for (const source of CATALOG_SOURCES) {

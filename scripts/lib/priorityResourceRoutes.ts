@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { AcquisitionRouteSchema, type AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 
-/** Documented fish processing and Shrine Defense rewards for high-impact inputs. */
+/** Documented catches and other high-impact resource routes. */
 export function buildPriorityResourceRoutes(catalog: Readonly<Record<string, unknown>>): AcquisitionRoute[] {
     const routes: AcquisitionRoute[] = [];
     const add = (route: Omit<AcquisitionRoute, "id">) => {
@@ -11,26 +11,20 @@ export function buildPriorityResourceRoutes(catalog: Readonly<Record<string, unk
             id: `route:priority-resource/${createHash("sha256").update(key).digest("hex").slice(0, 24)}` }));
     };
     const fishing = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: Fishing",
-        sourceUrl: "https://wiki.warframe.com/w/Fishing", field: "Species locations and processing yields", confidence: "verified" as const };
+        sourceUrl: "https://wiki.warframe.com/w/Fishing?oldid=2822651#Fishing_Locations_and_Biomes", field: "Species catch locations", confidence: "verified" as const };
     const alias = (value: string) => ({ value, scope: "exact-source" as const, sourceDataset: fishing.dataset,
-        rationale: "The fishing table identifies the species and its processing product.", evidence: fishing });
+        rationale: "The fishing table identifies the species and where to catch it.", evidence: fishing });
     const species = [
         { name: "Chondricord", prefix: "items:/Lotus/Types/Items/Fish/Deimos/", fish: "OrokinUncommonAFishItem",
-            suffixes: ["", "Medium", "Large"], product: "FishParts/DeimosOrokinFishBPartItem", count: 2,
-            catchSource: "data:fishing/deimos/caves", processSource: "data:fishing/deimos/processing",
-            location: "Cambion Drift cave hotspots", processor: "Daughter" },
+            suffixes: ["", "Medium", "Large"], catchSource: "data:fishing/deimos/caves", location: "Cambion Drift cave hotspots" },
         { name: "Vitreospina", prefix: "items:/Lotus/Types/Items/Fish/Deimos/", fish: "HybridUncommonBFishItem",
-            suffixes: ["", "Medium", "Large"], product: "FishParts/DeimosOrokinFishBPartItem", count: 1,
-            catchSource: "data:fishing/deimos/caves", processSource: "data:fishing/deimos/processing",
-            location: "Cambion Drift caves", processor: "Daughter" },
+            suffixes: ["", "Medium", "Large"], catchSource: "data:fishing/deimos/caves", location: "Cambion Drift caves" },
         { name: "Brickie", prefix: "items:/Lotus/Types/Items/Fish/Solaris/", fish: "CorpusWarmCommonFishB",
-            suffixes: ["Item", "MediumItem", "LargeItem"], product: "FishParts/CorpusFishMuonBatteryItem", count: 1,
-            catchSource: "data:fishing/fortuna/warm-ponds", processSource: "data:fishing/fortuna/processing",
-            location: "Orb Vallis ponds and rivers", processor: "The Business", window: "Warm weather" },
+            suffixes: ["Item", "MediumItem", "LargeItem"], catchSource: "data:fishing/fortuna/warm-ponds",
+            location: "Orb Vallis ponds and rivers", window: "Warm weather" },
         { name: "Tink", prefix: "items:/Lotus/Types/Items/Fish/Solaris/", fish: "SolarisCoolCommonFishA",
-            suffixes: ["Item", "MediumItem", "LargeItem"], product: "FishParts/SolarisFishDissipatorCoilItem", count: 1,
-            catchSource: "data:fishing/fortuna/cold-ponds", processSource: "data:fishing/fortuna/processing",
-            location: "Orb Vallis ponds and rivers", processor: "The Business", window: "Cold weather" },
+            suffixes: ["Item", "MediumItem", "LargeItem"], catchSource: "data:fishing/fortuna/cold-ponds",
+            location: "Orb Vallis ponds and rivers", window: "Cold weather" },
     ];
     for (const entry of species) for (const suffix of entry.suffixes) {
         const fish = entry.prefix + entry.fish + suffix;
@@ -40,56 +34,20 @@ export function buildPriorityResourceRoutes(catalog: Readonly<Record<string, unk
             quantityMin: 1, quantityMax: 1, chance: { kind: "unknown", reason: "Fish spawn and catch rates vary." },
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
             prerequisitesDisposition: "partially-known", prerequisites: [], availability: "available", evidence: [fishing] });
-        const productName = entry.name === "Brickie" ? "Brickie Muon Battery" : entry.name === "Tink" ? "Tink Dissipator Coil" : "Spinal Core Section";
-        add({ rewardItemId: entry.prefix + entry.product, rewardAlias: alias(productName),
-            sourceId: entry.processSource, sourceKind: "other",
-            context: { variant: entry.name + (suffix || "Basic"), stageLabel: `Process ${entry.name} with ${entry.processor}` },
-            quantityMin: entry.count, quantityMax: entry.count, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            inputDisposition: "known", inputs: [{ itemId: fish, count: 1 }], costsDisposition: "none", costs: [],
-            prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [fishing] });
-        const extras = entry.name === "Vitreospina" ? [
-            { product: "FishParts/DeimosInfestedFishBPartItem", name: "Dendrite Blastoma", yields: [1, 1, 1] },
-            { product: "FishParts/DeimosGenericOrokinFishPartItem", name: "Tubercular Gill System", yields: [2, 3, 4] },
-            { product: "FishParts/DeimosGenericInfestedFishPartItem", name: "Ferment Bladder", yields: [2, 3, 4] },
-        ] : entry.name === "Chondricord" ? [
-            { product: "FishParts/DeimosGenericOrokinFishPartItem", name: "Tubercular Gill System", yields: [2, 3, 5] },
-        ] : [];
-        for (const extra of extras) {
-            const quantity = extra.yields[entry.suffixes.indexOf(suffix)]!;
-            add({ rewardItemId: entry.prefix + extra.product, rewardAlias: alias(extra.name),
-                sourceId: entry.processSource, sourceKind: "other",
-                context: { variant: entry.name + (suffix || "Basic"), stageLabel: `Process ${entry.name} with ${entry.processor}` },
-                quantityMin: quantity, quantityMax: quantity, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-                inputDisposition: "known", inputs: [{ itemId: fish, count: 1 }], costsDisposition: "none", costs: [],
-                prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [fishing] });
-        }
     }
-    // These products share the same catch/process mechanism, but their source
-    // windows and yields differ. Keep the fish identities and sizes distinct.
-    const processing = [
-        { fish: "InfestedCommonDFishItem", name: "Amniophysi", product: "DeimosInfestedFishDPartItem",
-            productName: "Waxen Sebum Deposit", yields: [3, 3, 3], source: "data:fishing/deimos/caves", window: "Fass or Vome" },
-        { fish: "InfestedUncommonAFishItem", name: "Glutinox", product: "DeimosInfestedFishEPartItem",
-            productName: "Sporulate Sac", yields: [1, 1, 1], source: "data:fishing/deimos/surface", window: "Vome" },
-        { fish: "InfestedCommonAFishItem", name: "Cryptosuctus", product: "DeimosInfestedFishAPartItem",
-            productName: "Pustulent Cognitive Nodule", yields: [1, 1, 1], source: "data:fishing/deimos/surface", window: "Fass" },
-        { fish: "HybridRareAFishItem", name: "Aquapulmo", product: "DeimosInfestedFishAPartItem",
-            productName: "Pustulent Cognitive Nodule", yields: [1, 1, 2], source: "data:fishing/deimos/surface", window: "Vome" },
+    const deimosCatches = [
+        { fish: "InfestedCommonDFishItem", name: "Amniophysi", source: "data:fishing/deimos/caves", window: "Fass or Vome" },
+        { fish: "InfestedUncommonAFishItem", name: "Glutinox", source: "data:fishing/deimos/surface", window: "Vome" },
+        { fish: "InfestedCommonAFishItem", name: "Cryptosuctus", source: "data:fishing/deimos/surface", window: "Fass" },
+        { fish: "HybridRareAFishItem", name: "Aquapulmo", source: "data:fishing/deimos/surface", window: "Vome" },
     ];
-    for (const entry of processing) for (const [index, suffix] of ["", "Medium", "Large"].entries()) {
-        const prefix = "items:/Lotus/Types/Items/Fish/Deimos/";
-        const fish = prefix + entry.fish + suffix;
+    for (const entry of deimosCatches) for (const suffix of ["", "Medium", "Large"]) {
+        const fish = "items:/Lotus/Types/Items/Fish/Deimos/" + entry.fish + suffix;
         add({ rewardItemId: fish, rewardAlias: alias(entry.name), sourceId: entry.source, sourceKind: "other",
             context: { variant: suffix || "Basic", availabilityWindow: entry.window, stageLabel: "Catch " + entry.name },
             quantityMin: 1, quantityMax: 1, chance: { kind: "unknown", reason: "Fish spawn and catch rates vary." },
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
             prerequisitesDisposition: "partially-known", prerequisites: [], availability: "available", evidence: [fishing] });
-        add({ rewardItemId: prefix + "FishParts/" + entry.product, rewardAlias: alias(entry.productName),
-            sourceId: "data:fishing/deimos/processing", sourceKind: "other",
-            context: { variant: entry.name + (suffix || "Basic"), stageLabel: "Process " + entry.name + " with Daughter" },
-            quantityMin: entry.yields[index]!, quantityMax: entry.yields[index]!, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            inputDisposition: "known", inputs: [{ itemId: fish, count: 1 }], costsDisposition: "none", costs: [],
-            prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [fishing] });
     }
     for (const suffix of ["Item", "MediumItem", "LargeItem"]) {
         const prefix = "items:/Lotus/Types/Items/Fish/Solaris/";
@@ -99,12 +57,6 @@ export function buildPriorityResourceRoutes(catalog: Readonly<Record<string, unk
             quantityMin: 1, quantityMax: 1, chance: { kind: "unknown", reason: "Fish spawn and catch rates vary." },
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
             prerequisitesDisposition: "partially-known", prerequisites: [], availability: "available", evidence: [fishing] });
-        add({ rewardItemId: prefix + "FishParts/SolarisFishNeuralRelayItem", rewardAlias: alias("Recaster Neural Relay"),
-            sourceId: "data:fishing/fortuna/processing", sourceKind: "other",
-            context: { variant: "Recaster" + suffix, stageLabel: "Process Recaster with The Business" },
-            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            inputDisposition: "known", inputs: [{ itemId: fish, count: 1 }], costsDisposition: "none", costs: [],
-            prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [fishing] });
     }
     for (const suffix of ["Item", "MediumItem", "LargeItem"]) {
         const prefix = "items:/Lotus/Types/Items/Fish/Solaris/";
@@ -114,12 +66,6 @@ export function buildPriorityResourceRoutes(catalog: Readonly<Record<string, unk
             quantityMin: 1, quantityMax: 1, chance: { kind: "unknown", reason: "Fish spawn and catch rates vary." },
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
             prerequisitesDisposition: "partially-known", prerequisites: [], availability: "available", evidence: [fishing] });
-        add({ rewardItemId: prefix + "FishParts/CorpusFishVenedoCaseItem", rewardAlias: alias("Sapcaddy Venedo Case"),
-            sourceId: "data:fishing/fortuna/processing", sourceKind: "other",
-            context: { variant: "Sapcaddy" + suffix, stageLabel: "Process Sapcaddy with The Business" },
-            quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            inputDisposition: "known", inputs: [{ itemId: fish, count: 1 }], costsDisposition: "none", costs: [],
-            prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [fishing] });
     }
     for (const suffix of ["", "Medium", "Large"]) {
         const prefix = "items:/Lotus/Types/Items/Fish/Deimos/";
@@ -131,12 +77,6 @@ export function buildPriorityResourceRoutes(catalog: Readonly<Record<string, unk
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
             prerequisitesDisposition: "partially-known", prerequisites: [{ kind: "syndicate-rank", id: "syndicate_entrati_rank4" }],
             availability: "available", evidence: [fishEvidence] });
-        add({ rewardItemId: prefix + "FishParts/DeimosOrokinFishCPartItem", rewardAlias: alias("Cranial Foremount"),
-            sourceId: "data:fishing/deimos/processing", sourceKind: "other",
-            context: { variant: "Myxostomata" + (suffix || "Basic"), stageLabel: "Process Myxostomata with Daughter" },
-            quantityMin: 2, quantityMax: 2, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            inputDisposition: "known", inputs: [{ itemId: fish, count: 1 }], costsDisposition: "none", costs: [],
-            prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [fishEvidence] });
     }
     const gem = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: Star Crimzian",
         sourceUrl: "https://wiki.warframe.com/w/Star_Crimzian", field: "Reusable blueprint vendor and rank", confidence: "verified" as const };

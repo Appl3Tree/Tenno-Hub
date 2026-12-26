@@ -15,10 +15,11 @@ import type { UserGoalV1 } from "../domain/models/userState";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
+import { isRecordGoalEligible } from "../domain/catalog/acquisitionEligibility";
 import { EMPTY_OBJ, EMPTY_ARR, type GoalRow, type GoalsTab, safeInt } from "./goals/goalsUtils";
 import { GoalCard } from "./goals/GoalCard";
 import { WorkspaceAction, WorkspaceCommandBar, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
-import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
+import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
 import { getGoalCatalogKindForCatalogId, getOwnedCountForCatalogId } from "../domain/goals/catalogGoals";
 import { buildCatalogSharedRequirementPlan, type SharedCatalogGoal } from "../domain/logic/sharedRequirementCatalog";
@@ -135,7 +136,7 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
                         {detailRef ? (
                             <button
                                 type="button"
-                                onClick={() => { window.location.hash = buildSearchDetailHash(detailRef); }}
+                                onClick={() => openSearchDetailFromWorkspace(detailRef)}
                                 className="text-left text-sm font-semibold break-words text-[color:var(--wf-accent-text)] hover:underline"
                             >
                                 {name}
@@ -422,7 +423,8 @@ export default function Goals() {
                 (record) =>
                     record.isDisplayable
                     && canShowFarmingCatalogItem(String(record.id), completedPrereqs, spoilerProtection)
-                    && (!query || record.displayName.toLowerCase().includes(query)),
+                    && (!query || record.displayName.toLowerCase().includes(query))
+                    && isRecordGoalEligible(record.id),
             )
             .sort((a, b) => a.displayName.localeCompare(b.displayName));
     }, [goalPickerOpen, goalPickerSearch, completedPrereqs, spoilerProtection]);
@@ -862,7 +864,7 @@ export default function Goals() {
                                         <button
                                             key={String(r.catalogId)}
                                             type="button"
-                                            onClick={() => { window.location.hash = buildSearchDetailHash(detailRef); }}
+                                            onClick={() => openSearchDetailFromWorkspace(detailRef)}
                                             className="flex min-h-11 w-full min-w-0 items-start gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-left transition-colors hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                         >
                                             <CatalogThumb catalogId={String(r.catalogId)} name={r.name} size="md" className="mt-0.5" />
@@ -930,7 +932,7 @@ export default function Goals() {
                                                             {detailRef ? (
                                                                 <button
                                                                     type="button"
-                                                                    onClick={() => { window.location.hash = buildSearchDetailHash(detailRef); }}
+                                                                    onClick={() => openSearchDetailFromWorkspace(detailRef)}
                                                                     className="min-h-10 rounded-md px-1 text-left font-semibold text-[color:var(--wf-accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                                                 >
                                                                     {r.name}

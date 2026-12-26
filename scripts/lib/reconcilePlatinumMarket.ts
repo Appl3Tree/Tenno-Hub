@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 
 export const MACHETE = "items:/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/Machete";
@@ -19,7 +19,7 @@ const wiki = (page: string, field: string): SourceEvidence => ({ source: "warfra
 /** Compare visible Platinum listings with exact WFCD identities and correct stale prices. */
 export function reconcilePlatinumMarket(routes: readonly AcquisitionRoute[], bytes: Buffer, sourceCommit: string) {
     if (!/^[a-f0-9]{40}$/.test(sourceCommit)) throw new Error("Invalid WFCD source revision.");
-    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    const sha256 = sha256SourceText(bytes);
     const records = JSON.parse(bytes.toString("utf8")) as WfcdItem[];
     const byPath = new Map(records.filter(r => r.uniqueName && r.marketCost).map(r => [r.uniqueName!, r]));
     const changes: Array<{ itemId: string; routeId: string; oldPrice: number; price: number; evidence: string }> = [];

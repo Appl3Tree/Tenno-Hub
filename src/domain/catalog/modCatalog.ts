@@ -50,7 +50,7 @@ import MODS_RAW from "../../data/_generated/mods-lean.auto.json";
 import MOD_ITEM_FALLBACKS from "../../data/modItemFallbacks.json";
 import OVERFRAME_MODS_RAW from "../../data/_generated/overframe-builtin-stances.auto.json";
 import { ITEMS_CATALOG } from "./itemsCatalog";
-import { isNonPlayableCatalogRecord } from "./unreleasedCatalogRecords";
+import { isNonPlayableCatalogRecord, isRecordUnresolvedReleaseHold } from "./unreleasedCatalogRecords";
 import {
     supportsStanceLikeMods,
     type ModCompatName,
@@ -1277,7 +1277,7 @@ const HIDDEN_INTERNAL_MOD_PATHS = new Set([
 ]);
 
 export function isHiddenModPath(path: string): boolean {
-    return HIDDEN_INTERNAL_MOD_PATHS.has(path) || isNonPlayableCatalogRecord(path);
+    return HIDDEN_INTERNAL_MOD_PATHS.has(path) || isNonPlayableCatalogRecord(path) || isRecordUnresolvedReleaseHold(path);
 }
 
 function isTrainingVariant(uniqueName: string): boolean {
@@ -2758,7 +2758,7 @@ export function getModsForWeapon(weapon: WeaponEntry): ModEntry[] {
 export function filterBuilderExpertVariants(pool: ModEntry[]): ModEntry[] {
     const isExpertPath = (path: string): boolean => /\/expert\//i.test(path) || /Expert$/i.test(path);
     return pool.filter((entry) => {
-        if (isNonPlayableCatalogRecord(entry.path)) return false;
+        if (isNonPlayableCatalogRecord(entry.path) || isRecordUnresolvedReleaseHold(entry.path)) return false;
         return !isExpertPath(entry.path) || !pool.some((candidate) =>
             candidate.name === entry.name && !isExpertPath(candidate.path),
         );

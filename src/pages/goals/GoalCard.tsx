@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { useTrackerStore } from "../../store/store";
 import { useShallow } from "zustand/react/shallow";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { isNonPlayableCatalogRecord } from "../../domain/catalog/unreleasedCatalogRecords";
+import { isRecordPlannerEligible } from "../../domain/catalog/acquisitionEligibility";
 import { CARD_STYLE, safeInt } from "./goalsUtils";
 
 const LazyCraftingTreeModal = lazy(() =>
@@ -16,7 +16,7 @@ const LazyCraftingTreeModal = lazy(() =>
 );
 import { getGoalCatalogKind, getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
 import type { RequirementPlanNode, RequirementStatus } from "../../domain/logic/sharedRequirementEngine";
-import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
+import { openSearchDetailFromWorkspace } from "../../domain/search/searchDetailNavigation";
 import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
 
 function getGoalStatusBadge(status: RequirementStatus): { label: string; className: string } {
@@ -80,7 +80,7 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
     const nearlyDone = !done && pct >= 90;
     const kindLabel = goalKind === "arcane" ? "Arcane" : goalKind === "mod" ? "Mod" : "Item";
     const detailRef = getSearchDetailRefForCatalogId(catalogId);
-    const canOpenTree = goalKind === "item" && (isActive ? Boolean(planRoot) : !isNonPlayableCatalogRecord(catalogId));
+    const canOpenTree = goalKind === "item" && (isActive ? Boolean(planRoot) : isRecordPlannerEligible(catalogId));
     const treeRoot = isActive ? planRoot : inactiveRoot;
 
     return (
@@ -108,7 +108,7 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
                     {detailRef ? (
                         <button
                             type="button"
-                            onClick={() => { window.location.hash = buildSearchDetailHash(detailRef); }}
+                            onClick={() => openSearchDetailFromWorkspace(detailRef)}
                             className="text-left text-sm font-semibold break-words text-[color:var(--wf-accent-text)] hover:underline"
                         >
                             {name}

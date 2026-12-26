@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import challenges from "../../../../external/browse-wf/challenges.json";
 import dict from "../../../../external/overframe-gg/dict.json";
 import lean from "../../../data/_generated/challenges-lean.auto.json";
+import { isRecordUnresolvedReleaseHold } from "../../catalog/unreleasedCatalogRecords";
 
 type RawChallenge = {
-    uniqueName?: string;
+    uniqueName: string;
     name?: string;
     description?: string;
     icon?: string;
@@ -31,7 +32,8 @@ describe("challenges lean projection", () => {
             expect(actual?.description).toBe(localize(raw.description));
             expect(actual?.icon).toBe(raw.icon);
             expect(actual?.requiredCount).toBe(raw.requiredCount);
-            expect(actual?.hidden).toBe(raw.hidden);
+            const hidden = raw.hidden === true || isRecordUnresolvedReleaseHold(raw.uniqueName);
+            expect(actual?.hidden, raw.uniqueName).toBe(hidden ? true : undefined);
         }
     });
 });

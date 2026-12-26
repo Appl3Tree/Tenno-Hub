@@ -281,12 +281,28 @@ function inferSourceMetadataFromLabel(label: string): Pick<RawSource, "label" | 
         };
     }
 
-    if (/^Key Rewards:\s*(Another Betrayer|Family Reunion|Hot Mess|Recover the Orokin Archive|Sunkiller|Table for Two|The Aftermath|Time'?s Up|Faceoff)/i.test(quantityNormalized)) {
+    if (/^Key Rewards:\s*Faceoff/i.test(quantityNormalized)) {
         const prereqIds: string[] = [PR.THE_HEX];
         if (/Steel Path/i.test(quantityNormalized)) prereqIds.push(PR.ACTIVITY_STEEL_PATH);
         return {
             label: raw,
             prereqIds,
+            type: "drop",
+        };
+    }
+
+    if (/^Key Rewards:\s*Recover the Orokin Archive/i.test(quantityNormalized)) {
+        return {
+            label: raw,
+            prereqIds: [PR.ARCHWING],
+            type: "drop",
+        };
+    }
+
+    if (/^Key Rewards:\s*(Another Betrayer|Family Reunion|Hot Mess|Sunkiller|Table for Two|The Aftermath|Time'?s Up)/i.test(quantityNormalized)) {
+        return {
+            label: raw,
+            prereqIds: [PR.NEW_WAR],
             type: "drop",
         };
     }

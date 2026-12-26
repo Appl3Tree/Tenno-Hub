@@ -1,4 +1,4 @@
-import type { AcquisitionAvailability } from "../items/routeAvailabilityClassification";
+import { UNVERIFIED_EVENT_NODE_IDS, type AcquisitionAvailability } from "../items/routeAvailabilityClassification";
 import { getRelicAvailabilityStatus, type RelicAvailabilityStatus } from "../catalog/relicAvailability";
 import type { VaultTrader } from "../../lib/worldStateCache";
 import sourceAvailability from "../../data/_generated/acquisition-source-availability.v1.auto.json";
@@ -36,6 +36,7 @@ export function getReconciledRelicAvailabilityStatus(key: string, vaultTrader?: 
 }
 
 export function getAcquisitionSourceAvailability(sourceId: string, vaultTrader?: VaultTrader | null): AcquisitionAvailability {
+    if (Object.hasOwn(UNVERIFIED_EVENT_NODE_IDS, sourceId)) return "unknown";
     // Legacy Requiem I–IV no longer drop, but remain obtainable from Palladino.
     if (/^data:relic\/requiem\/(i|ii|iii|iv|eterna)$/i.test(sourceId)) return "permanent";
     const relic = sourceId.match(/^data:relic\/(lith|meso|neo|axi|vanguard)\/([a-z0-9]+)$/i);

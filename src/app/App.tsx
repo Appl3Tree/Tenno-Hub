@@ -1,26 +1,27 @@
 // ===== FILE: src/app/App.tsx =====
 import React, { Suspense, lazy, startTransition, useEffect, useRef, useState } from "react";
-import Shell from "./layout/Shell";
 import ErrorBoundary from "./ErrorBoundary";
-import { useTrackerStore } from "../store/store";
-import { CloudBoundary } from "../cloud/CloudAccount";
+import { dispatchTrackerAction, ensureTrackerStoreLoaded, useTrackerUserState } from "../store/storeBridge";
+import { cloudConfigured } from "../cloud/cloudConfig";
 import type { PageKey } from "../domain/models/userState";
 import { buildSearchDetailHash, parseSearchDetailHash, type SearchDetailRef } from "../domain/search/searchDetailHash";
-import { appendSearchDetailRef, searchDetailRefsEqual, syncSearchDetailStack } from "../domain/search/searchDetailNavigation";
+import { appendSearchDetailRef, readSearchDetailTrail, searchDetailRefsEqual } from "../domain/search/searchDetailNavigation";
 import { buildRouteHash, normalizePageKey, parseRouteHash } from "./routeHash";
 import { PAGE_LOADERS, scheduleIdlePagePreload } from "./pagePreload";
 import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
+import SearchDetail from "../pages/SearchDetail";
 import {
     clearCodexReturnRestorePending,
     isCodexReturnRestorePending,
     readCodexHandoffContext,
-} from "../domain/codex/codexTypes";
+} from "../domain/codex/codexHandoff";
 
+const LazyCloudBoundary = lazy(() => import("../cloud/CloudAccount").then((m) => ({ default: m.CloudBoundary })));
+const Shell = lazy(() => import("./layout/Shell"));
 const Dashboard = lazy(PAGE_LOADERS.dashboard);
 const AccountProfile = lazy(PAGE_LOADERS.account_profile);
 const Mastery = lazy(PAGE_LOADERS.mastery);
 const WorldState = lazy(PAGE_LOADERS.world_state);
-const SearchDetail = lazy(PAGE_LOADERS.search_detail);
 const Codex = lazy(PAGE_LOADERS.codex);
 const Inventory = lazy(PAGE_LOADERS.inventory);
 const Arcanes = lazy(PAGE_LOADERS.arcanes);
@@ -112,88 +113,65 @@ function useDevStartupValidation() {
 function useSearchDetailState(activePage: PageKey) {
     const [stack, setStack] = useState<SearchDetailRef[]>(() => {
         const initial = parseSearchDetailHash(window.location.hash);
-        return initial ? [initial] : [];
+        return readSearchDetailTrail(window.location.hash, window.history.state) ?? (initial ? [initial] : []);
     });
-    const detailRef = stack[stack.length - 1] ?? null;
+    const detailRef = stack.at(-1) ?? null;
 
     useEffect(() => {
-        function syncFromHash() {
-            setStack((current) => syncSearchDetailStack(current, window.location.hash));
+        function syncFromHistory() {
+            const hash = window.location.hash;
+            const ref = parseSearchDetailHash(hash);
+            const history = window.history.state;
+            const savedTrail = readSearchDetailTrail(hash, history);
+            const trail = savedTrail ?? (ref ? [ref] : []);
+            if (ref && !savedTrail) {
+                window.history.replaceState({ ...history, tennoHubDossierTrail: trail }, "");
+            }
+            setStack(previous => previous.length === trail.length && previous.every(
+                (entry, index) => searchDetailRefsEqual(entry, trail[index]!),
+            ) ? previous : trail);
         }
 
-        window.addEventListener("hashchange", syncFromHash);
-        window.addEventListener("popstate", syncFromHash);
+        syncFromHistory();
+        window.addEventListener("hashchange", syncFromHistory);
+        window.addEventListener("popstate", syncFromHistory);
         return () => {
-            window.removeEventListener("hashchange", syncFromHash);
-            window.removeEventListener("popstate", syncFromHash);
+            window.removeEventListener("hashchange", syncFromHistory);
+            window.removeEventListener("popstate", syncFromHistory);
         };
     }, []);
 
     function closeDetail() {
-        const historyState = window.history.state as { tennoHubSearchDetail?: boolean } | null;
-        if (historyState?.tennoHubSearchDetail) {
-            window.history.go(-Math.max(stack.length, 1));
-        } else {
-            const codexSavedHash = activePage === "codex" ? readCodexHandoffContext()?.codexHash : null;
-            const fallbackHash = codexSavedHash ?? buildRouteHash(activePage);
-            const nextState = { tennoHubRoute: normalizePageKey(activePage) };
-            window.history.replaceState(
-                nextState,
-                "",
-                `${window.location.pathname}${window.location.search}${fallbackHash}`,
-            );
-            window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
+        if (window.history.state?.tennoHubSearchDetail === true) {
+            window.history.go(-stack.length);
+            return;
         }
-        setStack([]);
+        // A copied link has no workspace entry behind its trail. Leave the
+        // trail intact, so Back and Forward never land on an orphaned child.
+        const fallbackHash = (activePage === "codex" ? readCodexHandoffContext()?.codexHash : null)
+            ?? buildRouteHash(activePage);
+        const nextState = { tennoHubRoute: normalizePageKey(activePage) };
+        window.history.pushState(nextState, "", `${window.location.pathname}${window.location.search}${fallbackHash}`);
+        window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
     }
 
-    function navigateDetail(nextRef: SearchDetailRef, options?: { reset?: boolean }) {
-        if (searchDetailRefsEqual(stack[stack.length - 1] ?? null, nextRef)) return;
-        const state = window.history.state && typeof window.history.state === "object"
-            ? window.history.state as Record<string, unknown>
-            : {};
-        const ownsHistoryEntry = state.tennoHubSearchDetail === true;
-        const nextState = ownsHistoryEntry ? { ...state, tennoHubSearchDetail: true } : state;
-        const nextUrl = `${window.location.pathname}${window.location.search}${buildSearchDetailHash(nextRef)}`;
-
-        // A direct-linked inspector keeps its existing history entry. Once the user
-        // opened the inspector in-app, nested entity changes become normal Back steps.
-        if (!options?.reset && ownsHistoryEntry) window.history.pushState(nextState, "", nextUrl);
-        else window.history.replaceState(nextState, "", nextUrl);
-
-        setStack((current) => appendSearchDetailRef(current, nextRef, options?.reset));
+    function navigateDetail(nextRef: SearchDetailRef) {
+        if (searchDetailRefsEqual(detailRef, nextRef)) return;
+        const next = appendSearchDetailRef(stack, nextRef);
+        const url = `${window.location.pathname}${window.location.search}${buildSearchDetailHash(nextRef)}`;
+        if (!readSearchDetailTrail(window.location.hash, window.history.state)) {
+            window.history.replaceState({ ...window.history.state, tennoHubDossierTrail: stack }, "");
+        }
+        window.history.pushState({ ...window.history.state, tennoHubDossierTrail: next }, "", url);
+        setStack(next);
     }
 
     function goBack() {
-        if (stack.length <= 1) return;
-        const historyState = window.history.state as { tennoHubSearchDetail?: boolean } | null;
-        if (historyState?.tennoHubSearchDetail) {
-            window.history.back();
-            return;
-        }
-        const previous = stack[stack.length - 2];
-        if (!previous) return;
-        window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}${buildSearchDetailHash(previous)}`);
-        setStack((current) => current.slice(0, -1));
+        if (stack.length > 1) window.history.back();
     }
 
     function selectBreadcrumb(index: number) {
-        if (index < 0 || index >= stack.length - 1) return;
-        const targetRef = stack[index];
-        if (!targetRef) return;
-        const stepsBack = stack.length - 1 - index;
-        const historyState = window.history.state as { tennoHubSearchDetail?: boolean } | null;
-        if (historyState?.tennoHubSearchDetail && stepsBack > 0) {
-            window.history.go(-stepsBack);
-            setStack((current) => current.slice(0, index + 1));
-            return;
-        }
-        window.history.replaceState(
-            window.history.state,
-            "",
-            `${window.location.pathname}${window.location.search}${buildSearchDetailHash(targetRef)}`,
-        );
-        setStack((current) => current.slice(0, index + 1));
+        if (index >= 0 && index < stack.length - 1) window.history.go(index + 1 - stack.length);
     }
 
     return {
@@ -227,10 +205,19 @@ function SearchDetailPanel(props: {
         initialFocusRef: closeButtonRef,
     });
 
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        const active = document.activeElement;
+        if (!active || active === document.body || !dialog.contains(active)) {
+            closeButtonRef.current?.focus({ preventScroll: true });
+        }
+    }, [props.detailRef.kind, props.detailRef.id]);
+
     return (
         <div className="fixed inset-0 z-[70] flex items-center justify-center p-2 sm:p-4 lg:p-6">
             <div
-                className="wf-modal-backdrop absolute inset-0 cursor-pointer backdrop-blur-[3px]"
+                className="wf-modal-backdrop absolute inset-0 cursor-pointer sm:backdrop-blur-[3px]"
                 aria-hidden="true"
                 onClick={props.onClose}
             />
@@ -240,19 +227,6 @@ function SearchDetailPanel(props: {
                 aria-modal="true"
                 aria-labelledby="search-detail-title"
                 tabIndex={-1}
-                onClick={(event) => {
-                    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-                        return;
-                    }
-                    const target = event.target instanceof Element ? event.target.closest('a[href^="#search-detail"]') : null;
-                    if (!target) return;
-                    const href = target.getAttribute("href");
-                    if (!href) return;
-                    const ref = parseSearchDetailHash(href);
-                    if (!ref) return;
-                    event.preventDefault();
-                    props.onNavigate(ref);
-                }}
                 onKeyDown={(event) => {
                     if (!event.defaultPrevented && event.altKey && event.key === "ArrowLeft" && props.canGoBack) {
                         event.preventDefault();
@@ -260,20 +234,20 @@ function SearchDetailPanel(props: {
                     }
                 }}
                 className={[
-                    "relative z-10 flex w-full flex-col overflow-hidden rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-2xl transition-all duration-150",
+                    "wf-dossier-workbench relative z-10 flex w-full flex-col overflow-hidden rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] sm:shadow-[var(--wf-shadow-overlay)]",
                     isFullScreen
                         ? "h-[96dvh] max-w-[98vw]"
                         : "h-[92dvh] max-w-[1140px] sm:h-[88dvh]",
                 ].join(" ")}
             >
-                <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2 sm:px-5">
+                <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 sm:px-5">
                     <div className="flex min-w-0 items-center gap-2">
                         {props.canGoBack ? (
                             <button
                                 type="button"
                                 onClick={props.onBack}
                                 aria-label="Go back to previous item"
-                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px]"
+                                className="inline-flex min-h-11 items-center gap-1.5 px-2 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-[color:var(--wf-focus-ring)]"
                             >
                                 <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="m15 18-6-6 6-6" />
@@ -290,7 +264,7 @@ function SearchDetailPanel(props: {
                             type="button"
                             onClick={() => setIsFullScreen((value) => !value)}
                             aria-label={isFullScreen ? "Compact modal size" : "Expand modal to full screen"}
-                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px]"
+                            className="inline-flex min-h-11 items-center px-2 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-[color:var(--wf-focus-ring)]"
                         >
                             <span>{isFullScreen ? "Compact" : "Expand"}</span>
                         </button>
@@ -299,13 +273,17 @@ function SearchDetailPanel(props: {
                             ref={closeButtonRef}
                             onClick={props.onClose}
                             aria-label="Close catalog inspector"
-                            className="inline-flex min-h-[40px] items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 text-xs font-semibold text-[color:var(--wf-text-strong)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px]"
+                            className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-[color:var(--wf-focus-ring)]"
                         >
                             Close
                         </button>
                     </div>
                 </div>
                 <div className="min-h-0 flex-1 overflow-hidden">
+                    <ErrorBoundary key={`${props.detailRef.kind}:${props.detailRef.id}`} fallback={<div className="p-4">
+                        <h1 id="search-detail-title" className="font-semibold">Codex Dossier</h1>
+                        <p role="alert">The dossier could not be loaded. Close it or reload the page.</p>
+                    </div>}>
                     <Suspense fallback={<PageLoadingFallback />}>
                         <SearchDetail
                             detailRef={props.detailRef}
@@ -318,6 +296,7 @@ function SearchDetailPanel(props: {
                             mode="panel"
                         />
                     </Suspense>
+                    </ErrorBoundary>
                 </div>
             </section>
         </div>
@@ -389,13 +368,26 @@ function useRouteHashSync(activePage: PageKey, setActivePage: (page: PageKey) =>
     }, [activePage]);
 }
 
+const setActivePageBridge = (page: PageKey) => dispatchTrackerAction((s) => s.setActivePage(page));
+
+// History updates for the dialog shouldn't reconcile the mounted workspace underneath it.
+const WorkspacePage = React.memo(function WorkspacePage({ activePage }: { activePage: PageKey }) {
+    const ActivePage = PAGE_COMPONENTS[activePage] ?? Dashboard;
+    return <Suspense fallback={<PageLoadingFallback />}>
+        <Shell>
+            <Suspense fallback={<PageLoadingFallback />}>
+                <ErrorBoundary key={activePage} page={activePage}>
+                    <ActivePage />
+                </ErrorBoundary>
+            </Suspense>
+        </Shell>
+    </Suspense>;
+});
+
 function AppWorkspace() {
     useDevStartupValidation();
-    useEffect(() => {
-        scheduleIdlePagePreload();
-    }, []);
-    const activePage = useTrackerStore((s) => s.state.ui.activePage);
-    const setActivePage = useTrackerStore((s) => s.setActivePage);
+    const activePage = useTrackerUserState((state) => state.ui.activePage);
+    const setActivePage = setActivePageBridge;
     useRouteHashSync(activePage, setActivePage);
     const {
         detailRef: searchDetailRef,
@@ -406,24 +398,35 @@ function AppWorkspace() {
         goBack: goBackSearchDetail,
         selectBreadcrumb: selectSearchDetailBreadcrumb,
     } = useSearchDetailState(activePage);
-    const ActivePage = PAGE_COMPONENTS[activePage] ?? Dashboard;
+    const [workspaceMounted, setWorkspaceMounted] = useState(() => !searchDetailRef);
+    if (!searchDetailRef && !workspaceMounted) {
+        setWorkspaceMounted(true);
+    }
+
+    useEffect(() => {
+        if (!workspaceMounted) return;
+        void ensureTrackerStoreLoaded();
+        if (searchDetailRef) return;
+        scheduleIdlePagePreload();
+    }, [workspaceMounted, searchDetailRef]);
 
     return (
         <div className="wf-app-root min-h-screen bg-[color:var(--wf-bg-app)] text-[color:var(--wf-text)]">
-            <Shell>
-                <Suspense fallback={<PageLoadingFallback />}>
-                    <ErrorBoundary key={activePage} page={activePage}>
-                        <ActivePage />
-                    </ErrorBoundary>
-                </Suspense>
-            </Shell>
+            {workspaceMounted ? (
+                <div
+                    inert={Boolean(searchDetailRef)}
+                    aria-hidden={Boolean(searchDetailRef) || undefined}
+                >
+                    <WorkspacePage activePage={activePage} />
+                </div>
+            ) : null}
             {searchDetailRef ? (
                 <SearchDetailPanel
                     detailRef={searchDetailRef}
                     breadcrumbs={searchDetailBreadcrumbs}
                     onSelectBreadcrumb={selectSearchDetailBreadcrumb}
                     onClose={closeSearchDetail}
-                    onNavigate={(ref) => navigateSearchDetail(ref)}
+                    onNavigate={navigateSearchDetail}
                     canGoBack={canGoBackSearchDetail}
                     onBack={goBackSearchDetail}
                 />
@@ -439,5 +442,10 @@ function AppWorkspace() {
 
 
 export default function App() {
-    return <CloudBoundary><AppWorkspace /></CloudBoundary>;
+    if (!cloudConfigured) return <AppWorkspace />;
+    return (
+        <Suspense fallback={<PageLoadingFallback />}>
+            <LazyCloudBoundary><AppWorkspace /></LazyCloudBoundary>
+        </Suspense>
+    );
 }

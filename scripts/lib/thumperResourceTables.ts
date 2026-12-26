@@ -94,8 +94,33 @@ export function buildThumperResourceReviews(routes: readonly AcquisitionRoute[])
         }));
 }
 
+const THUMPER_SECONDARY_SOURCES = new Set([
+    "data:enemydrop/tusk-thumper-bull",
+    "data:enemydrop/tusk-thumper-doma",
+    "data:enemydrop/narmer-thumper-bull",
+    "data:enemydrop/narmer-thumper-doma",
+]);
+
+function isPromotedPrimaryThumperRoute(route: AcquisitionRoute): boolean {
+    return route.evidence.some(e => e.source === "official" && e.dataset === "Digital Extremes published drop tables"
+        && e.confidence === "verified" && e.locator === route.context.tableId)
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Module:DropTables/data"
+            && e.confidence === "verified");
+}
+
 export function auditThumperResourceTables(routes: readonly AcquisitionRoute[]) {
     const selected = routes.filter(r => Object.hasOwn(sourceRates, r.sourceId));
+    if (selected.length === 144 && selected.every(isPromotedPrimaryThumperRoute)) {
+        if (selected.some(r => r.availability !== "available" || r.chance.kind !== "unknown" || r.chance.reasonCode !== "unresolved")) {
+            throw new Error("Invalid promoted primary Thumper resource route.");
+        }
+        const secondary = routes.filter(r => THUMPER_SECONDARY_SOURCES.has(r.sourceId)
+            && r.context.tableId?.startsWith("Sigil Drops by Source :: ") && isPromotedPrimaryThumperRoute(r));
+        if (secondary.length !== 16 || secondary.some(r => r.availability !== "available")) {
+            throw new Error("Review promoted primary Thumper secondary resource coverage: " + secondary.length);
+        }
+        return;
+    }
     if (selected.length !== 152) throw new Error("Review Thumper resource table coverage: " + selected.length);
     if (selected.filter(r => r.availability === "available").length !== 114)
         throw new Error("Review supported Thumper resource access.");

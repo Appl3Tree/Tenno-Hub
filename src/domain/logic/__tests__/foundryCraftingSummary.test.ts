@@ -215,7 +215,7 @@ describe("foundryCraftingSummary", () => {
             1_000_000,
         );
         expect(missingBp.stillNeeded.map((e) => ({ name: e.name, owned: e.owned, required: e.required, missing: e.missing }))).toEqual([
-            { name: "Akbronco Prime Blueprint", owned: 0, required: 1, missing: 1 },
+            { name: "Akbronco Prime Blueprint", owned: null, required: 1, missing: 1 },
         ]);
         expect(missingBp.readiness).toEqual({ state: "missing-materials", missingCount: 1 });
         expect(missingBp.recipe?.buildCredits).toBe(15_000);
@@ -295,9 +295,9 @@ describe("foundryCraftingSummary", () => {
         expect(hundredWith1xInputs.recipe?.buildCredits).toBe(90_000);
         expect(hundredWith1xInputs.missingCredits).toBe(89_900);
         expect(hundredWith1xInputs.stillNeeded.map((e) => ({ name: e.name, owned: e.owned, required: e.required, missing: e.missing }))).toEqual([
-            { name: "Nano Spores", owned: 0, required: 36_000, missing: 36_000 },
+            { name: "Nano Spores", owned: null, required: 36_000, missing: 36_000 },
             { name: "Ferrite", owned: 400, required: 36_000, missing: 35_600 },
-            { name: "100x Cipher Blueprint", owned: 0, required: 1, missing: 1 },
+            { name: "100x Cipher Blueprint", owned: null, required: 1, missing: 1 },
         ]);
         expect(hundredWith1xInputs.readiness).toEqual({ state: "missing-materials", missingCount: 3 });
 

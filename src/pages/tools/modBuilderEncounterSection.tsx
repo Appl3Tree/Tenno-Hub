@@ -1447,6 +1447,7 @@ export function ModBuilderController() {
                 : undefined,
             sp: [...slotPols],
             ms: slots.map((mod, index) => mod ? [mod.uniqueName, ranks[index] ?? mod.fusionLimit] : null),
+            st: stanceMod ? [stanceMod.uniqueName, stanceRank] : null,
             ex: exilusMod ? [exilusMod.uniqueName, exilusRank] : null,
             ar: arcane1 ? [arcane1.uniqueName, arcane1Rank] : null,
             f: factionOn ? faction : undefined, el: enemyCurrentLevel, spMode: isSteelPath, obj: goal,
@@ -1548,25 +1549,31 @@ export function ModBuilderController() {
     }, []);
 
     useEffect(() => {
-        if (!pendingSharedBuild || !weapon || pendingSharedBuild.w !== weapon.uniqueName || compatMods.length === 0) return;
+        if (!pendingSharedBuild || !weapon || pendingSharedBuild.w !== weapon.uniqueName) return;
         const payload = pendingSharedBuild;
         queueMicrotask(() => {
             setSlots(payload.ms.map((slot) => slot ? compatMods.find((mod) => mod.uniqueName === slot[0]) ?? null : null).concat(Array(SLOT_COUNT).fill(null)).slice(0, SLOT_COUNT));
-        setRanks(payload.ms.map((slot) => slot?.[1] ?? 0).concat(Array(SLOT_COUNT).fill(0)).slice(0, SLOT_COUNT));
-        setSlotPols((payload.sp ?? []).concat(Array(SLOT_COUNT).fill("")).slice(0, SLOT_COUNT));
-        setBuildCfg((current) => ({ ...current, hasCatalyst: payload.c, valenceElement: payload.ve as ValenceElement | undefined ?? current.valenceElement, valenceBonusPct: payload.vb ?? current.valenceBonusPct, incarnonSelectedOptionsByTier: Object.fromEntries(Object.entries(payload.inc ?? {}).map(([tier, option]) => [Number(tier), option])), incarnonUnlockedTier: Object.keys(payload.inc ?? {}).reduce((highest, tier) => Math.max(highest, Number(tier)), 0) }));
-        setHasExilus(payload.e);
-        const exilus = payload.ex ? compatMods.find((mod) => mod.uniqueName === payload.ex?.[0]) ?? null : null;
-        setExilusMod(exilus); setExilusRank(exilus ? payload.ex?.[1] ?? exilus.fusionLimit : 0);
-        const arcane = payload.ar ? weaponArcanes.find((entry) => entry.uniqueName === payload.ar?.[0]) ?? null : null;
-        setArcane1(arcane); setArcane1Rank(arcane ? payload.ar?.[1] ?? 0 : 0);
-        if (payload.f) { setFactionOn(true); setFaction(payload.f); }
-        if (Number.isInteger(payload.el)) setEnemyCurrentLevel(Math.max(1, Math.min(9999, payload.el ?? 30)));
-        setIsSteelPath(payload.spMode === true);
-        if (["burst", "scaling", "timeToKill", "windowDps", "meleeDps", "tennokaiDps", "vileDischargeDps"].includes(payload.obj ?? "")) setGoal(payload.obj as OptimizeGoal);
+            setRanks(payload.ms.map((slot) => slot?.[1] ?? 0).concat(Array(SLOT_COUNT).fill(0)).slice(0, SLOT_COUNT));
+            setSlotPols((payload.sp ?? []).concat(Array(SLOT_COUNT).fill("")).slice(0, SLOT_COUNT));
+            setBuildCfg((current) => ({ ...current, hasCatalyst: payload.c, valenceElement: payload.ve as ValenceElement | undefined ?? current.valenceElement, valenceBonusPct: payload.vb ?? current.valenceBonusPct, incarnonSelectedOptionsByTier: Object.fromEntries(Object.entries(payload.inc ?? {}).map(([tier, option]) => [Number(tier), option])), incarnonUnlockedTier: Object.keys(payload.inc ?? {}).reduce((highest, tier) => Math.max(highest, Number(tier)), 0) }));
+            if (payload.st !== undefined) {
+                const slot = payload.st;
+                const stance = slot ? stanceMods.find(mod => mod.uniqueName === slot[0]) ?? null : null;
+                setStanceMod(stance);
+                setStanceRank(slot && stance ? Math.min(slot[1], stance.fusionLimit) : 0);
+            }
+            setHasExilus(payload.e);
+            const exilus = payload.ex ? compatMods.find((mod) => mod.uniqueName === payload.ex?.[0]) ?? null : null;
+            setExilusMod(exilus); setExilusRank(exilus ? payload.ex?.[1] ?? exilus.fusionLimit : 0);
+            const arcane = payload.ar ? weaponArcanes.find((entry) => entry.uniqueName === payload.ar?.[0]) ?? null : null;
+            setArcane1(arcane); setArcane1Rank(arcane ? payload.ar?.[1] ?? 0 : 0);
+            if (payload.f) { setFactionOn(true); setFaction(payload.f); }
+            if (Number.isInteger(payload.el)) setEnemyCurrentLevel(Math.max(1, Math.min(9999, payload.el ?? 30)));
+            setIsSteelPath(payload.spMode === true);
+            if (["burst", "scaling", "timeToKill", "windowDps", "meleeDps", "tennokaiDps", "vileDischargeDps"].includes(payload.obj ?? "")) setGoal(payload.obj as OptimizeGoal);
             setPendingSharedBuild(null);
         });
-    }, [pendingSharedBuild, weapon, compatMods, weaponArcanes]);
+    }, [pendingSharedBuild, weapon, compatMods, stanceMods, weaponArcanes]);
 
     function clearSharedBuildQuery() {
         window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}${buildRouteHash("build_planner")}`);
@@ -1577,6 +1584,7 @@ export function ModBuilderController() {
         saveModBuild({
             id: crypto.randomUUID(), name: `${getWeaponDisplayName(weapon)} Shared Copy`, weaponUniqueName: weapon.uniqueName, weaponName: getWeaponDisplayName(weapon),
             slotModUniqueNames: slots.map((mod) => mod?.uniqueName ?? ""), slotRanks: [...ranks], slotPolarities: [...slotPols],
+            stanceModUniqueName: stanceMod?.uniqueName, stanceRank, stancePol,
             weaponRank: buildCfg.weaponRank, hasCatalyst: buildCfg.hasCatalyst,
             valenceBonusPct: weapon.isProgenitorWeapon ? buildCfg.valenceBonusPct : undefined,
             valenceElement: weapon.isProgenitorWeapon ? buildCfg.valenceElement : undefined,
