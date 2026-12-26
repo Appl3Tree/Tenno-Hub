@@ -208,8 +208,10 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:unobtainable/shelved", label: "Unavailable shelved item", type: "other" },
     { id: "data:unobtainable/dev-only", label: "Unavailable internal/dev item", type: "other" },
 
+    { id: "data:inbox/grustrag-bolt", label: "Receive from the Lotus inbox after a Grustrag Three capture", type: "other" },
+
     // Operator / amps
-    { id: "data:operator/amp-starter", label: "Receive as a starter amp component", type: "other" },
+    { id: "data:operator/amp-starter", label: "Receive the starter amp from Quill Onkko in Cetus", type: "other" },
 
     // Duviri
     { id: "data:duviri/circuit", label: "The Circuit", type: "drop", prereqIds: ["quest_the_duviri_paradox"] },

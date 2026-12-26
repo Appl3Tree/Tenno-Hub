@@ -33,7 +33,6 @@ const INTERNAL_ENGINE_STUB_RE = new RegExp(
     + "|Types/Restoratives/Liset(?:AmmoDrop|BlackHole|LaserTurret|Shield)$"
     + "|Types/Restoratives/Consumable/BaseSpearFishingSpear$"
     + "|Types/Restoratives/Conservation/UpgradedAnimalLureGearItem$"
-    + "|Types/Recipes/Components/BrandRemovalFakeItem$"
     + "|Types/Recipes/Weapons/BratonBlueprint$"
     + "|Types/Friendly/Pets/(?:CreaturePets/LotusGildCreaturePetBlueprint|MoaPets/LotusGildMoaPetBlueprint|ZanukaPets/ZanukaPet[ABC]PowerSuit)$"
     + "|Types/Vehicles/Hoverboard/LotusGildHoverboardBlueprint$"

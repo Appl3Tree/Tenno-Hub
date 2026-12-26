@@ -202,7 +202,7 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
             "data:activity/hollvania/scaldra-paratroopers", "data:activity/the-descendia/oblivion-on-infernium-21",
             "data:duviri/enigma", "data:duviri/tasoma-caves", "data:duviri/sun-silph",
             "data:bounty/cetus/level-40-60-cetus-bounty", "data:bounty/solaris-united",
-            "data:necramech/arquebex-archgun", "data:necramech/first-claim", "data:operator/amp-starter",
+            "data:necramech/arquebex-archgun", "data:necramech/first-claim", "data:operator/amp-starter", "data:inbox/grustrag-bolt",
             "data:foundry/air-support-blueprint", "data:fishing/deimos/processing", "data:1999/resources",
             "data:deepmines/gathering", "data:zariman/dormant-void-angel", "data:heist/profit-taker",
             "data:enemy-item/prosecutors", "data:companions/precept-tau-pet",

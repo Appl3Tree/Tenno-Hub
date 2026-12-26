@@ -3,10 +3,10 @@
   "methodology": "Displayable catalog IDs; direct means a normalized noncrafting route, including paid and unknown availability routes. Exalted weapons are inherent to their Warframe. Craftable only is indirect. Legacy hints are unverified and are not equivalent to direct routes. Categories may overlap; source counts are distinct items per kind.",
   "totals": {
     "displayable": 6866,
-    "legacyItemsWithHints": 4970,
+    "legacyItemsWithHints": 4966,
     "direct": 4642,
-    "craftableOnly": 935,
-    "internal": 949,
+    "craftableOnly": 936,
+    "internal": 948,
     "inherent": 41,
     "explicitlyUnavailable": 115,
     "unresolved": 184
@@ -409,11 +409,11 @@
       "unavailable": 33
     },
     "MiscItems": {
-      "total": 2,
-      "direct": 1,
-      "craftableOnly": 0,
+      "total": 1,
+      "direct": 0,
+      "craftableOnly": 1,
       "unresolved": 0,
-      "internal": 1,
+      "internal": 0,
       "inherent": 0,
       "unavailable": 0
     },
@@ -423,6 +423,15 @@
       "craftableOnly": 0,
       "unresolved": 0,
       "internal": 3,
+      "inherent": 0,
+      "unavailable": 0
+    },
+    "OperatorAmps": {
+      "total": 1,
+      "direct": 1,
+      "craftableOnly": 0,
+      "unresolved": 0,
+      "internal": 0,
       "inherent": 0,
       "unavailable": 0
     },
@@ -746,21 +755,21 @@
     "alert": 2,
     "circuit": 229,
     "clan": 219,
-    "enemy": 297,
+    "enemy": 296,
     "event": 66,
     "invasion": 37,
     "market": 678,
     "mission": 621,
     "nightwave": 207,
-    "other": 711,
-    "quest": 97,
+    "other": 713,
+    "quest": 96,
     "relic": 607,
-    "vendor": 1772
+    "vendor": 1773
   },
   "unresolvedByCause": {
-    "legacy-source-without-exact-route": 32,
+    "legacy-source-without-exact-route": 23,
     "no-source-evidence": 146,
-    "unclassified-blueprint": 6
+    "unclassified-blueprint": 15
   },
   "gaps": [
     {
@@ -18130,20 +18139,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem",
-      "name": "Grustrag Bolt Release",
-      "categories": [
-        "MiscItems"
-      ],
-      "cause": "internal",
-      "rootCause": "internal",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:blueprint/unclassified"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/Components/ControlModuleResourceBlueprint",
       "name": "Control Module Blueprint",
       "categories": [
@@ -18283,6 +18278,20 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:unobtainable/shelved"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Components/VorBoltRemoverFakeItem",
+      "name": "Ascaris Negator",
+      "categories": [
+        "MiscItems"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -18603,11 +18612,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:missionreward/lua/apollo/rotationc"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -18618,11 +18627,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:missionreward/lua/apollo/rotationc"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -18633,11 +18642,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:missionreward/lua/apollo/rotationc"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -18648,11 +18657,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:missionreward/lua/apollo/rotationc"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -18663,11 +18672,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:missionreward/lua/apollo/rotationc"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -28745,11 +28754,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
-        "data:market/credits"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -28760,11 +28769,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
-        "data:market/credits"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -28775,11 +28784,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
-        "data:market/credits"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -28790,11 +28799,11 @@
         "blueprint"
       ],
       "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
+      "rootCause": "unclassified-blueprint",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
-        "data:market/credits"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -35136,8 +35145,9 @@
   "blueprintDiagnostics": {
     "methodology": "Candidates for review only; matching names do not establish identical identities or availability.",
     "byReason": {
+      "recipe-input": 5,
       "same-name-unresolved": 5,
-      "same-name-with-direct-route": 1
+      "same-name-with-direct-route": 5
     },
     "records": [
       {
@@ -35199,6 +35209,51 @@
         "craftable": false
       },
       {
+        "id": "items:/Lotus/Types/Recipes/Lens/AttackLensLuaBlueprint",
+        "name": "Lua Madurai Lens Blueprint",
+        "reason": "recipe-input",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": true,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/DefenseLensLuaBlueprint",
+        "name": "Lua Vazarin Lens Blueprint",
+        "reason": "recipe-input",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": true,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/PowerLensLuaBlueprint",
+        "name": "Lua Zenurik Lens Blueprint",
+        "reason": "recipe-input",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": true,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/TacticLensLuaBlueprint",
+        "name": "Lua Naramon Lens Blueprint",
+        "reason": "recipe-input",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": true,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/Recipes/Lens/WardLensLuaBlueprint",
+        "name": "Lua Unairu Lens Blueprint",
+        "reason": "recipe-input",
+        "sameNameIds": [],
+        "sameNameWithDirectRoute": [],
+        "usedInRecipe": true,
+        "craftable": false
+      },
+      {
         "id": "items:/Lotus/Types/Recipes/Weapons/LowKatanaBlueprint",
         "name": "Dragon Nikana Blueprint",
         "reason": "same-name-with-direct-route",
@@ -35207,6 +35262,58 @@
         ],
         "sameNameWithDirectRoute": [
           "items:/Lotus/Types/Recipes/Weapons/ConvertKatanaBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint",
+        "name": "Squad Ammo Restore (Small) Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint",
+        "name": "Squad Energy Restore (Small) Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint",
+        "name": "Squad Health Restore (Small) Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint"
+        ],
+        "usedInRecipe": false,
+        "craftable": false
+      },
+      {
+        "id": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint",
+        "name": "Squad Shield Restore (Small) Blueprint",
+        "reason": "same-name-with-direct-route",
+        "sameNameIds": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint"
+        ],
+        "sameNameWithDirectRoute": [
+          "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint"
         ],
         "usedInRecipe": false,
         "craftable": false

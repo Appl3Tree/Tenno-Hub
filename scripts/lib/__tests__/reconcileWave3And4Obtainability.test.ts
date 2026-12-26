@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isInherentFarmingRecord, isInternalFarmingRecord } from "../../../src/domain/items/internalFarmingRecord";
+import { classifyRouteAvailability } from "../../../src/domain/items/routeAvailabilityClassification";
 import { reconcileWave3And4Obtainability } from "../reconcileWave3And4Obtainability";
 
 const seram = "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightLegendaryFishAPartItem";
@@ -92,7 +93,6 @@ describe("reconcileWave3And4Obtainability", () => {
             "items:/Lotus/Types/Keys/1999PlayableDemo/1999PlayableDemoMallKey",
             "items:/Lotus/Types/Keys/VorsPrize/MissionOne",
             "items:/Lotus/Types/Items/UnlockArbitrationKeyItem",
-            "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem",
             "items:/Lotus/Types/Recipes/Weapons/BratonBlueprint",
             "items:/Lotus/Types/Restoratives/LisetAmmoDrop",
             "items:/Lotus/Types/Game/Nemesis/KuvaLich/CapturedGrineerLichToken",
@@ -101,6 +101,53 @@ describe("reconcileWave3And4Obtainability", () => {
             expect(isInternalFarmingRecord(internalId)).toBe(true);
         }
         expect(isInternalFarmingRecord("items:/Lotus/Types/Restoratives/LisetAirSupport")).toBe(false);
+    });
+
+    it("models the Bolt Release blueprint as a capture-triggered inbox grant, not a Vem Tabook drop", () => {
+        const blueprint = "items:/Lotus/Types/Recipes/Components/BrandRemovalBlueprint";
+        const release = "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem";
+        const routes = reconcileWave3And4Obtainability([], catalog([blueprint, release]));
+        expect(routes).toEqual([expect.objectContaining({
+            rewardItemId: blueprint, sourceId: "data:inbox/grustrag-bolt", sourceKind: "other",
+            quantityMin: 1, quantityMax: 1, chance: expect.objectContaining({
+                kind: "conditional", value: 1, condition: expect.stringContaining("attach a Grustrag Bolt"),
+                trigger: expect.objectContaining({ kind: "unknown" }),
+            }),
+        })]);
+        expect(classifyRouteAvailability(routes[0]!)).toBe("permanent");
+        expect(isInternalFarmingRecord(release)).toBe(false);
+    });
+
+    it("grants only blueprints during Vor's Prize and The New Strange, before quest completion", () => {
+        const vor = "items:/Lotus/Types/Recipes/Components/VorBoltRemover";
+        const beacon = "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeacon";
+        const stageGrants = [
+            [`${vor}Blueprint`, "Darvo's reward after Familiar Faces", ["quest_awakening"]],
+            [`${beacon}ABlueprint`, "after synthesizing three Arid Lancer targets", ["quest_stolen_dreams", "junction_jupiter_europa"]],
+            [`${beacon}BBlueprint`, "Morax", ["quest_stolen_dreams", "junction_jupiter_europa"]],
+            [`${beacon}CBlueprint`, "Alator", ["quest_stolen_dreams", "junction_jupiter_europa"]],
+        ] as const;
+        const routes = reconcileWave3And4Obtainability([], catalog([
+            ...stageGrants.map(([id]) => id), `${vor}FakeItem`, ...["A", "B", "C"].map(letter => `${beacon}${letter}Component`),
+        ]));
+        expect(routes.map(route => route.rewardItemId).sort()).toEqual(stageGrants.map(([id]) => id).sort());
+        for (const [id, stage, prerequisites] of stageGrants) {
+            const route = routes.find(candidate => candidate.rewardItemId === id);
+            expect(route).toMatchObject({ sourceKind: "quest", repeatability: "one-time",
+                context: { stageLabel: expect.stringContaining(stage) } });
+            expect(route?.prerequisites.map(gate => gate.id)).toEqual(prerequisites);
+        }
+    });
+
+    it("keeps the one-time built Mote Amp grant distinct from the sold blueprint", () => {
+        const mote = "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/";
+        const routes = reconcileWave3And4Obtainability([], catalog([
+            `${mote}OperatorTrainingAmpWeapon`, `${mote}OperatorTrainingAmpBlueprint`, `${mote}SentAmpTrainingBarrel`,
+        ]));
+        expect(routes).toEqual([expect.objectContaining({
+            rewardItemId: `${mote}OperatorTrainingAmpWeapon`, sourceId: "data:operator/amp-starter", repeatability: "one-time",
+            prerequisites: [{ kind: "quest", id: "quest_the_war_within" }, { kind: "other", id: "hub_cetus" }],
+        })]);
     });
 
     it("emits exact primary-source gameplay and retired routes for Wave 3/4 expansion families", () => {

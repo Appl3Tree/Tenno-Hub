@@ -1,42 +1,42 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-24T12:58:06.336Z",
+  "generatedAtUtc": "2026-12-26T00:17:53.548Z",
   "generator": "scripts/buildAcquisitionVerificationLedgers.ts",
   "fingerprints": {
-    "canonicalInventorySha256": "0609275141e4eab37cbc9244a2ac4de6941befe20649b061e00a8e1e790661c8",
-    "independentInventorySha256": "bde7490e0e30c45cdf65888f5245c8bc00567ccf7ed2d412026e08669df09bd7",
+    "canonicalInventorySha256": "aef9e3592fa305085a087face3926c24d3e2365704e5ef779ea7db4acce0bba4",
+    "independentInventorySha256": "ab814b83d01ae32e05648603a35c77a92a4a43659d61fd436aa5bc5cc9314a1b",
     "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
     "deDropTablesPublishedDate": "16 December, 2026",
     "warframeWikiUniverseSha256": "43f4bd13b0e588b4509a1f7811b1770b4d70e72698e1a258c8a613af85a283f7",
     "fandomWikiUniverseSha256": "74cad2e3269169ce2183637880ed1c658735f3d6267922c564acdf829969f366",
-    "productionRoutesSha256": "438cdb2b4beaa55bffdb1e5bec414eff94783d06d63596f8ba9da4c628c8dfe2",
-    "productionDispositionsSha256": "200a747d455136df92cc5d7d240b818bbd441fc1fd5f40d99f342d35cfc4c5b6",
-    "productionDispositionsUncompressedSha256": "644b73f752fbdbeb1fad41cec028609bbe50699489306c2b5ab2c26b70afccbc"
+    "productionRoutesSha256": "8d5e447b546ad91d52ee7e2325ede0ed1765ddcc4d83599fdfa95c6626d3408a",
+    "productionDispositionsSha256": "dd160a777b5e3e39fe02d7e41018ac57dd2159cae4dd108b30fe37877effc77a",
+    "productionDispositionsUncompressedSha256": "0ae1ab9c0e7d39529dd83f9b880e73ba3c35db405e1f3e4432ed3476851bd0bb"
   },
   "denominators": {
-    "canonicalEntriesTotal": 25352,
-    "acquisitionBearingTotal": 24386,
+    "canonicalEntriesTotal": 25354,
+    "acquisitionBearingTotal": 24388,
     "inherentOrBaseTotal": 903,
     "redirectedWrapperTotal": 63,
     "aliasesTotal": 4927,
-    "excludedInternalTotal": 2437,
-    "sourceChecksTotal": 76056,
-    "expectedSourceChecksTotal": 76056,
+    "excludedInternalTotal": 2435,
+    "sourceChecksTotal": 76062,
+    "expectedSourceChecksTotal": 76062,
     "missingProviderCheckPairsTotal": 0,
-    "independentOpportunitiesTotal": 55757,
-    "independentCurrentOpportunities": 53762,
+    "independentOpportunitiesTotal": 55615,
+    "independentCurrentOpportunities": 53620,
     "independentHistoricalOpportunities": 1995,
-    "entriesWithAtLeastOneIndependentOpportunity": 12244,
-    "entriesWithAllThreeProvidersChecked": 25352,
+    "entriesWithAtLeastOneIndependentOpportunity": 12193,
+    "entriesWithAllThreeProvidersChecked": 25354,
     "entriesWithFullThreeSourceCorroboration": 3015,
-    "productionRoutesTotal": 58716,
-    "productionDispositionsTotal": 15954,
+    "productionRoutesTotal": 58715,
+    "productionDispositionsTotal": 15951,
     "quarantinedRoutesTotal": 541,
     "legacyRemainingDispositionsTotal": 178,
     "legacyCertificationsTotal": 2429,
     "legacyCertificationsMissingFandom": 2429,
     "researchReviewsTotal": 5910,
-    "decisionsTotal": 37853
+    "decisionsTotal": 37689
   },
   "threeSourceTallies": {
     "de_official": {
@@ -44,17 +44,17 @@
       "contradicts": 0,
       "historical_only": 0,
       "searched_no_match": 956,
-      "outside_scope": 20798,
+      "outside_scope": 20800,
       "missing_article": 0,
       "access_failed": 0
     },
     "warframe_wiki": {
-      "supports": 16619,
+      "supports": 16620,
       "contradicts": 72,
       "historical_only": 3889,
       "searched_no_match": 4530,
       "outside_scope": 57,
-      "missing_article": 185,
+      "missing_article": 186,
       "access_failed": 0
     },
     "fandom_wiki": {
@@ -63,7 +63,7 @@
       "historical_only": 3043,
       "searched_no_match": 11403,
       "outside_scope": 562,
-      "missing_article": 969,
+      "missing_article": 971,
       "access_failed": 0
     }
   },
@@ -73,7 +73,7 @@
   },
   "comparisonCounts": {
     "missingOpportunitiesCount": 0,
-    "extraProductionRoutesCount": 6212,
+    "extraProductionRoutesCount": 6208,
     "duplicateSlotMismatchesCount": 0,
     "fieldMismatchesCount": 0,
     "sourceConflictsCount": 272,

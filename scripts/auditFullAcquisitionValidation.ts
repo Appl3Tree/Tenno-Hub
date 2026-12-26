@@ -6,7 +6,8 @@ import type { NormalizedAcquisitionRouteDataset } from "../src/domain/items/norm
 import { parseAcquisitionQuarantineLedger, type AcquisitionQuarantineLedger } from "../src/domain/items/acquisitionQuarantine";
 import { classifyRouteAvailability } from "../src/domain/items/routeAvailabilityClassification";
 import { FULL_CATALOG } from "../src/domain/catalog/loadFullCatalog";
-import { PRODUCTION_CRAFTING_RECIPES } from "../src/domain/items/productionFarmingRecipes";
+import { getExcludedBlueprintRecord } from "../src/domain/items/foundryRecipePolicy";
+import { getProductionRecipesForBlueprint, PRODUCTION_CRAFTING_RECIPES } from "../src/domain/items/productionFarmingRecipes";
 import { getCatalogSearchEntries } from "../src/domain/search/globalSearch";
 import { seedInventoryMeta, type InventoryMetaRecord } from "../src/domain/catalog/inventoryMetaLoader";
 import inventoryMetaJson from "../src/data/_generated/inventory-item-meta.auto.json";
@@ -83,6 +84,7 @@ const QUARANTINE_PATH = "scripts/data/acquisition-overhaul/quarantined-routes.v1
 const CANDIDATE_PATH = "scripts/data/acquisition-overhaul/candidate-summary.v1.json";
 const OBTAINABILITY_AUDIT_PATH = "src/data/_generated/farming-obtainability-audit.v1.auto.json";
 const REMAINING_DISPOSITIONS_PATH = "scripts/data/acquisition-overhaul/remaining-item-dispositions.v1.json";
+const DISPOSITIONS_PATH = "public/data/acquisition-dispositions.v1.auto.json.gz";
 
 const routesGzippedBytes = await readFile(ROUTES_PATH);
 const actualRouteGzipSha256 = createHash("sha256").update(routesGzippedBytes).digest("hex");
@@ -288,15 +290,37 @@ for (const entry of ledgerEntries) {
     validDispositionById.set(itemId, entry);
 }
 
-const unreviewedUnknownIds = unknownItems
-    .filter((row) => !validDispositionById.has(row.id))
-    .map((row) => row.id);
+const dispGzippedBytes = await readFile(DISPOSITIONS_PATH);
+const actualDispositionsGzipSha256 = createHash("sha256").update(dispGzippedBytes).digest("hex");
+const dispUncompressedBytes = gunzipSync(dispGzippedBytes);
+const actualDispositionsUncompressedSha256 = createHash("sha256").update(dispUncompressedBytes).digest("hex");
+const dispositionsData = JSON.parse(dispUncompressedBytes.toString("utf8")) as {
+    schemaVersion: number;
+    byCatalogId: Record<string, ItemAcquisitionDisposition>;
+};
+const routedRewardIds = new Set(routesData.acquisitionRoutes.map((route) => route.rewardItemId));
+let accountedFoundryExclusions = 0;
+const unreviewedUnknownIds: string[] = [];
+for (const row of unknownItems) {
+    if (validDispositionById.has(row.id)) continue;
+    const exclusion = getExcludedBlueprintRecord(row.id);
+    const runtime = dispositionsData.byCatalogId[row.id];
+    const expectedStatus = exclusion?.classification === "verified_retired_historical_recipe" ? "retired"
+        : exclusion?.classification === "unreleased_or_internal" ? "unreleased" : null;
+    if (expectedStatus !== null && runtime?.status === expectedStatus
+        && VALID_EVIDENCE_URL_RE.test(exclusion!.evidenceUrl)
+        && !routedRewardIds.has(row.id) && getProductionRecipesForBlueprint(row.id).length === 0) {
+        accountedFoundryExclusions++;
+    } else {
+        unreviewedUnknownIds.push(row.id);
+    }
+}
 const staleDispositionEntries = staleDispositionIds.length + duplicateDispositionIds.length;
 const invalidDispositionEntries = invalidDispositionIds.length;
 const missingIngredientCount = obtainabilityAudit.byStatus["missing-ingredient"] ?? 0;
 const missingBlueprintCount = obtainabilityAudit.byStatus["missing-blueprint"] ?? 0;
 const totalDisplayableItems = obtainabilityAudit.total;
-const remainingUnknownWithExplicitDisposition = validDispositionById.size;
+const remainingUnknownWithExplicitDisposition = validDispositionById.size + accountedFoundryExclusions;
 const supportedOrAccountedItems = totalDisplayableItems - unreviewedUnknownIds.length;
 
 const primaryVerifiedPercent = routesData.acquisitionRoutes.length === 0
@@ -366,15 +390,6 @@ if (missingIngredientCount > 0 || missingBlueprintCount > 0) {
 }
 
 // Hard gate: 0 searchable Codex items may lack all three of { normalizedRoute, craftingRecipe, runtimeDisposition }.
-const DISPOSITIONS_PATH = "public/data/acquisition-dispositions.v1.auto.json.gz";
-const dispGzippedBytes = await readFile(DISPOSITIONS_PATH);
-const actualDispositionsGzipSha256 = createHash("sha256").update(dispGzippedBytes).digest("hex");
-const dispUncompressedBytes = gunzipSync(dispGzippedBytes);
-const actualDispositionsUncompressedSha256 = createHash("sha256").update(dispUncompressedBytes).digest("hex");
-const dispositionsData = JSON.parse(dispUncompressedBytes.toString("utf8")) as {
-    schemaVersion: number;
-    byCatalogId: Record<string, ItemAcquisitionDisposition>;
-};
 const BANNED_STATS_OR_OVERVIEW_LOCATOR_RE =
     /(?:#(?:stats|rank[_ -]?table|ranks|characteristics|max[_ -]?rank)\b|^(?:Mod#Acquisition|Mods#|Warframe#|Main_Page))/i;
 const invalidRuntimeDispositions: string[] = [];
@@ -402,7 +417,6 @@ if (invalidRuntimeDispositions.length > 0) {
 }
 seedInventoryMeta(inventoryMetaJson as InventoryMetaRecord[]);
 seedLoadedItemAcquisitionDispositions(dispositionsData.byCatalogId);
-const routedRewardIds = new Set(routesData.acquisitionRoutes.map((route) => route.rewardItemId));
 const searchableEntries = getCatalogSearchEntries();
 const uncoveredSearchable: string[] = [];
 for (const entry of searchableEntries) {

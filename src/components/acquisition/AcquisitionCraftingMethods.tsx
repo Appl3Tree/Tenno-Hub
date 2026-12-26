@@ -93,6 +93,11 @@ export function AcquisitionCraftingMethods({ recipes }: { recipes: readonly Requ
                             <RecipeItem id={part.itemId} count={part.count} />
                         </div>)}
                     </div>
+                    {recipe.blueprints.some((bp) => bp.itemId === "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint") ? (
+                        <InfoHint label="Unconfirmed build credits">
+                            0 Credits is from Public Export Plus; the Warframe Wiki lists 5,000 Credits and DE&apos;s official recipe manifest omits this quest blueprint.
+                        </InfoHint>
+                    ) : null}
                     {(recipe.buildCredits === null || recipe.buildTimeSeconds === null) ? <InfoHint label="Recipe details">Some recipe costs or timing are not listed in the catalog.</InfoHint> : null}
                 </article>
             );

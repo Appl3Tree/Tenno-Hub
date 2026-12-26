@@ -3385,6 +3385,77 @@
       }
     },
     {
+      "id": "item.foundry.grustrag-bolt-release",
+      "entity": "item",
+      "operation": "replace",
+      "targetKey": "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem",
+      "scope": { "id": "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem" },
+      "expectedBeforeSha256": "efaf29ec644f0a0be2fc49de6f7c8663ec301f11091a385b0d999342c454a76b",
+      "rationale": "Claiming the Foundry craft removes the bolt from the affected Warframe instead of adding a collectible to inventory.",
+      "evidence": [
+        {
+          "source": "wiki",
+          "dataset": "Warframe Wiki: The Grustrag Three",
+          "recordKey": "Defeat",
+          "field": "Grustrag Bolt Release applies automatically when claimed",
+          "sourceUrl": "https://wiki.warframe.com/w/The_Grustrag_Three?oldid=2797414#Defeat",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem",
+        "source": "items",
+        "path": "/Lotus/Types/Recipes/Components/BrandRemovalFakeItem",
+        "displayName": "Grustrag Bolt Release",
+        "isDisplayable": true,
+        "isInventoryItem": false,
+        "categories": ["MiscItems"],
+        "raw": {
+          "name": "Grustrag Bolt Release",
+          "path": "/Lotus/Types/Recipes/Components/BrandRemovalFakeItem",
+          "category": "MiscItems",
+          "categories": ["MiscItems"],
+          "data": { "ProductCategory": "MiscItems" }
+        }
+      }
+    },
+    {
+      "id": "item.foundry.mote-amp",
+      "entity": "item",
+      "operation": "add",
+      "targetKey": "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon",
+      "scope": { "id": "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon" },
+      "rationale": "The Mote Amp blueprint crafts this complete amp. The Mote Prism path records mastery and is not the recipe output.",
+      "evidence": [
+        {
+          "source": "public-export",
+          "dataset": "Digital Extremes Public Export: ExportRecipes_en.json",
+          "recordKey": "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint",
+          "field": "resultType",
+          "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+          "confidence": "verified"
+        },
+        {
+          "source": "official",
+          "dataset": "Warframe Update 22.11.0",
+          "recordKey": "Additions",
+          "field": "Mote Amp Blueprint sold by Onkko to replace a sold Mote Amp",
+          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/22-11-0",
+          "confidence": "verified"
+        }
+      ],
+      "value": {
+        "id": "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon",
+        "source": "items",
+        "path": "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon",
+        "displayName": "Mote Amp",
+        "isDisplayable": true,
+        "isInventoryItem": true,
+        "categories": ["OperatorAmps"],
+        "raw": { "name": "Mote Amp", "category": "OperatorAmps", "type": "Amp" }
+      }
+    },
+    {
       "id": "source.railjack.proxima",
       "entity": "source",
       "operation": "add",

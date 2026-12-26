@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "baseline": {
     "commit": "0f69ac0d405a25f905c0da81c19a963501abd180",
     "deployedBuildId": "0f69ac0",
@@ -18,9 +18,9 @@
     },
     "plus": {
       "dataset": "warframe-public-export-plus",
-      "syncedAt": "2026-12-25T03:45:48.621Z",
-      "sourceCommitSha": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
-      "sourceTreeUrl": "https://api.github.com/repos/calamity-inc/warframe-public-export-plus/git/trees/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924?recursive=1",
+      "syncedAt": "2026-12-22T15:56:34.529Z",
+      "sourceCommitSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc",
+      "sourceTreeUrl": "https://api.github.com/repos/calamity-inc/warframe-public-export-plus/git/trees/8ca032d0c3379476c8623d7361ad057a569d0ecc?recursive=1",
       "sourceBaseUrl": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/<commit-sha>",
       "upstreamFiles": [
         "dict.en.json",
@@ -51,38 +51,13 @@
         "ExportWeapons.json"
       ],
       "changedFiles": [
-        "dict.en.json",
-        "ExportAbilities.json",
-        "ExportAnimals.json",
-        "ExportArcanes.json",
-        "ExportAvionics.json",
-        "ExportBoosterPacks.json",
-        "ExportBoosters.json",
-        "ExportCodex.json",
-        "ExportCustoms.json",
-        "ExportDrones.json",
-        "ExportEnemies.json",
-        "ExportFlavour.json",
-        "ExportGear.json",
-        "ExportImages.json",
-        "ExportKeys.json",
-        "ExportRailjackWeapons.json",
-        "ExportRecipes.json",
-        "ExportRegions.json",
-        "ExportResources.json",
-        "ExportSentinels.json",
-        "ExportSyndicates.json",
-        "ExportTextIcons.json",
-        "ExportUpgrades.json",
-        "ExportVirtuals.json",
-        "ExportWarframes.json",
-        "ExportWeapons.json"
+        "ExportUpgrades.json"
       ],
       "sha256": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781"
     },
     "wfcd": {
       "dataset": "warframe-items",
-      "syncedAt": "2026-12-25T03:45:53.058Z",
+      "syncedAt": "2026-12-22T15:56:31.525Z",
       "sourceCommitSha": "a4ee6215fd471469ecf33df14d62a720bea37d61",
       "sourceTreeUrl": "https://api.github.com/repos/WFCD/warframe-items/git/trees/a4ee6215fd471469ecf33df14d62a720bea37d61?recursive=1",
       "sourceBaseUrl": "https://raw.githubusercontent.com/WFCD/warframe-items/<commit-sha>/data/json",
@@ -115,7 +90,11 @@
         "Warframes.json"
       ],
       "changedFiles": [
-        "Enemy.json"
+        "All.json",
+        "Melee.json",
+        "Misc.json",
+        "Pets.json",
+        "Resources.json"
       ],
       "sha256": "afabf8200cb77ddb8d356cbe61bf84401f3230d1cf8a26dd35d74e0bef63d855"
     },
@@ -126,65 +105,59 @@
     },
     "receipts": {
       "path": "scripts/data/foundry-independent-receipts.v1.json",
-      "sha256": "909916c708546ef0b450eea0d4e4ce202b0c936e42b96ae9f400ca0026ed7cb7",
-      "count": 2053
+      "sha256": "6972c98c3e340ff4c51ce8981a69e52502ce43ff1fb234f566b02c61ed0ab516",
+      "count": 31
     }
   },
   "candidateGraph": {
-    "outputs": 1765,
-    "recipes": 1812,
-    "reverseIdentities": 3150,
-    "recipeSha256": "cfc07d62a2cd8ac62ca917efcf27da194fbf11de1180c010629b9d549a5f1893",
-    "reverseSha256": "f935076f3d0c2904638289a30d53c7ffaa79159b7bafd6a993e5ac6b176846ef"
+    "outputs": 1772,
+    "recipes": 1819,
+    "reverseIdentities": 3159,
+    "recipeSha256": "fdcf875051729e7f3122d50ddaf78532bdd326579ba3bc0592220d4f1f444b8e",
+    "reverseSha256": "aa3aa50df63c57ea3665eb4072ffb27cb201bb9b777e60ad704dd66187a3249f"
   },
   "exactTuples": 2053,
   "unresolvedRecipeLeads": 0,
   "informationalSourceObservations": 10633,
   "proposedClassifications": {
     "modular_vendor_assembly": 7,
-    "unreleased_or_internal": 184,
-    "verified_foundry_recipe": 1812,
+    "unreleased_or_internal": 175,
+    "verified_foundry_recipe": 1819,
     "verified_retired_historical_recipe": 4,
     "dry_dock_quest_repair": 6,
-    "unresolved": 1,
     "direct_purchase_or_grant_no_recipe": 7,
-    "non_foundry_delivery_wrapper": 32
+    "non_foundry_delivery_wrapper": 35
   },
-  "independentClassifications": {
+  "classifications": {
     "modular_vendor_assembly": 7,
-    "unreleased_or_internal": 184,
-    "verified_foundry_recipe": 1812,
+    "unreleased_or_internal": 175,
+    "verified_foundry_recipe": 1819,
     "verified_retired_historical_recipe": 4,
     "dry_dock_quest_repair": 6,
-    "unresolved": 1,
     "direct_purchase_or_grant_no_recipe": 7,
-    "non_foundry_delivery_wrapper": 32
+    "non_foundry_delivery_wrapper": 35
   },
   "passB": {
-    "reviewed": 2052,
-    "unresolved": 1
+    "missing-receipt": 2022,
+    "reviewed": 31
   },
   "provenanceTiers": {
-    "independent-corroborated": 1205,
-    "de-official-manifest-verified": 847,
-    "bounded-quest-conflict": 1
+    "source-backed-disposition": 222,
+    "de-official-manifest-verified": 1800,
+    "independent-corroborated": 30,
+    "published-plus-disputed-credits": 1
   },
-  "prerequisites": "Independent source claims recorded where present; this material audit does not assert runtime prerequisite parity.",
+  "prerequisites": "Recipe-specific evidence is recorded only where sourced. Manifest material parity does not attest prerequisites.",
   "graphIssues": 0,
   "storeIssues": 0,
   "materialMismatches": 0,
   "sourceDisagreements": {},
   "baselineDiff": {
-    "added": 5,
+    "added": 12,
     "removed": 74,
     "changed": 0
   },
   "blockingUnresolved": 0,
-  "boundedExceptions": [
-    {
-      "key": "[\"items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint\",\"items:/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem\",\"orbiter-foundry\"]",
-      "note": "Bounded quest-only exception excluded from active Orbiter Foundry catalog: omitted from DE official ExportRecipes_en.json; buildTime=10s and 3x15 clantech ingredients agree, while buildCredits is bounded to {0, 5000} pending a native >=720p first-playthrough Foundry screenshot."
-    }
-  ],
+  "boundedExceptions": [],
   "unresolvedReceipts": []
 }

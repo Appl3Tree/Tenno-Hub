@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
+import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -393,7 +394,12 @@ async function run() {
     let playwright;
     let importError;
     try { playwright = await import("playwright"); }
-    catch (err) { importError = errorText(err); }
+    catch (err) {
+        for (const base of [path.join(ROOT, ".cache/acquisition-qa/package.json"), path.join(ROOT, "package.json")]) {
+            try { playwright = createRequire(base)("playwright"); break; } catch { /* try next */ }
+        }
+        if (!playwright) importError = errorText(err);
+    }
     const engines = new Map();
     const viewportById = new Map(options.viewports.map((vp) => [vp.id, vp]));
     const record = (result) => {

@@ -953,22 +953,14 @@ function buildCraftingTree(
 }
 
 const CRAFTED_WITH_CACHE = new Map<string, CraftedWithEntry[]>();
-let cachedDisplayableOutputs: ReadonlySet<string> | null = null;
-function getDisplayableOutputs(): ReadonlySet<string> {
-    if (!cachedDisplayableOutputs) {
-        cachedDisplayableOutputs = new Set((FULL_CATALOG.displayableInventoryItemIds ?? []).map(String));
-    }
-    return cachedDisplayableOutputs;
-}
 
 function computeCraftedWithEntries(catalogId: string): CraftedWithEntry[] {
     const cached = CRAFTED_WITH_CACHE.get(catalogId);
     if (cached) return cached;
 
-    const displayableOutputs = getDisplayableOutputs();
     const usesByOutput = new Map<string, { counts: number[]; usages: Set<string> }>();
     for (const revUse of getProductionCraftingUses(catalogId)) {
-        if (!displayableOutputs.has(revUse.outputItemId) || revUse.outputItemId === catalogId) continue;
+        if (revUse.outputItemId === catalogId) continue;
         const use = usesByOutput.get(revUse.outputItemId) ?? { counts: [], usages: new Set<string>() };
         use.counts.push(revUse.count);
         if (revUse.kind === "ingredient") {
@@ -1682,14 +1674,14 @@ function SearchDetailContent(props: SearchDetailProps) {
         isPrime && !isTradable && !isBlueprint && detailRef?.kind === "item" && isBuiltPrimeEquipmentPath,
     );
     const marketPrice = useMemo(() => {
-        if (!marketIndex || nonPlayableInfo || !entity?.name) return null;
+        if (!marketIndex || nonPlayableInfo || !entity?.name || (!isTradable && !isPrimeEquipmentSetLink)) return null;
         return lookupMarketPrice(marketIndex, {
             catalogId,
             uniqueName: detailRef?.id,
             name: entity.name,
             allowPrimeSetFallback: isPrimeEquipmentSetLink || (isPrime && !isBlueprint),
         });
-    }, [catalogId, detailRef, entity, isBlueprint, isPrime, isPrimeEquipmentSetLink, marketIndex, nonPlayableInfo]);
+    }, [catalogId, detailRef, entity, isBlueprint, isPrime, isPrimeEquipmentSetLink, isTradable, marketIndex, nonPlayableInfo]);
     const ducats = useMemo(() => {
         const val = typeof entry?.ducats === "number" ? entry.ducats : Number(rawLotusData?.ducats ?? 0);
         if (Number.isFinite(val) && val > 0) return val;
@@ -1700,7 +1692,7 @@ function SearchDetailContent(props: SearchDetailProps) {
         () => computePlatPer100Ducats(marketPrice?.avgPrice, ducats),
         [ducats, marketPrice?.avgPrice],
     );
-    const showMarketLink = Boolean(entity?.name && !nonPlayableInfo && (isTradable || isPrimeEquipmentSetLink || marketPrice !== null));
+    const showMarketLink = Boolean(entity?.name && !nonPlayableInfo && (isTradable || isPrimeEquipmentSetLink));
     const marketUrl = showMarketLink && entity?.name
         ? (marketPrice?.marketUrl ?? buildWarframeMarketUrl(entity.name, isPrimeEquipmentSetLink))
         : null;
@@ -2900,8 +2892,18 @@ function SearchDetailContent(props: SearchDetailProps) {
                                         </span>
                                     ) : null}
                                     {buildCredits != null ? (
-                                        <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 font-medium text-[color:var(--wf-text-strong)]">
+                                        <span
+                                            className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 font-medium text-[color:var(--wf-text-strong)]"
+                                            title={primaryRecipe?.blueprints.some((bp) => bp.itemId === "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint")
+                                                ? "Unconfirmed Credits: Public Export Plus lists 0 Credits while the Warframe Wiki lists 5,000 Credits (omitted from DE's official recipe manifest)."
+                                                : undefined}
+                                        >
                                             Build Cost: {buildCredits === 0 ? "0 Credits" : `${buildCredits.toLocaleString()} Credits`}
+                                        </span>
+                                    ) : null}
+                                    {primaryRecipe?.blueprints.some((bp) => bp.itemId === "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint") ? (
+                                        <span className="rounded-full border border-[color:var(--wf-warning)]/35 bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-[11px] font-medium text-[color:var(--wf-warning)]">
+                                            Credits unconfirmed (Plus: 0 · Wiki: 5,000)
                                         </span>
                                     ) : null}
                                 </div>

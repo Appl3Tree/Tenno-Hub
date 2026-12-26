@@ -1,8 +1,8 @@
 {
   "dataset": "warframe-public-export-plus",
-  "syncedAt": "2026-12-25T03:45:48.621Z",
-  "sourceCommitSha": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
-  "sourceTreeUrl": "https://api.github.com/repos/calamity-inc/warframe-public-export-plus/git/trees/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924?recursive=1",
+  "syncedAt": "2026-12-22T15:56:34.529Z",
+  "sourceCommitSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc",
+  "sourceTreeUrl": "https://api.github.com/repos/calamity-inc/warframe-public-export-plus/git/trees/8ca032d0c3379476c8623d7361ad057a569d0ecc?recursive=1",
   "sourceBaseUrl": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/<commit-sha>",
   "upstreamFiles": [
     "dict.en.json",
@@ -33,31 +33,6 @@
     "ExportWeapons.json"
   ],
   "changedFiles": [
-    "dict.en.json",
-    "ExportAbilities.json",
-    "ExportAnimals.json",
-    "ExportArcanes.json",
-    "ExportAvionics.json",
-    "ExportBoosterPacks.json",
-    "ExportBoosters.json",
-    "ExportCodex.json",
-    "ExportCustoms.json",
-    "ExportDrones.json",
-    "ExportEnemies.json",
-    "ExportFlavour.json",
-    "ExportGear.json",
-    "ExportImages.json",
-    "ExportKeys.json",
-    "ExportRailjackWeapons.json",
-    "ExportRecipes.json",
-    "ExportRegions.json",
-    "ExportResources.json",
-    "ExportSentinels.json",
-    "ExportSyndicates.json",
-    "ExportTextIcons.json",
-    "ExportUpgrades.json",
-    "ExportVirtuals.json",
-    "ExportWarframes.json",
-    "ExportWeapons.json"
+    "ExportUpgrades.json"
   ]
 }

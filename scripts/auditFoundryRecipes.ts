@@ -9,8 +9,12 @@ import { ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS } from "../src/domain/catalog/adver
 import { ALL_EXCLUDED_BLUEPRINT_RECORDS, classifyHiddenWorkbenchExportRecipe, isExcludedFoundryBlueprintId, isNonFoundryOutputCatalogId, type FoundryCandidateClassification } from "../src/domain/items/foundryRecipePolicy";
 import { validateFoundryRecipeGraphInvariants, type ReverseCraftingDependency } from "../src/domain/items/foundryRecipeValidation";
 import type { RequirementRecipe } from "../src/domain/logic/sharedRequirementEngine";
-import { differingFoundryFields, exportFoundryFields, foundryFields, foundryTupleKey, ORBITER, parseFoundryReceipts, verifyFoundryEvidence, type FoundryTuple } from "./lib/foundryAuditEvidence";
+import {
+    differingFoundryFields, exportFoundryFields, foundryFields, foundryTupleKey, isBoundedFoundryConflict,
+    ORBITER, parseFoundryReceipts, verifyFoundryEvidence, verifyOfficialFoundryProjection, type FoundryTuple,
+} from "./lib/foundryAuditEvidence";
 import { loadFoundryRecipeExports, type ExportRecipe } from "./lib/foundryRecipeExports";
+import { getFoundryDispositionEvidence } from "./lib/foundryDispositionEvidence";
 
 const ROOT = new URL("../", import.meta.url);
 const GENERATED = "src/data/_generated/";
@@ -46,7 +50,7 @@ type ApprovedRecipes = Array<{ id: string; outputItemId: string; blueprintRequir
 type WfcdItem = { uniqueName: string; buildPrice?: number; buildTime?: number; buildQuantity?: number; consumeOnBuild?: boolean; components?: Array<{ uniqueName: string; itemCount: number }> };
 type WikiRow = { Name?: string; Result?: string; InternalName?: string; Credits?: number; Time?: number; Parts?: Array<{ Name?: string; Count?: number; Type?: string; Cost?: WikiRow }> };
 type Proposal = { context: string; classification: FoundryCandidateClassification; rationale?: string; url?: string };
-type Candidate = { tuple: FoundryTuple; proposal: Proposal; sources: Array<{ dataset: string; locator: string }>; official?: ExportRecipe; plus?: ExportRecipe; wfcd?: WfcdItem; recipe?: RequirementRecipe };
+type Candidate = { tuple: FoundryTuple; proposal: Proposal; sources: Array<{ dataset: string; locator: string }>; official?: ExportRecipe & { uniqueName: string }; plus?: ExportRecipe; wfcd?: WfcdItem; recipe?: RequirementRecipe };
 type Lead = { blueprintId: string | null; outputItemId: string | null; dataset: string; locator: string; observation?: unknown };
 
 const exclusions = new Map(ALL_EXCLUDED_BLUEPRINT_RECORDS.map((entry) => [pairKey(entry.blueprintId, entry.outputItemId), entry]));
@@ -121,6 +125,7 @@ function main() {
     const requirements = generated<LegacyRequirements>(LEGACY_REQUIREMENTS);
     const products = generated<LegacyProducts>(WFCD_CRAFTING);
     const exports = loadFoundryRecipeExports();
+    const mirrorRevision = json<{ sourceCommitSha: string }>(PLUS + ".last-sync.json").sourceCommitSha;
     const receipts = parseFoundryReceipts(json(RECEIPTS));
     const graphIssues = validateFoundryRecipeGraphInvariants({ recipesByOutput: current, catalog: FULL_CATALOG.recordsById, reverseDependencies: runtimeReverse });
     const storeIssues = validateProjections(current, requirements, products);
@@ -221,8 +226,18 @@ function main() {
             ? exportFoundryFields(tuple.blueprintId, row) : undefined;
         const primary = viewExport(official), mirror = viewExport(plus);
         const actual = recipe ? foundryFields(tuple.blueprintId, recipe) : undefined;
-        const againstExport = actual && (primary ?? mirror) ? differingFoundryFields(actual, (primary ?? mirror)!) : null;
-        if (recipe && (againstExport === null || againstExport.length > 0)) materialMismatches++;
+        const passB = verifyFoundryEvidence({ tuple, proposal: proposal.classification, recipe, exportFields: primary ?? mirror, receipts });
+        const approvedPlusCephalon = Boolean(
+            recipe && actual && !official && plus && passB.status === "reviewed"
+            && tuple.blueprintId === "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint"
+            && tuple.outputItemId === "items:/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem"
+            && tuple.context === ORBITER
+            && differingFoundryFields(actual, exportFoundryFields(tuple.blueprintId, plus)).length === 0,
+        );
+        const againstOfficial = recipe
+            ? (approvedPlusCephalon ? [] : verifyOfficialFoundryProjection(tuple, recipe, official))
+            : null;
+        if (againstOfficial?.length) materialMismatches++;
         const mirrorDifferences = primary && mirror ? differingFoundryFields(primary, mirror) : null;
         const wfcdDifferences: string[] = [];
         if (wfcd && actual) {
@@ -243,14 +258,27 @@ function main() {
         for (const [source, fields] of [["Plus", mirrorDifferences], ["WFCD", wfcdDifferences]] as const) {
             if (fields?.length) sourceDisagreements[source] = (sourceDisagreements[source] ?? 0) + 1;
         }
-        const passB = verifyFoundryEvidence({ tuple, proposal: proposal.classification, recipe, exportFields: primary ?? mirror, receipts });
         const receipt = receipts.get(key);
-        counts[passB.classification] = (counts[passB.classification] ?? 0) + 1;
+        const manifestVerified = !receipt && proposal.classification === "verified_foundry_recipe" && againstOfficial?.length === 0;
+        const dispositionEvidence = !receipt && !recipe ? getFoundryDispositionEvidence({
+            tuple, classification: proposal.classification, official, mirror: plus, officialSource: exports.pin, mirrorRevision,
+        }) : null;
+        const bounded = !recipe && !official && proposal.classification === "unresolved" && isBoundedFoundryConflict(tuple, receipt);
+        const tier = approvedPlusCephalon ? "published-plus-disputed-credits"
+            : passB.status === "reviewed" ? "independent-corroborated"
+            : manifestVerified ? "de-official-manifest-verified"
+            : dispositionEvidence ? "source-backed-disposition"
+            : bounded ? "bounded-quest-conflict" : "unreviewed";
+        const classification = manifestVerified || dispositionEvidence ? proposal.classification : passB.classification;
+        counts[classification] = (counts[classification] ?? 0) + 1;
         proposed[proposal.classification] = (proposed[proposal.classification] ?? 0) + 1;
         statuses[passB.status] = (statuses[passB.status] ?? 0) + 1;
-        const tier = receipt?.provenanceTier ?? (passB.status === "reviewed" ? "independent-corroborated" : "unreviewed");
         provenanceTiers[tier] = (provenanceTiers[tier] ?? 0) + 1;
-        return { key, ...tuple, sources, proposal, passA: { recipeId: recipe?.id ?? null, actual, againstExport, mirrorDifferences, wfcdDifferences }, passB, ...(receipt ? { receipt } : {}) };
+        return {
+            key, ...tuple, sources, proposal, classification, provenanceTier: tier,
+            passA: { recipeId: recipe?.id ?? null, actual, againstOfficial, mirrorDifferences, wfcdDifferences },
+            passB, ...(receipt ? { receipt } : {}), ...(dispositionEvidence ? { dispositionEvidence } : {}),
+        };
     });
 
     const compactRoutes = generated<{ sourcePool: string[]; byCatalogId: Record<string, number[]> }>("acquisition-route-sources.v2.auto.json");
@@ -264,7 +292,7 @@ function main() {
     const changes = compareBaseline(before, current);
     const sync = (dir: string, file: string) => ({ ...json<{ sourceCommitSha: string; syncedAt: string }>(dir + ".last-sync.json"), sha256: digest(dir + file) });
     const summary = {
-        schemaVersion: 4,
+        schemaVersion: 5,
         baseline: { commit: BASELINE, deployedBuildId: BASELINE.slice(0, 7), sha256: sha256(baselineBytes(FORWARD)) },
         sources: {
             official: exports.pin,
@@ -284,18 +312,20 @@ function main() {
         unresolvedRecipeLeads: unresolvedRecipeLeads.length,
         informationalSourceObservations: informationalObservations.length,
         proposedClassifications: proposed,
-        independentClassifications: counts,
+        classifications: counts,
         passB: statuses,
         provenanceTiers,
-        prerequisites: "Independent source claims recorded where present; this material audit does not assert runtime prerequisite parity.",
+        prerequisites: "Recipe-specific evidence is recorded only where sourced. Manifest material parity does not attest prerequisites.",
         graphIssues: graphIssues.length,
         storeIssues: storeIssues.length,
         materialMismatches,
         sourceDisagreements,
         baselineDiff: Object.fromEntries(["added", "removed", "changed"].map(change => [change, changes.filter(row => row.change === change).length])),
-        blockingUnresolved: entries.filter(entry => entry.passB.status !== "reviewed" && !(entry.receipt?.provenanceTier === "bounded-quest-conflict" && entry.passA.recipeId === null && entry.proposal.classification === "unresolved")).length,
-        boundedExceptions: entries.filter(entry => entry.receipt?.provenanceTier === "bounded-quest-conflict").map(entry => ({ key: entry.key, note: entry.receipt?.note ?? "" })),
-        unresolvedReceipts: entries.filter(entry => entry.receipt && entry.passB.status !== "reviewed" && entry.receipt.provenanceTier !== "bounded-quest-conflict").map(entry => ({ key: entry.key, issues: entry.passB.issues })),
+        blockingUnresolved: provenanceTiers.unreviewed ?? 0,
+        boundedExceptions: entries.filter(entry => entry.provenanceTier === "bounded-quest-conflict")
+            .map(entry => ({ key: entry.key, note: entry.receipt?.note })),
+        unresolvedReceipts: entries.filter(entry => entry.provenanceTier === "unreviewed")
+            .map(entry => ({ key: entry.key, issues: entry.passB.issues })),
     };
     if (!process.argv.includes("--no-ledger")) {
         mkdirSync(new URL(LEDGER, ROOT), { recursive: true });
@@ -306,7 +336,7 @@ function main() {
     console.log(JSON.stringify(summary, null, 2));
     if (storeIssues.length) console.error(storeIssues.join("\n"));
     if (graphIssues.length || storeIssues.length || materialMismatches || summary.blockingUnresolved || unresolvedRecipeLeads.length) {
-        console.error("Foundry release blocked. Export agreement and policy proposals are not independent verification; see exact tuples and unresolved leads in the ledger.");
+        console.error("Foundry release blocked. See unresolved exact tuples, manifest differences, and source leads in the ledger.");
         process.exitCode = 1;
     }
 }

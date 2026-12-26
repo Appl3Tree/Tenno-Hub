@@ -3,7 +3,7 @@
   "core": [
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "routeFingerprint": "7d73681a3b9da914dda8e9779a372dfa2f2cf916a5ed6b628da250c3686b4e41",
+      "routeFingerprint": "e57c9508c5020c59ad8560227b738202f7093f06f1a43157d30441ae2f4f752e",
       "completeRouteCount": 69,
       "excludedRouteCount": 18
     },
@@ -15,7 +15,7 @@
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-      "routeFingerprint": "5e0477958eb7e02fe378183aa75b765e3d12c10846158688572a7fd2c28f9a3f",
+      "routeFingerprint": "c96618b66857a25145a321a682a2e23357fd63a2b37d99bd7112b1ee5cb8b409",
       "completeRouteCount": 157,
       "excludedRouteCount": 32
     },
@@ -33,13 +33,13 @@
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-      "routeFingerprint": "5b2c4d4071fc04795d98a9339b9cb4e96dc53b0505de400e5e49339b951d2cc2",
+      "routeFingerprint": "eded261cce45b1a8e53b8a2f577afdaae01b2a46007177ba43acc1225ceb24d8",
       "completeRouteCount": 115,
       "excludedRouteCount": 96
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
-      "routeFingerprint": "28a9a2c4e0fb28acd79d4a74c5cec638041241be7f70da7be8167497b9f2803b",
+      "routeFingerprint": "50507d147df5e08520a21bdb7eb5137b9ce53985b144c4c6dec63b80faf2cfbc",
       "completeRouteCount": 186,
       "excludedRouteCount": 31
     },
@@ -129,7 +129,7 @@
     },
     {
       "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
-      "routeFingerprint": "5b93476a80a4d843b69aebc23d19eb3449bfcb92b30d5be4d041fadfb4056594",
+      "routeFingerprint": "3491d7a74a6dc87272a907b49e1cd56e96c672805cbd255db65f3811d30e9c94",
       "completeRouteCount": 241,
       "excludedRouteCount": 18
     },

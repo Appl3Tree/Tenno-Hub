@@ -1,6 +1,4 @@
-import { forwardRef, startTransition, useState, type InputHTMLAttributes } from "react";
-
-const NO_PENDING_VALUES: ReadonlySet<string> = new Set();
+import { forwardRef, startTransition, useEffect, useRef, useState, type InputHTMLAttributes } from "react";
 
 export interface BufferedSearchInputProps
     extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange"> {
@@ -15,39 +13,61 @@ export const BufferedSearchInput = forwardRef<HTMLInputElement, BufferedSearchIn
         { value, onValueChange, onImmediateChange, resetSeq, ...rest },
         forwardedRef,
     ) {
-        const [state, setState] = useState(() => ({ value, resetSeq, draft: value, pending: NO_PENDING_VALUES }));
-        let draft = state.draft;
-        const reset = !Object.is(state.resetSeq, resetSeq);
-        if (reset || state.value !== value) {
-            let pending = NO_PENDING_VALUES;
-            if (!reset && value !== draft && state.pending.has(value)) {
-                // An older transition committed; keep the newer text in the input.
-                const remaining = new Set(state.pending);
-                remaining.delete(value);
-                pending = remaining;
+        const [state, setState] = useState(() => ({
+            draft: value,
+            syncedValue: value,
+            syncedResetSeq: resetSeq,
+            inFlight: [] as string[],
+        }));
+        const latestCallbackRef = useRef(onValueChange);
+
+        useEffect(() => {
+            latestCallbackRef.current = onValueChange;
+        }, [onValueChange]);
+
+        let activeState = state;
+        if (state.syncedResetSeq !== resetSeq) {
+            activeState = { draft: value, syncedValue: value, syncedResetSeq: resetSeq, inFlight: [] };
+            setState(activeState);
+        } else if (state.syncedValue !== value) {
+            if (value === state.draft) {
+                activeState = { ...state, syncedValue: value, inFlight: [] };
             } else {
-                draft = value;
+                const idx = state.inFlight.indexOf(value);
+                activeState = idx !== -1
+                    ? {
+                        ...state,
+                        syncedValue: value,
+                        inFlight: [...state.inFlight.slice(0, idx), ...state.inFlight.slice(idx + 1)],
+                    }
+                    : { draft: value, syncedValue: value, syncedResetSeq: resetSeq, inFlight: [] };
             }
-            setState({ value, resetSeq, draft, pending });
+            setState(activeState);
         }
 
         return (
             <input
                 {...rest}
                 ref={forwardedRef}
-                value={draft}
+                value={activeState.draft}
                 onChange={(event) => {
                     const next = event.target.value;
-                    setState((previous) => ({
-                        ...previous,
-                        draft: next,
-                        pending: next === "" ? NO_PENDING_VALUES
-                            : previous.pending.has(next) ? previous.pending : new Set(previous.pending).add(next),
-                    }));
                     onImmediateChange?.(next);
 
-                    if (next === "") onValueChange("");
-                    else startTransition(() => onValueChange(next));
+                    if (next === "") {
+                        setState((prev) => ({ ...prev, draft: "", inFlight: [] }));
+                        latestCallbackRef.current("");
+                        return;
+                    }
+
+                    setState((prev) => ({
+                        ...prev,
+                        draft: next,
+                        inFlight: prev.inFlight.includes(next) ? prev.inFlight : [...prev.inFlight, next],
+                    }));
+                    startTransition(() => {
+                        latestCallbackRef.current(next);
+                    });
                 }}
             />
         );

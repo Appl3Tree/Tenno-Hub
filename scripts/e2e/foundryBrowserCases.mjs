@@ -199,7 +199,11 @@ export const CASES = [
         ["port-nacelle", "NacelleLeft", "Port Nacelle"], ["starboard-nacelle", "NacelleRight", "Starboard Nacelle"],
         ["tail-section", "Tail", "Tail Section"], ["engine-cowling", "Hood", "Engine Cowling"],
     ].map(([id, key, name]) => noFoundry(`rising-tide-${id}`, ship(`Railjack/Railjack${key}FeatureItem`, name), bp(`Types/Items/ShipFeatureItems/Railjack/Railjack${key}FeatureItemBlueprint`), "dry-dock-quest-repair", /Rising Tide|Dry Dock/i, { reference: risingTide })),
-    noFoundry("railjack-cephalon", ship("RailjackCephalonShipFeatureItem", "Railjack Cephalon"), bp("Types/Recipes/Railjack/RailjackCephalonBlueprint"), "unresolved-credit-cost", /Rising Tide|Quest/i, {
+    single("railjack-cephalon", ship("RailjackCephalonShipFeatureItem", "Railjack Cephalon"), recipe(bp("Types/Recipes/Railjack/RailjackCephalonBlueprint"), 0, 10, [
+        [resource("Bio", "Mutagen Sample"), 15],
+        [resource("Chem", "Detonite Ampule"), 15],
+        [resource("Energy", "Fieldron Sample"), 15],
+    ]), {
         reference: "https://wiki.warframe.com/w/Rising_Tide?oldid=2830201",
     }),
     single("boltor-boltace", weapon("Tenno/Melee/Tonfa/Boltonfa/Boltonfa", "Boltace"), recipe(weaponBp("Boltonfa"), 20000, 43200, [[boltor, 1], [kronen, 1], [gallium, 2]]), {

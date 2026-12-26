@@ -946,7 +946,13 @@ if (candidate) {
     const report = auditRareResourceBlueprints(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), routes);
     const normalize = (parts: Array<{ itemId: string; count: number }>) => JSON.stringify([...parts].sort((a, b) => a.itemId.localeCompare(b.itemId)));
     for (const entry of report.entries) {
-        const matches = Object.values(auditRecipes).flat().filter(recipe => recipe.outputItemId === entry.outputId);
+        const matches = (auditRecipes[entry.outputId] ?? []).filter(recipe => recipe.blueprints.some(blueprint => blueprint.itemId === entry.id));
+        if (!entry.market) {
+            if (matches.length !== 0) {
+                throw new Error("Non-Market unobtainable rare resource blueprint leaked into active recipes: " + entry.id);
+            }
+            continue;
+        }
         const expected = entry.ingredients.map(part => ({ itemId: "items:" + part.ItemType, count: part.ItemCount }));
         const recipe = matches[0];
         if (matches.length !== 1 || !recipe || recipe.outputQuantity !== entry.outputQuantity

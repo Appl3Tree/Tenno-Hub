@@ -9,7 +9,10 @@ import {
     buildReverseCraftingDependencies,
     validateFoundryRecipeGraphInvariants,
 } from "../foundryRecipeValidation";
-import { ORBITER, exportFoundryFields, foundryTupleKey, parseFoundryReceipts, verifyFoundryEvidence } from "../../../../scripts/lib/foundryAuditEvidence";
+import {
+    ORBITER, exportFoundryFields, foundryTupleKey, isBoundedFoundryConflict, parseFoundryReceipts,
+    verifyFoundryEvidence, verifyOfficialFoundryProjection,
+} from "../../../../scripts/lib/foundryAuditEvidence";
 import { loadFoundryRecipeExports } from "../../../../scripts/lib/foundryRecipeExports";
 import { formatFoundryDuration, isExcludedFoundryRecipe } from "../foundryRecipePolicy";
 import { resolveItemRequirementGraph } from "../../../catalog/items/itemRequirements";
@@ -368,6 +371,61 @@ describe("Foundry Recipe Overhaul — Deliberate Fault-Injection Suite (Fail-Clo
         const wrongContext = new Map([[foundryTupleKey(otherTuple), { ...receipts.get(foundryTupleKey(tuple))!, ...otherTuple }]]);
         expect(verifyFoundryEvidence({ tuple, proposal: "verified_foundry_recipe", recipe, exportFields, receipts: wrongContext }))
             .toMatchObject({ status: "missing-receipt", classification: "unresolved" });
+    });
+
+    it("verifies exact official material without certifying a mirror-only receipt or a sibling batch", () => {
+        const outputItemId = "items:/Lotus/Types/Restoratives/Cipher";
+        const blueprintPath = "/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint";
+        const tuple = { blueprintId: `items:${blueprintPath}`, outputItemId, context: ORBITER };
+        const recipe = PRODUCTION_CRAFTING_RECIPES[outputItemId]!.find(row => row.blueprints[0]?.itemId === tuple.blueprintId)!;
+        const { official } = loadFoundryRecipeExports();
+        const officialRow = official.get(blueprintPath)!;
+        expect(verifyOfficialFoundryProjection(tuple, recipe, officialRow)).toEqual([]);
+        expect(verifyOfficialFoundryProjection(tuple, { ...recipe, buildCredits: recipe.buildCredits! + 1 }, officialRow)).toEqual(["buildCredits"]);
+        expect(verifyOfficialFoundryProjection(tuple, recipe, official.get("/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint")))
+            .toEqual(["No exact official Orbiter blueprint/output pair."]);
+        expect(verifyOfficialFoundryProjection({ ...tuple, context: "foundry-historical" }, recipe, officialRow))
+            .toEqual(["No exact official Orbiter blueprint/output pair."]);
+        const receipt = receipts.get(foundryTupleKey(tuple))!;
+        const mirrorOnly = new Map([[foundryTupleKey(tuple), { ...receipt, sources: receipt.sources.filter(s => s.url.includes("ExportRecipes")) }]]);
+        expect(verifyFoundryEvidence({ tuple, proposal: "verified_foundry_recipe", recipe, exportFields: undefined, receipts: mirrorOnly }))
+            .toMatchObject({ status: "mismatch", issues: expect.arrayContaining(["Receipt has no independently corroborated recipe field."]) });
+    });
+
+    it("publishes Railjack Cephalon from Plus (0 Cr, 10s, 15/15/15) while keeping isBoundedFoundryConflict scoped strictly to that tuple", () => {
+        const cyRecipes = PRODUCTION_CRAFTING_RECIPES["items:/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem"] ?? [];
+        expect(cyRecipes).toHaveLength(1);
+        expect(cyRecipes[0]).toMatchObject({
+            outputQuantity: 1,
+            buildCredits: 0,
+            buildTimeSeconds: 10,
+            blueprints: [{
+                itemId: "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint",
+                count: 1,
+                consumption: "consumed",
+            }],
+        });
+        expect(cyRecipes[0]!.ingredients).toEqual([
+            { itemId: "items:/Lotus/Types/Items/Research/BioFragment", count: 15 },
+            { itemId: "items:/Lotus/Types/Items/Research/ChemFragment", count: 15 },
+            { itemId: "items:/Lotus/Types/Items/Research/EnergyFragment", count: 15 },
+        ]);
+        const syntheticConflict = {
+            blueprintId: "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint",
+            outputItemId: "items:/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem",
+            context: "orbiter-foundry",
+            classification: "unresolved" as const,
+            provenanceTier: "bounded-quest-conflict" as const,
+            reviewer: "Test",
+            sources: [
+                { url: "https://wiki.warframe.com/w/Rising_Tide?oldid=2830201", revision: "oldid=2830201", locator: "Wiki", fields: ["buildCredits-disputed"] },
+                { url: "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/8ca032d0c3379476c8623d7361ad057a569d0ecc/ExportRecipes.json", revision: "8ca032d0", locator: "Plus", fields: ["buildCredits-disputed"] },
+            ],
+            note: "Disputed build Credits.",
+        };
+        expect(isBoundedFoundryConflict(syntheticConflict, syntheticConflict)).toBe(true);
+        expect(isBoundedFoundryConflict({ ...syntheticConflict, context: "foundry-historical" }, { ...syntheticConflict, context: "foundry-historical" })).toBe(false);
+        expect(isBoundedFoundryConflict({ ...syntheticConflict, outputItemId: "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItem" }, { ...syntheticConflict, outputItemId: "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItem" })).toBe(false);
     });
 });
 

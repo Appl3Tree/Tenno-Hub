@@ -32853,35 +32853,35 @@
       0
     ],
     "items:/Lotus/Types/Recipes/Lens/AttackLensLuaBlueprint": [
-      1514
+      1496
     ],
     "items:/Lotus/Upgrades/Focus/AttackLensOstron": [
       0,
       3105
     ],
     "items:/Lotus/Types/Recipes/Lens/TacticLensLuaBlueprint": [
-      1514
+      1496
     ],
     "items:/Lotus/Upgrades/Focus/TacticLensOstron": [
       0,
       3105
     ],
     "items:/Lotus/Types/Recipes/Lens/WardLensLuaBlueprint": [
-      1514
+      1496
     ],
     "items:/Lotus/Upgrades/Focus/WardLensOstron": [
       0,
       3105
     ],
     "items:/Lotus/Types/Recipes/Lens/DefenseLensLuaBlueprint": [
-      1514
+      1496
     ],
     "items:/Lotus/Upgrades/Focus/DefenseLensOstron": [
       0,
       3105
     ],
     "items:/Lotus/Types/Recipes/Lens/PowerLensLuaBlueprint": [
-      1514
+      1496
     ],
     "items:/Lotus/Upgrades/Focus/PowerLensOstron": [
       0,
@@ -34096,7 +34096,7 @@
       2747
     ],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint": [
-      11
+      1496
     ],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamEnergyTenPackBlueprint": [
       2873,
@@ -34109,7 +34109,7 @@
       2783
     ],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint": [
-      11
+      1496
     ],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamHealTenPackBlueprint": [
       2880,
@@ -34122,7 +34122,7 @@
       2165
     ],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint": [
-      11
+      1496
     ],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamShieldTenPackBlueprint": [
       2872,
@@ -34132,7 +34132,7 @@
       2783
     ],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint": [
-      11
+      1496
     ],
     "items:/Lotus/Types/Recipes/Components/StalkerBallBlueprint": [
       817
@@ -169675,16 +169675,16 @@
       1496
     ],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint": [
-      1496
+      11
     ],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint": [
-      1496
+      11
     ],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint": [
-      1496
+      11
     ],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint": [
-      1496
+      11
     ],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamAmmoTotemBlueprint": [
       1496
@@ -169702,7 +169702,7 @@
       1496
     ],
     "items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportHundredBlueprint": [
-      1496
+      3
     ],
     "items:/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint": [
       1496

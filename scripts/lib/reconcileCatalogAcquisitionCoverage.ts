@@ -1312,17 +1312,17 @@ export function buildRuntimeAcquisitionDispositions(args: {
             byCatalogId[catalogId] = finalize({
                 status: "retired",
                 label: "Retired Event Blueprint",
-                reason: "Historical Gradivus Dilemma event Brakk blueprint (25,000 Credits / 24h); excluded from active Orbiter crafting in favor of the separate active BrakkBlueprint.",
-                fallback: PINNED_FALLBACKS.codex,
+                reason: "This Brakk Blueprint was a reward from The Gradivus Dilemma. It is separate from the Brakk Blueprint you can earn today.",
+                fallback: { url: `${WIKI}The_Gradivus_Dilemma?oldid=2785540#Tier_3`, locator: "Gradivus Dilemma • Tier 3 rewards" },
             });
             continue;
         }
         if (rawPath === "/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint") {
             byCatalogId[catalogId] = finalize({
                 status: "unreleased",
-                label: "Legacy Internal Blueprint",
-                reason: "Legacy internal Detron blueprint record excluded from active Orbiter crafting in favor of the separate active DetronBlueprint.",
-                fallback: PINNED_FALLBACKS.codex,
+                label: "Unreleased Blueprint",
+                reason: "This blueprint would have been awarded if the Corpus had won The Gradivus Dilemma. It was never distributed. The current Detron Blueprint is a separate item.",
+                fallback: { url: `${WIKI}The_Gradivus_Dilemma?oldid=2785540#Tier_3`, locator: "Gradivus Dilemma • Tier 3 rewards" },
             });
             continue;
         }
@@ -1334,9 +1334,9 @@ export function buildRuntimeAcquisitionDispositions(args: {
         ) {
             byCatalogId[catalogId] = finalize({
                 status: "unreleased",
-                label: "Internal Restorative Blueprint",
-                reason: "Unobtainable internal 100× Small Squad Restore blueprint record; active Small Restores use the 1× and 10× Market blueprints, while 100× blueprints exist only for Large Restores via Clan Dojo research.",
-                fallback: PINNED_FALLBACKS.codex,
+                label: "Unreleased Blueprint",
+                reason: "This blueprint is not obtainable. The Market sells 1× and 10× Small Squad Restore blueprints. The 100× Dojo blueprints are for Large Squad Restores.",
+                fallback: { url: `${WIKI}Team_Bonus_Consumables#Squad_Restores`, locator: "Squad Restore batch sizes" },
             });
             continue;
         }

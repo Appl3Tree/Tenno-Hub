@@ -7517,6 +7517,27 @@
       }
     ]
   },
+  "items:/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem": {
+    "outputCatalogId": "items:/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Items/Research/BioFragment",
+        "count": 15
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/Research/ChemFragment",
+        "count": 15
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/Research/EnergyFragment",
+        "count": 15
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint",
+        "count": 1
+      }
+    ]
+  },
   "items:/Lotus/Types/Items/Ships/BlueSkyShip": {
     "outputCatalogId": "items:/Lotus/Types/Items/Ships/BlueSkyShip",
     "components": [
@@ -8209,6 +8230,52 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/ArchwingRecipes/SupportArchwing/SupportArchwingWingsBlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem": {
+    "outputCatalogId": "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
+        "count": 20
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Components/BrandRemovalBlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/Components/VorBoltRemoverFakeItem": {
+    "outputCatalogId": "items:/Lotus/Types/Recipes/Components/VorBoltRemoverFakeItem",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "count": 240
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 450
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint",
         "count": 1
       }
     ]
@@ -9660,6 +9727,81 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconAComponent": {
+    "outputCatalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconAComponent",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+        "count": 250
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/NavCode",
+        "count": 10
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "count": 100
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 1000
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconABlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBComponent": {
+    "outputCatalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBComponent",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+        "count": 250
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/NavCode",
+        "count": 10
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+        "count": 100
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 1000
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBBlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCComponent": {
+    "outputCatalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCComponent",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
+        "count": 100
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 2000
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconAComponent",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBComponent",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCBlueprint",
         "count": 1
       }
     ]
@@ -33380,6 +33522,31 @@
       },
       {
         "catalogId": "items:/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Tips/InfestedTipTwoBlueprint",
+        "count": 1
+      }
+    ]
+  },
+  "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon": {
+    "outputCatalogId": "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon",
+    "components": [
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishOilItem",
+        "count": 30
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonGemACutAItem",
+        "count": 20
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem",
+        "count": 10
+      },
+      {
+        "catalogId": "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint",
         "count": 1
       }
     ]

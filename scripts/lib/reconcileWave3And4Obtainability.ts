@@ -15,6 +15,17 @@ function wiki(page: string, field: string): SourceEvidence {
     };
 }
 
+function questStageGrantEvidence(recordPath: string, stageIndex: number): SourceEvidence {
+    return {
+        source: "public-export",
+        dataset: "Warframe Public Export Plus: ExportKeys.json",
+        sourceUrl: "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/8ca032d0c3379476c8623d7361ad057a569d0ecc/ExportKeys.json",
+        recordPath,
+        field: `chainStages[${stageIndex}].itemsToGiveWhenTriggered`,
+        confidence: "verified",
+    };
+}
+
 function routeId(rewardItemId: string, sourceId: string, suffix = ""): string {
     return createHash("sha256").update(`${rewardItemId}|${sourceId}|${suffix}`).digest("hex").slice(0, 24);
 }
@@ -191,14 +202,38 @@ export function reconcileWave3And4Obtainability(
         [wiki("Ayatan_Amber_Star", "Blueprint sold by Arbitration Honors"), wiki("Arbitrations", "Arbitration Honors vendor")],
         { prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: "activity_arbitrations" }] });
 
+    const oneTimeGrant = {
+        quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" }, repeatability: "one-time",
+    } as const;
+    // The prerequisite tracker knows quest entry gates, not progress within a quest.
     add("items:/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint", "data:quest/vors-prize", "quest", "Ascaris Negator Blueprint",
-        [wiki("Ascaris_Negator", "Blueprint granted during Vor's Prize"), wiki("Vor%27s_Prize", "Quest reward")],
-        { quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_vors_prize" }] });
-    add("items:/Lotus/Types/Recipes/Components/VorBoltRemoverFakeItem", "data:quest/vors-prize", "quest", "Ascaris Negator",
-        [wiki("Ascaris_Negator", "Quest item crafted during Vor's Prize"), wiki("Vor%27s_Prize", "Quest progression")],
-        { quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: "quest_vors_prize" }] });
+        [wiki("Vor%27s_Prize?oldid=2801664#Interlude_III:_The_Orbiter,_Earth_Orbit", "Darvo grants the blueprint after his rescue at Mariana"),
+            questStageGrantEvidence("/Lotus/Types/Keys/VorsPrize/VorsPrizeQuestKeyChain", 2)],
+        { ...oneTimeGrant, context: { stageLabel: "Interlude III: Darvo's reward after Familiar Faces (Mariana, Earth)" },
+            prerequisitesDisposition: "partially-known", prerequisites: [{ kind: "quest", id: "quest_awakening" }] });
+    for (const [letter, name, stageIndex, anchor, stageLabel] of [
+        ["A", "Scorched Beacon", 6, "Paying_with_Synthesis:_Mars", "Return to Cephalon Simaris after synthesizing three Arid Lancer targets on Mars"],
+        ["B", "Chroma Signal", 9, "Investigate_the_source_of_the_transmission:_Morax,_Europa", "Complete the quest mission at Morax, Europa"],
+        ["C", "Chroma Mark", 12, "Revisit_the_Derelict:_Alator,_Mars", "Complete Revisit the Derelict at Alator, Mars"],
+    ] as const) {
+        add(`items:/Lotus/Types/Recipes/WarframeRecipes/ChromaBeacon${letter}Blueprint`, "data:quest/the-new-strange", "quest", `${name} Blueprint`,
+            [wiki(`The_New_Strange?oldid=2834353#${anchor}`, `${name} Blueprint granted at this stage`),
+                questStageGrantEvidence("/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain", stageIndex)],
+            { ...oneTimeGrant, context: { stageLabel }, prerequisitesDisposition: "partially-known", prerequisites: [
+                { kind: "quest", id: "quest_stolen_dreams" }, { kind: "other", id: "junction_jupiter_europa" },
+            ] });
+    }
+    // The first copy is already built; the separately sold blueprint crafts replacements.
+    add("items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon", "data:operator/amp-starter", "other", "Mote Amp",
+        [wiki("Mote_Amp?oldid=2798752", "The Quills grant a built Mote Amp on the first visit"),
+            { source: "official", dataset: "Warframe Hotfix 40.0.2", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/40-0-2",
+                field: "Mote Amp automatically equipped when received from Quill Onkko in Cetus", confidence: "verified" },
+            { source: "official", dataset: "Warframe Update 39: Isleweaver", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+                field: "Saya's Vigil no longer required to visit Cetus or receive the Mote Amp from Onkko", confidence: "verified" }],
+        { ...oneTimeGrant, context: { locationLabel: "Cetus", stageLabel: "First visit to Quill Onkko" },
+            prerequisitesDisposition: "known", prerequisites: [
+                { kind: "quest", id: "quest_the_war_within" }, { kind: "other", id: "hub_cetus" },
+            ] });
 
     // Railjack quest & Sigma/Proxima armaments.
     add("items:/Lotus/Types/Game/CrewShip/Ships/RailJack", "data:quest/rising-tide", "quest", "Railjack",
@@ -483,7 +518,19 @@ export function reconcileWave3And4Obtainability(
         else if (id.startsWith("items:/Lotus/Types/Items/SongItems/")) addWikiActivity(id, "data:system/daily-tribute", "other", displayName(catalog[id], alias), ["Somachord", "Daily_Tribute"]);
         else if (id.startsWith("items:/Lotus/Types/PickUps/LoreCards/LoreCardItem/")) addWikiActivity(id, "data:vendor/syndicate/cephalon-simaris", "vendor", displayName(catalog[id], alias), ["Prex", "Cephalon_Simaris"]);
     }
-    addWikiActivity("items:/Lotus/Types/Recipes/Components/BrandRemovalBlueprint", "data:enemy/vem-tabook", "enemy", "Grustrag Bolt Release Blueprint", ["The_Grustrag_Three", "Grustrag_Bolt"]);
+    add("items:/Lotus/Types/Recipes/Components/BrandRemovalBlueprint", "data:inbox/grustrag-bolt", "other", "Grustrag Bolt Release Blueprint",
+        [wiki("The_Grustrag_Three?oldid=2797414#Defeat", "The Lotus mails the blueprint to the player whose Warframe was captured and bolted"),
+            { source: "official", dataset: "Warframe Hotfix 32.2.9", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/32-2-9",
+                field: "Crafting the Grustrag Bolt Release removes the bolt", confidence: "verified" }],
+        {
+            context: { stageLabel: "Lotus inbox on return to the Orbiter" },
+            quantityMin: 1, quantityMax: 1,
+            chance: {
+                kind: "conditional", value: 1, semantics: "table-slot",
+                condition: "The Grustrag Three capture you and attach a Grustrag Bolt to your Warframe",
+                trigger: { kind: "unknown", reason: "Only marked players can be captured; capture is not an enemy drop roll." },
+            },
+        });
     addWikiActivity("items:/Lotus/Types/Ship/LandscapeTrapLight", "data:extractor/earth", "other", "Titan Extractor", ["Extractor"]);
     addWikiActivity("items:/Lotus/Types/Ship/VoidTraderResourceDrone", "data:baro/void-trader", "vendor", "Prisma Niroda Extractor", ["Baro_Ki%27Teer", "Extractor"]);
 

@@ -8,6 +8,12 @@ export const ORBITER = "orbiter-foundry";
 export type FoundryTuple = { blueprintId: string; outputItemId: string; context: string };
 export const foundryTupleKey = ({ blueprintId, outputItemId, context }: FoundryTuple) => JSON.stringify([blueprintId, outputItemId, context]);
 
+const CEPHALON_CONFLICT_KEY = foundryTupleKey({
+    blueprintId: "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint",
+    outputItemId: "items:/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem",
+    context: ORBITER,
+});
+
 const expectedSchema = z.object({
     outputQuantity: z.number().int().positive(),
     blueprintCount: z.number().int().positive(),
@@ -27,7 +33,7 @@ const receiptSchema = z.object({
     ] satisfies FoundryCandidateClassification[]),
     provenanceTier: z.enum([
         "independent-corroborated",
-        "de-official-manifest-verified",
+        "published-plus-disputed-credits",
         "bounded-quest-conflict",
     ]).optional(),
     reviewer: z.string().min(1),
@@ -89,6 +95,39 @@ const REQUIRED_CLAIMS = [
     "blueprintId", "outputItemId", "context", "outputQuantity", "blueprintCount", "consumption",
     "ingredients", "buildCredits", "buildTimeSeconds", "prerequisites",
 ];
+const MATERIAL_CLAIMS: Readonly<Record<string, true>> = {
+    outputQuantity: true, consumption: true, ingredients: true, buildCredits: true, buildTimeSeconds: true,
+};
+
+function isIndependentReviewSource(source: FoundryReceipt["sources"][number]): boolean {
+    const url = new URL(source.url);
+    if (url.hostname === "wiki.warframe.com" || url.hostname === "warframe.fandom.com") {
+        return /[?&]oldid=\d+(?:[&#]|$)/.test(url.href) || /\/Special:PermanentLink\/\d+$/.test(url.pathname);
+    }
+    return url.protocol === "https:" && (url.hostname === "support.warframe.com" || url.hostname === "www.warframe.com");
+}
+
+/** The only release exception is the unshipped Cephalon Cy exact tuple. */
+export function isBoundedFoundryConflict(tuple: FoundryTuple, receipt: FoundryReceipt | undefined): boolean {
+    return foundryTupleKey(tuple) === CEPHALON_CONFLICT_KEY
+        && receipt !== undefined && foundryTupleKey(receipt) === CEPHALON_CONFLICT_KEY
+        && receipt.classification === "unresolved" && receipt.provenanceTier === "bounded-quest-conflict"
+        && !!receipt.note && receipt.sources.filter((source) => source.fields.includes("buildCredits-disputed")).length >= 2;
+}
+
+/** Manifest parity is a separate tier, never an independent receipt. */
+export function verifyOfficialFoundryProjection(
+    tuple: FoundryTuple,
+    recipe: RequirementRecipe,
+    row: (ExportRecipe & { uniqueName: string }) | undefined,
+): string[] {
+    if (tuple.context !== ORBITER || !row || `items:${row.uniqueName}` !== tuple.blueprintId
+        || `items:${row.resultType}` !== tuple.outputItemId || recipe.outputItemId !== tuple.outputItemId
+        || recipe.blueprints.length !== 1 || recipe.blueprints[0]?.itemId !== tuple.blueprintId) {
+        return ["No exact official Orbiter blueprint/output pair."];
+    }
+    return differingFoundryFields(foundryFields(tuple.blueprintId, recipe), exportFoundryFields(tuple.blueprintId, row));
+}
 
 /** Pass A source alignment never creates a Pass B receipt. */
 export function verifyFoundryEvidence(args: {
@@ -104,11 +143,14 @@ export function verifyFoundryEvidence(args: {
         classification: "unresolved" as const, status, issues,
     });
     if (!receipt) return unresolved("missing-receipt", ["No independent receipt for this exact context."]);
+    if (foundryTupleKey(receipt) !== foundryTupleKey(tuple)) return unresolved("mismatch", ["Receipt identity does not match its tuple key."]);
     const issues: string[] = [];
     if (receipt.classification === "unresolved") {
         return unresolved(recipe ? "mismatch" : "unresolved", [receipt.note ?? "Marked unresolved by independent receipt."]);
     }
     if (receipt.classification !== proposal) issues.push(`Proposed ${proposal}; receipt says ${receipt.classification}.`);
+    const independentSources = receipt.sources.filter(isIndependentReviewSource);
+    const independentClaims = new Set(independentSources.flatMap((source) => source.fields));
     const materialRecipe = receipt.classification === "verified_foundry_recipe" || receipt.classification === "verified_retired_historical_recipe";
     if (receipt.classification === "verified_foundry_recipe") {
         if (tuple.context !== ORBITER || !recipe || recipe.outputItemId !== tuple.outputItemId || !recipe.blueprints.some(bp => bp.itemId === tuple.blueprintId)) {
@@ -123,10 +165,19 @@ export function verifyFoundryEvidence(args: {
             ? REQUIRED_CLAIMS
             : REQUIRED_CLAIMS.filter((field) => field !== "prerequisites");
         for (const field of required) if (!claims.has(field)) issues.push(`Receipt has no ${field} evidence.`);
+        if (!independentSources.some((source) => source.fields.some((field) => Object.hasOwn(MATERIAL_CLAIMS, field)))) {
+            issues.push("Receipt has no independently corroborated recipe field.");
+        }
+        if (receipt.classification === "verified_foundry_recipe"
+            && (!receipt.prerequisites || !independentClaims.has("prerequisites"))) {
+            issues.push("Receipt has no independently documented prerequisite decision.");
+        }
         const published = recipe ? foundryFields(tuple.blueprintId, recipe) : exportFields;
         if (!receipt.expected || !published) issues.push("No comparable material fields.");
         else issues.push(...differingFoundryFields(published, { ...receipt.expected, ingredients: sortedIngredients(receipt.expected.ingredients) }));
         if (recipe && recipe.blueprints.length !== 1) issues.push("Receipt covers only one exact blueprint requirement.");
+    } else if (!independentClaims.has("classification") && !independentClaims.has("context")) {
+        issues.push("Receipt has no independent evidence of the acquisition context.");
     }
     return issues.length > 0
         ? unresolved("mismatch", issues)
