@@ -705,6 +705,32 @@ async function exerciseStarChart(browser, baseUrl, setupContext, attachListeners
             await sortieUndo.click();
             await sortieDone.waitFor({ state: "visible" });
           }
+          const liveTypeSelect = modesRoot.getByLabel("Filter live occurrences by type");
+          await liveTypeSelect.waitFor({ state: "visible" });
+          await liveTypeSelect.selectOption("sortie");
+          await modesRoot.getByText("Lith Fissure", { exact: true }).waitFor({ state: "hidden" });
+          const controlsRoot = p.locator('[data-star-chart-controls="true"]');
+          const overlaysSummary = controlsRoot.locator("summary", { hasText: /^Live overlays\b/ });
+          await overlaysSummary.click();
+          const sortieOverlayToggle = controlsRoot.getByLabel("Sortie", { exact: true });
+          await sortieOverlayToggle.uncheck();
+          await modesRoot.getByText("Lith Fissure", { exact: true }).waitFor({ state: "visible" });
+          if ((await liveTypeSelect.inputValue()) !== "all") {
+            throw new Error(`${stamp}: Live now Type filter stayed stranded after disabling Sortie`);
+          }
+          if (width === 1440 && theme === "dark") {
+            await liveTypeSelect.selectOption("fissure");
+            for (const label of ["Void Fissures", "Syndicate Missions", "The Descendia", "1999 Calendar"]) {
+              await controlsRoot.getByLabel(label, { exact: true }).uncheck();
+            }
+            await liveTypeSelect.waitFor({ state: "hidden" });
+            await modesRoot.getByText("Cetus · Day", { exact: true }).waitFor({ state: "visible" });
+            for (const label of ["Void Fissures", "Syndicate Missions", "The Descendia", "1999 Calendar"]) {
+              await controlsRoot.getByLabel(label, { exact: true }).check();
+            }
+          }
+          await sortieOverlayToggle.check();
+          await overlaysSummary.click();
           await modesRoot.getByRole("button", { name: /^Directory\b/ }).click();
         } else {
           await modesRoot.getByLabel("Activity category").selectOption("weekly");

@@ -13,6 +13,7 @@ import {
     STAR_CHART_ACTIVITY_CATEGORIES,
     activitySearchPriority,
     getActivityDisplayRealm,
+    resolveLiveKindFilter,
 } from "./starChartModeDirectory";
 
 type DirectoryPane = "browse" | "live";
@@ -110,9 +111,11 @@ export function StarChartModesView({
         return counts;
     }, [liveRows]);
 
+    const effectiveLiveKindFilter = resolveLiveKindFilter(liveKindFilter, liveKindCounts);
+
     const shownLiveRows = useMemo(
-        () => liveKindFilter === "all" ? liveRows : liveRows.filter((row) => row.kind === liveKindFilter),
-        [liveKindFilter, liveRows],
+        () => effectiveLiveKindFilter === "all" ? liveRows : liveRows.filter((row) => row.kind === effectiveLiveKindFilter),
+        [effectiveLiveKindFilter, liveRows],
     );
 
     const hasLocalFilters = selectedCategory !== "all" || selectedRealm !== "all";
@@ -208,7 +211,7 @@ export function StarChartModesView({
                                 <span className="text-[color:var(--wf-text-muted)]">Type</span>
                                 <select
                                     aria-label="Filter live occurrences by type"
-                                    value={liveKindFilter}
+                                    value={effectiveLiveKindFilter}
                                     onChange={(event) => setLiveKindFilter(event.currentTarget.value as StarChartLiveActivityKind | "all")}
                                     className="min-h-9 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 text-xs font-medium text-[color:var(--wf-text-strong)]"
                                 >
