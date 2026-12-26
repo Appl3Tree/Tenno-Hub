@@ -1194,16 +1194,56 @@ async function run() {
       const firstItemBtn = page.locator('button[title="Click for details"]').first();
       await firstItemBtn.waitFor({ state: "visible", timeout: DEFAULT_TIMEOUT_MS });
 
-      const detailResponsePromise = page.waitForResponse(
-        (res) => /\/data\/entity-details\/v1\/.*\.json\.gz$/.test(res.url()) && res.status() === 200,
-        { timeout: DEFAULT_TIMEOUT_MS },
-      );
+      let detailUrl = null;
+      let detailStatus = 0;
+      const onDetailResponse = (res) => {
+        if (/\/data\/entity-details\/v1\/.*\.json\.gz$/.test(res.url()) && res.status() === 200) {
+          detailUrl = new URL(res.url()).pathname;
+          detailStatus = res.status();
+        }
+      };
+      page.on("response", onDetailResponse);
+      try {
+        await firstItemBtn.click();
 
-      await firstItemBtn.click();
-      const detailRes = await detailResponsePromise;
+        const codexDialog = page.locator('[role="dialog"][aria-labelledby="search-detail-title"]');
+        await codexDialog.waitFor({ state: "visible", timeout: 5_000 });
+        await page.waitForFunction(
+          () => {
+            const dialog = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]');
+            const title = dialog?.querySelector("#search-detail-title")?.textContent?.trim() ?? "";
+            return title.length > 0 && title !== "Codex Dossier";
+          },
+          undefined,
+          { timeout: 10_000 },
+        );
+
+        if (!detailUrl) {
+          const overviewTab = codexDialog.getByRole("tab", { name: /^Overview & Stats$/i });
+          await overviewTab.waitFor({ state: "visible", timeout: 5_000 }).catch(() => {});
+          if ((await overviewTab.count()) > 0 && (await overviewTab.getAttribute("aria-selected")) !== "true") {
+            const detailResponsePromise = page.waitForResponse(
+              (res) => /\/data\/entity-details\/v1\/.*\.json\.gz$/.test(res.url()) && res.status() === 200,
+              { timeout: DEFAULT_TIMEOUT_MS },
+            );
+            await overviewTab.click();
+            const detailRes = await detailResponsePromise;
+            detailUrl = new URL(detailRes.url()).pathname;
+            detailStatus = detailRes.status();
+          } else {
+            const detailRes = await page.waitForResponse(
+              (res) => /\/data\/entity-details\/v1\/.*\.json\.gz$/.test(res.url()) && res.status() === 200,
+              { timeout: DEFAULT_TIMEOUT_MS },
+            );
+            detailUrl = new URL(detailRes.url()).pathname;
+            detailStatus = detailRes.status();
+          }
+        }
+      } finally {
+        page.off("response", onDetailResponse);
+      }
 
       const codexDialog = page.locator('[role="dialog"][aria-labelledby="search-detail-title"]');
-      await codexDialog.waitFor({ state: "visible", timeout: 5_000 });
       await page.waitForFunction(
         () => {
           const dialog = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]');
@@ -1218,7 +1258,7 @@ async function run() {
       await page.mouse.click(12, 12);
       await codexDialog.waitFor({ state: "detached", timeout: 5_000 });
 
-      return { detailUrl: new URL(detailRes.url()).pathname, status: detailRes.status(), backdropClosed: true };
+      return { detailUrl, status: detailStatus, backdropClosed: true };
     });
 
     await recordCheck("build_planner.worker_optimize_and_cancel", async () => {
@@ -2266,6 +2306,11 @@ async function run() {
           await vorunaInspect.click();
           const dossier = cPage.locator('[role="dialog"][aria-labelledby="search-detail-title"]');
           await dossier.waitFor({ state: "visible", timeout: 10_000 });
+          const vorunaOverviewTab = dossier.getByRole("tab", { name: /^Overview & Stats$/i });
+          await vorunaOverviewTab.waitFor({ state: "visible", timeout: 10_000 });
+          if ((await vorunaOverviewTab.getAttribute("aria-selected")) !== "true") {
+            await vorunaOverviewTab.click();
+          }
           await cPage.waitForFunction(
             () => {
               const d = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]')?.innerText ?? "";
@@ -2290,6 +2335,7 @@ async function run() {
           await vorunaRowInspect.waitFor({ state: "visible", timeout: 10_000 });
           await vorunaRowInspect.click();
           await dossier.waitFor({ state: "visible", timeout: 10_000 });
+          await dossier.locator("header details > summary", { hasText: /^Item actions$/ }).click();
           await dossier.getByRole("button", { name: /Increase owned count/i }).click();
           await dossier.getByRole("button", { name: /Decrease owned count/i }).click();
           await cPage.getByRole("button", { name: /Close catalog inspector/i }).click();
@@ -2299,6 +2345,7 @@ async function run() {
           await follieInspect.waitFor({ state: "visible", timeout: 10_000 });
           await follieInspect.click();
           await dossier.waitFor({ state: "visible", timeout: 10_000 });
+          await dossier.locator("header details > summary", { hasText: /^Item actions$/ }).click();
           await dossier.getByRole("button", { name: /Increase owned count/i }).click();
           await cPage.getByRole("button", { name: /Close catalog inspector/i }).click();
           await dossier.waitFor({ state: "detached", timeout: 5_000 });

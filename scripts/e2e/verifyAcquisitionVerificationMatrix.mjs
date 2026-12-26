@@ -234,7 +234,8 @@ export async function assertReleaseDossierLayout(dialog, vp, buildSha) {
             .map(el => el.getAttribute("aria-label") || el.id || el.tagName);
         return {
             width: innerWidth, height: innerHeight, devicePixelRatio, visualScale: visualViewport?.scale,
-            touchPoints: navigator.maxTouchPoints, coarsePointer: matchMedia("(pointer: coarse)").matches,
+            touchPoints: navigator.maxTouchPoints, hasTouch: navigator.maxTouchPoints > 0 || "ontouchstart" in window,
+            coarsePointer: matchMedia("(pointer: coarse)").matches,
             theme: html.classList.contains("theme-light") ? "light" : html.classList.contains("theme-dark") ? "dark" : null,
             colorScheme: getComputedStyle(html).colorScheme,
             buildSha: document.querySelector('meta[name="wfpt-build-id"]')?.content,
@@ -247,7 +248,7 @@ export async function assertReleaseDossierLayout(dialog, vp, buildSha) {
         "Dossier rendered at the wrong viewport or zoom geometry");
     assert(Math.abs(layout.visualScale - 1) < 0.01, "The visual viewport zoomed to hide a layout failure");
     assert.equal(layout.coarsePointer, vp.mobile, "Dossier rendered with the wrong pointer mode");
-    assert.equal(layout.touchPoints > 0, vp.mobile, "Dossier rendered with the wrong touch capability");
+    assert.equal(layout.hasTouch, vp.mobile, "Dossier rendered with the wrong touch capability");
     assert.equal(layout.theme, vp.theme, "Dossier rendered in the wrong app theme");
     assert.equal(layout.colorScheme, vp.theme, "Native controls use the wrong color scheme");
     assert.equal(layout.buildSha, buildSha, "Dossier rendered from the wrong build");

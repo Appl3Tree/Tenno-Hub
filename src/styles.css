@@ -178,7 +178,7 @@ body,
     .wf-dossier-workbench {
         touch-action: manipulation;
     }
-    .wf-dossier-workbench :is(button, summary, select, a[href], input:not([type="checkbox"], [type="radio"])) {
+    .wf-dossier-workbench :is(button, summary, select, a[href], input:not([type="checkbox"], [type="radio"]), label:has(> input:is([type="checkbox"], [type="radio"]))) {
         min-height: 44px;
         min-width: 44px;
     }

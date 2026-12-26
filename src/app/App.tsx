@@ -205,6 +205,15 @@ function SearchDetailPanel(props: {
         initialFocusRef: closeButtonRef,
     });
 
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+        const active = document.activeElement;
+        if (!active || active === document.body || !dialog.contains(active)) {
+            closeButtonRef.current?.focus({ preventScroll: true });
+        }
+    }, [props.detailRef.kind, props.detailRef.id]);
+
     return (
         <div className="fixed inset-0 z-[70] flex items-center justify-center p-2 sm:p-4 lg:p-6">
             <div
