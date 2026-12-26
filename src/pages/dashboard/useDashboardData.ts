@@ -231,6 +231,7 @@ export function useDashboardData(): DashboardData {
             doneInvasions: s.state.worldState?.doneInvasions ?? EMPTY_DONE_INSTANCES,
             doneNightwaveChallenges: s.state.worldState?.doneNightwaveChallenges ?? EMPTY_DONE_INSTANCES,
             doneEventInstances: s.state.worldState?.doneEventInstances ?? EMPTY_DONE_INSTANCES,
+            hiddenWorldStateCategories: s.state.ui.hiddenWorldStateCategories ?? EMPTY_DONE_INSTANCES,
         })),
     );
 
@@ -403,6 +404,7 @@ export function useDashboardData(): DashboardData {
             spoilerProtectionEnabled: spoilerProtection,
             masteryRank: storeSlice.masteryRank,
         });
+        const hiddenCategories = new Set(storeSlice.hiddenWorldStateCategories);
         const doneInvasions = new Set(storeSlice.doneInvasions);
         const doneActivities = new Set(storeSlice.doneWorldStateActivityInstances);
         const doneEvents = new Set(storeSlice.doneEventInstances);
@@ -424,14 +426,16 @@ export function useDashboardData(): DashboardData {
         );
         return raw.filter((opp) => {
             if (opp.id.startsWith("invasion:")) {
-                return !doneInvasions.has(opp.id.slice("invasion:".length));
+                return !hiddenCategories.has("invasions") && !doneInvasions.has(opp.id.slice("invasion:".length));
             }
             if (opp.id.startsWith("alert:")) {
-                return !doneAlertIds.has(opp.id.slice("alert:".length));
+                return !hiddenCategories.has("alerts") && !doneAlertIds.has(opp.id.slice("alert:".length));
             }
             if (opp.id.startsWith("event:")) {
-                return !doneEventIds.has(opp.id.slice("event:".length));
+                return !hiddenCategories.has("events") && !doneEventIds.has(opp.id.slice("event:".length));
             }
+            if (opp.id.startsWith("baro:") && hiddenCategories.has("baro")) return false;
+            if (opp.id.startsWith("varzia:") && hiddenCategories.has("varzia")) return false;
             return true;
         });
     }, [
@@ -448,6 +452,7 @@ export function useDashboardData(): DashboardData {
         storeSlice.doneInvasions,
         storeSlice.doneWorldStateActivityInstances,
         storeSlice.goals,
+        storeSlice.hiddenWorldStateCategories,
         storeSlice.inventory,
         storeSlice.masteryRank,
         storeSlice.nodeCompleted,

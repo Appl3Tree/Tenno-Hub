@@ -507,7 +507,7 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                     </SettingsSection>
 
                     {/* World Events */}
-                    <SettingsSection title="World Events" description="Choose which categories appear in the notification popup and World State page.">
+                    <SettingsSection title="World Events" description="Choose which categories appear in the notification popup, Dashboard, and World State page.">
                         <div className="space-y-2">
                             {WORLD_STATE_CATEGORIES.map(cat => {
                                 const hidden = hiddenCategories.includes(cat.key);

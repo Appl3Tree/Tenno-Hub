@@ -59,4 +59,46 @@ describe("summarizeVisibleWorldActivities", () => {
         expect(result.remainingNightwave).toBe(0);
         expect(result.doneNightwaveCount).toBe(1);
     });
+
+    it("removes hidden categories from both rows and counts before summarizing", () => {
+        const pendingAlert = {
+            id: "a-pending",
+            description: "Gift of the Lotus",
+            activation: "2026-12-25T10:00:00.000Z",
+            expiry: "2026-12-26T10:00:00.000Z",
+            node: "E Prime (Earth)",
+            missionType: "Exterminate",
+            faction: "Grineer",
+            reward: "Orokin Reactor Blueprint",
+            credits: 0,
+            items: ["Orokin Reactor Blueprint"],
+        };
+        const summary: CurrentWorldActivitySummary = {
+            alerts: [pendingAlert],
+            events: [],
+            invasions: [],
+            nightwave: [],
+            total: 1,
+        };
+        const emptyDone = {
+            doneActivityInstances: [],
+            doneEventInstances: [],
+            doneInvasions: [],
+            doneNightwaveChallenges: [],
+        };
+
+        const visible = summarizeVisibleWorldActivities(summary, emptyDone, []);
+        expect(visible.alerts).toHaveLength(1);
+        expect(visible.total).toBe(1);
+        expect(visible.remainingAlerts).toBe(1);
+        expect(visible.remainingTotal).toBe(1);
+
+        const hiddenAlerts = summarizeVisibleWorldActivities(summary, emptyDone, ["alerts"]);
+        expect(hiddenAlerts.alerts).toEqual([]);
+        expect(hiddenAlerts.total).toBe(0);
+        expect(hiddenAlerts.remainingAlerts).toBe(0);
+        expect(hiddenAlerts.doneAlertsCount).toBe(0);
+        expect(hiddenAlerts.remainingTotal).toBe(0);
+        expect(hiddenAlerts.doneTotal).toBe(0);
+    });
 });

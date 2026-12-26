@@ -31,7 +31,7 @@ import {
 } from "../lib/worldStateCache";
 import { useBelowLgViewport } from "../lib/useIsMobileViewport";
 import { useWorldStateNow, useWorldStateSnapshot } from "../lib/useWorldStateData";
-import type { UserGoalV1, WorldStateCategoryKey } from "../domain/models/userState";
+import type { UserGoalV1 } from "../domain/models/userState";
 import { useVisibleWorldActivitySummary } from "../lib/useVisibleWorldActivitySummary";
 import {
     compareInvasionRewardPrices,
@@ -2526,7 +2526,6 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
     const doneEventInstances = useTrackerStore((s) => s.state.worldState?.doneEventInstances ?? EMPTY_COMPLETION_IDS);
     const doneActivityInstances = useTrackerStore((s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_COMPLETION_IDS);
     const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
-    const hiddenWorldStateCategories = useTrackerStore((s) => s.state.ui.hiddenWorldStateCategories ?? EMPTY_COMPLETION_IDS);
     const inventory = useTrackerStore((s) => s.state.inventory);
     const mastery = useTrackerStore((s) => s.state.mastery);
     const isInvasionDone = (id: string) => doneInvasions.includes(id);
@@ -2536,7 +2535,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
             {/* Nightwave challenges */}
             {hasNightwave && data.nightwave && <NightwaveSection nightwave={{ ...data.nightwave, activeChallenges: currentNightwaveChallenges }} />}
 
-            {currentAlerts.length > 0 && !hiddenWorldStateCategories.includes("alerts" as WorldStateCategoryKey) && (() => {
+            {currentAlerts.length > 0 && (() => {
                 const sortedAlerts = currentAlerts.slice().sort((a, b) => {
                     const aKey = alertCompletionKey(a);
                     const bKey = alertCompletionKey(b);

@@ -210,6 +210,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
 
     const opportunities = useMemo<LiveOpportunity[]>(() => {
         if (!data || !liveOppModule) return [];
+        const hidden = new Set(hiddenWorldStateCategories);
         return liveOppModule.buildLiveOpportunities({
             snapshot,
             now,
@@ -219,16 +220,23 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
             starChartCompletedNodes: nodeCompleted,
             spoilerProtectionEnabled: spoilerProtection,
             masteryRank,
+        }).filter((opp) => {
+            if (opp.id.startsWith("alert:") && hidden.has("alerts")) return false;
+            if (opp.id.startsWith("event:") && hidden.has("events")) return false;
+            if (opp.id.startsWith("invasion:") && hidden.has("invasions")) return false;
+            if (opp.id.startsWith("baro:") && hidden.has("baro")) return false;
+            if (opp.id.startsWith("varzia:") && hidden.has("varzia")) return false;
+            return true;
         });
-    }, [completedPrereqs, data, goals, inventory, liveOppModule, masteryRank, nodeCompleted, now, snapshot, spoilerProtection]);
+    }, [completedPrereqs, data, goals, hiddenWorldStateCategories, inventory, liveOppModule, masteryRank, nodeCompleted, now, snapshot, spoilerProtection]);
 
     const summary = useMemo(
         () =>
             buildLiveBellSummary({
-                invasions: isHidden("invasions") ? [] : activitySummary.invasions,
-                alerts: isHidden("alerts") ? [] : activitySummary.alerts,
-                events: isHidden("events") ? [] : activitySummary.events,
-                nightwave: isHidden("nightwave") ? [] : activitySummary.nightwave,
+                invasions: activitySummary.invasions,
+                alerts: activitySummary.alerts,
+                events: activitySummary.events,
+                nightwave: activitySummary.nightwave,
                 opportunities,
                 inventory,
                 mastery,
@@ -238,7 +246,6 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                 doneEvents: new Set(doneEventInstances),
                 doneNightwave: new Set(doneNightwaveChallenges),
             }),
-        // eslint-disable-next-line react-hooks/exhaustive-deps
         [
             activitySummary.alerts,
             activitySummary.events,
@@ -248,7 +255,6 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
             doneEventInstances,
             doneInvasions,
             doneNightwaveChallenges,
-            hiddenWorldStateCategories,
             inventory,
             mastery,
             now,
