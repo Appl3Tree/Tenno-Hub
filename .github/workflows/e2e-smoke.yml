@@ -25,6 +25,8 @@ jobs:
           node-version: "24.24.0"
           cache: npm
       - run: npm ci
+      - name: Validate Star Chart identities and coverage
+        run: npm run validate:starchart
       - name: Cache verified catalog media pack
         uses: actions/cache@v4
         with:

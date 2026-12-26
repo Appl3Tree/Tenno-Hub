@@ -1,32 +1,15 @@
-import { currencyRewardDisplayName } from "../../domain/items/currencyRewardData";
-// StarChartMap — the main interactive SVG star chart canvas.
-// Extracted from StarChart.tsx as part of Phase 5 file decomposition.
-
-import { useEffect, useMemo, useRef, useState } from "react";
-import { InfoHint } from "../../ui/components/InfoHint";
-import { getCurrencyRewardsForSource } from "../../catalog/items/currencyRewards";
-import { currencySourceForStarChartNode, type CurrencyReward } from "../../domain/items/currencyRewardData";
-import type { Dispatch, ReactNode, SetStateAction } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import type { Dispatch, KeyboardEvent, MouseEvent, ReactNode, SetStateAction } from "react";
 import { STAR_CHART_DATA } from "../../domain/catalog/starChart";
-import type { NodeId, PlanetId, StarChartNode, StarChartPlanet } from "../../domain/models/starChart";
-import { getRegionResourcesForPlanet } from "../../domain/catalog/starChart/regionResources";
-import { describePrereqCondition, PREREQ_REGISTRY } from "../../catalog/prereqs/prereqRegistry";
-import { PR } from "../../domain/ids/prereqIds";
-import { canAccessDuviriStarChart, canAccessTauStarChart } from "./starChartAccess";
-import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
-import { getUnlockedStarChartDestinationIds } from "../../domain/logic/starChartUnlocks";
+import { PLANET_ENTRY_NODE_IDS } from "../../domain/catalog/starChart/exportRegions";
 import { deriveStarChartNodeLockState } from "../../domain/catalog/starChart/starChartTopology";
-import { getExportRegionJunctionMeta, PLANET_ENTRY_NODE_IDS } from "../../domain/catalog/starChart/exportRegions";
+import { PR } from "../../domain/ids/prereqIds";
+import { getUnlockedStarChartDestinationIds } from "../../domain/logic/starChartUnlocks";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
-import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { CatalogThumb } from "../../components/media/CatalogThumb";
+import type { PlanetId, StarChartNode, StarChartPlanet } from "../../domain/models/starChart";
 import { useTrackerStore } from "../../store/store";
-import { getDropSourcesForStarChartNode } from "../../domain/catalog/starChart/nodeDropSourceMap";
-import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
-import { getGoalCatalogKind, getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
 import {
     EMPTY_NODE_COMPLETED,
-    DEFAULT_NODE_GROUP_TAB,
     VORS_PRIZE_IMPLIES_COMPLETED,
     clamp,
     lerp,
@@ -54,208 +37,46 @@ import {
     getPlanetRadius,
     groupPlanetNodesForDisplay,
 } from "./starChartMapData";
-import type { ItemRow } from "./starChartUtils";
-import { dedupeItemsByName, itemNameKey } from "./starChartUtils";
-import { buildDropMetaLookup, type DropMeta, type DropMetaLookup } from "./dropMetaLookup";
-import type {
-    ViewBox,
-    NodeGroupKind,
-    NodeGroup,
-    NodeLayout,
-    PlanetLayout,
-    TabSpec,
-} from "./starChartMapData";
+import type { NodeGroup, NodeLayout, PlanetLayout, ViewBox } from "./starChartMapData";
 
-// ── Drop-meta helpers ────────────────────────────────────────────────────────
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+const EMPTY_INTRINSICS: Record<string, number> = {};
+const CONTROL = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] px-2.5 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]";
+const BADGE = "inline-flex min-w-5 items-center justify-center rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-dialog)] px-1 text-[10px] leading-4 font-semibold tracking-normal text-[color:var(--wf-accent-text)] tabular-nums";
+const NATAHGASA = "region:tau_natahgasa";
+const ORIGIN_OVERVIEW: ViewBox = { x: -102, y: -104, w: 292, h: 292 };
+const PROXIMA_OVERVIEW: ViewBox = { x: -95, y: -60, w: 301, h: 185 };
+const TAU_OVERVIEW: ViewBox = { x: -91, y: 78, w: 264, h: 130 };
 
-/** Strip leading quantity from a drop table item name: "400X Circuits" → "Circuits", "2X Orokin Cell" → "Orokin Cell" */
-function stripQtyPrefix(name: string): string {
-    return name.replace(/^\s*[\d,]+\s*[xX]\s+/i, "").replace(/^\s*\d[\d,]*\s+/, "").trim();
+function subscribeReducedMotion(callback: () => void) {
+    if (typeof window.matchMedia !== "function") return () => {};
+    const media = window.matchMedia(REDUCED_MOTION);
+    media.addEventListener("change", callback);
+    return () => media.removeEventListener("change", callback);
 }
 
-type RotationItem = {
-    key: string;
-    displayName: string;
-    baseName: string;
-    catalogId: CatalogId | null;
-    meta: DropMeta;
-};
-
-function normItemKey(s: string): string {
-    return String(s ?? "").toLowerCase().replace(/\s+/g, " ").trim();
+function getReducedMotion() {
+    return typeof window.matchMedia === "function" && window.matchMedia(REDUCED_MOTION).matches;
 }
 
-const BARE_COMPONENT_DISPLAY_NAME_RE =
-    /^(?:(?:left|right|upper|lower|main)\s+)?(?:blueprint|barrel|blade|handle|hilt|receiver|stock|gauntlet|chassis|neuroptics|systems|limb|string|grip|link|pouch|stars|disc|ornament|head|motor|heatsink|carapace|cerebrum|harness|wings|fuselage|engines|engine|avionics|cortex|pod|weapon\s+pod|buckle|band|collar|boot|guard|rivet|casing|core|shell|frame|tube|chamber|trigger|slide|bolt|plate|fin|claw|chain|blade\s+guard)(?:\s+blueprint)?$/i;
-
-function resolveObtainableItemDisplayName(catalogId: string | null | undefined, fallbackName: string): string {
-    const trimmedFallback = String(fallbackName ?? "").trim();
-    if (!catalogId || catalogId.startsWith("region_resource:")) return trimmedFallback;
-
-    const record = FULL_CATALOG.recordsById[catalogId as CatalogId];
-    const catalogDisplay = record?.displayName?.trim() ?? "";
-
-    const isBare = (value: string) => BARE_COMPONENT_DISPLAY_NAME_RE.test(value.trim());
-
-    if (catalogDisplay && !isBare(catalogDisplay)) {
-        if (!trimmedFallback || isBare(trimmedFallback)) {
-            return catalogDisplay;
-        }
-        const strippedFallback = stripQtyPrefix(trimmedFallback);
-        if (
-            strippedFallback === trimmedFallback
-            && catalogDisplay.length > trimmedFallback.length
-            && catalogDisplay.toLowerCase().endsWith(trimmedFallback.toLowerCase())
-            && !/^(?:lith|meso|neo|axi|requiem)\s+[a-z0-9]+$/i.test(trimmedFallback)
-        ) {
-            return catalogDisplay;
-        }
-    }
-
-    const candidate = catalogDisplay || trimmedFallback;
-    if (isBare(candidate) && catalogId.endsWith("Blueprint")) {
-        const resultCatalogId = catalogId.slice(0, -"Blueprint".length) as CatalogId;
-        const resultDisplay = FULL_CATALOG.recordsById[resultCatalogId]?.displayName?.trim() ?? "";
-        if (resultDisplay && !isBare(resultDisplay)) {
-            return /\bblueprint$/i.test(resultDisplay) ? resultDisplay : `${resultDisplay} Blueprint`;
-        }
-    }
-
-    return trimmedFallback || catalogDisplay;
+function isSelectable(planet: StarChartPlanet) {
+    return planet.selectable !== false || planet.id === NATAHGASA;
 }
 
-function disambiguateItemRows(items: readonly ItemRow[]): ItemRow[] {
-    return items.map((it) => {
-        const resolved = resolveObtainableItemDisplayName(it.catalogId, it.name);
-        return resolved === it.name ? it : { ...it, name: resolved };
-    });
+function screenScale(size: { width: number; height: number }, view: ViewBox) {
+    return Math.min(size.width / view.w, size.height / view.h);
 }
 
-type DisplayCurrencyReward = {
-    key: string;
-    reward: CurrencyReward;
-    slotCount: number;
-    combinedChanceValue: number | null;
-};
-
-const ROTATION_SORT_ORDER: Record<string, number> = { A: 0, B: 1, C: 2 };
-const INDEX_RISK_SORT_ORDER: Record<string, number> = { Low: 0, Medium: 1, High: 2 };
-
-function combineAndSortCurrencyRewards(rewards: readonly CurrencyReward[]): DisplayCurrencyReward[] {
-    const groups = new Map<string, DisplayCurrencyReward>();
-
-    for (const reward of rewards) {
-        const totalUnits = reward.bundleCount * reward.unitsPerBundle;
-        const displayCurrency = currencyRewardDisplayName(reward);
-        const rotation = reward.indexWager ? "" : (reward.context.rotation ?? "");
-        const canCombineSlots =
-            !reward.indexWager
-            && reward.chance.kind !== "unknown"
-            && reward.chance.semantics === "table-slot";
-        const triggerKey = reward.chance.kind === "conditional"
-            ? (reward.chance.trigger.kind === "known"
-                ? `known:${reward.chance.trigger.value}:${reward.chance.trigger.semantics}`
-                : `unknown:${reward.chance.trigger.reason}`)
-            : "";
-
-        const groupKey = canCombineSlots
-            ? [
-                reward.sourceId,
-                reward.context.tableId ?? "",
-                reward.context.gameMode ?? "",
-                reward.context.stageLabel ?? "",
-                rotation,
-                reward.context.isEvent ? "1" : "0",
-                reward.currencyId,
-                displayCurrency,
-                String(totalUnits),
-                reward.chance.kind,
-                triggerKey,
-            ].join("|")
-            : reward.id;
-
-        const chanceVal = reward.chance.kind === "unknown" ? null : reward.chance.value;
-        const existing = groups.get(groupKey);
-        if (!existing) {
-            groups.set(groupKey, {
-                key: groupKey,
-                reward,
-                slotCount: 1,
-                combinedChanceValue: chanceVal,
-            });
-        } else {
-            existing.slotCount += 1;
-            if (existing.combinedChanceValue !== null && chanceVal !== null) {
-                existing.combinedChanceValue = Math.min(1, existing.combinedChanceValue + chanceVal);
-            }
-        }
-    }
-
-    return Array.from(groups.values()).sort((a, b) => {
-        const riskA = a.reward.indexWager ? (INDEX_RISK_SORT_ORDER[a.reward.indexWager.risk] ?? 3) : -1;
-        const riskB = b.reward.indexWager ? (INDEX_RISK_SORT_ORDER[b.reward.indexWager.risk] ?? 3) : -1;
-        if (riskA !== riskB) return riskA - riskB;
-
-        const rotA = a.reward.context.rotation ? (ROTATION_SORT_ORDER[a.reward.context.rotation.toUpperCase()] ?? 3) : 4;
-        const rotB = b.reward.context.rotation ? (ROTATION_SORT_ORDER[b.reward.context.rotation.toUpperCase()] ?? 3) : 4;
-        if (rotA !== rotB) return rotA - rotB;
-
-        const chanceA = a.combinedChanceValue ?? -1;
-        const chanceB = b.combinedChanceValue ?? -1;
-        if (Math.abs(chanceB - chanceA) > 1e-9) return chanceB - chanceA;
-
-        const unitsA = a.reward.bundleCount * a.reward.unitsPerBundle;
-        const unitsB = b.reward.bundleCount * b.reward.unitsPerBundle;
-        if (unitsB !== unitsA) return unitsB - unitsA;
-
-        return currencyRewardDisplayName(a.reward).localeCompare(currencyRewardDisplayName(b.reward))
-            || a.key.localeCompare(b.key);
-    });
+function worldAtClient(rect: DOMRect, view: ViewBox, clientX: number, clientY: number) {
+    const scale = screenScale(rect, view);
+    return {
+        x: view.x + (clientX - rect.left - (rect.width - view.w * scale) / 2) / scale,
+        y: view.y + (clientY - rect.top - (rect.height - view.h * scale) / 2) / scale,
+    };
 }
 
-function findCatalogIdForRewardName(name: string, catalogNameMap: Map<string, string>): CatalogId | null {
-    const trimmed = String(name ?? "").trim();
-    if (!trimmed) return null;
-
-    const normalized = normItemKey(trimmed);
-    const withoutBlueprint = normalized.replace(/\s+blueprint$/, "").trim();
-    const candidates = [normalized, withoutBlueprint].filter(Boolean);
-
-    for (const candidate of candidates) {
-        const direct = catalogNameMap.get(candidate);
-        if (direct) return direct as CatalogId;
-
-        const hits = (FULL_CATALOG.nameIndex[candidate] ?? []).filter((id) => String(id).startsWith("items:"));
-        if (hits.length === 1) return hits[0] as CatalogId;
-    }
-
-    return null;
-}
-
-function resolveDropMeta(it: ItemRow, dropSources: string[], lookup: DropMetaLookup): DropMeta | null {
-    const key = normItemKey(it.name);
-    for (const sid of dropSources) {
-        const entry = lookup[sid]?.[key];
-        if (entry) return entry;
-    }
-    return null;
-}
-
-function formatChance(chance: number): string {
-    if (chance >= 10) return `${chance.toFixed(2)}%`;
-    if (chance >= 1) return `${chance.toFixed(2)}%`;
-    return `${chance.toFixed(2)}%`;
-}
-
-const RARITY_CLASSES: Record<string, string> = {
-    common: "text-[color:var(--wf-text)]",
-    uncommon: "text-[color:var(--wf-success)]",
-    rare: "text-[color:var(--wf-info)]",
-    legendary: "text-[color:var(--wf-warning)]",
-};
-
-function rarityClass(rarity: string): string {
-    return RARITY_CLASSES[rarity.toLowerCase()] ?? "text-[color:var(--wf-text-muted)]";
+function badgeWidth(count: number) {
+    return count ? Math.max(20, String(count).length * 7 + 10) + 5 : 0;
 }
 
 function tauMissionGlyph(missionType: string): ReactNode {
@@ -287,8 +108,6 @@ function tauMissionGlyph(missionType: string): ReactNode {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-
-const EMPTY_INTRINSICS: Record<string, number> = {};
 
 // Authoritative DE inter-planet rail graph for the overview chart.
 const INTERPLANETARY_RAIL_LINKS: ReadonlyArray<readonly [string, string]> = [
@@ -332,17 +151,18 @@ function projectWorldToOverlayPx(
     return { x, y };
 }
 
-function estimateNodeLabelSize(text: string): { w: number; h: number } {
-    let w = 12;
+function estimateNodeLabelSize(text: string, compact = false): { w: number; h: number } {
+    let w = compact ? 8 : 12;
+    const scale = compact ? 0.76 : 1;
     const upper = text.toUpperCase();
     for (let i = 0; i < upper.length; i++) {
         const ch = upper[i];
-        if (ch === " ") w += 6.5;
-        else if (ch === "I" || ch === "1" || ch === "." || ch === "'") w += 7.0;
-        else if (ch === "M" || ch === "W") w += 12.6;
-        else w += 10.6;
+        if (ch === " ") w += 6.5 * scale;
+        else if (ch === "I" || ch === "1" || ch === "." || ch === "'") w += 7.0 * scale;
+        else if (ch === "M" || ch === "W") w += 12.6 * scale;
+        else w += 10.6 * scale;
     }
-    return { w: Math.ceil(w), h: 20 };
+    return { w: Math.ceil(w), h: compact ? 17 : 20 };
 }
 
 function boxOverlapArea(a: ScreenBox, b: ScreenBox, pad = 0): number {
@@ -352,181 +172,56 @@ function boxOverlapArea(a: ScreenBox, b: ScreenBox, pad = 0): number {
     return oy > 0 ? ox * oy : 0;
 }
 
-function describeHubRole(node: StarChartNode): string {
-    const id = String(node.id).toLowerCase();
-    const name = String(node.name ?? "").toLowerCase();
-    if (id.includes("maroos-bazaar") || name.includes("maroo")) {
-        return "Trading Hub — Ayatan Sculpture hunts and player-to-player trading.";
-    }
-    if (id.includes("iron-wake") || name.includes("iron wake")) {
-        return "Steel Meridian Outpost — Palladino and weekly Riven Sliver exchange.";
-    }
-    if (id.includes("dormizone") || name.includes("dormizone")) {
-        return "Personal Quarters — Zariman Dormizone and Acrithis vendor access.";
-    }
-    if (id.includes("cetus") || name.includes("cetus")) {
-        return "Open-World Hub — Ostrons, The Quills, and Plains of Eidolon access.";
-    }
-    if (id.includes("fortuna") || name.includes("fortuna")) {
-        return "Open-World Hub — Solaris United, Vox Solaris, Ventkids, and Orb Vallis access.";
-    }
-    if (id.includes("necralisk") || name.includes("necralisk")) {
-        return "Open-World Hub — Entrati, Necraloid, and Cambion Drift access.";
-    }
-    if (id.includes("chrysalith") || name.includes("chrysalith")) {
-        return "Syndicate Hub — The Holdfasts and Zariman Ten Zero bounties.";
-    }
-    if (id.includes("sanctum-anatomica") || name.includes("sanctum anatomica")) {
-        return "Syndicate Hub — Cavia, Deep Archimedea, and Albrecht's Laboratories.";
-    }
-    if (id.includes("central-mall") || name.includes("höllvania central mall") || name.includes("hollvania central mall")) {
-        return "Syndicate Hub — The Hex, 1999 bounties, and POM-2 access.";
-    }
-    if (id.includes("pontis-tower") || name.includes("pontis tower")) {
-        return "Railjack Hub — Uranus Proxima outpost.";
-    }
-    if (name.includes("relay")) {
-        return "Tenno Relay — Syndicate rooms, Cephalon Simaris, Darvo's Market, and Baro Ki'Teer visits.";
-    }
-    return "Social Hub / Relay";
-}
-
-export default function StarChartMap(props: {
+export default function StarChartMap({
+    isInModal,
+    vb,
+    setVb,
+    selectedPlanetId,
+    setSelectedPlanetId,
+    selectedGroupKey,
+    setSelectedGroupKey,
+    steelPathMode,
+    tauVisuals = false,
+    planetFilter = isInMainMap,
+    matchingNodeIds,
+    nodeBadges,
+    planetBadges,
+    nodeProgress,
+    onInspectPlanet,
+}: {
     isInModal: boolean;
     vb: ViewBox;
     setVb: Dispatch<SetStateAction<ViewBox>>;
     selectedPlanetId: PlanetId | null;
     setSelectedPlanetId: Dispatch<SetStateAction<PlanetId | null>>;
-    selectedPlanetName: string | null;
     selectedGroupKey: string | null;
     setSelectedGroupKey: Dispatch<SetStateAction<string | null>>;
-    selectedTab: NodeGroupKind;
-    setSelectedTab: Dispatch<SetStateAction<NodeGroupKind>>;
-    selectedGroupDisplayName: string | null;
-    tabsForPanel: TabSpec[];
-    activeTab: TabSpec | null;
-    focusedTitle: string | null;
-    showDropsPanel: boolean;
-    /** 6.5: Junction inspector — populated when the selected node is a junction */
-    junctionNode: StarChartNode | null;
-    /** Mission node metadata — populated when the selected node is a mission node */
-    selectedMissionNode?: StarChartNode | null;
-    /** 4.4: Base node ID for the selected group (for node completion tracking) */
-    selectedGroupBaseNodeId: NodeId | null;
-    /** Whether we're tracking Steel Path completions instead of normal ones */
     steelPathMode: boolean;
-    /** Toggle completion mode from the in-canvas Navigation rail. */
-    setSteelPathMode?: (mode: boolean) => void;
-    /** Navigate to a different system or alternate map view. */
-    setMainMapMode: (mode: "normal" | "proxima" | "duviri" | "tau") => void;
-    /** Drop metadata lookup for rotation/chance/rarity display */
-    dropMetaLookup?: DropMetaLookup;
-    /** Hide the Proxima / Duviri nav buttons — true when already inside a sub-map */
-    hideAlternateMaps?: boolean;
-    /** Use the in-game Tau planet and mission marker treatment. */
     tauVisuals?: boolean;
-    /** Optional filter controlling which planets appear — defaults to isInMainMap */
-    planetFilter?: (p: StarChartPlanet) => boolean;
+    planetFilter?: (planet: StarChartPlanet) => boolean;
+    matchingNodeIds?: ReadonlySet<string>;
+    nodeBadges?: ReadonlyMap<string, readonly string[]>;
+    planetBadges?: ReadonlyMap<string, readonly string[]>;
+    nodeProgress?: ReadonlyMap<string, { done: boolean; lockReason?: string }>;
+    onInspectPlanet?: (id: string) => void;
 }) {
-    const { spoilerProtection } = useFarmingPlannerPreferences();
-    const {
-        isInModal,
-        vb,
-        setVb,
-        selectedPlanetId,
-        setSelectedPlanetId,
-        selectedPlanetName,
-        selectedGroupKey,
-        setSelectedGroupKey,
-        selectedTab,
-        setSelectedTab,
-        selectedGroupDisplayName,
-        tabsForPanel,
-        activeTab,
-        focusedTitle,
-        showDropsPanel,
-        junctionNode,
-        selectedMissionNode,
-        selectedGroupBaseNodeId,
-        steelPathMode,
-        setSteelPathMode,
-        setMainMapMode,
-        dropMetaLookup: dropMetaLookupProp,
-        hideAlternateMaps = false,
-        tauVisuals = false,
-        planetFilter = isInMainMap,
-    } = props;
-
-    const dropMetaLookup = useMemo<DropMetaLookup>(
-        () => dropMetaLookupProp ?? buildDropMetaLookup(),
-        [dropMetaLookupProp],
+    const hasNodeProgress = nodeProgress !== undefined;
+    const nodeCompletedMap = useTrackerStore((s) => hasNodeProgress ? EMPTY_NODE_COMPLETED : s.state.missions?.nodeCompleted ?? EMPTY_NODE_COMPLETED);
+    const spNodeCompletedMap = useTrackerStore((s) => hasNodeProgress ? EMPTY_NODE_COMPLETED : s.state.missions?.steelPathNodeCompleted ?? EMPTY_NODE_COMPLETED);
+    const baseCompletedPrereqs = useTrackerStore((s) => hasNodeProgress ? EMPTY_NODE_COMPLETED : s.state.prereqs?.completed ?? EMPTY_NODE_COMPLETED);
+    const railjackIntrinsics = useTrackerStore((s) => hasNodeProgress ? EMPTY_INTRINSICS : s.state.intrinsics?.railjack ?? EMPTY_INTRINSICS);
+    const inventoryCounts = useTrackerStore((s) => hasNodeProgress ? EMPTY_INTRINSICS : s.state.inventory?.counts ?? EMPTY_INTRINSICS);
+    const masteryRank = useTrackerStore((s) => hasNodeProgress ? null : s.state.player?.masteryRank ?? null);
+    const completedPrereqs = useMemo(
+        () => hasNodeProgress ? EMPTY_NODE_COMPLETED : deriveCompletedMap(baseCompletedPrereqs, [], masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts),
+        [hasNodeProgress, baseCompletedPrereqs, masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts],
     );
-
-    // 6.5: Build prereq label index for junction inspector
-    const prereqLabelIndex = useMemo(() => {
-        const m: Record<string, string> = {};
-        for (const d of PREREQ_REGISTRY) {
-            m[d.id] = d.label;
-        }
-        return m;
-    }, []);
-
-    const junctionPrereqDef = useMemo(() => {
-        if (!junctionNode) return undefined;
-        const prereqId = junctionNode.id.replace(/^node:/, "");
-        return PREREQ_REGISTRY.find((def) => def.id === prereqId);
-    }, [junctionNode]);
-
-    const selectedBaseNode = useMemo(
-        () => selectedGroupBaseNodeId
-            ? STAR_CHART_DATA.nodes.find((node) => node.id === selectedGroupBaseNodeId) ?? null
-            : null,
-        [selectedGroupBaseNodeId],
-    );
-
-    // 6.5: Derive unlocked planet name for junction node
-    const planetsById = useMemo(() => {
-        const m = new Map<string, StarChartPlanet>();
-        for (const p of STAR_CHART_DATA.planets) m.set(p.id, p);
-        return m;
-    }, []);
-
-    // Inventory ownership — used to decorate loot panel items
-    const inventory = useTrackerStore((s) => s.state.inventory);
-    const goals = useTrackerStore((s) => s.state.goals ?? []);
-    const setCount = useTrackerStore((s) => s.setCount);
-
-    // 4.4: Per-node completion tracking
-    const setNodeCompleted        = useTrackerStore((s) => s.setNodeCompleted);
-    const setBulkNodesCompleted   = useTrackerStore((s) => s.setBulkNodesCompleted);
-    const setSteelPathNodeCompleted      = useTrackerStore((s) => s.setSteelPathNodeCompleted);
-    const setBulkSteelPathNodesCompleted = useTrackerStore((s) => s.setBulkSteelPathNodesCompleted);
-    const nodeCompletedMap       = useTrackerStore((s) => s.state.missions?.nodeCompleted       ?? EMPTY_NODE_COMPLETED);
-    const spNodeCompletedMap     = useTrackerStore((s) => s.state.missions?.steelPathNodeCompleted ?? EMPTY_NODE_COMPLETED);
-    const baseCompletedPrereqs  = useTrackerStore((s) => s.state.prereqs?.completed            ?? EMPTY_NODE_COMPLETED);
-    const accountObservations    = useTrackerStore((s) => s.state.accountObservations);
-    const railjackIntrinsics    = useTrackerStore((s) => s.state.intrinsics?.railjack          ?? EMPTY_INTRINSICS);
-    const inventoryCounts       = useTrackerStore((s) => s.state.inventory?.counts             ?? EMPTY_INTRINSICS);
-    const masteryRank           = useTrackerStore((s) => s.state.player?.masteryRank ?? null);
-    const completedPrereqs      = useMemo(
-        () => deriveCompletedMap(baseCompletedPrereqs, [], masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts),
-        [baseCompletedPrereqs, masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts],
-    );
-    // Spoiler-gated maps require their explicit quest marks. Progress derived
-    // from other profile data must not reveal a chart the user has not marked.
-    const canViewDuviriMap = canAccessDuviriStarChart(completedPrereqs, spoilerProtection);
-    const canViewTauMap = canAccessTauStarChart(completedPrereqs, spoilerProtection);
-
-    // When in Steel Path mode, setters and raw map point to the SP tracking store.
-    const activeSetNodeCompleted      = steelPathMode ? setSteelPathNodeCompleted      : setNodeCompleted;
-    const activeSetBulkNodesCompleted = steelPathMode ? setBulkSteelPathNodesCompleted : setBulkNodesCompleted;
-    const activeRawNodeMap            = steelPathMode ? spNodeCompletedMap             : nodeCompletedMap;
-
     // Merge prereq-derived completions with manually tracked ones.
     // Manual entries always win (so a user can un-check a derived node if desired).
     // In Steel Path mode there are no prereq derivations — everything is manual.
     const effectiveNodeCompletedMap = useMemo(() => {
-        if (steelPathMode) return activeRawNodeMap;
+        if (hasNodeProgress) return EMPTY_NODE_COMPLETED;
+        if (steelPathMode) return spNodeCompletedMap;
         const derived: Record<string, boolean> = completedPrereqs[PR.VORS_PRIZE]
             ? { ...VORS_PRIZE_IMPLIES_COMPLETED }
             : {};
@@ -536,16 +231,20 @@ export default function StarChartMap(props: {
             }
         }
         return { ...derived, ...nodeCompletedMap };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [steelPathMode, completedPrereqs, nodeCompletedMap, spNodeCompletedMap]);
+    }, [hasNodeProgress, steelPathMode, completedPrereqs, nodeCompletedMap, spNodeCompletedMap]);
 
     // Derive which planets are unlocked from completed junctions.
     // Earth is the starting planet; Venus and Mercury have separate junctions.
     const unlockedPlanetIds = useMemo(
-        () => getUnlockedStarChartDestinationIds(completedPrereqs, nodeCompletedMap),
-        [completedPrereqs, nodeCompletedMap],
+        () => hasNodeProgress ? undefined : getUnlockedStarChartDestinationIds(completedPrereqs, nodeCompletedMap),
+        [hasNodeProgress, completedPrereqs, nodeCompletedMap],
     );
 
+    const prefersReducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
+    const chartId = useId();
+    const paintId = (id: string) => `${chartId}-${id}`;
+    const paint = (id: string) => `url(#${paintId(id)})`;
+    const quickJumpId = `${chartId}-jump`;
     const svgRef = useRef<SVGSVGElement | null>(null);
     const vbRef = useRef<ViewBox>(vb);
     useEffect(() => {
@@ -556,15 +255,28 @@ export default function StarChartMap(props: {
     const zoomAnimTargetRef = useRef<ViewBox | null>(null);
     const zoomAnimRafRef = useRef<number | null>(null);
 
-    function cancelZoomAnim() {
+    const cancelZoomAnim = useCallback(() => {
         if (zoomAnimRafRef.current !== null) {
             cancelAnimationFrame(zoomAnimRafRef.current);
             zoomAnimRafRef.current = null;
         }
         zoomAnimTargetRef.current = null;
-    }
+    }, []);
+
+    useEffect(() => cancelZoomAnim, [cancelZoomAnim]);
+    useEffect(() => {
+        const target = zoomAnimTargetRef.current;
+        if (!prefersReducedMotion || !target) return;
+        cancelZoomAnim();
+        setVb(target);
+    }, [prefersReducedMotion, cancelZoomAnim, setVb]);
 
     function animateToVb(target: ViewBox) {
+        if (prefersReducedMotion) {
+            cancelZoomAnim();
+            setVb(target);
+            return;
+        }
         zoomAnimTargetRef.current = target;
         if (zoomAnimRafRef.current !== null) return; // loop already running
 
@@ -588,7 +300,7 @@ export default function StarChartMap(props: {
             const nh = lerp(cur.h, tgt.h, alpha);
 
             // Stop animating once within 0.3 world-units of target
-            if (Math.abs(nw - tgt.w) < 0.3 && Math.abs(nx - tgt.x) < 0.3 && Math.abs(ny - tgt.y) < 0.3) {
+            if (Math.abs(nw - tgt.w) < 0.3 && Math.abs(nh - tgt.h) < 0.3 && Math.abs(nx - tgt.x) < 0.3 && Math.abs(ny - tgt.y) < 0.3) {
                 setVb(tgt);
                 zoomAnimTargetRef.current = null;
                 return;
@@ -604,79 +316,27 @@ export default function StarChartMap(props: {
     // If the pointer moved enough to be considered a drag, suppress all click handlers for this gesture.
     const suppressClickRef = useRef<boolean>(false);
 
-    const [boundsTick, setBoundsTick] = useState(0);
-
-    // cache pixel size of the SVG
     const [svgSize, setSvgSize] = useState<{ w: number; h: number } | null>(null);
-
-    // hide heavy HTML labels while dragging
     const [isDragging, setIsDragging] = useState(false);
-
-    // Panel UX state (end-user friendly), scoped to the active node/tab selection
     const [showLegend, setShowLegend] = useState(false);
-    const panelSelectionKey = `${selectedGroupKey ?? ""}:${selectedTab}`;
-    const [panelUxState, setPanelUxState] = useState<{
-        key: string;
-        showDebugSources: boolean;
-        itemFilter: string;
-        rotationFilter: "A" | "B" | "C" | null;
-    }>({
-        key: panelSelectionKey,
-        showDebugSources: false,
-        itemFilter: "",
-        rotationFilter: null,
-    });
-    const showDebugSources = panelUxState.key === panelSelectionKey ? panelUxState.showDebugSources : false;
-    const itemFilter = panelUxState.key === panelSelectionKey ? panelUxState.itemFilter : "";
-    const rotationFilter = panelUxState.key === panelSelectionKey ? panelUxState.rotationFilter : null;
-    const setShowDebugSources = (next: boolean | ((prev: boolean) => boolean)) => {
-        setPanelUxState((prev) => {
-            const current = prev.key === panelSelectionKey ? prev.showDebugSources : false;
-            return {
-                key: panelSelectionKey,
-                showDebugSources: typeof next === "function" ? next(current) : next,
-                itemFilter: prev.key === panelSelectionKey ? prev.itemFilter : "",
-                rotationFilter: prev.key === panelSelectionKey ? prev.rotationFilter : null,
-            };
-        });
-    };
-    const setItemFilter = (next: string) => {
-        setPanelUxState((prev) => ({
-            key: panelSelectionKey,
-            showDebugSources: prev.key === panelSelectionKey ? prev.showDebugSources : false,
-            itemFilter: next,
-            rotationFilter: prev.key === panelSelectionKey ? prev.rotationFilter : null,
-        }));
-    };
-    const setRotationFilter = (next: "A" | "B" | "C" | null) => {
-        setPanelUxState((prev) => ({
-            key: panelSelectionKey,
-            showDebugSources: prev.key === panelSelectionKey ? prev.showDebugSources : false,
-            itemFilter: prev.key === panelSelectionKey ? prev.itemFilter : "",
-            rotationFilter: next,
-        }));
-    };
+    const [focusedTargetKey, setFocusedTargetKey] = useState<string | null>(null);
+    const [quickJumpValue, setQuickJumpValue] = useState("");
 
     useEffect(() => {
         const svg = svgRef.current;
         if (!svg) return;
-
-        const update = () => {
-            setBoundsTick((x) => x + 1);
-            const r = svg.getBoundingClientRect();
-            if (r.width > 0 && r.height > 0) setSvgSize({ w: r.width, h: r.height });
-        };
-
-        update();
-
-        const ro = new ResizeObserver(() => update());
-        ro.observe(svg);
-        return () => ro.disconnect();
+        const observer = new ResizeObserver(([entry]) => {
+            const { width, height } = entry.contentRect;
+            if (width > 0 && height > 0) {
+                setSvgSize((previous) => previous?.w === width && previous.h === height ? previous : { w: width, h: height });
+            }
+        });
+        observer.observe(svg);
+        return () => observer.disconnect();
     }, []);
 
-    const scale = useMemo(() => viewBoxToScale(vb), [vb]);
-    const revealRaw = useMemo(() => nodeRevealAlpha(scale), [scale]);
-    const reveal = useMemo(() => smoothstep01(revealRaw), [revealRaw]);
+    const scale = viewBoxToScale(vb);
+    const reveal = smoothstep01(nodeRevealAlpha(scale));
 
     const groupedByPlanet = useMemo(() => {
         const out = new Map<string, NodeGroup[]>();
@@ -696,57 +356,52 @@ export default function StarChartMap(props: {
         return out;
     }, []);
 
+    const nodesById = useMemo(() => new Map(STAR_CHART_DATA.nodes.map((node) => [node.id, node])), []);
+    const visiblePlanets = useMemo(() => STAR_CHART_DATA.planets.filter(planetFilter).sort((a, b) => a.sortOrder - b.sortOrder), [planetFilter]);
+
     const nodeLockStateByPlanet = useMemo(() => {
         const out = new Map<string, Record<string, boolean>>();
-        for (const [planetId, groups] of groupedByPlanet) {
-            const baseIds = new Set(groups.map((group) => String(group.baseNodeId)));
-            const nodes = STAR_CHART_DATA.nodes.filter((node) => node.planetId === planetId && baseIds.has(String(node.id)));
-            out.set(planetId, deriveStarChartNodeLockState(nodes, effectiveNodeCompletedMap, PLANET_ENTRY_NODE_IDS[planetId]));
+        if (hasNodeProgress) return out;
+        for (const { id } of visiblePlanets) {
+            const groups = groupedByPlanet.get(id);
+            if (!groups?.length) continue;
+            const nodes = groups.flatMap((group) => nodesById.get(group.baseNodeId) ?? []);
+            out.set(id, deriveStarChartNodeLockState(nodes, effectiveNodeCompletedMap, PLANET_ENTRY_NODE_IDS[id]));
         }
         return out;
-    }, [groupedByPlanet, effectiveNodeCompletedMap]);
+    }, [hasNodeProgress, visiblePlanets, groupedByPlanet, nodesById, effectiveNodeCompletedMap]);
 
-    const sortedPlanets = useMemo(() => {
-        const arr = [...STAR_CHART_DATA.planets];
-        arr.sort((a, b) => a.sortOrder - b.sortOrder);
-        return arr;
-    }, []);
+    const matchingGroups = useMemo(() => {
+        if (!matchingNodeIds) return undefined;
+        const matches = new Set<string>();
+        for (const groups of groupedByPlanet.values()) {
+            for (const group of groups) {
+                if (matchingNodeIds.has(group.baseNodeId) || Object.values(group.kinds).some((ids) => ids?.some((id) => matchingNodeIds.has(id)))) {
+                    matches.add(group.key);
+                }
+            }
+        }
+        return matches;
+    }, [matchingNodeIds, groupedByPlanet]);
 
-    // Kuva Fortress: initialise phase from real time so it's at an approximate
-    // position on first render, then animate at the correct 50-hour rate.
-    const [kuvaPhase, setKuvaPhase] = useState<number>(
-        () => ((Date.now() % KUVA_PERIOD_MS) / KUVA_PERIOD_MS) * Math.PI * 2
-    );
+    // Computing a full frame for the Fortress's 50-hour orbit wastes work while idle.
+    const [kuvaPhase, setKuvaPhase] = useState(() => (Date.now() % KUVA_PERIOD_MS) * KUVA_RAD_PER_MS);
+    const hasKuvaFortress = visiblePlanets.some(({ id }) => id === "region:kuva_fortress");
     useEffect(() => {
-        let raf: number | null = null;
-        let last = 0;
-        const step = (t: number) => {
-            if (!last) last = t;
-            const dt = Math.min(64, t - last);
-            last = t;
-            setKuvaPhase((prev) => prev + dt * KUVA_RAD_PER_MS);
-            raf = requestAnimationFrame(step);
-        };
-        raf = requestAnimationFrame(step);
-        return () => {
-            if (raf) cancelAnimationFrame(raf);
-        };
-    }, []);
+        if (!hasKuvaFortress || prefersReducedMotion) return;
+        const timer = window.setInterval(() => setKuvaPhase((Date.now() % KUVA_PERIOD_MS) * KUVA_RAD_PER_MS), 30_000);
+        return () => window.clearInterval(timer);
+    }, [hasKuvaFortress, prefersReducedMotion]);
 
     const overviewPlanets = useMemo((): PlanetLayout[] => {
-        const filtered = sortedPlanets.filter((p) => planetFilter(p));
         const out: PlanetLayout[] = [];
 
-        for (const p of filtered) {
+        for (const p of visiblePlanets) {
             const manual = MANUAL_POS[p.id];
-
-            const fallbackAngle = hashToUnitFloat(p.id) * Math.PI * 2;
-            const fallbackRadius = p.kind === "planet" ? 34 : 41;
-            const fx = 50 + Math.cos(fallbackAngle) * fallbackRadius;
-            const fy = 50 + Math.sin(fallbackAngle) * fallbackRadius;
-
-            let x0 = manual?.x ?? fx;
-            let y0 = manual?.y ?? fy;
+            const angle = manual ? 0 : hashToUnitFloat(p.id) * Math.PI * 2;
+            const radius = p.kind === "planet" ? 34 : 41;
+            let x0 = manual?.x ?? 50 + Math.cos(angle) * radius;
+            let y0 = manual?.y ?? 50 + Math.sin(angle) * radius;
 
             if (p.id === "region:kuva_fortress") {
                 // Kuva Fortress orbits the chart centre.  At MAP_POS_SCALE=3.5
@@ -763,7 +418,7 @@ export default function StarChartMap(props: {
         }
 
         return out;
-    }, [sortedPlanets, kuvaPhase, planetFilter]);
+    }, [visiblePlanets, kuvaPhase]);
 
     // Fast lookup for click-to-zoom
     const planetCenterById = useMemo(() => {
@@ -790,232 +445,137 @@ export default function StarChartMap(props: {
         return out;
     }, [planetCenterById]);
 
-    function svgPointFromClient(e: { clientX: number; clientY: number }): { x: number; y: number } | null {
-        const svg = svgRef.current;
-        if (!svg) return null;
+    const overviewVbRef = useRef(scale <= 1.10 ? vb : tauVisuals ? TAU_OVERVIEW : visiblePlanets[0]?.id.endsWith("_proxima") ? PROXIMA_OVERVIEW : ORIGIN_OVERVIEW);
+    useEffect(() => {
+        if (!selectedPlanetId && scale <= 1.10 && !zoomAnimTargetRef.current) overviewVbRef.current = vb;
+    }, [selectedPlanetId, scale, vb]);
 
-        const pt = svg.createSVGPoint();
-        pt.x = e.clientX;
-        pt.y = e.clientY;
-
-        const ctm = svg.getScreenCTM();
-        if (!ctm) return null;
-
-        const inv = ctm.inverse();
-        const out = pt.matrixTransform(inv);
-        return { x: out.x, y: out.y };
-    }
-
-    const overviewVbRef = useRef<ViewBox>(
-        tauVisuals
-            ? { x: -91, y: 63, w: 264, h: 130 }
-            : { x: -102, y: -104, w: 292, h: 292 },
-    );
-
-    // Pan + pinch-to-zoom (pointer events handle both mouse and touch/stylus)
+    // The SVG owns gestures only within its bounds; the Quick Jump and workspace scroll normally.
     useEffect(() => {
         const svg = svgRef.current;
         if (!svg) return;
-
-        // Track all active pointers so we can detect two-finger pinch
-        const activePointers = new Map<number, { x: number; y: number }>();
-
-        // Single-pointer pan state
-        let startClient: { x: number; y: number } | null = null;
-        let startVb: ViewBox | null = null;
-        let didStartDragging = false;
-
-        // Two-pointer pinch state
-        let pinchStartDist = 0;
-        let pinchStartVb: ViewBox | null = null;
-        let pinchStartMid: { x: number; y: number } | null = null;
-
-        let rafId: number | null = null;
-        let pendingVb: ViewBox | null = null;
+        const points = new Map<number, { x: number; y: number }>();
+        let start: { x: number; y: number; view: ViewBox; distance: number; rect: DOMRect } | null = null;
+        let pending: ViewBox | null = null;
+        let frame: number | null = null;
+        let dragging = false;
 
         function flush() {
-            rafId = null;
-            if (!pendingVb) return;
-            setVb(pendingVb);
-            pendingVb = null;
+            frame = null;
+            if (!pending) return;
+            vbRef.current = pending;
+            setVb(pending);
+            pending = null;
         }
 
-        function scheduleFlush(next: ViewBox) {
-            pendingVb = next;
-            if (rafId == null) rafId = requestAnimationFrame(flush);
+        function schedule(view: ViewBox) {
+            pending = view;
+            frame ??= requestAnimationFrame(flush);
         }
 
-        function ptDist(a: { x: number; y: number }, b: { x: number; y: number }) {
-            const dx = a.x - b.x; const dy = a.y - b.y;
-            return Math.sqrt(dx * dx + dy * dy);
-        }
-
-        function ptMid(a: { x: number; y: number }, b: { x: number; y: number }) {
-            return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-        }
-
-        /** Convert a client-space point to SVG world coordinates. */
-        function clientToWorld(cx: number, cy: number): { x: number; y: number } | null {
-            if (!svg) return null;
+        const begin = (event: PointerEvent) => {
+            if (event.button !== 0 || points.size >= 2) return;
+            const point = { x: event.clientX, y: event.clientY };
+            const previous = points.values().next().value;
+            points.set(event.pointerId, point);
+            const view = pending ?? vbRef.current;
             const rect = svg.getBoundingClientRect();
-            const vb   = vbRef.current;
-            const scalePx = Math.min(rect.width / vb.w, rect.height / vb.h);
-            const padX    = (rect.width  - vb.w * scalePx) / 2;
-            const padY    = (rect.height - vb.h * scalePx) / 2;
-            const wx = vb.x + (cx - rect.left - padX) / scalePx;
-            const wy = vb.y + (cy - rect.top  - padY) / scalePx;
-            if (!Number.isFinite(wx) || !Number.isFinite(wy)) return null;
-            return { x: wx, y: wy };
-        }
-
-        const DRAG_START_PX = 4;
-
-        const onPointerDown = (e: PointerEvent) => {
-            // Mouse: only left button; touch/pen: all pointers
-            if (e.pointerType === "mouse" && e.button !== 0) return;
-
-            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-            if (activePointers.size === 1) {
-                // First pointer — start potential pan
-                startClient = { x: e.clientX, y: e.clientY };
-                startVb     = vbRef.current;
-                didStartDragging     = false;
+            if (!previous) {
                 suppressClickRef.current = false;
-            } else if (activePointers.size === 2) {
-                // Second pointer arrived — cancel pan, begin pinch
-                if (didStartDragging) { setIsDragging(false); didStartDragging = false; }
-                suppressClickRef.current = true;
-                cancelZoomAnim();
-                const pts       = Array.from(activePointers.values());
-                pinchStartDist  = ptDist(pts[0], pts[1]);
-                pinchStartMid   = ptMid(pts[0], pts[1]);
-                pinchStartVb    = vbRef.current;
-                startClient     = null; // disable pan path while pinching
-            }
-        };
-
-        const onPointerMove = (e: PointerEvent) => {
-            if (!activePointers.has(e.pointerId)) return;
-            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-            if (activePointers.size >= 2) {
-                // ── Two-finger pinch zoom ──
-                if (!pinchStartVb || !pinchStartMid || pinchStartDist < 1) return;
-                const pts     = Array.from(activePointers.values());
-                const curDist = ptDist(pts[0], pts[1]);
-                if (curDist < 1) return;
-                const factor   = pinchStartDist / curDist; // <1 = zoom in, >1 = zoom out
-                const worldMid = clientToWorld(pinchStartMid.x, pinchStartMid.y);
-                if (!worldMid) return;
-                scheduleFlush(clampViewBox(vbZoomAt(pinchStartVb, worldMid, factor)));
+                start = { ...point, view, rect, distance: 0 };
                 return;
             }
-
-            // ── Single-pointer pan ──
-            if (!startClient || !startVb) return;
-            const dxPx = e.clientX - startClient.x;
-            const dyPx = e.clientY - startClient.y;
-
-            if (!didStartDragging) {
-                if (Math.sqrt(dxPx * dxPx + dyPx * dyPx) < DRAG_START_PX) return;
-                didStartDragging = true;
-                suppressClickRef.current = true;
-                cancelZoomAnim();
-                setIsDragging(true);
-                try { svg.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-            }
-
-            const rect = svg.getBoundingClientRect();
-            scheduleFlush(clampViewBox({
-                ...startVb,
-                x: startVb.x - (dxPx / rect.width)  * startVb.w,
-                y: startVb.y - (dyPx / rect.height) * startVb.h,
-            }));
-        };
-
-        const endPointer = (e: PointerEvent) => {
-            activePointers.delete(e.pointerId);
-
-            if (activePointers.size < 2) {
-                // Pinch ended — clear pinch state
-                pinchStartDist = 0;
-                pinchStartVb   = null;
-                pinchStartMid  = null;
-            }
-
-            if (activePointers.size === 0) {
-                if (didStartDragging) {
-                    setIsDragging(false);
-                    try { svg.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
-                }
-                startClient      = null;
-                startVb          = null;
-                didStartDragging = false;
-                if (rafId != null) { cancelAnimationFrame(rafId); rafId = null; }
-                if (pendingVb)     { setVb(pendingVb); pendingVb = null; }
-            } else if (activePointers.size === 1) {
-                // One finger lifted — resume pan from the remaining pointer's position
-                const [, pt] = Array.from(activePointers.entries())[0];
-                startClient      = { x: pt.x, y: pt.y };
-                startVb          = vbRef.current;
-                didStartDragging = false;
-            }
-        };
-
-        svg.addEventListener("pointerdown",   onPointerDown);
-        svg.addEventListener("pointermove",   onPointerMove);
-        svg.addEventListener("pointerup",     endPointer);
-        svg.addEventListener("pointercancel", endPointer);
-        svg.addEventListener("pointerleave",  endPointer);
-
-        return () => {
-            if (rafId != null) cancelAnimationFrame(rafId);
-            svg.removeEventListener("pointerdown",   onPointerDown);
-            svg.removeEventListener("pointermove",   onPointerMove);
-            svg.removeEventListener("pointerup",     endPointer);
-            svg.removeEventListener("pointercancel", endPointer);
-            svg.removeEventListener("pointerleave",  endPointer);
-        };
-    }, [setVb]);
-
-    // Wheel zoom
-    useEffect(() => {
-        const svg = svgRef.current;
-        if (!svg) return;
-
-        const onWheel = (e: WheelEvent) => {
-            e.preventDefault();
-            const p = svgPointFromClient(e);
-            if (!p) return;
-
-            // Cancel any smooth click-zoom so scroll feels immediate.
             cancelZoomAnim();
-
-            const delta = clamp(e.deltaY, -180, 180);
-            const factor = delta < 0 ? 1 / 1.18 : 1.18;
-
-            setVb((prev) => vbZoomAt(prev, p, factor));
+            suppressClickRef.current = true;
+            dragging = true;
+            setIsDragging(true);
+            for (const id of points.keys()) svg.setPointerCapture(id);
+            start = {
+                x: (point.x + previous.x) / 2,
+                y: (point.y + previous.y) / 2,
+                distance: Math.max(1, Math.hypot(point.x - previous.x, point.y - previous.y)),
+                view,
+                rect,
+            };
         };
 
-        svg.addEventListener("wheel", onWheel, { passive: false });
-        return () => svg.removeEventListener("wheel", onWheel);
-    }, [setVb]);
-
-    // Track overview ViewBox and clear selection when zoomed out (unless animating into a selected planet).
-    useEffect(() => {
-        if (scale <= 1.10) {
-            const animTarget = zoomAnimTargetRef.current;
-            const zoomingIn = animTarget !== null && viewBoxToScale(animTarget) > 1.10;
-            if (!zoomingIn) {
-                overviewVbRef.current = vb;
-                if (selectedPlanetId) {
-                    setSelectedPlanetId(null);
-                    setSelectedGroupKey(null);
-                }
+        const move = (event: PointerEvent) => {
+            if (!start || !points.has(event.pointerId)) return;
+            const point = { x: event.clientX, y: event.clientY };
+            points.set(event.pointerId, point);
+            if (points.size === 2) {
+                const iter = points.values();
+                const a = iter.next().value!;
+                const b = iter.next().value!;
+                const distance = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+                const anchor = worldAtClient(start.rect, start.view, start.x, start.y);
+                const zoomed = vbZoomAt(start.view, anchor, start.distance / distance);
+                const px = screenScale(start.rect, zoomed);
+                schedule(clampViewBox({
+                    ...zoomed,
+                    x: zoomed.x - ((a.x + b.x) / 2 - start.x) / px,
+                    y: zoomed.y - ((a.y + b.y) / 2 - start.y) / px,
+                }));
+                return;
             }
-        }
-    }, [scale, vb, selectedPlanetId, setSelectedPlanetId, setSelectedGroupKey]);
+            const dx = point.x - start.x;
+            const dy = point.y - start.y;
+            if (!dragging) {
+                if (dx * dx + dy * dy < 16) return;
+                cancelZoomAnim();
+                start.view = vbRef.current;
+                suppressClickRef.current = true;
+                dragging = true;
+                setIsDragging(true);
+                svg.setPointerCapture(event.pointerId);
+            }
+            const px = screenScale(start.rect, start.view);
+            schedule(clampViewBox({ ...start.view, x: start.view.x - dx / px, y: start.view.y - dy / px }));
+        };
+
+        const end = (event: PointerEvent) => {
+            if (event.type === "lostpointercapture" && event.target !== svg) return;
+            if (!points.delete(event.pointerId)) return;
+            const remaining = points.values().next().value;
+            if (remaining) {
+                start = { ...remaining, view: pending ?? vbRef.current, rect: svg.getBoundingClientRect(), distance: 0 };
+                return;
+            }
+            start = null;
+            dragging = false;
+            setIsDragging(false);
+            if (frame !== null) cancelAnimationFrame(frame);
+            flush();
+        };
+
+        const wheel = (event: WheelEvent) => {
+            if (!event.deltaY) return;
+            event.preventDefault();
+            cancelZoomAnim();
+            const view = vbRef.current;
+            const target = vbZoomAt(view, worldAtClient(svg.getBoundingClientRect(), view, event.clientX, event.clientY), event.deltaY < 0 ? 1 / 1.18 : 1.18);
+            vbRef.current = target;
+            setVb(target);
+        };
+
+        svg.addEventListener("pointerdown", begin);
+        svg.addEventListener("pointermove", move);
+        svg.addEventListener("pointerup", end);
+        svg.addEventListener("pointercancel", end);
+        svg.addEventListener("pointerleave", end);
+        svg.addEventListener("lostpointercapture", end);
+        svg.addEventListener("wheel", wheel, { passive: false });
+        return () => {
+            if (frame !== null) cancelAnimationFrame(frame);
+            svg.removeEventListener("pointerdown", begin);
+            svg.removeEventListener("pointermove", move);
+            svg.removeEventListener("pointerup", end);
+            svg.removeEventListener("pointercancel", end);
+            svg.removeEventListener("pointerleave", end);
+            svg.removeEventListener("lostpointercapture", end);
+            svg.removeEventListener("wheel", wheel);
+        };
+    }, [cancelZoomAnim, setVb]);
 
     // Keep nodes/lines from getting “noisy” as you zoom further in.
     const nodeDotR = useMemo(() => {
@@ -1048,12 +608,6 @@ export default function StarChartMap(props: {
             const edges = Array.isArray(n.edges) ? n.edges.map(String) : [];
             m.set(id, edges);
         }
-        return m;
-    }, []);
-
-    const nodesById = useMemo(() => {
-        const m = new Map<NodeId, StarChartNode>();
-        for (const n of STAR_CHART_DATA.nodes) m.set(n.id, n);
         return m;
     }, []);
 
@@ -1227,63 +781,27 @@ export default function StarChartMap(props: {
     }, [groupedByPlanet, edgesById, nodesById]);
 
     const zoomedPlanetLayers = useMemo(() => {
-        if (reveal <= 0.01) {
-            return [] as Array<{
-                planet: StarChartPlanet;
-                cx: number;
-                cy: number;
-                baseR: number;
-                diskR: number;
-                grownR: number;
-                clipId: string;
-                layouts: NodeLayout[];
-                links: Array<{ a: NodeLayout; b: NodeLayout }>;
-            }>;
-        }
-
-        const out: Array<{
-            planet: StarChartPlanet;
-            cx: number;
-            cy: number;
-            baseR: number;
-            diskR: number;
-            grownR: number;
-            clipId: string;
-            layouts: NodeLayout[];
-            links: Array<{ a: NodeLayout; b: NodeLayout }>;
-        }> = [];
-
-        for (const pl of overviewPlanets) {
-            const pid = pl.planet.id as PlanetId;
-            if (pl.planet.selectable === false) continue;
-            const diskR = expandedRadiusByPlanetId.get(pid) ?? 18;
-            const grownR = lerp(pl.r, diskR, reveal);
-            const clipBase = String(pid).replace(/[^a-z0-9_:-]/gi, "_");
-            const clipId = `clip_${clipBase}`;
-            const { layouts, links } = planetNodeLayouts.get(String(pid)) ?? { layouts: [], links: [] };
-
-            out.push({
+        if (reveal <= 0.01) return [];
+        return overviewPlanets.filter(({ planet }) => isSelectable(planet)).map((pl) => {
+            const diskR = expandedRadiusByPlanetId.get(pl.planet.id) ?? pl.r;
+            const data = planetNodeLayouts.get(pl.planet.id);
+            return {
                 planet: pl.planet,
                 cx: pl.x,
                 cy: pl.y,
-                baseR: pl.r,
-                diskR,
-                grownR,
-                clipId,
-                layouts,
-                links
-            });
-        }
-
-        return out;
+                grownR: lerp(pl.r, diskR, reveal),
+                layouts: data?.layouts ?? [],
+                links: data?.links ?? [],
+            };
+        });
     }, [overviewPlanets, planetNodeLayouts, expandedRadiusByPlanetId, reveal]);
 
     const canInteractPlanetNodes = reveal > 0.18;
 
     function getTargetZoomDiskRadius(pid: PlanetId): number {
-        const planet = planetsById.get(pid);
+        const planet = visiblePlanets.find((candidate) => candidate.id === pid);
         if (tauVisuals && planet && isInTauMap(planet)) {
-            return pid === "region:tau_natahgasa" ? 6.2 : 6.4;
+            return pid === NATAHGASA ? 6.2 : 6.4;
         }
         const baseDesired = 8.5;
         const idx = overviewPlanets.findIndex((x) => x.planet.id === pid);
@@ -1319,41 +837,47 @@ export default function StarChartMap(props: {
     }
 
     function backToSystem() {
-        cancelZoomAnim();
         setSelectedGroupKey(null);
-        setSelectedTab(DEFAULT_NODE_GROUP_TAB);
         setSelectedPlanetId(null);
         animateToVb(overviewVbRef.current);
     }
 
-    function onClickPlanet(pid: PlanetId) {
-        if (suppressClickRef.current) return;
-        if (planetsById.get(pid)?.selectable === false) return;
-
-        setSelectedPlanetId(pid);
+    function inspectPlanet(id: PlanetId) {
+        setSelectedPlanetId(id);
         setSelectedGroupKey(null);
-        setSelectedTab(DEFAULT_NODE_GROUP_TAB);
-        zoomIntoPlanet(pid);
+        if (groupedByPlanet.get(id)?.length) zoomIntoPlanet(id);
+        onInspectPlanet?.(id);
     }
 
-    function onClickGroup(pid: PlanetId, g: NodeGroup) {
-        if (suppressClickRef.current) return;
+    function inspectGroup(group: NodeGroup, jump = false) {
+        setSelectedPlanetId(group.planetId);
+        setSelectedGroupKey(group.key);
+        if (jump) zoomIntoPlanet(group.planetId);
+    }
 
-        setSelectedPlanetId(pid);
-        if (selectedGroupKey === g.key) {
-            setSelectedGroupKey(null);
-            setSelectedTab(DEFAULT_NODE_GROUP_TAB);
+    function activateTarget(event: MouseEvent<SVGGElement>, activate: () => void) {
+        if (event.detail > 0 && suppressClickRef.current) return;
+        event.currentTarget.focus({ preventScroll: true });
+        activate();
+    }
+
+    function onTargetKeyDown(event: KeyboardEvent<SVGGElement>, activate: () => void) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            if (!event.repeat) activate();
             return;
         }
-        setSelectedGroupKey(g.key);
-        setSelectedTab(DEFAULT_NODE_GROUP_TAB);
-    }
-
-    function onMapBackgroundClick() {
-        if (suppressClickRef.current) return;
-
-        setSelectedGroupKey(null);
-        setSelectedTab(DEFAULT_NODE_GROUP_TAB);
+        const next = event.key === "ArrowRight" || event.key === "ArrowDown";
+        const previous = event.key === "ArrowLeft" || event.key === "ArrowUp";
+        if (!next && !previous && event.key !== "Home" && event.key !== "End") return;
+        const svg = event.currentTarget.ownerSVGElement;
+        if (!svg) return;
+        const targets = Array.from(svg.querySelectorAll<SVGGElement>("[data-starchart-target]:not([aria-hidden='true'])"));
+        const index = targets.indexOf(event.currentTarget);
+        if (index < 0) return;
+        event.preventDefault();
+        const targetIndex = event.key === "Home" ? 0 : event.key === "End" ? targets.length - 1 : (index + (next ? 1 : -1) + targets.length) % targets.length;
+        targets[targetIndex]?.focus({ preventScroll: true });
     }
 
     // Global orbit rings (world-space radii from MAP_CENTER).
@@ -1382,39 +906,171 @@ export default function StarChartMap(props: {
     const focusFade = selectedPlanetId !== null ? smoothstep01((reveal - 0.20) / 0.15) : 0;
     const unfocusedOpacity = lerp(1, 0.08, focusFade);
 
+    const zoomedById = useMemo(() => new Map(zoomedPlanetLayers.map((layer) => [layer.planet.id, layer])), [zoomedPlanetLayers]);
+    const visibleTargetKeys = useMemo(() => {
+        const visible = new Set<string>();
+        const inViewport = (x: number, y: number) => {
+            if (!svgSize) return true;
+            const p = projectWorldToOverlayPx({ x, y }, vb, svgSize);
+            return p !== null && p.x >= 0 && p.y >= 0 && p.x <= svgSize.w && p.y <= svgSize.h;
+        };
+        for (const { planet, x, y } of overviewPlanets) {
+            if (isSelectable(planet) && (!isFocusMode || selectedPlanetId === planet.id) && inViewport(x, y)) visible.add(planet.id);
+        }
+        if (canInteractPlanetNodes) {
+            for (const layer of zoomedPlanetLayers) {
+                if (isFocusMode && layer.planet.id !== selectedPlanetId) continue;
+                for (const { group, ncx, ncy } of layer.layouts) {
+                    if ((!matchingGroups || matchingGroups.has(group.key)) && inViewport(layer.cx + ncx * layer.grownR, layer.cy + ncy * layer.grownR)) visible.add(group.key);
+                }
+            }
+        }
+        return visible;
+    }, [svgSize, vb, overviewPlanets, zoomedPlanetLayers, canInteractPlanetNodes, isFocusMode, selectedPlanetId, matchingGroups]);
+
+    const tabbableKey = focusedTargetKey && visibleTargetKeys.has(focusedTargetKey)
+        ? focusedTargetKey
+        : selectedGroupKey && visibleTargetKeys.has(selectedGroupKey)
+            ? selectedGroupKey
+            : selectedPlanetId && visibleTargetKeys.has(selectedPlanetId)
+                ? selectedPlanetId
+                : visibleTargetKeys.values().next().value;
+
+    const jumpTargets = useMemo(() => {
+        const groups = new Map<string, NodeGroup>();
+        for (const planet of visiblePlanets) {
+            if (!isSelectable(planet)) continue;
+            for (const group of groupedByPlanet.get(planet.id) ?? []) {
+                if (!matchingGroups || matchingGroups.has(group.key)) groups.set(group.key, group);
+            }
+        }
+        return groups;
+    }, [visiblePlanets, groupedByPlanet, matchingGroups]);
+    const jumpOptions = useMemo(() => visiblePlanets.filter(isSelectable).map((planet) => {
+        const count = planetBadges?.get(planet.id)?.length ?? 0;
+        return (
+            <optgroup key={planet.id} label={planet.name}>
+                <option value={planet.id}>{planet.name} overview{count ? ` (${count} live)` : ""}</option>
+                {(groupedByPlanet.get(planet.id) ?? []).filter((group) => jumpTargets.has(group.key)).map((group) => {
+                    const live = nodeBadges?.get(group.baseNodeId)?.length ?? 0;
+                    return <option key={group.key} value={group.key}>{group.displayName} on {planet.name}{live ? ` (${live} live)` : ""}</option>;
+                })}
+            </optgroup>
+        );
+    }), [visiblePlanets, groupedByPlanet, jumpTargets, nodeBadges, planetBadges]);
+    const availableJumpValue = jumpTargets.has(quickJumpValue) || visiblePlanets.some((planet) => planet.id === quickJumpValue && isSelectable(planet))
+        ? quickJumpValue : "";
+    const pixelsPerWorld = svgSize ? Math.min(svgSize.w / vb.w, svgSize.h / vb.h) : 1;
+
     const overviewPlanetLabelScreens = useMemo(() => {
-        if (canInteractPlanetNodes) return [];
-        void boundsTick;
+        if (canInteractPlanetNodes || !svgSize) return [];
         const out: Array<{ id: string; x: number; y: number; text: string; opacity: number }> = [];
         const padPx = 10;
+        const compact = svgSize.w < 520;
+        const scalePx = Math.min(svgSize.w / vb.w, svgSize.h / vb.h);
+        const diskBoxes: Array<{ id: string; box: ScreenBox; cx: number; cy: number; rPx: number }> = [];
 
         for (const pl of overviewPlanets) {
-            const topPx = projectWorldToOverlayPx({ x: pl.x, y: pl.y - pl.r }, vb, svgSize);
-            if (!topPx) continue;
+            const center = projectWorldToOverlayPx({ x: pl.x, y: pl.y }, vb, svgSize);
+            if (!center) continue;
+            const rPx = Math.max(6, pl.r * scalePx);
+            if (center.x + rPx < 0 || center.x - rPx > svgSize.w || center.y + rPx < 0 || center.y - rPx > svgSize.h) continue;
+            diskBoxes.push({
+                id: pl.planet.id,
+                cx: center.x,
+                cy: center.y,
+                rPx,
+                box: { left: center.x - rPx, top: center.y - rPx, right: center.x + rPx, bottom: center.y + rPx },
+            });
+        }
+
+        const diskById = new Map(diskBoxes.map((entry) => [entry.id, entry]));
+        const placedBoxes: ScreenBox[] = [];
+        const minX = 6;
+        const maxX = Math.max(minX + 40, svgSize.w - 6);
+        const minY = 14;
+        const maxY = Math.max(minY + 30, svgSize.h - 14);
+
+        // Place fixed planets first (top-to-bottom), then moving Kuva Fortress so it routes cleanly around neighbors.
+        const ordered = [...overviewPlanets].sort((a, b) => {
+            const aKuva = a.planet.id === "region:kuva_fortress" ? 1 : 0;
+            const bKuva = b.planet.id === "region:kuva_fortress" ? 1 : 0;
+            const da = diskById.get(a.planet.id);
+            const db = diskById.get(b.planet.id);
+            return (aKuva - bKuva) || ((da?.cy ?? 0) - (db?.cy ?? 0)) || ((da?.cx ?? 0) - (db?.cx ?? 0));
+        });
+
+        for (const pl of ordered) {
+            const disk = diskById.get(pl.planet.id);
+            if (!disk) continue;
+            const count = planetBadges?.get(pl.planet.id)?.length ?? 0;
+            const { w: textW, h } = estimateNodeLabelSize(pl.planet.name, compact);
+            const totalW = textW + badgeWidth(count);
+            const halfW = totalW / 2;
+            const halfH = h / 2;
+            const candidates: Array<{ x: number; y: number; bias: number }> = [
+                { x: disk.cx, y: disk.cy - disk.rPx - padPx, bias: 0 },
+                { x: disk.cx, y: disk.cy + disk.rPx + padPx + 2, bias: 1.5 },
+                { x: disk.cx - disk.rPx - halfW - 6, y: disk.cy, bias: 2.5 },
+                { x: disk.cx + disk.rPx + halfW + 6, y: disk.cy, bias: 2.5 },
+                { x: disk.cx - halfW * 0.45, y: disk.cy - disk.rPx - padPx - 12, bias: 4 },
+                { x: disk.cx + halfW * 0.45, y: disk.cy - disk.rPx - padPx - 12, bias: 4 },
+                { x: disk.cx - halfW * 0.45, y: disk.cy + disk.rPx + padPx + 14, bias: 4.5 },
+                { x: disk.cx + halfW * 0.45, y: disk.cy + disk.rPx + padPx + 14, bias: 4.5 },
+                { x: disk.cx, y: disk.cy - disk.rPx - padPx - 20, bias: 6 },
+                { x: disk.cx, y: disk.cy + disk.rPx + padPx + 22, bias: 6.5 },
+            ];
+
+            let best = candidates[0];
+            let bestBox: ScreenBox = { left: best.x - halfW, top: best.y - halfH, right: best.x + halfW, bottom: best.y + halfH };
+            let bestScore = Infinity;
+
+            for (const cand of candidates) {
+                const cx = clamp(cand.x, minX + halfW, Math.max(minX + halfW, maxX - halfW));
+                const cy = clamp(cand.y, minY + halfH, Math.max(minY + halfH, maxY - halfH));
+                const box: ScreenBox = { left: cx - halfW, top: cy - halfH, right: cx + halfW, bottom: cy + halfH };
+                let score = cand.bias + Math.abs(cx - cand.x) * 0.05 + Math.abs(cy - cand.y) * 0.05;
+                for (const other of diskBoxes) {
+                    const ov = boxOverlapArea(box, other.box, 2);
+                    if (ov > 0) score += 8_000 + ov * 10;
+                }
+                for (const placed of placedBoxes) {
+                    const ov = boxOverlapArea(box, placed, 4);
+                    if (ov > 0) score += 12_000 + ov * 12;
+                }
+                if (score < bestScore) {
+                    bestScore = score;
+                    best = { x: cx, y: cy, bias: cand.bias };
+                    bestBox = box;
+                    if (score < 0.5) break;
+                }
+            }
+
+            placedBoxes.push(bestBox);
             out.push({
                 id: pl.planet.id,
-                x: topPx.x,
-                y: topPx.y - padPx,
+                x: best.x,
+                y: best.y,
                 text: pl.planet.name,
                 opacity: 0.95 * overviewLayerOpacity,
             });
         }
 
         return out;
-    }, [overviewPlanets, canInteractPlanetNodes, boundsTick, overviewLayerOpacity, vb, svgSize]);
+    }, [overviewPlanets, canInteractPlanetNodes, overviewLayerOpacity, planetBadges, vb, svgSize]);
 
     const isCompactPlanetMap = (svgSize?.w ?? Number.POSITIVE_INFINITY) < 520;
 
     const zoomedPlanetLabelScreens = useMemo(() => {
         if (!canInteractPlanetNodes) return [];
-        void boundsTick;
         const out: Array<{ id: string; x: number; y: number; text: string; opacity: number }> = [];
         const padPx = 12;
 
         for (const zl of zoomedPlanetLayers) {
+            const isSelected = zl.planet.id === selectedPlanetId;
+            if (isFocusMode && !isSelected) continue;
             const topPx = projectWorldToOverlayPx({ x: zl.cx, y: zl.cy - zl.grownR }, vb, svgSize);
             if (!topPx) continue;
-            const isSelected = zl.planet.id === selectedPlanetId;
             const opacity = selectedPlanetId !== null
                 ? (isSelected ? 1 : unfocusedOpacity)
                 : reveal;
@@ -1428,11 +1084,10 @@ export default function StarChartMap(props: {
         }
 
         return out;
-    }, [zoomedPlanetLayers, canInteractPlanetNodes, reveal, selectedPlanetId, unfocusedOpacity, boundsTick, vb, svgSize]);
+    }, [zoomedPlanetLayers, canInteractPlanetNodes, isFocusMode, reveal, selectedPlanetId, unfocusedOpacity, vb, svgSize]);
 
     const nodeLabelScreens = useMemo(() => {
-        if (!canInteractPlanetNodes || !svgSize) return [];
-        void boundsTick;
+        if (!canInteractPlanetNodes || !svgSize || isDragging) return [];
 
         const out: Array<{
             key: string;
@@ -1443,6 +1098,7 @@ export default function StarChartMap(props: {
             text: string;
             placement: LabelPlacement;
             box: ScreenBox;
+            badgeCount: number;
         }> = [];
 
         const scalePx = Math.min(svgSize.w / vb.w, svgSize.h / vb.h);
@@ -1455,7 +1111,7 @@ export default function StarChartMap(props: {
             : zoomedPlanetLayers;
 
         for (const zl of visibleLayers) {
-            if (zl.planet.id === "region:tau_natahgasa" || zl.planet.selectable === false) continue;
+            if (!zl.layouts.length) continue;
             const nodeScreens: Array<{
                 nd: NodeLayout;
                 px: { x: number; y: number };
@@ -1468,7 +1124,7 @@ export default function StarChartMap(props: {
                     vb,
                     svgSize,
                 );
-                if (!px) continue;
+                if (!px || px.x < -iconR || px.y < -iconR || px.x > svgSize.w + iconR || px.y > svgSize.h + iconR) continue;
                 nodeScreens.push({
                     nd,
                     px,
@@ -1481,15 +1137,19 @@ export default function StarChartMap(props: {
                 });
             }
 
-            // Deterministic top-to-bottom, left-to-right placement order.
-            nodeScreens.sort((a, b) => (a.px.y - b.px.y) || (a.px.x - b.px.x) || a.nd.group.key.localeCompare(b.nd.group.key));
+            // Active node claims its label slot first; remaining nodes sort deterministically.
+            nodeScreens.sort((a, b) => {
+                const aActive = a.nd.group.key === selectedGroupKey ? 0 : 1;
+                const bActive = b.nd.group.key === selectedGroupKey ? 0 : 1;
+                return (aActive - bActive) || (a.px.y - b.px.y) || (a.px.x - b.px.x) || a.nd.group.key.localeCompare(b.nd.group.key);
+            });
 
             const iconBoxes = nodeScreens.map((n) => n.iconBox);
             const placedBoxes: ScreenBox[] = [];
             const titleLabel = titleByPlanetId.get(zl.planet.id);
             const titleBox: ScreenBox | null = titleLabel
                 ? (() => {
-                    const halfW = (titleLabel.text.length * 11 + 16) / 2;
+                    const halfW = (titleLabel.text.length * 11 + 16 + badgeWidth(planetBadges?.get(zl.planet.id)?.length ?? 0)) / 2;
                     return {
                         left: titleLabel.x - halfW,
                         top: titleLabel.y - 10,
@@ -1506,8 +1166,11 @@ export default function StarChartMap(props: {
 
             for (const item of nodeScreens) {
                 const { nd, px } = item;
+                if (matchingGroups && !matchingGroups.has(nd.group.key)) continue;
                 const text = nd.group.displayName;
-                const { w, h } = estimateNodeLabelSize(text);
+                const badgeCount = nodeBadges?.get(nd.group.baseNodeId)?.length ?? 0;
+                const { w: textWidth, h } = estimateNodeLabelSize(text, isCompactPlanetMap);
+                const w = textWidth + badgeWidth(badgeCount);
                 const preferRight = nd.ncx >= -0.05;
 
                 type Candidate = {
@@ -1596,9 +1259,12 @@ export default function StarChartMap(props: {
 
                 let best = candidates[0];
                 let bestScore = Infinity;
+                let bestLabelOverlap = false;
+                let bestClipped = false;
 
                 for (const cand of candidates) {
                     let score = cand.bias;
+                    let labelOverlap = false;
 
                     for (const ib of iconBoxes) {
                         const ov = boxOverlapArea(cand.box, ib, 3);
@@ -1606,12 +1272,19 @@ export default function StarChartMap(props: {
                     }
                     for (const pb of placedBoxes) {
                         const ov = boxOverlapArea(cand.box, pb, 4);
-                        if (ov > 0) score += 10_000 + ov * 10;
+                        if (ov > 0) {
+                            labelOverlap = true;
+                            score += 10_000 + ov * 10;
+                        }
                     }
                     if (titleBox) {
                         const ov = boxOverlapArea(cand.box, titleBox, 6);
-                        if (ov > 0) score += 10_000 + ov * 10;
+                        if (ov > 0) {
+                            labelOverlap = true;
+                            score += 10_000 + ov * 10;
+                        }
                     }
+                    const clipped = cand.box.left < minBoundX || cand.box.right > maxBoundX || cand.box.top < minBoundY || cand.box.bottom > maxBoundY;
                     if (cand.box.left < minBoundX) score += 2_000 + (minBoundX - cand.box.left) * 20;
                     if (cand.box.right > maxBoundX) score += 2_000 + (cand.box.right - maxBoundX) * 20;
                     if (cand.box.top < minBoundY) score += 2_000 + (minBoundY - cand.box.top) * 20;
@@ -1620,10 +1293,15 @@ export default function StarChartMap(props: {
                     if (score < bestScore) {
                         bestScore = score;
                         best = cand;
+                        bestLabelOverlap = labelOverlap;
+                        bestClipped = clipped;
                         if (score < 1.0) break;
                     }
                 }
 
+                // Never render overlapping or clipped labels; every node stays selectable on canvas and in Quick Jump.
+                if (bestLabelOverlap || (bestClipped && (isCompactPlanetMap || badgeCount > 0))) continue;
+                if (badgeCount && bestScore >= 2_000) continue;
                 placedBoxes.push(best.box);
                 out.push({
                     key: `${zl.planet.id}::${nd.group.key}`,
@@ -1634,970 +1312,76 @@ export default function StarChartMap(props: {
                     text,
                     placement: best.placement,
                     box: best.box,
+                    badgeCount,
                 });
             }
         }
 
         return out;
-    }, [zoomedPlanetLayers, zoomedPlanetLabelScreens, canInteractPlanetNodes, isFocusMode, selectedPlanetId, boundsTick, vb, svgSize, nodeDotR]);
-
-    // Region resources are merged into Drops (base tab) for the selected planet.
-    const regionResources = useMemo(() => {
-        if (!selectedPlanetId || !selectedPlanetName) return [];
-        return getRegionResourcesForPlanet(selectedPlanetId, selectedPlanetName);
-    }, [selectedPlanetId, selectedPlanetName]);
-
-    const missionRewardNameKeys = useMemo(() => {
-        const keys = new Set<string>();
-        const missionRewardsTab = tabsForPanel.find((tab) => tab.kind === "mission_rewards") ?? null;
-        const missionRewardSources = new Set<string>();
-
-        if (missionRewardsTab) {
-            for (const item of missionRewardsTab.items) {
-                keys.add(itemNameKey(item.name));
-            }
-            for (const sid of missionRewardsTab.dropSources) {
-                missionRewardSources.add(sid);
-            }
-        }
-
-        if (selectedGroupBaseNodeId) {
-            for (const sid of getDropSourcesForStarChartNode(selectedGroupBaseNodeId)) {
-                if (/^data:missionreward\//.test(sid)) missionRewardSources.add(sid);
-            }
-        }
-
-        const rotSources = [...missionRewardSources].filter((s) => /\/rotation[abc]$/.test(s));
-        for (const sid of rotSources) {
-            const entries = dropMetaLookup[sid];
-            if (!entries) continue;
-            for (const [normKey, meta] of Object.entries(entries)) {
-                const normDisplay = normItemKey(meta.displayName);
-                if (normDisplay !== normKey) continue;
-                keys.add(itemNameKey(stripQtyPrefix(meta.displayName)));
-            }
-        }
-
-        return keys;
-    }, [tabsForPanel, dropMetaLookup, selectedGroupBaseNodeId]);
-
-    const regionResourceRows = useMemo<ItemRow[]>(() => (
-        regionResources.map((r) => ({
-            catalogId: `region_resource:${String(selectedPlanetId)}:${r.name}`,
-            name: r.name,
-        }))
-    ), [regionResources, selectedPlanetId]);
-
-    const mergedAllItems = useMemo<ItemRow[]>(() => {
-        const combined: ItemRow[] = [...regionResourceRows];
-        for (const tab of tabsForPanel) {
-            combined.push(...disambiguateItemRows(tab.items));
-        }
-        return dedupeItemsByName(combined);
-    }, [regionResourceRows, tabsForPanel]);
-
-    const mergedItemsByTabKind = useMemo(() => {
-        const map = new Map<NodeGroupKind, ItemRow[]>();
-        for (const tab of tabsForPanel) {
-            if (tab.kind === "all") {
-                map.set(tab.kind, mergedAllItems);
-                continue;
-            }
-            if (tab.kind === "base") {
-                const merged = dedupeItemsByName([...regionResourceRows, ...disambiguateItemRows(tab.items)])
-                    .filter((item) => !missionRewardNameKeys.has(itemNameKey(item.name)));
-                map.set(tab.kind, merged);
-                continue;
-            }
-            map.set(tab.kind, dedupeItemsByName(disambiguateItemRows(tab.items)));
-        }
-        return map;
-    }, [tabsForPanel, mergedAllItems, regionResourceRows, missionRewardNameKeys]);
-
-    const mergedActiveItems = useMemo(() => {
-        if (!activeTab) return [];
-        return mergedItemsByTabKind.get(activeTab.kind) ?? dedupeItemsByName(disambiguateItemRows(activeTab.items));
-    }, [activeTab, mergedItemsByTabKind]);
-
-    const filteredActiveItems = useMemo(() => {
-        const q = itemFilter.trim().toLowerCase();
-        if (!activeTab) return [];
-        if (!q) return mergedActiveItems;
-
-        return mergedActiveItems.filter((it) => it.name.toLowerCase().includes(q) || it.catalogId.toLowerCase().includes(q));
-    }, [activeTab, itemFilter, mergedActiveItems]);
-
-    const wantedGoalsBySource = useMemo(() => {
-        const map = new Map<string, Array<{ key: string; name: string; type: "mod" | "arcane"; remaining: number }>>();
-
-        for (const goal of goals ?? []) {
-            if (!goal || goal.isActive === false) continue;
-            const goalKind = getGoalCatalogKind(goal);
-            if (goalKind === "item") continue;
-
-            const qty = Math.max(1, Number(goal.qty ?? 1) || 1);
-            const have = getOwnedCountForGoal(goal, inventory);
-            const remaining = Math.max(0, qty - have);
-            if (remaining <= 0) continue;
-
-            const cid = String(goal.catalogId);
-            const name = FULL_CATALOG.recordsById[cid as CatalogId]?.displayName ?? cid;
-            for (const sourceId of getAcquisitionByCatalogId(cid as CatalogId)?.sources ?? []) {
-                const key = String(sourceId);
-                const rows = map.get(key) ?? [];
-                rows.push({ key: cid, name, type: goalKind, remaining });
-                map.set(key, rows);
-            }
-        }
-
-        for (const [sourceId, rows] of map.entries()) {
-            const deduped = new Map<string, { key: string; name: string; type: "mod" | "arcane"; remaining: number }>();
-            for (const row of rows) deduped.set(row.key, row);
-            map.set(
-                sourceId,
-                Array.from(deduped.values()).sort((a, b) => {
-                    if (a.type !== b.type) return a.type.localeCompare(b.type);
-                    if (a.remaining !== b.remaining) return b.remaining - a.remaining;
-                    return a.name.localeCompare(b.name);
-                }),
-            );
-        }
-
-        return map;
-    }, [goals, inventory]);
-
-    const wantedActiveItems = useMemo(() => {
-        if (!activeTab) return [];
-        const seen = new Map<string, { key: string; name: string; type: "mod" | "arcane"; remaining: number }>();
-        for (const sourceId of activeTab.dropSources ?? []) {
-            for (const row of wantedGoalsBySource.get(String(sourceId)) ?? []) {
-                seen.set(row.key, row);
-            }
-        }
-        return Array.from(seen.values()).sort((a, b) => {
-            if (a.type !== b.type) return a.type.localeCompare(b.type);
-            if (a.remaining !== b.remaining) return b.remaining - a.remaining;
-            return a.name.localeCompare(b.name);
-        });
-    }, [activeTab, wantedGoalsBySource]);
-
-    const catalogNameMap = useMemo(() => {
-        const m = new Map<string, string>();
-        for (const it of mergedAllItems) {
-            m.set(it.name.toLowerCase().trim(), it.catalogId);
-        }
-        return m;
-    }, [mergedAllItems]);
-
-    const currencySourceIdsByTab = useMemo(() => {
-        const map = new Map<NodeGroupKind, string[]>();
-        const extraNodeId = tabsForPanel.find((tab) => tab.kind === "extra")?.nodeId ?? null;
-        const cachesNodeId = tabsForPanel.find((tab) => tab.kind === "caches")?.nodeId ?? null;
-        for (const tab of tabsForPanel) {
-            if (!["all", "base", "mission_rewards", "caches"].includes(tab.kind)) {
-                map.set(tab.kind, []);
-                continue;
-            }
-            const nodeId = tab.kind === "caches"
-                ? tab.nodeId
-                : steelPathMode
-                    ? extraNodeId
-                    : tab.nodeId;
-            const ids = [currencySourceForStarChartNode(nodeId)];
-            if (tab.kind === "all" && !steelPathMode) {
-                ids.push(currencySourceForStarChartNode(cachesNodeId));
-            }
-            map.set(tab.kind, [...new Set(ids.filter((id): id is string => Boolean(id)))]);
-        }
-        return map;
-    }, [tabsForPanel, steelPathMode]);
-
-    const allCurrencySourceIds = useMemo(() => {
-        const ids = new Set<string>();
-        for (const list of currencySourceIdsByTab.values()) {
-            for (const id of list) ids.add(id);
-        }
-        return Array.from(ids).sort();
-    }, [currencySourceIdsByTab]);
-
-    const currencySourceKey = JSON.stringify(allCurrencySourceIds);
-    const [currencyState, setCurrencyState] = useState<{
-        sourceKey: string;
-        rewardsBySource: Record<string, CurrencyReward[]>;
-        error?: boolean;
-    } | null>(null);
-
-    useEffect(() => {
-        const sourceIds: string[] = JSON.parse(currencySourceKey);
-        if (!sourceIds.length) return;
-        let cancelled = false;
-        Promise.all(sourceIds.map(async (sid) => [sid, await getCurrencyRewardsForSource(sid)] as const))
-            .then((entries) => {
-                if (!cancelled) {
-                    setCurrencyState({
-                        sourceKey: currencySourceKey,
-                        rewardsBySource: Object.fromEntries(entries),
-                    });
-                }
-            })
-            .catch(() => {
-                if (!cancelled) {
-                    setCurrencyState({
-                        sourceKey: currencySourceKey,
-                        rewardsBySource: {},
-                        error: true,
-                    });
-                }
-            });
-        return () => { cancelled = true; };
-    }, [currencySourceKey]);
-
-    const currencyRewardsByTab = useMemo(() => {
-        const map = new Map<NodeGroupKind, CurrencyReward[]>();
-        const rewardsBySource = currencyState?.sourceKey === currencySourceKey ? currencyState.rewardsBySource : {};
-        for (const [kind, sourceIds] of currencySourceIdsByTab.entries()) {
-            map.set(kind, sourceIds.flatMap((sid) => rewardsBySource[sid] ?? []));
-        }
-        return map;
-    }, [currencyState, currencySourceKey, currencySourceIdsByTab]);
-
-    const currencyRewards = useMemo(
-        () => (activeTab ? (currencyRewardsByTab.get(activeTab.kind) ?? []) : []),
-        [activeTab, currencyRewardsByTab],
-    );
-
-    const rotationItemsByTab = useMemo(() => {
-        const map = new Map<NodeGroupKind, RotationItem[]>();
-
-        for (const tab of tabsForPanel) {
-            const rotSources = tab.dropSources.filter((s) => /\/rotation[abc]$/.test(s));
-            if (rotSources.length === 0) {
-                map.set(tab.kind, []);
-                continue;
-            }
-
-            const tabCurrencyRewards = currencyRewardsByTab.get(tab.kind) ?? [];
-            const tabIndexWagers = tabCurrencyRewards.some((reward) => Boolean(reward.indexWager));
-            const tabCurrencyLabels = new Set(tabCurrencyRewards.map((reward) =>
-                JSON.stringify([reward.sourceLabel.toLowerCase(), reward.indexWager ? "" : (reward.context.rotation ?? "")]),
-            ));
-
-            const items: RotationItem[] = [];
-            for (const sid of rotSources) {
-                const entries = dropMetaLookup[sid];
-                if (!entries) continue;
-                for (const [normKey, meta] of Object.entries(entries)) {
-                    const normDisplay = normItemKey(meta.displayName);
-                    if (normDisplay !== normKey) continue;
-
-                    if (tabIndexWagers && /^Return:/i.test(meta.displayName)) continue;
-                    if (
-                        tabCurrencyLabels.has(JSON.stringify([meta.displayName.toLowerCase(), meta.rotation ?? ""]))
-                        || tabCurrencyLabels.has(JSON.stringify([meta.displayName.toLowerCase(), ""]))
-                    ) continue;
-
-                    const baseName = stripQtyPrefix(meta.displayName);
-                    const catalogId = findCatalogIdForRewardName(baseName, catalogNameMap);
-                    const displayName = resolveObtainableItemDisplayName(catalogId, meta.displayName);
-                    items.push({
-                        key: `${sid}:${normKey}`,
-                        displayName,
-                        baseName,
-                        catalogId,
-                        meta,
-                    });
-                }
-            }
-
-            items.sort((a, b) => {
-                const rd = (ROTATION_SORT_ORDER[a.meta.rotation] ?? 3) - (ROTATION_SORT_ORDER[b.meta.rotation] ?? 3);
-                if (rd !== 0) return rd;
-                return b.meta.chance - a.meta.chance || a.displayName.localeCompare(b.displayName);
-            });
-            map.set(tab.kind, items);
-        }
-
-        return map;
-    }, [tabsForPanel, dropMetaLookup, catalogNameMap, currencyRewardsByTab]);
-
-    const rotationItems = useMemo(
-        () => (activeTab ? (rotationItemsByTab.get(activeTab.kind) ?? []) : []),
-        [activeTab, rotationItemsByTab],
-    );
-
-    const visibleCurrencyRewards = useMemo(() => {
-        const q = itemFilter.trim().toLowerCase();
-        const filtered = currencyRewards.filter((reward) =>
-            (reward.indexWager ? !rotationFilter : !rotationFilter || reward.context.rotation === rotationFilter)
-            && (!q || reward.sourceLabel.toLowerCase().includes(q) || currencyRewardDisplayName(reward).toLowerCase().includes(q)),
-        );
-        return combineAndSortCurrencyRewards(filtered);
-    }, [currencyRewards, rotationFilter, itemFilter]);
-
-    const filteredRotationItems = useMemo(() => {
-        const q = itemFilter.trim().toLowerCase();
-        let items = rotationFilter ? rotationItems.filter((it) => it.meta.rotation === rotationFilter) : rotationItems;
-        if (q) items = items.filter((it) => it.displayName.toLowerCase().includes(q));
-        return items;
-    }, [rotationItems, rotationFilter, itemFilter]);
-
-    const useRotationView = rotationItems.length > 0;
-
-    const tabVisibleCounts = useMemo(() => {
-        const counts = new Map<NodeGroupKind, number>();
-
-        for (const tab of tabsForPanel) {
-            const tabRotationItems = rotationItemsByTab.get(tab.kind) ?? [];
-            if (tabRotationItems.length > 0) {
-                counts.set(tab.kind, tabRotationItems.length);
-                continue;
-            }
-            counts.set(tab.kind, (mergedItemsByTabKind.get(tab.kind) ?? []).length);
-        }
-
-        return counts;
-    }, [tabsForPanel, rotationItemsByTab, mergedItemsByTabKind]);
+    }, [zoomedPlanetLayers, zoomedPlanetLabelScreens, canInteractPlanetNodes, isCompactPlanetMap, isDragging, isFocusMode, selectedGroupKey, selectedPlanetId, vb, svgSize, nodeDotR, matchingGroups, nodeBadges, planetBadges]);
 
     return (
         <div
             data-starchart-canvas-root=""
-            className={["relative w-full", isInModal ? "h-full" : "h-[calc(100dvh-215px)] min-h-[540px]"].join(" ")}
+            className={`flex w-full min-w-0 flex-col gap-2 ${isInModal ? "h-[clamp(24rem,68dvh,46rem)] min-h-[24rem]" : "h-[calc(100dvh-215px)] min-h-[540px]"}`}
         >
-            {showDropsPanel && (
-                <div className="fixed inset-x-0 bottom-0 z-40 flex max-h-[calc(100dvh-4rem)] flex-col pointer-events-none lg:absolute lg:top-4 lg:bottom-4 lg:left-auto lg:right-4 lg:w-[520px] lg:max-w-[42vw] lg:max-h-none">
-                    <div className="pointer-events-auto flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-t-3xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] shadow-[var(--wf-shadow-overlay)] backdrop-blur-sm lg:h-full lg:rounded-2xl">
-                        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
-                            <div className="flex items-start justify-between gap-2">
-                                <div className="min-w-0">
-                                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
-                                        {selectedGroupKey
-                                            ? selectedGroupDisplayName
-                                                ? `Node · ${selectedGroupDisplayName}`
-                                                : "Node Drops / Rewards"
-                                            : selectedPlanetName
-                                               ? `Drops · ${selectedPlanetName}`
-                                                : "Drops"}
-                                    </div>
-                                    <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Click the selected node again to unselect.</div>
-                                </div>
-
-                                <div className="flex items-center gap-2 flex-shrink-0">
-                                    <button
-                                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
-                                        onClick={() => {
-                                            setSelectedGroupKey(null);
-                                            setSelectedTab(DEFAULT_NODE_GROUP_TAB);
-                                            setSelectedPlanetId(null);
-                                        }}
-                                    >
-                                        Close
-                                    </button>
-                                </div>
-                            </div>
-
-                            {/* Mission metadata — Tau levels include Steel Path's +100 range. */}
-                            {selectedMissionNode && (selectedMissionNode.missionType || selectedMissionNode.faction || selectedMissionNode.targetLabel || selectedMissionNode.minEnemyLevel !== undefined) && (
-                                <div className="mt-2 flex flex-wrap gap-2">
-                                    {selectedMissionNode.faction && (
-                                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-muted)]">
-                                            {selectedMissionNode.faction}
-                                        </span>
-                                    )}
-                                    {selectedMissionNode.missionType && (
-                                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-blue-800/60 bg-blue-950/30 text-blue-300">
-                                            {selectedMissionNode.missionType}
-                                        </span>
-                                    )}
-                                    {selectedMissionNode.minEnemyLevel !== undefined && selectedMissionNode.maxEnemyLevel !== undefined && (
-                                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text)]">
-                                            {selectedMissionNode.minEnemyLevel + (steelPathMode ? 100 : 0)}–{selectedMissionNode.maxEnemyLevel + (steelPathMode ? 100 : 0)}
-                                        </span>
-                                    )}
-                                    {steelPathMode && selectedMissionNode.minEnemyLevel !== undefined && (
-                                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-amber-800/60 bg-amber-950/30 text-amber-300">
-                                            Steel Path
-                                        </span>
-                                    )}
-                                    {selectedMissionNode.targetLabel && (
-                                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-rose-800/60 bg-rose-950/30 text-rose-300">
-                                            Target: {selectedMissionNode.targetLabel}
-                                        </span>
-                                    )}
-                                </div>
-                            )}
-
-                            {/* 6.5 Junction Inspector */}
-                            {junctionNode && junctionNode.nodeType === "junction" && (() => {
-                                const junctionTag = junctionNode.junctionTag ?? null;
-                                const junctionMeta = getExportRegionJunctionMeta(junctionTag);
-                                const isJunctionCompleted = Boolean(effectiveNodeCompletedMap[junctionNode.id]);
-                                const observedChallenges = accountObservations?.challenges ?? [];
-                                const isTaskDone = (task: { challengeId: string; label: string }): boolean => {
-                                    if (isJunctionCompleted) return true;
-                                    const matchedChallenge = observedChallenges.some((c) => {
-                                        const idMatch =
-                                            c.name === task.challengeId
-                                            || c.name.endsWith(`/${task.challengeId}`)
-                                            || (c.id ? c.id.endsWith(`/${task.challengeId}`) : false);
-                                        if (!idMatch) return false;
-                                        return c.completed === true || (c.progress !== undefined && c.progress > 0);
-                                    });
-                                    if (matchedChallenge) return true;
-
-                                    const questMatch = /^Complete Quest:\s*(.+)$/i.exec(task.label);
-                                    if (questMatch) {
-                                        const qName = questMatch[1].trim().toLowerCase();
-                                        const def = PREREQ_REGISTRY.find(
-                                            (d) => (d.category === "Quests" || d.category === "SideQuests") && d.label.toLowerCase() === qName,
-                                        );
-                                        if (def && completedPrereqs[def.id] === true) return true;
-                                    }
-
-                                    const lowerLabel = task.label.toLowerCase();
-                                    for (const cond of junctionPrereqDef?.conditions ?? []) {
-                                        if (cond.type === "node_complete" && effectiveNodeCompletedMap[cond.nodeId] === true) {
-                                            const condNodeName = nodesById.get(cond.nodeId)?.name.toLowerCase();
-                                            if (condNodeName && lowerLabel.includes(condNodeName)) return true;
-                                        }
-                                    }
-                                    return false;
-                                };
-
-                                return (
-                                    <div className="mt-3 rounded-xl border border-cyan-900/50 bg-cyan-950/20 p-3 space-y-3">
-                                        <div className="text-xs font-semibold uppercase tracking-wide text-cyan-300">Junction</div>
-
-                                        {junctionNode.unlocksPlanetId && (
-                                            <div>
-                                                <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Connection</div>
-                                                <div className="text-sm text-[color:var(--wf-text-strong)] font-semibold">
-                                                    {planetsById.get(junctionNode.planetId)?.name ?? junctionMeta?.planetName ?? junctionNode.planetId}
-                                                    <span className="mx-1.5 text-cyan-300" aria-hidden="true">→</span>
-                                                    {planetsById.get(junctionNode.unlocksPlanetId)?.name ?? junctionNode.unlocksPlanetId}
-                                                </div>
-                                                {junctionMeta && junctionMeta.nextNodeNames.length > 0 && (
-                                                    <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                                                        Opens: <span className="text-[color:var(--wf-text)]">{junctionMeta.nextNodeNames.join(", ")}</span>
-                                                    </div>
-                                                )}
-                                            </div>
-                                        )}
-
-                                        {junctionMeta && junctionMeta.tasks.length > 0 ? (
-                                            <div>
-                                                <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Junction Tasks</div>
-                                                <ul className="space-y-1">
-                                                    {junctionMeta.tasks.map((task) => {
-                                                        const done = isTaskDone(task);
-                                                        return (
-                                                            <li key={task.challengeId} className="text-xs text-[color:var(--wf-text)] flex items-start gap-1.5">
-                                                                <span className={done ? "text-emerald-400 font-bold" : "text-cyan-500"} aria-hidden="true">
-                                                                    {done ? "✓" : "○"}
-                                                                </span>
-                                                                <span className={done ? "text-[color:var(--wf-text-muted)]" : ""}>{task.label}</span>
-                                                            </li>
-                                                        );
-                                                    })}
-                                                </ul>
-                                            </div>
-                                        ) : junctionPrereqDef ? (
-                                            <div>
-                                                <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Requirements</div>
-                                                {(junctionPrereqDef.prerequisites.length > 0
-                                                    || (junctionPrereqDef.anyPrerequisites?.length ?? 0) > 0
-                                                    || (junctionPrereqDef.conditions?.length ?? 0) > 0) && (
-                                                    <ul className="space-y-1">
-                                                        {junctionPrereqDef.prerequisites.map((pid) => (
-                                                            <li key={pid} className="text-xs text-[color:var(--wf-text)] flex items-center gap-1">
-                                                                <span className="text-cyan-500">—</span>
-                                                                {prereqLabelIndex[pid] ?? pid}
-                                                            </li>
-                                                        ))}
-                                                        {!!junctionPrereqDef.anyPrerequisites?.length && (
-                                                            <li key="any" className="text-xs text-[color:var(--wf-text)] flex items-center gap-1">
-                                                                <span className="text-cyan-500">—</span>
-                                                                Either {junctionPrereqDef.anyPrerequisites.map((pid) => prereqLabelIndex[pid] ?? pid).join(" or ")}
-                                                            </li>
-                                                        )}
-                                                        {(junctionPrereqDef.conditions ?? []).map((condition, index) => {
-                                                            const label = condition.type === "node_complete"
-                                                                ? `Complete ${STAR_CHART_DATA.nodes.find((node) => node.id === condition.nodeId)?.name ?? condition.nodeId}`
-                                                                : describePrereqCondition(condition, (id) => prereqLabelIndex[id] ?? id);
-                                                            return (
-                                                                <li key={`condition-${index}`} className="text-xs text-[color:var(--wf-text)] flex items-center gap-1">
-                                                                    <span className="text-cyan-500">—</span>
-                                                                    {label}
-                                                                </li>
-                                                            );
-                                                        })}
-                                                    </ul>
-                                                )}
-                                                {/\b(?:award|reward|unlock)/i.test(junctionPrereqDef.description) ? (
-                                                    <div className="mt-2 rounded-lg border border-cyan-900/40 bg-cyan-950/20 px-2 py-1.5">
-                                                        <div className="text-[10px] uppercase tracking-wide text-cyan-300">Recorded completion outcome</div>
-                                                        <div className="mt-0.5 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{junctionPrereqDef.description}</div>
-                                                    </div>
-                                                ) : (
-                                                    <p className="mt-2 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{junctionPrereqDef.description}</p>
-                                                )}
-                                            </div>
-                                        ) : null}
-
-                                        {junctionMeta && (junctionMeta.credits > 0 || junctionMeta.masteryExp > 0 || junctionMeta.rewardItems.length > 0) && (
-                                            <div>
-                                                <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Completion Rewards</div>
-                                                <ul className="space-y-1.5">
-                                                    {junctionMeta.credits > 0 && (
-                                                        <li className="text-xs text-[color:var(--wf-text)] flex items-center gap-2">
-                                                            <CatalogThumb
-                                                                catalogId="currency:credits"
-                                                                name="Credits"
-                                                                size="xs"
-                                                            />
-                                                            <span>{junctionMeta.credits.toLocaleString()} Credits</span>
-                                                        </li>
-                                                    )}
-                                                    {junctionMeta.masteryExp > 0 && (
-                                                        <li className="text-xs text-[color:var(--wf-text)] flex items-center gap-1.5">
-                                                            <span className="text-cyan-300">•</span>
-                                                            <span>{junctionMeta.masteryExp.toLocaleString()} Mastery XP</span>
-                                                        </li>
-                                                    )}
-                                                    {junctionMeta.rewardItems.map((reward) => {
-                                                        const isQuestReward = /^Quest:\s*/i.test(reward);
-                                                        const rewardName = reward.replace(/^Quest:\s*/i, "");
-                                                        return (
-                                                            <li key={reward} className="text-xs text-[color:var(--wf-text)] flex items-center gap-2">
-                                                                <CatalogThumb
-                                                                    entityKind={isQuestReward ? "quest" : undefined}
-                                                                    name={rewardName}
-                                                                    size="xs"
-                                                                />
-                                                                <span>{reward}</span>
-                                                            </li>
-                                                        );
-                                                    })}
-                                                </ul>
-                                            </div>
-                                        )}
-
-                                        <div className="text-[11px] text-[color:var(--wf-text-muted)]">
-                                            Completing this junction unlocks access to the next planet and its mission nodes.
-                                        </div>
-                                    </div>
-                                );
-                            })()}
-
-                            {selectedBaseNode?.nodeType === "hub" && (() => {
-                                const planetName = planetsById.get(selectedBaseNode.planetId)?.name ?? selectedBaseNode.planetId.replace(/^planet:|^region:/, "");
-                                const incomingNames = STAR_CHART_DATA.nodes
-                                    .filter((node) => node.planetId === selectedBaseNode.planetId && node.edges.includes(selectedBaseNode.id))
-                                    .map((node) => node.name);
-                                const outgoingNames = selectedBaseNode.edges
-                                    .map((edge) => nodesById.get(edge)?.name ?? edge);
-                                return (
-                                    <div className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 space-y-1.5">
-                                        <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)]">Relay / Hub</div>
-                                        <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{planetName}</div>
-                                        <div className="text-xs text-[color:var(--wf-text-muted)]">{describeHubRole(selectedBaseNode)}</div>
-                                        {incomingNames.length > 0 && (
-                                            <div className="text-xs text-[color:var(--wf-text-muted)]">
-                                                From: <span className="text-[color:var(--wf-text)]">{incomingNames.join(", ")}</span>
-                                            </div>
-                                        )}
-                                        {outgoingNames.length > 0 && (
-                                            <div className="text-xs text-[color:var(--wf-text-muted)]">
-                                                To: <span className="text-[color:var(--wf-text)]">{outgoingNames.join(", ")}</span>
-                                            </div>
-                                        )}
-                                    </div>
-                                );
-                            })()}
-
-                            {/* Node completion status */}
-                            {selectedGroupBaseNodeId && (() => {
-                                const isCompleted = Boolean(effectiveNodeCompletedMap[selectedGroupBaseNodeId]);
-                                if (isCompleted) {
-                                    return (
-                                        <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-emerald-800/50 bg-emerald-950/30 px-3 py-2">
-                                            <div className="flex items-center gap-2 text-xs text-emerald-300 font-medium">
-                                                <span className="text-emerald-400 text-sm">✓</span>
-                                                {steelPathMode ? "Steel Path node completed" : "Node completed"}
-                                            </div>
-                                            <button
-                                                className="text-[10px] text-emerald-600 hover:text-emerald-400 transition-colors"
-                                                onClick={() => activeSetNodeCompleted(selectedGroupBaseNodeId, false)}
-                                            >
-                                                Unmark
-                                            </button>
-                                        </div>
-                                    );
-                                }
-
-                                const selPlanet = selectedPlanetId ? planetsById.get(selectedPlanetId) : null;
-                                const isTauSel = Boolean(selPlanet && tauVisuals && isInTauMap(selPlanet));
-                                const planetUnlocked = !selectedPlanetId || isTauSel || unlockedPlanetIds.has(String(selectedPlanetId));
-                                const topologyLocked = selectedPlanetId
-                                    ? nodeLockStateByPlanet.get(String(selectedPlanetId))?.[String(selectedGroupBaseNodeId)] === true
-                                    : false;
-                                const isLocked = !planetUnlocked || topologyLocked;
-
-                                let lockReasonText: string | null = null;
-                                if (!planetUnlocked && selectedPlanetId) {
-                                    const unlockingJunction = STAR_CHART_DATA.nodes.find(
-                                        (n) => n.nodeType === "junction" && n.unlocksPlanetId === selectedPlanetId,
-                                    );
-                                    if (unlockingJunction) {
-                                        const label = unlockingJunction.name.includes("→")
-                                            ? `${selectedPlanetName ?? "target"} Junction`
-                                            : unlockingJunction.name;
-                                        lockReasonText = `Locked — complete the ${label} first`;
-                                    } else if (selectedPlanetId === "planet:deimos") {
-                                        lockReasonText = "Locked — complete War on Mars first";
-                                    } else if (selectedPlanetId === "region:lua") {
-                                        lockReasonText = "Locked — complete The Second Dream first";
-                                    } else if (selectedPlanetId === "region:kuva_fortress") {
-                                        lockReasonText = "Locked — complete The War Within first";
-                                    } else {
-                                        lockReasonText = `Locked — complete the ${selectedPlanetName ?? "preceding"} Junction first`;
-                                    }
-                                } else if (topologyLocked) {
-                                    lockReasonText = "Locked — complete an adjacent node first";
-                                }
-
-                                return (
-                                    <div className="mt-3 space-y-1.5">
-                                        {isLocked && lockReasonText && (
-                                            <div className="rounded-lg border border-amber-800/50 bg-amber-950/25 px-3 py-1.5 text-xs text-amber-200">
-                                                {lockReasonText}
-                                            </div>
-                                        )}
-                                        <label className="flex items-center gap-2 cursor-pointer text-xs text-[color:var(--wf-text)] select-none">
-                                            <input
-                                                type="checkbox"
-                                                checked={false}
-                                                onChange={(e) => activeSetNodeCompleted(selectedGroupBaseNodeId, e.target.checked)}
-                                            />
-                                            <span>{isLocked ? "Mark complete out of order" : "Mark node as completed"}</span>
-                                        </label>
-                                    </div>
-                                );
-                            })()}
-
-                            {selectedGroupKey && (
-                                <>
-                                    {tabsForPanel.length > 0 && (
-                                        <div className="mt-3 flex flex-wrap items-center gap-2">
-                                            {tabsForPanel.map((t) => {
-                                                const active = t.kind === selectedTab;
-                                                const count = tabVisibleCounts.get(t.kind) ?? 0;
-
-                                                return (
-                                                    <button
-                                                        key={`tab-${t.kind}`}
-                                                        className={[
-                                                            "rounded-full px-3 py-1 text-xs border",
-                                                            active
-                                                                ? "bg-[color:var(--wf-text-strong)] text-[color:var(--wf-bg-app)] border-[color:var(--wf-text-strong)]"
-                                                                : "bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-strong)] border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
-                                                        ].join(" ")}
-                                                        onClick={() => setSelectedTab(t.kind)}
-                                                    >
-                                                        {t.label}
-                                                        <span className="ml-2 text-[10px] opacity-70">({count})</span>
-                                                    </button>
-                                                );
-                                            })}
-                                        </div>
-                                    )}
-
-                                    <div className="mt-3 flex flex-wrap items-center gap-2">
-                                        <input
-                                            className="w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-muted)] focus:outline-none focus:ring-2 focus:ring-[color:var(--wf-accent-border)]"
-                                            placeholder="Filter items by name or id…"
-                                            value={itemFilter}
-                                            onChange={(e) => setItemFilter(e.target.value)}
-                                        />
-
-                                        {/* Rotation sub-filter — shown when drop table rotation data is available */}
-                                        {useRotationView && (
-                                            <div className="flex rounded-lg border border-[color:var(--wf-border-strong)] overflow-hidden text-xs font-semibold w-full">
-                                                {([null, "A", "B", "C"] as const).map((r) => {
-                                                    const label = r === null ? "All" : `Rotation ${r}`;
-                                                    const count = r === null ? rotationItems.length : rotationItems.filter((it) => it.meta.rotation === r).length;
-                                                    const active = rotationFilter === r;
-                                                    return (
-                                                        <button
-                                                            key={label}
-                                                            className={[
-                                                                "flex-1 px-2 py-1.5 transition-colors border-r border-[color:var(--wf-border-strong)] last:border-r-0",
-                                                                active ? "bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text-strong)]" : "bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-surface-soft)]",
-                                                                count === 0 ? "opacity-40 cursor-default" : ""
-                                                            ].join(" ")}
-                                                            onClick={() => setRotationFilter(r)}
-                                                            disabled={count === 0}
-                                                        >
-                                                            {label} <span className="opacity-60">({count})</span>
-                                                        </button>
-                                                    );
-                                                })}
-                                            </div>
-                                        )}
-
-                                        <div className="flex w-full items-center justify-between">
-                                            <button className="text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]" onClick={() => setShowDebugSources((v) => !v)}>
-                                                {showDebugSources ? "Hide drop tables" : "Show drop tables"}
-                                            </button>
-                                            {activeTab && (
-                                                <div className="text-xs text-[color:var(--wf-text-muted)]">
-                                                    {useRotationView
-                                                        ? `Showing ${filteredRotationItems.length} of ${rotationItems.length}`
-                                                        : `Showing ${filteredActiveItems.length} of ${mergedActiveItems.length}`
-                                                    }
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-
-                                    <div className="mt-3 space-y-3">
-                                        {showDebugSources && (
-                                            <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
-                                                <div className="mb-2 text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Drop tables for this tab</div>
-                                                {!activeTab || activeTab.dropSourceDetails.length === 0 ? (
-                                                    <div className="text-sm text-[color:var(--wf-text-muted)]">No sources mapped for this tab.</div>
-                                                ) : (
-                                                    <ul className="space-y-1">
-                                                        {activeTab.dropSourceDetails.map((d) => (
-                                                            <li key={d.sid} className="break-words text-xs text-[color:var(--wf-text-strong)]">
-                                                                <span className="font-mono">{d.sid}</span>
-                                                                <span className="text-[color:var(--wf-text-muted)]"> — {d.label}</span>
-                                                            </li>
-                                                        ))}
-                                                    </ul>
-                                                )}
-                                            </div>
-                                        )}
-
-                                        <div>
-                                            <div className="mb-3">
-                                                <div className="mb-2 text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Wanted Here</div>
-                                                {!activeTab ? (
-                                                    <div className="text-sm text-[color:var(--wf-text-muted)]">No tab selected.</div>
-                                                ) : wantedActiveItems.length === 0 ? (
-                                                    <div className="text-sm text-[color:var(--wf-text-muted)]">No active mod or arcane goals overlap this node.</div>
-                                                ) : (
-                                                    <div className="flex flex-wrap gap-1.5">
-                                                        {wantedActiveItems.map((goal) => (
-                                                            <span
-                                                                key={goal.key}
-                                                                className={[
-                                                                    "text-[10px] rounded-full border px-2 py-0.5",
-                                                                    goal.type === "arcane"
-                                                                        ? "border-amber-700/50 bg-amber-950/20 text-amber-300"
-                                                                        : "border-cyan-700/50 bg-cyan-950/20 text-cyan-300",
-                                                                ].join(" ")}
-                                                            >
-                                                                {goal.name} · {goal.remaining} left
-                                                            </span>
-                                                        ))}
-                                                    </div>
-                                                )}
-                                            </div>
-
-                                            {currencyState?.sourceKey === currencySourceKey && currencyState?.error && (
-                                                <p className="mb-3 text-xs text-amber-400">Currency reward data could not be loaded.</p>
-                                            )}
-                                            {visibleCurrencyRewards.length > 0 && (
-                                                <section className="mb-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
-                                                    <div className="mb-1 text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Published currency rewards</div>
-                                                    <ul className="space-y-1 text-xs text-[color:var(--wf-text)]">
-                                                        {visibleCurrencyRewards.map(({ key, reward, slotCount, combinedChanceValue }) => {
-                                                            const modeLabel = (reward.context.gameMode === "Caches" ? reward.context.stageLabel : undefined)
-                                                                ?? (reward.context.gameMode === "Caches" && reward.context.rotation
-                                                                    ? `Find ${({ A: 1, B: 2, C: 3 } as Record<string, number>)[reward.context.rotation] ?? "?"} caches`
-                                                                    : reward.context.gameMode);
-                                                            const slotLabel = slotCount > 1
-                                                                ? `${slotCount} slots`
-                                                                : reward.matchingSlot && reward.context.gameMode !== "Caches"
-                                                                    ? `Slot ${reward.matchingSlot}`
-                                                                    : null;
-                                                            const chancePercent = combinedChanceValue !== null ? formatChance(combinedChanceValue * 100) : null;
-                                                            const chanceText = reward.chance.kind === "known" && chancePercent
-                                                                ? chancePercent
-                                                                : reward.chance.kind === "conditional" && chancePercent
-                                                                    ? `${chancePercent} when the table rolls${reward.chance.trigger.kind === "known" ? ` (${formatChance(reward.chance.trigger.value * 100)} trigger)` : ""}`
-                                                                    : "Chance not published";
-                                                            return (
-                                                                <li key={key} className="flex flex-wrap gap-x-2">
-                                                                    <span className="font-semibold">
-                                                                        {reward.bundleCount > 1 ? `${reward.bundleCount} × ` : ""}
-                                                                        {reward.unitsPerBundle.toLocaleString()} {currencyRewardDisplayName(reward)}
-                                                                    </span>
-                                                                    <span>
-                                                                        {[
-                                                                            modeLabel,
-                                                                            reward.context.rotation ? `Rotation ${reward.context.rotation}` : null,
-                                                                            slotLabel,
-                                                                            reward.context.isEvent ? "Event table · current availability unconfirmed" : null,
-                                                                        ].filter(Boolean).join(" · ")}
-                                                                    </span>
-                                                                    {reward.indexWager && (
-                                                                        <span>
-                                                                            {reward.indexWager.risk} risk · {reward.indexWager.entryCredits.toLocaleString()} Credits wager per match · {reward.indexWager.pointTarget} points for full return
-                                                                        </span>
-                                                                    )}
-                                                                    <span>{chanceText}</span>
-                                                                    {reward.indexWager && <a className="underline" href="https://wiki.warframe.com/w/The_Index" target="_blank" rel="noreferrer">Wager details</a>}
-                                                                    <a className="underline" href="https://www.warframe.com/droptables" target="_blank" rel="noreferrer">Source</a>
-                                                                </li>
-                                                            );
-                                                        })}
-                                                    </ul>
-                                                </section>
-                                            )}
-                                            <div className="mb-2 text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Obtainable here</div>
-
-                                            {!activeTab ? (
-                                                <div className="text-sm text-[color:var(--wf-text-muted)]">No tab selected.</div>
-                                            ) : useRotationView ? (
-                                                filteredRotationItems.length === 0 ? (
-                                                    <div className="text-sm text-[color:var(--wf-text-muted)]">No items for this rotation.</div>
-                                                ) : (
-                                                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
-                                                        <ul className="space-y-1 text-sm text-[color:var(--wf-text-strong)]">
-                                                            {filteredRotationItems.map((it) => {
-                                                                const owned = it.catalogId ? Number(inventoryCounts[it.catalogId] ?? 0) > 0 : false;
-                                                                return (
-                                                                    <li key={it.key} className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[color:var(--wf-border-subtle)] py-1 last:border-0">
-                                                                        <CatalogThumb
-                                                                            catalogId={it.catalogId}
-                                                                            name={it.baseName || it.displayName}
-                                                                            size="xs"
-                                                                        />
-                                                                        <span className={owned ? "text-[color:var(--wf-text-muted)] line-through" : "font-semibold"}>
-                                                                            {it.displayName}
-                                                                            {owned && <span className="ml-1.5 text-[11px] text-emerald-500">✓</span>}
-                                                                        </span>
-                                                                        <span className="flex items-center gap-1 text-[11px]">
-                                                                            <span className="rounded px-1 py-px bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text)] font-mono font-bold">{it.meta.rotation}</span>
-                                                                            <span className="text-[color:var(--wf-text-muted)]">{formatChance(it.meta.chance)}</span>
-                                                                            <span className={rarityClass(it.meta.rarity)}>{it.meta.rarity}</span>
-                                                                        </span>
-                                                                        {it.catalogId && (
-                                                                            <button
-                                                                                type="button"
-                                                                                className={[
-                                                                                    "ml-auto rounded border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
-                                                                                    owned
-                                                                                        ? "border-emerald-700/70 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-900/40"
-                                                                                        : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-input)] hover:text-[color:var(--wf-text-strong)]",
-                                                                                ].join(" ")}
-                                                                                onClick={() => setCount(it.catalogId as CatalogId, owned ? 0 : 1)}
-                                                                                title={owned ? "Mark as unowned" : "Mark as owned in Inventory"}
-                                                                            >
-                                                                                {owned ? "Owned" : "Mark owned"}
-                                                                            </button>
-                                                                        )}
-                                                                    </li>
-                                                                );
-                                                            })}
-                                                        </ul>
-                                                    </div>
-                                                )
-                                            ) : filteredActiveItems.length === 0 ? (
-                                                <div className="text-sm text-[color:var(--wf-text-muted)]">No items resolve for this tab in the current catalog mapping.</div>
-                                            ) : (
-                                                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
-                                                    <ul className="space-y-1 text-sm text-[color:var(--wf-text-strong)]">
-                                                        {filteredActiveItems.slice(0, 600).map((it) => {
-                                                            const owned = Number(inventoryCounts[it.catalogId] ?? 0) > 0;
-                                                            const dropMeta = resolveDropMeta(it, activeTab?.dropSources ?? [], dropMetaLookup);
-                                                            const isRegionResource = String(it.catalogId).startsWith("region_resource:");
-                                                            return (
-                                                                <li key={it.catalogId} className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[color:var(--wf-border-subtle)] py-1 last:border-0">
-                                                                    <CatalogThumb
-                                                                        catalogId={isRegionResource ? undefined : it.catalogId}
-                                                                        name={it.name}
-                                                                        size="xs"
-                                                                    />
-                                                                    <span className={owned ? "text-[color:var(--wf-text-muted)] line-through" : "font-semibold"}>
-                                                                        {it.name}
-                                                                        {owned && <span className="ml-1.5 text-[11px] text-emerald-500">✓</span>}
-                                                                    </span>
-                                                                    {dropMeta && (
-                                                                        <span className="flex items-center gap-1 text-[11px]">
-                                                                            <span className="rounded px-1 py-px bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text)] font-mono font-bold">{dropMeta.rotation}</span>
-                                                                            <span className="text-[color:var(--wf-text-muted)]">{formatChance(dropMeta.chance)}</span>
-                                                                            <span className={rarityClass(dropMeta.rarity)}>{dropMeta.rarity}</span>
-                                                                        </span>
-                                                                    )}
-                                                                    {!isRegionResource && (
-                                                                        <button
-                                                                            type="button"
-                                                                            className={[
-                                                                                "ml-auto rounded border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
-                                                                                owned
-                                                                                    ? "border-emerald-700/70 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-900/40"
-                                                                                    : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-input)] hover:text-[color:var(--wf-text-strong)]",
-                                                                            ].join(" ")}
-                                                                            onClick={() => setCount(it.catalogId as CatalogId, owned ? 0 : 1)}
-                                                                            title={owned ? "Mark as unowned" : "Mark as owned in Inventory"}
-                                                                        >
-                                                                            {owned ? "Owned" : "Mark owned"}
-                                                                        </button>
-                                                                    )}
-                                                                </li>
-                                                            );
-                                                        })}
-                                                    </ul>
-                                                    {filteredActiveItems.length > 600 && (
-                                                        <div className="mt-2 text-xs text-[color:var(--wf-text-muted)]">Rendering capped at 600 items.</div>
-                                                    )}
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                </>
-                            )}
-                        </div>
-                    </div>
-                </div>
-            )}
-
-            <div className="wf-preserve-dark absolute inset-0 overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-bg-app)] select-none">
+            <form className="flex min-w-0 flex-wrap items-center gap-2" onSubmit={(event) => {
+                event.preventDefault();
+                if (!availableJumpValue) return;
+                const group = jumpTargets.get(availableJumpValue);
+                if (group) inspectGroup(group, true);
+                else inspectPlanet(availableJumpValue);
+            }}>
+                <label htmlFor={quickJumpId} className="text-xs font-semibold text-[color:var(--wf-text-strong)]">Quick Jump</label>
+                <select
+                    id={quickJumpId}
+                    className="min-h-11 min-w-0 max-w-full flex-1 basis-36 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 text-sm text-[color:var(--wf-text-strong)]"
+                    value={availableJumpValue}
+                    onChange={(event) => setQuickJumpValue(event.target.value)}
+                >
+                    <option value="">Choose a destination or node</option>
+                    {jumpOptions}
+                </select>
+                <button type="submit" className={`${CONTROL} disabled:opacity-50`} disabled={!availableJumpValue} onClick={(event) => event.currentTarget.focus({ preventScroll: true })}>Go</button>
+            </form>
+            <div className="wf-preserve-dark relative min-h-0 flex-1 overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[#010412] select-none">
                 <svg
                     ref={svgRef}
                     className="absolute inset-0 z-10 h-full w-full cursor-grab active:cursor-grabbing"
                     style={{ touchAction: "none" }}
                     viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
                     preserveAspectRatio="xMidYMid meet"
-                    onClick={(e) => {
-                        const t = e.target as HTMLElement | null;
-                        if (t?.closest?.('[data-clickable="true"]')) return;
-                        onMapBackgroundClick();
+                    role="group"
+                    aria-label="Star Chart map"
+                    aria-describedby={`${chartId}-controls`}
+                    onClick={(event) => {
+                        if (event.target instanceof Element && event.target.closest('[data-clickable="true"]')) return;
+                        if (event.detail > 0 && suppressClickRef.current) return;
+                        setSelectedGroupKey(null);
                     }}
                 >
+                    <desc id={`${chartId}-controls`}>Arrow keys move between visible targets. Press Enter to inspect. Quick Jump reaches destinations and nodes outside the current view. Drag to pan or pinch and scroll to zoom.</desc>
                     <defs>
                         {/* Nebula background gradients */}
-                        <radialGradient id="bg0" cx="50%" cy="50%" r="70%">
+                        <radialGradient id={paintId("bg0")} cx="50%" cy="50%" r="70%">
                             <stop offset="0%" stopColor="rgba(20,40,110,0.24)" />
                             <stop offset="60%" stopColor="rgba(2,6,23,0.0)" />
                         </radialGradient>
-                        <radialGradient id="bg1" cx="20%" cy="38%" r="56%">
+                        <radialGradient id={paintId("bg1")} cx="20%" cy="38%" r="56%">
                             <stop offset="0%" stopColor="rgba(50,20,150,0.18)" />
                             <stop offset="52%" stopColor="rgba(2,6,23,0.0)" />
                         </radialGradient>
-                        <radialGradient id="bg2" cx="78%" cy="28%" r="54%">
+                        <radialGradient id={paintId("bg2")} cx="78%" cy="28%" r="54%">
                             <stop offset="0%" stopColor="rgba(20,60,170,0.16)" />
                             <stop offset="48%" stopColor="rgba(2,6,23,0.0)" />
                         </radialGradient>
-                        <radialGradient id="bg3" cx="60%" cy="74%" r="46%">
+                        <radialGradient id={paintId("bg3")} cx="60%" cy="74%" r="46%">
                             <stop offset="0%" stopColor="rgba(90,20,130,0.13)" />
                             <stop offset="44%" stopColor="rgba(2,6,23,0.0)" />
                         </radialGradient>
 
                         {/* Sun glow at chart centre */}
-                        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                        <radialGradient id={paintId("sunGlow")} cx="50%" cy="50%" r="50%">
                             <stop offset="0%"   stopColor="rgba(255,248,190,0.98)" />
                             <stop offset="30%"  stopColor="rgba(255,210,90,0.60)" />
                             <stop offset="65%"  stopColor="rgba(255,150,30,0.22)" />
@@ -2605,11 +1389,11 @@ export default function StarChartMap(props: {
                         </radialGradient>
 
                         {/* Per-planet sphere gradients — highlight upper-left like a lit sphere */}
-                        {STAR_CHART_DATA.planets.map((p) => {
+                        {visiblePlanets.map((p) => {
                             const col = PLANET_COLORS[p.id] ?? DEFAULT_PLANET_COLOR;
                             const gId = planetGradId(p.id);
                             return (
-                                <radialGradient key={gId} id={gId} cx="30%" cy="25%" r="72%">
+                                <radialGradient key={gId} id={paintId(gId)} cx="30%" cy="25%" r="72%">
                                     <stop offset="0%"   stopColor={col.light} stopOpacity={0.95} />
                                     <stop offset="48%"  stopColor={col.base}  stopOpacity={0.95} />
                                     <stop offset="100%" stopColor={col.dark}  stopOpacity={0.95} />
@@ -2617,33 +1401,26 @@ export default function StarChartMap(props: {
                             );
                         })}
 
-                        {/* ClipPaths for zoomed planet disks (node clipping) */}
-                        {zoomedPlanetLayers.map((zl) => (
-                            <clipPath key={`clipdef-${zl.clipId}`} id={zl.clipId}>
-                                <circle cx={zl.cx} cy={zl.cy} r={zl.diskR} />
-                            </clipPath>
-                        ))}
-
                         {/* Soft circular vignette mask reused by all planet images.
                              maskContentUnits="objectBoundingBox" means x/y/w/h=0..1
                              maps to the exact bounding box of whatever element uses it,
                              so one mask definition works for every planet size. */}
-                        <radialGradient id="sphereVignette" cx="50%" cy="50%" r="50%" gradientUnits="objectBoundingBox">
+                        <radialGradient id={paintId("sphereVignette")} cx="50%" cy="50%" r="50%" gradientUnits="objectBoundingBox">
                             <stop offset="68%" stopColor="white" stopOpacity="1" />
                             <stop offset="100%" stopColor="white" stopOpacity="0" />
                         </radialGradient>
-                        <mask id="sphereVignetteMask" maskContentUnits="objectBoundingBox">
-                            <rect x="0" y="0" width="1" height="1" fill="url(#sphereVignette)" />
+                        <mask id={paintId("sphereVignetteMask")} maskContentUnits="objectBoundingBox">
+                            <rect x="0" y="0" width="1" height="1" fill={paint("sphereVignette")} />
                         </mask>
 
                     </defs>
 
                     {/* ── Deep-space background ──────────────────────────────────── */}
                     <rect x={WORLD_MIN - 80} y={WORLD_MIN - 80} width={WORLD_MAX - WORLD_MIN + 160} height={WORLD_MAX - WORLD_MIN + 160} fill="rgba(1,4,18,1)" />
-                    <rect x={WORLD_MIN - 80} y={WORLD_MIN - 80} width={WORLD_MAX - WORLD_MIN + 160} height={WORLD_MAX - WORLD_MIN + 160} fill="url(#bg0)" />
-                    <rect x={WORLD_MIN - 80} y={WORLD_MIN - 80} width={WORLD_MAX - WORLD_MIN + 160} height={WORLD_MAX - WORLD_MIN + 160} fill="url(#bg1)" />
-                    <rect x={WORLD_MIN - 80} y={WORLD_MIN - 80} width={WORLD_MAX - WORLD_MIN + 160} height={WORLD_MAX - WORLD_MIN + 160} fill="url(#bg2)" />
-                    <rect x={WORLD_MIN - 80} y={WORLD_MIN - 80} width={WORLD_MAX - WORLD_MIN + 160} height={WORLD_MAX - WORLD_MIN + 160} fill="url(#bg3)" />
+                    <rect x={WORLD_MIN - 80} y={WORLD_MIN - 80} width={WORLD_MAX - WORLD_MIN + 160} height={WORLD_MAX - WORLD_MIN + 160} fill={paint("bg0")} />
+                    <rect x={WORLD_MIN - 80} y={WORLD_MIN - 80} width={WORLD_MAX - WORLD_MIN + 160} height={WORLD_MAX - WORLD_MIN + 160} fill={paint("bg1")} />
+                    <rect x={WORLD_MIN - 80} y={WORLD_MIN - 80} width={WORLD_MAX - WORLD_MIN + 160} height={WORLD_MAX - WORLD_MIN + 160} fill={paint("bg2")} />
+                    <rect x={WORLD_MIN - 80} y={WORLD_MIN - 80} width={WORLD_MAX - WORLD_MIN + 160} height={WORLD_MAX - WORLD_MIN + 160} fill={paint("bg3")} />
 
                     {/* ── Star field ─────────────────────────────────────────────── */}
                     <g pointerEvents="none">
@@ -2687,7 +1464,7 @@ export default function StarChartMap(props: {
 
                     {/* ── Sun at chart centre ─────────────────────────────────────── */}
                     <g pointerEvents="none" opacity={overviewLayerOpacity}>
-                        <circle cx={MAP_CENTER.x} cy={MAP_CENTER.y} r={10} fill="url(#sunGlow)" />
+                        <circle cx={MAP_CENTER.x} cy={MAP_CENTER.y} r={10} fill={paint("sunGlow")} />
                         <circle cx={MAP_CENTER.x} cy={MAP_CENTER.y} r={2.0} fill="rgba(255,252,200,0.98)" />
                     </g>
 
@@ -2706,33 +1483,14 @@ export default function StarChartMap(props: {
                     </g>
 
                     {/* ── Overview: planet spheres ─────────────────────────────────── */}
-                    <g opacity={overviewLayerOpacity}>
+                    <g aria-hidden="true" pointerEvents="none" opacity={overviewLayerOpacity}>
                         {overviewPlanets.map((pl) => {
                             const p = pl.planet;
                             const isSelected = p.id === selectedPlanetId;
-                            const isSelectable = p.selectable !== false;
                             const gId = planetGradId(p.id);
-
                             const imgUrl = planetImgUrl(p.id);
                             return (
-                                <g
-                                    key={p.id}
-                                    className="wf-star-map-focusable"
-                                    data-clickable="true"
-                                    role={isSelectable ? "button" : "img"}
-                                    tabIndex={isSelectable ? 0 : -1}
-                                    aria-label={isSelectable ? `Select ${p.name}` : p.name}
-                                    aria-pressed={isSelectable ? isSelected : undefined}
-                                    onClick={isSelectable ? () => onClickPlanet(p.id) : undefined}
-                                    onKeyDown={isSelectable ? (event) => {
-                                        if (event.key === "Enter" || event.key === " ") {
-                                            event.preventDefault();
-                                            onClickPlanet(p.id);
-                                        }
-                                    } : undefined}
-                                    style={{ cursor: isSelectable ? "pointer" : "default", outline: "none" }}
-                                >
-                                    {!isSelectable && <title>Mission map details are pending</title>}
+                                <g key={p.id}>
                                     {tauVisuals && p.id === "region:tau_fornax" && (
                                         <g pointerEvents="none" transform={`rotate(-18 ${pl.x} ${pl.y})`}>
                                             <ellipse cx={pl.x} cy={pl.y} rx={pl.r * 1.78} ry={pl.r * 0.58} fill="none" stroke="#9db9bd" strokeOpacity="0.62" strokeWidth={circleStroke * 1.8} />
@@ -2750,10 +1508,10 @@ export default function StarChartMap(props: {
                                             x={pl.x - pl.r} y={pl.y - pl.r}
                                             width={pl.r * 2} height={pl.r * 2}
                                             preserveAspectRatio="xMidYMid meet"
-                                            mask={imgUrl.endsWith(".svg") ? undefined : "url(#sphereVignetteMask)"}
+                                            mask={imgUrl.endsWith(".svg") ? undefined : paint("sphereVignetteMask")}
                                         />
                                     ) : (
-                                        <circle cx={pl.x} cy={pl.y} r={pl.r} fill={`url(#${gId})`} stroke="rgba(180,200,230,0.55)" strokeWidth={circleStroke} />
+                                        <circle cx={pl.x} cy={pl.y} r={pl.r} fill={paint(gId)} stroke="rgba(180,200,230,0.55)" strokeWidth={circleStroke} />
                                     )}
                                     {tauVisuals && p.id === "region:tau_natahgasa" && (
                                         <g pointerEvents="none" fill="#e8a45a" stroke="#ff6b38" strokeWidth={circleStroke * 0.7}>
@@ -2766,6 +1524,35 @@ export default function StarChartMap(props: {
                             );
                         })}
                     </g>
+
+                    {/* One stable target per destination, so focus returns after a mobile inspection. */}
+                    {overviewPlanets.filter(({ planet }) => isSelectable(planet)).map((pl) => {
+                        const { id, name } = pl.planet;
+                        const visible = visibleTargetKeys.has(id);
+                        const radius = zoomedById.get(id)?.grownR ?? pl.r;
+                        const isSelected = selectedPlanetId === id;
+                        return (
+                            <g
+                                key={`target-${id}`}
+                                className="wf-star-map-focusable group cursor-pointer"
+                                data-clickable="true"
+                                data-starchart-target={id}
+                                role="button"
+                                tabIndex={tabbableKey === id ? 0 : -1}
+                                aria-hidden={!visible || undefined}
+                                aria-label={`Select ${name}`}
+                                aria-description={planetBadges?.get(id)?.join("; ")}
+                                aria-pressed={isSelected}
+                                onFocus={() => setFocusedTargetKey(id)}
+                                onClick={(event) => activateTarget(event, () => inspectPlanet(id))}
+                                onKeyDown={(event) => onTargetKeyDown(event, () => inspectPlanet(id))}
+                                pointerEvents={visible ? "auto" : "none"}
+                            >
+                                <circle cx={pl.x} cy={pl.y} r={Math.max(radius, Math.min(22 / pixelsPerWorld, radius * 1.65))} fill="transparent" />
+                                <circle cx={pl.x} cy={pl.y} r={radius * 1.15} fill="none" stroke="var(--wf-focus-ring)" strokeWidth="2" vectorEffect="non-scaling-stroke" className="opacity-0 group-focus-visible:opacity-100" pointerEvents="none" />
+                            </g>
+                        );
+                    })}
 
                     {/* Zoomed-in layer: all planets expanded + nodes inside each */}
                     {reveal > 0.01 && (
@@ -2782,22 +1569,7 @@ export default function StarChartMap(props: {
                                 const diskAlpha = clamp(reveal * 1.6, 0, 1);
                                 return (
                                     <g key={`zl-${zl.planet.id}`} opacity={layerOpacity} pointerEvents={layerPointerEvents}>
-                                        <g
-                                            className="wf-star-map-focusable"
-                                            data-clickable={!isFocusMode || isPlanetSelected ? "true" : undefined}
-                                            role="button"
-                                            tabIndex={isFocusMode && isDimmedNeighbor ? -1 : 0}
-                                            aria-label={`Select ${zl.planet.name}`}
-                                            aria-pressed={isPlanetSelected}
-                                            onClick={() => onClickPlanet(pid)}
-                                            onKeyDown={(event) => {
-                                                if (event.key === "Enter" || event.key === " ") {
-                                                    event.preventDefault();
-                                                    onClickPlanet(pid);
-                                                }
-                                            }}
-                                            style={{ cursor: isFocusMode && isDimmedNeighbor ? "default" : "pointer", outline: "none" }}
-                                        >
+                                        <g aria-hidden="true" pointerEvents="none">
                                             {/* Planet image grows with grownR — gradient fallback for unmapped planets */}
                                             {(() => {
                                                 const imgUrl = planetImgUrl(pid);
@@ -2807,10 +1579,10 @@ export default function StarChartMap(props: {
                                                         x={zl.cx - zl.grownR} y={zl.cy - zl.grownR}
                                                         width={zl.grownR * 2} height={zl.grownR * 2}
                                                         preserveAspectRatio="xMidYMid meet"
-                                                        mask={imgUrl.endsWith(".svg") ? undefined : "url(#sphereVignetteMask)"}
+                                                        mask={imgUrl.endsWith(".svg") ? undefined : paint("sphereVignetteMask")}
                                                     />
                                                 ) : (
-                                                    <circle cx={zl.cx} cy={zl.cy} r={zl.grownR} fill={`url(#${zGId})`} />
+                                                    <circle cx={zl.cx} cy={zl.cy} r={zl.grownR} fill={paint(zGId)} />
                                                 );
                                             })()}
                                             {/* Very subtle dark tint — just enough to lift node text without hiding the image */}
@@ -2827,7 +1599,7 @@ export default function StarChartMap(props: {
                                             pointerEvents={canInteractPlanetNodes && !(isFocusMode && isDimmedNeighbor) ? "auto" : "none"}
                                             opacity={isFocusMode && isDimmedNeighbor ? 0 : clamp(reveal * 3.0, 0, 1)}
                                         >
-                                            <g opacity={0.90}>
+                                            <g aria-hidden="true" opacity={0.90} pointerEvents="none">
                                                 {zl.links.map((l, idx) => {
                                                     const isSelectedA = selectedGroupKey === l.a.group.key && selectedPlanetId === pid;
                                                     const isSelectedB = selectedGroupKey === l.b.group.key && selectedPlanetId === pid;
@@ -2852,11 +1624,13 @@ export default function StarChartMap(props: {
 
                                             {zl.layouts.map((nd) => {
                                                 const isActive = selectedPlanetId === pid && selectedGroupKey === nd.group.key;
-                                                const isCompleted = Boolean(effectiveNodeCompletedMap[nd.group.baseNodeId]);
+                                                const progress = nodeProgress?.get(nd.group.baseNodeId);
+                                                const isCompleted = progress?.done ?? Boolean(effectiveNodeCompletedMap[nd.group.baseNodeId]);
                                                 const isTauMission = tauVisuals && isInTauMap(zl.planet);
-                                                const topologyLocked = nodeLockStateByPlanet.get(String(pid))?.[String(nd.group.baseNodeId)] === true;
-                                                const isAvailable = !isCompleted && (isTauMission || (unlockedPlanetIds.has(String(pid)) && !topologyLocked));
-                                                const isLocked = !isCompleted && (topologyLocked || (!isTauMission && !unlockedPlanetIds.has(String(pid))));
+                                                const topologyLocked = nodeLockStateByPlanet.get(pid)?.[nd.group.baseNodeId] === true;
+                                                const planetLocked = !isTauMission && unlockedPlanetIds !== undefined && !unlockedPlanetIds.has(pid);
+                                                const isLocked = !isCompleted && (progress ? Boolean(progress.lockReason) : topologyLocked || planetLocked);
+                                                const isAvailable = !isCompleted && !isLocked;
 
                                                 // 3-state: active > completed (grey) > available (blue) > locked
                                                 const nodeFill = isActive
@@ -2879,12 +1653,15 @@ export default function StarChartMap(props: {
                                                 const acy = zl.cy + nd.ncy * zl.grownR;
                                                 const r = nodeDotR;
                                                 const isFornaxNode = pid === "region:tau_fornax";
-                                                const missionType = nodesById.get(nd.group.baseNodeId)?.missionType ?? nd.group.displayName;
-                                                const tauGlyph = tauMissionGlyph(missionType);
+                                                const visible = visibleTargetKeys.has(nd.group.key);
+                                                const matches = !matchingGroups || matchingGroups.has(nd.group.key);
+                                                const status = isCompleted ? "Completed" : isLocked ? progress?.lockReason ?? "Locked; details are available" : "Available";
+                                                const activityLabels = nodeBadges?.get(nd.group.baseNodeId);
 
-                                                // Shape by nodeType (locked nodes always show padlock)
+                                                // Keep Tau mission art for available nodes and use the same padlock wherever a node is locked.
                                                 let shape: ReactNode;
-                                                if (tauVisuals && isTauMission) {
+                                                if (tauVisuals && isTauMission && !isLocked) {
+                                                    const tauGlyph = tauMissionGlyph(nodesById.get(nd.group.baseNodeId)?.missionType ?? nd.group.displayName);
                                                     if (isFornaxNode) {
                                                         shape = (
                                                             <g>
@@ -2984,24 +1761,29 @@ export default function StarChartMap(props: {
                                                 return (
                                                     <g
                                                         key={`nd-${zl.planet.id}-${nd.group.key}`}
-                                                        className="wf-star-map-focusable"
+                                                        className="wf-star-map-focusable group cursor-pointer"
                                                         data-clickable="true"
+                                                        data-starchart-target={nd.group.key}
                                                         role="button"
-                                                        tabIndex={canInteractPlanetNodes ? 0 : -1}
-                                                        aria-label={`${isLocked ? "Locked: " : ""}${nd.group.displayName} on ${zl.planet.name}`}
-                                                        aria-pressed={selectedGroupKey === nd.group.key && selectedPlanetId === pid}
-                                                        onClick={() => onClickGroup(pid, nd.group)}
-                                                        onKeyDown={(event) => {
-                                                            if (event.key === "Enter" || event.key === " ") {
-                                                                event.preventDefault();
-                                                                onClickGroup(pid, nd.group);
-                                                            }
-                                                        }}
-                                                        style={{ cursor: "pointer", outline: "none" }}
+                                                        tabIndex={tabbableKey === nd.group.key ? 0 : -1}
+                                                        aria-hidden={!visible || undefined}
+                                                        aria-label={`${nd.group.displayName} on ${zl.planet.name}`}
+                                                        aria-description={activityLabels?.length ? `${status}; ${activityLabels.join("; ")}` : status}
+                                                        aria-pressed={isActive}
+                                                        opacity={matches ? undefined : 0.19}
+                                                        pointerEvents={visible ? "auto" : "none"}
+                                                        onFocus={() => setFocusedTargetKey(nd.group.key)}
+                                                        onClick={(event) => activateTarget(event, () => inspectGroup(nd.group))}
+                                                        onKeyDown={(event) => onTargetKeyDown(event, () => inspectGroup(nd.group))}
                                                     >
                                                         {tauVisuals && <title>{nd.group.displayName}</title>}
-                                                        <circle cx={acx} cy={acy} r={nodeDotR * 2} fill="transparent" />
+                                                        <circle cx={acx} cy={acy} r={Math.max(r * 2, Math.min(22 / pixelsPerWorld, r * 2.5))} fill="transparent" />
+                                                        <circle cx={acx} cy={acy} r={r * 1.55} fill="none" stroke="var(--wf-focus-ring)" strokeWidth="2" vectorEffect="non-scaling-stroke" className="opacity-0 group-focus-visible:opacity-100" pointerEvents="none" />
                                                         {shape}
+                                                        {isCompleted && <path
+                                                            d={`M${acx - r * 0.48},${acy}l${r * 0.33},${r * 0.37}l${r * 0.64},${-r * 0.76}`}
+                                                            fill="none" stroke="var(--wf-text-strong)" strokeWidth={nodeStroke} strokeLinecap="round" strokeLinejoin="round" pointerEvents="none"
+                                                        />}
                                                     </g>
                                                 );
                                             })}
@@ -3013,91 +1795,77 @@ export default function StarChartMap(props: {
                     )}
                 </svg>
 
-                <div className="pointer-events-none absolute inset-0 z-30">
-                    {overviewPlanetLabelScreens.filter((p) => !isCompactPlanetMap || p.id === selectedPlanetId).map((p) => (
-                        <div
-                            key={`pllbl-${p.id}`}
-                            data-label-kind="planet"
-                            data-planet-id={p.id}
-                            className={[
-                                "wf-starchart-label absolute uppercase",
-                                isCompactPlanetMap ? "text-[9px] tracking-[0.12em]" : "text-[11px] tracking-[0.35em]",
-                            ].join(" ")}
-                            style={{
-                                left: p.x,
-                                top: p.y,
-                                opacity: p.id === selectedPlanetId ? 1 : p.opacity,
-                                transform: "translate(-50%, -50%)",
-                                textShadow: "-1px -1px 0 rgba(0,0,0,0.95), 1px -1px 0 rgba(0,0,0,0.95), -1px 1px 0 rgba(0,0,0,0.95), 1px 1px 0 rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8)",
-                                whiteSpace: "nowrap"
-                            }}
-                        >
-                            {p.text}
-                        </div>
-                    ))}
-
-                    {zoomedPlanetLabelScreens.filter((p) => !isCompactPlanetMap || p.id === selectedPlanetId).map((p) => (
-                        <div
-                            key={`zpl-${p.id}`}
-                            data-label-kind="planet"
-                            data-planet-id={p.id}
-                            className={[
-                                "wf-starchart-label absolute font-semibold uppercase",
-                                isCompactPlanetMap ? "text-[10px] tracking-[0.14em]" : "text-[12px] tracking-[0.35em]",
-                            ].join(" ")}
-                            style={{
-                                left: p.x,
-                                top: p.y,
-                                opacity: p.id === selectedPlanetId ? 1 : p.opacity,
-                                transform: "translate(-50%, -50%)",
-                                textShadow: "-1px -1px 0 rgba(0,0,0,0.95), 1px -1px 0 rgba(0,0,0,0.95), -1px 1px 0 rgba(0,0,0,0.95), 1px 1px 0 rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8)",
-                                whiteSpace: "nowrap"
-                            }}
-                        >
-                            {p.text}
-                        </div>
-                    ))}
-
-                    {canInteractPlanetNodes &&
-                        !isDragging &&
-                        nodeLabelScreens.map((l) => {
-                            const transform = l.placement === "left"
-                                ? "translate(-100%, -50%)"
-                                : l.placement === "above"
-                                    ? "translate(-50%, -100%)"
-                                    : l.placement === "below"
-                                        ? "translate(-50%, 0%)"
-                                        : "translate(0%, -50%)";
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
+                    {(canInteractPlanetNodes ? zoomedPlanetLabelScreens : overviewPlanetLabelScreens)
+                        .filter((p) => !isCompactPlanetMap || overviewPlanets.length <= 7 || p.id === selectedPlanetId || planetBadges?.get(p.id)?.length)
+                        .map((p) => {
+                            const count = planetBadges?.get(p.id)?.length ?? 0;
+                            const compactBadge = isCompactPlanetMap && overviewPlanets.length > 7 && p.id !== selectedPlanetId;
+                            const textWidth = compactBadge ? 0 : estimateNodeLabelSize(p.text, isCompactPlanetMap).w;
+                            const countWidth = badgeWidth(count);
+                            const half = (textWidth + countWidth) / 2;
+                            const x = svgSize ? clamp(p.x, half + 2, Math.max(half + 2, svgSize.w - half - 2)) : p.x;
+                            const badgeBox = { left: x + half - countWidth, right: x + half, top: p.y - 10, bottom: p.y + 10 };
+                            const canShowBadge = count > 0 && !overviewPlanets.some((other) => {
+                                const center = projectWorldToOverlayPx(other, vb, svgSize);
+                                if (!center) return false;
+                                const r = (zoomedById.get(other.planet.id)?.grownR ?? other.r) * pixelsPerWorld;
+                                return boxOverlapArea(badgeBox, { left: center.x - r, right: center.x + r, top: center.y - r, bottom: center.y + r }) > 0;
+                            });
+                            if (compactBadge && !canShowBadge) return null;
+                            const badgeOpacity = p.id === selectedPlanetId ? 1 : p.opacity;
                             return (
                                 <div
-                                    key={`lbl-${l.key}`}
+                                    key={p.id}
+                                    className="absolute flex -translate-1/2 items-center gap-1 whitespace-nowrap"
+                                    style={{
+                                        left: x,
+                                        top: p.y,
+                                        transition: "none",
+                                    }}
+                                >
+                                    {!compactBadge && <span
+                                        data-label-kind="planet"
+                                        data-planet-id={p.id}
+                                        className={`wf-starchart-label uppercase [text-shadow:0_1px_3px_black,0_0_7px_black] ${isCompactPlanetMap ? "text-[10px] tracking-[0.14em]" : canInteractPlanetNodes ? "text-xs font-semibold tracking-[0.35em]" : "text-[11px] tracking-[0.35em]"}`}
+                                        style={{ opacity: badgeOpacity, transition: "none" }}
+                                    >{p.text}</span>}
+                                    {canShowBadge && <span className={BADGE} style={{ opacity: badgeOpacity, transition: "none" }}>{count}</span>}
+                                </div>
+                            );
+                        })}
+
+                    {nodeLabelScreens.map((l) => {
+                        const transform = l.placement === "left"
+                            ? "translate(-100%, -50%)"
+                            : l.placement === "above"
+                                ? "translate(-50%, -100%)"
+                                : l.placement === "below"
+                                    ? "translate(-50%, 0%)"
+                                    : "translate(0%, -50%)";
+                        return (
+                            <div key={l.key} className="absolute flex items-center gap-1 whitespace-nowrap" style={{ left: l.x, top: l.y, transform, transition: "none" }}>
+                                <span
                                     data-label-kind="node"
                                     data-planet-id={l.planetId}
                                     data-node-key={l.nodeKey}
                                     data-placement={l.placement}
                                     data-label-box={`${Math.round(l.box.left)},${Math.round(l.box.top)},${Math.round(l.box.right)},${Math.round(l.box.bottom)}`}
-                                    className="wf-starchart-label absolute text-[11px] uppercase tracking-[0.22em]"
-                                    style={{
-                                        left: l.x,
-                                        top: l.y,
-                                        opacity: clamp(reveal * 3.0, 0, 1),
-                                        transform,
-                                        textShadow: "-1px -1px 0 rgba(0,0,0,0.95), 1px -1px 0 rgba(0,0,0,0.95), -1px 1px 0 rgba(0,0,0,0.95), 1px 1px 0 rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8)",
-                                        whiteSpace: "nowrap"
-                                    }}
-                                >
-                                    {l.text}
-                                </div>
-                            );
-                        })}
+                                    className={`wf-starchart-label uppercase [text-shadow:0_1px_3px_black,0_0_7px_black] ${isCompactPlanetMap ? "text-[10px] tracking-[0.08em]" : "text-[11px] tracking-[0.22em]"}`}
+                                    style={{ opacity: clamp(reveal * 3.0, 0, 1), transition: "none" }}
+                                >{l.text}</span>
+                                {l.badgeCount > 0 && <span className={BADGE}>{l.badgeCount}</span>}
+                            </div>
+                        );
+                    })}
                 </div>
 
-                {/* ── Bottom-right controls: Legend + Help ────────────────────── */}
-                <div className="absolute bottom-3 right-3 z-30 flex items-end gap-2">
+                {/* ── Bottom-right controls: Legend ──────────────────────────── */}
+                <div className="absolute right-3 bottom-3 z-30 flex max-w-[calc(100%_-_1.5rem)] items-end gap-2">
                     {/* Collapsible legend panel */}
                     <div className="flex flex-col items-end gap-2">
                         {showLegend && (
-                            <div className="rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] px-4 py-3 text-xs text-[color:var(--wf-text)] backdrop-blur-sm">
+                            <div id={`${chartId}-legend`} className="max-h-[45dvh] overflow-y-auto rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] px-4 py-3 text-xs text-[color:var(--wf-text)] backdrop-blur-sm">
                                 <div className="mb-2 text-[10px] uppercase tracking-widest text-[color:var(--wf-text-muted)]">Node Types</div>
                                 {([
                                     { label: "Mission",  desc: "Standard mission",           shape: "diamond"  },
@@ -3150,7 +1918,10 @@ export default function StarChartMap(props: {
                             </div>
                         )}
                         <button
-                            className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] backdrop-blur-sm hover:bg-[color:var(--wf-hover)] transition-colors"
+                            type="button"
+                            className={CONTROL}
+                            aria-expanded={showLegend}
+                            aria-controls={showLegend ? `${chartId}-legend` : undefined}
                             onClick={() => setShowLegend((v) => !v)}
                         >
                             {showLegend ? "Hide Legend" : "Legend"}
@@ -3159,160 +1930,29 @@ export default function StarChartMap(props: {
 
                 </div>
 
-                <div className="absolute left-3 top-3 z-30 flex items-center gap-2">
-                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] backdrop-blur-sm">
+                <div className="pointer-events-none absolute inset-x-3 top-3 z-30 flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] px-2 py-1.5 text-xs text-[color:var(--wf-text)] tabular-nums">
                         {Math.round(scale * 100)}%
-                    </div>
-                    <InfoHint label="Map controls">
-                        Drag to pan, scroll to zoom, click a planet to expand it, and click a node to view drops.
-                    </InfoHint>
-
-                    <button
-                        className="flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
-                        onClick={() => {
-                            const center = { x: vb.x + vb.w / 2, y: vb.y + vb.h / 2 };
-                            setVb((prev) => vbZoomAt(prev, center, 1 / 1.10));
-                        }}
-                        title="Zoom In"
-                        aria-label="Zoom In"
-                    >
-                        +
-                    </button>
-
-                    <button
-                        className="flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
-                        onClick={() => {
-                            const center = { x: vb.x + vb.w / 2, y: vb.y + vb.h / 2 };
-                            setVb((prev) => vbZoomAt(prev, center, 1.10));
-                        }}
-                        title="Zoom Out"
-                        aria-label="Zoom Out"
-                    >
-                        −
-                    </button>
-
-                    {(selectedPlanetId !== null || scale > 1.15) && (
+                    </span>
+                    {([[-1, "+", "Zoom In"], [1, "−", "Zoom Out"]] as const).map(([direction, glyph, label]) => (
                         <button
+                            key={label}
                             type="button"
-                            className="flex min-h-10 items-center gap-1.5 rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-inspector)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)] backdrop-blur-sm hover:bg-[color:var(--wf-hover)] transition-colors"
-                            onClick={backToSystem}
-                            title="Return to system overview"
-                        >
-                            <span aria-hidden="true">←</span>
-                            <span>Back to System</span>
+                            className={`${CONTROL} pointer-events-auto text-base`}
+                            onClick={() => {
+                                cancelZoomAnim();
+                                setVb((view) => vbZoomAt(view, { x: view.x + view.w / 2, y: view.y + view.h / 2 }, 1.18 ** direction));
+                            }}
+                            aria-label={label}
+                            title={label}
+                        >{glyph}</button>
+                    ))}
+                    {(selectedPlanetId !== null || scale > 1.15) && (
+                        <button type="button" className={`${CONTROL} pointer-events-auto gap-1`} onClick={backToSystem} title="Return to system overview">
+                            <span aria-hidden="true">←</span> Back to System
                         </button>
                     )}
-
-                    {focusedTitle && (
-                        <div className="ml-2 hidden items-center gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] px-2.5 py-1 backdrop-blur-sm sm:flex">
-                            <div className="text-xs text-[color:var(--wf-text-muted)]">{focusedTitle}</div>
-                            {selectedPlanetId && (() => {
-                                const selPlanet = planetsById.get(selectedPlanetId);
-                                const isTauPlanet = Boolean(selPlanet && tauVisuals && isInTauMap(selPlanet));
-                                const isPlanetUnlocked = steelPathMode || isTauPlanet || unlockedPlanetIds.has(String(selectedPlanetId));
-                                if (!isPlanetUnlocked) return null;
-                                const ids = (groupedByPlanet.get(selectedPlanetId) ?? []).map((g) => g.baseNodeId);
-                                if (ids.length === 0) return null;
-                                const allDone = ids.every((id) => effectiveNodeCompletedMap[id]);
-                                return (
-                                    <button
-                                        type="button"
-                                        className="rounded border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-2 py-0.5 text-[11px] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] transition-colors"
-                                        title={allDone ? "Unmark all nodes on this planet" : "Mark remaining incomplete nodes on this planet as completed"}
-                                        onClick={() => activeSetBulkNodesCompleted(ids, !allDone)}
-                                    >
-                                        {allDone ? "Unmark all" : "Mark remaining complete"}
-                                    </button>
-                                );
-                            })()}
-                        </div>
-                    )}
                 </div>
-
-                {/* ── Alternative map buttons (top-right) ─────────────────── */}
-                {!hideAlternateMaps && <div className="absolute right-3 top-3 z-30 flex flex-col gap-2">
-                    {/* Tau System stays hidden until its quest prerequisite is marked complete. */}
-                    {canViewTauMap && <>
-                    <button
-                        className="group flex min-h-11 min-w-11 h-14 w-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] backdrop-blur-sm hover:border-teal-500/60 hover:bg-[color:var(--wf-hover)] transition-colors"
-                        title="Open the Tau System map"
-                        onClick={() => setMainMapMode("tau")}
-                    >
-                        <svg width="28" height="22" viewBox="0 0 28 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[color:var(--wf-text)] group-hover:text-teal-300 transition-colors">
-                            <circle cx="8" cy="11" r="4.2" stroke="currentColor" strokeWidth="1.2" fill="rgba(70,220,190,0.12)" />
-                            <circle cx="20" cy="11" r="2.8" stroke="currentColor" strokeWidth="1.1" fill="rgba(70,220,190,0.08)" />
-                            <ellipse cx="14" cy="11" rx="12" ry="7.5" stroke="currentColor" strokeWidth="0.8" opacity="0.55" />
-                        </svg>
-                        <span className="text-[9px] font-semibold uppercase tracking-widest text-[color:var(--wf-text-muted)] group-hover:text-teal-300 transition-colors">Tau</span>
-                    </button>
-                    </>}
-
-                    {/* Railjack / Proxima */}
-                    <button
-                        className="group flex min-h-11 min-w-11 h-14 w-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] backdrop-blur-sm hover:border-cyan-500/60 hover:bg-[color:var(--wf-hover)] transition-colors"
-                        title="Open Railjack / Proxima map"
-                        onClick={() => setMainMapMode("proxima")}
-                    >
-                        {/* Railjack silhouette */}
-                        <svg width="32" height="20" viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[color:var(--wf-text)] group-hover:text-cyan-300 transition-colors">
-                            <path d="M16 2 L30 11 L24 12 L22 18 L16 13 L10 18 L8 12 L2 11 Z" stroke="currentColor" strokeWidth="1.2" fill="rgba(100,180,255,0.08)"/>
-                            <line x1="16" y1="2" x2="16" y2="13" stroke="currentColor" strokeWidth="0.8" opacity="0.5"/>
-                        </svg>
-                        <span className="text-[9px] font-semibold uppercase tracking-widest text-[color:var(--wf-text-muted)] group-hover:text-cyan-300 transition-colors">Proxima</span>
-                    </button>
-
-                    {/* Duviri stays hidden until its quest prerequisite is marked complete. */}
-                    {canViewDuviriMap && <>
-                    <button
-                        className="group flex min-h-11 min-w-11 h-14 w-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] backdrop-blur-sm hover:border-purple-500/60 hover:bg-[color:var(--wf-hover)] transition-colors"
-                        title="Open Duviri map"
-                        onClick={() => setMainMapMode("duviri")}
-                    >
-                        {/* Duviri mask silhouette */}
-                        <svg width="22" height="24" viewBox="0 0 22 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[color:var(--wf-text)] group-hover:text-purple-300 transition-colors">
-                            <path d="M11 2 C6 2 2 6 2 11 C2 16 5 20 9 21 L9 23 L13 23 L13 21 C17 20 20 16 20 11 C20 6 16 2 11 2 Z" stroke="currentColor" strokeWidth="1.2" fill="rgba(180,100,255,0.08)"/>
-                            <path d="M7 10 C7 9 8 8.5 9 9" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round"/>
-                            <path d="M15 10 C15 9 14 8.5 13 9" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round"/>
-                            <path d="M8 13 Q11 15.5 14 13" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" fill="none"/>
-                            <line x1="4"  y1="8"  x2="2"  y2="6"  stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
-                            <line x1="18" y1="8"  x2="20" y2="6"  stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
-                        </svg>
-                        <span className="text-[9px] font-semibold uppercase tracking-widest text-[color:var(--wf-text-muted)] group-hover:text-purple-300 transition-colors">Duviri</span>
-                    </button>
-                    </>}
-
-                    {/* Navigation's Teshin-style mode switch sits directly beneath realm buttons. */}
-                    {setSteelPathMode && (
-                        <div className="flex flex-col gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-1 backdrop-blur-sm" aria-label="Star Chart path mode">
-                            <button
-                                type="button"
-                                className={[
-                                    "min-h-11 min-w-11 rounded-lg px-2 py-1 text-[10px] font-semibold uppercase tracking-wide transition-colors",
-                                    !steelPathMode
-                                        ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
-                                        : "text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
-                                ].join(" ")}
-                                aria-pressed={!steelPathMode}
-                                onClick={() => setSteelPathMode(false)}
-                            >
-                                Normal
-                            </button>
-                            <button
-                                type="button"
-                                className={[
-                                    "min-h-11 min-w-11 rounded-lg px-2 py-1 text-[10px] font-semibold uppercase tracking-wide transition-colors",
-                                    steelPathMode
-                                        ? "bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]"
-                                        : "text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
-                                ].join(" ")}
-                                aria-pressed={steelPathMode}
-                                onClick={() => setSteelPathMode(true)}
-                            >
-                                Steel Path
-                            </button>
-                        </div>
-                    )}
-                </div>}
             </div>
         </div>
     );

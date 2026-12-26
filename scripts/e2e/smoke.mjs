@@ -4,6 +4,7 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 
 process.env.PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "1";
 const { chromium } = await import("playwright");
@@ -121,10 +122,10 @@ async function waitForHttp200(url, timeoutMs = 20_000) {
 }
 
 function startPreviewServer(port) {
-  const npxCmd = process.platform === "win32" ? "npx.cmd" : "npx";
+  const viteCli = fileURLToPath(new URL("./bin/vite.js", import.meta.resolve("vite/package.json")));
   const child = spawn(
-    npxCmd,
-    ["vite", "preview", "--host", "127.0.0.1", "--port", String(port), "--strictPort"],
+    process.execPath,
+    [viteCli, "preview", "--host", "127.0.0.1", "--port", String(port), "--strictPort"],
     {
       cwd: ROOT_DIR,
       stdio: ["ignore", "pipe", "pipe"],
@@ -284,7 +285,7 @@ function buildDefaultWorldStateFixture(overrides = {}) {
       {
         id: "smoke-fissure-1",
         node: "Lith (Earth)",
-        nodeKey: "SolNode16",
+        nodeKey: "SolNode26",
         missionType: "Defense",
         enemy: "Grineer",
         tier: "Lith",
@@ -530,6 +531,261 @@ function escapeRegExp(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+const STAR_CHART_ONLY = process.env.SMOKE_STAR_CHART_ONLY === "1";
+
+async function exerciseStarChart(browser, baseUrl, setupContext, attachListeners) {
+  const viewportMatrix = [[390, 844], [768, 1024], [1280, 800], [1440, 900]];
+  const screenshotDir = process.env.SMOKE_STAR_CHART_SHOTS;
+  if (screenshotDir) fs.mkdirSync(screenshotDir, { recursive: true });
+  const receipts = [];
+  for (const [width, height] of viewportMatrix) {
+    for (const theme of ["dark", "light"]) {
+      const browserContext = await browser.newContext({ viewport: { width, height }, hasTouch: width < 800, reducedMotion: "reduce" });
+      const stamp = `${width}x${height}-${theme}`;
+      const fixture = loadFreshDescendia4ModPayload();
+      fixture.calendar = { season: "Winter", yearIteration: 2, currentDay: 0, days: [
+        { date: "1999-01-01", events: [{ type: "To Do", title: "Smoke Calendar Task", description: "Complete one mission." }] },
+      ] };
+      await setupContext(browserContext, fixture);
+      await browserContext.addInitScript(() => {
+        localStorage.setItem("tnh.farmingPlanner.preferences.v1", JSON.stringify({ spoilerProtection: false, accessibilityMode: "prioritize-accessible" }));
+      });
+      const p = await browserContext.newPage();
+      p.setDefaultTimeout(10_000);
+      attachListeners(p, new URL(baseUrl).origin);
+      const captures = [];
+      async function capture(view, anchor) {
+        if (anchor) await anchor.scrollIntoViewIfNeeded();
+        const overflow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        if (overflow > 0) throw new Error(`${stamp}/${view}: ${overflow}px horizontal overflow`);
+        if (screenshotDir) {
+          const filename = path.join(screenshotDir, `${stamp}-${view}.png`);
+          await p.screenshot({ path: filename, animations: "disabled" });
+          captures.push(filename);
+        }
+      }
+      const button = (name) => p.getByRole("button", { name, exact: true });
+      try {
+        await p.goto(`${baseUrl}#/settings`);
+        await button(theme === "dark" ? "Dark" : "Light").first().click();
+        await p.waitForFunction((isLight) => document.documentElement.classList.contains("theme-light") === isLight, theme === "light");
+        await p.goto(`${baseUrl}#/star-chart`);
+        await assertPageHealthy(p, /Star Chart/i);
+        await button("Map").click();
+        const map = p.locator("main [data-starchart-canvas-root]");
+        const earth = map.locator('svg [aria-label="Select Earth"]').first();
+        await earth.focus();
+        await earth.press("Enter");
+        const labels = map.locator('.wf-starchart-label[data-label-kind="node"][data-planet-id="planet:earth"]');
+        await labels.first().waitFor({ state: "visible" });
+        const checkLabelDefects = async (planetLabel) => {
+          const title = map.locator('[data-label-kind="planet"]').filter({ hasText: new RegExp(`^${escapeRegExp(planetLabel)}$`) });
+          await title.waitFor({ state: "visible" });
+          const defects = await map.evaluate((el) => {
+            const canvas = el.querySelector('svg[aria-label="Star Chart map"]').getBoundingClientRect();
+            const boxes = Array.from(el.querySelectorAll('.wf-starchart-label[data-label-kind]')).filter((item) => Number(getComputedStyle(item).opacity) > 0.5)
+              .map((item) => ({ rect: item.getBoundingClientRect(), text: item.textContent }));
+            return boxes.flatMap(({ rect, text }, i) => {
+              if (rect.left < canvas.left - 2 || rect.right > canvas.right + 2 || rect.top < canvas.top - 2 || rect.bottom > canvas.bottom + 2) return [`clipped ${text}`];
+              return boxes.slice(i + 1).filter((box) => Math.min(rect.right, box.rect.right) - Math.max(rect.left, box.rect.left) > 2
+                && Math.min(rect.bottom, box.rect.bottom) - Math.max(rect.top, box.rect.top) > 2).map((box) => `${text} overlaps ${box.text}`);
+            });
+          });
+          if (defects.length) throw new Error(`${stamp}/${planetLabel}: ${defects.join(", ")}`);
+        };
+        await checkLabelDefects("Earth");
+        await capture("origin", map);
+        if (width >= 1280) {
+          for (const name of ["Earth", "Venus", "Mars", "Deimos", "Jupiter", "Saturn", "Void", "Pluto"]) {
+            await button("Reset View").click();
+            await map.locator(`svg [aria-label="Select ${name}"]`).first().dispatchEvent("click");
+            await p.waitForFunction((planet) => document.querySelectorAll(`main svg [aria-label$=" on ${planet}"]`).length >= 8, name);
+            await checkLabelDefects(name);
+            if (name === "Jupiter") {
+              await map.locator('svg [aria-label*="Saturn Junction on Jupiter"]').first().dispatchEvent("click");
+              const junction = p.locator("aside.wf-inspector");
+              await junction.getByText("40,000 Credits", { exact: true }).waitFor({ state: "visible" });
+              await junction.getByText("Penta Blueprint", { exact: true }).waitFor({ state: "visible" });
+              await junction.getByText(/The Deadlock Protocol/i).first().waitFor({ state: "visible" });
+              await capture("junction", junction);
+              await button("Close Star Chart inspector").click();
+            }
+          }
+        }
+        await button("Proxima").click();
+        await map.getByRole("button", { name: "Select Earth Proxima", exact: true }).waitFor({ state: "visible" });
+        await map.getByRole("button", { name: "Select Veil Proxima", exact: true }).waitFor({ state: "visible" });
+        await button("Steel Path").click();
+        await p.locator('main svg [aria-label="Select Uranus Proxima"]').first().dispatchEvent("click");
+        await p.locator('main svg [aria-label*="Scoria\'s Angel on Uranus Proxima"]').first().dispatchEvent("click");
+        await p.getByText(/Enemy levels .*Steel Path \+50/).waitFor({ state: "visible" });
+        await capture("proxima-steel-inspector", button("Close Star Chart inspector"));
+        await button("Close Star Chart inspector").click();
+        await button("Duviri").click();
+        await p.getByRole("button", { name: /^The Duviri Experience/ }).waitFor({ state: "visible" });
+        await p.getByRole("button", { name: /^The Circuit/ }).waitFor({ state: "visible" });
+        await p.getByRole("button", { name: /Isleweaver/ }).first().waitFor({ state: "visible" });
+        await capture("duviri", p.getByRole("heading", { name: "Duviri", exact: true }));
+        await button("1999").click();
+        await p.getByRole("button", { name: /Köbinn West/ }).waitFor({ state: "visible" });
+        await capture("1999", p.getByRole("heading", { name: "Höllvania", exact: true }));
+        await button("Open 1999 Calendar").click();
+        const calDialog = p.getByRole("dialog", { name: /1999 Calendar/ });
+        await calDialog.waitFor({ state: "visible" });
+        if (width === 1440 && theme === "dark") {
+          await calDialog.getByRole("button", { name: /^1\b/ }).first().click();
+          const markBtn = calDialog.getByRole("button", { name: "Mark done", exact: true });
+          await markBtn.waitFor({ state: "visible" });
+          await markBtn.click();
+          await calDialog.getByRole("button", { name: "✓ Done", exact: true }).waitFor({ state: "visible" });
+        }
+        await capture("calendar");
+        await p.keyboard.press("Escape");
+        await calDialog.waitFor({ state: "hidden" });
+        await button("Dark Refractory").click();
+        await p.getByText(/The Descendia — Weekly/).waitFor({ state: "visible" });
+        await capture("dark-refractory", p.getByRole("heading", { name: "Dark Refractory", exact: true }));
+        await button("Tau").click();
+        await p.getByText("Fornax Route Boards", { exact: true }).waitFor({ state: "visible" });
+        await p.getByRole("heading", { name: "Perita Mission Sequence", exact: true }).waitFor({ state: "visible" });
+        await map.locator('[data-label-kind="planet"][data-planet-id="region:tau_fornax"]').waitFor({ state: "visible" });
+        await capture("tau-map", p.locator("main [data-starchart-canvas-root]"));
+        await capture("tau-fornax", p.getByRole("heading", { name: "Fornax Route Boards", exact: true }));
+        await p.locator('main svg [aria-label="Select Natahgasa"]').first().dispatchEvent("click");
+        await button("Close Star Chart inspector").waitFor({ state: "visible" });
+        await p.getByRole("heading", { name: "Natahgasa", exact: true }).last().waitFor({ state: "visible" });
+        await capture("tau-vendor", button("Close Star Chart inspector"));
+        await button("Close Star Chart inspector").click();
+        await button("Normal").click();
+        if (width >= 1280) {
+          await button("Reset View").click();
+          await map.getByRole("button", { name: "Select Fornax", exact: true }).press("Enter");
+          await p.waitForFunction(() => [...document.querySelectorAll('[data-label-kind="node"][data-planet-id="region:tau_fornax"]')]
+            .filter((label) => Number(getComputedStyle(label).opacity) > 0.5).length >= 4);
+          await map.getByRole("button", { name: /Survival on Fornax$/ }).first().press("Enter");
+          const inspector = p.locator("aside.wf-inspector");
+          await inspector.getByText(/^Showing [\d,]+ of [1-9][\d,]* item rows$/).waitFor({ state: "visible" });
+          const [mapRect, inspectorRect] = await Promise.all([map.boundingBox(), inspector.boundingBox()]);
+          if (!mapRect || !inspectorRect || inspectorRect.y + inspectorRect.height > mapRect.y + mapRect.height + 4) {
+            throw new Error(`${stamp}: Fornax reward inspector overflows the map`);
+          }
+          await capture("tau-fornax-inspector", inspector);
+          await button("Close Star Chart inspector").click();
+        }
+        await button("Activities & Modes").click();
+        await p.getByRole("button", { name: /^Elite Sanctuary Onslaught/ }).first().click();
+        await capture("activities", button("Close Star Chart inspector"));
+        await button("Close Star Chart inspector").click();
+        await button("List").click();
+        const query = p.getByRole("searchbox", { name: "Search Star Chart" });
+        if (width === 1440 && theme === "dark") {
+          await p.getByRole("region", { name: "Höllvania", exact: true }).waitFor({ state: "visible" });
+          const leakedRows = p.locator('[data-star-chart-list-node]').getByRole("button", { name: /\((?:Caches|Extra)\)|\b(?:Annihilation|Lunaro Arena|Cephalon Capture)\b/i });
+          if (await leakedRows.count() > 0) throw new Error(`${stamp}: duplicate reward variants or Conclave nodes leaked into the List view`);
+          await query.fill("Spy");
+          for (const name of ["Inspect Oceanum on Pluto", "Inspect Pavlov on Lua", "Inspect Rosalind on Uranus"]) {
+            await button(name).waitFor({ state: "visible" });
+          }
+          await button("Inspect E Prime on Earth").waitFor({ state: "hidden" });
+        }
+        await query.fill("E Prime");
+        const row = p.getByRole("button", { name: "Inspect E Prime on Earth", exact: true });
+        await row.waitFor({ state: "visible" });
+        const checkbox = p.getByRole("checkbox", { name: "Mark E Prime complete", exact: true });
+        const checkedBefore = await checkbox.isChecked();
+        await row.focus();
+        await row.press("Enter");
+        await button("Close Star Chart inspector").waitFor({ state: "visible" });
+        if (checkedBefore !== await checkbox.isChecked()) throw new Error(`${stamp}: inspection toggled completion`);
+        await capture("list-inspector", button("Close Star Chart inspector"));
+        if (width < 1024) {
+          await p.keyboard.press("Escape");
+          if (!await row.evaluate((el) => el === document.activeElement)) throw new Error(`${stamp}: inspector did not restore row focus`);
+        } else await button("Close Star Chart inspector").click();
+        await p.getByRole("searchbox", { name: "Search Star Chart" }).clear();
+        await button("Map").click();
+        await button("Origin").click();
+        await button("Open Map").click();
+        const expanded = p.getByRole("dialog", { name: "Star Chart", exact: true });
+        await expanded.waitFor({ state: "visible" });
+        const modalSvgRect = await expanded.locator('svg[aria-label="Star Chart map"]').boundingBox();
+        if (!modalSvgRect || modalSvgRect.width < 280 || modalSvgRect.height < 280) {
+          throw new Error(`${stamp}: expanded map SVG collapsed (${JSON.stringify(modalSvgRect)})`);
+        }
+        if (width >= 1280) {
+          const planetDefects = await expanded.evaluate((el) => {
+            const canvas = el.querySelector('svg[aria-label="Star Chart map"]').getBoundingClientRect();
+            const boxes = Array.from(el.querySelectorAll('.wf-starchart-label[data-label-kind="planet"]'))
+              .filter((item) => Number(getComputedStyle(item).opacity) > 0.5)
+              .map((item) => ({ rect: item.getBoundingClientRect(), text: item.textContent }));
+            return boxes.flatMap(({ rect, text }, i) => {
+              if (rect.left < canvas.left - 2 || rect.right > canvas.right + 2 || rect.top < canvas.top - 2 || rect.bottom > canvas.bottom + 2) return [`clipped ${text}`];
+              return boxes.slice(i + 1).filter((box) => Math.min(rect.right, box.rect.right) - Math.max(rect.left, box.rect.left) > 2
+                && Math.min(rect.bottom, box.rect.bottom) - Math.max(rect.top, box.rect.top) > 2).map((box) => `${text} overlaps ${box.text}`);
+            });
+          });
+          if (planetDefects.length) throw new Error(`${stamp}/overview: ${planetDefects.join(", ")}`);
+        }
+        await capture("expanded", expanded);
+        if (width >= 1280) {
+          const dragX = modalSvgRect.x + modalSvgRect.width / 2;
+          const dragStartY = modalSvgRect.y + 40;
+          const dragEndY = modalSvgRect.y + modalSvgRect.height - 20;
+          await p.mouse.move(dragX, dragStartY);
+          await p.mouse.down();
+          await p.mouse.move(dragX, dragEndY, { steps: 12 });
+          await p.mouse.up();
+          await p.waitForFunction(
+            () => {
+              const dialog = document.querySelector('[role="dialog"][aria-modal="true"]');
+              const uranusTarget = dialog?.querySelector('svg [data-starchart-target="planet:uranus"]');
+              return uranusTarget?.getAttribute("aria-hidden") === "true";
+            },
+            undefined,
+            { timeout: 5_000 },
+          );
+          const offscreenUranusLabels = await expanded.locator('.wf-starchart-label[data-label-kind="planet"][data-planet-id="planet:uranus"]').count();
+          if (offscreenUranusLabels !== 0) {
+            throw new Error(`${stamp}/overview-pan: offscreen Uranus label remained clamped on canvas (${offscreenUranusLabels})`);
+          }
+        }
+        await p.keyboard.press("Escape");
+        await expanded.waitFor({ state: "hidden" });
+        if (width === 1440 && theme === "dark") {
+          await p.goto(`${baseUrl}#/world-state`);
+          await assertPageHealthy(p, /World State/i);
+          const wsCalBtn = p.getByRole("button", { name: "1999 Calendar", exact: true }).first();
+          await wsCalBtn.waitFor({ state: "visible" });
+          await wsCalBtn.click();
+          const wsCal = p.getByRole("dialog", { name: /1999 Calendar/i });
+          await wsCal.waitFor({ state: "visible" });
+          await wsCal.getByRole("button", { name: /^1\b/ }).first().click();
+          const wsDoneBtn = wsCal.getByRole("button", { name: "✓ Done", exact: true });
+          await wsDoneBtn.waitFor({ state: "visible" });
+          await wsDoneBtn.click();
+          await wsCal.getByRole("button", { name: "To Do", exact: true }).waitFor({ state: "visible" });
+          await p.keyboard.press("Escape");
+          await wsCal.waitFor({ state: "hidden" });
+
+          await p.goto(`${baseUrl}#/star-chart?realm=hollvania`);
+          await assertPageHealthy(p, /Star Chart/i);
+          await button("Open 1999 Calendar").click();
+          const returnCal = p.getByRole("dialog", { name: /1999 Calendar/ });
+          await returnCal.waitFor({ state: "visible" });
+          await returnCal.getByRole("button", { name: /^1\b/ }).first().click();
+          await returnCal.getByRole("button", { name: "Mark done", exact: true }).waitFor({ state: "visible" });
+          await p.keyboard.press("Escape");
+          await returnCal.waitFor({ state: "hidden" });
+        }
+        receipts.push({ viewport: stamp, captured: captures });
+      } finally {
+        await browserContext.close();
+      }
+    }
+  }
+  return receipts;
+}
+
 async function run() {
   const suiteStart = nowMs();
   const checks = [];
@@ -642,6 +898,15 @@ async function run() {
       if (envBaseUrl) return;
       await installExternalNetworkInterceptors(context, { localOrigin, worldStatePayload });
     };
+
+    if (STAR_CHART_ONLY) {
+      await recordCheck("qa.star_chart_viewport_matrix", () => exerciseStarChart(browser, baseUrl, stubExternalEndpoints, attachNetworkAndErrorListeners));
+      if (consoleErrors.length || pageErrors.length || localHttpErrors.length || forbiddenLeanRequests.length) {
+        throw new Error(`Star Chart runtime hygiene: ${[...consoleErrors, ...pageErrors, ...localHttpErrors, ...forbiddenLeanRequests].join(" | ")}`);
+      }
+      process.stdout.write(`${JSON.stringify({ ok: true, checks, consoleErrors: 0, pageErrors: 0, localHttpErrors: 0 }, null, 2)}\n`);
+      return;
+    }
 
     const desktopCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await stubExternalEndpoints(desktopCtx);
@@ -1743,250 +2008,7 @@ async function run() {
         return { viewport: "1920x1080", checked: FULL_ROUTE_MATRIX.length, maxOverflow: Math.max(...Object.values(overflows)) };
       });
 
-      await recordCheck("qa.star_chart_canvas_and_realms", async () => {
-        await qaPage.evaluate(() => {
-          window.localStorage.setItem(
-            "tnh.farmingPlanner.preferences.v1",
-            JSON.stringify({ spoilerProtection: false, accessibilityMode: "prioritize-accessible" }),
-          );
-        });
-        await qaPage.goto(`${baseUrl}#/star-chart`, { waitUntil: "domcontentloaded" });
-        await assertPageHealthy(qaPage, /Star Chart/i);
-
-        const hasControls = await qaPage.evaluate(() => {
-          const text = document.querySelector("main")?.textContent ?? "";
-          return /Proxima/i.test(text) && /Duviri/i.test(text) && /Tau/i.test(text) && /Normal/i.test(text) && /Steel Path/i.test(text);
-        });
-        if (!hasControls) {
-          throw new Error("Expected Tau, Proxima, Duviri, and Normal/Steel Path controls on Star Chart canvas");
-        }
-
-        const inspectedPlanets = {};
-        for (const planetName of ["Earth", "Venus", "Mars", "Deimos", "Jupiter", "Saturn", "Void", "Pluto"]) {
-          await qaPage.locator(`main svg [aria-label="Select ${planetName}"]`).first().dispatchEvent("click");
-          await qaPage.waitForFunction(
-            (name) => document.querySelectorAll(`main svg [aria-label$=" on ${name}"]`).length >= 8,
-            planetName,
-            { timeout: 10_000 },
-          );
-          await qaPage.waitForTimeout(550);
-
-          const layoutCheck = await qaPage.evaluate((name) => {
-            const canvas = document.querySelector("main svg")?.parentElement;
-            const canvasRect = canvas?.getBoundingClientRect();
-            const titleEls = [...document.querySelectorAll('.wf-starchart-label[data-label-kind="planet"]')]
-              .filter((el) => parseFloat(getComputedStyle(el).opacity || "0") > 0.5 && el.textContent?.trim().toLowerCase() === name.toLowerCase());
-            const titleRect = titleEls[0]?.getBoundingClientRect() ?? null;
-            const titleClipped = !canvasRect || !titleRect
-              || titleRect.top < canvasRect.top - 1
-              || titleRect.bottom > canvasRect.bottom + 1
-              || titleRect.left < canvasRect.left - 1
-              || titleRect.right > canvasRect.right + 1;
-
-            const nodeLabels = [...document.querySelectorAll('.wf-starchart-label[data-label-kind="node"]')]
-              .map((el) => {
-                const r = el.getBoundingClientRect();
-                const op = parseFloat(getComputedStyle(el).opacity || "0");
-                return { text: el.textContent?.trim() ?? "", left: r.left, top: r.top, right: r.right, bottom: r.bottom, op };
-              })
-              .filter((l) => l.op > 0.4 && l.right > l.left);
-
-            const overlaps = [];
-            for (let i = 0; i < nodeLabels.length; i++) {
-              for (let j = i + 1; j < nodeLabels.length; j++) {
-                const a = nodeLabels[i];
-                const b = nodeLabels[j];
-                const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-                const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-                if (ox > 1 && oy > 1) {
-                  overlaps.push(`${a.text} <-> ${b.text} (${Math.round(ox)}x${Math.round(oy)}px)`);
-                }
-              }
-            }
-            return { nodeLabelCount: nodeLabels.length, titleClipped, overlaps };
-          }, planetName);
-
-          if (layoutCheck.titleClipped) {
-            throw new Error(`Zoomed Star Chart title clipped on ${planetName}`);
-          }
-          if (layoutCheck.overlaps.length > 0) {
-            throw new Error(`Overlapping Star Chart node labels on ${planetName}: ${layoutCheck.overlaps.join(", ")}`);
-          }
-          inspectedPlanets[planetName] = layoutCheck.nodeLabelCount;
-
-          if (planetName === "Jupiter") {
-            await qaPage.locator('main svg [aria-label*="Saturn Junction on Jupiter"]').first().dispatchEvent("click");
-            await qaPage.waitForFunction(
-              () => {
-                const t = document.querySelector("main")?.textContent ?? "";
-                return /40,000 Credits/i.test(t) && /Penta Blueprint/i.test(t) && /The Deadlock Protocol/i.test(t);
-              },
-              undefined,
-              { timeout: 5_000 },
-            );
-          }
-
-          await qaPage.getByRole("button", { name: /Reset View/i }).first().click();
-          await qaPage.waitForTimeout(350);
-        }
-
-        await qaPage.locator('button[title="Open Railjack / Proxima map"]').click();
-        await qaPage.waitForFunction(
-          () => /Earth Proxima/i.test(document.querySelector("main")?.textContent ?? "")
-            && /Veil Proxima/i.test(document.querySelector("main")?.textContent ?? ""),
-          undefined,
-          { timeout: 10_000 },
-        );
-        await qaPage.getByRole("button", { name: /Back to Star Chart/i }).first().click();
-        await qaPage.locator('button[title="Open Duviri map"]').waitFor({ state: "visible", timeout: 5_000 });
-
-        await qaPage.locator('button[title="Open Duviri map"]').click();
-        await qaPage.waitForFunction(
-          () => /The Circuit/i.test(document.querySelector("main")?.textContent ?? "")
-            && /The Duviri Experience/i.test(document.querySelector("main")?.textContent ?? ""),
-          undefined,
-          { timeout: 10_000 },
-        );
-        await qaPage.getByRole("button", { name: /Back to Star Chart/i }).first().click();
-        await qaPage.locator('button[title="Open the Tau System map"]').waitFor({ state: "visible", timeout: 5_000 });
-
-        await qaPage.locator('button[title="Open the Tau System map"]').click();
-        await qaPage.waitForFunction(
-          () => /Fornax/i.test(document.querySelector("main")?.textContent ?? "")
-            && /Perita/i.test(document.querySelector("main")?.textContent ?? ""),
-          undefined,
-          { timeout: 10_000 },
-        );
-        await qaPage.getByRole("button", { name: /Back to Star Chart/i }).first().click();
-        await qaPage.getByRole("button", { name: /^List$/i }).first().waitFor({ state: "visible", timeout: 5_000 });
-
-        await qaPage.getByRole("button", { name: /^List$/i }).first().click();
-        await qaPage.waitForFunction(
-          () => /Höllvania/i.test(document.querySelector("main")?.textContent ?? ""),
-          undefined,
-          { timeout: 10_000 },
-        );
-
-        const dupCheck = await qaPage.evaluate(() => {
-          const rows = [...document.querySelectorAll("main label")].map((el) => el.textContent?.trim() ?? "");
-          const badSuffix = rows.filter((t) => /\((?:Caches|Extra)\)/i.test(t));
-          const conclaveLeak = rows.filter((t) => /Annihilation|Lunaro Arena|Cephalon Capture/i.test(t));
-          return { badSuffix, conclaveLeak, rowCount: rows.length };
-        });
-        if (dupCheck.badSuffix.length > 0) {
-          throw new Error(`Star Chart List view leaked variant rows: ${dupCheck.badSuffix.slice(0, 5).join(", ")}`);
-        }
-        if (dupCheck.conclaveLeak.length > 0) {
-          throw new Error(`Star Chart List view leaked Conclave PvP modes: ${dupCheck.conclaveLeak.join(", ")}`);
-        }
-
-        const listSearch = qaPage.locator('main input[placeholder*="mission types"]').first();
-        await listSearch.fill("Spy");
-        await qaPage.waitForTimeout(200);
-        const spyCheck = await qaPage.evaluate(() => {
-          const labels = [...document.querySelectorAll('main label input[type="checkbox"]')].map((cb) => cb.closest("label")).filter((el) => el && !/Incomplete only/i.test(el.textContent ?? ""));
-          const nonSpy = labels.filter((el) => ![...el.querySelectorAll("span")].some((s) => /^Spy$/i.test(s.textContent?.trim() ?? ""))).map((el) => el.textContent?.trim() ?? "");
-          return { spyCount: labels.length, nonSpy };
-        });
-        if (spyCheck.spyCount < 10 || spyCheck.nonSpy.length > 0) {
-          throw new Error(`Star Chart List "Spy" search mismatch: count=${spyCheck.spyCount}, nonSpy=${spyCheck.nonSpy.slice(0, 5).join(", ")}`);
-        }
-
-        return { inspectedPlanets, saturnJunctionOnJupiter: true, proxima: true, duviri: true, tau: true, hollvaniaList: true, spyCount: spyCheck.spyCount };
-      });
-
-      await recordCheck("qa.star_chart_fornax_inspector_and_labels", async () => {
-        await qaPage.evaluate(() => {
-          window.localStorage.setItem(
-            "tnh.farmingPlanner.preferences.v1",
-            JSON.stringify({ spoilerProtection: false, accessibilityMode: "prioritize-accessible" }),
-          );
-        });
-        await qaPage.goto(`${baseUrl}#/star-chart`, { waitUntil: "domcontentloaded" });
-        await assertPageHealthy(qaPage, /Star Chart/i);
-
-        const tauBtn = qaPage.locator('button[title="Open the Tau System map"]');
-        await tauBtn.waitFor({ state: "visible", timeout: 10_000 });
-        await tauBtn.click();
-
-        const fornaxPlanet = qaPage.locator('main svg [aria-label="Select Fornax"]').first();
-        await fornaxPlanet.waitFor({ state: "visible", timeout: 10_000 });
-        await fornaxPlanet.dispatchEvent("click");
-
-        await qaPage.waitForFunction(
-          () => document.querySelectorAll('.wf-starchart-label[data-label-kind="node"][data-planet-id="region:tau_fornax"]').length >= 4,
-          undefined,
-          { timeout: 10_000 },
-        );
-        await qaPage.waitForTimeout(450);
-
-        const survivalNode = qaPage.locator('main svg [aria-label*="Survival on Fornax"]').first();
-        await survivalNode.waitFor({ state: "visible", timeout: 10_000 });
-        await survivalNode.dispatchEvent("click");
-
-        await qaPage.waitForFunction(
-          () => {
-            const buttons = Array.from(document.querySelectorAll("main button"));
-            return buttons.some((b) => /^All\s*\(\d+\)$/.test((b.textContent ?? "").trim()));
-          },
-          undefined,
-          { timeout: 10_000 },
-        );
-
-        const fornaxMetrics = await qaPage.evaluate(() => {
-          const mapRoot =
-            document.querySelector("[data-starchart-canvas-root]") ??
-            document.querySelector("main svg")?.parentElement?.parentElement;
-          const mapBox = mapRoot?.getBoundingClientRect() ?? null;
-
-          const labels = Array.from(
-            document.querySelectorAll('.wf-starchart-label[data-label-kind="node"][data-planet-id="region:tau_fornax"]'),
-          )
-            .filter((el) => parseFloat(getComputedStyle(el).opacity || "0") > 0.3)
-            .map((el) => el.textContent?.trim() ?? "")
-            .filter(Boolean);
-
-          const allBtn = Array.from(document.querySelectorAll("main button")).find((b) =>
-            /^All\s*\(\d+\)$/.test((b.textContent ?? "").trim()),
-          );
-          const countMatch = (allBtn?.textContent ?? "").trim().match(/\((\d+)\)/);
-          const allTabCount = countMatch ? Number(countMatch[1]) : 0;
-
-          const inspectorCard = allBtn?.closest("div.pointer-events-auto") ?? null;
-          const inspectorBox = inspectorCard?.getBoundingClientRect() ?? null;
-
-          return {
-            labelCount: labels.length,
-            labels,
-            allTabCount,
-            mapBox: mapBox ? { y: mapBox.y, height: mapBox.height } : null,
-            inspectorBox: inspectorBox ? { y: inspectorBox.y, height: inspectorBox.height } : null,
-          };
-        });
-
-        if (fornaxMetrics.labelCount === 0) {
-          throw new Error("Expected Fornax .wf-starchart-label node labels to render on canvas");
-        }
-        if (fornaxMetrics.allTabCount <= 0) {
-          throw new Error(`Expected Fornax inspector All tab count > 0, got ${fornaxMetrics.allTabCount}`);
-        }
-        if (!fornaxMetrics.mapBox || !fornaxMetrics.inspectorBox) {
-          throw new Error(`Could not measure Star Chart map/inspector bounding boxes: ${JSON.stringify(fornaxMetrics)}`);
-        }
-        const inspectorBottom = fornaxMetrics.inspectorBox.y + fornaxMetrics.inspectorBox.height;
-        const mapBottom = fornaxMetrics.mapBox.y + fornaxMetrics.mapBox.height;
-        if (inspectorBottom > mapBottom + 4) {
-          throw new Error(
-            `Fornax inspector card overflows Star Chart map container: inspectorBottom=${Math.round(inspectorBottom)}px > mapBottom+4=${Math.round(mapBottom + 4)}px`,
-          );
-        }
-
-        return {
-          fornaxLabelCount: fornaxMetrics.labelCount,
-          allTabCount: fornaxMetrics.allTabCount,
-          inspectorFitsMapContainer: true,
-        };
-      });
+      await recordCheck("qa.star_chart_viewport_matrix", () => exerciseStarChart(browser, baseUrl, stubExternalEndpoints, attachNetworkAndErrorListeners));
 
       await recordCheck("qa.arsenal_route_switch_latency", async () => {
         const results = {};

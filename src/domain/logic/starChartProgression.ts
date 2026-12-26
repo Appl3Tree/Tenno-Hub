@@ -63,7 +63,9 @@ export const RETIRED_MAP_NODE_IDS: Record<string, true> = {
 
 export function isRetiredOrClutterMapNode(n: StarChartNode): boolean {
     if (n.missionType === "Ancient Retribution") return true;
-    if (n.isHiddenNode === true) return true;
+    // Simaris offers both hidden-from-the-map launchers in the Syndicate tab and
+    // at relays; list them in the activities directory, not as planet markers.
+    if (n.isHiddenNode === true && n.planetId !== "region:sanctuary") return true;
     const id = String(n.id);
     if (RETIRED_MAP_NODE_IDS[id]) return true;
     if (

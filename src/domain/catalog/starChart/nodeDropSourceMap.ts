@@ -16,6 +16,7 @@
  */
 
 import missionRewardsJson from "../../../../external/warframe-drop-data/raw/missionRewards.json";
+import { FORNAX_ROUTES } from "./fornaxRotation";
 
 function safeString(v: unknown): string | null {
     return typeof v === "string" && v.trim().length > 0 ? v.trim() : null;
@@ -167,6 +168,13 @@ function parseMrNodeId(nodeId: string): { planetToken: string; nodeTokenCanonica
 
 export function getDropSourcesForStarChartNode(nodeId: string): string[] {
     const explicit = STAR_CHART_NODE_TO_DROP_SOURCES[String(nodeId)] ?? [];
+    const route = Object.hasOwn(FORNAX_ROUTES, nodeId) ? FORNAX_ROUTES[nodeId] : undefined;
+    if (route && route.rewardNodeId !== nodeId) {
+        // Both directions use the same published standard reward pool. This
+        // does not assign the base route's pickups, bounties, or event tables.
+        const shared = getDropSourcesForStarChartNode(route.rewardNodeId).filter((sourceId) => sourceId.startsWith("data:missionreward/"));
+        return uniqStrings([...shared, ...explicit]);
+    }
     const mr = parseMrNodeId(nodeId);
 
     if (!mr) {
@@ -198,15 +206,9 @@ export function getDropSourcesForStarChartNode(nodeId: string): string[] {
     // because missionRewards.json lists their rewards under the base node name.
     const mrToken = nodeTokenCanonical.endsWith("-extra") ? nodeTokenCanonical : baseNodeToken;
 
-    out.push(dataMissionRewardId(planetToken, mrToken));
-
-    // 3) Rotations depend on missionRewards reward structure for the exact node key if present,
-    //    else fall back to base node key.
-    const info =
-        MR_INDEX?.[planetToken]?.[nodeTokenCanonical] ??
-        MR_INDEX?.[planetToken]?.[baseNodeToken] ??
-        null;
-
+    // Only publish rotation references for a real table in this difficulty.
+    const info = MR_INDEX[planetToken]?.[mrToken];
+    if (info) out.push(dataMissionRewardId(planetToken, mrToken));
     if (info?.hasA) out.push(dataMissionRewardId(planetToken, mrToken, "rotationa"));
     if (info?.hasB) out.push(dataMissionRewardId(planetToken, mrToken, "rotationb"));
     if (info?.hasC) out.push(dataMissionRewardId(planetToken, mrToken, "rotationc"));

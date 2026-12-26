@@ -72,7 +72,7 @@ const CURATED_STAR_CHART_PLANETS: StarChartPlanet[] = [
     // =============================
     // Tau System (Update 45)
     // =============================
-    { id: "region:tau_natahgasa", name: "Natahgasa", kind: "region", sortOrder: 270, selectable: false },
+    { id: "region:tau_natahgasa", name: "Natahgasa", kind: "region", sortOrder: 270, selectable: true },
     { id: "region:tau_fornax", name: "Fornax", kind: "region", sortOrder: 280 },
     { id: "region:tau_perita", name: "Perita", kind: "region", sortOrder: 290 },
 
@@ -121,7 +121,8 @@ function deriveAutoPlanetsFromMissionRewards(): StarChartPlanet[] {
     // in-game naming (ex: "Veil" is "Veil Proxima" in the Star Chart), do NOT auto-create a fake planet.
     const SKIP_GROUP_TOKENS = new Set<string>([
         "veil",
-        "sanctuary" // keep this if you do NOT want an "auto:sanctuary" button
+        "sanctuary",
+        "eris-mortem", // Official reward-table grouping for nodes already under Eris.
     ]);
 
     const out: StarChartPlanet[] = [];

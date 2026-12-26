@@ -2,6 +2,26 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { parseProfileImportText, parseWarframeStatApiProfile } from "../profileImport";
 
+it("imports independent Fornax directions, Proxima Steel Path and 1999 districts via canonical DE tags", () => {
+    const parsed = parseProfileImportText(JSON.stringify({ Missions: [
+        { Tag: "TauNode124", Completes: 1 },
+        { Tag: "TauNode125_HM", Completes: 1 },
+        { Tag: "CrewBattleNode561", Completes: 1, Tier: 1 },
+        { Tag: "SolNode853", Completes: 1 },
+        { Tag: "SolNode256", Completes: 1 },
+        { Tag: "SolNode802", Completes: 1 },
+        { Tag: "TauNode155_HM", Completes: 0 },
+    ] }));
+    expect(parsed.completedNodeIds).toEqual([
+        "node:mr/fornax/survival", "node:fornax/manifold-90-bf-to-elder-rustgarden-survival",
+        "node:mr/uranus-proxima/scorias-angel", "node:mr/hollvania/exterminate-scaldra",
+        "node:mr/dark-refractory-deimos/roathes-oblivion", "node:mr/sanctuary/elite-sanctuary-onslaught",
+    ]);
+    expect(parsed.completedSteelPathNodeIds).toEqual([
+        "node:fornax/manifold-90-bf-to-elder-rustgarden-survival", "node:mr/uranus-proxima/scorias-angel",
+    ]);
+});
+
 describe("parseWarframeStatApiProfile", () => {
     it("keeps the imported early Junction tags aligned with their canonical Star Chart IDs", () => {
         const parsed = parseWarframeStatApiProfile({

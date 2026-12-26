@@ -1,431 +1,196 @@
-import { useState, type ReactNode } from "react";
-import { useTrackerStore } from "../../store/store";
-import { useWorldStateData, useWorldStateNow } from "../../lib/useWorldStateData";
-import { EMPTY_NODE_COMPLETED } from "./starChartMapData";
-import { IntrinsicsPanel } from "./StarChartProximaView";
+import { useMemo, useState, type ReactNode } from "react";
+import { IntrinsicsPanel } from "../../components/intrinsics/IntrinsicsDetails";
+import { WorkspaceAction, WorkspaceSection } from "../../components/workspace/WorkspaceChrome";
+import type { StarChartNode } from "../../domain/models/starChart";
+import SpoilerVeil from "../handbook/SpoilerVeil";
+import type { StarChartRealmViewProps } from "./StarChartHollvaniaView";
 
-type DuviriExperience = {
-  id: string;
-  nodeId: string;
-  legacyNodeIds?: readonly string[];
-  countsTowardStarChart?: boolean;
-  label: string;
-  description: string;
-  color: {
-    base: string;
-    border: string;
-    glow: string;
-    text: string;
-  };
-  icon: ReactNode;
+const BASE_MODES = [
+    {
+        id: "node:mr/duviri/the-circuit",
+        description: "Warframe-only rounds in the Undercroft, with a weekly reward track.",
+        icon: <polygon points="12,2 15.5,9 23,10 17.5,15.5 19,23 12,19.5 5,23 6.5,15.5 1,10 8.5,9" />,
+    },
+    {
+        id: "node:duviri/experience",
+        description: "Follow the Spiral story or explore the open world and its side objectives.",
+        icon: <><circle cx="12" cy="12" r="9" /><path d="M12 3c-6.7 6.7-6.7 11.3 0 18m0-18c6.7 6.7 6.7 11.3 0 18M3 12h18" opacity=".55" /></>,
+    },
+    {
+        id: "node:duviri/lone_story",
+        description: "Play the Spiral story without the open-world side objectives.",
+        icon: <><path d="M12 22s-8-6-8-12a8 8 0 1 1 16 0c0 6-8 12-8 12z" /><circle cx="12" cy="10" r="3" /></>,
+    },
+] as const;
+const ISLEWEAVER_ID = "node:duviri/isleweaver";
+const SPIRALS = [
+    { mood: "Joy", courtier: "Mathila", location: "Mathila’s Farm", vagabond: "In a cave beneath Thrax Gardens." },
+    { mood: "Anger", courtier: "Lodun", location: "Upperhaven", vagabond: "At the top of the main spire of the King’s Palace." },
+    { mood: "Envy", courtier: "Bombastine", location: "The Agora", vagabond: "Near the scholar’s tomb, in a cave near Fort Wyrmsoul." },
+    { mood: "Sorrow", courtier: "Luscinia", location: "Chamber of the Muses", vagabond: "Above the cave entrance by the pond near Moirai Crossing." },
+    { mood: "Fear", courtier: "Sythel", location: "Her home on the mountain between Titan’s Rest and Clustos Arch", vagabond: "Behind Sythel’s house near Titan’s Rest." },
+] as const;
+const POINTS_OF_INTEREST = [
+    { name: "Archarbor", moods: ["Joy", "Envy", "Sorrow"], detail: "Island with an Enigma puzzle in The Duviri Experience." },
+    { name: "Amphitheater", moods: ["Joy", "Anger", "Envy", "Fear"], detail: "Look here for Eevani and Dracroot when the island is present." },
+    { name: "Kullervo’s Hold", moods: ["Anger", "Sorrow", "Fear"], detail: "Talk to the Warden in The Duviri Experience. Defeat both Kullervo and the Orowyrm to earn Kullervo’s Bane." },
+] as const satisfies readonly { name: string; moods: readonly (typeof SPIRALS[number]["mood"])[]; detail: string }[];
+
+const UTC_TIME = new Intl.DateTimeFormat("en", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "UTC" });
+const SOURCE_LINK = "inline-flex min-h-11 items-center rounded px-1 text-xs font-medium text-[color:var(--wf-accent-text)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]";
+const GUIDE_CARD = "min-w-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3";
+
+type StarChartDuviriViewProps = StarChartRealmViewProps & {
+    /** Parent's completion map for the selected difficulty. */
+    completed?: Readonly<Record<string, boolean>>;
 };
 
-const DUVIRI_EXPERIENCES: readonly DuviriExperience[] = [
-  {
-    id: "duviri_isleweaver",
-    nodeId: "node:duviri/isleweaver",
-    countsTowardStarChart: false,
-    label: "Isleweaver",
-    description: "Special Undercroft encounter facing Neci Rusalka (tracked separately from the 3 Star Chart Duviri modes).",
-    color: {
-      base: "#9b4dca",
-      border: "rgba(180,100,255,0.45)",
-      glow: "rgba(130,50,200,0.35)",
-      text: "#d8b4fe",
-    },
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" aria-hidden="true">
-        <path
-          d="M12 3L4 9v6l8 6 8-6V9L12 3z"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M12 3v18M4 9l8 6 8-6"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeOpacity="0.5"
-        />
-      </svg>
-    ),
-  },
-  {
-    id: "duviri_circuit",
-    nodeId: "node:mr/duviri/the-circuit",
-    legacyNodeIds: ["node:duviri/circuit"],
-    label: "The Circuit",
-    description: "Run endless Warframe-only rounds for weekly Warframes and Incarnons.",
-    color: {
-      base: "#e6a817",
-      border: "rgba(230,168,23,0.45)",
-      glow: "rgba(200,140,20,0.35)",
-      text: "#fde68a",
-    },
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" aria-hidden="true">
-        <polygon
-          points="12,2 15.5,9 23,10 17.5,15.5 19,23 12,19.5 5,23 6.5,15.5 1,10 8.5,9"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-  {
-    id: "duviri_experience",
-    nodeId: "node:duviri/experience",
-    legacyNodeIds: ["node:mr/duviri/the-duviri-experience"],
-    label: "The Duviri Experience",
-    description: "Play the full Spiral story with Decrees and open-world side objectives.",
-    color: {
-      base: "#64748b",
-      border: "rgba(148,163,184,0.40)",
-      glow: "rgba(100,130,170,0.30)",
-      text: "#cbd5e1",
-    },
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
-        <path
-          d="M12 3C12 3 7 8 7 12s5 9 5 9"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeOpacity="0.5"
-        />
-        <path
-          d="M12 3C12 3 17 8 17 12s-5 9-5 9"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeOpacity="0.5"
-        />
-        <path
-          d="M3 12h18"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeOpacity="0.5"
-        />
-      </svg>
-    ),
-  },
-  {
-    id: "duviri_lone_story",
-    nodeId: "node:duviri/lone_story",
-    legacyNodeIds: ["node:mr/duviri/the-lone-story"],
-    label: "The Lone Story",
-    description: "Run the Spiral story straight through with no side objectives.",
-    color: {
-      base: "#0ea5e9",
-      border: "rgba(56,189,248,0.40)",
-      glow: "rgba(14,165,233,0.30)",
-      text: "#7dd3fc",
-    },
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" aria-hidden="true">
-        <path
-          d="M12 22s-8-6-8-12a8 8 0 1 1 16 0c0 6-8 12-8 12z"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-        <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
-    ),
-  },
-];
-
-function isExperienceCompleted(
-  exp: DuviriExperience,
-  nodeCompletedMap: Record<string, boolean>,
-): boolean {
-  if (nodeCompletedMap[exp.nodeId]) return true;
-  if (!exp.legacyNodeIds) return false;
-  return exp.legacyNodeIds.some((legacyId) => Boolean(nodeCompletedMap[legacyId]));
-}
-
-function formatSpiralMood(state: string): string {
-  const cleaned = state.trim();
-  if (!cleaned) return "";
-  const formatted = cleaned.charAt(0).toUpperCase() + cleaned.slice(1).toLowerCase();
-  return /spiral$/i.test(formatted) ? formatted : `${formatted} Spiral`;
-}
-
-function formatExpiryCountdown(expiry: string | undefined, now: number): string | null {
-  if (!expiry) return null;
-  const targetMs = Date.parse(expiry);
-  if (!Number.isFinite(targetMs)) return null;
-  const diffSec = Math.max(0, Math.floor((targetMs - now) / 1000));
-  if (diffSec === 0) return "Rotating";
-  const hours = Math.floor(diffSec / 3600);
-  const mins = Math.floor((diffSec % 3600) / 60);
-  const secs = diffSec % 60;
-  if (hours > 0) return `${hours}h ${mins}m ${secs}s`;
-  if (mins > 0) return `${mins}m ${secs}s`;
-  return `${secs}s`;
-}
-
-function DuviriArchway({
-  exp,
-  isCompleted,
-  onToggle,
-}: {
-  exp: DuviriExperience;
-  isCompleted: boolean;
-  onToggle: () => void;
+function DuviriArchway({ node, description, icon, complete, onInspect }: {
+    node: StarChartNode;
+    description: string;
+    icon: ReactNode;
+    complete: boolean;
+    onInspect(id: string): void;
 }) {
-  const { color } = exp;
-
-  return (
-    <button
-      type="button"
-      aria-pressed={isCompleted}
-      onClick={onToggle}
-      className="group relative flex w-full flex-col items-center rounded-2xl text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-    >
-      <div
-        className="relative w-full transition-all duration-200 group-hover:scale-[1.02]"
-        style={{
-          borderRadius: "50% 50% 6px 6px / 32px 32px 6px 6px",
-          border: `1px solid ${isCompleted ? "rgba(52,211,153,0.6)" : color.border}`,
-          background: isCompleted
-            ? "linear-gradient(180deg, rgba(6,20,14,0.95) 0%, rgba(4,30,20,0.92) 100%)"
-            : "linear-gradient(180deg, rgba(8,12,28,0.96) 0%, rgba(5,8,20,0.92) 100%)",
-          boxShadow: isCompleted
-            ? "0 0 28px rgba(52,211,153,0.20), inset 0 0 40px rgba(52,211,153,0.06)"
-            : `0 0 28px ${color.glow}, inset 0 0 40px ${color.glow}`,
-          paddingTop: "48px",
-          paddingBottom: "24px",
-          paddingLeft: "16px",
-          paddingRight: "16px",
-        }}
-      >
-        <div
-          className="absolute inset-x-4 top-0 h-px"
-          style={{
-            background: isCompleted
-              ? "linear-gradient(90deg, transparent, rgba(52,211,153,0.6), transparent)"
-              : `linear-gradient(90deg, transparent, ${color.border}, transparent)`,
-            borderRadius: "50%",
-            top: "6px",
-          }}
-        />
-
-        <div
-          className="mx-auto mb-4 flex items-center justify-center rounded-full"
-          style={{
-            width: "56px",
-            height: "56px",
-            background: isCompleted
-              ? "rgba(6,40,24,0.80)"
-              : "rgba(10,14,34,0.80)",
-            border: `1px solid ${isCompleted ? "rgba(52,211,153,0.40)" : color.border}`,
-            color: isCompleted ? "#34d399" : color.text,
-          }}
-        >
-          {exp.icon}
-        </div>
-
-        <div
-          className="text-sm font-bold uppercase tracking-widest mb-2 leading-tight"
-          style={{ color: isCompleted ? "#34d399" : color.text }}
-        >
-          {exp.label}
-        </div>
-
-        <div className="text-[11px] leading-relaxed text-[#94a3b8] px-1">
-          {exp.description}
-        </div>
-
-        {isCompleted && (
-          <div className="mt-4 inline-flex items-center gap-1 rounded-full border border-emerald-800/60 bg-emerald-950/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5" fill="none" aria-hidden="true">
-              <path
-                d="M2 6l3 3 5-5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            Complete
-          </div>
-        )}
-
-        <div
-          className="absolute bottom-2 left-2 w-4 h-4 opacity-30"
-          style={{
-            borderLeft: `1px solid ${color.text}`,
-            borderBottom: `1px solid ${color.text}`,
-          }}
-        />
-        <div
-          className="absolute bottom-2 right-2 w-4 h-4 opacity-30"
-          style={{
-            borderRight: `1px solid ${color.text}`,
-            borderBottom: `1px solid ${color.text}`,
-          }}
-        />
-      </div>
-
-      <div
-        className="mt-2 text-[11px] font-medium uppercase tracking-widest"
-        style={{ color: isCompleted ? "#6ee7b7" : "rgba(148,163,184,0.7)" }}
-      >
-        {isCompleted ? "✓ Done" : "Click to mark"}
-      </div>
-    </button>
-  );
-}
-
-function StarChartDuviriView({ onBack, isUnlocked, isInModal = false }: { onBack: () => void; isUnlocked: boolean; isInModal?: boolean }) {
-  const setNodeCompleted = useTrackerStore((s) => s.setNodeCompleted);
-  const nodeCompletedMap = useTrackerStore(
-    (s) => s.state.missions?.nodeCompleted ?? EMPTY_NODE_COMPLETED,
-  );
-  const worldState = useWorldStateData();
-  const now = useWorldStateNow();
-  const [showIntrinsics, setShowIntrinsics] = useState(false);
-
-  const trackedDuviriExperiences = DUVIRI_EXPERIENCES.filter((exp) => exp.countsTowardStarChart !== false);
-  const completedCount = trackedDuviriExperiences.filter((exp) =>
-    isExperienceCompleted(exp, nodeCompletedMap),
-  ).length;
-
-  const duviriCycle = worldState?.duviriCycle ?? null;
-  const spiralMood = duviriCycle?.state ? formatSpiralMood(duviriCycle.state) : null;
-  const spiralCountdown = formatExpiryCountdown(duviriCycle?.expiry, now);
-  const normalCircuitChoices = duviriCycle?.choices.find(
-    (group) => group.category === "normal" || group.categoryKey?.toUpperCase().includes("NORMAL"),
-  )?.choices ?? [];
-  const steelPathCircuitChoices = duviriCycle?.choices.find(
-    (group) => group.category === "hard" || group.categoryKey?.toUpperCase().includes("HARD"),
-  )?.choices ?? [];
-
-  if (!isUnlocked) return null;
-
-  return (
-    <div className={isInModal ? "flex h-full min-h-0 flex-col" : "flex h-[72vh] min-h-[560px] flex-col"}>
-      {showIntrinsics && (
-        <IntrinsicsPanel
-          mode="duviri"
-          onClose={() => setShowIntrinsics(false)}
-        />
-      )}
-      <div className="flex flex-wrap items-center gap-2 px-4 py-3 border-b border-[color:var(--wf-border-subtle)] flex-shrink-0">
-        <button
-          type="button"
-          className="min-h-10 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-          onClick={onBack}
-        >
-          ← Back to Star Chart
-        </button>
-        <div className="flex-1 min-w-0">
-          <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
-            Duviri Paradox
-          </div>
-          <div className="text-xs text-[color:var(--wf-text-muted)]">
-            {completedCount}/{trackedDuviriExperiences.length} Star Chart modes complete
-          </div>
-        </div>
-        <button
-          type="button"
-          className="min-h-10 rounded-lg border border-purple-700/60 bg-purple-950/30 px-3 py-1.5 text-xs text-purple-300 hover:bg-purple-950/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-          onClick={() => setShowIntrinsics(true)}
-        >
-          Duviri Intrinsics
-        </button>
-      </div>
-
-      <div
-        className="wf-preserve-dark flex-1 overflow-auto"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 0%, rgba(40,30,80,0.40) 0%, rgba(2,6,23,0) 70%), rgb(2,6,23)",
-        }}
-      >
-        <div className="flex flex-col items-center px-4 pt-6 pb-3 text-center">
-          <div className="mb-1 text-[11px] uppercase tracking-[0.26em] text-[#94a3b8]">
-            {spiralMood ? "Current Spiral" : "The Spiral"}
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="text-lg font-semibold tracking-wide text-[#e2e8f0]">
-              {spiralMood ?? "Duviri"}
+    return (
+        <button type="button" onClick={() => onInspect(node.id)}
+            className="relative flex h-full min-h-11 w-full min-w-0 flex-col items-center gap-2 border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-1)] px-3 pt-7 pb-4 text-center shadow-[inset_0_0_2rem_var(--wf-accent-soft)] hover:bg-[color:var(--wf-selection)] focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+            style={{ borderRadius: "50% 50% 12px 12px / 34px 34px 12px 12px" }}>
+            <span aria-hidden="true" className="absolute inset-x-6 top-1.5 h-px bg-gradient-to-r from-transparent via-[var(--wf-accent-border)] to-transparent" />
+            <span aria-hidden="true" className="flex size-12 items-center justify-center rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" className="size-6">{icon}</svg>
             </span>
-            {spiralCountdown && (
-              <span className="rounded-full border border-violet-500/40 bg-violet-950/50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-violet-200">
-                {spiralCountdown}
-              </span>
-            )}
-          </div>
-          <div className="mt-1 text-xs text-[#94a3b8]">
-            Choose your path through the Undercroft
-          </div>
-
-          {(normalCircuitChoices.length > 0 || steelPathCircuitChoices.length > 0) && (
-            <div className="mt-4 grid w-full max-w-4xl grid-cols-1 gap-2.5 text-left sm:grid-cols-2">
-              {normalCircuitChoices.length > 0 && (
-                <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-3 py-2.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-sky-300">
-                    Normal Circuit · Warframes
-                  </div>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {normalCircuitChoices.map((choice) => (
-                      <span
-                        key={`normal-${choice}`}
-                        className="rounded-full border border-sky-700/50 bg-sky-950/40 px-2.5 py-0.5 text-[11px] font-medium text-sky-200"
-                      >
-                        {choice}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {steelPathCircuitChoices.length > 0 && (
-                <div className="rounded-xl border border-slate-700/70 bg-slate-900/70 px-3 py-2.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-                    Steel Path Circuit · Incarnon Genesis
-                  </div>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {steelPathCircuitChoices.map((choice) => (
-                      <span
-                        key={`sp-${choice}`}
-                        className="rounded-full border border-amber-700/50 bg-amber-950/40 px-2.5 py-0.5 text-[11px] font-medium text-amber-200"
-                      >
-                        {choice}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 px-4 pb-6 pt-2 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-          {DUVIRI_EXPERIENCES.map((exp) => {
-            const completed = isExperienceCompleted(exp, nodeCompletedMap);
-            return (
-              <DuviriArchway
-                key={exp.id}
-                exp={exp}
-                isCompleted={completed}
-                onToggle={() => {
-                  const nextCompleted = !completed;
-                  setNodeCompleted(exp.nodeId, nextCompleted);
-                  if (!nextCompleted && exp.legacyNodeIds) {
-                    for (const legacyId of exp.legacyNodeIds) {
-                      if (nodeCompletedMap[legacyId]) {
-                        setNodeCompleted(legacyId, false);
-                      }
-                    }
-                  }
-                }}
-              />
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
+            <span className="wrap-anywhere text-sm font-bold tracking-wide text-[color:var(--wf-text-strong)]">{node.name}</span>
+            <span className="wrap-anywhere text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{description}</span>
+            {complete && <span className="rounded-full bg-[color:var(--wf-success-soft)] px-2.5 py-1 text-xs font-semibold text-[color:var(--wf-success)]">Complete</span>}
+        </button>
+    );
 }
-export { StarChartDuviriView };
+
+export function StarChartDuviriView({ nodes, onInspectNode, steelPathMode, data, now, matchingNodeIds, completed }: StarChartDuviriViewProps) {
+    const [showIntrinsics, setShowIntrinsics] = useState(false);
+    const byId = useMemo(() => {
+        const index = new Map<string, StarChartNode>();
+        for (const node of nodes) index.set(node.id, node);
+        return index;
+    }, [nodes]);
+    const isleweaver = (!matchingNodeIds || matchingNodeIds.has(ISLEWEAVER_ID)) ? byId.get(ISLEWEAVER_ID) : undefined;
+    const baseModes = useMemo(() => BASE_MODES.flatMap((mode) => {
+        const node = byId.get(mode.id);
+        return node && (!matchingNodeIds || matchingNodeIds.has(mode.id)) ? [{ ...mode, node }] : [];
+    }), [byId, matchingNodeIds]);
+    const completedCount = completed ? BASE_MODES.reduce((count, { id }) => count + Number(byId.has(id) && completed[id] === true), 0) : null;
+    const difficulty = steelPathMode ? "Steel Path" : "Normal Path";
+    const cycle = data?.duviriCycle;
+    const spiralEndsAt = Date.parse(cycle?.expiry ?? "");
+    const currentCycle = cycle && now < spiralEndsAt ? cycle : null;
+    const spiralMinutesLeft = currentCycle ? Math.ceil((spiralEndsAt - now) / 60_000) : null;
+    const mood = currentCycle?.state.trim().replace(/\s+spiral$/i, "");
+    const spiral = SPIRALS.find((entry) => entry.mood.toLowerCase() === mood?.toLowerCase());
+    const category = steelPathMode ? "hard" : "normal";
+    const circuitChoices = currentCycle?.choices.find((choice) => choice.category === category || choice.categoryKey.toLowerCase() === `exc_${category}`)?.choices;
+
+    return (
+        <div className="min-w-0 space-y-4">
+            {showIntrinsics && <IntrinsicsPanel mode="duviri" onClose={() => setShowIntrinsics(false)} />}
+            <WorkspaceSection title="Duviri" subtitle={completedCount === null ? difficulty : `${difficulty} · ${completedCount}/3 base modes complete`}
+                actions={<WorkspaceAction variant="primary" className="min-h-11" onClick={() => setShowIntrinsics(true)}>Duviri Intrinsics</WorkspaceAction>} wrapActions>
+                <div className="rounded-2xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-bg-canvas)] p-3 sm:p-4" style={{ backgroundImage: "radial-gradient(ellipse at 50% 0%, var(--wf-accent-soft), transparent 70%)" }}>
+                    <div className="mb-4 text-center">
+                        <h3 className="text-xs font-semibold tracking-widest text-[color:var(--wf-text-muted)] uppercase">Current Spiral</h3>
+                        {currentCycle && mood ? (
+                            <p className="mt-1 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 text-sm text-[color:var(--wf-text-muted)]">
+                                <strong className="text-lg text-[color:var(--wf-text-strong)]">{spiral?.mood ?? mood} Spiral</strong>
+                                {spiral && <span>· {spiral.courtier} narrates</span>}
+                                <span>· Changes at <time dateTime={currentCycle.expiry}>{UTC_TIME.format(spiralEndsAt)} UTC</time> ({spiralMinutesLeft} min)</span>
+                            </p>
+                        ) : <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">No current Spiral reported by World State.</p>}
+                    </div>
+
+                    {baseModes.length > 0 ? (
+                        <ul className="grid gap-2 sm:grid-cols-3">
+                            {baseModes.map(({ id, node, description, icon }) => (
+                                <li key={id} className="min-w-0">
+                                    <DuviriArchway node={node} description={description} icon={icon} complete={completed?.[id] === true} onInspect={onInspectNode} />
+                                </li>
+                            ))}
+                        </ul>
+                    ) : !isleweaver && <p className="text-sm text-[color:var(--wf-text-muted)]">{matchingNodeIds ? "No Duviri modes match the current filters." : "No base modes are available in this chart view."}</p>}
+                    <p className="mt-3 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">
+                        Duviri Steel Path requires the Origin System Steel Path unlock and a Normal clear of The Duviri Experience, The Lone Story, and The Circuit. The tracker records these paths separately.
+                    </p>
+                </div>
+
+                <section aria-label="Circuit rewards" className={`mt-3 ${GUIDE_CARD}`}>
+                    <h3 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">The Circuit · {difficulty}</h3>
+                    <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{steelPathMode ? "Pick two Incarnon Genesis adapters in reward order in-game." : "Pick one Warframe reward track in-game."}</p>
+                    {circuitChoices?.length ? (
+                        <ul aria-label="Current reward choices" className="mt-2 flex flex-wrap gap-1.5">
+                            {circuitChoices.map((choice) => (
+                                <li key={choice} className="wrap-anywhere rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-accent-text)]">{choice.replace(/([a-z])([A-Z])/g, "$1 $2")}</li>
+                            ))}
+                        </ul>
+                    ) : <p className="mt-2 text-xs text-[color:var(--wf-text-muted)]">No current reward choices reported for this path.</p>}
+                </section>
+
+                {isleweaver && (
+                    <section aria-label={isleweaver.name} className={`mt-3 grid items-start gap-3 sm:grid-cols-[minmax(12rem,1fr)_2fr] ${GUIDE_CARD}`}>
+                        <DuviriArchway node={isleweaver} description="Separate story mission; it does not follow the current Mood Spiral." icon={<path d="M12 3 4 9v6l8 6 8-6V9l-8-6Zm0 0v18M4 9l8 6 8-6" />} complete={completed?.[ISLEWEAVER_ID] === true} onInspect={onInspectNode} />
+                        <div className="min-w-0 space-y-2">
+                            <h3 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Isleweaver access</h3>
+                            <p className="text-sm text-[color:var(--wf-text-muted)]">Complete The Hex to unlock Isleweaver. It is not one of the three Normal clears required for Duviri Steel Path. On Steel Path, Isleweaver uses the usual Steel Path modifiers, not the reduced scaling of the base Duviri modes.</p>
+                            <div className="[&_button]:min-h-11">
+                                <SpoilerVeil compact milestone="Isleweaver story details">
+                                    <p className="text-xs text-[color:var(--wf-text-muted)]">The Triumph of Dust leads through Scholar’s Landing and Oraxia’s Lair. Carry the run through to the final encounter to earn Scuttler Husks and {steelPathMode ? 15 : 10} Pathos Clamps.</p>
+                                    <a className={SOURCE_LINK} href="https://www.warframe.com/en/patch-notes/pc/39-0-0" target="_blank" rel="noreferrer">Isleweaver · Digital Extremes</a>
+                                </SpoilerVeil>
+                            </div>
+                        </div>
+                    </section>
+                )}
+            </WorkspaceSection>
+
+            <WorkspaceSection title="Duviri Spiral Field Guide" subtitle="The two-hour Mood Spiral changes the landscape and which islands appear in The Duviri Experience.">
+                <div className="grid gap-2 sm:grid-cols-3">
+                    {POINTS_OF_INTEREST.map(({ name, moods, detail }) => (
+                        <div key={name} className={GUIDE_CARD}>
+                            <h3 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{name}</h3>
+                            <p className="mt-1 text-xs font-medium text-[color:var(--wf-accent-text)]">{moods.join(" · ")}</p>
+                            <p className="mt-1 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{detail}</p>
+                            {spiral && <p className="mt-1 text-xs font-medium text-[color:var(--wf-text)]">{moods.some((mood) => mood === spiral.mood) ? "Present" : "Absent"} in the {spiral.mood} Spiral.</p>}
+                        </div>
+                    ))}
+                </div>
+                <details className={`mt-3 ${GUIDE_CARD}`}>
+                    <summary className="min-h-11 cursor-pointer rounded py-3 text-sm font-semibold text-[color:var(--wf-text-strong)] focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]">Courtier locations</summary>
+                    <p className="mb-2 text-xs text-[color:var(--wf-text-muted)]">A courtier narrates their own Spiral. Look for the other four at these locations.</p>
+                    <dl className="grid gap-2 text-xs text-[color:var(--wf-text-muted)] sm:grid-cols-2">
+                        {SPIRALS.map((entry) => (
+                            <div key={entry.mood}>
+                                <dt className="font-semibold text-[color:var(--wf-text-strong)]">{entry.courtier} · {entry.mood}</dt>
+                                <dd>{spiral === entry ? "Narrating now; not at their usual location." : entry.location}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </details>
+                <div className="mt-3 [&_button]:min-h-11">
+                    <SpoilerVeil milestone="Hidden Duviri discoveries" compact>
+                        <details className={GUIDE_CARD}>
+                            <summary className="min-h-11 cursor-pointer rounded py-3 text-sm font-semibold text-[color:var(--wf-text-strong)] focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]">The Vagabond</summary>
+                            <p className="mb-2 text-xs text-[color:var(--wf-text-muted)]">The Vagabond changes location with the Spiral and disappears when you look away.</p>
+                            <dl className="grid gap-2 text-xs text-[color:var(--wf-text-muted)] sm:grid-cols-2">
+                                {SPIRALS.map((entry) => <div key={entry.mood}><dt className="font-semibold text-[color:var(--wf-text-strong)]">{entry.mood}{spiral === entry ? " · Current" : ""}</dt><dd>{entry.vagabond}</dd></div>)}
+                            </dl>
+                            <a className={SOURCE_LINK} href="https://wiki.warframe.com/w/Duviri#The_Vagabond" target="_blank" rel="noreferrer">Vagabond locations · Warframe Wiki</a>
+                        </details>
+                    </SpoilerVeil>
+                </div>
+                <div aria-label="Duviri sources" className="mt-2 flex flex-wrap gap-x-3">
+                    <a className={SOURCE_LINK} href="https://wiki.warframe.com/w/Duviri#Points_of_Interest" target="_blank" rel="noreferrer">Duviri locations · Warframe Wiki</a>
+                    <a className={SOURCE_LINK} href="https://wiki.warframe.com/w/The_Circuit" target="_blank" rel="noreferrer">The Circuit guide</a>
+                    <a className={SOURCE_LINK} href="https://wiki.warframe.com/w/The_Steel_Path" target="_blank" rel="noreferrer">Steel Path requirements</a>
+                </div>
+            </WorkspaceSection>
+        </div>
+    );
+}

@@ -21,6 +21,7 @@ export interface ExportRegionRecord {
     nextNodes: string[];
     missionType?: string;
     faction?: string;
+    tileset?: string;
     hidden?: true;
     questReqs?: string[];
     junction?: ExportRegionJunctionData;
@@ -77,6 +78,7 @@ export const PLANET_ENTRY_NODE_IDS: Readonly<Record<string, ReadonlySet<string>>
         "node:mr/earth/e-prime",
         "node:hub/earth/strata-relay",
         "node:hub/earth/iron-wake",
+        "node:hub/earth/yuvan-peak",
     ]),
     "planet:venus": new Set([
         "node:mr/venus/e-gate",
@@ -123,7 +125,7 @@ export const PLANET_ENTRY_NODE_IDS: Readonly<Record<string, ReadonlySet<string>>
         "node:hub/pluto/orcus-relay",
     ]),
     "planet:eris": new Set([
-        "node:mr/eris/naeglar",
+        "node:mr/eris/naeglar-(caches)",
         "node:mr/eris/jordas-golem",
         "node:mr/eris/mutalist-alad-v",
     ]),
