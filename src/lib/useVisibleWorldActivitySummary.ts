@@ -106,10 +106,27 @@ export function useVisibleWorldActivitySummary(data: WorldStateData | null, now:
         })),
     );
     const completed = useMemo(() => deriveCompletedMap(prereqs, [], null, nodes), [prereqs, nodes]);
-    const summary = getCurrentWorldActivitySummary(data, now);
-    const alerts = getVisibleWorldStateAlerts(summary.alerts, completed, spoilerProtection);
-    return summarizeVisibleWorldActivities(
-        { ...summary, alerts, total: summary.total - summary.alerts.length + alerts.length },
-        { doneActivityInstances, doneEventInstances, doneInvasions, doneNightwaveChallenges },
+    // Keep list references stable when the Dashboard publishes its enriched data to its parent.
+    const visibleSummary = useMemo(() => {
+        const summary = getCurrentWorldActivitySummary(data, now);
+        const alerts = getVisibleWorldStateAlerts(summary.alerts, completed, spoilerProtection);
+        return { ...summary, alerts, total: summary.total - summary.alerts.length + alerts.length };
+    }, [completed, data, now, spoilerProtection]);
+
+    return useMemo(
+        () =>
+            summarizeVisibleWorldActivities(visibleSummary, {
+                doneActivityInstances,
+                doneEventInstances,
+                doneInvasions,
+                doneNightwaveChallenges,
+            }),
+        [
+            doneActivityInstances,
+            doneEventInstances,
+            doneInvasions,
+            doneNightwaveChallenges,
+            visibleSummary,
+        ],
     );
 }

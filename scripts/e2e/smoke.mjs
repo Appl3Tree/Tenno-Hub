@@ -1230,9 +1230,12 @@ async function run() {
           throw new Error("Expected bell button aria-expanded=false after Escape");
         }
 
-        // Verify Dashboard LiveActivitiesCard stays in parity with Bell: remaining-only tab badges + collapsed Completed drawer
+        await bellPage.getByRole("tablist", { name: "Today's plan tabs" }).getByRole("tab", { name: /^Mastery\b/ }).click();
+
         const liveCard = bellPage.locator('[aria-labelledby="live-activities-title"]');
-        await liveCard.waitFor({ state: "visible", timeout: 5_000 });
+        // Live opportunities only render after the catalog-enriched data reaches the Dashboard.
+        const enrichedInvasionOpp = liveCard.getByRole("button", { name: /Invasion · Seimeni \(Ceres\)/i });
+        await enrichedInvasionOpp.waitFor({ state: "visible", timeout: DEFAULT_TIMEOUT_MS });
         const dashInvasionsTab = liveCard.getByRole("tab", { name: /^Invasions\b/i });
         await liveCard.getByRole("tab", { name: "Invasions 1", exact: true }).waitFor(visible);
         await dashInvasionsTab.click();
@@ -1243,6 +1246,7 @@ async function run() {
           liveCard.getByRole("tab", { name: "Invasions 0", exact: true }).waitFor(visible),
           bellBtn.getByText("3", { exact: true }).waitFor(visible),
           dashDoneBtn.waitFor(hidden),
+          enrichedInvasionOpp.waitFor(hidden),
           liveCard.getByRole("button", { ...completedDrawer, expanded: false }).waitFor(visible),
         ]);
         await liveCard.getByRole("button", { ...completedDrawer, expanded: false }).click();
@@ -1251,6 +1255,7 @@ async function run() {
           liveCard.getByRole("tab", { name: "Invasions 1", exact: true }).waitFor(visible),
           bellBtn.getByText("4", { exact: true }).waitFor(visible),
           dashDoneBtn.waitFor(visible),
+          enrichedInvasionOpp.waitFor(visible),
         ]);
 
         await bellBtn.click();
@@ -1260,7 +1265,7 @@ async function run() {
         await bellPage.waitForFunction(() => window.location.hash === "#/world-state", undefined, { timeout: 5_000 });
         await assertPageHealthy(bellPage, /World State/i);
 
-        return { bellLabel, tabbedBellVerified: true, navigatedToWorldState: true };
+        return { bellLabel, tabbedBellVerified: true, enrichedDashboardDoneUndoVerified: true, navigatedToWorldState: true };
       } finally {
         await bellCtx.close();
       }
