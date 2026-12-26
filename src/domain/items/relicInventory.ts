@@ -1,6 +1,20 @@
 import relicInventoryIds from "../../data/_generated/farming-relic-inventory-ids.v1.auto.json";
 
 const idsBySource = relicInventoryIds as Record<string, string[]>;
+let relicKeysByInventoryId: Map<string, string> | undefined;
+
+/** Resolve an exact inventory identity to its relic family. */
+export function getRelicKeyForInventoryId(itemId: string): string | undefined {
+    if (!itemId.startsWith("items:/Lotus/Types/Game/Projections/")) return undefined;
+    if (!relicKeysByInventoryId) {
+        relicKeysByInventoryId = new Map();
+        for (const [sourceId, inventoryIds] of Object.entries(idsBySource)) {
+            const key = sourceId.slice("data:relic/".length).replace("/", " ");
+            for (const id of inventoryIds) relicKeysByInventoryId.set(id, key);
+        }
+    }
+    return relicKeysByInventoryId.get(itemId);
+}
 
 export function getRelicInventoryIds(sourceId: string): readonly string[] {
     return idsBySource[sourceId] ?? [];

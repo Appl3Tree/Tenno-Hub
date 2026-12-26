@@ -49,6 +49,7 @@ import {
     type CapacityConfig,
 } from "../../domain/logic/capacityCalc";
 import { useTrackerStore } from "../../store/store";
+import { getPendingModBuilderTarget } from "../../store/starChartNav";
 import { getHighestOwnedArcaneRankWithFallback, hasOwnedArcane } from "../../domain/logic/arcaneInventory";
 import { getModRankInventorySnapshot } from "../../domain/logic/modInventory";
 import { decodeEquipmentFeatures, type EquippedObservation } from "../../domain/account/equippedObservations";
@@ -403,6 +404,15 @@ export function ModBuilderController() {
         setEnemyShieldGateHitMode("body");
         setTargetStatusImmunities([]);
     }, []);
+    useEffect(() => {
+        const pending = getPendingModBuilderTarget();
+        if (!pending) return;
+        queueMicrotask(() => {
+            selectEnemyProfile(pending.profileId);
+            setEnemyCurrentLevel(pending.enemyLevel);
+            setIsSteelPath(pending.steelPath);
+        });
+    }, [selectEnemyProfile]);
     const resolvedCustomTargetStats = useMemo(() => {
         const effectiveLevel = getSteelPathEnemyLevel(enemyCurrentLevel, isSteelPath);
         if (!scaleCustomTargetByLevel) {

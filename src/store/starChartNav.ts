@@ -20,6 +20,37 @@ export function getPendingStarChartNodeId(): string | null {
     return v;
 }
 
+export interface PendingModBuilderTarget {
+    profileId: string;
+    enemyLevel: number;
+    steelPath: boolean;
+}
+
+let _pendingModBuilderTarget: PendingModBuilderTarget | null = null;
+
+export function setPendingModBuilderTarget(target: PendingModBuilderTarget): void {
+    _pendingModBuilderTarget = target;
+}
+
+export function getPendingModBuilderTarget(): PendingModBuilderTarget | null {
+    const v = _pendingModBuilderTarget;
+    _pendingModBuilderTarget = null;
+    return v;
+}
+
+let _pendingRelicSearch: string | null = null;
+
+export function setPendingRelicSearch(query: string): void {
+    const trimmed = query.trim();
+    _pendingRelicSearch = trimmed || null;
+}
+
+export function getPendingRelicSearch(): string | null {
+    const v = _pendingRelicSearch;
+    _pendingRelicSearch = null;
+    return v;
+}
+
 /**
  * Parses a FarmingItemSource sourceId into a Star Chart node ID, if possible.
  * Returns null for sources that don't map to a specific star chart node
@@ -31,7 +62,8 @@ export function getPendingStarChartNodeId(): string | null {
  *   data:missionreward/<planet>/<node>/rotation[a|b|c]
  */
 export function sourceIdToStarChartNodeId(sourceId: string): string | null {
-    const m = String(sourceId).match(/^data:(?:node|missionreward)\/([^/]+)\/([^/]+)/);
-    if (!m) return null;
-    return `node:mr/${m[1]}/${m[2]}`;
+    const match = /^data:(node|missionreward|caches)\/([^/]+)\/([^/]+)/.exec(sourceId);
+    if (!match) return null;
+    const token = match[1] === "caches" ? `${match[3]}-(caches)` : match[3].replace(/-(extra|caches)$/, "-($1)");
+    return `node:mr/${match[2]}/${token}`;
 }

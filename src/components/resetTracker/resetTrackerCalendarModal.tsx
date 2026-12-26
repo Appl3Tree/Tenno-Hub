@@ -1,6 +1,10 @@
 import { useId, useMemo, useRef, useState } from "react";
 import type { CalendarEvent, WorldStateData } from "../../lib/worldStateCache";
 import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
+import { calendarEventCompletionKey } from "../../domain/logic/calendarCompletionKey";
+import { useTrackerStore } from "../../store/store";
+
+const EMPTY_DONE_ACTIVITIES: string[] = [];
 
 export function WsChip({ children, color = "text-[color:var(--wf-text-muted)]", bg = "bg-[color:var(--wf-surface-2)]", border = "border-[color:var(--wf-border-strong)]" }: {
     children: React.ReactNode; color?: string; bg?: string; border?: string;
@@ -14,29 +18,63 @@ export function WsChip({ children, color = "text-[color:var(--wf-text-muted)]", 
 
 // ─── Calendar helpers + modal ────────────────────────────────────────────────────
 
-function CalEventCard({ ev }: { ev: CalendarEvent }) {
+function CalEventCard({
+    ev,
+    done,
+    onToggle,
+}: {
+    ev: CalendarEvent;
+    done?: boolean;
+    onToggle?: () => void;
+}) {
     const meta = CAL_EVENT_META[ev.type];
 
     // Birthday days: show a cake and name only — no gameplay detail to display
     if (ev.type === "Birthday") {
         return (
-            <div className="rounded-lg border border-pink-900/40 bg-pink-950/20 px-3 py-2.5 flex items-center gap-2.5">
+            <div className="rounded-lg border border-pink-500/35 bg-pink-500/10 px-3 py-2.5 flex items-center gap-2.5">
                 <span className="text-xl leading-none">🎂</span>
-                <div className="text-sm text-pink-200 font-medium">{ev.title}</div>
+                <div className="text-sm text-[color:var(--wf-text-strong)] font-medium">{ev.title}</div>
             </div>
         );
     }
 
     return (
-        <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2.5">
+        <div className={[
+            "rounded-lg border px-3 py-2.5 transition-colors",
+            done
+                ? "border-emerald-600/40 bg-emerald-500/10"
+                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
+        ].join(" ")}>
             {/* Category label */}
-            <div className="flex items-center gap-1.5 mb-1.5">
-                <div className={`w-2 h-2 rounded-full shrink-0 ${meta?.dot ?? "bg-[color:var(--wf-text-dim)]"}`} />
-                <div className={`text-xs font-semibold ${meta?.textColor ?? "text-[color:var(--wf-text-muted)]"}`}>{meta?.label ?? (ev.type || "Event")}</div>
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+                <div className="flex items-center gap-1.5">
+                    <div className={`w-2 h-2 rounded-full shrink-0 ${meta?.dot ?? "bg-[color:var(--wf-text-dim)]"}`} />
+                    <div className={`text-xs font-semibold ${meta?.textColor ?? "text-[color:var(--wf-text-muted)]"}`}>{meta?.label ?? (ev.type || "Event")}</div>
+                </div>
+                {onToggle && (
+                    <button
+                        type="button"
+                        onClick={onToggle}
+                        aria-pressed={Boolean(done)}
+                        className={[
+                            "min-h-8 rounded-md border px-2 py-0.5 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                            done
+                                ? "border-emerald-600/50 bg-emerald-500/15 text-[color:var(--wf-success)]"
+                                : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
+                        ].join(" ")}
+                    >
+                        {done ? "✓ Done" : "Mark done"}
+                    </button>
+                )}
             </div>
 
             {/* Title — what the challenge/override is called */}
-            {ev.title && <div className="text-sm text-[color:var(--wf-text-strong)] font-medium leading-snug">{ev.title}</div>}
+            {ev.title && (
+                <div className={["text-sm font-medium leading-snug", done ? "text-[color:var(--wf-text-muted)] line-through" : "text-[color:var(--wf-text-strong)]"].join(" ")}>
+                    {ev.title}
+                </div>
+            )}
 
             {/* Description — what the player actually has to do, or what the override does */}
             {ev.description && <div className="text-xs text-[color:var(--wf-text-muted)] mt-1 leading-snug">{ev.description}</div>}
@@ -45,7 +83,7 @@ function CalEventCard({ ev }: { ev: CalendarEvent }) {
             {ev.reward && (
                 <div className="mt-2 flex items-center gap-1.5">
                     <span className="text-[10px] text-[color:var(--wf-text-dim)]">Reward:</span>
-                    <span className="text-[10px] text-amber-300 font-medium">{ev.reward}</span>
+                    <span className="text-[10px] text-[color:var(--wf-warning)] font-medium">{ev.reward}</span>
                 </div>
             )}
         </div>
@@ -53,10 +91,10 @@ function CalEventCard({ ev }: { ev: CalendarEvent }) {
 }
 
 const CAL_EVENT_META: Record<string, { dot: string; label: string; textColor: string }> = {
-    "To Do":      { dot: "bg-sky-400",    label: "To Do",      textColor: "text-sky-300"    },
-    "Big Prize!": { dot: "bg-amber-400",  label: "Big Prize!", textColor: "text-amber-300"  },
-    "Override":   { dot: "bg-violet-400", label: "Override",   textColor: "text-violet-300" },
-    "Birthday":   { dot: "bg-pink-400",   label: "Birthday",   textColor: "text-pink-300"   },
+    "To Do":      { dot: "bg-sky-500",    label: "To Do",      textColor: "text-[color:var(--wf-info)]"        },
+    "Big Prize!": { dot: "bg-amber-500",  label: "Big Prize!", textColor: "text-[color:var(--wf-warning)]"     },
+    "Override":   { dot: "bg-violet-500", label: "Override",   textColor: "text-[color:var(--wf-accent-text)]" },
+    "Birthday":   { dot: "bg-pink-500",   label: "Birthday",   textColor: "text-[color:var(--wf-text-strong)]" },
 };
 
 type CalEntry = { dayIndex: number; date: Date; events: CalendarEvent[] };
@@ -89,10 +127,14 @@ function groupCalendarByMonth(days: NonNullable<WorldStateData["calendar"]>["day
 
 const DOW_LABELS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
-function TrackerCalendarModal({ calendar, onClose }: {
+export function TrackerCalendarModal({ calendar, onClose }: {
     calendar: NonNullable<WorldStateData["calendar"]>;
     onClose: () => void;
 }) {
+    const doneActivityInstances = useTrackerStore(
+        (s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_DONE_ACTIVITIES,
+    );
+    const setActivityDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
     const dialogRef = useRef<HTMLDivElement | null>(null);
     const closeBtnRef = useRef<HTMLButtonElement | null>(null);
     const titleId = useId();
@@ -140,16 +182,16 @@ function TrackerCalendarModal({ calendar, onClose }: {
                 </div>
 
                 {/* Legend */}
-                <div className="flex items-center gap-5 px-5 py-2.5 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-5 py-2.5 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)]">
                     {Object.entries(CAL_EVENT_META).filter(([key]) => key !== "Birthday").map(([key, meta]) => (
-                        <div key={key} className="flex items-center gap-1.5">
-                            <div className={`w-2 h-2 rounded-full ${meta.dot}`} />
-                            <span className={`text-[11px] ${meta.textColor}`}>{meta.label}</span>
+                        <div key={key} className="flex items-center gap-1.5 whitespace-nowrap">
+                            <div className={`w-2 h-2 shrink-0 rounded-full ${meta.dot}`} />
+                            <span className={`text-[11px] font-medium ${meta.textColor}`}>{meta.label}</span>
                         </div>
                     ))}
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 whitespace-nowrap">
                         <span className="text-[11px] leading-none">🎂</span>
-                        <span className="text-[11px] text-pink-300">Birthday</span>
+                        <span className="text-[11px] font-medium text-[color:var(--wf-text-strong)]">Birthday</span>
                     </div>
                     <span className="ml-auto text-[11px] text-[color:var(--wf-text-dim)]">Click a day for details</span>
                 </div>
@@ -222,9 +264,19 @@ function TrackerCalendarModal({ calendar, onClose }: {
                                     {selectedEntry.date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}
                                 </div>
                                 <div className="space-y-2">
-                                    {selectedEntry.events.map((ev, i) => (
-                                        <CalEventCard key={i} ev={ev} />
-                                    ))}
+                                    {selectedEntry.events.map((ev, i) => {
+                                        const scopedKey = calendarEventCompletionKey(calendar, selectedEntry.dayIndex, i);
+                                        const isDone = doneActivityInstances.includes(scopedKey);
+                                        const completable = ev.type === "To Do" || ev.type === "Big Prize!";
+                                        return (
+                                            <CalEventCard
+                                                key={scopedKey}
+                                                ev={ev}
+                                                done={completable ? isDone : false}
+                                                onToggle={completable ? () => setActivityDone(scopedKey, !isDone) : undefined}
+                                            />
+                                        );
+                                    })}
                                 </div>
                             </div>
                         ) : (

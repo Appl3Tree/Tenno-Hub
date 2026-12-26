@@ -3,7 +3,8 @@
 import type { SyndicateState } from "../domain/types";
 import { getEquipmentMasteryThreshold } from "../domain/catalog/masteryEquipment";
 import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
-import { STAR_CHART_NODES, STAR_CHART_SOURCE_ID_TO_NODE_ID } from "../domain/catalog/starChart/nodes";
+import { STAR_CHART_NODES } from "../domain/catalog/starChart/nodes";
+import { getStarChartTagLocation } from "../domain/catalog/starChart/starChartTagCrosswalk";
 import solNodesRaw from "../../external/warframestat-api/solNodes.json";
 import { readProfileObservations, syndicatesFromObservations, type AccountObservations } from "../domain/account/profileObservations";
 
@@ -238,12 +239,11 @@ for (const node of STAR_CHART_NODES) {
     // Cache-only DE missions are valid canonical nodes and must remain
     // resolvable when no non-cache twin exists (Cervantes, Terminus, etc.).
     if (node.id.includes("-(extra)") || /\(mission rewards\)$/i.test(node.name)) continue;
-    const baseName = normalizeChartLookupToken(node.name.replace(/\s*\([^)]+\)\s*$/, ""));
-    const key = `${node.planetId}::${baseName}`;
-    const existing = NODE_ID_BY_SYSTEM_AND_NAME.get(key);
-    const existingIsCache = existing?.includes("-(caches)") === true;
-    if (!existing || (existingIsCache && !node.id.includes("-(caches)"))) {
-        NODE_ID_BY_SYSTEM_AND_NAME.set(key, node.id);
+    for (const label of node.sourceName ? [node.name, node.sourceName] : [node.name]) {
+        const baseName = normalizeChartLookupToken(label.replace(/\s*\([^)]+\)\s*$/, ""));
+        const key = `${node.planetId}::${baseName}`;
+        const existing = NODE_ID_BY_SYSTEM_AND_NAME.get(key);
+        if (!existing || (existing.includes("-(caches)") && !node.id.includes("-(caches)"))) NODE_ID_BY_SYSTEM_AND_NAME.set(key, node.id);
     }
 }
 
@@ -383,19 +383,15 @@ const SOL_NODE_TO_NODE_ID: Record<string, string> = (() => {
         }
     }
 
-    // 3. Current DE Node.json identities take highest precedence where DE reassigned SolNode tags
-    for (const [tag, nodeId] of Object.entries(STAR_CHART_SOURCE_ID_TO_NODE_ID)) {
-        if (VALID_STAR_CHART_NODE_IDS.has(nodeId)) {
-            map[tag] = nodeId;
-        }
-    }
-
     return map;
 })();
 
 export function missionTagToNodeId(tag: string, nodeDisplayName?: string): string | null {
     if (tag.length > MAX_PROFILE_STRING_LENGTH || isUnsafeRecordKey(tag)) return null;
-    const direct = Object.hasOwn(SOL_NODE_TO_NODE_ID, tag) ? SOL_NODE_TO_NODE_ID[tag] : undefined;
+    const canonical = getStarChartTagLocation(tag);
+    if (canonical) return canonical.nodeId;
+    const baseTag = tag.endsWith("_HM") ? tag.slice(0, -3) : tag;
+    const direct = Object.hasOwn(SOL_NODE_TO_NODE_ID, baseTag) ? SOL_NODE_TO_NODE_ID[baseTag] : undefined;
     if (direct) return direct;
 
     // Legacy fallback: full Lotus path format (older API responses)
@@ -526,7 +522,7 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
             if (completes > 0) {
                 const nodeId = missionTagToNodeId(tag);
                 if (nodeId) {
-                    if (typeof m.Tier === "number" && m.Tier >= 1) {
+                    if (tag.endsWith("_HM") || (typeof m.Tier === "number" && m.Tier >= 1)) {
                         completedNodeIdSet.add(nodeId);
                         completedSteelPathNodeIdSet.add(nodeId);
                     } else if (m.Tier === undefined || m.Tier === 0) {
@@ -583,17 +579,19 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
         const railjackKeys = new Set([
             "LPS_PILOTING", "LPS_GUNNERY", "LPS_ENGINEERING", "LPS_TACTICAL", "LPS_COMMAND"
         ]);
-        const duviriKeys = new Set([
-            "LPS_DRIFT_RIDING", "LPS_DRIFT_OPPORTUNITY", "LPS_DRIFT_COMBAT",
-            "LPS_DRIFT_ENDURANCE", "LPS_DRIFT_AGILITY"
-        ]);
+        // Preserve the legacy Agility field in imported snapshots, but only the
+        // four released disciplines are counted/displayed as active Intrinsics.
+        const duviriKeys: Record<string, true> = {
+            LPS_DRIFT_RIDING: true, LPS_DRIFT_OPPORTUNITY: true, LPS_DRIFT_COMBAT: true,
+            LPS_DRIFT_ENDURANCE: true, LPS_DRIFT_AGILITY: true,
+        };
         const railjack: Record<string, number> = {};
         const duviri: Record<string, number> = {};
         for (const [key, val] of Object.entries(root.PlayerSkills)) {
             if (typeof val !== "number" || !Number.isSafeInteger(val) || val < 0 || val > 10) continue;
             const rank = val;
             if (railjackKeys.has(key)) railjack[key] = rank;
-            else if (duviriKeys.has(key)) duviri[key] = rank;
+            else if (Object.hasOwn(duviriKeys, key)) duviri[key] = rank;
         }
         if (Object.keys(railjack).length > 0 || Object.keys(duviri).length > 0) {
             intrinsicsResult = { railjack, duviri };
@@ -770,7 +768,7 @@ export function parseWarframeStatApiProfile(json: unknown): ProfileImportResult 
             if (!isCompleted) continue;
             const nodeId = missionTagToNodeId(nodeKey, nodeName);
             if (!nodeId) continue;
-            if (typeof m.tier === "number" && m.tier >= 1) {
+            if (nodeKey.endsWith("_HM") || (typeof m.tier === "number" && m.tier >= 1)) {
                 completedNodeIdSet.add(nodeId);
                 completedSteelPathNodeIdSet.add(nodeId);
             } else if (m.tier === undefined || m.tier === 0) {

@@ -81,8 +81,10 @@ function StarChartModalStyles() {
 .wf-star-modal-body {
     flex: 1;
     min-height: 0;
-    overflow: hidden;
-    padding: 0;
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 12px;
 }
 
 /* SVG <g tabindex> gets a browser-generated focus oval in Chromium. Keep

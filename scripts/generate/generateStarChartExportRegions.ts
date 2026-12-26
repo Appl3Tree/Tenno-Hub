@@ -6,6 +6,20 @@ const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, "../..");
 const RAW_DIR = path.join(ROOT, "external/warframe-public-export-plus/raw");
 const OUT_PATH = path.join(ROOT, "src/data/_generated/star-chart-export-regions.auto.json");
+const CROSSWALK_PATH = path.join(ROOT, "src/data/_generated/star-chart-node-tag-crosswalk.auto.json");
+const check = process.argv.includes("--check");
+
+async function emit(filePath: string, value: unknown): Promise<void> {
+    const output = `${JSON.stringify(value, null, 2)}\n`;
+    if (check) {
+        const current = await readFile(filePath, "utf8");
+        if (current.replace(/\r\n/g, "\n") !== output) {
+            throw new Error(`Stale ${path.relative(ROOT, filePath)}. Run npm run generate:star-chart-regions.`);
+        }
+        return;
+    }
+    await writeFile(filePath, output, "utf8");
+}
 
 interface RawRegion {
     name: string;
@@ -15,6 +29,7 @@ interface RawRegion {
     masteryReq: number;
     missionType: string;
     missionName: string;
+    tileset?: string;
     faction?: string;
     minEnemyLevel: number;
     maxEnemyLevel: number;
@@ -143,10 +158,10 @@ async function main() {
         const rec = regions[tag];
         const name = dict[rec.name] ?? rec.name;
         const systemName = dict[rec.systemName] ?? rec.systemName;
-        const rawMission = dict[rec.missionName] ?? rec.missionType;
+        const mode = titleCaseMission(dict[rec.missionName] ?? rec.missionType);
         const missionType = rec.nodeType === 3 || rec.nodeType === 6 || rec.nodeType === 7
             ? undefined
-            : titleCaseMission(rawMission);
+            : mode;
         const faction = rec.faction ? (FACTION_LABELS[rec.faction] ?? rec.faction) : undefined;
 
         const projected: Record<string, unknown> = {
@@ -159,6 +174,8 @@ async function main() {
             nextNodes: rec.nextNodes,
         };
         if (missionType) projected.missionType = missionType;
+        if (rec.tileset) projected.tileset = rec.tileset;
+        if (rec.missionReward?.credits) projected.credits = rec.missionReward.credits;
         if (faction) projected.faction = faction;
         if (rec.hidden) projected.hidden = true;
         if (rec.questReqs?.length) projected.questReqs = rec.questReqs;
@@ -185,8 +202,21 @@ async function main() {
         out[tag] = projected;
     }
 
-    await writeFile(OUT_PATH, `${JSON.stringify(out, null, 2)}\n`, "utf8");
-    console.log(`Generated ${OUT_PATH} (${Object.keys(out).length} regions)`);
+    await emit(OUT_PATH, out);
+
+    // The catalog reads the generated ExportRegions projection. Import it only
+    // after writing/checking that projection, so both artifacts use one snapshot.
+    const { STAR_CHART_NODES, STAR_CHART_SOURCE_ID_TO_NODE_ID } = await import("../../src/domain/catalog/starChart/nodes");
+    const planetByNode = new Map(STAR_CHART_NODES.map((node) => [node.id, node.planetId] as const));
+    const crosswalk = Object.fromEntries(Object.entries(STAR_CHART_SOURCE_ID_TO_NODE_ID)
+        .sort(([a], [b]) => a.localeCompare(b, "en"))
+        .map(([tag, nodeId]) => {
+            const planetId = planetByNode.get(nodeId);
+            if (!planetId) throw new Error(`Star Chart tag ${tag} maps to missing node ${nodeId}`);
+            return [tag, { nodeId, planetId }];
+        }));
+    await emit(CROSSWALK_PATH, crosswalk);
+    console.log(`${check ? "Verified" : "Generated"} ${Object.keys(out).length} export records and ${Object.keys(crosswalk).length} Star Chart tag mappings`);
 }
 
 main().catch((err) => {

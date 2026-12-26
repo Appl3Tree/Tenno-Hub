@@ -1,4 +1,6 @@
 import { EXPORT_REGIONS, PLANET_ENTRY_NODE_IDS, type ExportRegionRecord } from "./exportRegions";
+import { FORNAX_HUBS, FORNAX_ROUTE_LIST } from "./fornaxRotation";
+import { PERITA_GARNET_PRECEDING_NODES } from "./peritaAccess";
 
 export type StarChartNodeTopology = {
     pos: { x: number; y: number };
@@ -19,7 +21,7 @@ const SYSTEM_TO_PLANET: Record<string, string> = {
     "Earth Proxima": "region:earth_proxima", "Venus Proxima": "region:venus_proxima",
     "Saturn Proxima": "region:saturn_proxima", "Neptune Proxima": "region:neptune_proxima",
     "Pluto Proxima": "region:pluto_proxima", "Veil Proxima": "region:veil_proxima",
-    "Uranus Proxima": "region:uranus_proxima", Fornax: "region:tau_fornax", Perita: "region:tau_perita",
+    "Uranus Proxima": "region:uranus_proxima",
 };
 
 const SPECIAL_TAG_NODE_IDS: Record<string, string> = {
@@ -45,7 +47,43 @@ const SPECIAL_TAG_NODE_IDS: Record<string, string> = {
     SolNode763: "node:mr/neptune/the-index-endurance-high-risk", SolNode801: "node:mr/sanctuary/sanctuary-onslaught",
     SolNode802: "node:mr/sanctuary/elite-sanctuary-onslaught", CrewBattleNode556: "node:mr/earth/free-flight",
     CrewBattleNode560: "node:mr/uranus-proxima/the-kuva-wytch", CrewBattleNode561: "node:mr/uranus-proxima/scorias-angel",
+    // Preserve acquisition and persistence IDs when display labels differ from the export or table name.
+    SolNode850: "node:mr/hollvania/legacyte-harvest",
+    SolNode851: "node:mr/hollvania/hell-scrub-scaldra",
+    SolNode852: "node:mr/hollvania/hell-scrub-techrot",
+    SolNode853: "node:mr/hollvania/exterminate-scaldra",
+    SolNode854: "node:mr/hollvania/exterminate-techrot",
+    SolNode855: "node:mr/hollvania/faceoff-squad-vs-squad",
+    SolNode856: "node:mr/hollvania/assassinate-h-09-tank",
+    SolNode857: "node:mr/hollvania/faceoff-single-squad",
+    SolNode858: "node:mr/hollvania/solstice-square",
+    SolNode250: "node:mr/dark-refractory-deimos/recall-hunhullus",
+    SolNode251: "node:mr/dark-refractory-deimos/recall-dactolyst",
+    SolNode252: "node:mr/dark-refractory-deimos/recall-vanguard",
+    SolNode253: "node:mr/dark-refractory-deimos/descend",
+    SolNode254: "node:mr/dark-refractory-deimos/descend-from-maries-sanctuary",
+    SolNode255: "node:mr/dark-refractory-deimos/descend-from-lyons-sanctuary",
+    SolNode256: "node:mr/dark-refractory-deimos/roathes-oblivion",
+    SolNode257: "node:mr/dark-refractory-deimos/the-guilty",
 };
+
+const ADDITIONAL_LAYOUT_NODE_IDS: Readonly<Record<string, readonly string[]>> = {
+    "planet:earth": ["node:hub/earth/yuvan-peak"],
+    "region:duviri": ["node:duviri/isleweaver"],
+    "region:dark_refractory_deimos": ["node:hub/dark-refractory-deimos/la-cathedrale"],
+};
+
+const PERITA_OASIS_ID = "node:hub/perita/world-seeder-oasis";
+const PERITA_MISSION_IDS = [...PERITA_GARNET_PRECEDING_NODES, "node:mr/perita/garnet"] as const;
+const PERITA_REQUIREMENTS_BY_NODE_ID = new Map<string, readonly string[]>([
+    [PERITA_OASIS_ID, [PERITA_MISSION_IDS[0]]],
+]);
+for (let i = 1; i < PERITA_MISSION_IDS.length; i++) {
+    PERITA_REQUIREMENTS_BY_NODE_ID.set(
+        PERITA_MISSION_IDS[i]!,
+        i === PERITA_MISSION_IDS.length - 1 ? PERITA_GARNET_PRECEDING_NODES : [PERITA_MISSION_IDS[i - 1]!],
+    );
+}
 
 const QUEST_SCRIPT_EDGES: ReadonlyArray<readonly [string, string]> = [
     ["SolNode63", "SolNode26"], // Mantle -> Lith
@@ -82,11 +120,14 @@ function nodeIdForTag(tag: string, record: ExportRegionRecord): string {
 }
 
 const tagToNodeId = new Map<string, string>();
-for (const [tag, record] of Object.entries(EXPORT_REGIONS)) tagToNodeId.set(tag, nodeIdForTag(tag, record));
+const nodeIdToTag: Record<string, string> = {};
+for (const [tag, record] of Object.entries(EXPORT_REGIONS)) {
+    const nodeId = nodeIdForTag(tag, record);
+    tagToNodeId.set(tag, nodeId);
+    nodeIdToTag[nodeId] = tag;
+}
 
-export const AUTHORITATIVE_TAG_BY_NODE_ID: Readonly<Record<string, string>> = Object.fromEntries(
-    [...tagToNodeId.entries()].map(([tag, nodeId]) => [nodeId, tag]),
-);
+export const AUTHORITATIVE_TAG_BY_NODE_ID: Readonly<Record<string, string>> = nodeIdToTag;
 
 type Pt = { x: number; y: number };
 type GraphNode = { id: string; edges: string[] };
@@ -322,13 +363,36 @@ function computePlanarUnitLayout(planetId: string, nodes: GraphNode[]): Map<stri
     return pos;
 }
 
-/** Authoritative DE graph projected to stable tracker node IDs with planar unit-disk layouts. */
+function placeTauNodes(out: Record<string, StarChartNodeTopology>) {
+    // Fornax routes are directional *travel*, not completion prerequisites.
+    Object.values(FORNAX_HUBS).forEach(({ id }, index) => {
+        const pos = index === 2 ? { x: 0, y: 0.72 } : { x: index === 0 ? -0.72 : 0.72, y: -0.46 };
+        out[id] = { pos, edges: [] };
+    });
+    FORNAX_ROUTE_LIST.forEach(({ id }, index) => {
+        const pos = { x: (index % 4 - 1.5) * 0.32, y: Math.floor(index / 4) * 0.32 - 0.42 };
+        out[id] = { pos, edges: [] };
+    });
+    out["node:hub/tau/natahgasa"] = { pos: { x: 0, y: 0 }, edges: [] };
+
+    // Hotfix 45.0.2: Olivine unlocks both the hub and Ooid; a hub visit is not required.
+    // https://forums.warframe.com/topic/1535935-tau-hotfix-4502/
+    out[PERITA_OASIS_ID] = { pos: { x: 0, y: -0.2 }, edges: [] };
+    PERITA_MISSION_IDS.forEach((id, index) => {
+        const angle = Math.PI * index / (PERITA_MISSION_IDS.length - 1);
+        const pos = { x: -0.66 * Math.cos(angle), y: 0.66 * Math.sin(angle) - 0.15 };
+        const next = PERITA_MISSION_IDS[index + 1];
+        out[id] = { pos, edges: index === 0 ? [PERITA_OASIS_ID, PERITA_MISSION_IDS[1]] : next ? [next] : [] };
+    });
+}
+
+/** ExportRegions progression and curated realm layouts on stable catalog node IDs. */
 export const STAR_CHART_NODE_TOPOLOGY: Record<string, StarChartNodeTopology> = (() => {
     const grouped = new Map<string, Array<[string, ExportRegionRecord]>>();
     for (const [tag, record] of Object.entries(EXPORT_REGIONS)) {
-        if (record.hidden === true) continue;
         const planetId = SYSTEM_TO_PLANET[record.systemName];
-        if (!planetId) continue;
+        // Onslaught is hidden on Origin's map but selectable in its own Sanctuary view.
+        if (!planetId || (record.hidden === true && planetId !== "region:sanctuary")) continue;
         const list = grouped.get(planetId) ?? [];
         list.push([tag, record]);
         grouped.set(planetId, list);
@@ -357,6 +421,12 @@ export const STAR_CHART_NODE_TOPOLOGY: Record<string, StarChartNodeTopology> = (
         if (edges && !edges.includes(targetId)) edges.push(targetId);
     }
 
+    for (const [planetId, ids] of Object.entries(ADDITIONAL_LAYOUT_NODE_IDS)) {
+        const existing = idsByPlanet.get(planetId);
+        if (existing) existing.push(...ids);
+        else idsByPlanet.set(planetId, [...ids]);
+    }
+
     const out: Record<string, StarChartNodeTopology> = {};
     for (const [planetId, ids] of idsByPlanet.entries()) {
         const graphNodes = ids.map((id) => ({ id, edges: edgesById.get(id) ?? [] }));
@@ -365,6 +435,7 @@ export const STAR_CHART_NODE_TOPOLOGY: Record<string, StarChartNodeTopology> = (
             out[gn.id] = { pos: posMap.get(gn.id)!, edges: gn.edges };
         }
     }
+    placeTauNodes(out);
     return out;
 })();
 
@@ -391,18 +462,23 @@ export function deriveStarChartNodeLockState(
         }
         neighbors.set(id, own);
     }
-    if (!hasTopology) return Object.fromEntries([...ids].map((id) => [id, false]));
-    const entries = entryNodeIds ? new Set([...entryNodeIds].filter((id) => ids.has(id))) : new Set<string>();
-    if (!entryNodeIds) {
-        for (const id of ids) entries.add(id);
+    let entries = entryNodeIds;
+    if (!entries && hasTopology) {
+        const roots = new Set(ids);
         for (const node of nodes) {
-            for (const target of node.edges ?? []) if (ids.has(target)) entries.delete(target);
+            for (const target of node.edges ?? []) roots.delete(target);
         }
+        entries = roots;
     }
     return Object.fromEntries([...ids].map((id) => {
-        const open = completed[id] === true || entries.has(id)
-            || [...(neighbors.get(id) ?? [])].some((neighbor) => completed[neighbor] === true);
-        return [id, !open];
+        if (completed[id] === true) return [id, false];
+        const peritaRequirements = PERITA_REQUIREMENTS_BY_NODE_ID.get(id);
+        if (peritaRequirements) return [id, !peritaRequirements.every((required) => completed[required] === true)];
+        if (!hasTopology || entries?.has(id)) return [id, false];
+        for (const neighbor of neighbors.get(id) ?? []) {
+            if (completed[neighbor] === true) return [id, false];
+        }
+        return [id, true];
     }));
 }
 

@@ -21,6 +21,7 @@
     "nextNodes": [
       "SolNode100"
     ],
+    "credits": 30000,
     "junction": {
       "credits": 30000,
       "rewardItems": [
@@ -67,6 +68,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "CorpusShipTileset",
+    "credits": 10000,
     "faction": "Infested"
   },
   "ClanNode1": {
@@ -78,6 +81,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "CorpusShipTileset",
+    "credits": 10000,
     "faction": "Infested"
   },
   "ClanNode10": {
@@ -89,6 +94,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defection",
+    "tileset": "GrineerAsteroidTileset",
+    "credits": 16000,
     "faction": "Infested"
   },
   "ClanNode11": {
@@ -100,6 +107,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "GrineerAsteroidTileset",
+    "credits": 16000,
     "faction": "Infested"
   },
   "ClanNode12": {
@@ -111,6 +120,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defection",
+    "tileset": "GrineerAsteroidTileset",
+    "credits": 14000,
     "faction": "Infested"
   },
   "ClanNode13": {
@@ -124,6 +135,8 @@
       "SolNode82"
     ],
     "missionType": "Survival",
+    "tileset": "GrineerAsteroidTileset",
+    "credits": 14000,
     "faction": "Infested"
   },
   "ClanNode14": {
@@ -135,6 +148,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "GrineerGalleonTileset",
+    "credits": 16000,
     "faction": "Infested"
   },
   "ClanNode15": {
@@ -146,6 +161,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "GrineerAsteroidTileset",
+    "credits": 16000,
     "faction": "Infested"
   },
   "ClanNode16": {
@@ -157,6 +174,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Disruption",
+    "tileset": "GrineerAsteroidTileset",
+    "credits": 16000,
     "faction": "Infested"
   },
   "ClanNode17": {
@@ -168,6 +187,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "GrineerGalleonTileset",
+    "credits": 16000,
     "faction": "Infested"
   },
   "ClanNode18": {
@@ -179,6 +200,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "InfestedCorpusShipTileset",
+    "credits": 18000,
     "faction": "Infested"
   },
   "ClanNode19": {
@@ -190,6 +213,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "InfestedCorpusShipTileset",
+    "credits": 18000,
     "faction": "Infested"
   },
   "ClanNode2": {
@@ -201,6 +226,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "GrineerForestTileset",
+    "credits": 12000,
     "faction": "Infested"
   },
   "ClanNode20": {
@@ -212,6 +239,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defection",
+    "tileset": "InfestedCorpusShipTileset",
+    "credits": 18000,
     "faction": "Infested"
   },
   "ClanNode21": {
@@ -223,6 +252,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "InfestedCorpusShipTileset",
+    "credits": 18000,
     "faction": "Infested"
   },
   "ClanNode22": {
@@ -234,6 +265,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "GrineerShipyardsTileset",
+    "credits": 20000,
     "faction": "Infested"
   },
   "ClanNode23": {
@@ -245,6 +278,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "GrineerGalleonTileset",
+    "credits": 20000,
     "faction": "Infested"
   },
   "ClanNode24": {
@@ -256,6 +291,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "CorpusOutpostTileset",
+    "credits": 20000,
     "faction": "Infested"
   },
   "ClanNode25": {
@@ -267,6 +304,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Excavation",
+    "tileset": "CorpusOutpostTileset",
+    "credits": 20000,
     "faction": "Infested"
   },
   "ClanNode3": {
@@ -278,6 +317,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Excavation",
+    "tileset": "GrineerForestTileset",
+    "credits": 12000,
     "faction": "Infested",
     "questReqs": [
       "/Lotus/Types/Keys/GlassQuest/GlassQuestKeyChain"
@@ -292,6 +333,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "CorpusGasCityTileset",
+    "credits": 14000,
     "faction": "Infested"
   },
   "ClanNode5": {
@@ -303,6 +346,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "CorpusGasCityTileset",
+    "credits": 14000,
     "faction": "Infested"
   },
   "ClanNode6": {
@@ -314,6 +359,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "CorpusIcePlanetTileset",
+    "credits": 16000,
     "faction": "Infested"
   },
   "ClanNode7": {
@@ -325,6 +372,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Excavation",
+    "tileset": "CorpusIcePlanetTileset",
+    "credits": 16000,
     "faction": "Infested"
   },
   "ClanNode8": {
@@ -336,6 +385,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "GrineerSettlementTileset",
+    "credits": 14000,
     "faction": "Infested"
   },
   "ClanNode9": {
@@ -347,6 +398,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "CorpusShipTileset",
+    "credits": 14000,
     "faction": "Infested"
   },
   "CrewBattleNode501": {
@@ -360,6 +413,8 @@
       "CrewBattleNode534"
     ],
     "missionType": "Skirmish",
+    "tileset": "GrineerRailjackSaturnTileset",
+    "credits": 50000,
     "faction": "Grineer"
   },
   "CrewBattleNode502": {
@@ -373,6 +428,8 @@
       "CrewBattleNode509"
     ],
     "missionType": "Skirmish",
+    "tileset": "GrineerRailjackEarthTileset",
+    "credits": 32000,
     "faction": "Grineer",
     "questReqs": [
       "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
@@ -389,6 +446,7 @@
       "CrewBattleNode511"
     ],
     "missionType": "Exterminate",
+    "credits": 30000,
     "faction": "Corpus"
   },
   "CrewBattleNode504": {
@@ -402,6 +460,7 @@
       "CrewBattleNode516"
     ],
     "missionType": "Defense",
+    "credits": 50000,
     "faction": "Corpus"
   },
   "CrewBattleNode509": {
@@ -415,6 +474,7 @@
       "CrewBattleNode518"
     ],
     "missionType": "Skirmish",
+    "credits": 38000,
     "faction": "Grineer"
   },
   "CrewBattleNode511": {
@@ -428,6 +488,7 @@
       "CrewBattleNode512"
     ],
     "missionType": "Volatile",
+    "credits": 33750,
     "faction": "Corpus",
     "questReqs": [
       "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
@@ -444,6 +505,7 @@
       "CrewBattleNode513"
     ],
     "missionType": "Spy",
+    "credits": 37500,
     "faction": "Corpus"
   },
   "CrewBattleNode513": {
@@ -457,6 +519,7 @@
       "CrewBattleNode515"
     ],
     "missionType": "Orphix",
+    "credits": 41250,
     "faction": "Corpus",
     "questReqs": [
       "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain"
@@ -473,6 +536,7 @@
       "CrewBattleNode533"
     ],
     "missionType": "Defense",
+    "credits": 45000,
     "faction": "Corpus"
   },
   "CrewBattleNode515": {
@@ -486,6 +550,7 @@
       "CrewBattleNode514"
     ],
     "missionType": "Survival",
+    "credits": 41250,
     "faction": "Corpus"
   },
   "CrewBattleNode516": {
@@ -499,6 +564,7 @@
       "CrewBattleNode521"
     ],
     "missionType": "Exterminate",
+    "credits": 56250,
     "faction": "Corpus"
   },
   "CrewBattleNode518": {
@@ -512,6 +578,7 @@
       "CrewBattleNode519"
     ],
     "missionType": "Skirmish",
+    "credits": 42500,
     "faction": "Grineer"
   },
   "CrewBattleNode519": {
@@ -525,6 +592,7 @@
       "CrewBattleNode522"
     ],
     "missionType": "Skirmish",
+    "credits": 45000,
     "faction": "Grineer"
   },
   "CrewBattleNode521": {
@@ -538,6 +606,7 @@
       "CrewBattleNode523"
     ],
     "missionType": "Survival",
+    "credits": 62500,
     "faction": "Corpus"
   },
   "CrewBattleNode522": {
@@ -551,6 +620,7 @@
       "CrewBattleNode533"
     ],
     "missionType": "Skirmish",
+    "credits": 45000,
     "faction": "Grineer"
   },
   "CrewBattleNode523": {
@@ -564,6 +634,7 @@
       "CrewBattleNode525"
     ],
     "missionType": "Orphix",
+    "credits": 68750,
     "faction": "Corpus"
   },
   "CrewBattleNode524": {
@@ -577,6 +648,7 @@
       "CrewBattleNode526"
     ],
     "missionType": "Volatile",
+    "credits": 75000,
     "faction": "Corpus"
   },
   "CrewBattleNode525": {
@@ -590,6 +662,7 @@
       "CrewBattleNode524"
     ],
     "missionType": "Spy",
+    "credits": 75000,
     "faction": "Corpus"
   },
   "CrewBattleNode526": {
@@ -603,6 +676,7 @@
       "CrewBattleNode527"
     ],
     "missionType": "Orphix",
+    "credits": 80000,
     "faction": "Corpus"
   },
   "CrewBattleNode527": {
@@ -616,6 +690,7 @@
       "CrewBattleNode528"
     ],
     "missionType": "Exterminate",
+    "credits": 90000,
     "faction": "Corpus"
   },
   "CrewBattleNode528": {
@@ -629,6 +704,7 @@
       "CrewBattleNode531"
     ],
     "missionType": "Defense",
+    "credits": 100000,
     "faction": "Corpus"
   },
   "CrewBattleNode529": {
@@ -642,6 +718,7 @@
       "CrewBattleNode536"
     ],
     "missionType": "Volatile",
+    "credits": 110000,
     "faction": "Corpus"
   },
   "CrewBattleNode530": {
@@ -655,6 +732,7 @@
       "CrewBattleNode504"
     ],
     "missionType": "Skirmish",
+    "credits": 75000,
     "faction": "Grineer"
   },
   "CrewBattleNode531": {
@@ -668,6 +746,7 @@
       "CrewBattleNode529"
     ],
     "missionType": "Survival",
+    "credits": 100000,
     "faction": "Corpus"
   },
   "CrewBattleNode533": {
@@ -681,6 +760,8 @@
       "CrewBattleNode501"
     ],
     "missionType": "Skirmish",
+    "tileset": "GrineerRailjackSaturnTileset",
+    "credits": 50000,
     "faction": "Grineer"
   },
   "CrewBattleNode534": {
@@ -694,6 +775,8 @@
       "CrewBattleNode535"
     ],
     "missionType": "Skirmish",
+    "tileset": "GrineerRailjackSaturnTileset",
+    "credits": 55000,
     "faction": "Grineer"
   },
   "CrewBattleNode535": {
@@ -707,6 +790,8 @@
       "CrewBattleNode530"
     ],
     "missionType": "Skirmish",
+    "tileset": "GrineerRailjackSaturnTileset",
+    "credits": 70000,
     "faction": "Grineer"
   },
   "CrewBattleNode536": {
@@ -720,6 +805,7 @@
       "CrewBattleNode550"
     ],
     "missionType": "Spy",
+    "credits": 120000,
     "faction": "Corpus"
   },
   "CrewBattleNode538": {
@@ -733,6 +819,7 @@
       "CrewBattleNode539"
     ],
     "missionType": "Exterminate",
+    "credits": 125000,
     "faction": "Corpus"
   },
   "CrewBattleNode539": {
@@ -746,6 +833,7 @@
       "CrewBattleNode540"
     ],
     "missionType": "Volatile",
+    "credits": 131250,
     "faction": "Corpus"
   },
   "CrewBattleNode540": {
@@ -759,6 +847,7 @@
       "CrewBattleNode541"
     ],
     "missionType": "Defense",
+    "credits": 137500,
     "faction": "Corpus"
   },
   "CrewBattleNode541": {
@@ -772,6 +861,7 @@
       "CrewBattleNode542"
     ],
     "missionType": "Orphix",
+    "credits": 143750,
     "faction": "Corpus"
   },
   "CrewBattleNode542": {
@@ -785,6 +875,7 @@
       "CrewBattleNode543"
     ],
     "missionType": "Survival",
+    "credits": 150000,
     "faction": "Corpus"
   },
   "CrewBattleNode543": {
@@ -796,6 +887,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Spy",
+    "credits": 150000,
     "faction": "Corpus"
   },
   "CrewBattleNode550": {
@@ -809,6 +901,7 @@
       "CrewBattleNode553"
     ],
     "missionType": "Skirmish",
+    "credits": 92500,
     "faction": "Grineer"
   },
   "CrewBattleNode553": {
@@ -822,6 +915,7 @@
       "CrewBattleNode554"
     ],
     "missionType": "Skirmish",
+    "credits": 85000,
     "faction": "Grineer"
   },
   "CrewBattleNode554": {
@@ -835,6 +929,7 @@
       "CrewBattleNode555"
     ],
     "missionType": "Skirmish",
+    "credits": 135000,
     "faction": "Grineer"
   },
   "CrewBattleNode555": {
@@ -848,6 +943,7 @@
       "CrewBattleNode538"
     ],
     "missionType": "Skirmish",
+    "credits": 115000,
     "faction": "Grineer"
   },
   "CrewBattleNode556": {
@@ -870,6 +966,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Assassination",
+    "tileset": "GrineerRailjackSaturnTileset",
+    "credits": 70000,
     "faction": "Grineer",
     "hidden": true
   },
@@ -905,6 +1003,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Skirmish + Assassinate",
+    "tileset": "GrineerRailjackSaturnTileset",
+    "credits": 130000,
     "faction": "Corpus"
   },
   "CrewBattleNode561": {
@@ -916,6 +1016,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Skirmish + Assassinate",
+    "credits": 130000,
     "faction": "Corpus"
   },
   "DeimosHub": {
@@ -946,6 +1047,7 @@
     "maxEnemyLevel": 1,
     "masteryExp": 1000,
     "nextNodes": [],
+    "credits": 25000,
     "junction": {
       "credits": 25000,
       "rewardItems": [
@@ -983,6 +1085,7 @@
     "nextNodes": [
       "SolNode128"
     ],
+    "credits": 15000,
     "junction": {
       "credits": 15000,
       "rewardItems": [
@@ -1035,6 +1138,7 @@
     "nextNodes": [
       "SolNode189"
     ],
+    "credits": 100000,
     "junction": {
       "credits": 100000,
       "rewardItems": [
@@ -1100,6 +1204,7 @@
     "nextNodes": [
       "SolNode209"
     ],
+    "credits": 30000,
     "junction": {
       "credits": 30000,
       "rewardItems": [
@@ -1139,6 +1244,7 @@
       "SolNode67",
       "SaturnHUB"
     ],
+    "credits": 40000,
     "junction": {
       "credits": 40000,
       "rewardItems": [
@@ -1175,6 +1281,7 @@
     "nextNodes": [
       "SolNode131"
     ],
+    "credits": 20000,
     "junction": {
       "credits": 20000,
       "rewardItems": [
@@ -1210,6 +1317,7 @@
     "nextNodes": [
       "SettlementNode1"
     ],
+    "credits": 20000,
     "junction": {
       "credits": 20000,
       "rewardItems": [
@@ -1257,6 +1365,7 @@
       "SolNode38",
       "PlutoHUB"
     ],
+    "credits": 80000,
     "junction": {
       "credits": 80000,
       "rewardItems": [
@@ -1313,6 +1422,7 @@
     "nextNodes": [
       "SolNode175"
     ],
+    "credits": 100000,
     "junction": {
       "credits": 100000,
       "rewardItems": [
@@ -1391,6 +1501,7 @@
     "nextNodes": [
       "SolNode34"
     ],
+    "credits": 40000,
     "junction": {
       "credits": 40000,
       "rewardItems": [
@@ -1430,6 +1541,7 @@
       "SettlementNode14"
     ],
     "missionType": "Exterminate",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SettlementNode10": {
@@ -1445,6 +1557,7 @@
       "ClanNode11"
     ],
     "missionType": "Rush",
+    "tileset": "ArchwingCorpusTrenchrunTileset",
     "faction": "Corpus"
   },
   "SettlementNode11": {
@@ -1456,6 +1569,7 @@
     "masteryExp": 157,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SettlementNode12": {
@@ -1469,6 +1583,7 @@
       "SettlementNode20"
     ],
     "missionType": "Rescue",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SettlementNode14": {
@@ -1482,6 +1597,7 @@
       "SettlementNode2"
     ],
     "missionType": "Spy",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SettlementNode15": {
@@ -1496,6 +1612,7 @@
       "SettlementNode10"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SettlementNode2": {
@@ -1510,6 +1627,7 @@
       "SettlementNode3"
     ],
     "missionType": "Capture",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SettlementNode20": {
@@ -1521,6 +1639,7 @@
     "masteryExp": 100,
     "nextNodes": [],
     "missionType": "Assassination",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SettlementNode3": {
@@ -1534,6 +1653,7 @@
       "SolNode400"
     ],
     "missionType": "Survival",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode1": {
@@ -1548,6 +1668,7 @@
       "SolNode78"
     ],
     "missionType": "Capture",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode10": {
@@ -1562,6 +1683,7 @@
       "SolNode53"
     ],
     "missionType": "Sabotage",
+    "tileset": "CorpusGasCityTileset",
     "faction": "Corpus"
   },
   "SolNode100": {
@@ -1575,6 +1697,7 @@
       "SolNode88"
     ],
     "missionType": "Survival",
+    "tileset": "CorpusGasCityTileset",
     "faction": "Corpus"
   },
   "SolNode101": {
@@ -1588,6 +1711,7 @@
       "SolNode2"
     ],
     "missionType": "Excavation",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode102": {
@@ -1603,6 +1727,7 @@
       "SolNode72"
     ],
     "missionType": "Spy",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode103": {
@@ -1617,6 +1742,7 @@
       "SolNode28"
     ],
     "missionType": "Exterminate",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Infested"
   },
   "SolNode104": {
@@ -1630,6 +1756,7 @@
       "VenusToMercuryJunction"
     ],
     "missionType": "Assassination",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode105": {
@@ -1643,6 +1770,7 @@
       "UranusToNeptuneJunction"
     ],
     "missionType": "Assassination",
+    "tileset": "GrineerOceanTilesetAnywhere",
     "faction": "Grineer"
   },
   "SolNode106": {
@@ -1656,6 +1784,7 @@
       "SolNode14"
     ],
     "missionType": "Interception",
+    "tileset": "GrineerSettlementTileset",
     "faction": "Grineer"
   },
   "SolNode107": {
@@ -1669,6 +1798,7 @@
       "SolNode2"
     ],
     "missionType": "Capture",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode108": {
@@ -1693,6 +1823,7 @@
       "SolNode61"
     ],
     "missionType": "Rescue",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode11": {
@@ -1707,6 +1838,7 @@
       "TradeHUB1"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "GrineerSettlementTileset",
     "faction": "Grineer"
   },
   "SolNode113": {
@@ -1721,6 +1853,7 @@
       "SolNode16"
     ],
     "missionType": "Sabotage",
+    "tileset": "GrineerSettlementTileset",
     "faction": "Grineer"
   },
   "SolNode114": {
@@ -1735,6 +1868,7 @@
       "SolNode105"
     ],
     "missionType": "Exterminate",
+    "tileset": "GrineerOceanTileset",
     "faction": "Grineer"
   },
   "SolNode118": {
@@ -1748,6 +1882,7 @@
       "SolNode127"
     ],
     "missionType": "Disruption",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode119": {
@@ -1761,6 +1896,7 @@
       "SolNode12"
     ],
     "missionType": "Rescue",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Grineer"
   },
   "SolNode12": {
@@ -1774,6 +1910,7 @@
       "SolNode225"
     ],
     "missionType": "Capture",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Grineer"
   },
   "SolNode121": {
@@ -1788,6 +1925,7 @@
       "SolNode10"
     ],
     "missionType": "Exterminate",
+    "tileset": "CorpusGasCityTileset",
     "faction": "Corpus"
   },
   "SolNode122": {
@@ -1801,6 +1939,7 @@
       "SolNode64"
     ],
     "missionType": "Defense",
+    "tileset": "GrineerOceanTileset",
     "faction": "Grineer"
   },
   "SolNode123": {
@@ -1812,6 +1951,7 @@
     "masteryExp": 18,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode125": {
@@ -1825,6 +1965,7 @@
       "SolNode53"
     ],
     "missionType": "Defense",
+    "tileset": "CorpusGasCityTileset",
     "faction": "Corpus"
   },
   "SolNode126": {
@@ -1839,6 +1980,7 @@
       "SolNode74"
     ],
     "missionType": "Rescue",
+    "tileset": "CorpusGasCityTileset",
     "faction": "Corpus"
   },
   "SolNode127": {
@@ -1852,6 +1994,7 @@
       "NeptuneToPlutoJunction"
     ],
     "missionType": "Assassination",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode128": {
@@ -1867,6 +2010,7 @@
       "SolNode101"
     ],
     "missionType": "Exterminate",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode129": {
@@ -1880,6 +2024,7 @@
       "SolNode104"
     ],
     "missionType": "Free Roam",
+    "tileset": "VenusLandscapeTileset",
     "faction": "Corpus"
   },
   "SolNode130": {
@@ -1891,6 +2036,7 @@
     "masteryExp": 3,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Infested"
   },
   "SolNode131": {
@@ -1905,6 +2051,7 @@
       "SolNode147"
     ],
     "missionType": "Exterminate",
+    "tileset": "GrineerShipyardsTileset",
     "faction": "Grineer"
   },
   "SolNode132": {
@@ -1919,6 +2066,7 @@
       "SolNode137"
     ],
     "missionType": "Spy",
+    "tileset": "GrineerShipyardsTileset",
     "faction": "Grineer"
   },
   "SolNode135": {
@@ -1930,6 +2078,7 @@
     "masteryExp": 163,
     "nextNodes": [],
     "missionType": "Sabotage",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode137": {
@@ -1943,6 +2092,7 @@
       "SolNode144"
     ],
     "missionType": "Rescue",
+    "tileset": "GrineerShipyardsTileset",
     "faction": "Grineer"
   },
   "SolNode138": {
@@ -1954,6 +2104,7 @@
     "masteryExp": 163,
     "nextNodes": [],
     "missionType": "Hijack",
+    "tileset": "GrineerShipyardsTileset",
     "faction": "Grineer"
   },
   "SolNode139": {
@@ -1968,6 +2119,7 @@
       "SolNode138"
     ],
     "missionType": "Capture",
+    "tileset": "GrineerShipyardsTileset",
     "faction": "Grineer"
   },
   "SolNode14": {
@@ -1981,6 +2133,7 @@
       "ClanNode9"
     ],
     "missionType": "Exterminate",
+    "tileset": "CorpusIcePlanetTilesetCaves",
     "faction": "Corpus"
   },
   "SolNode140": {
@@ -1995,6 +2148,7 @@
       "SolNode135"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "GrineerShipyardsTileset",
     "faction": "Grineer"
   },
   "SolNode141": {
@@ -2009,6 +2163,7 @@
       "SolNode138"
     ],
     "missionType": "Sabotage",
+    "tileset": "GrineerShipyardsTileset",
     "faction": "Grineer"
   },
   "SolNode144": {
@@ -2022,6 +2177,7 @@
       "SolNode138"
     ],
     "missionType": "Assassination",
+    "tileset": "GrineerShipyardsTileset",
     "faction": "Grineer"
   },
   "SolNode146": {
@@ -2033,6 +2189,7 @@
     "masteryExp": 163,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Grineer"
   },
   "SolNode147": {
@@ -2047,6 +2204,7 @@
       "SolNode137"
     ],
     "missionType": "Interception",
+    "tileset": "GrineerShipyardsTileset",
     "faction": "Grineer"
   },
   "SolNode149": {
@@ -2061,6 +2219,7 @@
       "ClanNode22"
     ],
     "missionType": "Defense",
+    "tileset": "GrineerShipyardsTileset",
     "faction": "Grineer"
   },
   "SolNode15": {
@@ -2072,6 +2231,7 @@
     "masteryExp": 24,
     "nextNodes": [],
     "missionType": "Rescue",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode153": {
@@ -2086,6 +2246,7 @@
       "SolNode171"
     ],
     "missionType": "Rescue",
+    "tileset": "InfestedCorpusShipTileset",
     "faction": "Infested"
   },
   "SolNode16": {
@@ -2100,6 +2261,7 @@
       "SolNode99"
     ],
     "missionType": "Excavation",
+    "tileset": "GrineerSettlementTileset",
     "faction": "Grineer"
   },
   "SolNode162": {
@@ -2114,6 +2276,7 @@
       "SolNode173"
     ],
     "missionType": "Capture",
+    "tileset": "InfestedCorpusShipTileset",
     "faction": "Infested"
   },
   "SolNode164": {
@@ -2127,6 +2290,7 @@
       "SolNode172"
     ],
     "missionType": "Defense",
+    "tileset": "InfestedCorpusShipTileset",
     "faction": "Infested"
   },
   "SolNode166": {
@@ -2140,6 +2304,7 @@
       "ClanNode18"
     ],
     "missionType": "Survival",
+    "tileset": "InfestedCorpusShipTileset",
     "faction": "Infested"
   },
   "SolNode167": {
@@ -2151,6 +2316,7 @@
     "masteryExp": 279,
     "nextNodes": [],
     "missionType": "Infested Salvage",
+    "tileset": "CorpusIcePlanetTilesetCaves",
     "faction": "Infested"
   },
   "SolNode17": {
@@ -2164,6 +2330,7 @@
       "ClanNode21"
     ],
     "missionType": "Defense",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode171": {
@@ -2175,6 +2342,7 @@
     "masteryExp": 279,
     "nextNodes": [],
     "missionType": "Exterminate",
+    "tileset": "InfestedCorpusShipTileset",
     "faction": "Infested"
   },
   "SolNode172": {
@@ -2188,6 +2356,7 @@
       "ClanNode19"
     ],
     "missionType": "Interception",
+    "tileset": "CorpusShipTileset",
     "faction": "Infested"
   },
   "SolNode173": {
@@ -2201,6 +2370,7 @@
       "SolNode166"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "InfestedCorpusShipTileset",
     "faction": "Infested"
   },
   "SolNode175": {
@@ -2215,6 +2385,7 @@
       "SolNode162"
     ],
     "missionType": "Hive",
+    "tileset": "InfestedCorpusShipTileset",
     "faction": "Infested"
   },
   "SolNode177": {
@@ -2226,6 +2397,7 @@
     "masteryExp": 177,
     "nextNodes": [],
     "missionType": "Disruption",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode18": {
@@ -2239,6 +2411,7 @@
       "ClanNode13"
     ],
     "missionType": "Interception",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Grineer"
   },
   "SolNode181": {
@@ -2252,6 +2425,7 @@
       "SolNode187"
     ],
     "missionType": "Exterminate",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Grineer"
   },
   "SolNode183": {
@@ -2263,6 +2437,7 @@
     "masteryExp": 177,
     "nextNodes": [],
     "missionType": "Arena",
+    "tileset": "GrineerOceanTileset",
     "faction": "Grineer"
   },
   "SolNode184": {
@@ -2277,6 +2452,7 @@
       "SolNode195"
     ],
     "missionType": "Sabotage",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode185": {
@@ -2290,6 +2466,7 @@
       "ClanNode15"
     ],
     "missionType": "Interception",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode187": {
@@ -2304,6 +2481,7 @@
       "SolNode191"
     ],
     "missionType": "Survival",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Grineer"
   },
   "SolNode188": {
@@ -2317,6 +2495,7 @@
       "SolNode410"
     ],
     "missionType": "Spy",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode189": {
@@ -2331,6 +2510,7 @@
       "SolNode184"
     ],
     "missionType": "Rescue",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode19": {
@@ -2345,6 +2525,7 @@
       "SolNode96"
     ],
     "missionType": "Sabotage",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Grineer"
   },
   "SolNode190": {
@@ -2359,6 +2540,7 @@
       "SolNode199"
     ],
     "missionType": "Arena",
+    "tileset": "GrineerShipyardsTileset",
     "faction": "Grineer"
   },
   "SolNode191": {
@@ -2372,6 +2554,7 @@
       "SolNode190"
     ],
     "missionType": "Hijack",
+    "tileset": "GrineerShipyardsTileset",
     "faction": "Grineer"
   },
   "SolNode193": {
@@ -2383,6 +2566,7 @@
     "masteryExp": 100,
     "nextNodes": [],
     "missionType": "Assassination",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Grineer"
   },
   "SolNode195": {
@@ -2397,6 +2581,7 @@
       "SolNode177"
     ],
     "missionType": "Defense",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode196": {
@@ -2410,6 +2595,7 @@
       "SolNode188"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode199": {
@@ -2423,6 +2609,7 @@
       "SolNode183"
     ],
     "missionType": "Arena",
+    "tileset": "GrineerOceanTileset",
     "faction": "Grineer"
   },
   "SolNode2": {
@@ -2437,6 +2624,7 @@
       "SolNode23"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode20": {
@@ -2450,6 +2638,7 @@
       "SolNode32"
     ],
     "missionType": "Exterminate",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode203": {
@@ -2463,6 +2652,7 @@
       "ClanNode6"
     ],
     "missionType": "Capture",
+    "tileset": "CorpusIcePlanetTileset",
     "faction": "Corpus"
   },
   "SolNode204": {
@@ -2474,6 +2664,7 @@
     "masteryExp": 138,
     "nextNodes": [],
     "missionType": "Exterminate",
+    "tileset": "InfestedCorpusShipTileset",
     "faction": "Infested"
   },
   "SolNode205": {
@@ -2488,6 +2679,7 @@
       "SolNode403"
     ],
     "missionType": "Exterminate",
+    "tileset": "CorpusIcePlanetTileset",
     "faction": "Corpus"
   },
   "SolNode209": {
@@ -2503,6 +2695,7 @@
       "SolNode216"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "CorpusIcePlanetTileset",
     "faction": "Corpus"
   },
   "SolNode21": {
@@ -2517,6 +2710,7 @@
       "SolNode72"
     ],
     "missionType": "Exterminate",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode210": {
@@ -2530,6 +2724,7 @@
       "SolNode204"
     ],
     "missionType": "Assassination",
+    "tileset": "CorpusIcePlanetTileset",
     "faction": "Corpus"
   },
   "SolNode211": {
@@ -2543,6 +2738,7 @@
       "SolNode214"
     ],
     "missionType": "Interception",
+    "tileset": "CorpusIcePlanetTileset",
     "faction": "Corpus"
   },
   "SolNode212": {
@@ -2554,6 +2750,7 @@
     "masteryExp": 138,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "CorpusIcePlanetTileset",
     "faction": "Corpus"
   },
   "SolNode214": {
@@ -2568,6 +2765,7 @@
       "SolNode212"
     ],
     "missionType": "Hijack",
+    "tileset": "CorpusIcePlanetTileset",
     "faction": "Corpus"
   },
   "SolNode215": {
@@ -2579,6 +2777,7 @@
     "masteryExp": 138,
     "nextNodes": [],
     "missionType": "Spy",
+    "tileset": "CorpusShipTileset",
     "faction": "Infested"
   },
   "SolNode216": {
@@ -2592,6 +2791,7 @@
       "SolNode220"
     ],
     "missionType": "Excavation",
+    "tileset": "CorpusIcePlanetTileset",
     "faction": "Corpus"
   },
   "SolNode217": {
@@ -2605,6 +2805,7 @@
       "SolNode215"
     ],
     "missionType": "Rescue",
+    "tileset": "CorpusIcePlanetTileset",
     "faction": "Corpus"
   },
   "SolNode22": {
@@ -2619,6 +2820,7 @@
       "SolNode107"
     ],
     "missionType": "Defense",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode220": {
@@ -2633,6 +2835,7 @@
       "SolNode210"
     ],
     "missionType": "Sabotage",
+    "tileset": "CorpusIcePlanetTileset",
     "faction": "Corpus"
   },
   "SolNode223": {
@@ -2646,6 +2849,7 @@
       "SolNode94"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Infested"
   },
   "SolNode224": {
@@ -2657,6 +2861,7 @@
     "masteryExp": 3,
     "nextNodes": [],
     "missionType": "Interception",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode225": {
@@ -2671,6 +2876,7 @@
       "SolNode108"
     ],
     "missionType": "Spy",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode226": {
@@ -2684,6 +2890,7 @@
       "SolNode119"
     ],
     "missionType": "Exterminate",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode228": {
@@ -2697,6 +2904,7 @@
       "SolNode39"
     ],
     "missionType": "Free Roam",
+    "tileset": "EidolonTileset",
     "faction": "Grineer"
   },
   "SolNode229": {
@@ -2724,6 +2932,7 @@
       "SolNode123"
     ],
     "missionType": "Interception",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode230": {
@@ -2735,6 +2944,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Void Flood",
+    "tileset": "ZarimanTileset",
     "faction": "Grineer",
     "questReqs": [
       "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain"
@@ -2749,6 +2959,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Exterminate",
+    "tileset": "ZarimanTileset",
     "faction": "Grineer",
     "questReqs": [
       "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain"
@@ -2763,6 +2974,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Void Cascade",
+    "tileset": "ZarimanTileset",
     "faction": "Grineer",
     "questReqs": [
       "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain"
@@ -2777,6 +2989,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Void Armageddon",
+    "tileset": "ZarimanTileset",
     "faction": "Grineer",
     "questReqs": [
       "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain"
@@ -2800,6 +3013,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Mobile Defense",
+    "tileset": "ZarimanTileset",
     "faction": "Grineer",
     "questReqs": [
       "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain"
@@ -2869,6 +3083,7 @@
       "ClanNode3"
     ],
     "missionType": "Assassination",
+    "tileset": "GrineerForestTileset",
     "faction": "Grineer"
   },
   "SolNode25": {
@@ -2882,6 +3097,7 @@
       "ClanNode5"
     ],
     "missionType": "Interception",
+    "tileset": "CorpusGasCityTileset",
     "faction": "Corpus"
   },
   "SolNode250": {
@@ -2995,6 +3211,7 @@
       "SolNode79"
     ],
     "missionType": "Defense",
+    "tileset": "GrineerForestTileset",
     "faction": "Grineer"
   },
   "SolNode27": {
@@ -3008,6 +3225,7 @@
       "SolNode89"
     ],
     "missionType": "Exterminate",
+    "tileset": "GrineerForestTileset",
     "faction": "Grineer"
   },
   "SolNode28": {
@@ -3032,6 +3250,7 @@
     "masteryExp": 51,
     "nextNodes": [],
     "missionType": "Disruption",
+    "tileset": "GrineerSettlementTileset",
     "faction": "Grineer"
   },
   "SolNode300": {
@@ -3046,6 +3265,7 @@
       "SolNode307"
     ],
     "missionType": "Exterminate",
+    "tileset": "OrokinMoonTilesetGrineer",
     "faction": "Grineer",
     "questReqs": [
       "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain"
@@ -3063,6 +3283,7 @@
       "SolNode309"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "OrokinMoonTilesetGrineer",
     "faction": "Grineer"
   },
   "SolNode302": {
@@ -3076,6 +3297,7 @@
       "SolNode306"
     ],
     "missionType": "Survival",
+    "tileset": "OrokinMoonTilesetCorpus",
     "faction": "Corpus"
   },
   "SolNode304": {
@@ -3089,6 +3311,7 @@
       "SolNode301"
     ],
     "missionType": "Capture",
+    "tileset": "OrokinMoonTilesetCorpus",
     "faction": "Corpus"
   },
   "SolNode305": {
@@ -3102,6 +3325,7 @@
       "SolNode308"
     ],
     "missionType": "Defense",
+    "tileset": "OrokinMoonTilesetGrineer",
     "faction": "Grineer"
   },
   "SolNode306": {
@@ -3115,6 +3339,7 @@
       "SolNode308"
     ],
     "missionType": "Spy",
+    "tileset": "OrokinMoonTilesetCorpus",
     "faction": "Corpus"
   },
   "SolNode307": {
@@ -3128,6 +3353,7 @@
       "SolNode302"
     ],
     "missionType": "Rescue",
+    "tileset": "OrokinMoonTilesetCorpus",
     "faction": "Corpus"
   },
   "SolNode308": {
@@ -3139,6 +3365,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Disruption",
+    "tileset": "OrokinMoonTilesetCorpus",
     "faction": "Corpus",
     "questReqs": [
       "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain"
@@ -3155,6 +3382,7 @@
       "SolNode310"
     ],
     "missionType": "Conjunction Survival",
+    "tileset": "OrokinMoonTilesetGrineer",
     "faction": "Orokin"
   },
   "SolNode31": {
@@ -3168,6 +3396,7 @@
       "SolNode18"
     ],
     "missionType": "Rescue",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode310": {
@@ -3179,6 +3408,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Conjunction Survival",
+    "tileset": "OrokinMoonTilesetGrineer",
     "faction": "Orokin"
   },
   "SolNode32": {
@@ -3192,6 +3422,7 @@
       "SaturnToUranusJunction"
     ],
     "missionType": "Assassination",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode33": {
@@ -3205,6 +3436,7 @@
       "SolNode83"
     ],
     "missionType": "Capture",
+    "tileset": "GrineerOceanTileset",
     "faction": "Grineer"
   },
   "SolNode34": {
@@ -3220,6 +3452,7 @@
       "SolNode98"
     ],
     "missionType": "Exterminate",
+    "tileset": "GrineerOceanTileset",
     "faction": "Grineer"
   },
   "SolNode36": {
@@ -3235,6 +3468,7 @@
       "SolNode45"
     ],
     "missionType": "Rescue",
+    "tileset": "GrineerSettlementTileset",
     "faction": "Grineer"
   },
   "SolNode38": {
@@ -3248,6 +3482,7 @@
       "SolNode102"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode39": {
@@ -3262,6 +3497,7 @@
       "ClanNode2"
     ],
     "missionType": "Excavation",
+    "tileset": "GrineerForestTileset",
     "faction": "Grineer"
   },
   "SolNode4": {
@@ -3275,6 +3511,7 @@
       "PlutoToErisJunction"
     ],
     "missionType": "Exterminate",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode400": {
@@ -3288,6 +3525,7 @@
       "SolNode401"
     ],
     "missionType": "Exterminate",
+    "tileset": "OrokinVoidTileset",
     "faction": "Orokin"
   },
   "SolNode401": {
@@ -3301,6 +3539,7 @@
       "SolNode402"
     ],
     "missionType": "Capture",
+    "tileset": "OrokinVoidTileset",
     "faction": "Orokin"
   },
   "SolNode402": {
@@ -3312,6 +3551,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "OrokinVoidTileset",
     "faction": "Orokin"
   },
   "SolNode403": {
@@ -3325,6 +3565,7 @@
       "SolNode404"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "OrokinVoidTileset",
     "faction": "Orokin"
   },
   "SolNode404": {
@@ -3338,6 +3579,7 @@
       "SolNode405"
     ],
     "missionType": "Sabotage",
+    "tileset": "OrokinVoidTileset",
     "faction": "Orokin"
   },
   "SolNode405": {
@@ -3349,6 +3591,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "OrokinVoidTileset",
     "faction": "Orokin"
   },
   "SolNode406": {
@@ -3362,6 +3605,7 @@
       "SolNode407"
     ],
     "missionType": "Capture",
+    "tileset": "OrokinVoidTileset",
     "faction": "Orokin"
   },
   "SolNode407": {
@@ -3375,6 +3619,7 @@
       "SolNode408"
     ],
     "missionType": "Exterminate",
+    "tileset": "OrokinVoidTileset",
     "faction": "Orokin"
   },
   "SolNode408": {
@@ -3386,6 +3631,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Defense",
+    "tileset": "OrokinVoidTileset",
     "faction": "Orokin"
   },
   "SolNode409": {
@@ -3397,6 +3643,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "OrokinVoidTileset",
     "faction": "Orokin"
   },
   "SolNode41": {
@@ -3411,6 +3658,7 @@
       "SolNode58"
     ],
     "missionType": "Spy",
+    "tileset": "GrineerSettlementTileset",
     "faction": "Grineer"
   },
   "SolNode410": {
@@ -3424,6 +3672,7 @@
       "SolNode411"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "OrokinVoidTileset",
     "faction": "Orokin"
   },
   "SolNode411": {
@@ -3450,6 +3699,7 @@
       "SolNode409"
     ],
     "missionType": "Interception",
+    "tileset": "OrokinVoidTileset",
     "faction": "Orokin"
   },
   "SolNode42": {
@@ -3463,6 +3713,7 @@
       "SolNode32"
     ],
     "missionType": "Defense",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode43": {
@@ -3476,6 +3727,7 @@
       "SolNode81"
     ],
     "missionType": "Interception",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode45": {
@@ -3490,6 +3742,7 @@
       "SolNode904"
     ],
     "missionType": "Capture",
+    "tileset": "GrineerSettlementTileset",
     "faction": "Grineer"
   },
   "SolNode450": {
@@ -3501,6 +3754,7 @@
     "masteryExp": 18,
     "nextNodes": [],
     "missionType": "Mirror Defense",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus",
     "questReqs": [
       "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain"
@@ -3529,6 +3783,7 @@
       "SolNode450"
     ],
     "missionType": "Defense",
+    "tileset": "GrineerSettlementTileset",
     "faction": "Grineer"
   },
   "SolNode48": {
@@ -3543,6 +3798,7 @@
       "ErisToSednaJunction"
     ],
     "missionType": "Rescue",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode49": {
@@ -3556,6 +3812,7 @@
       "SolNode406"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode50": {
@@ -3570,6 +3827,7 @@
       "SolNode906"
     ],
     "missionType": "Rescue",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Grineer"
   },
   "SolNode51": {
@@ -3581,6 +3839,7 @@
     "masteryExp": 51,
     "nextNodes": [],
     "missionType": "Assassination",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode53": {
@@ -3594,6 +3853,7 @@
       "JupiterToSaturnJunction"
     ],
     "missionType": "Assassination",
+    "tileset": "CorpusGasCityTileset",
     "faction": "Corpus"
   },
   "SolNode56": {
@@ -3607,6 +3867,7 @@
       "SolNode43"
     ],
     "missionType": "Sabotage",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode57": {
@@ -3622,6 +3883,7 @@
       "NeptuneToPlutoJunction"
     ],
     "missionType": "Sabotage",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode58": {
@@ -3636,6 +3898,7 @@
       "SolNode30"
     ],
     "missionType": "Exterminate",
+    "tileset": "GrineerSettlementTileset",
     "faction": "Grineer"
   },
   "SolNode59": {
@@ -3649,6 +3912,7 @@
       "EarthToMarsJunction"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "GrineerForestTileset",
     "faction": "Grineer"
   },
   "SolNode6": {
@@ -3662,6 +3926,7 @@
       "SolNode57"
     ],
     "missionType": "Excavation",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode60": {
@@ -3676,6 +3941,7 @@
       "SolNode114"
     ],
     "missionType": "Rescue",
+    "tileset": "GrineerOceanTileset",
     "faction": "Grineer"
   },
   "SolNode61": {
@@ -3690,6 +3956,7 @@
       "SolNode902"
     ],
     "missionType": "Sabotage",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode62": {
@@ -3704,6 +3971,7 @@
       "SolNode908"
     ],
     "missionType": "Exterminate",
+    "tileset": "CorpusIcePlanetTilesetCaves",
     "faction": "Corpus"
   },
   "SolNode63": {
@@ -3718,6 +3986,7 @@
       "SolNode85"
     ],
     "missionType": "Capture",
+    "tileset": "GrineerForestTilesetCaves",
     "faction": "Grineer"
   },
   "SolNode64": {
@@ -3731,6 +4000,7 @@
       "SolNode69"
     ],
     "missionType": "Interception",
+    "tileset": "GrineerOceanTileset",
     "faction": "Grineer"
   },
   "SolNode65": {
@@ -3757,6 +4027,7 @@
       "SolNode104"
     ],
     "missionType": "Spy",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode67": {
@@ -3771,6 +4042,7 @@
       "SolNode20"
     ],
     "missionType": "Spy",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Grineer"
   },
   "SolNode68": {
@@ -3782,6 +4054,7 @@
     "masteryExp": 51,
     "nextNodes": [],
     "missionType": "Mobile Defense",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode69": {
@@ -3795,6 +4068,7 @@
       "SolNode114"
     ],
     "missionType": "Survival",
+    "tileset": "GrineerOceanTileset",
     "faction": "Grineer"
   },
   "SolNode70": {
@@ -3808,6 +4082,7 @@
       "SolNode50"
     ],
     "missionType": "Capture",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode701": {
@@ -3843,6 +4118,7 @@
       "SolNode708"
     ],
     "missionType": "Capture",
+    "tileset": "OrokinDerelictTileset",
     "faction": "Infested"
   },
   "SolNode707": {
@@ -3856,6 +4132,7 @@
       "SolNode712"
     ],
     "missionType": "Defense",
+    "tileset": "OrokinDerelictTileset",
     "faction": "Infested"
   },
   "SolNode708": {
@@ -3870,6 +4147,7 @@
       "SolNode710"
     ],
     "missionType": "Exterminate",
+    "tileset": "OrokinDerelictTileset",
     "faction": "Infested"
   },
   "SolNode709": {
@@ -3883,6 +4161,7 @@
       "SolNode712"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "OrokinDerelictTileset",
     "faction": "Infested"
   },
   "SolNode710": {
@@ -3897,6 +4176,7 @@
       "SolNode707"
     ],
     "missionType": "Sabotage",
+    "tileset": "OrokinDerelictTileset",
     "faction": "Infested"
   },
   "SolNode711": {
@@ -3910,6 +4190,7 @@
       "SolNode713"
     ],
     "missionType": "Survival",
+    "tileset": "OrokinDerelictTileset",
     "faction": "Infested"
   },
   "SolNode712": {
@@ -3923,6 +4204,8 @@
       "SolNode711"
     ],
     "missionType": "Assassination",
+    "tileset": "OrokinDerelictTileset",
+    "credits": 7500,
     "faction": "Infested"
   },
   "SolNode713": {
@@ -3934,6 +4217,8 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Assassination",
+    "tileset": "OrokinDerelictTileset",
+    "credits": 7500,
     "faction": "Infested"
   },
   "SolNode715": {
@@ -3945,6 +4230,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Assassination",
+    "tileset": "EntratiTileset",
     "faction": "The Murmur",
     "questReqs": [
       "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
@@ -3959,6 +4245,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Exterminate",
+    "tileset": "EntratiTileset",
     "faction": "The Murmur",
     "questReqs": [
       "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
@@ -3973,6 +4260,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "EntratiTileset",
     "faction": "The Murmur",
     "questReqs": [
       "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
@@ -3987,6 +4275,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Alchemy",
+    "tileset": "EntratiTileset",
     "faction": "The Murmur",
     "questReqs": [
       "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
@@ -4001,6 +4290,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Mirror Defense",
+    "tileset": "EntratiTileset",
     "faction": "The Murmur",
     "questReqs": [
       "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
@@ -4017,6 +4307,7 @@
       "ClanNode24"
     ],
     "missionType": "Defense",
+    "tileset": "CorpusOutpostTileset",
     "faction": "Corpus"
   },
   "SolNode720": {
@@ -4028,6 +4319,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Netracell",
+    "tileset": "EntratiTileset",
     "hidden": true
   },
   "SolNode721": {
@@ -4039,6 +4331,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Disruption",
+    "tileset": "EntratiTileset",
     "faction": "The Murmur",
     "questReqs": [
       "/Lotus/Types/Keys/ProteaQuest/ProteaQuestKeyChain",
@@ -4072,6 +4365,7 @@
       "SolNode25"
     ],
     "missionType": "Capture",
+    "tileset": "CorpusGasCityTileset",
     "faction": "Corpus"
   },
   "SolNode74": {
@@ -4085,6 +4379,7 @@
       "SolNode121"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "CorpusGasCityTileset",
     "faction": "Corpus"
   },
   "SolNode740": {
@@ -4096,6 +4391,7 @@
     "masteryExp": 55,
     "nextNodes": [],
     "missionType": "Assassination",
+    "tileset": "CorpusGasCityTileset",
     "faction": "Sentient"
   },
   "SolNode741": {
@@ -4110,6 +4406,7 @@
       "SolNode742"
     ],
     "missionType": "Assault",
+    "tileset": "GrineerFortressTileset",
     "faction": "Grineer"
   },
   "SolNode742": {
@@ -4123,6 +4420,7 @@
       "SolNode747"
     ],
     "missionType": "Defense",
+    "tileset": "GrineerFortressTileset",
     "faction": "Grineer"
   },
   "SolNode743": {
@@ -4136,6 +4434,7 @@
       "SolNode748"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "GrineerFortressTileset",
     "faction": "Grineer"
   },
   "SolNode744": {
@@ -4147,6 +4446,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "GrineerFortressTileset",
     "faction": "Grineer"
   },
   "SolNode745": {
@@ -4158,6 +4458,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Disruption",
+    "tileset": "GrineerFortressTileset",
     "faction": "Grineer"
   },
   "SolNode746": {
@@ -4171,6 +4472,7 @@
       "SolNode741"
     ],
     "missionType": "Exterminate",
+    "tileset": "GrineerFortressTileset",
     "faction": "Grineer",
     "questReqs": [
       "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain"
@@ -4187,6 +4489,7 @@
       "SolNode744"
     ],
     "missionType": "Spy",
+    "tileset": "GrineerFortressTileset",
     "faction": "Grineer"
   },
   "SolNode748": {
@@ -4200,6 +4503,7 @@
       "SolNode745"
     ],
     "missionType": "Rescue",
+    "tileset": "GrineerFortressTileset",
     "faction": "Grineer"
   },
   "SolNode75": {
@@ -4214,6 +4518,7 @@
       "SolNode300"
     ],
     "missionType": "Sabotage",
+    "tileset": "GrineerForestTileset",
     "faction": "Grineer"
   },
   "SolNode76": {
@@ -4227,6 +4532,7 @@
       "SolNode21"
     ],
     "missionType": "Capture",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode761": {
@@ -4277,6 +4583,7 @@
       "SolNode49"
     ],
     "missionType": "Rescue",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode79": {
@@ -4290,6 +4597,7 @@
       "EarthToVenusJunction"
     ],
     "missionType": "Spy",
+    "tileset": "GrineerForestTileset",
     "faction": "Grineer"
   },
   "SolNode801": {
@@ -4301,6 +4609,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Sanctuary Onslaught",
+    "tileset": "OrokinVoidTileset",
     "hidden": true,
     "questReqs": [
       "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain"
@@ -4315,6 +4624,7 @@
     "masteryExp": 0,
     "nextNodes": [],
     "missionType": "Sanctuary Onslaught",
+    "tileset": "OrokinVoidTileset",
     "hidden": true,
     "questReqs": [
       "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain"
@@ -4331,6 +4641,7 @@
       "SolNode51"
     ],
     "missionType": "Survival",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode82": {
@@ -4344,6 +4655,7 @@
       "SolNode93"
     ],
     "missionType": "Sabotage",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode83": {
@@ -4359,6 +4671,7 @@
       "ClanNode16"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "GrineerOceanTileset",
     "faction": "Grineer"
   },
   "SolNode84": {
@@ -4373,6 +4686,7 @@
       "EventNode763"
     ],
     "missionType": "Spy",
+    "tileset": "CorpusIcePlanetTilesetCaves",
     "faction": "Corpus"
   },
   "SolNode85": {
@@ -4387,6 +4701,7 @@
       "SolNode15"
     ],
     "missionType": "Interception",
+    "tileset": "GrineerForestTileset",
     "faction": "Grineer"
   },
   "SolNode850": {
@@ -4526,6 +4841,7 @@
       "SolNode740"
     ],
     "missionType": "Disruption",
+    "tileset": "CorpusGasCityTileset",
     "faction": "Corpus",
     "questReqs": [
       "/Lotus/Types/Keys/SentientQuest/SentientQuestKeyChain"
@@ -4542,6 +4858,7 @@
       "SolNode125"
     ],
     "missionType": "Sabotage",
+    "tileset": "CorpusShipTileset",
     "faction": "Corpus"
   },
   "SolNode89": {
@@ -4555,6 +4872,7 @@
       "SolNode63"
     ],
     "missionType": "Exterminate",
+    "tileset": "GrineerOceanTilesetAnywhere",
     "faction": "Grineer"
   },
   "SolNode9": {
@@ -4568,6 +4886,7 @@
       "SolNode105"
     ],
     "missionType": "Spy",
+    "tileset": "GrineerOceanTileset",
     "faction": "Grineer"
   },
   "SolNode902": {
@@ -4579,6 +4898,7 @@
     "masteryExp": 18,
     "nextNodes": [],
     "missionType": "Exterminate",
+    "tileset": "ArchwingCorpusTrenchrunTileset",
     "faction": "Corpus"
   },
   "SolNode903": {
@@ -4592,6 +4912,7 @@
       "SolNode24"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "ArchwingGrineerSpaceTileset",
     "faction": "Grineer"
   },
   "SolNode904": {
@@ -4603,6 +4924,7 @@
     "masteryExp": 51,
     "nextNodes": [],
     "missionType": "Exterminate",
+    "tileset": "ArchwingGrineerSpaceTileset",
     "faction": "Grineer"
   },
   "SolNode905": {
@@ -4614,6 +4936,7 @@
     "masteryExp": 51,
     "nextNodes": [],
     "missionType": "Sabotage",
+    "tileset": "ArchwingCorpusTrenchrunTileset",
     "faction": "Corpus"
   },
   "SolNode906": {
@@ -4627,6 +4950,7 @@
       "ClanNode12"
     ],
     "missionType": "Pursuit",
+    "tileset": "ArchwingGrineerSpaceTileset",
     "faction": "Grineer"
   },
   "SolNode907": {
@@ -4638,6 +4962,7 @@
     "masteryExp": 69,
     "nextNodes": [],
     "missionType": "Interception",
+    "tileset": "ArchwingGrineerSpaceTileset",
     "faction": "Grineer"
   },
   "SolNode908": {
@@ -4651,6 +4976,7 @@
       "ClanNode20"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "ArchwingCorpusTrenchrunTileset",
     "faction": "Corpus"
   },
   "SolNode93": {
@@ -4664,6 +4990,7 @@
       "SolNode82"
     ],
     "missionType": "Mobile Defense",
+    "tileset": "GrineerAsteroidTileset",
     "faction": "Grineer"
   },
   "SolNode94": {
@@ -4686,6 +5013,7 @@
     "masteryExp": 55,
     "nextNodes": [],
     "missionType": "Survival",
+    "tileset": "GrineerGalleonTileset",
     "faction": "Grineer"
   },
   "SolNode97": {
@@ -4700,6 +5028,7 @@
       "SolNode10"
     ],
     "missionType": "Spy",
+    "tileset": "CorpusGasCityTileset",
     "faction": "Corpus"
   },
   "SolNode98": {
@@ -4714,6 +5043,7 @@
       "SolNode723"
     ],
     "missionType": "Sabotage",
+    "tileset": "GrineerOceanTileset",
     "faction": "Grineer"
   },
   "SolNode99": {
@@ -4728,6 +5058,7 @@
       "SolNode706"
     ],
     "missionType": "Assassination",
+    "tileset": "GrineerSettlementTileset",
     "faction": "Grineer"
   },
   "SolarisUnitedHub1": {
@@ -4760,6 +5091,7 @@
     "nextNodes": [
       "SolNode1"
     ],
+    "credits": 80000,
     "junction": {
       "credits": 80000,
       "rewardItems": [
@@ -4798,6 +5130,7 @@
       "SolNode226",
       "MercuryHUB"
     ],
+    "credits": 20000,
     "junction": {
       "credits": 20000,
       "rewardItems": [

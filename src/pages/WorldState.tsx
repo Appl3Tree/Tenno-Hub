@@ -5,6 +5,7 @@ import { resolveCatalogMediaEntry, useCatalogMediaManifestReady } from "../domai
 import { InfoHint } from "../ui/components/InfoHint";
 import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
 import { useTrackerStore } from "../store/store";
+import { calendarEventCompletionKey } from "../domain/logic/calendarCompletionKey";
 import { WorkspaceAction, WorkspaceHero, WorkspacePanel, WorkspacePillButton, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import {
     fetchWorldState,
@@ -644,9 +645,6 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
     const todayDayIndex = calendar.currentDay !== undefined ? Number(calendar.currentDay) : -1;
     const dialogRef = useRef<HTMLDivElement | null>(null);
     const closeButtonRef = useRef<HTMLButtonElement | null>(null);
-    const seasonKey = calendar.season || "unknown";
-    const yearIterationKey = calendar.yearIteration ?? 0;
-
     useAccessibleDialog({
         isOpen: true,
         onClose,
@@ -777,7 +775,7 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
                                 </div>
                                 <div className="space-y-2">
                                     {selectedEntry.events.map((ev, i) => {
-                                        const scopedKey = `calendar:${seasonKey}:${yearIterationKey}:${selectedEntry.dayIndex}:${i}`;
+                                        const scopedKey = calendarEventCompletionKey(calendar, selectedEntry.dayIndex, i);
                                         const isDone = doneActivityInstances.includes(scopedKey);
                                         return (
                                             <CalEventCard

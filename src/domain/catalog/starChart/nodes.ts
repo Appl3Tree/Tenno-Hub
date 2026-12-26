@@ -1,9 +1,33 @@
 // ===== FILE: src/domain/catalog/starChart/nodes.ts =====
 
-import type { StarChartNode } from "../../models/starChart";
+import type { StarChartNode, StarChartSourceEvidence } from "../../models/starChart";
 import nodeJson from "../../../../external/warframe-items/raw/Node.json";
 import { AUTHORITATIVE_TAG_BY_NODE_ID, STAR_CHART_NODE_TOPOLOGY } from "./starChartTopology";
-import { EXPORT_REGIONS, type ExportRegionRecord } from "./exportRegions";
+import { getExportRegionByTag, type ExportRegionRecord } from "./exportRegions";
+import { FORNAX_HUBS, FORNAX_ROUTE_LIST } from "./fornaxRotation";
+
+const EXPORT_REGIONS_EVIDENCE: StarChartSourceEvidence = {
+    source: "ExportRegions",
+    url: "https://github.com/calamity-inc/warframe-public-export-plus/blob/8ca032d0c3379476c8623d7361ad057a569d0ecc/ExportRegions.json",
+};
+const NODE_JSON_EVIDENCE: StarChartSourceEvidence = {
+    source: "WFCD Node.json",
+    url: "https://github.com/WFCD/warframe-items/blob/a4ee6215fd471469ecf33df14d62a720bea37d61/data/json/Node.json",
+};
+const TAU_PATCH = "https://forums.warframe.com/topic/1534598-update-45-tau/";
+const FORNAX_EVIDENCE: readonly StarChartSourceEvidence[] = [
+    { source: "Digital Extremes: Update 45", url: TAU_PATCH, note: "Three hubs and six mission types; missions start outside one hub and extract to another." },
+    { source: "Warframe Wiki: Fornax", url: "https://wiki.warframe.com/w/Fornax?oldid=2838008#Missions", note: "Twelve route tags, hub tags, two-hour Orbiter rotation, and exact mastery per route." },
+];
+const FORNAX_MISSION_EVIDENCE: readonly StarChartSourceEvidence[] = [
+    ...FORNAX_EVIDENCE,
+    { source: "Digital Extremes: Mission Rewards", url: "https://www.warframe.com/droptables#missionRewards", note: "Both standard routes per mode share the same published mission reward rows. This does not include Event tables, bounty payouts, or local pickups." },
+];
+const PERITA_MISSION_EVIDENCE: readonly StarChartSourceEvidence[] = [
+    NODE_JSON_EVIDENCE,
+    { source: "Digital Extremes: Update 45", url: TAU_PATCH, note: "Perita mission order and the named Sandstorm Survival, Harvest, and Engineer Defense variants." },
+    { source: "Warframe Wiki: Perita", url: "https://wiki.warframe.com/w/Perita?oldid=2837619#Missions", note: "Exact mastery and mission identities." },
+];
 
 /**
  * Authoritative node registry.
@@ -4380,7 +4404,7 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
     {
         id: "node:mr/hollvania/exterminate-scaldra-(caches)",
         planetId: "region:hollvania",
-        name: "Exterminate: Scaldra (Caches)",
+        name: "Mausoleum East (Caches)",
         nodeType: "mission",
         pos: undefined,
         edges: []
@@ -4396,7 +4420,7 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
     {
         id: "node:mr/hollvania/exterminate-techrot-(caches)",
         planetId: "region:hollvania",
-        name: "Exterminate: Techrot (Caches)",
+        name: "Rhu Manor (Caches)",
         nodeType: "mission",
         pos: undefined,
         edges: []
@@ -4840,154 +4864,144 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
 
     // =============================
     // Tau System (Update 45)
-    // Canonical TauNode IDs are in external/warframe-items/raw/Node.json.
-    // Mission names and Perita's unlock order follow the official patch notes.
     // =============================
-    {
-        id: "node:mr/fornax/assassination",
+    ...Object.values(FORNAX_HUBS).map<StarChartNode>((hub) => ({
+        ...hub,
         planetId: "region:tau_fornax",
-        name: "Assassination",
+        nodeType: "hub",
+        sourceSystemName: "Fornax",
+        sourceEvidence: FORNAX_EVIDENCE,
+        tileset: "Fornax",
+        edges: [],
+    })),
+    ...FORNAX_ROUTE_LIST.map<StarChartNode>((route) => ({
+        id: route.id,
+        name: route.missionType,
+        planetId: "region:tau_fornax",
         nodeType: "mission",
-        missionType: "Assassination",
+        sourceUniqueName: route.sourceUniqueName,
+        sourceSystemName: "Fornax",
+        sourceEvidence: FORNAX_MISSION_EVIDENCE,
+        missionType: route.missionType,
         faction: "Fornax Drowners",
         minEnemyLevel: 70,
         maxEnemyLevel: 75,
-        targetLabel: "Jeldrin & Zoff",
-        pos: { x: 0, y: -0.28 },
-        edges: []
+        tileset: "Fornax",
+        masteryExp: route.masteryExp,
+        targetLabel: route.missionType === "Assassination" ? "Jeldrin & Zoff" : undefined,
+        isTrackedForCompletion: false,
+        edges: [],
+    })),
+    {
+        id: "node:hub/tau/natahgasa",
+        planetId: "region:tau_natahgasa",
+        name: "Natahgasa",
+        nodeType: "hub",
+        sourceEvidence: [{ source: "Digital Extremes: Update 45", url: TAU_PATCH, note: "Tau System relay and vendor, visitable at Rank 5 (Blockbuster) with the Fornax Alliance." }],
+        // The pinned exports do not establish a distinct tag for this relay.
+        edges: [],
     },
     {
-        id: "node:mr/fornax/mayhem",
-        planetId: "region:tau_fornax",
-        name: "Mayhem",
-        nodeType: "mission",
-        missionType: "Mayhem",
-        faction: "Fornax Drowners",
-        minEnemyLevel: 70,
-        maxEnemyLevel: 75,
-        pos: { x: -0.16, y: 0.02 },
-        edges: []
-    },
-    {
-        id: "node:mr/fornax/racket",
-        planetId: "region:tau_fornax",
-        name: "Racket",
-        nodeType: "mission",
-        missionType: "Racket",
-        faction: "Fornax Drowners",
-        minEnemyLevel: 70,
-        maxEnemyLevel: 75,
-        pos: { x: 0.30, y: -0.28 },
-        edges: []
-    },
-    {
-        id: "node:mr/fornax/spy",
-        planetId: "region:tau_fornax",
-        name: "Spy",
-        nodeType: "mission",
-        missionType: "Spy",
-        faction: "Fornax Drowners",
-        minEnemyLevel: 70,
-        maxEnemyLevel: 75,
-        pos: { x: -0.30, y: -0.28 },
-        edges: []
-    },
-    {
-        id: "node:mr/fornax/survival",
-        planetId: "region:tau_fornax",
-        name: "Survival",
-        nodeType: "mission",
-        missionType: "Survival",
-        faction: "Fornax Drowners",
-        minEnemyLevel: 70,
-        maxEnemyLevel: 75,
-        pos: { x: 0, y: 0.30 },
-        edges: []
-    },
-    {
-        id: "node:mr/fornax/void-cascade",
-        planetId: "region:tau_fornax",
-        name: "Void Cascade",
-        nodeType: "mission",
-        missionType: "Void Cascade",
-        faction: "Fornax Drowners",
-        minEnemyLevel: 70,
-        maxEnemyLevel: 75,
-        pos: { x: 0.16, y: 0.02 },
-        edges: []
+        id: "node:hub/perita/world-seeder-oasis",
+        planetId: "region:tau_perita",
+        name: "World-Seeder Oasis",
+        nodeType: "hub",
+        sourceUniqueName: "PeritaHub",
+        sourceSystemName: "Perita",
+        sourceEvidence: [
+            { source: "Warframe Wiki: Perita", url: "https://wiki.warframe.com/w/Perita?oldid=2837619#Missions", note: "World-Seeder Oasis hub identity." },
+            { source: "Digital Extremes: Hotfix 45.0.2", url: "https://forums.warframe.com/topic/1535935-tau-hotfix-4502/", note: "Olivine opens the Oasis and Ooid. Visiting the Oasis is no longer necessary to play Ooid." },
+        ],
+        tileset: "Perita",
+        edges: [],
     },
     {
         id: "node:mr/perita/olivine",
         planetId: "region:tau_perita",
         name: "Olivine",
         nodeType: "mission",
+        sourceUniqueName: "TauNode151",
+        sourceEvidence: PERITA_MISSION_EVIDENCE,
         missionType: "Exterminate",
         faction: "Sump Dazannah",
-        minEnemyLevel: 70,
-        maxEnemyLevel: 75,
-        pos: { x: -0.50, y: -0.40 },
-        edges: ["node:mr/perita/ooid"]
+        tileset: "Perita",
+        masteryExp: 150,
+        isTrackedForCompletion: false,
+        edges: [],
     },
     {
         id: "node:mr/perita/ooid",
         planetId: "region:tau_perita",
         name: "Ooid",
         nodeType: "mission",
+        sourceUniqueName: "TauNode152",
+        sourceEvidence: PERITA_MISSION_EVIDENCE,
+        sourceMissionType: "Survival",
         missionType: "Sandstorm Survival",
         faction: "Sump Dazannah",
-        minEnemyLevel: 70,
-        maxEnemyLevel: 75,
-        pos: { x: -0.50, y: 0 },
-        edges: ["node:mr/perita/coral"]
+        tileset: "Perita",
+        masteryExp: 150,
+        isTrackedForCompletion: false,
+        edges: [],
     },
     {
         id: "node:mr/perita/coral",
         planetId: "region:tau_perita",
         name: "Coral",
         nodeType: "mission",
+        sourceUniqueName: "TauNode155",
+        sourceEvidence: PERITA_MISSION_EVIDENCE,
+        sourceMissionType: "Defense",
         missionType: "Harvest",
         faction: "Sump Dazannah",
-        minEnemyLevel: 70,
-        maxEnemyLevel: 75,
-        pos: { x: -0.50, y: 0.40 },
-        edges: ["node:mr/perita/silica"]
+        tileset: "Perita",
+        masteryExp: 150,
+        isTrackedForCompletion: false,
+        edges: [],
     },
     {
         id: "node:mr/perita/silica",
         planetId: "region:tau_perita",
         name: "Silica",
         nodeType: "mission",
+        sourceUniqueName: "TauNode154",
+        sourceEvidence: PERITA_MISSION_EVIDENCE,
+        sourceMissionType: "Mobile Defense",
         missionType: "Engineer Defense",
         faction: "Sump Dazannah",
-        minEnemyLevel: 70,
-        maxEnemyLevel: 75,
-        pos: { x: 0.50, y: -0.40 },
-        edges: ["node:mr/perita/basalt"]
+        tileset: "Perita",
+        masteryExp: 150,
+        isTrackedForCompletion: false,
+        edges: [],
     },
     {
         id: "node:mr/perita/basalt",
         planetId: "region:tau_perita",
         name: "Basalt",
         nodeType: "mission",
+        sourceUniqueName: "TauNode156",
+        sourceEvidence: PERITA_MISSION_EVIDENCE,
         missionType: "Convoy",
         faction: "Sump Dazannah",
-        minEnemyLevel: 70,
-        maxEnemyLevel: 75,
-        pos: { x: 0.50, y: 0 },
-        edges: ["node:mr/perita/garnet"]
+        tileset: "Perita",
+        masteryExp: 150,
+        isTrackedForCompletion: false,
+        edges: [],
     },
     {
         id: "node:mr/perita/garnet",
         planetId: "region:tau_perita",
         name: "Garnet",
         nodeType: "mission",
+        sourceUniqueName: "TauNode153",
+        sourceEvidence: PERITA_MISSION_EVIDENCE,
         missionType: "Assassination",
         faction: "Sump Dazannah",
-        minEnemyLevel: 70,
-        maxEnemyLevel: 75,
+        tileset: "Perita",
+        masteryExp: 250,
+        isTrackedForCompletion: false,
         targetLabel: "Ancient Thumper",
-        pos: { x: 0.50, y: 0.40 },
-        edges: []
+        edges: [],
     },
 
     // =============================
@@ -5110,6 +5124,19 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
         nodeType: "hub",
         pos: undefined,
         edges: []
+    },
+
+    {
+        id: "node:hub/earth/yuvan-peak",
+        planetId: "planet:earth",
+        name: "Yuvan Peak",
+        nodeType: "hub",
+        sourceEvidence: [{
+            source: "Digital Extremes: Iceblade of Narin",
+            url: "https://forums.warframe.com/topic/1527298-update-4410-iceblade-of-narin-the-icebind/",
+            note: "The Icebind access hub. Melica's inbox string in the pinned English dictionary specifically places it on Earth; no separate export tag is established.",
+        }],
+        edges: [],
     },
 
     // --- Venus hubs ---
@@ -5258,8 +5285,8 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
         planetId: "region:dark_refractory_deimos",
         name: "La Cathédrale",
         nodeType: "hub",
-        pos: undefined,
-        edges: []
+        sourceEvidence: [{ source: "Digital Extremes: The Old Peace", url: "https://forums.warframe.com/topic/1478634-update-41-the-old-peace/", note: "A location within Sanctum Anatomica, not a separate ExportRegions tag." }],
+        edges: [],
     },
 
     // --- Höllvania hubs ---
@@ -5336,6 +5363,22 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
         edges: []
     },
     {
+        id: "node:duviri/isleweaver",
+        planetId: "region:duviri",
+        name: "Isleweaver",
+        nodeType: "mission",
+        missionType: "Free Roam",
+        faction: "The Murmur",
+        minEnemyLevel: 60,
+        maxEnemyLevel: 62,
+        tileset: "Duviri",
+        sourceEvidence: [
+            { source: "Digital Extremes: Update 39", url: "https://forums.warframe.com/topic/1458589-update-39-isleweaver/", note: "Permanent Duviri Navigation option after The Hex, even after Operation: Eight Claw." },
+            { source: "Warframe Wiki: Isleweaver", url: "https://wiki.warframe.com/w/Isleweaver?oldid=2824339", note: "Normal levels 60–62. The Wiki's SolNode236 also identifies The Duviri Experience in both pinned exports, so there is no distinct profile tag assigned here." },
+        ],
+        edges: [],
+    },
+    {
         id: "node:mr/dark-refractory-deimos/descend",
         planetId: "region:dark_refractory_deimos",
         name: "Descend",
@@ -5348,7 +5391,7 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
     {
         id: "node:mr/dark-refractory-deimos/descend-from-maries-sanctuary",
         planetId: "region:dark_refractory_deimos",
-        name: "Descend From Marie's Sanctuary",
+        name: "Descend from Marie's Sanctuary",
         nodeType: "mission",
         minEnemyLevel: 72,
         maxEnemyLevel: 72,
@@ -5358,7 +5401,7 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
     {
         id: "node:mr/dark-refractory-deimos/descend-from-lyons-sanctuary",
         planetId: "region:dark_refractory_deimos",
-        name: "Descend From Lyon's Sanctuary",
+        name: "Descend from Lyon's Sanctuary",
         nodeType: "mission",
         minEnemyLevel: 79,
         maxEnemyLevel: 79,
@@ -5417,67 +5460,80 @@ type SourceStarChartNode = {
     maxEnemyLevel: number;
 };
 
-const SOURCE_NODES = nodeJson as unknown as SourceStarChartNode[];
-
-function normalizeSourceLabel(value: string): string {
-    return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const SOURCE_BY_TAG = new Map<string, SourceStarChartNode>();
+for (const source of nodeJson as unknown as SourceStarChartNode[]) {
+    SOURCE_BY_TAG.set(source.uniqueName, source);
 }
 
-function sourceSystemPlanetId(systemName: string): string | null {
-    const aliases: Record<string, string> = {
-        "dark refractory, deimos": "region:dark_refractory_deimos",
-        "eris mortem": "planet:eris",
-        "höllvania": "region:hollvania",
-        "fornax": "region:tau_fornax",
-        "perita": "region:tau_perita",
-        "duviri": "region:duviri",
-        "void": "region:void",
-        "kuva fortress": "region:kuva_fortress",
-        "lua": "region:lua",
-        "zariman": "region:zariman",
-    };
-    const alias = aliases[systemName.trim().toLowerCase()];
-    if (alias) return alias;
-    const planetId = `planet:${normalizeSourceLabel(systemName)}`;
-    return CURATED_STAR_CHART_NODES.some((node) => node.planetId === planetId) ? planetId : null;
-}
+const HOLLVANIA_METADATA = {
+    tileset: "Höllvania",
+    sourceEvidence: [
+        EXPORT_REGIONS_EVIDENCE,
+        { source: "Digital Extremes: Warframe: 1999", url: "https://www.warframe.com/en/patch-notes/pc/38-0-0", note: "NavNow mission names; Lower Vehrvod is Single Squad and Vehrvod District is Squad vs. Squad, despite the reversed export labels." },
+        { source: "Warframe Wiki: Höllvania", url: "https://wiki.warframe.com/w/H%C3%B6llvania?oldid=2827346#Missions", note: "District display names and exact game tags." },
+    ],
+} satisfies Partial<StarChartNode>;
+const REBELLION_METADATA = {
+    faction: "Anarchs",
+    tileset: "Perita",
+    sourceEvidence: [
+        EXPORT_REGIONS_EVIDENCE,
+        { source: "Digital Extremes: The Old Peace", url: "https://forums.warframe.com/topic/1478634-update-41-the-old-peace/", note: "The three Rebellion recalls take place on historical Perita and feature the Anarchs; ExportRegions labels the faction Orokin." },
+    ],
+} satisfies Partial<StarChartNode>;
+const DESCENDIA_METADATA = {
+    tileset: "Descendia",
+    sourceEvidence: [
+        EXPORT_REGIONS_EVIDENCE,
+        { source: "Warframe Wiki: The Descendia", url: "https://wiki.warframe.com/w/The_Descendia#Mechanics", note: "The Precipice and checkpoints at Infernums 7, 14, and 21 are entry points in a weekly activity, not permanent chart progression." },
+    ],
+} satisfies Partial<StarChartNode>;
+const ONSLAUGHT_METADATA = {
+    tileset: "Varies by zone",
+    sourceEvidence: [
+        EXPORT_REGIONS_EVIDENCE,
+        { source: "Warframe Wiki: Sanctuary Onslaught", url: "https://wiki.warframe.com/w/Sanctuary_Onslaught?oldid=2827555", note: "Normal zones are random and Elite zones are set each week. These are Simaris Navigation selections, despite the export's hidden flag and fixed Orokin Void tileset." },
+    ],
+} satisfies Partial<StarChartNode>;
 
-function findCuratedNodeForSource(source: SourceStarChartNode): StarChartNode | undefined {
-    const planetId = sourceSystemPlanetId(source.systemName);
-    if (!planetId) return undefined;
-
-    const sourceName = normalizeSourceLabel(source.name);
-    const onSystem = CURATED_STAR_CHART_NODES.filter((node) => node.planetId === planetId);
-    const exactMatches = onSystem.filter((node) => normalizeSourceLabel(node.name) === sourceName);
-
-    if (exactMatches.length === 1) return exactMatches[0];
-    if (exactMatches.length > 1 && source.uniqueName === "SolNode239") {
-        return exactMatches.find((node) => node.id === "node:mr/venus/vesper-relay");
-    }
-
-    const cacheVariantMatches = onSystem.filter((node) =>
-        normalizeSourceLabel(node.name.replace(/\s*\([^)]+\)$/, "")) === sourceName,
-    );
-    return cacheVariantMatches.length === 1 ? cacheVariantMatches[0] : undefined;
-}
-
-/**
- * Join the current upstream node identities and level bands onto stable tracker
- * IDs. This keeps profile imports aligned as DE reassigns SolNode identifiers.
- */
-const SOURCE_BY_CURATED_NODE_ID = new Map<string, SourceStarChartNode>();
-for (const source of SOURCE_NODES) {
-    const node = findCuratedNodeForSource(source);
-    if (node) SOURCE_BY_CURATED_NODE_ID.set(node.id, source);
-}
-
-// Wiki Module:Missions/data revision 2833077 resolves ambiguous legacy chart labels.
-const VERIFIED_MISSION_METADATA: Record<string, Partial<Pick<StarChartNode, "name" | "missionType" | "faction">>> = {
-    SolNode65: { name: "Gradivus", missionType: "Sabotage", faction: "Corpus" },
-    SolNode11: { faction: "Grineer" },
-    SolNode189: { missionType: "Rescue" },
-    SolNode741: { missionType: "Assault" },
+// The base DE modes and aliases remain available as source metadata; these labels describe the selected gameplay.
+const VERIFIED_MISSION_METADATA: Readonly<Record<string,
+    Partial<Pick<StarChartNode, "name" | "missionType" | "faction" | "targetLabel" | "tileset" | "sourceEvidence">>>> = {
+    "1999Hub": HOLLVANIA_METADATA,
+    SolNode850: { ...HOLLVANIA_METADATA, name: "Köbinn West" },
+    SolNode851: { ...HOLLVANIA_METADATA, name: "Mischta Ramparts", missionType: "Hell-Scrub" },
+    SolNode852: { ...HOLLVANIA_METADATA, name: "Old Konderuk", missionType: "Hell-Scrub" },
+    SolNode853: { ...HOLLVANIA_METADATA, name: "Mausoleum East" },
+    SolNode854: { ...HOLLVANIA_METADATA, name: "Rhu Manor" },
+    SolNode855: { ...HOLLVANIA_METADATA, name: "Lower Vehrvod", missionType: "Faceoff (Single Squad)" },
+    SolNode856: { ...HOLLVANIA_METADATA, name: "Victory Plaza", targetLabel: "H-09 Efervon Tank" },
+    SolNode857: { ...HOLLVANIA_METADATA, name: "Vehrvod District", missionType: "Faceoff (Squad vs. Squad)" },
+    SolNode858: { ...HOLLVANIA_METADATA, missionType: "Stage Defense", sourceEvidence: [
+        ...HOLLVANIA_METADATA.sourceEvidence,
+        { source: "Digital Extremes: Techrot Encore", url: "https://forums.warframe.com/topic/1442589-update-385-techrot-encore/", note: "Solstice Square is Stage Defense; the export and reward table use the base Defense category." },
+    ] },
+    SolNode250: { ...REBELLION_METADATA, targetLabel: "Hunhullus" },
+    SolNode251: { ...REBELLION_METADATA, targetLabel: "Dactolyst" },
+    SolNode252: { ...REBELLION_METADATA, targetLabel: "Prime Vanguard" },
+    SolNode253: DESCENDIA_METADATA,
+    SolNode254: DESCENDIA_METADATA,
+    SolNode255: DESCENDIA_METADATA,
+    SolNode256: { ...DESCENDIA_METADATA, targetLabel: "Roathe" },
+    SolNode257: { ...REBELLION_METADATA, missionType: "The Guilty", sourceEvidence: [
+        EXPORT_REGIONS_EVIDENCE,
+        { source: "Digital Extremes: Update 42", url: "https://forums.warframe.com/topic/1497698-update-42-the-shadowgrapher/", note: "The Guilty is a separate challenge under The Perita Rebellion, not the Steel Path equivalent of a recall." },
+        { source: "Warframe Wiki: The Guilty", url: "https://wiki.warframe.com/w/The_Guilty", note: "Boss rush with its own Normal/Steel Path tiers and unlock puzzle." },
+    ] },
+    SolNode801: ONSLAUGHT_METADATA,
+    SolNode802: { ...ONSLAUGHT_METADATA, missionType: "Elite Sanctuary Onslaught" },
+    CrewBattleNode556: { missionType: "Free Flight", sourceEvidence: [
+        EXPORT_REGIONS_EVIDENCE,
+        { source: "Warframe Wiki: Free Flight", url: "https://wiki.warframe.com/w/Free_Flight", note: "Non-combat flight practice, not a standard Skirmish." },
+    ] },
 };
+
+const DEFAULT_EXPORT_EVIDENCE = [EXPORT_REGIONS_EVIDENCE];
+const DEFAULT_NODE_EVIDENCE = [NODE_JSON_EVIDENCE];
 
 const OPTIONAL_UNTRACKED_NODE_IDS = new Set([
     "node:mr/earth/sayas-visions", "node:mr/uranus/brutus",
@@ -5487,57 +5543,46 @@ const OPTIONAL_UNTRACKED_NODE_IDS = new Set([
     "node:mr/deimos/munio", "node:mr/deimos/armatus",
 ]);
 
-function isCompletionTracked(node: StarChartNode, record: ExportRegionRecord | undefined): boolean {
+function isCompletionTracked(node: StarChartNode, record: ExportRegionRecord | null): boolean {
     if (node.isTrackedForCompletion !== undefined) return node.isTrackedForCompletion;
-    if (record?.hidden === true || node.nodeType === "hub" || OPTIONAL_UNTRACKED_NODE_IDS.has(node.id)) return false;
+    if (!record) return node.nodeType === "junction";
+    if (record.hidden === true || node.nodeType === "hub" || OPTIONAL_UNTRACKED_NODE_IDS.has(node.id)) return false;
     if (node.nodeType === "junction") return true;
-    const system = record?.systemName ?? "";
-    if (/Proxima$|^Duviri$|^Zariman$|Höllvania|Sanctuary|Dark Refractory|^(Fornax|Perita)$/.test(system)) return false;
+    if (/Proxima$|^Duviri$|^Zariman$|Höllvania|Sanctuary|Dark Refractory|^(Fornax|Perita)$/.test(record.systemName)) return false;
     return node.nodeType === "mission" || node.nodeType === "boss" || node.nodeType === "quest";
 }
 
-function authoritativeMetadata(node: StarChartNode, source?: SourceStarChartNode): Partial<StarChartNode> {
-    const sourceTag = source?.uniqueName ?? node.sourceUniqueName ?? AUTHORITATIVE_TAG_BY_NODE_ID[node.id];
-    const record = sourceTag ? EXPORT_REGIONS[sourceTag] : node.junctionTag ? EXPORT_REGIONS[node.junctionTag] : undefined;
-    if (!record) {
-        return {
-            masteryExp: node.masteryExp ?? (node.nodeType === "junction" ? 1_000 : 0),
-            isTrackedForCompletion: node.isTrackedForCompletion ?? (node.nodeType === "junction"),
-        };
-    }
-    const hidden = record.hidden === true;
-    const exactXp = record.masteryExp ?? 0;
-    return {
-        masteryExp: exactXp,
-        isHiddenNode: hidden || node.isHiddenNode === true ? true : undefined,
-        isTrackedForCompletion: isCompletionTracked(node, record),
-        missionType: record.missionType ?? node.missionType,
-        faction: record.faction ?? node.faction,
-        minEnemyLevel: record.minEnemyLevel,
-        maxEnemyLevel: record.maxEnemyLevel,
-        sourceUniqueName: sourceTag,
-        sourceSystemName: record.systemName,
-    };
-}
-
 export const STAR_CHART_NODES: StarChartNode[] = CURATED_STAR_CHART_NODES.map((node) => {
-    const source = SOURCE_BY_CURATED_NODE_ID.get(node.id);
-    const sourceTag = source?.uniqueName ?? node.sourceUniqueName ?? AUTHORITATIVE_TAG_BY_NODE_ID[node.id];
+    // Join the two static feeds by their tag, never by a normalized display label.
+    const tag = node.sourceUniqueName ?? node.junctionTag ?? AUTHORITATIVE_TAG_BY_NODE_ID[node.id];
+    const record = getExportRegionByTag(tag);
+    const source = tag ? SOURCE_BY_TAG.get(tag) : undefined;
+    const verified = tag ? VERIFIED_MISSION_METADATA[tag] : undefined;
     const topo = STAR_CHART_NODE_TOPOLOGY[node.id];
+    const name = verified?.name ?? (tag && node.id.endsWith("-(caches)") ? node.name.replace(/ \(Caches\)$/i, "") : node.name);
+    const sourceName = record?.name ?? source?.name;
+    const missionType = verified?.missionType ?? record?.missionType ?? node.missionType;
     return {
         ...node,
         ...(topo ? { pos: topo.pos, edges: topo.edges } : {}),
-        ...(sourceTag && node.id.endsWith("-(caches)") ? { name: node.name.replace(/ \(Caches\)$/i, "") } : {}),
-        ...(sourceTag ? {
-            ...VERIFIED_MISSION_METADATA[sourceTag],
-            sourceUniqueName: sourceTag,
-            ...(source ? {
-                sourceSystemName: source.systemName,
-                sourceMissionIndex: source.missionIndex,
-                sourceFactionIndex: source.factionIndex,
-            } : {}),
-        } : {}),
-        ...authoritativeMetadata(node, source),
+        name,
+        missionType,
+        faction: verified?.faction ?? record?.faction ?? node.faction,
+        targetLabel: verified?.targetLabel ?? node.targetLabel,
+        tileset: verified?.tileset ?? node.tileset ?? record?.tileset,
+        minEnemyLevel: record?.minEnemyLevel ?? source?.minEnemyLevel ?? node.minEnemyLevel,
+        maxEnemyLevel: record?.maxEnemyLevel ?? source?.maxEnemyLevel ?? node.maxEnemyLevel,
+        masteryExp: node.masteryExp ?? record?.masteryExp ?? (node.nodeType === "junction" ? 1_000 : 0),
+        isHiddenNode: record?.hidden ?? node.isHiddenNode,
+        isTrackedForCompletion: isCompletionTracked(node, record),
+        sourceUniqueName: tag,
+        sourceName: sourceName !== name ? sourceName : undefined,
+        sourceMissionType: node.sourceMissionType ?? (record?.missionType !== missionType ? record?.missionType : undefined),
+        sourceSystemName: record?.systemName ?? source?.systemName ?? node.sourceSystemName,
+        sourceMissionIndex: source?.missionIndex,
+        sourceFactionIndex: source?.factionIndex,
+        sourceEvidence: verified?.sourceEvidence ?? node.sourceEvidence
+            ?? (record ? DEFAULT_EXPORT_EVIDENCE : source ? DEFAULT_NODE_EVIDENCE : undefined),
     };
 });
 

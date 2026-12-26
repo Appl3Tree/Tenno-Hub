@@ -3,6 +3,12 @@
 export type PlanetId = string;
 export type NodeId = string;
 
+export interface StarChartSourceEvidence {
+    source: string;
+    url: string;
+    note?: string;
+}
+
 /**
  * Star Chart planet/region/hub.
  *
@@ -31,13 +37,18 @@ export interface StarChartPlanet {
 export interface StarChartNode {
     id: NodeId;
 
-    /** Canonical identity from the upstream Node.json mission catalog. */
+    /** Verified game tag, omitted for catalog-only identities without a distinct tag. */
     sourceUniqueName?: string;
-    /** Raw system label from Node.json (kept distinct from our chart grouping). */
+    /** Upstream label, when different from the player-facing node name. */
+    sourceName?: string;
+    /** Upstream system label, distinct from our chart grouping. */
     sourceSystemName?: string;
+    /** Upstream base mode label, when a verified named variant is displayed. */
+    sourceMissionType?: string;
     /** Raw mission/faction enum indices from Node.json for audit/import mapping. */
     sourceMissionIndex?: number;
     sourceFactionIndex?: number;
+    sourceEvidence?: readonly StarChartSourceEvidence[];
 
     /**
      * Planet this node belongs to (for junction nodes, this is the "from" planet).
@@ -54,6 +65,9 @@ export interface StarChartNode {
     /** Enemy faction (e.g. "Grineer", "Corpus", "Infested", "Orokin"). */
     faction?: string;
 
+    /** ExportRegions tileset identifier or a verified player-facing tileset label. */
+    tileset?: string;
+
     /** Canonical base mission level range, before Steel Path scaling. */
     minEnemyLevel?: number;
     maxEnemyLevel?: number;
@@ -64,7 +78,7 @@ export interface StarChartNode {
     masteryExp?: number;
     /** Upstream ExportRegions hidden marker. */
     isHiddenNode?: boolean;
-    /** Whether this location participates in normal completion / XP counters. */
+    /** Whether this location participates in Origin System progression and XP counters. */
     isTrackedForCompletion?: boolean;
     /** Canonical DE ExportRegions junction tag. */
     junctionTag?: string;

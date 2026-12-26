@@ -53,7 +53,14 @@ describe("Star Chart display helpers", () => {
         expect(displayNodes.some((n) => n.planetId === "planet:saturn" && /annihilation|lunaro|cephalon/i.test(n.name))).toBe(false);
         expect(groupPlanetNodesForDisplay(STAR_CHART_DATA.nodes.filter((n) => n.planetId === "planet:venus"))
             .filter((g) => g.displayName === "Vesper Relay")).toHaveLength(1);
-        expect(groupPlanetNodesForDisplay(STAR_CHART_DATA.nodes.filter((n) => n.planetId === "region:duviri"))).toHaveLength(3);
+        expect(groupPlanetNodesForDisplay(STAR_CHART_DATA.nodes.filter((n) => n.planetId === "region:duviri"))
+            .map((group) => group.baseNodeId).sort()).toEqual([
+                "node:duviri/experience", "node:duviri/isleweaver", "node:duviri/lone_story", "node:mr/duviri/the-circuit",
+            ]);
+        const natahgasa = STAR_CHART_DATA.planets.find((planet) => planet.id === "region:tau_natahgasa");
+        expect(natahgasa).toEqual(expect.objectContaining({ name: "Natahgasa", selectable: true }));
+        expect(groupPlanetNodesForDisplay(STAR_CHART_DATA.nodes.filter((n) => n.planetId === natahgasa?.id))
+            .map((group) => group.baseNodeId)).toEqual(["node:hub/tau/natahgasa"]);
         expect(groupPlanetNodesForDisplay(STAR_CHART_DATA.nodes.filter((n) => n.planetId === "region:veil_proxima"))).toHaveLength(10);
 
         const tracked = displayNodes.filter((n) => n.isTrackedForCompletion === true);

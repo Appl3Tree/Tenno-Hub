@@ -1,0 +1,1494 @@
+{
+  "1999Hub": {
+    "nodeId": "node:hub/hollvania/central-mall",
+    "planetId": "region:hollvania"
+  },
+  "CeresToJupiterJunction": {
+    "nodeId": "node:junction_ceres_jupiter",
+    "planetId": "planet:deimos"
+  },
+  "CetusHub4": {
+    "nodeId": "node:hub/earth/cetus",
+    "planetId": "planet:earth"
+  },
+  "ClanNode0": {
+    "nodeId": "node:mr/venus/romula",
+    "planetId": "planet:venus"
+  },
+  "ClanNode1": {
+    "nodeId": "node:mr/venus/malva",
+    "planetId": "planet:venus"
+  },
+  "ClanNode10": {
+    "nodeId": "node:mr/phobos/memphis",
+    "planetId": "planet:phobos"
+  },
+  "ClanNode11": {
+    "nodeId": "node:mr/phobos/zeugma",
+    "planetId": "planet:phobos"
+  },
+  "ClanNode12": {
+    "nodeId": "node:mr/saturn/caracol",
+    "planetId": "planet:saturn"
+  },
+  "ClanNode13": {
+    "nodeId": "node:mr/saturn/piscinas",
+    "planetId": "planet:saturn"
+  },
+  "ClanNode14": {
+    "nodeId": "node:mr/sedna/amarna",
+    "planetId": "planet:sedna"
+  },
+  "ClanNode15": {
+    "nodeId": "node:mr/sedna/sangeru",
+    "planetId": "planet:sedna"
+  },
+  "ClanNode16": {
+    "nodeId": "node:mr/uranus/ur",
+    "planetId": "planet:uranus"
+  },
+  "ClanNode17": {
+    "nodeId": "node:mr/uranus/assur",
+    "planetId": "planet:uranus"
+  },
+  "ClanNode18": {
+    "nodeId": "node:mr/eris/akkad",
+    "planetId": "planet:eris"
+  },
+  "ClanNode19": {
+    "nodeId": "node:mr/eris/zabala",
+    "planetId": "planet:eris"
+  },
+  "ClanNode2": {
+    "nodeId": "node:mr/earth/coba",
+    "planetId": "planet:earth"
+  },
+  "ClanNode20": {
+    "nodeId": "node:mr/neptune/yursa",
+    "planetId": "planet:neptune"
+  },
+  "ClanNode21": {
+    "nodeId": "node:mr/neptune/kelashin",
+    "planetId": "planet:neptune"
+  },
+  "ClanNode22": {
+    "nodeId": "node:mr/ceres/seimeni",
+    "planetId": "planet:ceres"
+  },
+  "ClanNode23": {
+    "nodeId": "node:mr/ceres/gabii",
+    "planetId": "planet:ceres"
+  },
+  "ClanNode24": {
+    "nodeId": "node:mr/pluto/sechura",
+    "planetId": "planet:pluto"
+  },
+  "ClanNode25": {
+    "nodeId": "node:mr/pluto/hieracon",
+    "planetId": "planet:pluto"
+  },
+  "ClanNode3": {
+    "nodeId": "node:mr/earth/tikal",
+    "planetId": "planet:earth"
+  },
+  "ClanNode4": {
+    "nodeId": "node:mr/jupiter/sinai",
+    "planetId": "planet:jupiter"
+  },
+  "ClanNode5": {
+    "nodeId": "node:mr/jupiter/cameria",
+    "planetId": "planet:jupiter"
+  },
+  "ClanNode6": {
+    "nodeId": "node:mr/europa/larzac",
+    "planetId": "planet:europa"
+  },
+  "ClanNode7": {
+    "nodeId": "node:mr/europa/cholistan",
+    "planetId": "planet:europa"
+  },
+  "ClanNode8": {
+    "nodeId": "node:mr/mars/kadesh",
+    "planetId": "planet:mars"
+  },
+  "ClanNode9": {
+    "nodeId": "node:mr/mars/wahiba",
+    "planetId": "planet:mars"
+  },
+  "CrewBattleNode501": {
+    "nodeId": "node:mr/saturn/mordo-cluster",
+    "planetId": "region:saturn_proxima"
+  },
+  "CrewBattleNode502": {
+    "nodeId": "node:mr/earth/sover-strait",
+    "planetId": "region:earth_proxima"
+  },
+  "CrewBattleNode503": {
+    "nodeId": "node:mr/venus/bifrost-echo",
+    "planetId": "region:venus_proxima"
+  },
+  "CrewBattleNode504": {
+    "nodeId": "node:mr/neptune/arva-vector",
+    "planetId": "region:neptune_proxima"
+  },
+  "CrewBattleNode509": {
+    "nodeId": "node:mr/earth/iota-temple",
+    "planetId": "region:earth_proxima"
+  },
+  "CrewBattleNode511": {
+    "nodeId": "node:mr/venus/beacon-shield-ring",
+    "planetId": "region:venus_proxima"
+  },
+  "CrewBattleNode512": {
+    "nodeId": "node:mr/venus/orvin-haarc",
+    "planetId": "region:venus_proxima"
+  },
+  "CrewBattleNode513": {
+    "nodeId": "node:mr/venus/vesper-strait",
+    "planetId": "region:venus_proxima"
+  },
+  "CrewBattleNode514": {
+    "nodeId": "node:mr/venus/falling-glory",
+    "planetId": "region:venus_proxima"
+  },
+  "CrewBattleNode515": {
+    "nodeId": "node:mr/venus/luckless-expanse",
+    "planetId": "region:venus_proxima"
+  },
+  "CrewBattleNode516": {
+    "nodeId": "node:mr/neptune/nu-gua-mines",
+    "planetId": "region:neptune_proxima"
+  },
+  "CrewBattleNode518": {
+    "nodeId": "node:mr/earth/ogal-cluster",
+    "planetId": "region:earth_proxima"
+  },
+  "CrewBattleNode519": {
+    "nodeId": "node:mr/earth/korms-belt",
+    "planetId": "region:earth_proxima"
+  },
+  "CrewBattleNode521": {
+    "nodeId": "node:mr/neptune/enkidu-ice-drifts",
+    "planetId": "region:neptune_proxima"
+  },
+  "CrewBattleNode522": {
+    "nodeId": "node:mr/earth/bendar-cluster",
+    "planetId": "region:earth_proxima"
+  },
+  "CrewBattleNode523": {
+    "nodeId": "node:mr/neptune/mammons-prospect",
+    "planetId": "region:neptune_proxima"
+  },
+  "CrewBattleNode524": {
+    "nodeId": "node:mr/neptune/sovereign-grasp",
+    "planetId": "region:neptune_proxima"
+  },
+  "CrewBattleNode525": {
+    "nodeId": "node:mr/neptune/brom-cluster",
+    "planetId": "region:neptune_proxima"
+  },
+  "CrewBattleNode526": {
+    "nodeId": "node:mr/pluto/khufu-envoy",
+    "planetId": "region:pluto_proxima"
+  },
+  "CrewBattleNode527": {
+    "nodeId": "node:mr/pluto/seven-sirens",
+    "planetId": "region:pluto_proxima"
+  },
+  "CrewBattleNode528": {
+    "nodeId": "node:mr/pluto/obol-crossing",
+    "planetId": "region:pluto_proxima"
+  },
+  "CrewBattleNode529": {
+    "nodeId": "node:mr/pluto/profit-margin",
+    "planetId": "region:pluto_proxima"
+  },
+  "CrewBattleNode530": {
+    "nodeId": "node:mr/saturn/kasios-rest",
+    "planetId": "region:saturn_proxima"
+  },
+  "CrewBattleNode531": {
+    "nodeId": "node:mr/pluto/fentons-field",
+    "planetId": "region:pluto_proxima"
+  },
+  "CrewBattleNode533": {
+    "nodeId": "node:mr/saturn/nodo-gap",
+    "planetId": "region:saturn_proxima"
+  },
+  "CrewBattleNode534": {
+    "nodeId": "node:mr/saturn/lupal-pass",
+    "planetId": "region:saturn_proxima"
+  },
+  "CrewBattleNode535": {
+    "nodeId": "node:mr/saturn/vand-cluster",
+    "planetId": "region:saturn_proxima"
+  },
+  "CrewBattleNode536": {
+    "nodeId": "node:mr/pluto/peregrine-axis",
+    "planetId": "region:pluto_proxima"
+  },
+  "CrewBattleNode538": {
+    "nodeId": "node:mr/veil/calabash",
+    "planetId": "region:veil_proxima"
+  },
+  "CrewBattleNode539": {
+    "nodeId": "node:mr/veil/numina",
+    "planetId": "region:veil_proxima"
+  },
+  "CrewBattleNode540": {
+    "nodeId": "node:mr/veil/arc-silver",
+    "planetId": "region:veil_proxima"
+  },
+  "CrewBattleNode541": {
+    "nodeId": "node:mr/veil/erato",
+    "planetId": "region:veil_proxima"
+  },
+  "CrewBattleNode542": {
+    "nodeId": "node:mr/veil/lu-yan",
+    "planetId": "region:veil_proxima"
+  },
+  "CrewBattleNode543": {
+    "nodeId": "node:mr/veil/sabmir-cloud",
+    "planetId": "region:veil_proxima"
+  },
+  "CrewBattleNode550": {
+    "nodeId": "node:mr/veil/nsu-grid",
+    "planetId": "region:veil_proxima"
+  },
+  "CrewBattleNode553": {
+    "nodeId": "node:mr/veil/flexa",
+    "planetId": "region:veil_proxima"
+  },
+  "CrewBattleNode554": {
+    "nodeId": "node:mr/veil/h-2-cloud",
+    "planetId": "region:veil_proxima"
+  },
+  "CrewBattleNode555": {
+    "nodeId": "node:mr/veil/r-9-cloud",
+    "planetId": "region:veil_proxima"
+  },
+  "CrewBattleNode556": {
+    "nodeId": "node:mr/earth/free-flight",
+    "planetId": "region:earth_proxima"
+  },
+  "CrewBattleNode560": {
+    "nodeId": "node:mr/uranus-proxima/the-kuva-wytch",
+    "planetId": "region:uranus_proxima"
+  },
+  "CrewBattleNode561": {
+    "nodeId": "node:mr/uranus-proxima/scorias-angel",
+    "planetId": "region:uranus_proxima"
+  },
+  "DeimosHub": {
+    "nodeId": "node:hub/deimos/necralisk",
+    "planetId": "planet:deimos"
+  },
+  "EarthHUB": {
+    "nodeId": "node:hub/earth/strata-relay",
+    "planetId": "planet:earth"
+  },
+  "EarthToMarsJunction": {
+    "nodeId": "node:junction_earth_mars",
+    "planetId": "planet:earth"
+  },
+  "EarthToVenusJunction": {
+    "nodeId": "node:junction_venus_earth",
+    "planetId": "planet:earth"
+  },
+  "EntratiLabHub": {
+    "nodeId": "node:hub/deimos/sanctum-anatomica",
+    "planetId": "planet:deimos"
+  },
+  "ErisToSednaJunction": {
+    "nodeId": "node:junction_sedna_eris",
+    "planetId": "planet:eris"
+  },
+  "EventNode763": {
+    "nodeId": "node:mr/neptune/the-index-endurance",
+    "planetId": "planet:neptune"
+  },
+  "FornaxCasinoHub": {
+    "nodeId": "node:hub/fornax/lastbloom-lounge",
+    "planetId": "region:tau_fornax"
+  },
+  "FornaxDocksHub1": {
+    "nodeId": "node:hub/fornax/manifold-90-bf",
+    "planetId": "region:tau_fornax"
+  },
+  "FornaxJunkyardHub2": {
+    "nodeId": "node:hub/fornax/elder-rustgarden",
+    "planetId": "region:tau_fornax"
+  },
+  "IronwakeHUB3": {
+    "nodeId": "node:hub/earth/iron-wake",
+    "planetId": "planet:earth"
+  },
+  "JadeShadows2HUB": {
+    "nodeId": "node:hub/uranus-proxima/pontis-tower",
+    "planetId": "region:uranus_proxima"
+  },
+  "JupiterToEuropaJunction": {
+    "nodeId": "node:junction_jupiter_europa",
+    "planetId": "planet:jupiter"
+  },
+  "JupiterToSaturnJunction": {
+    "nodeId": "node:junction_europa_saturn",
+    "planetId": "planet:jupiter"
+  },
+  "MarsToCeresJunction": {
+    "nodeId": "node:junction_mars_ceres",
+    "planetId": "planet:mars"
+  },
+  "MarsToPhobosJunction": {
+    "nodeId": "node:junction_mars_phobos",
+    "planetId": "planet:mars"
+  },
+  "MercuryHUB": {
+    "nodeId": "node:hub/mercury/larunda-relay",
+    "planetId": "planet:mercury"
+  },
+  "NeptuneToPlutoJunction": {
+    "nodeId": "node:junction_neptune_pluto",
+    "planetId": "planet:neptune"
+  },
+  "NokkoColony": {
+    "nodeId": "node:mr/venus/deepmines",
+    "planetId": "planet:venus"
+  },
+  "PeritaHub": {
+    "nodeId": "node:hub/perita/world-seeder-oasis",
+    "planetId": "region:tau_perita"
+  },
+  "PlutoHUB": {
+    "nodeId": "node:hub/pluto/orcus-relay",
+    "planetId": "planet:pluto"
+  },
+  "PlutoToErisJunction": {
+    "nodeId": "node:junction_pluto_sedna",
+    "planetId": "planet:pluto"
+  },
+  "PvpNode0": {
+    "nodeId": "node:mr/saturn/cephalon-capture",
+    "planetId": "planet:saturn"
+  },
+  "PvpNode10": {
+    "nodeId": "node:mr/saturn/annihilation",
+    "planetId": "planet:saturn"
+  },
+  "PvpNode9": {
+    "nodeId": "node:mr/saturn/team-annihilation",
+    "planetId": "planet:saturn"
+  },
+  "SaturnHUB": {
+    "nodeId": "node:hub/saturn/kronia-relay",
+    "planetId": "planet:saturn"
+  },
+  "SaturnToUranusJunction": {
+    "nodeId": "node:junction_saturn_uranus",
+    "planetId": "planet:saturn"
+  },
+  "SettlementNode1": {
+    "nodeId": "node:mr/phobos/roche",
+    "planetId": "planet:phobos"
+  },
+  "SettlementNode10": {
+    "nodeId": "node:mr/phobos/kepler",
+    "planetId": "planet:phobos"
+  },
+  "SettlementNode11": {
+    "nodeId": "node:mr/phobos/gulliver",
+    "planetId": "planet:phobos"
+  },
+  "SettlementNode12": {
+    "nodeId": "node:mr/phobos/monolith",
+    "planetId": "planet:phobos"
+  },
+  "SettlementNode14": {
+    "nodeId": "node:mr/phobos/shklovsky",
+    "planetId": "planet:phobos"
+  },
+  "SettlementNode15": {
+    "nodeId": "node:mr/phobos/sharpless",
+    "planetId": "planet:phobos"
+  },
+  "SettlementNode2": {
+    "nodeId": "node:mr/phobos/skyresh",
+    "planetId": "planet:phobos"
+  },
+  "SettlementNode20": {
+    "nodeId": "node:mr/phobos/iliad",
+    "planetId": "planet:phobos"
+  },
+  "SettlementNode3": {
+    "nodeId": "node:mr/phobos/stickney",
+    "planetId": "planet:phobos"
+  },
+  "SolarisUnitedHub1": {
+    "nodeId": "node:hub/venus/fortuna",
+    "planetId": "planet:venus"
+  },
+  "SolNode1": {
+    "nodeId": "node:mr/neptune/galatea",
+    "planetId": "planet:neptune"
+  },
+  "SolNode10": {
+    "nodeId": "node:mr/jupiter/thebe",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode100": {
+    "nodeId": "node:mr/jupiter/elara",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode101": {
+    "nodeId": "node:mr/venus/kiliken",
+    "planetId": "planet:venus"
+  },
+  "SolNode102": {
+    "nodeId": "node:mr/pluto/oceanum",
+    "planetId": "planet:pluto"
+  },
+  "SolNode103": {
+    "nodeId": "node:mr/mercury/m-prime",
+    "planetId": "planet:mercury"
+  },
+  "SolNode104": {
+    "nodeId": "node:mr/venus/fossa",
+    "planetId": "planet:venus"
+  },
+  "SolNode105": {
+    "nodeId": "node:mr/uranus/titania",
+    "planetId": "planet:uranus"
+  },
+  "SolNode106": {
+    "nodeId": "node:mr/mars/alator",
+    "planetId": "planet:mars"
+  },
+  "SolNode107": {
+    "nodeId": "node:mr/venus/venera",
+    "planetId": "planet:venus"
+  },
+  "SolNode108": {
+    "nodeId": "node:mr/mercury/tolstoj",
+    "planetId": "planet:mercury"
+  },
+  "SolNode109": {
+    "nodeId": "node:mr/venus/linea",
+    "planetId": "planet:venus"
+  },
+  "SolNode11": {
+    "nodeId": "node:mr/mars/tharsis",
+    "planetId": "planet:mars"
+  },
+  "SolNode113": {
+    "nodeId": "node:mr/mars/ares",
+    "planetId": "planet:mars"
+  },
+  "SolNode114": {
+    "nodeId": "node:mr/uranus/puck",
+    "planetId": "planet:uranus"
+  },
+  "SolNode118": {
+    "nodeId": "node:mr/neptune/laomedeia",
+    "planetId": "planet:neptune"
+  },
+  "SolNode119": {
+    "nodeId": "node:mr/mercury/caloris",
+    "planetId": "planet:mercury"
+  },
+  "SolNode12": {
+    "nodeId": "node:mr/mercury/elion",
+    "planetId": "planet:mercury"
+  },
+  "SolNode121": {
+    "nodeId": "node:mr/jupiter/carpo-(caches)",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode122": {
+    "nodeId": "node:mr/uranus/stephano",
+    "planetId": "planet:uranus"
+  },
+  "SolNode123": {
+    "nodeId": "node:mr/venus/v-prime",
+    "planetId": "planet:venus"
+  },
+  "SolNode125": {
+    "nodeId": "node:mr/jupiter/io",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode126": {
+    "nodeId": "node:mr/jupiter/metis",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode127": {
+    "nodeId": "node:mr/neptune/psamathe",
+    "planetId": "planet:neptune"
+  },
+  "SolNode128": {
+    "nodeId": "node:mr/venus/e-gate",
+    "planetId": "planet:venus"
+  },
+  "SolNode129": {
+    "nodeId": "node:mr/venus/orb-vallis",
+    "planetId": "planet:venus"
+  },
+  "SolNode130": {
+    "nodeId": "node:mr/mercury/lares",
+    "planetId": "planet:mercury"
+  },
+  "SolNode131": {
+    "nodeId": "node:mr/ceres/pallas",
+    "planetId": "planet:ceres"
+  },
+  "SolNode132": {
+    "nodeId": "node:mr/ceres/bode",
+    "planetId": "planet:ceres"
+  },
+  "SolNode135": {
+    "nodeId": "node:mr/ceres/thon-(caches)",
+    "planetId": "planet:ceres"
+  },
+  "SolNode137": {
+    "nodeId": "node:mr/ceres/nuovo",
+    "planetId": "planet:ceres"
+  },
+  "SolNode138": {
+    "nodeId": "node:mr/ceres/ludi",
+    "planetId": "planet:ceres"
+  },
+  "SolNode139": {
+    "nodeId": "node:mr/ceres/lex",
+    "planetId": "planet:ceres"
+  },
+  "SolNode14": {
+    "nodeId": "node:mr/mars/ultor",
+    "planetId": "planet:mars"
+  },
+  "SolNode140": {
+    "nodeId": "node:mr/ceres/kiste",
+    "planetId": "planet:ceres"
+  },
+  "SolNode141": {
+    "nodeId": "node:mr/ceres/ker-(caches)",
+    "planetId": "planet:ceres"
+  },
+  "SolNode144": {
+    "nodeId": "node:mr/ceres/exta",
+    "planetId": "planet:ceres"
+  },
+  "SolNode146": {
+    "nodeId": "node:mr/ceres/draco",
+    "planetId": "planet:ceres"
+  },
+  "SolNode147": {
+    "nodeId": "node:mr/ceres/cinxia",
+    "planetId": "planet:ceres"
+  },
+  "SolNode149": {
+    "nodeId": "node:mr/ceres/casta",
+    "planetId": "planet:ceres"
+  },
+  "SolNode15": {
+    "nodeId": "node:mr/earth/pacific",
+    "planetId": "planet:earth"
+  },
+  "SolNode153": {
+    "nodeId": "node:mr/eris/brugia",
+    "planetId": "planet:eris"
+  },
+  "SolNode16": {
+    "nodeId": "node:mr/mars/augustus",
+    "planetId": "planet:mars"
+  },
+  "SolNode162": {
+    "nodeId": "node:mr/eris/isos",
+    "planetId": "planet:eris"
+  },
+  "SolNode164": {
+    "nodeId": "node:mr/eris/kala-azar",
+    "planetId": "planet:eris"
+  },
+  "SolNode166": {
+    "nodeId": "node:mr/eris/nimus",
+    "planetId": "planet:eris"
+  },
+  "SolNode167": {
+    "nodeId": "node:mr/eris/oestrus",
+    "planetId": "planet:eris"
+  },
+  "SolNode17": {
+    "nodeId": "node:mr/neptune/proteus",
+    "planetId": "planet:neptune"
+  },
+  "SolNode171": {
+    "nodeId": "node:mr/eris/saxis",
+    "planetId": "planet:eris"
+  },
+  "SolNode172": {
+    "nodeId": "node:mr/eris/xini",
+    "planetId": "planet:eris"
+  },
+  "SolNode173": {
+    "nodeId": "node:mr/eris/solium",
+    "planetId": "planet:eris"
+  },
+  "SolNode175": {
+    "nodeId": "node:mr/eris/naeglar-(caches)",
+    "planetId": "planet:eris"
+  },
+  "SolNode177": {
+    "nodeId": "node:mr/sedna/kappa",
+    "planetId": "planet:sedna"
+  },
+  "SolNode18": {
+    "nodeId": "node:mr/saturn/rhea",
+    "planetId": "planet:saturn"
+  },
+  "SolNode181": {
+    "nodeId": "node:mr/sedna/adaro",
+    "planetId": "planet:sedna"
+  },
+  "SolNode183": {
+    "nodeId": "node:mr/sedna/vodyanoi",
+    "planetId": "planet:sedna"
+  },
+  "SolNode184": {
+    "nodeId": "node:mr/sedna/rusalka-(caches)",
+    "planetId": "planet:sedna"
+  },
+  "SolNode185": {
+    "nodeId": "node:mr/sedna/berehynia",
+    "planetId": "planet:sedna"
+  },
+  "SolNode187": {
+    "nodeId": "node:mr/sedna/selkie",
+    "planetId": "planet:sedna"
+  },
+  "SolNode188": {
+    "nodeId": "node:mr/sedna/kelpie",
+    "planetId": "planet:sedna"
+  },
+  "SolNode189": {
+    "nodeId": "node:mr/sedna/naga",
+    "planetId": "planet:sedna"
+  },
+  "SolNode19": {
+    "nodeId": "node:mr/saturn/enceladus",
+    "planetId": "planet:saturn"
+  },
+  "SolNode190": {
+    "nodeId": "node:mr/sedna/nakki",
+    "planetId": "planet:sedna"
+  },
+  "SolNode191": {
+    "nodeId": "node:mr/sedna/marid",
+    "planetId": "planet:sedna"
+  },
+  "SolNode193": {
+    "nodeId": "node:mr/sedna/merrow",
+    "planetId": "planet:sedna"
+  },
+  "SolNode195": {
+    "nodeId": "node:mr/sedna/hydron",
+    "planetId": "planet:sedna"
+  },
+  "SolNode196": {
+    "nodeId": "node:mr/sedna/charybdis",
+    "planetId": "planet:sedna"
+  },
+  "SolNode199": {
+    "nodeId": "node:mr/sedna/yam",
+    "planetId": "planet:sedna"
+  },
+  "SolNode2": {
+    "nodeId": "node:mr/venus/aphrodite",
+    "planetId": "planet:venus"
+  },
+  "SolNode20": {
+    "nodeId": "node:mr/saturn/telesto",
+    "planetId": "planet:saturn"
+  },
+  "SolNode203": {
+    "nodeId": "node:mr/europa/abaddon",
+    "planetId": "planet:europa"
+  },
+  "SolNode204": {
+    "nodeId": "node:mr/europa/armaros",
+    "planetId": "planet:europa"
+  },
+  "SolNode205": {
+    "nodeId": "node:mr/europa/baal",
+    "planetId": "planet:europa"
+  },
+  "SolNode209": {
+    "nodeId": "node:mr/europa/morax",
+    "planetId": "planet:europa"
+  },
+  "SolNode21": {
+    "nodeId": "node:mr/pluto/narcissus",
+    "planetId": "planet:pluto"
+  },
+  "SolNode210": {
+    "nodeId": "node:mr/europa/naamah",
+    "planetId": "planet:europa"
+  },
+  "SolNode211": {
+    "nodeId": "node:mr/europa/ose",
+    "planetId": "planet:europa"
+  },
+  "SolNode212": {
+    "nodeId": "node:mr/europa/paimon",
+    "planetId": "planet:europa"
+  },
+  "SolNode214": {
+    "nodeId": "node:mr/europa/sorath",
+    "planetId": "planet:europa"
+  },
+  "SolNode215": {
+    "nodeId": "node:mr/europa/valac",
+    "planetId": "planet:europa"
+  },
+  "SolNode216": {
+    "nodeId": "node:mr/europa/valefor",
+    "planetId": "planet:europa"
+  },
+  "SolNode217": {
+    "nodeId": "node:mr/europa/orias",
+    "planetId": "planet:europa"
+  },
+  "SolNode22": {
+    "nodeId": "node:mr/venus/tessera",
+    "planetId": "planet:venus"
+  },
+  "SolNode220": {
+    "nodeId": "node:mr/europa/kokabiel",
+    "planetId": "planet:europa"
+  },
+  "SolNode223": {
+    "nodeId": "node:mr/mercury/boethius",
+    "planetId": "planet:mercury"
+  },
+  "SolNode224": {
+    "nodeId": "node:mr/mercury/odin",
+    "planetId": "planet:mercury"
+  },
+  "SolNode225": {
+    "nodeId": "node:mr/mercury/suisei",
+    "planetId": "planet:mercury"
+  },
+  "SolNode226": {
+    "nodeId": "node:mr/mercury/pantheon",
+    "planetId": "planet:mercury"
+  },
+  "SolNode228": {
+    "nodeId": "node:mr/earth/plains-of-eidolon",
+    "planetId": "planet:earth"
+  },
+  "SolNode229": {
+    "nodeId": "node:mr/deimos/cambion-drift",
+    "planetId": "planet:deimos"
+  },
+  "SolNode23": {
+    "nodeId": "node:mr/venus/cytherean",
+    "planetId": "planet:venus"
+  },
+  "SolNode230": {
+    "nodeId": "node:mr/zariman/everview-arc",
+    "planetId": "region:zariman"
+  },
+  "SolNode231": {
+    "nodeId": "node:mr/zariman/halako-perimeter",
+    "planetId": "region:zariman"
+  },
+  "SolNode232": {
+    "nodeId": "node:mr/zariman/tuvul-commons",
+    "planetId": "region:zariman"
+  },
+  "SolNode233": {
+    "nodeId": "node:mr/zariman/oro-works",
+    "planetId": "region:zariman"
+  },
+  "SolNode234": {
+    "nodeId": "node:hub/zariman/dormizone",
+    "planetId": "region:zariman"
+  },
+  "SolNode235": {
+    "nodeId": "node:mr/zariman/the-greenway",
+    "planetId": "region:zariman"
+  },
+  "SolNode236": {
+    "nodeId": "node:duviri/experience",
+    "planetId": "region:duviri"
+  },
+  "SolNode237": {
+    "nodeId": "node:duviri/lone_story",
+    "planetId": "region:duviri"
+  },
+  "SolNode238": {
+    "nodeId": "node:mr/duviri/the-circuit",
+    "planetId": "region:duviri"
+  },
+  "SolNode239": {
+    "nodeId": "node:mr/venus/vesper-relay",
+    "planetId": "planet:venus"
+  },
+  "SolNode24": {
+    "nodeId": "node:mr/earth/oro",
+    "planetId": "planet:earth"
+  },
+  "SolNode25": {
+    "nodeId": "node:mr/jupiter/callisto",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode250": {
+    "nodeId": "node:mr/dark-refractory-deimos/recall-hunhullus",
+    "planetId": "region:dark_refractory_deimos"
+  },
+  "SolNode251": {
+    "nodeId": "node:mr/dark-refractory-deimos/recall-dactolyst",
+    "planetId": "region:dark_refractory_deimos"
+  },
+  "SolNode252": {
+    "nodeId": "node:mr/dark-refractory-deimos/recall-vanguard",
+    "planetId": "region:dark_refractory_deimos"
+  },
+  "SolNode253": {
+    "nodeId": "node:mr/dark-refractory-deimos/descend",
+    "planetId": "region:dark_refractory_deimos"
+  },
+  "SolNode254": {
+    "nodeId": "node:mr/dark-refractory-deimos/descend-from-maries-sanctuary",
+    "planetId": "region:dark_refractory_deimos"
+  },
+  "SolNode255": {
+    "nodeId": "node:mr/dark-refractory-deimos/descend-from-lyons-sanctuary",
+    "planetId": "region:dark_refractory_deimos"
+  },
+  "SolNode256": {
+    "nodeId": "node:mr/dark-refractory-deimos/roathes-oblivion",
+    "planetId": "region:dark_refractory_deimos"
+  },
+  "SolNode257": {
+    "nodeId": "node:mr/dark-refractory-deimos/the-guilty",
+    "planetId": "region:dark_refractory_deimos"
+  },
+  "SolNode26": {
+    "nodeId": "node:mr/earth/lith",
+    "planetId": "planet:earth"
+  },
+  "SolNode27": {
+    "nodeId": "node:mr/earth/e-prime",
+    "planetId": "planet:earth"
+  },
+  "SolNode28": {
+    "nodeId": "node:mr/mercury/terminus-(caches)",
+    "planetId": "planet:mercury"
+  },
+  "SolNode30": {
+    "nodeId": "node:mr/mars/olympus",
+    "planetId": "planet:mars"
+  },
+  "SolNode300": {
+    "nodeId": "node:mr/lua/plato-(caches)",
+    "planetId": "region:lua"
+  },
+  "SolNode301": {
+    "nodeId": "node:mr/lua/grimaldi",
+    "planetId": "region:lua"
+  },
+  "SolNode302": {
+    "nodeId": "node:mr/lua/tycho",
+    "planetId": "region:lua"
+  },
+  "SolNode304": {
+    "nodeId": "node:mr/lua/copernicus",
+    "planetId": "region:lua"
+  },
+  "SolNode305": {
+    "nodeId": "node:mr/lua/stofler",
+    "planetId": "region:lua"
+  },
+  "SolNode306": {
+    "nodeId": "node:mr/lua/pavlov",
+    "planetId": "region:lua"
+  },
+  "SolNode307": {
+    "nodeId": "node:mr/lua/zeipel",
+    "planetId": "region:lua"
+  },
+  "SolNode308": {
+    "nodeId": "node:mr/lua/apollo",
+    "planetId": "region:lua"
+  },
+  "SolNode309": {
+    "nodeId": "node:mr/lua/yuvarium",
+    "planetId": "region:lua"
+  },
+  "SolNode31": {
+    "nodeId": "node:mr/saturn/anthe",
+    "planetId": "planet:saturn"
+  },
+  "SolNode310": {
+    "nodeId": "node:mr/lua/circulus",
+    "planetId": "region:lua"
+  },
+  "SolNode32": {
+    "nodeId": "node:mr/saturn/tethys",
+    "planetId": "planet:saturn"
+  },
+  "SolNode33": {
+    "nodeId": "node:mr/uranus/ariel",
+    "planetId": "planet:uranus"
+  },
+  "SolNode34": {
+    "nodeId": "node:mr/uranus/sycorax",
+    "planetId": "planet:uranus"
+  },
+  "SolNode36": {
+    "nodeId": "node:mr/mars/martialis",
+    "planetId": "planet:mars"
+  },
+  "SolNode38": {
+    "nodeId": "node:mr/pluto/minthe",
+    "planetId": "planet:pluto"
+  },
+  "SolNode39": {
+    "nodeId": "node:mr/earth/everest",
+    "planetId": "planet:earth"
+  },
+  "SolNode4": {
+    "nodeId": "node:mr/pluto/acheron",
+    "planetId": "planet:pluto"
+  },
+  "SolNode400": {
+    "nodeId": "node:mr/void/teshub",
+    "planetId": "region:void"
+  },
+  "SolNode401": {
+    "nodeId": "node:mr/void/hepit",
+    "planetId": "region:void"
+  },
+  "SolNode402": {
+    "nodeId": "node:mr/void/taranis",
+    "planetId": "region:void"
+  },
+  "SolNode403": {
+    "nodeId": "node:mr/void/tiwaz",
+    "planetId": "region:void"
+  },
+  "SolNode404": {
+    "nodeId": "node:mr/void/stribog",
+    "planetId": "region:void"
+  },
+  "SolNode405": {
+    "nodeId": "node:mr/void/ani",
+    "planetId": "region:void"
+  },
+  "SolNode406": {
+    "nodeId": "node:mr/void/ukko",
+    "planetId": "region:void"
+  },
+  "SolNode407": {
+    "nodeId": "node:mr/void/oxomoco",
+    "planetId": "region:void"
+  },
+  "SolNode408": {
+    "nodeId": "node:mr/void/belenus",
+    "planetId": "region:void"
+  },
+  "SolNode409": {
+    "nodeId": "node:mr/void/mot",
+    "planetId": "region:void"
+  },
+  "SolNode41": {
+    "nodeId": "node:mr/mars/arval",
+    "planetId": "planet:mars"
+  },
+  "SolNode410": {
+    "nodeId": "node:mr/void/aten",
+    "planetId": "region:void"
+  },
+  "SolNode411": {
+    "nodeId": "node:mr/void/marduk",
+    "planetId": "region:void"
+  },
+  "SolNode412": {
+    "nodeId": "node:mr/void/mithra",
+    "planetId": "region:void"
+  },
+  "SolNode42": {
+    "nodeId": "node:mr/saturn/helene",
+    "planetId": "planet:saturn"
+  },
+  "SolNode43": {
+    "nodeId": "node:mr/pluto/cerberus",
+    "planetId": "planet:pluto"
+  },
+  "SolNode45": {
+    "nodeId": "node:mr/mars/ara",
+    "planetId": "planet:mars"
+  },
+  "SolNode450": {
+    "nodeId": "node:mr/mars/tyana-pass",
+    "planetId": "planet:mars"
+  },
+  "SolNode451": {
+    "nodeId": "node:mr/earth/sayas-visions",
+    "planetId": "planet:earth"
+  },
+  "SolNode46": {
+    "nodeId": "node:mr/mars/spear",
+    "planetId": "planet:mars"
+  },
+  "SolNode48": {
+    "nodeId": "node:mr/pluto/regna",
+    "planetId": "planet:pluto"
+  },
+  "SolNode49": {
+    "nodeId": "node:mr/neptune/larissa",
+    "planetId": "planet:neptune"
+  },
+  "SolNode50": {
+    "nodeId": "node:mr/saturn/numa",
+    "planetId": "planet:saturn"
+  },
+  "SolNode51": {
+    "nodeId": "node:mr/pluto/hades",
+    "planetId": "planet:pluto"
+  },
+  "SolNode53": {
+    "nodeId": "node:mr/jupiter/themisto",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode56": {
+    "nodeId": "node:mr/pluto/cypress-(caches)",
+    "planetId": "planet:pluto"
+  },
+  "SolNode57": {
+    "nodeId": "node:mr/neptune/sao",
+    "planetId": "planet:neptune"
+  },
+  "SolNode58": {
+    "nodeId": "node:mr/mars/hellas",
+    "planetId": "planet:mars"
+  },
+  "SolNode59": {
+    "nodeId": "node:mr/earth/eurasia",
+    "planetId": "planet:earth"
+  },
+  "SolNode6": {
+    "nodeId": "node:mr/neptune/despina",
+    "planetId": "planet:neptune"
+  },
+  "SolNode60": {
+    "nodeId": "node:mr/uranus/caliban",
+    "planetId": "planet:uranus"
+  },
+  "SolNode61": {
+    "nodeId": "node:mr/venus/ishtar-(caches)",
+    "planetId": "planet:venus"
+  },
+  "SolNode62": {
+    "nodeId": "node:mr/neptune/neso",
+    "planetId": "planet:neptune"
+  },
+  "SolNode63": {
+    "nodeId": "node:mr/earth/mantle",
+    "planetId": "planet:earth"
+  },
+  "SolNode64": {
+    "nodeId": "node:mr/uranus/umbriel",
+    "planetId": "planet:uranus"
+  },
+  "SolNode65": {
+    "nodeId": "node:mr/mars/gradivus-(caches)",
+    "planetId": "planet:mars"
+  },
+  "SolNode66": {
+    "nodeId": "node:mr/venus/unda",
+    "planetId": "planet:venus"
+  },
+  "SolNode67": {
+    "nodeId": "node:mr/saturn/dione",
+    "planetId": "planet:saturn"
+  },
+  "SolNode68": {
+    "nodeId": "node:mr/mars/vallis",
+    "planetId": "planet:mars"
+  },
+  "SolNode69": {
+    "nodeId": "node:mr/uranus/ophelia",
+    "planetId": "planet:uranus"
+  },
+  "SolNode70": {
+    "nodeId": "node:mr/saturn/cassini",
+    "planetId": "planet:saturn"
+  },
+  "SolNode701": {
+    "nodeId": "node:mr/eris/jordas-golem",
+    "planetId": "planet:eris"
+  },
+  "SolNode705": {
+    "nodeId": "node:mr/eris/mutalist-alad-v",
+    "planetId": "planet:eris"
+  },
+  "SolNode706": {
+    "nodeId": "node:mr/deimos/horend",
+    "planetId": "planet:deimos"
+  },
+  "SolNode707": {
+    "nodeId": "node:mr/deimos/hyf",
+    "planetId": "planet:deimos"
+  },
+  "SolNode708": {
+    "nodeId": "node:mr/deimos/phlegyas",
+    "planetId": "planet:deimos"
+  },
+  "SolNode709": {
+    "nodeId": "node:mr/deimos/dirus",
+    "planetId": "planet:deimos"
+  },
+  "SolNode710": {
+    "nodeId": "node:mr/deimos/formido-(caches)",
+    "planetId": "planet:deimos"
+  },
+  "SolNode711": {
+    "nodeId": "node:mr/deimos/terrorem",
+    "planetId": "planet:deimos"
+  },
+  "SolNode712": {
+    "nodeId": "node:mr/deimos/magnacidium",
+    "planetId": "planet:deimos"
+  },
+  "SolNode713": {
+    "nodeId": "node:mr/deimos/exequias",
+    "planetId": "planet:deimos"
+  },
+  "SolNode715": {
+    "nodeId": "node:mr/deimos/effervo",
+    "planetId": "planet:deimos"
+  },
+  "SolNode716": {
+    "nodeId": "node:mr/deimos/nex",
+    "planetId": "planet:deimos"
+  },
+  "SolNode717": {
+    "nodeId": "node:mr/deimos/persto",
+    "planetId": "planet:deimos"
+  },
+  "SolNode718": {
+    "nodeId": "node:mr/deimos/cambire",
+    "planetId": "planet:deimos"
+  },
+  "SolNode719": {
+    "nodeId": "node:mr/deimos/munio",
+    "planetId": "planet:deimos"
+  },
+  "SolNode72": {
+    "nodeId": "node:mr/pluto/outer-terminus",
+    "planetId": "planet:pluto"
+  },
+  "SolNode720": {
+    "nodeId": "node:mr/deimos/testudo",
+    "planetId": "planet:deimos"
+  },
+  "SolNode721": {
+    "nodeId": "node:mr/deimos/armatus",
+    "planetId": "planet:deimos"
+  },
+  "SolNode723": {
+    "nodeId": "node:mr/uranus/brutus",
+    "planetId": "planet:uranus"
+  },
+  "SolNode73": {
+    "nodeId": "node:mr/jupiter/ananke",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode74": {
+    "nodeId": "node:mr/jupiter/carme",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode740": {
+    "nodeId": "node:mr/jupiter/the-ropalolyst",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode741": {
+    "nodeId": "node:mr/kuva-fortress/koro",
+    "planetId": "region:kuva_fortress"
+  },
+  "SolNode742": {
+    "nodeId": "node:mr/kuva-fortress/nabuk",
+    "planetId": "region:kuva_fortress"
+  },
+  "SolNode743": {
+    "nodeId": "node:mr/kuva-fortress/rotuma",
+    "planetId": "region:kuva_fortress"
+  },
+  "SolNode744": {
+    "nodeId": "node:mr/kuva-fortress/taveuni",
+    "planetId": "region:kuva_fortress"
+  },
+  "SolNode745": {
+    "nodeId": "node:mr/kuva-fortress/tamu",
+    "planetId": "region:kuva_fortress"
+  },
+  "SolNode746": {
+    "nodeId": "node:mr/kuva-fortress/dakata-(caches)",
+    "planetId": "region:kuva_fortress"
+  },
+  "SolNode747": {
+    "nodeId": "node:mr/kuva-fortress/pago",
+    "planetId": "region:kuva_fortress"
+  },
+  "SolNode748": {
+    "nodeId": "node:mr/kuva-fortress/garus",
+    "planetId": "region:kuva_fortress"
+  },
+  "SolNode75": {
+    "nodeId": "node:mr/earth/cervantes-(caches)",
+    "planetId": "planet:earth"
+  },
+  "SolNode76": {
+    "nodeId": "node:mr/pluto/hydra",
+    "planetId": "planet:pluto"
+  },
+  "SolNode761": {
+    "nodeId": "node:mr/neptune/the-index-endurance-low-risk",
+    "planetId": "planet:neptune"
+  },
+  "SolNode762": {
+    "nodeId": "node:mr/neptune/the-index-endurance-medium-risk",
+    "planetId": "planet:neptune"
+  },
+  "SolNode763": {
+    "nodeId": "node:mr/neptune/the-index-endurance-high-risk",
+    "planetId": "planet:neptune"
+  },
+  "SolNode78": {
+    "nodeId": "node:mr/neptune/triton",
+    "planetId": "planet:neptune"
+  },
+  "SolNode79": {
+    "nodeId": "node:mr/earth/cambria",
+    "planetId": "planet:earth"
+  },
+  "SolNode801": {
+    "nodeId": "node:mr/sanctuary/sanctuary-onslaught",
+    "planetId": "region:sanctuary"
+  },
+  "SolNode802": {
+    "nodeId": "node:mr/sanctuary/elite-sanctuary-onslaught",
+    "planetId": "region:sanctuary"
+  },
+  "SolNode81": {
+    "nodeId": "node:mr/pluto/palus",
+    "planetId": "planet:pluto"
+  },
+  "SolNode82": {
+    "nodeId": "node:mr/saturn/calypso-(caches)",
+    "planetId": "planet:saturn"
+  },
+  "SolNode83": {
+    "nodeId": "node:mr/uranus/cressida",
+    "planetId": "planet:uranus"
+  },
+  "SolNode84": {
+    "nodeId": "node:mr/neptune/nereid",
+    "planetId": "planet:neptune"
+  },
+  "SolNode85": {
+    "nodeId": "node:mr/earth/gaia",
+    "planetId": "planet:earth"
+  },
+  "SolNode850": {
+    "nodeId": "node:mr/hollvania/legacyte-harvest",
+    "planetId": "region:hollvania"
+  },
+  "SolNode851": {
+    "nodeId": "node:mr/hollvania/hell-scrub-scaldra",
+    "planetId": "region:hollvania"
+  },
+  "SolNode852": {
+    "nodeId": "node:mr/hollvania/hell-scrub-techrot",
+    "planetId": "region:hollvania"
+  },
+  "SolNode853": {
+    "nodeId": "node:mr/hollvania/exterminate-scaldra",
+    "planetId": "region:hollvania"
+  },
+  "SolNode854": {
+    "nodeId": "node:mr/hollvania/exterminate-techrot",
+    "planetId": "region:hollvania"
+  },
+  "SolNode855": {
+    "nodeId": "node:mr/hollvania/faceoff-squad-vs-squad",
+    "planetId": "region:hollvania"
+  },
+  "SolNode856": {
+    "nodeId": "node:mr/hollvania/assassinate-h-09-tank",
+    "planetId": "region:hollvania"
+  },
+  "SolNode857": {
+    "nodeId": "node:mr/hollvania/faceoff-single-squad",
+    "planetId": "region:hollvania"
+  },
+  "SolNode858": {
+    "nodeId": "node:mr/hollvania/solstice-square",
+    "planetId": "region:hollvania"
+  },
+  "SolNode87": {
+    "nodeId": "node:mr/jupiter/ganymede",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode88": {
+    "nodeId": "node:mr/jupiter/adrastea-(caches)",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode89": {
+    "nodeId": "node:mr/earth/mariana",
+    "planetId": "planet:earth"
+  },
+  "SolNode9": {
+    "nodeId": "node:mr/uranus/rosalind",
+    "planetId": "planet:uranus"
+  },
+  "SolNode902": {
+    "nodeId": "node:mr/venus/montes",
+    "planetId": "planet:venus"
+  },
+  "SolNode903": {
+    "nodeId": "node:mr/earth/erpo",
+    "planetId": "planet:earth"
+  },
+  "SolNode904": {
+    "nodeId": "node:mr/mars/syrtis",
+    "planetId": "planet:mars"
+  },
+  "SolNode905": {
+    "nodeId": "node:mr/jupiter/galilea",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode906": {
+    "nodeId": "node:mr/saturn/pandora",
+    "planetId": "planet:saturn"
+  },
+  "SolNode907": {
+    "nodeId": "node:mr/uranus/caelus",
+    "planetId": "planet:uranus"
+  },
+  "SolNode908": {
+    "nodeId": "node:mr/neptune/salacia",
+    "planetId": "planet:neptune"
+  },
+  "SolNode93": {
+    "nodeId": "node:mr/saturn/keeler",
+    "planetId": "planet:saturn"
+  },
+  "SolNode94": {
+    "nodeId": "node:mr/mercury/apollodorus",
+    "planetId": "planet:mercury"
+  },
+  "SolNode96": {
+    "nodeId": "node:mr/saturn/titan",
+    "planetId": "planet:saturn"
+  },
+  "SolNode97": {
+    "nodeId": "node:mr/jupiter/amalthea",
+    "planetId": "planet:jupiter"
+  },
+  "SolNode98": {
+    "nodeId": "node:mr/uranus/desdemona-(caches)",
+    "planetId": "planet:uranus"
+  },
+  "SolNode99": {
+    "nodeId": "node:mr/mars/war",
+    "planetId": "planet:mars"
+  },
+  "TauNode102": {
+    "nodeId": "node:mr/fornax/assassination",
+    "planetId": "region:tau_fornax"
+  },
+  "TauNode103": {
+    "nodeId": "node:fornax/elder-rustgarden-to-manifold-90-bf-assassination",
+    "planetId": "region:tau_fornax"
+  },
+  "TauNode104": {
+    "nodeId": "node:mr/fornax/void-cascade",
+    "planetId": "region:tau_fornax"
+  },
+  "TauNode105": {
+    "nodeId": "node:fornax/elder-rustgarden-to-manifold-90-bf-void-cascade",
+    "planetId": "region:tau_fornax"
+  },
+  "TauNode112": {
+    "nodeId": "node:mr/fornax/mayhem",
+    "planetId": "region:tau_fornax"
+  },
+  "TauNode113": {
+    "nodeId": "node:fornax/manifold-90-bf-to-lastbloom-lounge-mayhem",
+    "planetId": "region:tau_fornax"
+  },
+  "TauNode120": {
+    "nodeId": "node:mr/fornax/racket",
+    "planetId": "region:tau_fornax"
+  },
+  "TauNode121": {
+    "nodeId": "node:fornax/elder-rustgarden-to-lastbloom-lounge-racket",
+    "planetId": "region:tau_fornax"
+  },
+  "TauNode122": {
+    "nodeId": "node:mr/fornax/spy",
+    "planetId": "region:tau_fornax"
+  },
+  "TauNode123": {
+    "nodeId": "node:fornax/elder-rustgarden-to-lastbloom-lounge-spy",
+    "planetId": "region:tau_fornax"
+  },
+  "TauNode124": {
+    "nodeId": "node:mr/fornax/survival",
+    "planetId": "region:tau_fornax"
+  },
+  "TauNode125": {
+    "nodeId": "node:fornax/manifold-90-bf-to-elder-rustgarden-survival",
+    "planetId": "region:tau_fornax"
+  },
+  "TauNode151": {
+    "nodeId": "node:mr/perita/olivine",
+    "planetId": "region:tau_perita"
+  },
+  "TauNode152": {
+    "nodeId": "node:mr/perita/ooid",
+    "planetId": "region:tau_perita"
+  },
+  "TauNode153": {
+    "nodeId": "node:mr/perita/garnet",
+    "planetId": "region:tau_perita"
+  },
+  "TauNode154": {
+    "nodeId": "node:mr/perita/silica",
+    "planetId": "region:tau_perita"
+  },
+  "TauNode155": {
+    "nodeId": "node:mr/perita/coral",
+    "planetId": "region:tau_perita"
+  },
+  "TauNode156": {
+    "nodeId": "node:mr/perita/basalt",
+    "planetId": "region:tau_perita"
+  },
+  "TradeHUB1": {
+    "nodeId": "node:hub/mars/maroos-bazaar",
+    "planetId": "planet:mars"
+  },
+  "UranusToNeptuneJunction": {
+    "nodeId": "node:junction_uranus_neptune",
+    "planetId": "planet:uranus"
+  },
+  "VenusToMercuryJunction": {
+    "nodeId": "node:junction_mercury_venus",
+    "planetId": "planet:venus"
+  },
+  "ZarimanHub": {
+    "nodeId": "node:hub/zariman/chrysalith",
+    "planetId": "region:zariman"
+  }
+}

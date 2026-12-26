@@ -17,6 +17,7 @@ import {
     type SearchDetailRef,
 } from "../../domain/search/searchDetailHash";
 import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
+import { openSearchDetailFromWorkspace } from "../../domain/search/searchDetailNavigation";
 import type { SyndicateState } from "../../domain/types";
 import {
     DESCENDIA_EVIDENCE_SOURCES,
@@ -35,6 +36,9 @@ export interface WorldStateDescendiaSectionProps {
     now: number;
     fetchedAt: number | null;
     initialFloor?: number | null;
+    /** Star Chart supplies its shared difficulty; World State keeps local controls. */
+    steelPathMode?: boolean;
+    spoilersRevealed?: boolean;
 }
 
 type DescendiaDifficulty = "normal" | "sp";
@@ -514,7 +518,7 @@ export function DescendiaPulseSummaryCard(props: {
 }
 
 export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProps): React.JSX.Element {
-    const { rotation, now, fetchedAt, initialFloor } = props;
+    const { rotation, now, fetchedAt, initialFloor, steelPathMode, spoilersRevealed } = props;
     const sectionTitleId = useId();
     const rootRef = useRef<HTMLDivElement | null>(null);
     const floorExpandButtonRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
@@ -661,7 +665,8 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
     const doneSet = useMemo(() => new Set(doneList), [doneList]);
     const rotationToken = useMemo(() => getDescendiaRotationToken(rotation), [rotation]);
 
-    const { difficulty, chapterFilter, expandedFloors, spoilerRevealed, activeFloor } = uiState;
+    const { chapterFilter, expandedFloors, spoilerRevealed, activeFloor } = uiState;
+    const difficulty = steelPathMode === undefined ? uiState.difficulty : steelPathMode ? "sp" : "normal";
     const expandedSet = useMemo(() => new Set(expandedFloors), [expandedFloors]);
 
     const fullRunKey = descendiaCompletionKey(rotationToken, difficulty, "full");
@@ -749,7 +754,9 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
             };
         });
         if (typeof window !== "undefined" && !parseSearchDetailHash(window.location.hash)) {
-            const nextHash = `#/world-state?tab=descendia&floor=${floorIndex}`;
+            const nextHash = steelPathMode === undefined
+                ? `#/world-state?tab=descendia&floor=${floorIndex}`
+                : `#/star-chart?realm=dark-refractory&floor=${floorIndex}`;
             const currentState =
                 window.history.state && typeof window.history.state === "object" ? window.history.state : {};
             window.history.replaceState(
@@ -795,19 +802,12 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
         ) {
             event.preventDefault();
             wasInSearchDetailRef.current = true;
-            const currentState =
-                window.history.state && typeof window.history.state === "object"
-                    ? (window.history.state as Record<string, unknown>)
-                    : {};
-            const nextState = { ...currentState, tennoHubSearchDetail: true };
-            const nextUrl = `${window.location.pathname}${window.location.search}${buildSearchDetailHash(ref)}`;
-            window.history.pushState(nextState, "", nextUrl);
-            window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
+            openSearchDetailFromWorkspace(ref);
         }
     };
 
     const difficultyTitle = difficulty === "sp" ? "Steel Path (Lv 165–186)" : "Normal (Lv 65–86)";
-    const spoilerLocked = isSpoilerGated && !spoilerRevealed;
+    const spoilerLocked = isSpoilerGated && !spoilersRevealed && !spoilerRevealed;
 
     if (spoilerLocked) {
         return (
@@ -982,7 +982,7 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
                         <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
                             Difficulty Track
                         </div>
-                        <WorkspaceSegmented className="w-full sm:w-fit">
+                        {steelPathMode === undefined && <WorkspaceSegmented className="w-full sm:w-fit">
                             <WorkspaceSegmentedButton
                                 active={difficulty === "normal"}
                                 onClick={() => setUiState((prev) => ({ ...prev, difficulty: "normal" }))}
@@ -997,7 +997,7 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
                             >
                                 Steel Path (Lv 165–186)
                             </WorkspaceSegmentedButton>
-                        </WorkspaceSegmented>
+                        </WorkspaceSegmented>}
                     </div>
 
                     <div className="space-y-2">

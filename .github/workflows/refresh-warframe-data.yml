@@ -90,6 +90,7 @@ jobs:
 
       - name: Validate acquisition and source references
         run: |
+          npm run validate:starchart
           npm run validate:sources
           npx tsx scripts/refreshAcquisitionVerificationIncremental.ts --check
           npm run audit:acquisition-complete

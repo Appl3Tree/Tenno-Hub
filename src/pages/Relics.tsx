@@ -33,6 +33,7 @@ import {
 import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
 import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
 import { useVaultTraderData } from "../lib/useVaultTraderData";
+import { getPendingRelicSearch } from "../store/starChartNav";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import { isWorldStateEntryActive, type Fissure, type VaultTrader } from "../lib/worldStateCache";
 import { RelicAcquisitionMethods } from "../components/acquisition/RelicAcquisitionMethods";
@@ -648,6 +649,18 @@ export default function RelicPlanner() {
     const [goalOnly, setGoalOnly] = useState(goalKeys.size > 0);
     const [showVaulted, setShowVaulted] = useState(false);
     const [ownedOnly, setOwnedOnly] = useState(false);
+    useEffect(() => {
+        const query = getPendingRelicSearch();
+        if (!query) return;
+        queueMicrotask(() => {
+            setTab("goals");
+            setEra("all");
+            setSearch(query);
+            setGoalOnly(false);
+            setShowVaulted(true);
+            setOwnedOnly(false);
+        });
+    }, []);
     const [expandAllRewards, setExpandAllRewards] = useState(false);
     const [fissureDifficulty, setFissureDifficulty] = useState<FissureDifficultyFilter>("all");
 

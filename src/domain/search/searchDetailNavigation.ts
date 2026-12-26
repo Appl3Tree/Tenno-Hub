@@ -1,4 +1,16 @@
-import { parseSearchDetailHash, type SearchDetailRef } from "./searchDetailHash";
+import { buildSearchDetailHash, parseSearchDetailHash, type SearchDetailRef } from "./searchDetailHash";
+
+/** Open a dossier while preserving the current workspace as its Back destination. */
+export function openSearchDetailFromWorkspace(ref: SearchDetailRef): void {
+    const { history, location } = window;
+    const current = history.state;
+    const state = {
+        ...(current && typeof current === "object" ? current as Record<string, unknown> : {}),
+        tennoHubSearchDetail: true,
+    };
+    history.pushState(state, "", `${location.pathname}${location.search}${buildSearchDetailHash(ref)}`);
+    window.dispatchEvent(new PopStateEvent("popstate", { state }));
+}
 
 export function searchDetailRefsEqual(a: SearchDetailRef | null, b: SearchDetailRef | null): boolean {
     return a?.kind === b?.kind && a?.id === b?.id;
