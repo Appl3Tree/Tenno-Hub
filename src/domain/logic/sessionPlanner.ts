@@ -1,5 +1,5 @@
 import type { DailyAllowanceProgress } from "../account/dailyAllowances";
-import { isAdversaryWeaponCatalogId } from "../catalog/adversaryBlueprintWrappers";
+import { isAdversaryHuntOnlyCatalogId } from "../catalog/adversaryBlueprintWrappers";
 import type { PageKey } from "../models/userState";
 import type { LiveOpportunity } from "./liveOpportunities";
 import type { ProgressionStep } from "./plannerEngine";
@@ -21,6 +21,7 @@ export interface SessionPlannerGoalInput {
     targetQty: number;
     ownedQty: number;
     remainingQty: number;
+    isAdversaryHuntOnly?: boolean;
 }
 
 export interface SessionPlannerMasteryInput {
@@ -164,7 +165,7 @@ export function buildExplainableSessionPlan(input: SessionPlannerInput): Session
     }
 
     const incompleteGoals = input.activeGoals.filter(
-        (g) => g.remainingQty > 0 && !isAdversaryWeaponCatalogId(g.catalogId),
+        (g) => g.remainingQty > 0 && !g.isAdversaryHuntOnly && !isAdversaryHuntOnlyCatalogId(g.catalogId),
     );
     if (incompleteGoals.length > 0) {
         const primaryGoal = incompleteGoals[0]!;

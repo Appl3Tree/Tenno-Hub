@@ -99,6 +99,18 @@ export const ADVERSARY_PARENT_WEAPON_IDS: ReadonlySet<string> = new Set<string>(
 
 const TECHNOCYTE_CODA_WEAPON_PREFIX = "items:/Lotus/Weapons/Infested/InfestedLich/";
 
+const ADVERSARY_HUNT_ONLY_EXACT_IDS: ReadonlySet<string> = new Set<string>([
+    "items:/Lotus/Types/Items/MiscItems/CodaWeaponBucks",
+    "items:/Lotus/Types/Items/PhotoBooth/PhotoboothTileRJLasXStadiumBossArena",
+    "items:/Lotus/Upgrades/Mods/Immortal/ImmortalWildcardMod",
+    "mods:/Lotus/Upgrades/Mods/Immortal/ImmortalWildcardMod",
+]);
+
+const ADVERSARY_HUNT_ONLY_PREFIXES: ReadonlyArray<string> = [
+    "items:/Lotus/Types/Recipes/ZanukaPet/",
+    "items:/Lotus/Types/Recipes/ZanukaPetParts/",
+];
+
 function normalizeWrapperLookupId(id: string): string {
     return id.startsWith("items:") ? id : `items:${id}`;
 }
@@ -125,6 +137,19 @@ export function isAdversaryWeaponCatalogId(id: string): boolean {
     return ADVERSARY_PARENT_WEAPON_IDS.has(normalized)
         || normalized.startsWith(TECHNOCYTE_CODA_WEAPON_PREFIX)
         || ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS.has(normalized);
+}
+
+/**
+ * Returns true for any Adversary weapon OR non-weapon item obtained solely from
+ * opportunistic Adversary hunts (`data:lich/*`), such as Live Heartcell, Sister
+ * Hound blueprints, and the Technocyte Coda wildcard mod.
+ */
+export function isAdversaryHuntOnlyCatalogId(id: string): boolean {
+    if (!id) return false;
+    if (isAdversaryWeaponCatalogId(id)) return true;
+    const normalized = id.includes(":") ? id : `items:${id}`;
+    if (ADVERSARY_HUNT_ONLY_EXACT_IDS.has(normalized)) return true;
+    return ADVERSARY_HUNT_ONLY_PREFIXES.some((prefix) => normalized.startsWith(prefix));
 }
 
 /**

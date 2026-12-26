@@ -5,6 +5,8 @@ import { buildFarmingSnapshot, isFarmableOverlapSource, isUsefulUnverifiedFarmin
 import { buildSharedRequirementPlan } from "../sharedRequirementEngine";
 import { buildCatalogSharedRequirementPlan } from "../sharedRequirementCatalog";
 import { PR } from "../../ids/prereqIds";
+import { isAdversaryHuntOnlyCatalogId, isAdversaryHuntSourceId } from "../../catalog/adversaryBlueprintWrappers";
+import acquisitionRouteSources from "../../../data/_generated/acquisition-route-sources.v2.auto.json";
 
 describe("farming access evidence", () => {
     it("keeps paid, PvP and exchange alternatives outside ordinary overlap rankings", () => {
@@ -84,6 +86,51 @@ describe("farming access evidence", () => {
         // Ordinary farmable mission item (Rhino Neuroptics Blueprint) remains in targeted and overlap farming
         expect(snapshot.targeted.some((line) => String(line.key) === rhinoNeuropticsBpId)).toBe(true);
         expect(snapshot.overlap.some((group) => group.items.some((item) => String(item.key) === rhinoNeuropticsBpId))).toBe(true);
+    });
+
+    it("excludes a directly pinned Live Heartcell from targeted and overlap farming and keeps isAdversaryHuntOnlyCatalogId in sync with data:lich/*-only catalog records", () => {
+        const liveHeartcellId = "items:/Lotus/Types/Items/MiscItems/CodaWeaponBucks";
+        const allUnlocked = Object.fromEntries(Object.values(PR).map((id) => [id, true]));
+        const sharedPlan = buildCatalogSharedRequirementPlan({
+            goals: [{ id: "g-heartcell", type: "item", catalogId: liveHeartcellId, qty: 10, isActive: true }],
+            inventory: {},
+            completedPrereqs: allUnlocked,
+            accessibilityMode: "accessible-only",
+            spoilerProtection: false,
+        });
+        const requirements: RequirementsResult = {
+            itemLines: [],
+            currencyLines: [],
+            sharedPlan,
+            stats: {
+                actionableItemCount: 0,
+                overlapItemCount: 0,
+                totalRemainingItems: 0,
+                totalRemainingCredits: 0,
+                totalRemainingPlatinum: 0,
+            },
+        };
+        const snapshot = buildFarmingSnapshot({
+            requirements,
+            completedPrereqs: allUnlocked,
+            accessibilityMode: "accessible-only",
+            spoilerProtection: false,
+        });
+
+        expect(snapshot.targeted).toEqual([]);
+        expect(snapshot.overlap).toEqual([]);
+        expect(snapshot.adversaryHunts.map((line) => String(line.key))).toEqual([liveHeartcellId]);
+        expect(isAdversaryHuntOnlyCatalogId(liveHeartcellId)).toBe(true);
+
+        const data = acquisitionRouteSources as { sourcePool: string[]; byCatalogId: Record<string, number[]> };
+        const unmappedHuntOnly: string[] = [];
+        for (const [catalogId, sourceIndexes] of Object.entries(data.byCatalogId)) {
+            if (sourceIndexes.length === 0) continue;
+            if (sourceIndexes.every((index) => isAdversaryHuntSourceId(data.sourcePool[index] ?? ""))) {
+                if (!isAdversaryHuntOnlyCatalogId(catalogId)) unmappedHuntOnly.push(catalogId);
+            }
+        }
+        expect(unmappedHuntOnly).toEqual([]);
     });
     const tracked = new Set(["quest_a", "quest_b"]);
     const row = (id: string, disposition: FarmingRouteAccess["prerequisitesDisposition"] = "known"): FarmingRouteAccess => ({

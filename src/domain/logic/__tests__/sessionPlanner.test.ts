@@ -205,4 +205,52 @@ describe("buildExplainableSessionPlan", () => {
         expect(mixedFarmStep?.title).toBe("Farm goal materials: Wisp Prime");
         expect(mixedFarmStep?.subtitle).toBe("1 remaining");
     });
+
+    it("excludes directly pinned Live Heartcell and other Adversary-hunt-only goals from Today's Plan", () => {
+        const heartcellOnly = buildExplainableSessionPlan(
+            makeBaseInput({
+                budgetMinutes: 60,
+                activeGoals: [
+                    {
+                        id: "goal-live-heartcell",
+                        catalogId: "items:/Lotus/Types/Items/MiscItems/CodaWeaponBucks",
+                        name: "Live Heartcell",
+                        targetQty: 10,
+                        ownedQty: 0,
+                        remainingQty: 10,
+                    },
+                ],
+            }),
+        );
+        const allSteps = [...heartcellOnly.selectedSteps, ...heartcellOnly.overflowSteps];
+        expect(allSteps.some((s) => s.category === "goal_farm")).toBe(false);
+
+        const mixedWithHeartcell = buildExplainableSessionPlan(
+            makeBaseInput({
+                budgetMinutes: 60,
+                activeGoals: [
+                    {
+                        id: "goal-live-heartcell",
+                        catalogId: "items:/Lotus/Types/Items/MiscItems/CodaWeaponBucks",
+                        name: "Live Heartcell",
+                        targetQty: 10,
+                        ownedQty: 0,
+                        remainingQty: 10,
+                    },
+                    {
+                        id: "goal-wisp-prime",
+                        catalogId: "items:/Lotus/Powersuits/Wisp/WispPrime",
+                        name: "Wisp Prime",
+                        targetQty: 1,
+                        ownedQty: 0,
+                        remainingQty: 1,
+                    },
+                ],
+            }),
+        );
+        const farmStep = [...mixedWithHeartcell.selectedSteps, ...mixedWithHeartcell.overflowSteps]
+            .find((s) => s.category === "goal_farm");
+        expect(farmStep?.id).toBe("goal:goal-wisp-prime");
+        expect(farmStep?.subtitle).toBe("1 remaining");
+    });
 });

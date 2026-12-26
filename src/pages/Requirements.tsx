@@ -42,7 +42,7 @@ import { PREREQ_REGISTRY } from "../catalog/prereqs/prereqRegistry";
 import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "../domain/logic/farmingPlannerAccess";
 import { getVisibleFarmingGoalLabelsById } from "../domain/logic/farmingGoalLabels";
-import { isAdversaryWeaponCatalogId } from "../domain/catalog/adversaryBlueprintWrappers";
+import { isAdversaryHuntOnlyCatalogId } from "../domain/catalog/adversaryBlueprintWrappers";
 import type { AcquisitionRoute } from "../domain/items/normalizedFarmingData";
 import { expectedEligibleRolls } from "../domain/items/expectedAcquisitionRolls";
 import type { CatalogId } from "../domain/catalog/loadFullCatalog";
@@ -1069,7 +1069,7 @@ export default function Requirements() {
                 .then((mod) => {
                     if (cancelled) return;
                     const farmableItemLines = requirements.itemLines.filter(
-                        (line) => !isAdversaryWeaponCatalogId(String(line.key)),
+                        (line) => !isAdversaryHuntOnlyCatalogId(String(line.key)),
                     );
                     const goalItems = farmableItemLines
                         .filter((line) => line.remaining > 0)
