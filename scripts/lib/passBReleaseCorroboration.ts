@@ -3689,7 +3689,7 @@ export function loadPassBReleaseCorroboration(
         & Partial<Pick<OnlineAcquisitionCorpus, "findDeDropRowsByItem" | "getDeManifest" | "getDeDropRows">>,
     identities: readonly PassBReleaseIdentity[],
 ): PassBReleaseCorroboration {
-    const read = (path: string) => existsSync(path) ? readFileSync(path, "utf8") : undefined;
+    const read = (path: string) => existsSync(path) ? readFileSync(path, "utf8").replace(/\r\n/g, "\n") : undefined;
     const pinned = (folder: string, name: string): PinnedFile | undefined => {
         const root = join(repoRoot, "external", folder, "raw");
         const sync = read(join(root, ".last-sync.json"));

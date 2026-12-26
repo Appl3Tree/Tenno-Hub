@@ -975,7 +975,7 @@ function publicExportQuoteIndex(
         let file = files.get(name);
         if (!file) {
             const bytes = fs.readFileSync(path.join(peDir, name));
-            file = { text: bytes.toString("utf8"), sha256: sha256SourceText(bytes) };
+            file = { text: bytes.toString("utf8").replace(/\r\n/g, "\n"), sha256: sha256SourceText(bytes) };
             files.set(name, file);
         }
         return file;

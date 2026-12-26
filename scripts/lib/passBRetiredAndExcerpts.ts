@@ -136,7 +136,7 @@ function nonPlayableExportReader(repoRoot: string) {
             const filename = path.join(dir, file);
             if (!fs.existsSync(filename)) return null;
             const bytes = fs.readFileSync(filename);
-            source = { text: bytes.toString("utf8"), sha256: sha256SourceText(bytes) };
+            source = { text: bytes.toString("utf8").replace(/\r\n/g, "\n"), sha256: sha256SourceText(bytes) };
             files.set(file, source);
         }
         const indent = group ? "        " : "    ";
