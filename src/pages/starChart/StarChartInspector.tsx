@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useShallow } from "zustand/react/shallow";
 import missionRewards from "../../../external/warframe-drop-data/raw/missionRewards.json";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { getCurrencyRewardsForSource } from "../../catalog/items/currencyRewards";
@@ -7,7 +8,7 @@ import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
 import { describePrereqCondition, PREREQ_REGISTRY, type PrereqDef } from "../../catalog/prereqs/prereqRegistry";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { isAdversaryBlueprintWrapperId } from "../../domain/catalog/adversaryBlueprintWrappers";
-import { getCanonicalCatalogId, getCatalogIdentityIds } from "../../domain/catalog/catalogIdentity";
+import { getCanonicalCatalogId } from "../../domain/catalog/catalogIdentity";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { getRelicByKey } from "../../domain/catalog/relicCatalog";
 import { isNonPlayableCatalogRecord } from "../../domain/catalog/unreleasedCatalogRecords";
@@ -16,7 +17,7 @@ import { getExportRegionJunctionMeta } from "../../domain/catalog/starChart/expo
 import { getDropSourcesForStarChartNode } from "../../domain/catalog/starChart/nodeDropSourceMap";
 import { getRegionResourceProfile } from "../../domain/catalog/starChart/regionResources";
 import { tracksStarChartClear } from "../../domain/logic/starChartMastery";
-import { getGoalCatalogKindForCatalogId, getOwnedCountForCatalogId, getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
+import { getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
 import { PR } from "../../domain/ids/prereqIds";
 import type { SourceId } from "../../domain/ids/sourceIds";
 import { currencyRewardDisplayName, currencySourceForStarChartNode, type CurrencyReward } from "../../domain/items/currencyRewardData";
@@ -25,7 +26,6 @@ import { isTimedBoosterEffectId } from "../../domain/items/timedBoosterEffects";
 import { getSteelPathEnemyLevels } from "../../domain/logic/steelPathScaling";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
 import type { StarChartNode, StarChartPlanet } from "../../domain/models/starChart";
-import type { Inventory } from "../../domain/types";
 import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
 import { openSearchDetailFromWorkspace } from "../../domain/search/searchDetailNavigation";
 import { useBelowLgViewport } from "../../lib/useIsMobileViewport";
@@ -35,8 +35,18 @@ import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
 import { formatSourceDisplayLabel } from "../../utils/sourceLabels";
 import { EMPTY_NODE_COMPLETED, VORS_PRIZE_IMPLIES_COMPLETED, groupPlanetNodesForDisplay, type NodeGroup } from "./starChartMapData";
 import { buildSourceToItemsIndex, itemNameKey, safeNormalizeSourceId, type ItemRow } from "./starChartUtils";
+import {
+    canInlineStepRewardCount,
+    getRecordedRewardStock,
+    getRewardItemStatus,
+    hasRecordedArcaneRankData,
+    matchesRewardStatusFilter,
+    type RewardItemStatus,
+    type RewardStatusFilter,
+} from "./starChartRewardStatus";
 
 const CONTROL = "inline-flex min-h-11 min-w-11 max-w-full items-center justify-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)] aria-disabled:opacity-60";
+const ACTION_SM = "inline-flex min-h-9 max-w-full items-center justify-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-strong)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:bg-[color:var(--wf-hover)] aria-disabled:opacity-55";
 const FIELD = "min-h-11 w-full min-w-0 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 text-sm text-[color:var(--wf-text-strong)]";
 const CARD = "space-y-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3";
 const HEADING = "text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-strong)]";
@@ -314,68 +324,229 @@ function collectLoot(tab: RewardTab, knownRolls: readonly Roll[]): LootRow[] {
     return rows;
 }
 
-function getRecordedRewardStock(catalogId: CatalogId, inventory: Inventory): number | null {
-    const count = getOwnedCountForCatalogId(catalogId, inventory);
-    const { counts, quantitySources } = inventory;
-    const recorded = count > 0 || getCatalogIdentityIds(catalogId).some((id) =>
-        Object.hasOwn(counts, id) || (quantitySources && Object.hasOwn(quantitySources, id)));
-    return recorded ? count : null;
+function isOwnableRewardId(catalogId: CatalogId | null): catalogId is CatalogId {
+    return catalogId !== null && !isNonPlayableCatalogRecord(catalogId)
+        && !isAdversaryBlueprintWrapperId(catalogId) && !isTimedBoosterEffectId(catalogId);
 }
 
-function RewardItem({ row, steelPathMode, showTable, closeOnNavigation }: { row: LootRow; steelPathMode: boolean; showTable: boolean; closeOnNavigation: () => void }) {
+function setRewardOwnedCount(catalogId: CatalogId, kind: RewardItemStatus["kind"], nextCount: number) {
+    const store = useTrackerStore.getState();
+    const safeCount = Math.max(0, Math.floor(nextCount));
+    const path = catalogId.slice(catalogId.indexOf(":") + 1);
+    if (kind === "arcane") {
+        // Never overwrite existing Arcane rank distributions or unknown-rank copies from a flat stepper.
+        if (safeCount !== 1 || hasRecordedArcaneRankData(store.state.inventory, path)) return;
+        store.setArcaneRankInventory(path, { "0": 1 }, 0);
+        return;
+    }
+    if (kind === "mod") store.setModCount(path, safeCount, 0);
+    else store.setCount(catalogId, safeCount);
+}
+
+function RewardItem({
+    row,
+    itemStatus,
+    steelPathMode,
+    showTable,
+    closeOnNavigation,
+}: {
+    row: LootRow;
+    itemStatus: RewardItemStatus | null;
+    steelPathMode: boolean;
+    showTable: boolean;
+    closeOnNavigation: () => void;
+}) {
     const { name, catalogId, slots, roll, relicKey } = row;
-    const kind = catalogId ? getGoalCatalogKindForCatalogId(catalogId) : "item";
-    const ownable = catalogId !== null && !isNonPlayableCatalogRecord(catalogId)
-        && !isAdversaryBlueprintWrapperId(catalogId) && !isTimedBoosterEffectId(catalogId);
+    const ownable = isOwnableRewardId(catalogId) && itemStatus !== null;
     const detail = catalogId ? getSearchDetailRefForCatalogId(catalogId) : null;
-    const owned = useTrackerStore(({ state }) => ownable && catalogId ? getRecordedRewardStock(catalogId, state.inventory) : null);
-    const inGoals = useTrackerStore(({ state }) => ownable && state.goals.some((goal) => goal.isActive !== false && getCanonicalCatalogId(goal.catalogId) === catalogId));
-    const status = roll?.table.isEvent ? "Event table · current availability unconfirmed" : null;
+    const eventNote = roll?.table.isEvent ? "Event table · current availability unconfirmed" : null;
     const rotationLabel = roll?.rotation ? `Rotation ${roll.rotation}` : "Mission completion";
-    const quantity = owned === null ? "Stock unrecorded" : `Owned: ${owned.toLocaleString()}`;
+    const ownedCount = itemStatus?.ownedCount ?? null;
+    const isOwned = itemStatus?.isOwned ?? false;
+    const masteryTarget = itemStatus?.masteryTarget ?? null;
+    const isMastered = itemStatus?.isMastered ?? false;
+    const parentStatus = itemStatus?.parentStatus ?? null;
+    const parentOwnedCount = itemStatus?.parentOwnedCount ?? null;
+    const inGoals = itemStatus?.inGoals ?? false;
+    const canToggleMastery = ownable && (masteryTarget?.kind === "direct" || masteryTarget?.kind === "parent");
+
     return (
-        <li className="flex flex-col gap-2 border-b border-[color:var(--wf-border-subtle)] py-2 last:border-0">
-            <div className="flex min-w-0 items-center gap-2">
+        <li className="flex flex-col gap-2 border-b border-[color:var(--wf-border-subtle)] py-2.5 last:border-0">
+            <div className="flex min-w-0 items-start gap-2.5">
                 <CatalogThumb catalogId={catalogId} name={name} size="xs" />
-                <div className="min-w-0">
-                    <div className="font-medium text-[color:var(--wf-text-strong)]">{name}</div>
-                    {ownable && <div className={MUTED}>{quantity}</div>}
+                <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                        <span className={`wrap-anywhere text-sm font-semibold ${isMastered || isOwned ? "text-[color:var(--wf-text)]" : "text-[color:var(--wf-text-strong)]"}`}>
+                            {name}
+                        </span>
+                        {ownable && (
+                            <span
+                                className={`inline-flex items-center rounded border px-1.5 py-px font-mono text-[10px] font-medium tabular-nums ${
+                                    isOwned
+                                        ? "border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]"
+                                }`}
+                            >
+                                {ownedCount === null ? "Unrecorded" : `Have ${ownedCount.toLocaleString()}`}
+                            </span>
+                        )}
+                        {masteryTarget?.kind === "direct" && (
+                            <span
+                                className={`inline-flex items-center rounded border px-1.5 py-px text-[10px] font-semibold ${
+                                    isMastered
+                                        ? "border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]"
+                                }`}
+                            >
+                                {isMastered ? "✓ Mastered" : "Unmastered"}
+                            </span>
+                        )}
+                        {masteryTarget?.kind === "parent" && parentStatus === "mastered" && (
+                            <span className="inline-flex items-center rounded border border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] px-1.5 py-px text-[10px] font-semibold text-[color:var(--wf-success)]">
+                                ✓ {masteryTarget.name} mastered
+                            </span>
+                        )}
+                        {masteryTarget?.kind === "parent" && parentStatus === "owned" && (
+                            <span className="inline-flex items-center rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-px text-[10px] font-semibold text-[color:var(--wf-accent-text)]">
+                                {masteryTarget.name} owned
+                            </span>
+                        )}
+                        {masteryTarget?.kind === "consumable" && parentOwnedCount !== null && (
+                            <span className="inline-flex items-center rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-px font-mono text-[10px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                Built ×{parentOwnedCount.toLocaleString()}
+                            </span>
+                        )}
+                        {inGoals && (
+                            <span className="inline-flex items-center rounded border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] px-1.5 py-px text-[10px] font-semibold text-[color:var(--wf-warning)]">
+                                In Goals
+                            </span>
+                        )}
+                    </div>
+                    {slots && roll ? (
+                        <p className="text-xs leading-relaxed text-[color:var(--wf-text-muted)]">
+                            {showTable && `${roll.table.name} · `}
+                            {roll.table.variant === "extra" ? "Steel Path table · " : roll.table.variant === "caches" ? "Caches · " : steelPathMode ? "Normal table · " : ""}
+                            {rotationLabel} · {slots.length > 1 ? "Published slot chances: " : ""}
+                            {slots.map(({ chance, rarity }) => `${typeof chance === "number" && Number.isFinite(chance) ? `${NUMBER.format(chance)}%` : "chance not published"}${rarity && rarity !== "Unknown" ? ` (${rarity})` : ""}`).join(" / ")}
+                            {slots.length > 1 ? " per table roll" : ""}
+                            {eventNote && ` · ${eventNote}`}
+                        </p>
+                    ) : <p className="text-xs text-[color:var(--wf-text-muted)]">Chance not published here.</p>}
                 </div>
             </div>
-            {slots && roll ? (
-                <p className={MUTED}>
-                    {showTable && `${roll.table.name} · `}
-                    {roll.table.variant === "extra" ? "Steel Path table · " : roll.table.variant === "caches" ? "Caches · " : steelPathMode ? "Normal table · " : ""}
-                    {rotationLabel} · {slots.length > 1 ? "Published slot chances: " : ""}
-                    {slots.map(({ chance, rarity }) => `${typeof chance === "number" && Number.isFinite(chance) ? `${NUMBER.format(chance)}%` : "chance not published"}${rarity && rarity !== "Unknown" ? ` (${rarity})` : ""}`).join(" / ")}
-                    {slots.length > 1 ? " per table roll" : ""}
-                    {status && ` · ${status}`}
-                </p>
-            ) : <p className={MUTED}>Chance not published here.</p>}
-            {(detail || relicKey || ownable) && <div className="flex flex-wrap gap-1.5">
-                {detail && <button type="button" className={CONTROL} aria-label={`Dossier for ${name}`} onClick={() => {
-                    closeOnNavigation();
-                    openSearchDetailFromWorkspace(detail);
-                }}>Dossier</button>}
-                {relicKey && <button type="button" className={CONTROL} aria-label={`Relic Planner for ${name}`} onClick={() => {
-                    setPendingRelicSearch(relicKey);
-                    closeOnNavigation();
-                    useTrackerStore.getState().setActivePage("relic_planner");
-                }}>Relic Planner</button>}
-                {ownable && catalogId && <>
-                    <button type="button" className={CONTROL} aria-label={`${inGoals ? "In Goals" : "Add to Goals"}: ${name}`} aria-disabled={inGoals || undefined} onClick={() => {
-                        if (!inGoals) useTrackerStore.getState().addGoalCatalog(catalogId, 1, kind);
-                    }}>{inGoals ? "In Goals" : "Add to Goals"}</button>
-                    <button type="button" className={CONTROL} aria-label={`${owned ? "Mark unowned" : "Mark owned"}: ${name}`} onClick={() => {
-                        const store = useTrackerStore.getState();
-                        const count = owned ? 0 : 1;
-                        const path = catalogId.slice(catalogId.indexOf(":") + 1);
-                        if (kind === "arcane") store.setArcaneRankInventory(path, count ? { "0": count } : {});
-                        else if (kind === "mod") store.setModCount(path, count, 0);
-                        else store.setCount(catalogId, count);
-                    }}>{owned ? "Mark unowned" : "Mark owned"}</button>
-                </>}
-            </div>}
+            {(detail || relicKey || ownable) && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                    {ownable && catalogId && itemStatus && (
+                        isOwned ? (
+                            canInlineStepRewardCount(itemStatus) ? (
+                                <div className="inline-flex min-h-9 items-center overflow-hidden rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-xs tabular-nums">
+                                    <button
+                                        type="button"
+                                        aria-label={`Decrease owned count: ${name}`}
+                                        onClick={() => setRewardOwnedCount(catalogId, itemStatus.kind, (ownedCount ?? 1) - 1)}
+                                        className="inline-flex min-h-9 min-w-8 items-center justify-center px-2 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                                    >
+                                        −
+                                    </button>
+                                    <span className="border-x border-[color:var(--wf-border-subtle)] px-2 font-mono font-semibold text-[color:var(--wf-text-strong)]">
+                                        {(ownedCount ?? 0).toLocaleString()}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        aria-label={`Increase owned count: ${name}`}
+                                        onClick={() => setRewardOwnedCount(catalogId, itemStatus.kind, (ownedCount ?? 0) + 1)}
+                                        className="inline-flex min-h-9 min-w-8 items-center justify-center px-2 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                                    >
+                                        +
+                                    </button>
+                                </div>
+                            ) : (
+                                <button
+                                    type="button"
+                                    className={ACTION_SM}
+                                    aria-label={`Edit Arcane ranks: ${name}`}
+                                    onClick={() => {
+                                        useTrackerStore.getState().setActivePage("arcanes");
+                                        closeOnNavigation();
+                                    }}
+                                >
+                                    Edit ranks
+                                </button>
+                            )
+                        ) : (
+                            <button
+                                type="button"
+                                className={ACTION_SM}
+                                aria-label={`Mark owned: ${name}`}
+                                onClick={() => setRewardOwnedCount(catalogId, itemStatus.kind, 1)}
+                            >
+                                Mark owned
+                            </button>
+                        )
+                    )}
+                    {canToggleMastery && masteryTarget && (
+                        <button
+                            type="button"
+                            aria-pressed={isMastered}
+                            aria-label={`${isMastered ? "Unmark mastered" : "Mark mastered"}: ${masteryTarget.name}`}
+                            onClick={() => {
+                                const store = useTrackerStore.getState();
+                                if (masteryTarget.isOverLevel) store.setOverLevelMastered(masteryTarget.catalogId, !isMastered);
+                                else store.setMastered(masteryTarget.catalogId, !isMastered);
+                            }}
+                            className={`inline-flex min-h-9 max-w-full items-center justify-center rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
+                                isMastered
+                                    ? "border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)] hover:opacity-90"
+                                    : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-accent-border)] hover:bg-[color:var(--wf-hover)]"
+                            }`}
+                        >
+                            {masteryTarget.kind === "direct"
+                                ? (isMastered ? "✓ Mastered" : "Mark Mastered")
+                                : (isMastered ? `✓ ${masteryTarget.name} mastered` : `Mark ${masteryTarget.name} mastered`)}
+                        </button>
+                    )}
+                    {ownable && catalogId && itemStatus && (
+                        <button
+                            type="button"
+                            className={ACTION_SM}
+                            aria-label={`${inGoals ? "In Goals" : "Add to Goals"}: ${name}`}
+                            aria-disabled={inGoals || undefined}
+                            onClick={() => {
+                                if (!inGoals) useTrackerStore.getState().addGoalCatalog(catalogId, 1, itemStatus.kind);
+                            }}
+                        >
+                            {inGoals ? "In Goals" : "Add to Goals"}
+                        </button>
+                    )}
+                    {detail && (
+                        <button
+                            type="button"
+                            className={ACTION_SM}
+                            aria-label={`Dossier for ${name}`}
+                            onClick={() => {
+                                closeOnNavigation();
+                                openSearchDetailFromWorkspace(detail);
+                            }}
+                        >
+                            Dossier
+                        </button>
+                    )}
+                    {relicKey && (
+                        <button
+                            type="button"
+                            className={ACTION_SM}
+                            aria-label={`Relic Planner for ${name}`}
+                            onClick={() => {
+                                setPendingRelicSearch(relicKey);
+                                closeOnNavigation();
+                                useTrackerStore.getState().setActivePage("relic_planner");
+                            }}
+                        >
+                            Relic Planner
+                        </button>
+                    )}
+                </div>
+            )}
         </li>
     );
 }
@@ -473,22 +644,71 @@ function RewardList({ tab, loot, currency, steelPathMode, closeOnNavigation }: {
 }) {
     const [query, setQuery] = useState("");
     const [rotation, setRotation] = useState("");
+    const [statusFilter, setStatusFilter] = useState<RewardStatusFilter>("all");
     const [visibleLimit, setVisibleLimit] = useState(100);
+    const [inventory, mastery, goals] = useTrackerStore(useShallow((store) => [
+        store.state.inventory,
+        store.state.mastery,
+        store.state.goals,
+    ] as const));
     const q = itemNameKey(query);
     const availableCurrency = useMemo(() => currency?.rewards.filter((reward) => {
         const scope = tab.currencyRotations?.get(reward.sourceId);
         return tab.currencySources.includes(reward.sourceId) && (!scope || scope.has(reward.context.rotation ?? ""));
     }) ?? [], [currency, tab]);
     const currencyLabels = useMemo(() => new Set(availableCurrency.map((reward) => `${reward.sourceId}|${reward.context.rotation ?? ""}|${itemNameKey(reward.sourceLabel)}`)), [availableCurrency]);
-    const lootRows = loot.filter((row) => !row.roll || !currencyLabels.has(`${row.roll.table.nodeSource}|${row.roll.rotation ?? ""}|${itemNameKey(row.name)}`));
-    const matches = lootRows.filter((row) => (!rotation || row.roll?.rotation === rotation) && (!q || itemNameKey(row.name).includes(q) || row.catalogId?.toLowerCase().includes(q)));
+    const lootRows = useMemo(
+        () => loot.filter((row) => !row.roll || !currencyLabels.has(`${row.roll.table.nodeSource}|${row.roll.rotation ?? ""}|${itemNameKey(row.name)}`)),
+        [currencyLabels, loot],
+    );
+    const statusByKey = useMemo(() => {
+        const map = new Map<string, RewardItemStatus | null>();
+        for (const row of lootRows) {
+            map.set(row.key, isOwnableRewardId(row.catalogId) ? getRewardItemStatus(row.catalogId, inventory, mastery, goals) : null);
+        }
+        return map;
+    }, [goals, inventory, lootRows, mastery]);
+    const summary = useMemo(() => {
+        const uniqueOwnable = new Set<string>();
+        const uniqueOwned = new Set<string>();
+        const masterableTargets = new Set<string>();
+        const masteredTargets = new Set<string>();
+        for (const row of lootRows) {
+            const st = statusByKey.get(row.key);
+            if (!st || !row.catalogId) continue;
+            const cid = getCanonicalCatalogId(row.catalogId);
+            uniqueOwnable.add(cid);
+            if (st.isOwned) uniqueOwned.add(cid);
+            if (st.masteryTarget && (st.masteryTarget.kind === "direct" || st.masteryTarget.kind === "parent")) {
+                masterableTargets.add(st.masteryTarget.catalogId);
+                if (st.isMastered) masteredTargets.add(st.masteryTarget.catalogId);
+            }
+        }
+        return {
+            ownable: uniqueOwnable.size,
+            owned: uniqueOwned.size,
+            masterable: masterableTargets.size,
+            mastered: masteredTargets.size,
+        };
+    }, [lootRows, statusByKey]);
+    const matches = lootRows.filter((row) =>
+        (!rotation || row.roll?.rotation === rotation)
+        && (!q || itemNameKey(row.name).includes(q) || row.catalogId?.toLowerCase().includes(q))
+        && matchesRewardStatusFilter(statusByKey.get(row.key) ?? null, statusFilter));
     const filteredCurrency = availableCurrency.filter((reward) => (!rotation || reward.context.rotation === rotation)
         && (!q || itemNameKey(reward.sourceLabel).includes(q) || itemNameKey(currencyRewardDisplayName(reward)).includes(q)));
     const hasRotations = tab.rolls.some((roll) => roll.rotation);
     const showTable = tab.rolls.some((roll) => roll.table !== tab.rolls[0]?.table);
     return <div className="space-y-3">
-        <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,auto)]">
-            <input type="search" className={FIELD} placeholder="Filter items by name or ID…" aria-label="Filter rewards by name or ID" value={query} onChange={(event) => setQuery(event.target.value)} />
+        <div className="grid gap-2 sm:grid-cols-2">
+            <input type="search" className={`${FIELD} sm:col-span-2`} placeholder="Filter items by name or ID…" aria-label="Filter rewards by name or ID" value={query} onChange={(event) => setQuery(event.target.value)} />
+            <select className={FIELD} value={statusFilter} aria-label="Reward ownership status" onChange={(event) => setStatusFilter(event.currentTarget.value as RewardStatusFilter)}>
+                <option value="all">All statuses</option>
+                <option value="needed">Still needed</option>
+                <option value="owned">Owned</option>
+                <option value="mastered">Mastered</option>
+                <option value="unmastered">Unmastered</option>
+            </select>
             {hasRotations && <select className={FIELD} value={rotation} aria-label="Reward rotation" onChange={(event) => setRotation(event.target.value)}>
                 <option value="">All rotations</option>
                 {ROTATIONS.filter((letter) => tab.rolls.some((roll) => roll.rotation === letter)).map((letter) => <option key={letter} value={letter}>Rotation {letter}</option>)}
@@ -506,10 +726,28 @@ function RewardList({ tab, loot, currency, steelPathMode, closeOnNavigation }: {
         {currency?.incomplete && <p className="text-sm text-[color:var(--wf-warning)]">Some currency reward data could not be loaded.</p>}
         <CurrencyRewards rewards={filteredCurrency} steelPathMode={steelPathMode} />
         <section className={CARD}>
-            <h3 className={HEADING}>{hasRotations ? "Rewards by rotation" : "Obtainable here"}</h3>
-            {matches.length === 0 ? <p className={MUTED}>{q || rotation ? "No matching item rewards for these filters." : "No item rewards are mapped here."}</p> : <>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className={HEADING}>{hasRotations ? "Rewards by rotation" : "Obtainable here"}</h3>
+                {summary.ownable > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] tabular-nums">
+                        <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-1.5 py-px font-medium text-[color:var(--wf-text-muted)]">
+                            Owned {summary.owned}/{summary.ownable}
+                        </span>
+                        {summary.masterable > 0 && (
+                            <span className={`rounded border px-1.5 py-px font-medium ${
+                                summary.mastered === summary.masterable
+                                    ? "border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)]"
+                            }`}>
+                                Mastered {summary.mastered}/{summary.masterable}
+                            </span>
+                        )}
+                    </div>
+                )}
+            </div>
+            {matches.length === 0 ? <p className={MUTED}>{q || rotation || statusFilter !== "all" ? "No matching item rewards for these filters." : "No item rewards are mapped here."}</p> : <>
                 <p className={MUTED}>Showing {Math.min(visibleLimit, matches.length).toLocaleString()} of {lootRows.length.toLocaleString()} item rows</p>
-                <ul>{matches.slice(0, visibleLimit).map((row) => <RewardItem key={row.key} row={row} steelPathMode={steelPathMode} showTable={showTable} closeOnNavigation={closeOnNavigation} />)}</ul>
+                <ul>{matches.slice(0, visibleLimit).map((row) => <RewardItem key={row.key} row={row} itemStatus={statusByKey.get(row.key) ?? null} steelPathMode={steelPathMode} showTable={showTable} closeOnNavigation={closeOnNavigation} />)}</ul>
                 {matches.length > visibleLimit && <button type="button" className={CONTROL} onClick={() => setVisibleLimit((limit) => limit + 100)}>Show more rewards</button>}
             </>}
         </section>

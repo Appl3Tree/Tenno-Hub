@@ -15,6 +15,7 @@ import {
     getActivityDisplayRealm,
     resolveLiveKindFilter,
 } from "./starChartModeDirectory";
+import type { ActivityDropProgress } from "./starChartRewardStatus";
 
 type DirectoryPane = "browse" | "live";
 
@@ -23,6 +24,7 @@ export function StarChartModesView({
     planetNames,
     selectedActivityId,
     wantedIds,
+    dropProgressByActivityId,
     liveRows,
     liveByActivityId,
     hasWorldState,
@@ -37,6 +39,7 @@ export function StarChartModesView({
     planetNames: ReadonlyMap<string, string>;
     selectedActivityId?: string;
     wantedIds: ReadonlySet<string>;
+    dropProgressByActivityId?: ReadonlyMap<string, ActivityDropProgress>;
     liveRows: readonly StarChartLiveActivity[];
     liveByActivityId: ReadonlyMap<string, readonly StarChartLiveActivity[]>;
     hasWorldState: boolean;
@@ -59,8 +62,9 @@ export function StarChartModesView({
             .find((name) => name && !name.toLowerCase().includes(realmLabel.toLowerCase()) && !name.toLowerCase().includes("relay"));
         const liveCount = liveByActivityId.get(activity.id)?.length ?? 0;
         const hasWanted = wantedIds.has(activity.id);
-        return { activity, displayRealm, realmLabel, primaryHost, liveCount, hasWanted };
-    }), [activities, liveByActivityId, planetNames, wantedIds]);
+        const dropProgress = dropProgressByActivityId?.get(activity.id);
+        return { activity, displayRealm, realmLabel, primaryHost, liveCount, hasWanted, dropProgress };
+    }), [activities, dropProgressByActivityId, liveByActivityId, planetNames, wantedIds]);
 
     const categoryCounts = useMemo(() => {
         const counts = new Map<StarChartActivityCategory, number>();
@@ -324,8 +328,10 @@ export function StarChartModesView({
                                     </header>
 
                                     <ul className="divide-y divide-[color:var(--wf-border-subtle)] overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]">
-                                        {items.map(({ activity, realmLabel, primaryHost, liveCount, hasWanted }) => {
+                                        {items.map(({ activity, realmLabel, primaryHost, liveCount, hasWanted, dropProgress }) => {
                                             const isSelected = selectedActivityId === activity.id;
+                                            const showOwnedPill = Boolean(dropProgress && dropProgress.total > 0 && dropProgress.owned > 0);
+                                            const showMasteredPill = Boolean(dropProgress && dropProgress.masterableTotal > 0 && dropProgress.mastered > 0);
                                             return (
                                                 <li key={activity.id} className="min-w-0">
                                                     <button
@@ -364,16 +370,34 @@ export function StarChartModesView({
                                                             </p>
                                                         </div>
 
-                                                        <span
-                                                            aria-hidden="true"
-                                                            className={`shrink-0 text-sm font-semibold transition-transform ${
-                                                                isSelected
-                                                                    ? "text-[color:var(--wf-selection-text)]"
-                                                                    : "text-[color:var(--wf-text-muted)] group-hover:translate-x-0.5 group-hover:text-[color:var(--wf-text-strong)]"
-                                                            }`}
-                                                        >
-                                                            ›
-                                                        </span>
+                                                        <div className="flex shrink-0 items-center gap-1.5">
+                                                            {showMasteredPill && dropProgress && (
+                                                                <span
+                                                                    className={`hidden rounded border px-1.5 py-px text-[10px] font-semibold tabular-nums sm:inline-flex ${
+                                                                        dropProgress.mastered === dropProgress.masterableTotal
+                                                                            ? "border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]"
+                                                                    }`}
+                                                                >
+                                                                    {dropProgress.mastered === dropProgress.masterableTotal ? "✓ " : ""}{dropProgress.mastered}/{dropProgress.masterableTotal} mastered
+                                                                </span>
+                                                            )}
+                                                            {showOwnedPill && dropProgress && (
+                                                                <span className="hidden rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-px font-mono text-[10px] tabular-nums text-[color:var(--wf-text-muted)] sm:inline-flex">
+                                                                    {dropProgress.owned}/{dropProgress.total} owned
+                                                                </span>
+                                                            )}
+                                                            <span
+                                                                aria-hidden="true"
+                                                                className={`text-sm font-semibold transition-transform ${
+                                                                    isSelected
+                                                                        ? "text-[color:var(--wf-selection-text)]"
+                                                                        : "text-[color:var(--wf-text-muted)] group-hover:translate-x-0.5 group-hover:text-[color:var(--wf-text-strong)]"
+                                                                }`}
+                                                            >
+                                                                ›
+                                                            </span>
+                                                        </div>
                                                     </button>
                                                 </li>
                                             );
