@@ -58,6 +58,7 @@ import {
     type ScopedAcquisitionClaim,
 } from "./lib/acquisitionReauditSchema";
 import { dataSourceId } from "./lib/normalizedAcquisitionRoutes";
+import { sha256SourceText } from "./lib/sourceTextHash";
 import { modTableFingerprint, normalizeOfficialMissionRows, type OfficialRow } from "./lib/officialDropTables";
 import { linkOfficialModTables } from "./lib/officialModTableCrosswalk";
 import {
@@ -974,7 +975,7 @@ function publicExportQuoteIndex(
         let file = files.get(name);
         if (!file) {
             const bytes = fs.readFileSync(path.join(peDir, name));
-            file = { text: bytes.toString("utf8"), sha256: sha256Buffer(bytes) };
+            file = { text: bytes.toString("utf8"), sha256: sha256SourceText(bytes) };
             files.set(name, file);
         }
         return file;
@@ -1383,7 +1384,7 @@ function loadVerifiedIronWakeSupplement(
     }
     try {
         const rawBytes = fs.readFileSync(filePath);
-        const fileSha256 = sha256Buffer(rawBytes);
+        const fileSha256 = sha256SourceText(rawBytes);
         const parsed = JSON.parse(rawBytes.toString("utf8")) as {
             schemaVersion?: unknown;
             sources?: Record<string, Record<string, unknown>>;
@@ -1779,7 +1780,7 @@ function buildPrimaryCorpusIndex(
         const filePath = path.join(wfDir, file);
         if (!fs.existsSync(filePath)) continue;
         const bytes = fs.readFileSync(filePath);
-        wfFileDigests.set(file, sha256Buffer(bytes));
+        wfFileDigests.set(file, sha256SourceText(bytes));
         for (const item of JSON.parse(bytes.toString("utf8")) as WfItemsRecord[]) {
             if (item?.uniqueName) index.set(item.uniqueName, item);
         }
@@ -1884,7 +1885,7 @@ function buildPrimaryCorpusIndex(
         const sync = path.join(path.dirname(patchlogsPath), ".last-sync.json");
         if (fs.existsSync(sync)) {
             const { syncedAt } = readJson<{ syncedAt?: string }>(sync);
-            if (syncedAt) externalPatchlogsSource = { sha256: sha256Buffer(bytes), retrievedAtUtc: syncedAt };
+            if (syncedAt) externalPatchlogsSource = { sha256: sha256SourceText(bytes), retrievedAtUtc: syncedAt };
         }
         for (const lg of rawLogs) {
             if (!lg || typeof lg !== "object") continue;
@@ -4272,7 +4273,7 @@ export function runIndependentPassBReview(
     let corpusLockSha256 = "";
     if (fs.existsSync(corpusLockPath)) {
         const lockBytes = fs.readFileSync(corpusLockPath);
-        corpusLockSha256 = sha256Buffer(lockBytes);
+        corpusLockSha256 = sha256SourceText(lockBytes);
         const repoLock = JSON.parse(lockBytes.toString("utf8")) as { fileCount?: number; merkleSha256?: string };
         if (
             typeof repoLock.fileCount !== "number" ||

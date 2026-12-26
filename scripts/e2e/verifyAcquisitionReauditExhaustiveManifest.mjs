@@ -18,6 +18,7 @@ import {
 import {
     ACQUISITION_BROWSER_INTERACTION_POLICY,
     ACQUISITION_BROWSER_RECEIPTS_PATH,
+    ACQUISITION_PRIORITY_BROWSER_RECEIPTS_PATH,
     ACQUISITION_RELEASE_BROWSER_GRID,
     acquisitionBrowserMatrixTuple,
     acquisitionCaptureFileName,
@@ -28,6 +29,7 @@ import {
     matchesAcquisitionDistIdentity,
     readAcquisitionDistInputs,
     readVerifiedPng,
+    resolvePortableRepoPath,
     sha256,
     utcTimestampMs,
 } from "../lib/acquisitionVisualReceipts.ts";
@@ -37,7 +39,18 @@ const DIST_DIR = path.resolve(process.env.DIST_DIR || path.join(ROOT, "dist"));
 const BASE_PATH = "/Tenno-Hub/";
 const OUT_DIR = path.resolve(ROOT, process.env.ACQ_MANIFEST_OUT_DIR || "docs/product/evidence/browser-manifest");
 const SHOTS_DIR = path.resolve(ROOT, process.env.ACQ_MANIFEST_SHOTS_DIR || path.join(os.tmpdir(), "tenno-acq-reaudit-manifest-shots"));
-const SUMMARY_OUT = path.resolve(ROOT, process.env.ACQ_MANIFEST_SUMMARY_OUT || ACQUISITION_BROWSER_RECEIPTS_PATH);
+const SUMMARY_OUT_ENV = process.env.ACQ_MANIFEST_SUMMARY_OUT || "";
+function resolveSummaryOut(mode) {
+    if (SUMMARY_OUT_ENV) return path.resolve(ROOT, SUMMARY_OUT_ENV);
+    return path.resolve(ROOT, mode === "priority" ? ACQUISITION_PRIORITY_BROWSER_RECEIPTS_PATH : ACQUISITION_BROWSER_RECEIPTS_PATH);
+}
+function toPortablePath(filePath) {
+    const rel = path.relative(ROOT, filePath);
+    if (rel && !rel.startsWith("..") && !path.isAbsolute(rel)) {
+        return rel.split(path.sep).join("/");
+    }
+    return filePath;
+}
 const LAUNCHERS = { chromium, webkit };
 const VIEWPORT_ALIASES = { desktop: "1440x900", mobile: "390x844" };
 
@@ -353,8 +366,8 @@ async function buildContactSheet(captures, tuple, priorSheets) {
         && cases.every(({ caseId }, index) => prior.caseIds[index] === caseId)
         && typeof prior.path === "string" && path.basename(prior.path) === acquisitionSheetFileName(prior.sha256, cases)) {
         try {
-            readVerifiedPng(path.resolve(ROOT, prior.path), prior.sha256);
-            return prior;
+            readVerifiedPng(resolvePortableRepoPath(ROOT, prior.path), prior.sha256);
+            return { ...prior, path: toPortablePath(resolvePortableRepoPath(ROOT, prior.path)) };
         } catch {
             // Regenerate the sheet from the verified captures, not from the old sheet.
         }
@@ -376,7 +389,7 @@ async function buildContactSheet(captures, tuple, priorSheets) {
     const digest = sha256(png);
     const sheetPath = path.join(SHOTS_DIR, acquisitionSheetFileName(digest, cases));
     fs.writeFileSync(sheetPath, png);
-    return { path: sheetPath, sha256: digest, matrixTuple: tuple, caseIds: cases.map(({ caseId }) => caseId), cases };
+    return { path: toPortablePath(sheetPath), sha256: digest, matrixTuple: tuple, caseIds: cases.map(({ caseId }) => caseId), cases };
 }
 
 async function tabToControl(dialog, control, direction = "Tab") {
@@ -572,7 +585,7 @@ async function inspectDossierRow(page, base, row, vp, identity, runKey, captureC
             const captureSha256 = sha256(png);
             const capturePath = path.join(SHOTS_DIR, acquisitionCaptureFileName(runKey, captureCaseId, captureSha256));
             fs.writeFileSync(capturePath, png);
-            capture = { capturePath, captureSha256, capturedAtUtc };
+            capture = { capturePath: toPortablePath(capturePath), captureSha256, capturedAtUtc };
         } catch (error) {
             capture = { captureError: String(error) };
         }
@@ -718,7 +731,7 @@ function readCaseCapture(rec, runKey) {
         || path.basename(rec.capturePath) !== acquisitionCaptureFileName(runKey, rec.caseId, rec.captureSha256)) {
         throw new Error("Missing or mismatched capture-time PNG path, digest or timestamp.");
     }
-    return readVerifiedPng(path.resolve(ROOT, rec.capturePath), rec.captureSha256);
+    return readVerifiedPng(resolvePortableRepoPath(ROOT, rec.capturePath), rec.captureSha256);
 }
 
 async function collectShardCases(file, latestByCase, identity, candidateRevision, mode, manifestById, positions) {
@@ -765,9 +778,9 @@ function writeReceipt(file, value) {
     }
 }
 
-async function writeVisualReceipt(tuple, captures, runKey, mode, identity, candidateRevision, rejectCapture) {
+async function writeVisualReceipt(summaryOut, tuple, captures, runKey, mode, identity, candidateRevision, rejectCapture) {
     // One review document per tuple keeps reconcile/inspection below Node's single-string size limit.
-    const file = path.join(`${SUMMARY_OUT}.visual`, runKey, mode, `${tuple.replaceAll("|", "-")}.json`);
+    const file = path.join(`${summaryOut}.visual`, runKey, mode, `${tuple.replaceAll("|", "-")}.json`);
     let prior;
     if (fs.existsSync(file)) {
         const raw = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -793,11 +806,13 @@ async function writeVisualReceipt(tuple, captures, runKey, mode, identity, candi
             visualCase.contactSheetPath = sheet.path;
             const old = priorCases.get(visualCase.caseId);
             // Keep an explicit verdict only for the same capture and (when used) the same reviewed tile.
-            if (!old || old.capturePath !== visualCase.capturePath || old.captureSha256 !== visualCase.captureSha256
+            const sameCapturePath = old && resolvePortableRepoPath(ROOT, old.capturePath) === resolvePortableRepoPath(ROOT, visualCase.capturePath);
+            const sameSheetPath = old && (!old.contactSheetPath || resolvePortableRepoPath(ROOT, old.contactSheetPath) === resolvePortableRepoPath(ROOT, sheet.path));
+            if (!old || !sameCapturePath || old.captureSha256 !== visualCase.captureSha256
                 || old.capturedAtUtc !== visualCase.capturedAtUtc || old.renderedPassed !== visualCase.renderedPassed
                 || !["passed", "failed", "needs-fix"].includes(old.visualVerdict)
                 || !matchesAcquisitionDistIdentity(old, identity) || acquisitionBrowserMatrixTuple(old) !== tuple
-                || (old.sheetSha256 !== undefined && (old.sheetSha256 !== sheet.sha256 || old.contactSheetPath !== sheet.path))) continue;
+                || (old.sheetSha256 !== undefined && (old.sheetSha256 !== sheet.sha256 || !sameSheetPath))) continue;
             Object.assign(visualCase, {
                 visualVerdict: old.visualVerdict, inspector: old.inspector, inspectedAt: old.inspectedAt, observations: old.observations,
                 sheetSha256: old.sheetSha256,
@@ -828,7 +843,7 @@ async function writeVisualReceipt(tuple, captures, runKey, mode, identity, candi
         schemaVersion: 2, interactionPolicy: ACQUISITION_BROWSER_INTERACTION_POLICY, mode,
         ...identity, candidateRevision, expectedMatrixTuples: [tuple], visualCases, contactSheets,
     });
-    return { matrixTuple: tuple, path: path.relative(ROOT, file), visualCaseCount: visualCases.length };
+    return { matrixTuple: tuple, path: toPortablePath(file), visualCaseCount: visualCases.length };
 }
 
 async function main() {
@@ -1024,13 +1039,14 @@ async function main() {
     }
     latestByCase.clear();
 
+    const summaryOut = resolveSummaryOut(args.mode);
     const visualReceiptFiles = [];
     let captureCount = 0;
     if (capturesByTuple.size) fs.mkdirSync(SHOTS_DIR, { recursive: true });
     for (const tuple of expectedMatrixTuples) {
         const captures = capturesByTuple.get(tuple);
         if (!captures?.length) continue;
-        const { visualCaseCount, ...file } = await writeVisualReceipt(tuple, captures, runKey, args.mode, identity, candidateRevision, rejectCapture);
+        const { visualCaseCount, ...file } = await writeVisualReceipt(summaryOut, tuple, captures, runKey, args.mode, identity, candidateRevision, rejectCapture);
         captureCount += visualCaseCount;
         visualReceiptFiles.push(file);
         capturesByTuple.delete(tuple);
@@ -1070,7 +1086,7 @@ async function main() {
         worldStateFixtureSha256: sha256(JSON.stringify([SYNTHETIC_WORLD_STATE, SYNTHETIC_OFFICIAL_STATE])),
         externalNetwork: "Only served dist and synthetic World State fixtures; other external requests blocked",
         coverageByTuple: Object.fromEntries(coverageByTuple),
-        domReceiptShardDir: path.relative(ROOT, shardDir),
+        domReceiptShardDir: toPortablePath(shardDir),
         manifestExpectedTotal: fullManifest.length,
         uniqueCanonicalIdsAttempted: records.length,
         missingCanonicalIdsCount,
@@ -1089,7 +1105,7 @@ async function main() {
         sampleFailures: failedRecords.slice(0, 20),
         records,
     };
-    writeReceipt(SUMMARY_OUT, summary);
+    writeReceipt(summaryOut, summary);
     console.log(JSON.stringify({ ...summary, records: `[${records.length} records]` }, null, 2));
     if (failedRecords.length || missingCanonicalIdsCount || incompleteMatrixCount || infrastructureErrors.length
         || (args.captureShots && (uncapturedCaseCount || rejectedCapturesCount))) process.exitCode = 1;

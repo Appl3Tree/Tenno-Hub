@@ -6,7 +6,7 @@
       "key": "items:/Lotus/Characters/Tenno/Accessory/Scarves/PrimeScarfD/Cloth/PrimeScarfDItem|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "891e376d967fc0309577b28371cb045af8da4c8ec7b07b6615968358ce158ce3",
-      "to": "3ac0e4a45340c5da2ec23e856d8528fdacaa6cfa65d6d60707cdce4ad5e8990c"
+      "to": "b729327e17a102b1b0bb22b349e77508b74a25cb4aeea943b2b2458ccd088f55"
     },
     {
       "key": "items:/Lotus/Characters/Tenno/Accessory/Scarves/PrimeScarfD/Cloth/PrimeScarfDItem|data:vendor/relay/varzia",
@@ -8208,25 +8208,25 @@
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint|data:dojo/dagaths-hollow",
       "scope": "dagath-blueprint-and-alert",
       "from": "6c16504dd9e245702fbf2165a92189de081d08c16ec5de34b660674193ae7266",
-      "to": "70cc86641c93e8f01cf971bf17dfd7c638c0408cd686d52096037e30907ad0f3"
+      "to": "994868eb113938ab1a68c0e2925252672e05ed09052e0ec4567bf2d73c0c1ba0"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint|data:dojo/dagaths-hollow",
       "scope": "dagath-blueprint-and-alert",
       "from": "60e3658fa31d98f51e16eca552248f7755ff4118be2c197796f20a6f8410d236",
-      "to": "108f106c74766cf226ea0e39e63e2e1b67540c665eb1eacb687dd7dd288a58bd"
+      "to": "86d6a1c84b9b91dc0e98c917cf8d85d847732e5cadf97a22fa44dc59a6f2482a"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint|data:dojo/dagaths-hollow",
       "scope": "dagath-blueprint-and-alert",
       "from": "ed2599aea071f0f45d4daeec0a1d2f6cc42c9a4c93dd1ac6d15181172aa3c330",
-      "to": "2921a61aa5c002b245a65aecad8db8be4881de9283af1cf0adeb08778b3f0c1f"
+      "to": "98f8e83b32ed23294290ab2e8d7d880e2d1f44ac2fbdf41b59a934608ea97e9b"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint|data:dojo/dagaths-hollow",
       "scope": "dagath-blueprint-and-alert",
       "from": "bb1e049bd0f50fb1ab9567f23918f3dd273222ccf0aeb827e1850003c0ec7240",
-      "to": "dec05dec0302c892587e3f1b56702f762375b681dce3118a62586f245cb672be"
+      "to": "f7fe1e8a40c0355042d6e76264d031aad23c497e6c53ea0a787117da49bef1b7"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint|data:node/duviri/the-circuit",
@@ -10326,7 +10326,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/IvaraPrimeCape|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "d60b5df5654dc2c242f9ea1a8b7b04ff1d1486b30af111efddacdc506d2dc7a0",
-      "to": "83fc95cd88cef38cd7de1599101835a259d0250abdcf7974c91b9d0ec12ea17e"
+      "to": "0536c0e7c790678749620ab9bda89665dd5abb9d2c602ee1ddd7e3f73dd5325a"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/IvaraPrimeCape|data:vendor/relay/varzia",
@@ -10344,7 +10344,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/KhoraPrimeSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "37b9ffed67775d72d78af9974cadae30a6b92b260a0ac8bc387ef799fc780f19",
-      "to": "4a275fe3ad89bd68f19ed2ad5f506ac1e4524c7e07e42dd8a947f9de90e9c5d2"
+      "to": "97c69e68024380207c4239de00b94d40d22dc16e4ba85668b2427c7ec8ba80bb"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/KhoraPrimeSyandana|data:vendor/relay/varzia",
@@ -10362,7 +10362,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/KullervoPrimeSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "3240006ac92515f1adcfd248f8d1a05f5128c396679624927db979d8f2e7097b",
-      "to": "67e5498618a73e65eda4f0681a352c6236487133af8f63c6be1f9b1e4328f908"
+      "to": "3a61b857ea0f657ad7402a792c95fe9fb4cfd13e72a75f946dbd592d35e2df27"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/LavosDeluxeSyandana|data:market/platinum",
@@ -10386,7 +10386,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/NeurovyrePrimeSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "e912ac6f870af1ff9b4a684c3e20d687fa313a53fb5fade6153e441e5cb3d3ae",
-      "to": "314a89f4d823b8ff7cb9652ba38e73dfa1d7e8343ff05dd0c8800b646c20598b"
+      "to": "d1f3452910d27e05f83ae72dcfdf39793de0b474d3164f21d1135ca6211143e2"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/NeurovyrePrimeSyandana|data:vendor/relay/varzia",
@@ -10398,7 +10398,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/NidusPrimeSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "c364fcb2c6128c6adbf7d8c635ac8c7ddb8fd2ee68ee17caf206b9af7ad46a91",
-      "to": "e816d76c7f3dea68a824162a0bd8e875d818fef4316996376824cf4c44ecc040"
+      "to": "ded0e639d5d3fa8ecb01374bd0252a671ec682a88f5806f5198931cf506fa238"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/NidusPrimeSyandana|data:vendor/relay/varzia",
@@ -10416,13 +10416,13 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/NoruPrimeScarf|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "5a808fe0d0ed8ba320dc0aa96fb79b2027f002d8adc78149bf295a10addee524",
-      "to": "31a635154b58c43634e8152772c9bbec02eb8c37ca46ad3660c672136ef585e5"
+      "to": "47f96b78cf88698f41c4fc824bc94886721a72276dd5e7ddc6077755c6fd4dac"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/NoruPrimeScarf|data:vendor/relay/varzia",
       "scope": "prime-syandana",
       "from": "025f3977f0fa864e97cd996a7c66abc132b693db30ef349011d5a6f49e5e4e18",
-      "to": "01aa2e80523610742a1621af9d27ff533002f8e02c6bda19f82fce2d79118c63"
+      "to": "11db02102643ae0a12492329c5aaa5e8fe8b8d8adf8ccd10ba08db19427cc028"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PacifistSyandana|data:market/platinum",
@@ -10446,7 +10446,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAkrabuSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "150a0ed7e15174a7ce1b0a16f255641fbf04549ca3631276a660b932c9d3fb60",
-      "to": "80a6cd77010974eea1dd1282d5ee099ea0dfea9946b33e15dab3dbe1e0640e17"
+      "to": "43b42a1b6d2d1a58e0b94dea325302d10177971834a8af98d9d3313f3c5ddbb9"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAkrabuSyandana|data:vendor/relay/varzia",
@@ -10458,7 +10458,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAltraScarf|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "b0dd304fdf141219612721d51af8fca4c564469c4cd61e7c48e4d2f75da9fe9e",
-      "to": "81ffe060e88f56d87362247202b70a9aae855e886c4b7cc803d8a6dea33acbf5"
+      "to": "41e28a88da8a5e6ea09bec1328d7ff3200c747a8a9cca2f575e00e4915012218"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeAltraScarf|data:vendor/relay/varzia",
@@ -10470,7 +10470,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeArtifexSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "4f2801d915fd3ac422d3ca565b815c2d3bba9ec08224648b05b947fa88cd91ee",
-      "to": "d5e09fcfc11d7f639a9441778e1e8c58921f24f6854620fee2e0418b63827c2a"
+      "to": "aff3c6dec9e669db47133763e4d3401cf7d18ed5feec32bc3fe235f81a64a0e1"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeArtifexSyandana|data:vendor/relay/varzia",
@@ -10488,7 +10488,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeCapeEquinox|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "e5a549e240414bce71c024e0fcbf5fb970c586d92762b77f78fec317336bacdb",
-      "to": "7f74ceebda571d93c484f82facfac4fdaa913c52f7a5ec5438eda5d22aa9fe36"
+      "to": "1d630946197375e405a45e97a86f2be6b585f11056236d38f421f79889f9bc5b"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeCapeEquinox|data:vendor/relay/varzia",
@@ -10500,7 +10500,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeChromaCape|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "db0079baaf3c24aa5313410b0744fc6a6c2a2bddeef328ebf04770b0ce83eec0",
-      "to": "97eca9bb5c99076d5fc183c5791557ffe94270ccee276fb1a3e144bda0c0b01d"
+      "to": "4ed142380997a28a149c9900703ae8a2b5dfc4463ae08c447f0ac3b0e99d8ef0"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeChromaCape|data:vendor/relay/varzia",
@@ -10512,7 +10512,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeCitrineSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "2adb9598889be8d5bd42dd82b13bf08a474d2e0bd4b1dc26c55f3def7504b17e",
-      "to": "22daf89ca1e28707b8382d19773a4ac83a5ab57106be6bcec9a915c816f992ea"
+      "to": "378fbc13e6db250c1a67103cb57d05252fe829b69f4b50d58bd1c3be9bc58b41"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeCitrineSyandana|data:vendor/relay/varzia",
@@ -10524,19 +10524,19 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeFlameScarf|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "1f2021f0a1ae86150f802fcf0f523a9534f674ab95f098b922a0b3675da55135",
-      "to": "fdfc01fc71cd4672d950a3beda4066015169b0d7d51001a190d06d40f2d82ab5"
+      "to": "45c2e45b30e645e53b1b451b8d840deb65aade0bace144528ed4acb64406485a"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeFlameScarf|data:vendor/relay/varzia",
       "scope": "prime-syandana",
       "from": "3b3473a4888c2d57cfdefa06ea23d12c9acbe1c4c420cd2c725de8fc6f55263b",
-      "to": "10faa6dce6bdff8045d42204c0b57df774876b68c3160d3fc6346b402aba29bc"
+      "to": "1370d25f7d6fdf954df3882fb37562882fb31f9fd9ee40d77f1107cecc15ba76"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeGrendelSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "aab1f6ae998786612e5b9136c53c4728d99b947606b32314bd9ae678e9d36128",
-      "to": "689acc2b7689bc0277f757d47b3750605a156a570d858a4027cb27c178585ae3"
+      "to": "2a12bc5afdb30a15375824e3c5a95421d76c1f09c2d223daa9174034db66da6f"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeGrendelSyandana|data:vendor/relay/varzia",
@@ -10548,7 +10548,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeGyreSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "5041e5235ddea8b2d551b3a41e9e65f4d08a17e45b6b73310ff3af3c9d09db47",
-      "to": "648f20a97f62ffafa856c0022bb1c739e5e87d52d61e198314f062e364f5b14f"
+      "to": "0e6fc0228fadda88ea5ab0c1bc0d5c8c5aea6480d44202948414cdae86d6d79f"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeGyreSyandana|data:vendor/relay/varzia",
@@ -10560,7 +10560,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeInarosSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "6deec1deb58fd494619a0e2d26d889ac6615afe3c95599be7e1eb410d568efcf",
-      "to": "ccb6b64cab1546edf128d836fd631024548c7f95a4bb24f82ac6e07de8d8717d"
+      "to": "ad6af94d262c5eb2f14b32b87767aa6be6eb8ad27698c29738d79e86a036f314"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeInarosSyandana|data:vendor/relay/varzia",
@@ -10572,7 +10572,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeLimboCape|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "3a805f6e5403cffe2a514454fd53b54d4392c0bce972a9f22f9c9c8badb298ba",
-      "to": "f4290914a6b6628fa9e334e9ca7ba40d5b34e30099eec5185a6f9b9044215436"
+      "to": "45e42f2da6178a0487ae9cbf8c4d938f9a955eda651ed5a9fadf429df5f6e5b4"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeLimboCape|data:vendor/relay/varzia",
@@ -10584,7 +10584,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeMerulinaSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "daf651eff7ca72274a5388d56a3bcaeb07af43c6f6d74c70223fa3f97a4f5320",
-      "to": "477793c981ef81ed111b19d28fe79918e1757406ac49903092b3ed2592bc0889"
+      "to": "1503526d8bd255d65583678873ea144c3335ae9c92f8932d41c3f4bc596061a6"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeMerulinaSyandana|data:vendor/relay/varzia",
@@ -10596,7 +10596,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeNaveScarf|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "048a9a523cd8bbcdc7ed7cd2d1dd0a7c38c33f18f106b1c66614c62acd002398",
-      "to": "6f7fdc83d98a4a6a08cad2f3033ca5929ff3b991626c9cd4692794da8c7fc22f"
+      "to": "b13a8ef3181cc966e5914b85e3c4e4959dac6c3a28300a11c3223ec602ea5619"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeNaveScarf|data:vendor/relay/varzia",
@@ -10608,7 +10608,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeOberonCape|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "1a1ac149c05a121a07d99952747d4680eb82647bfaf6e6d4a2682372351353e4",
-      "to": "a7135077fccd4e811720dc56616573ae20c8c708796c37a30afc1b7b269e45f1"
+      "to": "2294b351c76ed29ed7289f283982bb9082b1ff8d0a832a3bae3a6dc3509979cc"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeOberonCape|data:vendor/relay/varzia",
@@ -10620,7 +10620,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeOctaviaSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "cc1e8c9cf05ed52a0117c4a55a2c5f6f391ab2675bae7b533f4035974ec24b54",
-      "to": "2329bb9afb7d19a4a012738e1b9361f98699799c9498e2dc8883735099194d40"
+      "to": "3735b0925768794dcba7e7ef8275b67253e4657ec0ef459510012aed275502d6"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeOctaviaSyandana|data:vendor/relay/varzia",
@@ -10632,7 +10632,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeRevenantCape|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "d802dae5b7f34d5e87cd42b424dfe6c87ec52c6d07a77d875bdea2ba571f3aa4",
-      "to": "024ab8b1091233f5e92815817fa3b407a3d515910a8b1c29776ac57b1fc604c3"
+      "to": "6a5b2c8de0ecc89b032b29c5c4c554d83c0929ccffdfc781e1b26790dc6ba889"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeRevenantCape|data:vendor/relay/varzia",
@@ -10644,7 +10644,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeRhoptronSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "f0f9abacaabeeff47b6088c0a6d9e3c58ffdb882fd399da2517e81cac434df0d",
-      "to": "f2bfff384038fed415721508ef0343b938c88fce585ebc429bfbefb273675e3b"
+      "to": "8a4eb6ca2e9400322073b777b3c2be8782fa1c8fb60ef6ea860ad14669aa322c"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeRhoptronSyandana|data:vendor/relay/varzia",
@@ -10656,19 +10656,19 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarf|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "92cffe3e805714b4fada6f45b7fd1435f43a37757e7667a44dfabc9c81957b64",
-      "to": "85e0b127c62c276ff979deeb0c2068a5c3001b278be5d32f08e6160159c67945"
+      "to": "cf44f2937907fd01ef441c3efda5f7e78dedc4e3ea6ce132179adf04bfa0f8c4"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarf|data:vendor/relay/varzia",
       "scope": "prime-syandana",
       "from": "d5b5dd015e9f2ea645f1674cc273421ad6c3a9cf0601aa9914414ad6a76899c5",
-      "to": "088668b36677a5bd5959a4349245605bc00ff6d786f3bc6f9940696197e744a4"
+      "to": "2383b7321456b29b93a660d4b5e676596f254cd2b57774b8f5a48ef7e29c004d"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfAtlas|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "62a90605c6999dec76e32b25fd379a91f7b26f28d4fe2d10dfd4c7765c958b3d",
-      "to": "eef10e253b069be53db025d6bafaac0f80f48711b9cbad087d99a2ffe182966b"
+      "to": "2d32bccd4c675f86805f7d193579f6f5fa692abedf46205b66f3b3c02ae7a59b"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfAtlas|data:vendor/relay/varzia",
@@ -10680,7 +10680,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfF|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "d7ef7f4d711318a78e2abfe9f32dc0101bbc1ce4a238e8e1c92104002e6be31f",
-      "to": "06bc416ea52f798b7224a3518d602f569a966a6d952370b5ae868e6e92f6e44f"
+      "to": "ea1543f03d8fb72c38851b3c74e16d2b2b2e1c29e547e09768834c5da9f3a90f"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfF|data:vendor/relay/varzia",
@@ -10692,7 +10692,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfG|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "eead1895e33f49372cf8c4fabebe62662d409e9ddec108476286cad943f54dbe",
-      "to": "498637098784f6a89a6c1d9db908d3051201a59bacee05d177014bd59465fc5b"
+      "to": "736caed6f7aee59dc7d01fe2f73a3aaca8e3866e2bcefe944760af801d4f5690"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfG|data:vendor/relay/varzia",
@@ -10704,7 +10704,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfV|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "bdc6e7cafd97cd26a2738705426c4b63f0c669f6884972853984b60833d993bd",
-      "to": "e4f968faa6df3de64bcaa69f0eb3fbedd80cb419a7d9890f2d15f193f8d6c324"
+      "to": "ddfb7cf637f98ba579e0561f1cb4f732d6ca6e414d717c115497454fedae1a45"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeScarfV|data:vendor/relay/varzia",
@@ -10716,7 +10716,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeStyanaxSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "482e6a468ec050636d5b5db0ca5f99cd9c5f625e76ee4e4780bcef8c6999f07f",
-      "to": "970a5a8152215554602565c71a04869b7e4ac730db63709692458d5e03ca78d6"
+      "to": "56dad2f2d8b30af2d64589aa99f70de4cc8b5839e0f78c9a5f55328f0963628a"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeStyanaxSyandana|data:vendor/relay/varzia",
@@ -10728,7 +10728,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeSuratorSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "da70847172c325ebc25a5a95cb66bacc52dd3dcf539047846e0bcd4e963fb1b5",
-      "to": "241652e7883ee68fd4269f043db9c665d0b132a4d8c374e362e2301beea78349"
+      "to": "53dcbbdd1f45962ac67c55c39f69affd3536dc25eb7792cb1363ed7a4da6e436"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeSuratorSyandana|data:vendor/relay/varzia",
@@ -10746,7 +10746,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeVorunaSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "ab671d2a84624680005a56a659a966e68f9ff4117af83a58faa2d21926dd6844",
-      "to": "11d9933746f1de3f8ed15b6f25ae64809dde5c458d17e83478ca11f8ce519234"
+      "to": "12ad8bab37d5f9293890bb0bfab6ab52b03b9fc4a64ea0ae71fa1f8296d306ff"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeVorunaSyandana|data:vendor/relay/varzia",
@@ -10758,7 +10758,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeWispSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "f338652aca1d62c745d2e2e42664bc56f04a29787a348ea5d99c92c17d1829d3",
-      "to": "d035aba861726053a0c3b05bd2667d8a3ae00a5a94c6f911574865030b71eef7"
+      "to": "149213ebcd4df84ee5c877bf0f3bc56a75af0a8032fe6d49daded3482e1de76e"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeWispSyandana|data:vendor/relay/varzia",
@@ -10770,7 +10770,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeWukongSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "da4307ae83ceb68dea6823e86ec8a91a80e064d438df816fa45e5aea8590d479",
-      "to": "152eb1901d6c07979fa73736ccef00b0f28e7fbe6e385be565087130d3cefcf8"
+      "to": "ea7ed33eb9af3f623767f67ecebcda0543721387644eeba9792675edd5377dc7"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/PrimeWukongSyandana|data:vendor/relay/varzia",
@@ -10890,7 +10890,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/TitaniaPrimeShortSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "0a5b67f57ef5e6149c84f22ea393f03aa6b169ac5a9b3ae1d08fec86cf433338",
-      "to": "6e8e043733a91f9b730aa0ad7f00ae8be0d743299a14c87406ba8a63bf5848f6"
+      "to": "a9e563680abfe455a74f1cf59cc91a01062ac4a56c13108ed082b3a314cbce52"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/TitaniaPrimeShortSyandana|data:vendor/relay/varzia",
@@ -10902,7 +10902,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/TitaniaPrimeSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "0e993ee695987c1f7b893acf740c4e68789e46aabeb3d22b1fd9142b8f9852b5",
-      "to": "174fb653fabdff8ab7dd36a8d451eb9f58314cf6c02c7aea2fe257beb83d25a7"
+      "to": "73af60d1d0bbff303ffc36b70b252fa8023526f6c0568bc17ba9c80b814cfe92"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/TitaniaPrimeSyandana|data:vendor/relay/varzia",
@@ -11010,7 +11010,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/UruPrimeScarf|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "8b039eec80ceaaba9565eef7fd9da1811784c81806ad8ffbacd621db5bec358e",
-      "to": "3208fec7c8689c89718b4510a3c89219a281b08ca3766d7bd105e17b988dfa23"
+      "to": "dd1aadcdb516d51c995534885f612f9f2ed5ecd5f11e537ade3c41553d74beae"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/UruPrimeScarf|data:vendor/relay/varzia",
@@ -11022,7 +11022,7 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/VitamPrimeSyandana|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "60194f735d64db009ede072eaa89ed70325a3761f61ef42b7b194627ec352d26",
-      "to": "fa428595a3e3b9039e42bce0d856ede90ffcb3f515eea5901bf13fd1d9144a8c"
+      "to": "5993f3eec8bfaedc1dfe0588d03c5655e3d9ec86cc7538adb76e1f329a8907a3"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/VitamPrimeSyandana|data:vendor/relay/varzia",
@@ -11034,13 +11034,13 @@
       "key": "items:/Lotus/Upgrades/Skins/Scarves/YamakoPrimeScarf|data:market/prime-access",
       "scope": "prime-syandana",
       "from": "8c51902fb5ff6471cfcb5ce70c39a7c132685b1a4d626a493fb05173800a270b",
-      "to": "56519dae4c7e3484c1f3b0097566e57247deb8d1e1630895c9a3f74e21d46448"
+      "to": "642c2414fdb39d688fb49346058cb3d21777da5378e530c954f25c5bf694eebb"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/YamakoPrimeScarf|data:vendor/relay/varzia",
       "scope": "prime-syandana",
       "from": "59856047f8695c3aa9a4a1b22781e890cc9952ab1ba3d0f3e93a7ccce8ed2631",
-      "to": "cae45dc7e7115262779cb693f15e930524d99dc4cc86d16193db1583dafb4886"
+      "to": "8cd16e7f6f8ee4d172f16490ab6122189015569a0336f26a33559c3de0341d9c"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/YareliCape|data:market/platinum",
@@ -50448,7 +50448,7 @@
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint",
       "from": "96ac419e99e53f54e89d2625be0b81c88e0e4784f2fdf13e8949401fe4ac46d5",
-      "to": "22d73897e963ca28f02892b2ec5ca591f996d103af1b46af5f1dcf0dce80ffc0",
+      "to": "21e0af85bc0babc47ed348d5a0d55e6163d18e04bfb0d3310e94d149ce992083",
       "previousReviewKeys": [
         "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint|data:dojo/dagaths-hollow",
         "items:/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint|data:transient/dagath-alerts-2026"
@@ -50460,17 +50460,17 @@
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
       "from": "ace11d671aa7c85aedd71112e9f485031b8c9d25b766e03aa9688afbff2c17d4",
-      "to": "6c74810a0cb053e7988f30b4356e147dc3ac665740e8ee26a73c9567087ea473"
+      "to": "6f4835f30c484043eb73b227275af71e103100538a954c8041d58e207f619f8c"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
       "from": "d03727ff18640160dd06a8830f7ea62b6480c4eaad2641d1cf9e1be377938d04",
-      "to": "56422ffca3b2946bac2a9ae77ef500816465f2c9dd07f3d27f0b9c3aeb9786a3"
+      "to": "071edaaa8fa5b03cb1519d3904e964d05334d6d45d044f2b1a4f659e8c53eabe"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
       "from": "b0f60f670617891497c218f344bad93ce1b71550f4b6e8fcde4e18c34836225a",
-      "to": "4ce2802c2c1409344cef04a80e826c945b3fbcf47afbf57cb7c031941571435f"
+      "to": "7f932983c49b50030b7b0ce1b2e2448776169c1a156af166c805eb60d085a0ca"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",

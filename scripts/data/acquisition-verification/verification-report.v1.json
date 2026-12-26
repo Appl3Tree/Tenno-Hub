@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-26T12:03:27.532Z",
+  "generatedAtUtc": "2026-12-26T13:51:00.296Z",
   "generator": "scripts/buildAcquisitionVerificationLedgers.ts",
   "fingerprints": {
-    "canonicalInventorySha256": "ae74f1ce002de5d3802a845c85d135ab70b8c7ad6a41b04f55044276dd0979a8",
-    "independentInventorySha256": "6f0e56a41368e30794a275cae687079b256596451194cf6425b3e16447ad4ae3",
+    "canonicalInventorySha256": "eacbfcec7a4441eb57bef280f59bd17191cd027f74555fb097f865706c547a0c",
+    "independentInventorySha256": "33b9bdf379bb9a54570376c89b6ec75c1dcc41328cd69bb002f6c4b828a15d14",
     "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
     "deDropTablesPublishedDate": "16 December, 2026",
     "warframeWikiUniverseSha256": "43f4bd13b0e588b4509a1f7811b1770b4d70e72698e1a258c8a613af85a283f7",
     "fandomWikiUniverseSha256": "74cad2e3269169ce2183637880ed1c658735f3d6267922c564acdf829969f366",
-    "productionRoutesSha256": "514aaf9b3ab96f3c07c299c77c6c1f6ee77b7d8a65913866c9512a135e2d8c7c",
+    "productionRoutesSha256": "612e88037790ddb4d44243109d9c6d75d4926701a2f30c11c5a17740a08778a0",
     "productionDispositionsSha256": "393e2b6a0d781649ef358fe274141b9565fb0d9dd7f2764141b613156c092eb9",
     "productionDispositionsUncompressedSha256": "6ce74c441d4b9279391deb19d9cad344d7c3881e4468861c67c609f8ebd12e90"
   },

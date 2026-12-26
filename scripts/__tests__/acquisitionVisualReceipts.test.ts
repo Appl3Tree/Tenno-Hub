@@ -11,7 +11,9 @@ import { recordVisualInspection } from "../e2e/recordAcquisitionVisualInspection
 import {
     ACQUISITION_BROWSER_INTERACTION_POLICY,
     ACQUISITION_BROWSER_RECEIPTS_PATH,
+    ACQUISITION_PRIORITY_BROWSER_RECEIPTS_PATH,
     ACQUISITION_RELEASE_BROWSER_GRID,
+    resolvePortableRepoPath,
     acquisitionBrowserMatrixTuple,
     acquisitionCaptureFileName,
     acquisitionRunKey,
@@ -401,5 +403,22 @@ describe("acquisition browser receipt readers", () => {
         save();
         expect(recordVisualInspection(options).visuallyInspectedPassedCount).toBe(1);
         expect(read().visuallyInspectedById.get(ID)).toMatchObject({ caseId: rec.caseId, reviewedPath: sheetPath, fullResolutionReviewed: false });
+    });
+
+    it("keeps priority browser receipts separate from full-mode receipts and resolves backslash relative paths portably", () => {
+        expect(ACQUISITION_PRIORITY_BROWSER_RECEIPTS_PATH).not.toBe(ACQUISITION_BROWSER_RECEIPTS_PATH);
+        const { repoRoot, load, doc, shards, save, desktop } = receipts();
+        const winPath = (p: string) => p.replace(/\//g, "\\");
+        expect(resolvePortableRepoPath(repoRoot, "a\\b\\c.json")).toBe(path.resolve(repoRoot, "a/b/c.json"));
+        doc.visualReceiptFiles = doc.visualReceiptFiles.map((entry: { matrixTuple: string; path: string }) => ({
+            ...entry,
+            path: winPath(entry.path),
+        }));
+        desktop.capturePath = winPath(desktop.capturePath);
+        save();
+        expect(shards.get(DESKTOP)!.doc.visualCases[0]!.capturePath).toContain("\\");
+        const loaded = load();
+        expect(loaded.renderedById.has(ID)).toBe(true);
+        expect(loaded.visuallyInspectedById.has(ID)).toBe(true);
     });
 });

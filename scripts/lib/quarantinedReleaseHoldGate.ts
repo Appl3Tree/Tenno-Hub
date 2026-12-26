@@ -25,6 +25,7 @@ import {
     type AcquisitionAssetDescriptor,
 } from "../build/acquisitionPublicAssets";
 import type { ReauditReportV2 } from "../runIndependentPassBReview";
+import { sha256SourceText } from "./sourceTextHash";
 import {
     computeReauditReceiptSha256,
     IsoUtcTimestampSchema,
@@ -578,7 +579,8 @@ export function verifyPublishedPassBArtifacts(options: {
                 continue;
             }
             const bytes = readFileSync(inputPath);
-            if (sha256(bytes) !== digest || (rawDigest && sha256(gunzipSync(bytes)) !== rawDigest)) {
+            const actualDigest = relative === CORPUS_LOCK ? sha256SourceText(bytes) : sha256(bytes);
+            if (actualDigest !== digest || (rawDigest && sha256(gunzipSync(bytes)) !== rawDigest)) {
                 fail("stale_reaudit_input_v2", relative, "The published Pass B fingerprint does not match this input.");
             } else if (relative === CANONICAL_INVENTORY) {
                 ({ aliases } = JSON.parse(gunzipSync(bytes).toString("utf8")) as { aliases: Aliases });

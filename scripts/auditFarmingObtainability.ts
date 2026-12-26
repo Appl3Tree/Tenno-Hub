@@ -6,6 +6,7 @@ import type { PRODUCTION_CRAFTING_RECIPES } from "../src/domain/items/production
 import type { NormalizedAcquisitionRouteDataset } from "../src/domain/items/normalizedFarmingData";
 import { auditFarmingObtainability, VERIFIED_HISTORICAL_CRAFTING } from "./lib/farmingObtainability";
 import { CANDIDATE_RECIPE_SNAPSHOT_PATH } from "./lib/acquisitionCandidateSnapshot";
+import { sha256SourceText } from "./lib/sourceTextHash";
 
 const readJson = async (path: string) => JSON.parse(await readFile(path, "utf8"));
 const coverage = await readJson("src/data/_generated/farming-acquisition-gaps.v1.auto.json") as {
@@ -28,7 +29,7 @@ const report = auditFarmingObtainability({
     vaultedRelics: new Set(relics.filter((r) => vaultedKeys.has(r.key)).map((r) => r.baseRelicId)),
     historicalCrafting: VERIFIED_HISTORICAL_CRAFTING,
 });
-const recipeSnapshotSha256 = createHash("sha256").update(recipeBytes).digest("hex");
+const recipeSnapshotSha256 = sha256SourceText(recipeBytes);
 await writeFile("src/data/_generated/farming-obtainability-audit.v1.auto.json",
     JSON.stringify({ ...report, routeSnapshotSha256, recipeSnapshotSha256 }) + "\n");
 console.log(JSON.stringify({ total: report.total, supported: report.supported, byStatus: report.byStatus, byCategory: report.byCategory,

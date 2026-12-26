@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import fs from "node:fs";
 import path from "node:path";
 import { getResourceRewardInventoryId } from "../../src/domain/catalog/resourceRewardRecords";
@@ -136,7 +136,7 @@ function nonPlayableExportReader(repoRoot: string) {
             const filename = path.join(dir, file);
             if (!fs.existsSync(filename)) return null;
             const bytes = fs.readFileSync(filename);
-            source = { text: bytes.toString("utf8"), sha256: createHash("sha256").update(bytes).digest("hex") };
+            source = { text: bytes.toString("utf8"), sha256: sha256SourceText(bytes) };
             files.set(file, source);
         }
         const indent = group ? "        " : "    ";
@@ -189,7 +189,7 @@ function nonPlayableAllItemsReader(repoRoot: string) {
             const rows = JSON.parse(bytes.toString("utf8")) as Array<Record<string, unknown>>;
             const map = new Map<string, Record<string, unknown>>();
             for (const row of rows) if (typeof row.uniqueName === "string") map.set(row.uniqueName, row);
-            loaded = { map, sha256: createHash("sha256").update(bytes).digest("hex"), commit: sync.sourceCommitSha, syncedAt: sync.syncedAt };
+            loaded = { map, sha256: sha256SourceText(bytes), commit: sync.sourceCommitSha, syncedAt: sync.syncedAt };
         }
         if (!loaded) return null;
         const row = loaded.map.get(key);

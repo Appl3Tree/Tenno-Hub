@@ -10,7 +10,13 @@ import {
 } from "../build/acquisitionPublicAssets.ts";
 
 export const ACQUISITION_BROWSER_RECEIPTS_PATH = "docs/product/evidence/acquisition-reaudit-browser-receipts.v2.json";
+export const ACQUISITION_PRIORITY_BROWSER_RECEIPTS_PATH = "docs/product/evidence/acquisition-reaudit-priority-browser-receipts.v2.json";
 export const ACQUISITION_BROWSER_INTERACTION_POLICY = "exact-title-all-route-disclosures-browser-integrity-release-grid-v4";
+
+export function resolvePortableRepoPath(repoRoot: string, rawPath: string): string {
+    if (path.isAbsolute(rawPath)) return rawPath;
+    return path.resolve(repoRoot, rawPath.replace(/\\/g, "/"));
+}
 const RELEASE_ENGINES = ["chromium", "webkit"] as const;
 const RELEASE_THEMES = ["dark", "light"] as const;
 const RELEASE_DESKTOP_VIEWPORTS = ["1366x768", "1440x900", "1920x1080"] as const;
@@ -327,7 +333,7 @@ export function loadAcquisitionBrowserReceipts(
         if (!rec) continue;
         if (!doc.visualCases) {
             if (rec.capturePath && !historicalMissingPaths.has(rec.capturePath)
-                && !fs.existsSync(path.resolve(repoRoot, rec.capturePath))) {
+                && !fs.existsSync(resolvePortableRepoPath(repoRoot, rec.capturePath))) {
                 historicalMissingPaths.add(rec.capturePath);
             } else if (!rec.capturePath && (rec.visuallyInspectedPassed === true || rec.visualVerdict === "passed")) {
                 historicalWithoutPath++;
@@ -358,7 +364,7 @@ export function loadAcquisitionBrowserReceipts(
     for (const file of visualFiles) {
         let shard: z.infer<typeof VisualReceiptDocument> | undefined;
         try {
-            shard = VisualReceiptDocument.safeParse(JSON.parse(fs.readFileSync(path.resolve(repoRoot, file.path), "utf8"))).data;
+            shard = VisualReceiptDocument.safeParse(JSON.parse(fs.readFileSync(resolvePortableRepoPath(repoRoot, file.path), "utf8"))).data;
         } catch (error) {
             console.warn(`Uncredited acquisition visual receipt ${file.matrixTuple}: ${String(error)}`);
         }
@@ -405,7 +411,7 @@ function readReviewedVisualCases(
     for (const item of doc.contactSheets) {
         const sheet = ContactSheet.safeParse(item).data;
         if (!sheet) continue;
-        const absolutePath = path.resolve(repoRoot, sheet.path);
+        const absolutePath = resolvePortableRepoPath(repoRoot, sheet.path);
         sheetsByPath.set(absolutePath, sheetsByPath.has(absolutePath) ? null : sheet);
     }
     const checkedSheets = new Map<string, Map<string, string> | null>();
@@ -448,14 +454,14 @@ function readReviewedVisualCases(
         let fullResolutionReviewed = true;
         if (rec.sheetSha256 !== undefined) {
             if (!rec.contactSheetPath) continue;
-            const absoluteSheet = path.resolve(repoRoot, rec.contactSheetPath);
+            const absoluteSheet = resolvePortableRepoPath(repoRoot, rec.contactSheetPath);
             if (sheetsByPath.get(absoluteSheet)?.sha256 !== rec.sheetSha256
                 || verifiedSheetCases(absoluteSheet)?.get(caseId) !== rec.captureSha256) continue;
             reviewedPath = rec.contactSheetPath;
             fullResolutionReviewed = false;
         }
         try {
-            readVerifiedPng(path.resolve(repoRoot, rec.capturePath), rec.captureSha256);
+            readVerifiedPng(resolvePortableRepoPath(repoRoot, rec.capturePath), rec.captureSha256);
         } catch (error) {
             invalidArtifacts += 1;
             firstArtifactError ??= error;

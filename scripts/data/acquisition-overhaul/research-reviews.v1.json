@@ -9,7 +9,7 @@
       "routeIds": [
         "route:prime-syandana/f05635cd41be8480b3357ba5"
       ],
-      "fingerprint": "3ac0e4a45340c5da2ec23e856d8528fdacaa6cfa65d6d60707cdce4ad5e8990c",
+      "fingerprint": "b729327e17a102b1b0bb22b349e77508b74a25cb4aeea943b2b2458ccd088f55",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -100740,7 +100740,7 @@
       ],
       "nextAction": "Recheck room cost and any new alerts on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "70cc86641c93e8f01cf971bf17dfd7c638c0408cd686d52096037e30907ad0f3"
+      "fingerprint": "994868eb113938ab1a68c0e2925252672e05ed09052e0ec4567bf2d73c0c1ba0"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint|data:dojo/dagaths-hollow",
@@ -100781,7 +100781,7 @@
       ],
       "nextAction": "Recheck room cost and any new alerts on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "108f106c74766cf226ea0e39e63e2e1b67540c665eb1eacb687dd7dd288a58bd"
+      "fingerprint": "86d6a1c84b9b91dc0e98c917cf8d85d847732e5cadf97a22fa44dc59a6f2482a"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint|data:dojo/dagaths-hollow",
@@ -100822,7 +100822,7 @@
       ],
       "nextAction": "Recheck room cost and any new alerts on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "2921a61aa5c002b245a65aecad8db8be4881de9283af1cf0adeb08778b3f0c1f"
+      "fingerprint": "98f8e83b32ed23294290ab2e8d7d880e2d1f44ac2fbdf41b59a934608ea97e9b"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint|data:dojo/dagaths-hollow",
@@ -100863,7 +100863,7 @@
       ],
       "nextAction": "Recheck room cost and any new alerts on source refresh.",
       "reviewedAt": "2026-12-18",
-      "fingerprint": "dec05dec0302c892587e3f1b56702f762375b681dce3118a62586f245cb672be"
+      "fingerprint": "f7fe1e8a40c0355042d6e76264d031aad23c497e6c53ea0a787117da49bef1b7"
     },
     {
       "key": "items:/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint|data:market/credits",
@@ -140030,7 +140030,7 @@
       "routeIds": [
         "route:prime-syandana/5c3da8a7f4fe6255edc230c9"
       ],
-      "fingerprint": "83fc95cd88cef38cd7de1599101835a259d0250abdcf7974c91b9d0ec12ea17e",
+      "fingerprint": "0536c0e7c790678749620ab9bda89665dd5abb9d2c602ee1ddd7e3f73dd5325a",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -140133,7 +140133,7 @@
       "routeIds": [
         "route:prime-syandana/dd4994e8dd18646780852000"
       ],
-      "fingerprint": "4a275fe3ad89bd68f19ed2ad5f506ac1e4524c7e07e42dd8a947f9de90e9c5d2",
+      "fingerprint": "97c69e68024380207c4239de00b94d40d22dc16e4ba85668b2427c7ec8ba80bb",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -140236,7 +140236,7 @@
       "routeIds": [
         "route:prime-syandana/5474774777d9470e18d1f427"
       ],
-      "fingerprint": "67e5498618a73e65eda4f0681a352c6236487133af8f63c6be1f9b1e4328f908",
+      "fingerprint": "3a61b857ea0f657ad7402a792c95fe9fb4cfd13e72a75f946dbd592d35e2df27",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -140424,7 +140424,7 @@
       "routeIds": [
         "route:prime-syandana/1c7c786ae24db48a24f69718"
       ],
-      "fingerprint": "314a89f4d823b8ff7cb9652ba38e73dfa1d7e8343ff05dd0c8800b646c20598b",
+      "fingerprint": "d1f3452910d27e05f83ae72dcfdf39793de0b474d3164f21d1135ca6211143e2",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -140487,7 +140487,7 @@
       "routeIds": [
         "route:prime-syandana/c15ee02072474f9e71c91f1a"
       ],
-      "fingerprint": "e816d76c7f3dea68a824162a0bd8e875d818fef4316996376824cf4c44ecc040",
+      "fingerprint": "ded0e639d5d3fa8ecb01374bd0252a671ec682a88f5806f5198931cf506fa238",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -140590,7 +140590,7 @@
       "routeIds": [
         "route:prime-syandana/f9371aa2487bdca04c9b7334"
       ],
-      "fingerprint": "31a635154b58c43634e8152772c9bbec02eb8c37ca46ad3660c672136ef585e5",
+      "fingerprint": "47f96b78cf88698f41c4fc824bc94886721a72276dd5e7ddc6077755c6fd4dac",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -140619,7 +140619,7 @@
       "routeIds": [
         "route:prime-syandana/931fba66c16b426bee39bc10"
       ],
-      "fingerprint": "01aa2e80523610742a1621af9d27ff533002f8e02c6bda19f82fce2d79118c63",
+      "fingerprint": "11db02102643ae0a12492329c5aaa5e8fe8b8d8adf8ccd10ba08db19427cc028",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -140773,7 +140773,7 @@
       "routeIds": [
         "route:prime-syandana/896ab0072a9740f3115c9053"
       ],
-      "fingerprint": "80a6cd77010974eea1dd1282d5ee099ea0dfea9946b33e15dab3dbe1e0640e17",
+      "fingerprint": "43b42a1b6d2d1a58e0b94dea325302d10177971834a8af98d9d3313f3c5ddbb9",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -140836,7 +140836,7 @@
       "routeIds": [
         "route:prime-syandana/08f0b9c13b79c8611f3b4ff4"
       ],
-      "fingerprint": "81ffe060e88f56d87362247202b70a9aae855e886c4b7cc803d8a6dea33acbf5",
+      "fingerprint": "41e28a88da8a5e6ea09bec1328d7ff3200c747a8a9cca2f575e00e4915012218",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -140899,7 +140899,7 @@
       "routeIds": [
         "route:prime-syandana/f0a06fdb46960b2e0ac22526"
       ],
-      "fingerprint": "d5e09fcfc11d7f639a9441778e1e8c58921f24f6854620fee2e0418b63827c2a",
+      "fingerprint": "aff3c6dec9e669db47133763e4d3401cf7d18ed5feec32bc3fe235f81a64a0e1",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -140996,7 +140996,7 @@
       "routeIds": [
         "route:prime-syandana/4e092981b7bc503daf68beca"
       ],
-      "fingerprint": "7f74ceebda571d93c484f82facfac4fdaa913c52f7a5ec5438eda5d22aa9fe36",
+      "fingerprint": "1d630946197375e405a45e97a86f2be6b585f11056236d38f421f79889f9bc5b",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141059,7 +141059,7 @@
       "routeIds": [
         "route:prime-syandana/793dcdfd99d07a1233ec774a"
       ],
-      "fingerprint": "97eca9bb5c99076d5fc183c5791557ffe94270ccee276fb1a3e144bda0c0b01d",
+      "fingerprint": "4ed142380997a28a149c9900703ae8a2b5dfc4463ae08c447f0ac3b0e99d8ef0",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141122,7 +141122,7 @@
       "routeIds": [
         "route:prime-syandana/66c31b66a5863c9754d14e4f"
       ],
-      "fingerprint": "22daf89ca1e28707b8382d19773a4ac83a5ab57106be6bcec9a915c816f992ea",
+      "fingerprint": "378fbc13e6db250c1a67103cb57d05252fe829b69f4b50d58bd1c3be9bc58b41",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141185,7 +141185,7 @@
       "routeIds": [
         "route:prime-syandana/5d3a280be56dc2fc52997426"
       ],
-      "fingerprint": "fdfc01fc71cd4672d950a3beda4066015169b0d7d51001a190d06d40f2d82ab5",
+      "fingerprint": "45c2e45b30e645e53b1b451b8d840deb65aade0bace144528ed4acb64406485a",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141214,7 +141214,7 @@
       "routeIds": [
         "route:prime-syandana/0aa7db9ae079ea229c6e76ed"
       ],
-      "fingerprint": "10faa6dce6bdff8045d42204c0b57df774876b68c3160d3fc6346b402aba29bc",
+      "fingerprint": "1370d25f7d6fdf954df3882fb37562882fb31f9fd9ee40d77f1107cecc15ba76",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141248,7 +141248,7 @@
       "routeIds": [
         "route:prime-syandana/3cc5f7ac0c01092bb798e6ff"
       ],
-      "fingerprint": "689acc2b7689bc0277f757d47b3750605a156a570d858a4027cb27c178585ae3",
+      "fingerprint": "2a12bc5afdb30a15375824e3c5a95421d76c1f09c2d223daa9174034db66da6f",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141311,7 +141311,7 @@
       "routeIds": [
         "route:prime-syandana/81c005a12386c6fb388ec841"
       ],
-      "fingerprint": "648f20a97f62ffafa856c0022bb1c739e5e87d52d61e198314f062e364f5b14f",
+      "fingerprint": "0e6fc0228fadda88ea5ab0c1bc0d5c8c5aea6480d44202948414cdae86d6d79f",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141374,7 +141374,7 @@
       "routeIds": [
         "route:prime-syandana/e4e72ab9eeeca942a17d6a1e"
       ],
-      "fingerprint": "ccb6b64cab1546edf128d836fd631024548c7f95a4bb24f82ac6e07de8d8717d",
+      "fingerprint": "ad6af94d262c5eb2f14b32b87767aa6be6eb8ad27698c29738d79e86a036f314",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141437,7 +141437,7 @@
       "routeIds": [
         "route:prime-syandana/9b098aef21cf9233ef096452"
       ],
-      "fingerprint": "f4290914a6b6628fa9e334e9ca7ba40d5b34e30099eec5185a6f9b9044215436",
+      "fingerprint": "45e42f2da6178a0487ae9cbf8c4d938f9a955eda651ed5a9fadf429df5f6e5b4",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141500,7 +141500,7 @@
       "routeIds": [
         "route:prime-syandana/ebb6778a11cb9370e3c997f7"
       ],
-      "fingerprint": "477793c981ef81ed111b19d28fe79918e1757406ac49903092b3ed2592bc0889",
+      "fingerprint": "1503526d8bd255d65583678873ea144c3335ae9c92f8932d41c3f4bc596061a6",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141563,7 +141563,7 @@
       "routeIds": [
         "route:prime-syandana/a5a2b3abc21ce3e876255ae6"
       ],
-      "fingerprint": "6f7fdc83d98a4a6a08cad2f3033ca5929ff3b991626c9cd4692794da8c7fc22f",
+      "fingerprint": "b13a8ef3181cc966e5914b85e3c4e4959dac6c3a28300a11c3223ec602ea5619",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141626,7 +141626,7 @@
       "routeIds": [
         "route:prime-syandana/9f8a709af9c55fa83b3a770b"
       ],
-      "fingerprint": "a7135077fccd4e811720dc56616573ae20c8c708796c37a30afc1b7b269e45f1",
+      "fingerprint": "2294b351c76ed29ed7289f283982bb9082b1ff8d0a832a3bae3a6dc3509979cc",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141689,7 +141689,7 @@
       "routeIds": [
         "route:prime-syandana/65ae4dcb65881840150f5177"
       ],
-      "fingerprint": "2329bb9afb7d19a4a012738e1b9361f98699799c9498e2dc8883735099194d40",
+      "fingerprint": "3735b0925768794dcba7e7ef8275b67253e4657ec0ef459510012aed275502d6",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141752,7 +141752,7 @@
       "routeIds": [
         "route:prime-syandana/c24feb996448429d2fdbd218"
       ],
-      "fingerprint": "024ab8b1091233f5e92815817fa3b407a3d515910a8b1c29776ac57b1fc604c3",
+      "fingerprint": "6a5b2c8de0ecc89b032b29c5c4c554d83c0929ccffdfc781e1b26790dc6ba889",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141815,7 +141815,7 @@
       "routeIds": [
         "route:prime-syandana/8a8c47a81a056020416a145f"
       ],
-      "fingerprint": "f2bfff384038fed415721508ef0343b938c88fce585ebc429bfbefb273675e3b",
+      "fingerprint": "8a4eb6ca2e9400322073b777b3c2be8782fa1c8fb60ef6ea860ad14669aa322c",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141878,7 +141878,7 @@
       "routeIds": [
         "route:prime-syandana/e741fb1d42f719cb1afaa588"
       ],
-      "fingerprint": "85e0b127c62c276ff979deeb0c2068a5c3001b278be5d32f08e6160159c67945",
+      "fingerprint": "cf44f2937907fd01ef441c3efda5f7e78dedc4e3ea6ce132179adf04bfa0f8c4",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141907,7 +141907,7 @@
       "routeIds": [
         "route:prime-syandana/4eaaeeebf7c38530a0372ffc"
       ],
-      "fingerprint": "088668b36677a5bd5959a4349245605bc00ff6d786f3bc6f9940696197e744a4",
+      "fingerprint": "2383b7321456b29b93a660d4b5e676596f254cd2b57774b8f5a48ef7e29c004d",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -141941,7 +141941,7 @@
       "routeIds": [
         "route:prime-syandana/3ce3a797677832345f4ca1d9"
       ],
-      "fingerprint": "eef10e253b069be53db025d6bafaac0f80f48711b9cbad087d99a2ffe182966b",
+      "fingerprint": "2d32bccd4c675f86805f7d193579f6f5fa692abedf46205b66f3b3c02ae7a59b",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -142004,7 +142004,7 @@
       "routeIds": [
         "route:prime-syandana/38840510a15c73e83c27a3b2"
       ],
-      "fingerprint": "06bc416ea52f798b7224a3518d602f569a966a6d952370b5ae868e6e92f6e44f",
+      "fingerprint": "ea1543f03d8fb72c38851b3c74e16d2b2b2e1c29e547e09768834c5da9f3a90f",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -142067,7 +142067,7 @@
       "routeIds": [
         "route:prime-syandana/ae2c5f8ffc779872a7353127"
       ],
-      "fingerprint": "498637098784f6a89a6c1d9db908d3051201a59bacee05d177014bd59465fc5b",
+      "fingerprint": "736caed6f7aee59dc7d01fe2f73a3aaca8e3866e2bcefe944760af801d4f5690",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -142130,7 +142130,7 @@
       "routeIds": [
         "route:prime-syandana/653de6c7689dfe90c6f6cd45"
       ],
-      "fingerprint": "e4f968faa6df3de64bcaa69f0eb3fbedd80cb419a7d9890f2d15f193f8d6c324",
+      "fingerprint": "ddfb7cf637f98ba579e0561f1cb4f732d6ca6e414d717c115497454fedae1a45",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -142193,7 +142193,7 @@
       "routeIds": [
         "route:prime-syandana/753b27c19837fa30e274c0b4"
       ],
-      "fingerprint": "970a5a8152215554602565c71a04869b7e4ac730db63709692458d5e03ca78d6",
+      "fingerprint": "56dad2f2d8b30af2d64589aa99f70de4cc8b5839e0f78c9a5f55328f0963628a",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -142256,7 +142256,7 @@
       "routeIds": [
         "route:prime-syandana/67c2c93a5b4846fc8002b02d"
       ],
-      "fingerprint": "241652e7883ee68fd4269f043db9c665d0b132a4d8c374e362e2301beea78349",
+      "fingerprint": "53dcbbdd1f45962ac67c55c39f69affd3536dc25eb7792cb1363ed7a4da6e436",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -142353,7 +142353,7 @@
       "routeIds": [
         "route:prime-syandana/2c8d7aeaafcea9d50de01470"
       ],
-      "fingerprint": "11d9933746f1de3f8ed15b6f25ae64809dde5c458d17e83478ca11f8ce519234",
+      "fingerprint": "12ad8bab37d5f9293890bb0bfab6ab52b03b9fc4a64ea0ae71fa1f8296d306ff",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -142416,7 +142416,7 @@
       "routeIds": [
         "route:prime-syandana/0d175881533cc6fd70f8fa0f"
       ],
-      "fingerprint": "d035aba861726053a0c3b05bd2667d8a3ae00a5a94c6f911574865030b71eef7",
+      "fingerprint": "149213ebcd4df84ee5c877bf0f3bc56a75af0a8032fe6d49daded3482e1de76e",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -142479,7 +142479,7 @@
       "routeIds": [
         "route:prime-syandana/875abfcdc9d4bb412c2927d9"
       ],
-      "fingerprint": "152eb1901d6c07979fa73736ccef00b0f28e7fbe6e385be565087130d3cefcf8",
+      "fingerprint": "ea7ed33eb9af3f623767f67ecebcda0543721387644eeba9792675edd5377dc7",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -149922,7 +149922,7 @@
       "routeIds": [
         "route:prime-syandana/402940368166c5223d2d13cd"
       ],
-      "fingerprint": "6e8e043733a91f9b730aa0ad7f00ae8be0d743299a14c87406ba8a63bf5848f6",
+      "fingerprint": "a9e563680abfe455a74f1cf59cc91a01062ac4a56c13108ed082b3a314cbce52",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -149985,7 +149985,7 @@
       "routeIds": [
         "route:prime-syandana/0f978148fd324c0afe2cfe0e"
       ],
-      "fingerprint": "174fb653fabdff8ab7dd36a8d451eb9f58314cf6c02c7aea2fe257beb83d25a7",
+      "fingerprint": "73af60d1d0bbff303ffc36b70b252fa8023526f6c0568bc17ba9c80b814cfe92",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -150745,7 +150745,7 @@
       "routeIds": [
         "route:prime-syandana/b1e5dcef2323d0ae02b75e69"
       ],
-      "fingerprint": "3208fec7c8689c89718b4510a3c89219a281b08ca3766d7bd105e17b988dfa23",
+      "fingerprint": "dd1aadcdb516d51c995534885f612f9f2ed5ecd5f11e537ade3c41553d74beae",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -150808,7 +150808,7 @@
       "routeIds": [
         "route:prime-syandana/c5497db631ae1cfd4f6ee6ad"
       ],
-      "fingerprint": "fa428595a3e3b9039e42bce0d856ede90ffcb3f515eea5901bf13fd1d9144a8c",
+      "fingerprint": "5993f3eec8bfaedc1dfe0588d03c5655e3d9ec86cc7538adb76e1f329a8907a3",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -150871,7 +150871,7 @@
       "routeIds": [
         "route:prime-syandana/a7352965a88e000e104f8676"
       ],
-      "fingerprint": "56519dae4c7e3484c1f3b0097566e57247deb8d1e1630895c9a3f74e21d46448",
+      "fingerprint": "642c2414fdb39d688fb49346058cb3d21777da5378e530c954f25c5bf694eebb",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",
@@ -150900,7 +150900,7 @@
       "routeIds": [
         "route:prime-syandana/a7c6d6a985981181844afb3f"
       ],
-      "fingerprint": "cae45dc7e7115262779cb693f15e930524d99dc4cc86d16193db1583dafb4886",
+      "fingerprint": "8cd16e7f6f8ee4d172f16490ab6122189015569a0336f26a33559c3de0341d9c",
       "scope": "prime-syandana",
       "status": "in progress",
       "nextAction": "Recheck live Prime Access and Resurgence rotation, and other acquisition alternatives.",

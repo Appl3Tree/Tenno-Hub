@@ -1,27 +1,27 @@
 {
   "schemaVersion": 2,
-  "generatedAtUtc": "2026-12-26T12:04:12.674Z",
+  "generatedAtUtc": "2026-12-26T13:51:44.948Z",
   "passAResearcherId": "AcquisitionBlindResearcher/PassA-v2",
   "passBReviewerId": "IndependentAcquisitionChallenger/PassB-v2",
   "ruleVersion": "reaudit-pass-b-v2.6.0",
   "priorAuditInvalidated": true,
   "baselineCommitSha": "87132c255f4e281829244c729d9f3a34a1b51af2",
   "fingerprints": {
-    "inputFingerprintSha256": "c0e36fa9e12a77a5eeae74b05cf1b91153ab128a990a38a1e924d6aef2e98e2e",
-    "canonicalInventorySha256": "ae74f1ce002de5d3802a845c85d135ab70b8c7ad6a41b04f55044276dd0979a8",
-    "passAFindingsSha256": "71fd354189aebc152236c938d8074d9754a485b8d9818b2fb6784aafb25abe33",
-    "corpusLockSha256": "afb669ee54fca2d836f0973344f689862e44045e9fcb06b5e6449fcf082e2591",
+    "inputFingerprintSha256": "8b185654b266bdaa7a80351f58f7fa3b99224dde30cbd10381aecbb1916f9ff2",
+    "canonicalInventorySha256": "eacbfcec7a4441eb57bef280f59bd17191cd027f74555fb097f865706c547a0c",
+    "passAFindingsSha256": "9a51d8585d8f78316790be4a7089f052f25ac949351fc018519e1c6034d272fe",
+    "corpusLockSha256": "73e020fabffd4e9178c10a4c443fb66e206fc21472ac3e9c075025cdc8de2f1f",
     "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
     "deDropTablesPublishedDate": "16 December, 2026",
     "warframeWikiUniverseSha256": "43f4bd13b0e588b4509a1f7811b1770b4d70e72698e1a258c8a613af85a283f7",
     "fandomWikiUniverseSha256": "74cad2e3269169ce2183637880ed1c658735f3d6267922c564acdf829969f366",
-    "productionRoutesSha256": "514aaf9b3ab96f3c07c299c77c6c1f6ee77b7d8a65913866c9512a135e2d8c7c",
-    "productionRoutesUncompressedSha256": "d0585ae8a00431955a8287c808af28d15f54e1d843372bbf2e9ee037fbda2c00",
+    "productionRoutesSha256": "612e88037790ddb4d44243109d9c6d75d4926701a2f30c11c5a17740a08778a0",
+    "productionRoutesUncompressedSha256": "95085aa080019d60afff237de6a7b4a3c6137c5d683b3b68004b54b9a82314aa",
     "productionDispositionsSha256": "393e2b6a0d781649ef358fe274141b9565fb0d9dd7f2764141b613156c092eb9",
     "productionDispositionsUncompressedSha256": "6ce74c441d4b9279391deb19d9cad344d7c3881e4468861c67c609f8ebd12e90",
     "publicExportCommitSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc",
     "corpusMerkleSha256": "66b88554dcb937df4388722686bade5bc888f8fd8217bf15b593a146c6f2ceb5",
-    "ironWakeSupplementSha256": "ee4004fafc90c730acf86cb1399d1d25d2b4938d65e64746c9954471b8ce7feb"
+    "ironWakeSupplementSha256": "c1d15223e6e101351dba0a69b6b8352334a4e6601666bcd81e3479eb28a94b49"
   },
   "denominators": {
     "rawRecords": 32716,
@@ -2204,5 +2204,5 @@
       ]
     }
   ],
-  "receiptsSha256": "b51eee3514b175329f74eaab8c4bcc0daca288224425712d876a336e04e6e332"
+  "receiptsSha256": "8d10d5960371b417d158a56898c13c9c5ea0c909b1e00f639342e5cac48b9bcd"
 }

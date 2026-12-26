@@ -369,7 +369,7 @@ describe("Scoped shipped offers", () => {
         const obs = occurrence({ canonicalId, sourceId, section: "SteelEssenceActivities", rawReward: "Steel Essence",
             parsed: { quantity: 3, baseLabel: "Steel Essence" }, sourceLocation: "Steel Path Perita Rebellion", stage: "Complete a Perita Rebellion mission",
             patchSource: { url: "https://forums.warframe.com/topic/1478634-update-41-the-old-peace/", revision: "patch-notes/pc/41-0-0",
-                locator: "Update 41: The Old Peace#Steel Path Perita Rebellion", sha256: "e5ec3f55e52585a70dc5ff59daa8193e9452f0246c037272f2d1fa846b889d40",
+                locator: "Update 41: The Old Peace#Steel Path Perita Rebellion", sha256: "d26c7aab6908ed16f15e26f41159877fbcd660efa96698b63b56e03165a4debc",
                 excerpt: "In addition to the listed rewards, players will receive 3 Steel Essence after completing any Steel Path mission in The Perita Rebellion." } });
         const shipped = reconcileSteelEssence([], { [canonicalId]: {} }).find(r => r.sourceId === sourceId)!;
         const expected = project(obs, "current");
@@ -2364,7 +2364,7 @@ describe("Exact transformations of published reward rows", () => {
         const patchSource = {
             url: "https://forums.warframe.com/topic/1470920-update-40-the-vallis-undermind/",
             revision: "patch-notes/pc/40-0-0",
-            sha256: "e5ec3f55e52585a70dc5ff59daa8193e9452f0246c037272f2d1fa846b889d40",
+            sha256: "d26c7aab6908ed16f15e26f41159877fbcd660efa96698b63b56e03165a4debc",
             locator: "Update 40: The Vallis Undermind#Decoration Vendors",
             excerpt: "Grandmother in the Necralisk:\nVitrific Outcrop Decoration and Orokin Tree Planter",
         };
@@ -2567,7 +2567,7 @@ describe("Exact transformations of published reward rows", () => {
         const garnetPatch = {
             url: "https://forums.warframe.com/topic/1534598-update-45-tau/",
             revision: "patch-notes/pc/45-0-0",
-            sha256: "e5ec3f55e52585a70dc5ff59daa8193e9452f0246c037272f2d1fa846b889d40",
+            sha256: "d26c7aab6908ed16f15e26f41159877fbcd660efa96698b63b56e03165a4debc",
             locator: "Update 45: Tau#Garnet: Assassination",
             excerpt: "Guaranteed rewards for defeating the Ancient Thumper include:\n5 Distilled Lashali (10 on Steel Path)",
         };

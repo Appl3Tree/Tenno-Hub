@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { sha256SourceText } from "./sourceTextHash";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { getNonPlayableRecordInfo } from "../../src/domain/catalog/unreleasedCatalogRecords";
@@ -223,7 +224,7 @@ function validRevision(source: PinnedRevision): boolean {
 
 function digestText(text: string): () => string {
     let cached: string | undefined;
-    return () => cached ??= createHash("sha256").update(text, "utf8").digest("hex");
+    return () => cached ??= sha256SourceText(text);
 }
 
 function manifestCitation(source: PinnedRevision, file: TextFile, kind: "public_export" | "corroborating"): Citation {

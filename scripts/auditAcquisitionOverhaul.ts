@@ -1398,7 +1398,7 @@ if (candidate) {
 }
 const obtainability = JSON.parse((await snapshot("src/data/_generated/farming-obtainability-audit.v1.auto.json")).toString("utf8"));
 const routeSnapshotSha256 = createHash("sha256").update(routeBytes).digest("hex");
-const recipeSnapshotSha256 = createHash("sha256").update(recipeBytes).digest("hex");
+const recipeSnapshotSha256 = sha256SourceText(recipeBytes);
 if (candidate && (obtainability.routeSnapshotSha256 !== routeSnapshotSha256
     || obtainability.recipeSnapshotSha256 !== recipeSnapshotSha256)) {
     throw new Error("Obtainability report does not match the candidate routes and recipes. Run 'npm run audit:farming-obtainability' first.");

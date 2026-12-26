@@ -44,6 +44,7 @@ import {
 } from "./lib/passBRouteOpportunityBridge";
 import type { TennoGenSyandanaResearch } from "./lib/tennogenSyandanaResearch";
 import { dataSourceId } from "./lib/normalizedAcquisitionRoutes";
+import { sha256SourceText } from "./lib/sourceTextHash";
 import { readRegionResourceSlot, type RegionResourceSlot } from "./lib/validateReauditReceipts";
 import { quoteRegionalResourceRow, readPublishedRegionalResourceTables } from "./lib/regionalResourceDropTables";
 import { JUDGEMENT_POINTS_ITEM_ID, JUDGEMENT_POINTS_LOTUS_PATH, MERROW_ENTRY_BALANCE, MERROW_NET_CONSUMED_POINTS,
@@ -5593,7 +5594,7 @@ function readPinnedPatchLogs(repoRoot: string): PinnedPatchLogs | null {
     const raw = readFileSync(rawPath);
     return {
         patchLogs: JSON.parse(raw.toString("utf8")) as PatchLogEntry[],
-        sha256: createHash("sha256").update(raw).digest("hex"),
+        sha256: sha256SourceText(raw),
     };
 }
 

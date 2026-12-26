@@ -25,6 +25,7 @@ import { computeCorpusMerkleRoot } from "./lib/onlineAcquisitionCorpus";
 import { buildCanonicalHoldSurfaceIndex, verifyPublishedPassBArtifacts } from "./lib/quarantinedReleaseHoldGate";
 import { PASS_B_RULE_VERSION } from "./runIndependentPassBReview";
 import { CANDIDATE_RECIPE_SNAPSHOT_PATH, candidateSnapshotMismatches, type AcquisitionInputSnapshot } from "./lib/acquisitionCandidateSnapshot";
+import { sha256SourceText } from "./lib/sourceTextHash";
 
 type CandidateSummary = {
     totalRoutes?: number;
@@ -400,7 +401,7 @@ console.log(JSON.stringify(summary, null, 2));
 
 const snapshotMismatches = candidateSnapshotMismatches(candidate, {
     routeSnapshotSha256: actualRouteSnapshotSha256,
-    recipeSnapshotSha256: createHash("sha256").update(await readFile(CANDIDATE_RECIPE_SNAPSHOT_PATH)).digest("hex"),
+    recipeSnapshotSha256: sha256SourceText(await readFile(CANDIDATE_RECIPE_SNAPSHOT_PATH)),
 }, routesData.acquisitionRoutes,
 Object.values(PRODUCTION_CRAFTING_RECIPES).reduce((sum, recipes) => sum + recipes.length, 0),
 FULL_CATALOG.displayableInventoryItemIds.length, obtainabilityAudit);

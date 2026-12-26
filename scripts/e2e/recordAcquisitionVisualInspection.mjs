@@ -173,7 +173,7 @@ export function recordVisualInspection({
     const inspectedAt = new Date(timestampMs).toISOString();
     if (!Array.isArray(sheets) || !sheets.every(nonBlank)) throw new Error("Expected explicit contact sheet paths.");
 
-    const resolveFile = (filePath) => path.resolve(repoRoot, filePath);
+    const resolveFile = (filePath) => path.isAbsolute(filePath) ? filePath : path.resolve(repoRoot, filePath.replace(/\\/g, "/"));
     const receiptFile = resolveFile(receiptsPath);
     const doc = JSON.parse(fs.readFileSync(receiptFile, "utf8"));
     if (!doc || typeof doc !== "object" || !Array.isArray(doc.visualCases)) {
