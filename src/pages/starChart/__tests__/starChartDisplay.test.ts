@@ -15,6 +15,7 @@ import {
     getActivityCategoryLabel,
     getActivityDisplayRealm,
     matchLiveRowsToActivities,
+    resolveLiveKindFilter,
 } from "../starChartModeDirectory";
 
 describe("Star Chart display helpers", () => {
@@ -116,5 +117,10 @@ describe("Star Chart display helpers", () => {
         expect(activitySearchPriority(circuit, "The Circuit")).toBe(0);
         expect(activitySearchPriority(circuit, "circuit")).toBe(2);
         expect(activitySearchPriority(eso, "khora")).toBe(3);
+        const liveCounts = new Map([["fissure", 2] as const, ["sortie", 1] as const]);
+        expect(resolveLiveKindFilter("sortie", liveCounts)).toBe("sortie");
+        expect(resolveLiveKindFilter("invasion", liveCounts)).toBe("all");
+        expect(resolveLiveKindFilter("sortie", new Map([["fissure", 2] as const]))).toBe("all");
+        expect(resolveLiveKindFilter("all", liveCounts)).toBe("all");
     });
 });

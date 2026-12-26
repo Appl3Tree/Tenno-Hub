@@ -1,6 +1,6 @@
 import type { StarChartActivity, StarChartActivityCategory } from "../../domain/catalog/starChart/starChartModeMetadata";
 import { getStarChartRealm, type StarChartRealm } from "../../domain/catalog/starChart/starChartRealms";
-import type { StarChartLiveActivity } from "../../domain/logic/starChartWorldStateOverlay";
+import type { StarChartLiveActivity, StarChartLiveActivityKind } from "../../domain/logic/starChartWorldStateOverlay";
 import { normalizeStarChartQuery } from "../../domain/logic/starChartSearchIndex";
 
 export interface ActivityCategoryMeta {
@@ -241,4 +241,11 @@ export function activitySearchPriority(activity: Pick<StarChartActivity, "title"
     if (title.startsWith(q)) return 1;
     if (title.includes(q)) return 2;
     return 3;
+}
+
+export function resolveLiveKindFilter(
+    selected: StarChartLiveActivityKind | "all",
+    availableCounts: ReadonlyMap<StarChartLiveActivityKind, number>,
+): StarChartLiveActivityKind | "all" {
+    return selected !== "all" && (availableCounts.get(selected) ?? 0) > 0 ? selected : "all";
 }
