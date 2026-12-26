@@ -10,8 +10,11 @@ import { PREREQ_REGISTRY, describePrereqCondition } from "../../catalog/prereqs/
 import type { StarChartLiveActivity } from "../../domain/logic/starChartWorldStateOverlay";
 import type { StarChartNode } from "../../domain/models/starChart";
 import { StarChartLiveRows } from "./StarChartLiveRows";
+import { getStarChartRealm } from "../../domain/catalog/starChart/starChartRealms";
+import { ACTIVITY_REALM_LABELS, getActivityCategoryLabel, getActivityDisplayRealm } from "./starChartModeDirectory";
 
 const CARD = "space-y-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3";
+const SECTION_TITLE = "text-xs font-semibold uppercase tracking-wider text-[color:var(--wf-text-muted)]";
 const MUTED = "text-sm text-[color:var(--wf-text-muted)]";
 const LINK = "inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2";
 const PREREQ_LABELS = new Map<string, string>(PREREQ_REGISTRY.map(({ id, label }) => [id, label]));
@@ -44,29 +47,110 @@ function Sources({ evidence }: { evidence: readonly { url: string; verifiedOn?: 
     return <ul className="flex flex-wrap gap-x-3">{evidence.map(({ url, verifiedOn }, index) => <li key={`${url}:${index}`}><a className={LINK} href={url} target="_blank" rel="noreferrer">{formatSourceLinkLabel(url)}{verifiedOn ? ` · ${verifiedOn}` : ""}</a></li>)}</ul>;
 }
 
-function ActivityDetails({ activity, prerequisites }: { activity: StarChartActivity; prerequisites: Readonly<Record<string, boolean>> }) {
+function ActivityDetails({
+    activity,
+    node,
+    prerequisites,
+    onOpenNode,
+}: {
+    activity: StarChartActivity;
+    node?: StarChartNode;
+    prerequisites: Readonly<Record<string, boolean>>;
+    onOpenNode?: (nodeId: string) => void;
+}) {
+    const realmLabel = ACTIVITY_REALM_LABELS[getActivityDisplayRealm(activity)];
+    const categoryLabel = getActivityCategoryLabel(activity.category);
+    const canJumpToChart = Boolean(activity.nodeId && node && getStarChartRealm(node.planetId) !== "activities" && onOpenNode);
     return (
-        <section className={CARD}>
-            <h3 className="font-semibold">How to play</h3>
-            {[activity.gameplay].flat().map((line) => <p key={line} className={MUTED}>{line}</p>)}
-            <h3 className="font-semibold">Access &amp; launch locations</h3>
-            <ul className="space-y-2">{activity.access.map((route) => (
-                <li key={route.label} className={MUTED}>
-                    <strong className="text-[color:var(--wf-text-strong)]">{route.label}</strong>
-                    {route.note && <p>{route.note}</p>}
-                    {route.prereqIds?.map((id) => <p key={id}>{PREREQ_LABELS.get(id) ?? id} · {prerequisites[id] ? "Recorded" : "Not recorded in this profile"}</p>)}
-                    {route.conditions?.map((condition, index) => <p key={index}>{describePrereqCondition(condition, (id) => PREREQ_LABELS.get(id) ?? id)}</p>)}
-                </li>
-            ))}</ul>
-            <h3 className="font-semibold">Rewards &amp; rotations</h3>
-            {[activity.rewards].flat().map((line) => <p key={line} className={MUTED}>{line}</p>)}
-            {activity.checkInGame && <p className={MUTED}>{activity.checkInGame}</p>}
-            <Sources evidence={activity.evidence} />
-        </section>
+        <>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1.5 text-xs">
+                    <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 font-medium text-[color:var(--wf-text-strong)]">
+                        {categoryLabel}
+                    </span>
+                    <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 font-medium text-[color:var(--wf-text-muted)]">
+                        {realmLabel}
+                    </span>
+                </div>
+                {canJumpToChart && (
+                    <button
+                        type="button"
+                        onClick={() => onOpenNode!(activity.nodeId!)}
+                        className="inline-flex min-h-9 items-center rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] px-2.5 text-xs font-semibold text-[color:var(--wf-selection-text)] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+                    >
+                        View on Star Chart →
+                    </button>
+                )}
+            </div>
+
+            <section className={CARD}>
+                <h3 className={SECTION_TITLE}>How to play</h3>
+                {[activity.gameplay].flat().map((line) => (
+                    <p key={line} className="text-sm leading-relaxed text-[color:var(--wf-text)]">{line}</p>
+                ))}
+            </section>
+
+            <section className={CARD}>
+                <h3 className={SECTION_TITLE}>Access &amp; launch locations</h3>
+                <ul className="space-y-2">
+                    {activity.access.map((route) => (
+                        <li key={route.label} className="space-y-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2.5 text-xs">
+                            <p className="font-semibold text-[color:var(--wf-text-strong)]">{route.label}</p>
+                            {route.note && <p className="leading-relaxed text-[color:var(--wf-text-muted)]">{route.note}</p>}
+                            {route.prereqIds && route.prereqIds.length > 0 && (
+                                <ul className="flex flex-wrap gap-1.5 pt-0.5">
+                                    {route.prereqIds.map((id) => {
+                                        const met = prerequisites[id] === true;
+                                        return (
+                                            <li
+                                                key={id}
+                                                className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium ${
+                                                    met
+                                                        ? "border-[color:var(--wf-success)]/35 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                        : "border-[color:var(--wf-warning)]/35 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]"
+                                                }`}
+                                            >
+                                                <span aria-hidden="true">{met ? "✓" : "○"}</span>
+                                                <span>{PREREQ_LABELS.get(id) ?? id}</span>
+                                                <span className="sr-only">{met ? " (Recorded)" : " (Not recorded in this profile)"}</span>
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            )}
+                            {route.conditions?.map((condition, index) => (
+                                <p key={index} className="text-[color:var(--wf-text-muted)]">
+                                    {describePrereqCondition(condition, (id) => PREREQ_LABELS.get(id) ?? id)}
+                                </p>
+                            ))}
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <section className={CARD}>
+                <h3 className={SECTION_TITLE}>Rewards &amp; rotations</h3>
+                {[activity.rewards].flat().map((line) => (
+                    <p key={line} className="text-sm leading-relaxed text-[color:var(--wf-text)]">{line}</p>
+                ))}
+                {activity.checkInGame && (
+                    <p className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-2 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">
+                        <strong className="text-[color:var(--wf-text-strong)]">In-game check:</strong> {activity.checkInGame}
+                    </p>
+                )}
+            </section>
+
+            {activity.evidence.length > 0 && (
+                <section className={CARD}>
+                    <h3 className={SECTION_TITLE}>Sources</h3>
+                    <Sources evidence={activity.evidence} />
+                </section>
+            )}
+        </>
     );
 }
 
-export function StarChartInspectionDetails({ node, activity, related, live, prerequisites, steelPath, now, onActivity }: {
+export function StarChartInspectionDetails({ node, activity, related, live, prerequisites, steelPath, now, onActivity, onOpenNode }: {
     node?: StarChartNode;
     activity?: StarChartActivity;
     related: readonly StarChartActivity[];
@@ -75,6 +159,7 @@ export function StarChartInspectionDetails({ node, activity, related, live, prer
     steelPath: boolean;
     now: number;
     onActivity: (id: string) => void;
+    onOpenNode?: (nodeId: string) => void;
 }) {
     const scope = node ? getSteelPathModifierSummary(node) : undefined;
     const levels = node ? getSteelPathEnemyLevels(node, steelPath) : null;
@@ -87,7 +172,7 @@ export function StarChartInspectionDetails({ node, activity, related, live, prer
     const currencyBoost = node && STEEL_PATH_CURRENCY_BOOSTS_BY_NODE_ID[node.id];
     const canConfigure = Boolean(levels && profile && (!steelPath || levels.levelDelta === 100 || levels.levelDelta === 0));
     return <>
-        {activity && <ActivityDetails activity={activity} prerequisites={prerequisites} />}
+        {activity && <ActivityDetails activity={activity} node={node} prerequisites={prerequisites} onOpenNode={onOpenNode} />}
         {route && <section className={CARD}>
             <h3 className="font-semibold">Hub-to-hub route</h3>
             <p className={MUTED}>{route.fromHubName} → {route.toHubName}</p>

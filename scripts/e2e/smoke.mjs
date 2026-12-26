@@ -673,7 +673,50 @@ async function exerciseStarChart(browser, baseUrl, setupContext, attachListeners
           await button("Close Star Chart inspector").click();
         }
         await button("Activities & Modes").click();
-        await p.getByRole("button", { name: /^Elite Sanctuary Onslaught/ }).first().click();
+        const modesRoot = p.locator('[data-star-chart-modes-view="true"]');
+        await modesRoot.waitFor({ state: "visible" });
+        const rawCategoryHeadings = await modesRoot.locator("section > header h3").allTextContents();
+        if (rawCategoryHeadings.some((h) => /^[a-z_]+$/.test(h.trim()))) {
+          throw new Error(`${stamp}: raw lowercase category headings leaked in Activities & Modes (${rawCategoryHeadings.join(", ")})`);
+        }
+        if (width < 640) {
+          const firstVisibleActivity = await modesRoot.locator("section ul li button").first().boundingBox();
+          if (!firstVisibleActivity || firstVisibleActivity.y > height - 96) {
+            throw new Error(`${stamp}: first activity row was pushed below the mobile fold (${JSON.stringify(firstVisibleActivity)})`);
+          }
+        }
+        if (width >= 1280) {
+          await modesRoot.getByRole("navigation", { name: "Activity categories" }).getByRole("button", { name: /^Weekly & Endgame\b/ }).click();
+          await modesRoot.getByRole("button", { name: /^Deep Archimedea/ }).first().waitFor({ state: "visible" });
+          await modesRoot.getByRole("navigation", { name: "Activity categories" }).getByRole("button", { name: /^All modes\b/ }).click();
+          await modesRoot.getByLabel("Filter activities by realm").selectOption("hollvania");
+          await modesRoot.getByRole("button", { name: /^1999 Calendar/ }).first().waitFor({ state: "visible" });
+          await modesRoot.getByRole("button", { name: "Reset", exact: true }).click();
+          const modeSearch = p.getByRole("searchbox", { name: "Search Star Chart" });
+          await modeSearch.fill("Khora");
+          await modesRoot.getByRole("button", { name: /^Sanctuary Onslaught/ }).first().waitFor({ state: "visible" });
+          await modeSearch.clear();
+          await modesRoot.getByRole("button", { name: /^Live now\b/ }).click();
+          const sortieDone = modesRoot.getByRole("button", { name: /^Mark done: Sortie/ }).first();
+          if (await sortieDone.isVisible().catch(() => false)) {
+            await sortieDone.click();
+            const sortieUndo = modesRoot.getByRole("button", { name: /^✓ Done \(Undo\): Sortie/ }).first();
+            await sortieUndo.waitFor({ state: "visible" });
+            await sortieUndo.click();
+            await sortieDone.waitFor({ state: "visible" });
+          }
+          await modesRoot.getByRole("button", { name: /^Directory\b/ }).click();
+        } else {
+          await modesRoot.getByLabel("Activity category").selectOption("weekly");
+          await modesRoot.getByRole("button", { name: /^Deep Archimedea/ }).first().waitFor({ state: "visible" });
+          await modesRoot.getByLabel("Activity category").selectOption("all");
+        }
+        const esoBtn = modesRoot.getByRole("button", { name: /^Elite Sanctuary Onslaught/ }).first();
+        await esoBtn.click();
+        await button("Close Star Chart inspector").waitFor({ state: "visible" });
+        if ((await esoBtn.getAttribute("aria-pressed")) !== "true") {
+          throw new Error(`${stamp}: selected activity button did not expose aria-pressed=true`);
+        }
         await capture("activities", button("Close Star Chart inspector"));
         await button("Close Star Chart inspector").click();
         await button("List").click();

@@ -766,7 +766,7 @@ export function StarChartInspector({ planet, group, activity, steelPathMode, isI
         document.body,
     );
 
-    return <aside ref={dialogRef} aria-labelledby={headingId} className={`wf-inspector flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border ${isInModal ? "max-h-[clamp(24rem,68dvh,46rem)]" : "max-h-[max(540px,calc(100dvh-215px))]"}`}>
+    return <aside ref={dialogRef} aria-labelledby={headingId} className={`wf-inspector flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border lg:sticky lg:top-4 ${isInModal ? "max-h-[clamp(24rem,68dvh,46rem)]" : "max-h-[max(540px,calc(100dvh-215px))]"}`}>
         {panel}
     </aside>;
 }

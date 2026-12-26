@@ -31,8 +31,13 @@ import { StarChartDuviriView } from "./starChart/StarChartDuviriView";
 import { StarChartHollvaniaView } from "./starChart/StarChartHollvaniaView";
 import { StarChartDarkRefractoryView } from "./starChart/StarChartDarkRefractoryView";
 import { StarChartModesView } from "./starChart/StarChartModesView";
+import {
+    ACTIVITY_REALM_LABELS,
+    getActivityCategoryLabel,
+    getActivityDisplayRealm,
+    matchLiveRowsToActivities,
+} from "./starChart/starChartModeDirectory";
 import { StarChartListView, type StarChartListRegion } from "./starChart/StarChartListView";
-import { StarChartLiveRows } from "./starChart/StarChartLiveRows";
 import { StarChartInspectionDetails } from "./starChart/StarChartInspectionDetails";
 import { useStarChartProgress } from "./starChart/useStarChartProgress";
 
@@ -143,7 +148,15 @@ export default function StarChart() {
     const filteredLive = useMemo(() => activeRows.filter((row) => !disabledKinds.has(row.kind)), [activeRows, disabledKinds]);
     const nodeBadges = useMemo(() => showLive ? buildBadges(filteredLive, "nodeId") : EMPTY_BADGES, [filteredLive, showLive]);
     const planetBadges = useMemo(() => showLive ? buildBadges(filteredLive, "planetId") : EMPTY_BADGES, [filteredLive, showLive]);
-    const liveSearch = useMemo(() => addNodeBadgeAliases(buildBadges(filteredLive, "nodeId", true), buildBadges(filteredLive, "planetId", true)), [filteredLive]);
+    const liveByActivityId = useMemo(() => matchLiveRowsToActivities(visibleActivities, filteredLive), [filteredLive, visibleActivities]);
+    const liveSearch = useMemo(() => {
+        const result = addNodeBadgeAliases(buildBadges(filteredLive, "nodeId", true), buildBadges(filteredLive, "planetId", true));
+        for (const [activityId, rows] of liveByActivityId) {
+            result.set(activityId, rows.map((row) => [row.label, STAR_CHART_LIVE_ACTIVITY_LABELS[row.kind], row.location, row.details].filter(Boolean).join(" ")));
+        }
+        return result;
+    }, [filteredLive, liveByActivityId]);
+    const planetNames = useMemo(() => new Map([...chartPlanets.values()].map((planet) => [planet.id, planet.name] as const)), []);
 
     const farmingIndex = useMemo(() => {
         const bySource = buildSourceToItemsIndex();
@@ -165,8 +178,17 @@ export default function StarChart() {
         const activityEntries = visibleActivities.map((activity) => {
             const items = activity.sourceIds.flatMap((id) => bySource[id] ?? []);
             itemIds.set(activity.id, items.map((item) => item.catalogId));
-            return { id: activity.id, name: activity.title, region: activity.hostPlanetIds.map((id) => chartPlanets.get(id)?.name).filter(Boolean).join(" "), missionType: activity.category,
-                items: items.map((item) => item.name), endless: isEndlessStarChartMission(activity.title) };
+            const linkedNode = activity.nodeId ? chartNodes.get(activity.nodeId) : undefined;
+            const displayRealm = getActivityDisplayRealm(activity);
+            return {
+                id: activity.id,
+                name: activity.title,
+                region: [ACTIVITY_REALM_LABELS[displayRealm], ...activity.hostPlanetIds.map((id) => chartPlanets.get(id)?.name)].filter(Boolean).join(" "),
+                missionType: `${activity.category} ${getActivityCategoryLabel(activity.category)}`,
+                aliases: [activity.gameplay, activity.rewards, linkedNode?.missionType].filter((v): v is string => Boolean(v)),
+                items: items.map((item) => item.name),
+                endless: isEndlessStarChartMission(activity.title) || isEndlessStarChartMission(linkedNode?.missionType),
+            };
         });
         return { itemIds, entries: buildStarChartSearchIndex([...nodeEntries(), ...activityEntries]) };
     }, [visibleGroups, visibleActivities, steelPath]);
@@ -177,12 +199,13 @@ export default function StarChart() {
         if (ids.size) for (const [id, items] of farmingIndex.itemIds) if (items.some((item) => ids.has(item))) matches.add(id);
         return matches;
     }, [farmingIndex.itemIds, goals, inventory, inventoryCounts]);
-    const hasSearch = Boolean(searchQuery.trim() || endlessOnly || incompleteOnly || wantedOnly || liveOnly);
+    const effectiveIncompleteOnly = view !== "activities" && incompleteOnly;
+    const hasSearch = Boolean(searchQuery.trim() || endlessOnly || effectiveIncompleteOnly || wantedOnly || liveOnly);
     const matches = useMemo(() => {
         if (!hasSearch) return undefined;
         const tracked = Object.fromEntries([...progress].filter(([, status]) => status.tracked).map(([id, status]) => [id, status.done]));
-        return searchStarChart(farmingIndex.entries, { query: searchQuery, endlessOnly, incompleteOnly, wantedOnly, liveOnly }, { complete: tracked, wanted, live: liveSearch });
-    }, [endlessOnly, farmingIndex.entries, hasSearch, incompleteOnly, liveOnly, liveSearch, progress, searchQuery, wanted, wantedOnly]);
+        return searchStarChart(farmingIndex.entries, { query: searchQuery, endlessOnly, incompleteOnly: effectiveIncompleteOnly, wantedOnly, liveOnly }, { complete: tracked, wanted, live: liveSearch });
+    }, [effectiveIncompleteOnly, endlessOnly, farmingIndex.entries, hasSearch, liveOnly, liveSearch, progress, searchQuery, wanted, wantedOnly]);
 
     const listRegions = useMemo(() => {
         const regions = new Map<string, StarChartListRegion>();
@@ -266,8 +289,10 @@ export default function StarChart() {
         : selectedActivity?.nodeId ? visibleById.get(selectedActivity.nodeId) : undefined;
     const selectedPlanet = selectedGroup ? chartPlanets.get(selectedGroup.planetId) : inspection?.kind === "planet" && canSeePlanet(inspection.id) ? chartPlanets.get(inspection.id) : undefined;
     const node = selectedGroup ? chartNodes.get(selectedGroup.baseNodeId) : undefined;
-    const selectedRows = filteredLive.filter((row) => node ? row.nodeId === node.id || (row.planetId === node.planetId && !row.nodeId)
-        : selectedPlanet ? row.planetId === selectedPlanet.id : selectedActivity ? selectedActivity.hostPlanetIds.includes(row.planetId ?? "") : false);
+    const selectedRows = selectedActivity
+        ? (liveByActivityId.get(selectedActivity.id) ?? [])
+        : filteredLive.filter((row) => node ? row.nodeId === node.id || (row.planetId === node.planetId && !row.nodeId)
+            : selectedPlanet ? row.planetId === selectedPlanet.id : false);
     const selectedStatus = node ? progress.get(node.id) : undefined;
     const hostActivities = selectedPlanet && !selectedActivity ? visibleActivities.filter((activity) => node
         ? activity.nodeId === node.id || activity.hostNodeIds?.includes(node.id)
@@ -277,7 +302,7 @@ export default function StarChart() {
             steelPathMode={steelPath} isInModal={modal} onClose={() => setInspection(null)} lockReason={selectedStatus?.lockReason}
             prerequisites={prerequisites} nodeProgress={progress}>
             <StarChartInspectionDetails node={node} activity={selectedActivity} related={hostActivities} live={selectedRows}
-                prerequisites={prerequisites} steelPath={steelPath} now={now} onActivity={inspectActivity} />
+                prerequisites={prerequisites} steelPath={steelPath} now={now} onActivity={inspectActivity} onOpenNode={navigateNode} />
         </StarChartInspector>
     );
     const viewNodes = useMemo(() => {
@@ -312,20 +337,55 @@ export default function StarChart() {
             return next;
         });
     };
+    const activeFilterCount = Number(endlessOnly) + Number(effectiveIncompleteOnly) + Number(wantedOnly) + Number(liveOnly);
+    const filterCheckboxes = ([
+        ["Endless only", endlessOnly, setEndlessOnly, true],
+        ["Incomplete only", incompleteOnly, setIncompleteOnly, view !== "activities"],
+        ["Has wanted goals", wantedOnly, setWantedOnly, true],
+        ["Live now", liveOnly, setLiveOnly, true],
+    ] as const).filter(([, , , visible]) => visible);
+
     const controls = (
-        <div className="space-y-3" data-star-chart-controls="true">
+        <div className="space-y-2.5" data-star-chart-controls="true">
             <div className="flex flex-wrap items-center gap-2">
                 <WorkspaceSegmented className="max-w-full flex-wrap">
                     {([ ["map", "Map"], ["list", "List"], ["activities", "Activities & Modes"] ] as const).map(([id, label]) => (
-                        <WorkspaceSegmentedButton key={id} active={view === id} className="min-h-11" onClick={() => { setView(id); setInspection(null); }}>{label}</WorkspaceSegmentedButton>
+                        <WorkspaceSegmentedButton key={id} active={view === id} className="min-h-10 sm:min-h-11" onClick={() => { setView(id); setInspection(null); }}>{label}</WorkspaceSegmentedButton>
                     ))}
                 </WorkspaceSegmented>
                 <WorkspaceSegmented>
-                    <WorkspaceSegmentedButton className="min-h-11" active={!steelPath} onClick={() => { setSteelPath(false); setSessionPreference(DIFFICULTY_KEY, false); }}>Normal</WorkspaceSegmentedButton>
-                    <WorkspaceSegmentedButton className="min-h-11" active={steelPath} onClick={() => { setSteelPath(true); setSessionPreference(DIFFICULTY_KEY, true); }}>Steel Path</WorkspaceSegmentedButton>
+                    <WorkspaceSegmentedButton className="min-h-10 sm:min-h-11" active={!steelPath} onClick={() => { setSteelPath(false); setSessionPreference(DIFFICULTY_KEY, false); }}>Normal</WorkspaceSegmentedButton>
+                    <WorkspaceSegmentedButton className="min-h-10 sm:min-h-11" active={steelPath} onClick={() => { setSteelPath(true); setSessionPreference(DIFFICULTY_KEY, true); }}>Steel Path</WorkspaceSegmentedButton>
                 </WorkspaceSegmented>
-                {view === "map" && <WorkspaceAction className="min-h-11" onClick={() => resetView()}>Reset View</WorkspaceAction>}
-                {view === "map" && !modal && <WorkspaceAction className="min-h-11" onClick={() => setModal(true)}>Open Map</WorkspaceAction>}
+                {view === "map" && <WorkspaceAction className="min-h-10 sm:min-h-11" onClick={() => resetView()}>Reset View</WorkspaceAction>}
+                {view === "map" && !modal && <WorkspaceAction className="min-h-10 sm:min-h-11" onClick={() => setModal(true)}>Open Map</WorkspaceAction>}
+                <div className="flex flex-wrap items-start gap-1.5 sm:ml-auto">
+                    <details className="relative"><summary className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]">Live overlays ({filteredLive.length})</summary>
+                        <div className="mt-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2.5 text-xs sm:max-w-2xl">
+                            <fieldset className="flex flex-wrap gap-x-3 gap-y-1">
+                                <legend className="mb-1 font-semibold text-[color:var(--wf-text-strong)]">Show on maps and in the activities list</legend>
+                                <label className="flex min-h-8 items-center gap-2 font-semibold"><input type="checkbox" checked={showLive} onChange={(event) => setShowLive(event.currentTarget.checked)} /> Map and list badges</label>
+                                {(Object.entries(STAR_CHART_LIVE_ACTIVITY_LABELS) as [StarChartLiveActivityKind, string][]).map(([kind, label]) => <label key={kind} className="inline-flex min-h-8 items-center gap-2"><input type="checkbox" checked={!disabledKinds.has(kind)} onChange={(event) => changeKind(event, kind)} />{label}</label>)}
+                            </fieldset>
+                            <p className="mt-2 text-xs text-[color:var(--wf-text-muted)]">{STAR_CHART_LIVE_FEED_LIMITS.incursion} {STAR_CHART_LIVE_FEED_LIMITS.nightmare}</p>
+                        </div>
+                    </details>
+                    <details className="relative"><summary className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]">Mastery &amp; progress</summary>
+                        <div className="mt-2 max-w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 text-xs">
+                            <p className="mb-2">Origin Steel Path node requirement: {isSteelPathUnlockedFromNodeCompletion(normal) ? "met; speak to Teshin if you haven't unlocked it" : "not met in this profile"}.</p>
+                            <dl className="space-y-1.5">{STAR_CHART_REALMS.filter(({ id }) => canRevealStarChartRealm(id, prerequisites, protection)).map(({ id, label }) => {
+                                const n = normalSummary.get(id), h = spSummary.get(id);
+                                return <div key={id}><dt className="font-semibold">{label}</dt><dd className="break-words text-[color:var(--wf-text-muted)]">Normal {n?.completed ?? 0}/{n?.total ?? 0}{n?.totalXp ? ` · ${n.earnedXp.toLocaleString()}/${n.totalXp.toLocaleString()} XP` : ""} · Steel Path {h?.completed ?? 0}/{h?.total ?? 0}{h?.totalXp ? ` · ${h.earnedXp.toLocaleString()}/${h.totalXp.toLocaleString()} XP` : ""}</dd></div>;
+                            })}</dl>
+                        </div>
+                    </details>
+                    {spoilerProtection && <details className="relative"><summary className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]">{reveal ? "Spoilers revealed" : "Spoiler protection"}</summary>
+                        <div className="mt-2 max-w-sm rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
+                            <p className="text-xs text-[color:var(--wf-text-muted)]">Late story locations, bosses and rewards may spoil quests. Revealing them does not unlock or complete content.</p>
+                            <WorkspaceAction className="mt-2 min-h-10" onClick={() => { setReveal(!reveal); setSessionPreference(REVEAL_KEY, !reveal); setInspection(null); }}>{reveal ? "Conceal spoiler realms" : "Reveal spoiler realms"}</WorkspaceAction>
+                        </div>
+                    </details>}
+                </div>
             </div>
             {view === "map" ? <nav aria-label="Star Chart realms" className="flex flex-wrap gap-1.5">
                 {STAR_CHART_REALMS.map(({ id, label }) => <WorkspaceSegmentedButton key={id} active={realm === id} className="min-h-11"
@@ -336,39 +396,48 @@ export default function StarChart() {
                     <option value="all">All visible realms</option>{STAR_CHART_REALMS.filter(({ id }) => canRevealStarChartRealm(id, prerequisites, protection)).map(({ id, label }) => <option value={id} key={id}>{label}</option>)}<option value="activities">Other locations</option>
                 </select>
             </label>}
-            <div className="flex flex-wrap items-stretch gap-2">
-                <input type="search" aria-label="Search Star Chart" placeholder="Search missions, drops, relics, resources or events…" value={query} onChange={(event) => setQuery(event.target.value)}
-                    className="min-h-11 min-w-0 flex-[1_1_18rem] rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm focus-visible:outline-offset-2" />
-                <div className="flex flex-wrap gap-x-3 text-xs">
-                    {([ ["Endless only", endlessOnly, setEndlessOnly], ["Incomplete only", incompleteOnly, setIncompleteOnly], ["Has wanted goals", wantedOnly, setWantedOnly], ["Live now", liveOnly, setLiveOnly] ] as const).map(([label, value, setter]) => (
-                        <label className="inline-flex min-h-11 items-center gap-2" key={label}><input type="checkbox" checked={value} onChange={(event) => setter(event.currentTarget.checked)} />{label}</label>
+            <div className="flex flex-wrap items-center gap-2">
+                <input type="search" aria-label="Search Star Chart" placeholder={view === "activities" ? "Search modes, rewards, or realms…" : "Search missions, drops, relics, resources or events…"} value={query} onChange={(event) => setQuery(event.target.value)}
+                    className="min-h-10 min-w-0 flex-[1_1_14rem] rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm focus-visible:outline-offset-2" />
+                <details className="sm:hidden">
+                    <summary className={`inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold ${
+                        activeFilterCount > 0
+                            ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)]"
+                    }`}>
+                        Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
+                    </summary>
+                    <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
+                        {filterCheckboxes.map(([label, value, setter]) => (
+                            <label
+                                key={label}
+                                className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium ${
+                                    value
+                                        ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]"
+                                }`}
+                            >
+                                <input type="checkbox" className="accent-[color:var(--wf-accent-primary)]" checked={value} onChange={(event) => setter(event.currentTarget.checked)} />
+                                {label}
+                            </label>
+                        ))}
+                    </div>
+                </details>
+                <div className="hidden flex-wrap items-center gap-1.5 text-xs sm:flex">
+                    {filterCheckboxes.map(([label, value, setter]) => (
+                        <label
+                            key={label}
+                            className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 font-medium transition-colors ${
+                                value
+                                    ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]"
+                            }`}
+                        >
+                            <input type="checkbox" className="accent-[color:var(--wf-accent-primary)]" checked={value} onChange={(event) => setter(event.currentTarget.checked)} />
+                            {label}
+                        </label>
                     ))}
                 </div>
-            </div>
-            <div className="flex flex-wrap items-start gap-2 text-sm">
-                <details><summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]">Live overlays ({filteredLive.length})</summary>
-                    <fieldset className="mt-2 flex flex-wrap gap-x-3 rounded-xl border border-[color:var(--wf-border-subtle)] p-2 text-xs">
-                        <legend className="px-1">Show on maps and in the activities list</legend>
-                        <label className="flex min-h-11 items-center gap-2 font-semibold"><input type="checkbox" checked={showLive} onChange={(event) => setShowLive(event.currentTarget.checked)} /> Map and list badges</label>
-                        {(Object.entries(STAR_CHART_LIVE_ACTIVITY_LABELS) as [StarChartLiveActivityKind, string][]).map(([kind, label]) => <label key={kind} className="inline-flex min-h-11 items-center gap-2"><input type="checkbox" checked={!disabledKinds.has(kind)} onChange={(event) => changeKind(event, kind)} />{label}</label>)}
-                    </fieldset>
-                    <p className="mt-2 max-w-4xl text-xs text-[color:var(--wf-text-muted)]">{STAR_CHART_LIVE_FEED_LIMITS.incursion} {STAR_CHART_LIVE_FEED_LIMITS.nightmare}</p>
-                </details>
-                <details><summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]">Mastery &amp; progress</summary>
-                    <div className="mt-2 max-w-full rounded-xl border border-[color:var(--wf-border-subtle)] p-3 text-xs">
-                        <p className="mb-2">Origin Steel Path node requirement: {isSteelPathUnlockedFromNodeCompletion(normal) ? "met; speak to Teshin if you haven't unlocked it" : "not met in this profile"}.</p>
-                        <dl className="space-y-1.5">{STAR_CHART_REALMS.filter(({ id }) => canRevealStarChartRealm(id, prerequisites, protection)).map(({ id, label }) => {
-                            const n = normalSummary.get(id), h = spSummary.get(id);
-                            return <div key={id}><dt className="font-semibold">{label}</dt><dd className="break-words text-[color:var(--wf-text-muted)]">Normal {n?.completed ?? 0}/{n?.total ?? 0}{n?.totalXp ? ` · ${n.earnedXp.toLocaleString()}/${n.totalXp.toLocaleString()} XP` : ""} · Steel Path {h?.completed ?? 0}/{h?.total ?? 0}{h?.totalXp ? ` · ${h.earnedXp.toLocaleString()}/${h.totalXp.toLocaleString()} XP` : ""}</dd></div>;
-                        })}</dl>
-                    </div>
-                </details>
-                {spoilerProtection && <details><summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]">{reveal ? "Spoilers revealed" : "Spoiler protection"}</summary>
-                    <div className="mt-2 max-w-sm rounded-xl border border-[color:var(--wf-border-subtle)] p-3">
-                        <p className="text-xs text-[color:var(--wf-text-muted)]">Late story locations, bosses and rewards may spoil quests. Revealing them does not unlock or complete content.</p>
-                        <WorkspaceAction className="mt-2 min-h-11" onClick={() => { setReveal(!reveal); setSessionPreference(REVEAL_KEY, !reveal); setInspection(null); }}>{reveal ? "Conceal spoiler realms" : "Reveal spoiler realms"}</WorkspaceAction>
-                    </div>
-                </details>}
             </div>
             {!data && <p className="text-xs text-[color:var(--wf-text-muted)]" role="status">{snapshot.isLoading ? "Loading World State…" : "Current World State is unavailable. Permanent mission details remain browsable."}</p>}
             {pending && !selectedGroup && <p className="text-xs text-[color:var(--wf-text-muted)]" role="status">Linked location is spoiler-protected. Use Spoiler protection to reveal it.</p>}
@@ -394,9 +463,20 @@ export default function StarChart() {
                         const state = useTrackerStore.getState();
                         (steelPath ? state.setBulkSteelPathNodesCompleted : state.setBulkNodesCompleted)(ids, done);
                     }} /> : view === "activities" ? (
-                    <StarChartModesView activities={displayedActivities.map((activity) => ({ ...activity, summary: activity.gameplay }))} onInspectActivity={inspectActivity}>
-                        <section aria-labelledby="chart-live-now"><h3 id="chart-live-now" className="mb-2 font-semibold">Live now</h3><StarChartLiveRows rows={displayedLive} onInspectNode={navigateNode} /></section>
-                    </StarChartModesView>
+                    <StarChartModesView
+                        activities={displayedActivities}
+                        planetNames={planetNames}
+                        selectedActivityId={selectedActivity?.id}
+                        wantedIds={wanted}
+                        liveRows={displayedLive}
+                        liveByActivityId={liveByActivityId}
+                        hasWorldState={Boolean(data)}
+                        worldStateLoading={snapshot.isLoading}
+                        searchQuery={searchQuery}
+                        onInspectActivity={inspectActivity}
+                        onClearInspection={() => setInspection(null)}
+                        onInspectNode={navigateNode}
+                    />
                 ) : !realmVisible ? <div className="space-y-3">
                     <SpoilerVeil milestone={STORY_MILESTONE[realm] ?? "Story progression"}>
                         <WorkspaceAction className="min-h-11" onClick={() => { setReveal(true); setSessionPreference(REVEAL_KEY, true); }}>Reveal spoiler realms</WorkspaceAction>

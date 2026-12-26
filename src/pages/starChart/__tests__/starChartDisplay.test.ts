@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { STAR_CHART_DATA } from "../../../domain/catalog/starChart";
+import { STAR_CHART_ACTIVITIES } from "../../../domain/catalog/starChart/starChartModeMetadata";
 import {
     MANUAL_POS,
     PLANET_IMAGES,
@@ -8,6 +9,13 @@ import {
     isIndexEnduranceRiskVariant,
     isStarChartDisplayNode,
 } from "../starChartMapData";
+import {
+    STAR_CHART_ACTIVITY_CATEGORIES,
+    activitySearchPriority,
+    getActivityCategoryLabel,
+    getActivityDisplayRealm,
+    matchLiveRowsToActivities,
+} from "../starChartModeDirectory";
 
 describe("Star Chart display helpers", () => {
     it("collapses duplicate Index Endurance risk variants into one logical node across map and list helpers", () => {
@@ -65,5 +73,48 @@ describe("Star Chart display helpers", () => {
 
         const tracked = displayNodes.filter((n) => n.isTrackedForCompletion === true);
         expect(tracked.reduce((sum, n) => sum + (n.masteryExp ?? 0), 0)).toBe(27_569);
+    });
+
+    it("maps every activity category, 6-realm bucket, access status, and live World State match cleanly", () => {
+        const coveredCategories = new Set(STAR_CHART_ACTIVITY_CATEGORIES.map((c) => c.id));
+        for (const activity of STAR_CHART_ACTIVITIES) {
+            expect(coveredCategories.has(activity.category)).toBe(true);
+            const label = getActivityCategoryLabel(activity.category);
+            expect(label).not.toBe(activity.category);
+        }
+
+        const calendar = STAR_CHART_ACTIVITIES.find((a) => a.id === "activity:1999-calendar")!;
+        const descendia = STAR_CHART_ACTIVITIES.find((a) => a.id === "activity:descendia")!;
+        const circuit = STAR_CHART_ACTIVITIES.find((a) => a.id === "activity:the-circuit")!;
+        const eso = STAR_CHART_ACTIVITIES.find((a) => a.id === "activity:elite-sanctuary-onslaught")!;
+
+        expect(getActivityDisplayRealm(calendar)).toBe("hollvania");
+        expect(getActivityDisplayRealm(descendia)).toBe("dark-refractory");
+        expect(getActivityDisplayRealm(circuit)).toBe("duviri");
+
+        const liveMatches = matchLiveRowsToActivities(STAR_CHART_ACTIVITIES, [
+            { id: "live:fissure:1", kind: "fissure", label: "Lith Fissure", tier: "Lith", planetId: "planet:earth" },
+            { id: "live:fissure:tau", kind: "fissure", label: "Omnia Fissure", tier: "Omnia", planetId: "region:tau_fornax" },
+            { id: "live:sortie:1", kind: "sortie", label: "Daily Sortie" },
+            { id: "live:calendar:1", kind: "calendar", label: "1999 Calendar", planetId: "region:hollvania" },
+            { id: "live:syndicate:mission", kind: "syndicate", label: "Steel Meridian · Syndicate Mission" },
+            { id: "live:syndicate:bounty", kind: "syndicate", label: "Capture the Grineer Commander" },
+            { id: "live:cycle:earth", kind: "cycle", label: "Earth · Night", planetId: "planet:earth" },
+            { id: "live:cycle:cetus", kind: "cycle", label: "Cetus · Night", planetId: "planet:earth", nodeId: "node:mr/earth/plains-of-eidolon" },
+            { id: "live:arch:parent", kind: "archimedea", label: "Temporal Archimedea", planetId: "region:hollvania" },
+            { id: "live:arch:stage1", kind: "archimedea", parentId: "live:arch:parent", stage: 1, label: "Temporal Archimedea 1 · Survival" },
+        ]);
+        expect(liveMatches.get("activity:void-fissures")).toHaveLength(2);
+        expect(liveMatches.get("activity:tau-omnia-fissures")).toHaveLength(1);
+        expect(liveMatches.get("activity:sortie")).toHaveLength(1);
+        expect(liveMatches.get("activity:1999-calendar")).toHaveLength(1);
+        expect(liveMatches.get("activity:syndicate-missions")).toHaveLength(1);
+        expect(liveMatches.get("activity:plains-of-eidolon")).toHaveLength(1);
+        expect(liveMatches.get("activity:eidolon-hunts")).toHaveLength(1);
+        expect(liveMatches.get("activity:temporal-archimedea")).toHaveLength(2);
+        expect(liveMatches.get("activity:deep-archimedea")).toBeUndefined();
+        expect(activitySearchPriority(circuit, "The Circuit")).toBe(0);
+        expect(activitySearchPriority(circuit, "circuit")).toBe(2);
+        expect(activitySearchPriority(eso, "khora")).toBe(3);
     });
 });
