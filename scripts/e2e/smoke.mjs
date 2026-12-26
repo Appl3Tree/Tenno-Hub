@@ -743,6 +743,28 @@ async function exerciseStarChart(browser, baseUrl, setupContext, attachListeners
         if ((await esoBtn.getAttribute("aria-pressed")) !== "true") {
           throw new Error(`${stamp}: selected activity button did not expose aria-pressed=true`);
         }
+        if (width === 1440 && theme === "dark") {
+          const inspector = p.locator("aside.wf-inspector");
+          const rewardSearch = inspector.getByLabel("Filter rewards by name or ID");
+          await rewardSearch.fill("Braton Vandal Receiver");
+          const markOwnedBtn = inspector.getByRole("button", { name: /^Mark owned: Braton Vandal Receiver$/i }).first();
+          await markOwnedBtn.waitFor({ state: "visible" });
+          await markOwnedBtn.click();
+          await inspector.getByText("Have 1", { exact: true }).first().waitFor({ state: "visible" });
+          await inspector.getByRole("button", { name: /^Increase owned count: Braton Vandal Receiver$/i }).first().click();
+          await inspector.getByText("Have 2", { exact: true }).first().waitFor({ state: "visible" });
+          const markMasteredBtn = inspector.getByRole("button", { name: /^Mark mastered: Braton Vandal$/i }).first();
+          await markMasteredBtn.waitFor({ state: "visible" });
+          await markMasteredBtn.click();
+          await inspector.getByText("✓ Braton Vandal mastered", { exact: true }).first().waitFor({ state: "visible" });
+          await inspector.getByLabel("Reward ownership status").selectOption("mastered");
+          await inspector.getByText("Braton Vandal Receiver", { exact: true }).first().waitFor({ state: "visible" });
+          await inspector.getByLabel("Reward ownership status").selectOption("all");
+          await inspector.getByRole("button", { name: /^Unmark mastered: Braton Vandal$/i }).first().click();
+          await inspector.getByRole("button", { name: /^Decrease owned count: Braton Vandal Receiver$/i }).first().click();
+          await inspector.getByRole("button", { name: /^Decrease owned count: Braton Vandal Receiver$/i }).first().click();
+          await rewardSearch.clear();
+        }
         await capture("activities", button("Close Star Chart inspector"));
         await button("Close Star Chart inspector").click();
         await button("List").click();

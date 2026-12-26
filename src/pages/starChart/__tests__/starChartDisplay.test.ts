@@ -9,6 +9,7 @@ import {
     isIndexEnduranceRiskVariant,
     isStarChartDisplayNode,
 } from "../starChartMapData";
+import type { CatalogId } from "../../../domain/catalog/loadFullCatalog";
 import {
     STAR_CHART_ACTIVITY_CATEGORIES,
     activitySearchPriority,
@@ -17,6 +18,12 @@ import {
     matchLiveRowsToActivities,
     resolveLiveKindFilter,
 } from "../starChartModeDirectory";
+import {
+    getRewardItemStatus,
+    matchesRewardStatusFilter,
+    resolveRewardMasteryTarget,
+    summarizeActivityDropProgress,
+} from "../starChartRewardStatus";
 
 describe("Star Chart display helpers", () => {
     it("collapses duplicate Index Endurance risk variants into one logical node across map and list helpers", () => {
@@ -122,5 +129,40 @@ describe("Star Chart display helpers", () => {
         expect(resolveLiveKindFilter("invasion", liveCounts)).toBe("all");
         expect(resolveLiveKindFilter("sortie", new Map([["fissure", 2] as const]))).toBe("all");
         expect(resolveLiveKindFilter("all", liveCounts)).toBe("all");
+    });
+
+    it("resolves owned counts, direct/parent mastery, consumable built counts, and reward status filters", () => {
+        const khoraChassisBp = "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisBlueprint" as CatalogId;
+        const khora = "items:/Lotus/Powersuits/Khora/Khora" as CatalogId;
+        const formaBp = "items:/Lotus/Types/Recipes/Components/FormaBlueprint" as CatalogId;
+        const forma = "items:/Lotus/Types/Items/MiscItems/Forma" as CatalogId;
+        const alloyPlate = "items:/Lotus/Types/Items/MiscItems/AlloyPlate" as CatalogId;
+
+        expect(resolveRewardMasteryTarget(khora)).toMatchObject({ kind: "direct", catalogId: khora });
+        expect(resolveRewardMasteryTarget(khoraChassisBp)).toMatchObject({ kind: "parent", catalogId: khora });
+        expect(resolveRewardMasteryTarget(formaBp)).toMatchObject({ kind: "consumable", catalogId: forma });
+        expect(resolveRewardMasteryTarget(alloyPlate)).toBeNull();
+
+        const inv = { counts: { [khoraChassisBp]: 2, [forma]: 5 } };
+        const unmasteredStatus = getRewardItemStatus(khoraChassisBp, inv, { mastered: {}, overLevelMastered: {} }, []);
+        expect(unmasteredStatus.ownedCount).toBe(2);
+        expect(unmasteredStatus.isOwned).toBe(true);
+        expect(unmasteredStatus.isMastered).toBe(false);
+        expect(matchesRewardStatusFilter(unmasteredStatus, "owned")).toBe(true);
+        expect(matchesRewardStatusFilter(unmasteredStatus, "unmastered")).toBe(true);
+        expect(matchesRewardStatusFilter(unmasteredStatus, "mastered")).toBe(false);
+
+        const masteredStatus = getRewardItemStatus(khoraChassisBp, inv, { mastered: { [khora]: true }, overLevelMastered: {} }, []);
+        expect(masteredStatus.isMastered).toBe(true);
+        expect(masteredStatus.parentStatus).toBe("mastered");
+        expect(matchesRewardStatusFilter(masteredStatus, "mastered")).toBe(true);
+        expect(matchesRewardStatusFilter(masteredStatus, "needed")).toBe(false);
+
+        const formaStatus = getRewardItemStatus(formaBp, inv, { mastered: {}, overLevelMastered: {} }, []);
+        expect(formaStatus.ownedCount).toBeNull();
+        expect(formaStatus.parentOwnedCount).toBe(5);
+
+        const progress = summarizeActivityDropProgress([khoraChassisBp, formaBp], inv, { mastered: { [khora]: true }, overLevelMastered: {} });
+        expect(progress).toEqual({ total: 2, owned: 1, masterableTotal: 1, mastered: 1 });
     });
 });

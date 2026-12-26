@@ -31,6 +31,7 @@ import { StarChartDuviriView } from "./starChart/StarChartDuviriView";
 import { StarChartHollvaniaView } from "./starChart/StarChartHollvaniaView";
 import { StarChartDarkRefractoryView } from "./starChart/StarChartDarkRefractoryView";
 import { StarChartModesView } from "./starChart/StarChartModesView";
+import { summarizeActivityDropProgress, type ActivityDropProgress } from "./starChart/starChartRewardStatus";
 import {
     ACTIVITY_REALM_LABELS,
     getActivityCategoryLabel,
@@ -119,6 +120,7 @@ export default function StarChart() {
     const searchQuery = useDeferredValue(query);
     const { prerequisites, normal, sp, completed, progress, inventoryCounts } = useStarChartProgress(steelPath);
     const inventory = useTrackerStore((store) => store.state.inventory);
+    const mastery = useTrackerStore((store) => store.state.mastery);
     const goals = useTrackerStore((store) => store.state.goals);
     const realmVisible = canRevealStarChartRealm(realm, prerequisites, protection);
     const canInspectSecretInDark = view === "map" && realm === "dark-refractory" && realmVisible
@@ -199,6 +201,16 @@ export default function StarChart() {
         if (ids.size) for (const [id, items] of farmingIndex.itemIds) if (items.some((item) => ids.has(item))) matches.add(id);
         return matches;
     }, [farmingIndex.itemIds, goals, inventory, inventoryCounts]);
+    const dropProgressByActivityId = useMemo(() => {
+        const map = new Map<string, ActivityDropProgress>();
+        if (!inventory) return map;
+        for (const activity of visibleActivities) {
+            const ids = farmingIndex.itemIds.get(activity.id);
+            if (!ids?.length) continue;
+            map.set(activity.id, summarizeActivityDropProgress(ids, inventory, mastery));
+        }
+        return map;
+    }, [farmingIndex.itemIds, inventory, mastery, visibleActivities]);
     const effectiveIncompleteOnly = view !== "activities" && incompleteOnly;
     const hasSearch = Boolean(searchQuery.trim() || endlessOnly || effectiveIncompleteOnly || wantedOnly || liveOnly);
     const matches = useMemo(() => {
@@ -468,6 +480,7 @@ export default function StarChart() {
                         planetNames={planetNames}
                         selectedActivityId={selectedActivity?.id}
                         wantedIds={wanted}
+                        dropProgressByActivityId={dropProgressByActivityId}
                         liveRows={displayedLive}
                         liveByActivityId={liveByActivityId}
                         hasWorldState={Boolean(data)}
