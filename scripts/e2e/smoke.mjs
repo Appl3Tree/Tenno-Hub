@@ -1258,14 +1258,43 @@ async function run() {
           enrichedInvasionOpp.waitFor(visible),
         ]);
 
+        // Toggle "Alert missions" off in Settings and verify the pending alert disappears from Bell, Dashboard, and World State counts/rows.
+        await bellPage.evaluate(() => { window.location.hash = "#/settings"; });
+        await bellPage.waitForFunction(() => window.location.hash === "#/settings", undefined, { timeout: 5_000 });
+        const alertsSwitch = bellPage.getByRole("switch", { name: "Show Alert missions in World Events", exact: true });
+        await alertsSwitch.waitFor(visible);
+        await alertsSwitch.click();
+        await bellBtn.getByText("3", { exact: true }).waitFor(visible);
+
+        await bellPage.evaluate(() => { window.location.hash = "#/dashboard"; });
+        await bellPage.waitForFunction(() => window.location.hash === "#/dashboard", undefined, { timeout: 5_000 });
+        await liveCard.getByRole("tab", { name: "Alerts & Events 1", exact: true }).waitFor(visible);
+
         await bellBtn.click();
         await popover.waitFor({ state: "visible", timeout: 5_000 });
+        await popover.getByRole("tab", { name: "Alerts 1", exact: true }).waitFor(visible);
         await popover.getByRole("button", { name: /Open World State/i }).click();
         await popover.waitFor({ state: "detached", timeout: 5_000 });
         await bellPage.waitForFunction(() => window.location.hash === "#/world-state", undefined, { timeout: 5_000 });
         await assertPageHealthy(bellPage, /World State/i);
+        const wsActivitiesStat = bellPage.locator("main").getByText("Activities", { exact: true }).locator("..");
+        await wsActivitiesStat.getByText("2", { exact: true }).waitFor(visible);
+        await bellPage.getByRole("button", { name: "Events, Invasions & Nightwave", exact: true }).click();
+        await bellPage.locator("main").getByText("Gift of the Lotus").waitFor(hidden);
 
-        return { bellLabel, tabbedBellVerified: true, enrichedDashboardDoneUndoVerified: true, navigatedToWorldState: true };
+        // Restore Alert missions switch on
+        await bellPage.evaluate(() => { window.location.hash = "#/settings"; });
+        await bellPage.waitForFunction(() => window.location.hash === "#/settings", undefined, { timeout: 5_000 });
+        await alertsSwitch.click();
+        await bellBtn.getByText("4", { exact: true }).waitFor(visible);
+
+        return {
+          bellLabel,
+          tabbedBellVerified: true,
+          enrichedDashboardDoneUndoVerified: true,
+          hiddenCategoryParityVerified: true,
+          navigatedToWorldState: true,
+        };
       } finally {
         await bellCtx.close();
       }

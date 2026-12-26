@@ -1,9 +1,11 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { summarizeVisibleWorldActivities } from "../../../lib/useVisibleWorldActivitySummary";
 import { alertCompletionKey, eventCompletionKey } from "../../../lib/worldStateCache";
 import LiveActivitiesCard from "../LiveActivitiesCard";
 import LiveOriginStrip from "../LiveOriginStrip";
+import MissionFocus from "../MissionFocus";
 import type { DashboardData } from "../useDashboardData";
 
 describe("LiveActivitiesCard", () => {
@@ -240,5 +242,73 @@ describe("LiveActivitiesCard", () => {
 
         const stripHtml = renderToStaticMarkup(createElement(LiveOriginStrip, { data }));
         expect(stripHtml).toContain("Partial live");
+    });
+
+    it("excludes a single pending alert from Dashboard counts and rows when Alert missions is hidden", () => {
+        const now = Date.parse("2026-12-26T00:00:00.000Z");
+        const pendingAlert = {
+            id: "alert-only",
+            description: "Gift of the Lotus",
+            activation: "2026-12-25T20:00:00.000Z",
+            expiry: "2026-12-27T20:00:00.000Z",
+            node: "SolNode30",
+            missionType: "Disruption",
+            faction: "Grineer",
+            reward: "Forma Umbra",
+            credits: 10000,
+            items: ["Forma Umbra"],
+        };
+        const summary = summarizeVisibleWorldActivities(
+            { alerts: [pendingAlert], events: [], invasions: [], nightwave: [], total: 1 },
+            { doneActivityInstances: [], doneEventInstances: [], doneInvasions: [], doneNightwaveChallenges: [] },
+            ["alerts"],
+        );
+
+        const data = {
+            now,
+            isNewPlayer: false,
+            hasImportedProfile: true,
+            masteryRankLabel: "MR 25",
+            effectiveMr: 25,
+            progressPercent: 50,
+            xpRemainingToNextRank: 50_000,
+            isMaxRank: false,
+            totalXp: 1_500_000,
+            masterySummary: { ownedUnmasteredCount: 0, craftRightNowCount: 0 },
+            progressionSteps: [],
+            actionableSteps: [],
+            activeGoalCount: 0,
+            activeGoals: [],
+            worldActivityCount: summary.remainingTotal,
+            worldData: {
+                apiTimestamp: "2026-12-25T23:59:00.000Z",
+                sortie: null,
+                archonHunt: null,
+                arbitration: null,
+                steelPath: null,
+                archimedeas: [],
+            },
+            worldError: null,
+            visibleAlerts: summary.alerts,
+            visibleEvents: summary.events,
+            visibleInvasions: summary.invasions,
+            visibleNightwave: summary.nightwave,
+            doneWorldStateActivityInstances: [],
+            doneEventInstances: [],
+            doneInvasions: [],
+            doneNightwaveChallenges: [],
+            opportunities: [],
+            circuit: { normalChoices: [], hardChoices: [] },
+            navigateTo: () => {},
+            refreshWorldState: () => {},
+        } as unknown as DashboardData;
+
+        const cardHtml = renderToStaticMarkup(createElement(LiveActivitiesCard, { data, initialTab: "alerts" }));
+        expect(cardHtml).toContain("No active Alerts or World Events right now.");
+        expect(cardHtml).not.toContain("Gift of the Lotus");
+        expect(cardHtml).not.toContain("Forma Umbra");
+
+        const focusHtml = renderToStaticMarkup(createElement(MissionFocus, { data }));
+        expect(focusHtml).toContain("0 live activities in range");
     });
 });
