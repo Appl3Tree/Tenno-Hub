@@ -664,15 +664,17 @@ async function verifyReversedRequests(env, result, release) {
     oldRequest.catch(() => {});
     oldResponse.catch(() => {});
     const standard = await goToDossier(env, STANDARD);
+    await activate(standard.getByRole("tab", { name: HOW_TO_GET_TAB }), env.vp);
     const pending = await oldRequest;
     await text(standard.getByRole("tabpanel").getByRole("status"), /^Loading acquisition methods/);
     const nextResponse = waitForBucket(page, canonicalId(FLAWED), dist.origin, "response");
     nextResponse.catch(() => {});
-    await goToDossier(env, FLAWED);
+    const flawed = await goToDossier(env, FLAWED);
+    await activate(flawed.getByRole("tab", { name: HOW_TO_GET_TAB }), env.vp);
     const newer = await nextResponse;
     assert(newer.ok(), `Newer Flawed bucket returned ${newer.status()}`);
     assert.equal(await newer.finished(), null);
-    await flawedPurchase(await exactDossier(page, FLAWED));
+    await flawedPurchase(flawed);
     assert.deepEqual(result.requests, [{ phase: "held", path: new URL(pending.url()).pathname }], "Did not hold the original Standard bucket through the newer render");
     result.requests.push({ phase: "newer-rendered", path: new URL(newer.url()).pathname });
     release();
@@ -983,9 +985,9 @@ async function verifyTwoBuildPersistent(browserType, vp, theme, distDir, result)
         const rel = pathname.startsWith(subpath) ? pathname.slice(subpath.length) : pathname.slice(1);
         let root = activeRoot;
         if (rel.startsWith("media/")) root = distDir;
-        // Retain the prior immutable reader for the rolling-deployment case, but not
+        // Retain the prior immutable JS chunks for the rolling-deployment case, but not
         // its old data body. Otherwise Vite's chunk recovery reloads before the old reader runs.
-        if (rel === `assets/${fixture.previousShardFile}`) root = fixture.oldDir;
+        if (rel.startsWith("assets/") && rel.endsWith("-prev0001.js")) root = fixture.oldDir;
         const file = path.resolve(root, rel || "index.html");
         const relative = path.relative(root, file);
         if (relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)

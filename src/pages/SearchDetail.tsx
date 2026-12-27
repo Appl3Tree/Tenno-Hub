@@ -125,20 +125,6 @@ type DossierItemActionsProps = {
 };
 
 function DossierItemActions({ detailRef, summary, eligibility, isAppliedEffect, isBlueprint }: DossierItemActionsProps) {
-    // Keep the disclosure mounted after its first open so clipboard feedback survives a close/reopen.
-    const [opened, setOpened] = useState(typeof window === "undefined");
-    return <details className="relative shrink-0" onToggle={opened ? undefined : event => {
-        if (event.currentTarget.open) setOpened(true);
-    }}>
-        <summary className={`flex min-h-11 cursor-pointer list-none items-center rounded-md border border-[color:var(--wf-border-subtle)] px-2.5 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] sm:min-h-9 ${FOCUS_RING}`}>
-            Item actions
-        </summary>
-        {opened && <DossierItemActionsMenu detailRef={detailRef} summary={summary} eligibility={eligibility}
-            isAppliedEffect={isAppliedEffect} isBlueprint={isBlueprint} />}
-    </details>;
-}
-
-function DossierItemActionsMenu({ detailRef, summary, eligibility, isAppliedEffect, isBlueprint }: DossierItemActionsProps) {
     const { inventory, goals, mastered, overLevelMastered } = useTrackerUserState(state => ({
         inventory: state.inventory,
         goals: state.goals ?? EMPTY_GOALS,
@@ -173,6 +159,8 @@ function DossierItemActionsMenu({ detailRef, summary, eligibility, isAppliedEffe
     const marketUrl = summary.name && canLinkOut && (isTradable || isPrimeEquipmentSetLink)
         ? buildWarframeMarketUrl(summary.name, isPrimeEquipmentSetLink) : null;
 
+    // Keep the disclosure mounted after its first open so clipboard feedback survives a close/reopen.
+    const [opened, setOpened] = useState(typeof window === "undefined");
     const [copiedLink, setCopiedLink] = useState(false);
     const copyTimerRef = useRef<number | null>(null);
     useEffect(() => () => {
@@ -190,35 +178,52 @@ function DossierItemActionsMenu({ detailRef, summary, eligibility, isAppliedEffe
         else if (countKey) dispatchTrackerAction(store => store.setCount(countKey, count));
     }
 
-    return <div className="absolute right-0 top-full z-20 mt-1 grid w-56 max-w-[76vw] max-h-[45dvh] overflow-y-auto divide-y divide-[color:var(--wf-border-subtle)] rounded-md border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] text-sm text-[color:var(--wf-text)] shadow-[var(--wf-shadow-overlay)]">
+    return <div className="flex flex-wrap items-center gap-1.5 pt-2 sm:pt-0">
         {canMarkArcaneOwned && <button type="button" onClick={() => dispatchTrackerAction(store => store.setArcaneRankInventory(id, { "0": 1 }, 0))}
-            className={`min-h-11 px-3 text-left hover:bg-[color:var(--wf-hover)] ${FOCUS_RING}`}>Mark Owned</button>}
-        {canEditCount && <div className="grid grid-cols-[44px_1fr_44px] items-center text-center tabular-nums">
+            className={`inline-flex min-h-11 items-center rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] transition hover:brightness-105 sm:min-h-9 ${FOCUS_RING}`}>
+            Mark Owned
+        </button>}
+        {canEditCount && <div className="inline-flex items-center overflow-hidden rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-xs font-medium text-[color:var(--wf-text-strong)] tabular-nums">
             <button type="button" disabled={ownedCount <= 0} aria-label="Decrease owned count"
                 onClick={() => setOwnedCount(ownedCount - 1, ownedRank)}
-                className={`min-h-11 hover:bg-[color:var(--wf-hover)] disabled:opacity-40 ${FOCUS_RING}`}>−</button>
-            <span>{recordedOwnedCount === null ? "Stock unrecorded" : `Owned ${ownedCount.toLocaleString()}`}</span>
+                className="inline-flex min-h-11 min-w-11 items-center justify-center border-r border-[color:var(--wf-border-subtle)] transition hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)] disabled:opacity-35 sm:min-h-9 sm:min-w-8">−</button>
+            <span className="px-2.5 whitespace-nowrap">
+                {recordedOwnedCount === null ? "Stock unrecorded" : `Owned ${ownedCount.toLocaleString()}`}
+            </span>
             <button type="button" aria-label="Increase owned count"
                 onClick={() => setOwnedCount(ownedCount + 1, ownedCount > 0 ? ownedRank : maxRank)}
-                className={`min-h-11 hover:bg-[color:var(--wf-hover)] ${FOCUS_RING}`}>+</button>
+                className="inline-flex min-h-11 min-w-11 items-center justify-center border-l border-[color:var(--wf-border-subtle)] transition hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-9 sm:min-w-8">+</button>
         </div>}
         {eligibility?.canOwn && isMasterable && catalogId && <button type="button" aria-pressed={isMastered}
             onClick={() => dispatchTrackerAction(store => isOverLevel ? store.setOverLevelMastered(catalogId, !isMastered) : store.setMastered(catalogId, !isMastered))}
-            className={`min-h-11 px-3 text-left hover:bg-[color:var(--wf-hover)] ${FOCUS_RING}`}>
+            className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-xs font-semibold transition sm:min-h-9 ${FOCUS_RING} ${isMastered
+                ? "border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"}`}>
             {isMastered ? "Mastered" : "Mark Mastered"}
         </button>}
         {catalogId && !isAppliedEffect && (eligibility?.canPinGoal || existingGoal) && <button type="button" aria-pressed={Boolean(existingGoal)}
             onClick={() => dispatchTrackerAction(store => existingGoal ? store.removeGoal(existingGoal.id) : store.addGoalCatalog(catalogId, 1, kind))}
-            className={`min-h-11 px-3 text-left hover:bg-[color:var(--wf-hover)] ${FOCUS_RING}`}>
+            className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-xs font-semibold transition sm:min-h-9 ${FOCUS_RING} ${existingGoal
+                ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
+                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"}`}>
             {existingGoal ? "Remove pinned goal" : "Pin goal"}
         </button>}
-        {marketUrl && <a href={marketUrl} target="_blank" rel="noreferrer"
-            className={`flex min-h-11 items-center px-3 text-[color:var(--wf-accent-text)] hover:underline ${FOCUS_RING}`}>warframe.market ↗</a>}
-        {canLinkOut && summary.wikiUrl && <a href={summary.wikiUrl} target="_blank" rel="noreferrer"
-            className={`flex min-h-11 items-center px-3 text-[color:var(--wf-accent-text)] hover:underline ${FOCUS_RING}`}>Wiki ↗</a>}
-        <button type="button" onClick={copyDetailLink} className={`min-h-11 px-3 text-left hover:bg-[color:var(--wf-hover)] ${FOCUS_RING}`}>
-            {copiedLink ? "Copied" : "Copy link"}
-        </button>
+        <details className="static shrink-0 sm:relative" onToggle={opened ? undefined : event => {
+            if (event.currentTarget.open) setOpened(true);
+        }}>
+            <summary className={`flex min-h-11 cursor-pointer list-none items-center rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text)] transition hover:bg-[color:var(--wf-hover)] sm:min-h-9 ${FOCUS_RING}`}>
+                Item actions
+            </summary>
+            {opened && <div className="absolute right-3 top-full z-20 mt-1 grid w-48 max-w-[76vw] max-h-[45dvh] overflow-y-auto divide-y divide-[color:var(--wf-border-subtle)] rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] text-sm text-[color:var(--wf-text)] shadow-[var(--wf-shadow-overlay)] sm:right-0">
+                {marketUrl && <a href={marketUrl} target="_blank" rel="noreferrer"
+                    className={`flex min-h-11 items-center px-3 text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] hover:underline ${FOCUS_RING}`}>warframe.market ↗</a>}
+                {canLinkOut && summary.wikiUrl && <a href={summary.wikiUrl} target="_blank" rel="noreferrer"
+                    className={`flex min-h-11 items-center px-3 text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] hover:underline ${FOCUS_RING}`}>Wiki ↗</a>}
+                <button type="button" onClick={copyDetailLink} className={`min-h-11 px-3 text-left hover:bg-[color:var(--wf-hover)] ${FOCUS_RING}`}>
+                    {copiedLink ? "Copied" : "Copy link"}
+                </button>
+            </div>}
+        </details>
     </div>;
 }
 
@@ -321,13 +326,15 @@ function SearchDetailContent(props: SearchDetailProps & {
     const hasUsedIn = playable && Boolean(summary?.hasUsedIn);
 
     const [selectedTab, setSelectedTab] = useState<DossierTab | null>(initialTab ?? null);
-    const defaultTab: DossierTab = hasHowToGet && !isCurrency ? "how_to_get" : "overview";
+    const [howToGetVisited, setHowToGetVisited] = useState(initialTab === "how_to_get");
+    const defaultTab: DossierTab = "overview";
     const resolvedSelected = selectedTab ?? defaultTab;
     const selectedTabUnavailable = (resolvedSelected === "how_to_get" && !hasHowToGet)
         || (resolvedSelected === "relic_rewards" && !hasRelicRewards)
         || (resolvedSelected === "crafting_tree" && !hasCraftingTree)
         || (resolvedSelected === "used_in" && !hasUsedIn);
     const activeTab: DossierTab = selectedTabUnavailable ? "overview" : resolvedSelected;
+    const mountHowToGet = howToGetVisited || activeTab === "how_to_get";
 
     const pendingScrollRef = useRef(false);
     const restoredScrollHost = useRef<HTMLDivElement | null>(null);
@@ -337,6 +344,7 @@ function SearchDetailContent(props: SearchDetailProps & {
     }
     function setActiveTab(tab: DossierTab) {
         if (tab === activeTab) return;
+        if (tab === "how_to_get") setHowToGetVisited(true);
         if (!pendingScrollRef.current) {
             rememberScroll(mode === "panel" ? tabBodyRef.current?.scrollTop ?? 0 : window.scrollY, { tab });
         } else {
@@ -546,8 +554,8 @@ function SearchDetailContent(props: SearchDetailProps & {
     const isSpoilerConcealed = spoilerSafe.concealed;
 
     const tabs: Array<{ id: DossierTab; label: string }> = [
-        ...(hasHowToGet ? [{ id: "how_to_get" as const, label: "How to Get" }] : []),
         { id: "overview", label: "Overview & Stats" },
+        ...(hasHowToGet ? [{ id: "how_to_get" as const, label: "How to Get" }] : []),
         ...(hasRelicRewards ? [{ id: "relic_rewards" as const, label: "Relic Rewards" }] : []),
         ...(hasCraftingTree ? [{ id: "crafting_tree" as const, label: "Crafting Tree" }] : []),
         ...(hasUsedIn ? [{ id: "used_in" as const, label: "Used In" }] : []),
@@ -566,9 +574,9 @@ function SearchDetailContent(props: SearchDetailProps & {
                 navigateDossier(ref, link);
             }}
         >
-            <header className="relative z-10 shrink-0 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2 sm:px-5">
+            <header className="relative z-10 shrink-0 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-3 sm:px-5">
                 {breadcrumbItems.length > 1 ? (
-                    <nav aria-label="Breadcrumb" className="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-xs text-[color:var(--wf-text-muted)]">
+                    <nav aria-label="Breadcrumb" className="mb-1.5 flex items-center gap-1 overflow-x-auto whitespace-nowrap text-xs text-[color:var(--wf-text-muted)]">
                         {breadcrumbItems.map((crumb, index) => {
                             const isLast = index === breadcrumbItems.length - 1;
                             const collapsed = breadcrumbItems.length > 3 && index > 0 && index < breadcrumbItems.length - 2;
@@ -605,44 +613,60 @@ function SearchDetailContent(props: SearchDetailProps & {
                     </nav>
                 ) : null}
 
-                <div className="flex min-w-0 items-center gap-2.5">
-                    <ProjectedCatalogThumb
-                        catalogId={catalogId ?? summary.id}
-                        entityKind={detailRef.kind}
-                        name={displayName}
-                        projectedMedia={summary.thumbMedia}
-                        spoilerRevealed={revealedEntryKey === currentEntryKey}
-                        size="md"
-                        eager
-                    />
-                    <div className="min-w-0 flex-1">
-                        <h1 id="search-detail-title" tabIndex={-1} className="break-words text-base font-semibold leading-tight text-[color:var(--wf-text-strong)] sm:text-xl">
-                            {displayName}
-                        </h1>
-                        <p className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">
-                            {isSpoilerConcealed ? (
-                                spoilerSafe.subtitle
-                            ) : (
-                                <>
-                                    {summary.subtitle}
-                                    {summary.masteryReq !== null && <> · MR {summary.masteryReq}{masteryRank != null && masteryRank < summary.masteryReq ? " (locked)" : ""}</>}
-                                    {playable && summary.isPrime && catalogId && (() => {
-                                        const known = summary.staticPrimeStatus === "vaulted" ? " · Vaulted"
-                                            : summary.staticPrimeStatus === "available" ? " · Unvaulted" : null;
-                                        return showDetailExtras ? <Suspense fallback={known}><SearchDetailPrimeStatus catalogId={catalogId} /></Suspense> : known;
-                                    })()}
-                                    {playable && summary.isBaroItem && " · Baro Ki’Teer"}
-                                    {playable && summary.ducats !== null && <> · {summary.ducats.toLocaleString()} Ducats</>}
-                                    {isTradable && " · Tradable"}
-                                </>
-                            )}
-                        </p>
+                <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <div className="shrink-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-1 shadow-xs">
+                            <ProjectedCatalogThumb
+                                catalogId={catalogId ?? summary.id}
+                                entityKind={detailRef.kind}
+                                name={displayName}
+                                projectedMedia={summary.thumbMedia}
+                                spoilerRevealed={revealedEntryKey === currentEntryKey}
+                                size="lg"
+                                eager
+                            />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                            <h1 id="search-detail-title" tabIndex={-1} className="break-words text-lg font-semibold leading-tight tracking-tight text-[color:var(--wf-text-strong)] sm:text-2xl">
+                                {displayName}
+                            </h1>
+                            <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-[color:var(--wf-text-muted)]">
+                                {isSpoilerConcealed ? (
+                                    <span>{spoilerSafe.subtitle}</span>
+                                ) : (
+                                    <>
+                                        <span className="inline-flex items-center rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-2 py-0.5 text-[11px] font-medium leading-none text-[color:var(--wf-text)]">
+                                            {summary.subtitle}
+                                        </span>
+                                        {summary.masteryReq !== null && (() => {
+                                            const locked = masteryRank != null && masteryRank < summary.masteryReq;
+                                            return <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold leading-none ${locked
+                                                ? "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]"
+                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]"}`}>
+                                                MR {summary.masteryReq}{locked ? " (locked)" : ""}
+                                            </span>;
+                                        })()}
+                                        {playable && summary.isPrime && catalogId && (() => {
+                                            const known = summary.staticPrimeStatus === "vaulted"
+                                                ? <span className="inline-flex items-center rounded-full border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] px-2 py-0.5 text-[11px] font-semibold leading-none text-[color:var(--wf-warning)]">Vaulted</span>
+                                                : summary.staticPrimeStatus === "available"
+                                                    ? <span className="inline-flex items-center rounded-full border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-2 py-0.5 text-[11px] font-semibold leading-none text-[color:var(--wf-success)]">Unvaulted</span>
+                                                    : null;
+                                            return showDetailExtras ? <Suspense fallback={known}><SearchDetailPrimeStatus catalogId={catalogId} /></Suspense> : known;
+                                        })()}
+                                        {playable && summary.isBaroItem && <span className="inline-flex items-center rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[11px] font-semibold leading-none text-[color:var(--wf-accent-text)]">Baro Ki’Teer</span>}
+                                        {playable && summary.ducats !== null && <span className="inline-flex items-center rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[11px] font-medium leading-none text-[color:var(--wf-text)]">{summary.ducats.toLocaleString()} Ducats</span>}
+                                        {isTradable && <span className="inline-flex items-center rounded-full border border-[color:var(--wf-success)]/35 bg-[color:var(--wf-success-soft)] px-2 py-0.5 text-[11px] font-semibold leading-none text-[color:var(--wf-success)]">Tradable</span>}
+                                    </>
+                                )}
+                            </div>
+                        </div>
                     </div>
                     {isSpoilerConcealed ? (
                         <button
                             type="button"
                             onClick={() => setRevealedEntryKey(currentEntryKey)}
-                            className={`inline-flex min-h-11 shrink-0 items-center rounded-md border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] sm:min-h-[34px] ${FOCUS_RING}`}
+                            className={`inline-flex min-h-11 shrink-0 items-center rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] sm:min-h-[34px] ${FOCUS_RING}`}
                         >
                             Reveal Spoiler
                         </button>
@@ -655,7 +679,7 @@ function SearchDetailContent(props: SearchDetailProps & {
 
             {!isSpoilerConcealed ? (
                 <div role="tablist" aria-label="Codex dossier sections"
-                    className="flex shrink-0 items-center overflow-x-auto border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 sm:px-4"
+                    className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 sm:px-5"
                     onKeyDown={(event) => {
                         if (event.altKey || event.ctrlKey || event.metaKey) return;
                         const index = tabs.findIndex((tab) => tab.id === activeTab);
@@ -674,9 +698,9 @@ function SearchDetailContent(props: SearchDetailProps & {
                             <button key={tab.id} type="button" role="tab" id={`dossier-tab-${tab.id}`}
                                 aria-selected={selected} aria-controls={`dossier-panel-${tab.id}`} tabIndex={selected ? 0 : -1}
                                 onClick={() => setActiveTab(tab.id)}
-                                className={`inline-flex min-h-11 shrink-0 items-center border-b-2 px-3 text-xs font-semibold sm:text-sm ${FOCUS_RING} ${selected
-                                    ? "border-[color:var(--wf-accent-primary)] text-[color:var(--wf-accent-text)]"
-                                    : "border-transparent text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"}`}>
+                                className={`inline-flex min-h-11 shrink-0 items-center rounded-lg border px-3 text-xs font-semibold transition sm:min-h-9 sm:text-sm ${FOCUS_RING} ${selected
+                                    ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)] shadow-xs"
+                                    : "border-transparent text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"}`}>
                                 {tab.label}
                             </button>
                         );
@@ -735,7 +759,7 @@ function SearchDetailContent(props: SearchDetailProps & {
 
                 {hasHowToGet ? (
                     <div role="tabpanel" id="dossier-panel-how_to_get" aria-labelledby="dossier-tab-how_to_get" hidden={activeTab !== "how_to_get"}>
-                        {isCurrency && activeTab !== "how_to_get" ? null : catalogId ? (
+                        {!mountHowToGet ? null : catalogId ? (
                             <>
                                 <ItemAcquisitionMethods catalogId={catalogId} onNavigate={navigateDossier}
                                     initialFilterState={savedView?.acquisition}

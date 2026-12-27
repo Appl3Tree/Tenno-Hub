@@ -1199,13 +1199,13 @@ export function SearchDetailOverviewPanel(props: {
     const showMarketStats = !nonPlayableInfo && !isAppliedEffect && (isTradable || primeSet);
 
     return (
-        <div className="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start">
+        <div className="grid gap-5 pt-1 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start">
             <div className="min-w-0 space-y-4">
                 <CatalogHeroArt
                     catalogId={catalogId ?? summary.id}
                     entityKind={detailRef.kind}
                     name={entity?.name ?? summary.name}
-                    className="rounded-[24px]"
+                    className="rounded-[24px] ring-1 ring-[color:var(--wf-border-subtle)] shadow-sm"
                 />
 
                 <WorkspaceSection title="Catalog Metadata" subtitle="Core catalog attributes.">
@@ -1234,10 +1234,247 @@ export function SearchDetailOverviewPanel(props: {
             </div>
 
             <div className="min-w-0 space-y-4">
+                {descriptionNode ? (
+                    <WorkspaceSection title="Codex Description">
+                        <div className="text-sm leading-7 text-[color:var(--wf-text)]">{descriptionNode}</div>
+                    </WorkspaceSection>
+                ) : null}
+
+                {!nonPlayableInfo && activeNeed ? (
+                    <WorkspaceSection title="Active Goal Demand" subtitle="Tracked in your active goals.">
+                        <div className="rounded-2xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
+                            <div className="font-medium text-[color:var(--wf-text-strong)]">
+                                {activeNeed.totalDemand} needed
+                                {activeNeed.inventoryRecorded ? ` · ${activeNeed.ownedAllocated} owned and allocated` : ""}
+                                {activeNeed.pending > 0 ? ` · ${activeNeed.pending} pending` : ""}
+                                {activeNeed.planned > 0 ? ` · ${activeNeed.planned} planned` : ""}
+                                {activeNeed.remainingToPlan > 0 ? ` · ${activeNeed.remainingToPlan} still to plan` : ""}
+                            </div>
+                            {activeGoalNames?.length ? (
+                                <div className="mt-1">Goals: {activeGoalNames.join(", ")}</div>
+                            ) : null}
+                            {!activeNeed.inventoryRecorded ? (
+                                <div className="mt-1 text-[color:var(--wf-warning)]">Owned count not set yet.</div>
+                            ) : null}
+                        </div>
+                    </WorkspaceSection>
+                ) : null}
+
+                {rankEffects.length > 0 && (detailRef.kind !== "arcane" || !summary.hasRelationships) ? (
+                    <WorkspaceSection
+                        title={rankEffects.length > 1 ? `Effects by Rank (R0–R${rankEffects[rankEffects.length - 1]!.rank})` : "Effects"}
+                        subtitle={rankEffects.length > 1 ? "Complete rank progression from unranked to max rank." : undefined}
+                    >
+                        <div className="overflow-x-auto rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
+                            <table className="w-full border-collapse text-left text-sm">
+                                <thead className="border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                                    <tr>
+                                        <th className="w-20 px-3 py-2 font-semibold">Rank</th>
+                                        {rankEffects.some((r) => r.drain !== null) ? (
+                                            <th className="w-16 px-2.5 py-2 text-right font-semibold">Drain</th>
+                                        ) : null}
+                                        <th className="px-3 py-2 font-semibold">Effect</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-[color:var(--wf-border-subtle)]">
+                                    {rankEffects.map((row) => {
+                                        const isMax = row.rank === rankEffects[rankEffects.length - 1]!.rank;
+                                        const isOwnedRank =
+                                            (detailRef.kind === "mod" && ownedCount > 0 && ownedRank === row.rank) ||
+                                            (arcaneInventory?.rankCounts[String(row.rank)] ?? 0) > 0;
+                                        return (
+                                            <tr
+                                                key={row.rank}
+                                                className={
+                                                    isOwnedRank
+                                                        ? "bg-[color:var(--wf-success-soft)]/70"
+                                                        : isMax
+                                                            ? "bg-[color:var(--wf-accent-soft)]/50"
+                                                            : "hover:bg-[color:var(--wf-hover)]"
+                                                }
+                                            >
+                                                <td className="px-3 py-2 align-top font-mono text-xs font-semibold text-[color:var(--wf-text-strong)] whitespace-nowrap">
+                                                    <span>R{row.rank}</span>
+                                                    {isMax && rankEffects.length > 1 ? (
+                                                        <span className="ml-1.5 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[11px] font-bold uppercase text-[color:var(--wf-accent-text)]">
+                                                            Max
+                                                        </span>
+                                                    ) : null}
+                                                    {isOwnedRank ? (
+                                                        <span className="ml-1 rounded border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-1.5 py-0.5 text-[11px] font-bold uppercase text-[color:var(--wf-success)]">
+                                                            Yours
+                                                        </span>
+                                                    ) : null}
+                                                </td>
+                                                {rankEffects.some((r) => r.drain !== null) ? (
+                                                    <td className="px-2.5 py-2 align-top text-right font-mono text-xs tabular-nums text-[color:var(--wf-text-muted)]">
+                                                        {row.drain !== null ? (row.drain < 0 ? `+${Math.abs(row.drain)}` : row.drain) : "—"}
+                                                    </td>
+                                                ) : null}
+                                                <td className="px-3 py-2 align-top text-xs leading-5 text-[color:var(--wf-text)] sm:text-sm">
+                                                    {row.lines.map((line, idx) => (
+                                                        <div key={`${row.rank}-${idx}`}>{renderCodexText(line)}</div>
+                                                    ))}
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+                    </WorkspaceSection>
+                ) : null}
+
+                {weapon ? (
+                    <>
+                        <WorkspaceSection title="Weapon Stats" subtitle="Full base weapon profile from the normalized weapon catalog.">
+                            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                                {weaponStats.map((item) => (
+                                    <div key={item.label} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-3">
+                                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">{item.label}</div>
+                                        <div className="mt-1.5 text-base font-medium leading-tight text-[color:var(--wf-text-strong)]">{item.value}</div>
+                                        {item.hint ? <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{item.hint}</div> : null}
+                                    </div>
+                                ))}
+                            </div>
+                        </WorkspaceSection>
+
+                        <WorkspaceSection title="Damage Breakdown" subtitle={`Base damage split across all active types (${formatDecimal(weapon.damage.total, 2)} total).`}>
+                            <div className="grid gap-2.5 sm:grid-cols-2">
+                                {weaponDamageRows.map((row) => (
+                                    <div key={row.label} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
+                                        <div className="flex items-center justify-between gap-3">
+                                            <div>
+                                                <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">{row.label}</div>
+                                                <div className="mt-1 text-base font-medium text-[color:var(--wf-text-strong)]">{formatDecimal(row.value, 2)}</div>
+                                            </div>
+                                            <div className="min-w-[100px] text-right">
+                                                <div className="text-sm font-medium text-[color:var(--wf-text-strong)]">{formatCompactPercent(row.share, 1)}</div>
+                                                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[color:var(--wf-surface-2)]">
+                                                    <div
+                                                        className="h-full rounded-full bg-[color:var(--wf-accent-primary)]"
+                                                        style={{ width: `${Math.max(4, Math.min(100, row.share * 100))}%` }}
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </WorkspaceSection>
+
+                        {weapon.attacks.length > 0 ? (
+                            <WorkspaceSection title="Attack Profiles" subtitle="Named attacks available on this weapon and their individual stats.">
+                                <div className="grid gap-3 xl:grid-cols-2">
+                                    {weapon.attacks.map((attack) => {
+                                        const attackDamageRows = getWeaponDamageRows(attack.damage);
+                                        return (
+                                            <div key={attack.name} className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
+                                                <div className="flex items-start justify-between gap-3">
+                                                    <div>
+                                                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Attack</div>
+                                                        <div className="mt-1 text-base font-semibold text-[color:var(--wf-text-strong)]">{attack.name}</div>
+                                                    </div>
+                                                    <div className="rounded-full border border-[color:var(--wf-border-subtle)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">
+                                                        {formatDecimal(attack.damageTotal, 2)} dmg
+                                                    </div>
+                                                </div>
+                                                <div className="mt-3 grid grid-cols-2 gap-2">
+                                                    {getAttackStatRows(attack).map((item) => (
+                                                        <div key={`${attack.name}-${item.label}`} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2">
+                                                            <div className="text-[11px] uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">{item.label}</div>
+                                                            <div className="mt-0.5 text-sm font-medium text-[color:var(--wf-text-strong)]">{item.value}</div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                                {attackDamageRows.length > 0 ? (
+                                                    <div className="mt-3 space-y-1.5">
+                                                        {attackDamageRows.map((row) => (
+                                                            <div key={`${attack.name}-${row.label}`} className="flex items-center justify-between gap-3 rounded-xl border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-xs">
+                                                                <div className="text-[color:var(--wf-text-strong)]">{row.label}</div>
+                                                                <div className="text-right text-[color:var(--wf-text-muted)]">
+                                                                    {formatDecimal(row.value, 2)} · {formatCompactPercent(row.share, 1)}
+                                                                </div>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                ) : null}
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </WorkspaceSection>
+                        ) : null}
+                    </>
+                ) : null}
+
+                {isAppliedEffect ? (
+                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
+                        This reward applies a timed booster effect. Its duration is shown with each acquisition method.
+                    </div>
+                ) : canOwn ? (
+                    <WorkspaceSection
+                        title="Collection"
+                        subtitle={arcaneInventory
+                            ? "Record exact owned copies at each Arcane rank."
+                            : detailRef.kind === "mod"
+                                ? "Record copies owned at each mod rank."
+                                : "Update owned count and mastery."}
+                    >
+                        {arcaneInventory ? (
+                            <ArcaneRankInventoryEditor
+                                arcaneName={entity?.name ?? summary.name}
+                                maxRank={maxRank}
+                                rankCounts={arcaneInventory.rankCounts}
+                                unknownCount={arcaneInventory.unknownCount}
+                                onChange={(rankCounts, unknownCount) => setArcaneRankInventory(detailRef.id, rankCounts, unknownCount)}
+                                mode="inline"
+                            />
+                        ) : countKey ? (
+                            <div className="grid gap-3 sm:grid-cols-2">
+                                <StepperControl
+                                    label="Owned Copies"
+                                    value={recordedOwnedCount?.toLocaleString() ?? "Unrecorded"}
+                                    hint={detailRef.kind === "mod" ? "Collection count for this mod" : "Collection count for this item"}
+                                    onDecrease={() => {
+                                        const nextCount = Math.max(0, ownedCount - 1);
+                                        if (detailRef.kind === "mod") setModCount(detailRef.id, nextCount, ownedRank ?? maxRank);
+                                        else setCount(countKey, nextCount);
+                                    }}
+                                    onIncrease={() => {
+                                        const wasUnowned = ownedCount <= 0;
+                                        if (detailRef.kind === "mod") setModCount(detailRef.id, ownedCount + 1, wasUnowned ? maxRank : ownedRank ?? maxRank);
+                                        else setCount(countKey, ownedCount + 1);
+                                    }}
+                                    decreaseDisabled={ownedCount <= 0}
+                                />
+                                {detailRef.kind === "mod" ? (
+                                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3.5">
+                                        <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Owned rank inventory</div>
+                                        <div className="mt-2">
+                                            <ModRankInventoryEditor
+                                                maxRank={maxRank}
+                                                rankCounts={modRankInventory?.rankCounts ?? {}}
+                                                unknownCount={modRankInventory?.unknownCount ?? 0}
+                                                totalCount={ownedCount}
+                                                onChange={(nextRanks, nextUnknown) => setModRankInventory(detailRef.id, nextRanks, nextUnknown)}
+                                            />
+                                        </div>
+                                        <div className="mt-2 text-xs leading-5 text-[color:var(--wf-text-muted)]">
+                                            Build Planner uses recorded ranks; assign unranked copies before building.
+                                        </div>
+                                    </div>
+                                ) : null}
+                            </div>
+                        ) : null}
+                    </WorkspaceSection>
+                ) : null}
+
                 {summary.hasRelationships && catalogId && <Suspense fallback={<p role="status" className="text-sm text-[color:var(--wf-text-muted)]">Loading item relationships…</p>}>
                     <DossierRelationships catalogId={catalogId} kind={detailRef.kind} categories={summary.categories}
                         isWeapon={Boolean(weapon)} detail={lazyDetail} onNavigate={props.onNavigate} />
                 </Suspense>}
+
                 {releasePresentation ? (
                     <WorkspaceSection
                         title="Release & Update History"
@@ -1340,242 +1577,6 @@ export function SearchDetailOverviewPanel(props: {
                             ) : null}
                         </div>
                     </WorkspaceSection>
-                ) : null}
-
-                {descriptionNode ? (
-                    <WorkspaceSection title="Codex Description">
-                        <div className="text-sm leading-7 text-[color:var(--wf-text)]">{descriptionNode}</div>
-                    </WorkspaceSection>
-                ) : null}
-
-                {!nonPlayableInfo && activeNeed ? (
-                    <WorkspaceSection title="Active Goal Demand" subtitle="Tracked in your active goals.">
-                        <div className="rounded-2xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
-                            <div className="font-medium text-[color:var(--wf-text-strong)]">
-                                {activeNeed.totalDemand} needed
-                                {activeNeed.inventoryRecorded ? ` · ${activeNeed.ownedAllocated} owned and allocated` : ""}
-                                {activeNeed.pending > 0 ? ` · ${activeNeed.pending} pending` : ""}
-                                {activeNeed.planned > 0 ? ` · ${activeNeed.planned} planned` : ""}
-                                {activeNeed.remainingToPlan > 0 ? ` · ${activeNeed.remainingToPlan} still to plan` : ""}
-                            </div>
-                            {activeGoalNames?.length ? (
-                                <div className="mt-1">Goals: {activeGoalNames.join(", ")}</div>
-                            ) : null}
-                            {!activeNeed.inventoryRecorded ? (
-                                <div className="mt-1 text-[color:var(--wf-warning)]">Owned count not set yet.</div>
-                            ) : null}
-                        </div>
-                    </WorkspaceSection>
-                ) : null}
-
-                {rankEffects.length > 0 && (detailRef.kind !== "arcane" || !summary.hasRelationships) ? (
-                    <WorkspaceSection
-                        title={rankEffects.length > 1 ? `Effects by Rank (R0–R${rankEffects[rankEffects.length - 1]!.rank})` : "Effects"}
-                        subtitle={rankEffects.length > 1 ? "Complete rank progression from unranked to max rank." : undefined}
-                    >
-                        <div className="overflow-x-auto rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
-                            <table className="w-full border-collapse text-left text-sm">
-                                <thead className="border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
-                                    <tr>
-                                        <th className="w-20 px-3 py-2 font-semibold">Rank</th>
-                                        {rankEffects.some((r) => r.drain !== null) ? (
-                                            <th className="w-16 px-2.5 py-2 text-right font-semibold">Drain</th>
-                                        ) : null}
-                                        <th className="px-3 py-2 font-semibold">Effect</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y divide-[color:var(--wf-border-subtle)]">
-                                    {rankEffects.map((row) => {
-                                        const isMax = row.rank === rankEffects[rankEffects.length - 1]!.rank;
-                                        const isOwnedRank =
-                                            (detailRef.kind === "mod" && ownedCount > 0 && ownedRank === row.rank) ||
-                                            (arcaneInventory?.rankCounts[String(row.rank)] ?? 0) > 0;
-                                        return (
-                                            <tr
-                                                key={row.rank}
-                                                className={
-                                                    isOwnedRank
-                                                        ? "bg-[color:var(--wf-success-soft)]/70"
-                                                        : isMax
-                                                            ? "bg-[color:var(--wf-accent-soft)]/50"
-                                                            : "hover:bg-[color:var(--wf-hover)]"
-                                                }
-                                            >
-                                                <td className="px-3 py-2 align-top font-mono text-xs font-semibold text-[color:var(--wf-text-strong)] whitespace-nowrap">
-                                                    <span>R{row.rank}</span>
-                                                    {isMax && rankEffects.length > 1 ? (
-                                                        <span className="ml-1.5 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[11px] font-bold uppercase text-[color:var(--wf-accent-text)]">
-                                                            Max
-                                                        </span>
-                                                    ) : null}
-                                                    {isOwnedRank ? (
-                                                        <span className="ml-1 rounded border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-1.5 py-0.5 text-[11px] font-bold uppercase text-[color:var(--wf-success)]">
-                                                            Yours
-                                                        </span>
-                                                    ) : null}
-                                                </td>
-                                                {rankEffects.some((r) => r.drain !== null) ? (
-                                                    <td className="px-2.5 py-2 align-top text-right font-mono text-xs tabular-nums text-[color:var(--wf-text-muted)]">
-                                                        {row.drain !== null ? (row.drain < 0 ? `+${Math.abs(row.drain)}` : row.drain) : "—"}
-                                                    </td>
-                                                ) : null}
-                                                <td className="px-3 py-2 align-top text-xs leading-5 text-[color:var(--wf-text)] sm:text-sm">
-                                                    {row.lines.map((line, idx) => (
-                                                        <div key={`${row.rank}-${idx}`}>{renderCodexText(line)}</div>
-                                                    ))}
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </table>
-                        </div>
-                    </WorkspaceSection>
-                ) : null}
-
-                {isAppliedEffect ? (
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
-                        This reward applies a timed booster effect. Its duration is shown with each acquisition method.
-                    </div>
-                ) : canOwn ? (
-                    <WorkspaceSection
-                        title="Collection"
-                        subtitle={arcaneInventory
-                            ? "Record exact owned copies at each Arcane rank."
-                            : detailRef.kind === "mod"
-                                ? "Record copies owned at each mod rank."
-                                : "Update owned count and mastery."}
-                    >
-                        {arcaneInventory ? (
-                            <ArcaneRankInventoryEditor
-                                arcaneName={entity?.name ?? summary.name}
-                                maxRank={maxRank}
-                                rankCounts={arcaneInventory.rankCounts}
-                                unknownCount={arcaneInventory.unknownCount}
-                                onChange={(rankCounts, unknownCount) => setArcaneRankInventory(detailRef.id, rankCounts, unknownCount)}
-                                mode="inline"
-                            />
-                        ) : countKey ? (
-                            <div className="grid gap-3 sm:grid-cols-2">
-                                <StepperControl
-                                    label="Owned Copies"
-                                    value={recordedOwnedCount?.toLocaleString() ?? "Unrecorded"}
-                                    hint={detailRef.kind === "mod" ? "Collection count for this mod" : "Collection count for this item"}
-                                    onDecrease={() => {
-                                        const nextCount = Math.max(0, ownedCount - 1);
-                                        if (detailRef.kind === "mod") setModCount(detailRef.id, nextCount, ownedRank ?? maxRank);
-                                        else setCount(countKey, nextCount);
-                                    }}
-                                    onIncrease={() => {
-                                        const wasUnowned = ownedCount <= 0;
-                                        if (detailRef.kind === "mod") setModCount(detailRef.id, ownedCount + 1, wasUnowned ? maxRank : ownedRank ?? maxRank);
-                                        else setCount(countKey, ownedCount + 1);
-                                    }}
-                                    decreaseDisabled={ownedCount <= 0}
-                                />
-                                {detailRef.kind === "mod" ? (
-                                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3.5">
-                                        <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Owned rank inventory</div>
-                                        <div className="mt-2">
-                                            <ModRankInventoryEditor
-                                                maxRank={maxRank}
-                                                rankCounts={modRankInventory?.rankCounts ?? {}}
-                                                unknownCount={modRankInventory?.unknownCount ?? 0}
-                                                totalCount={ownedCount}
-                                                onChange={(nextRanks, nextUnknown) => setModRankInventory(detailRef.id, nextRanks, nextUnknown)}
-                                            />
-                                        </div>
-                                        <div className="mt-2 text-xs leading-5 text-[color:var(--wf-text-muted)]">
-                                            Build Planner uses recorded ranks; assign unranked copies before building.
-                                        </div>
-                                    </div>
-                                ) : null}
-                            </div>
-                        ) : null}
-                    </WorkspaceSection>
-                ) : null}
-
-                {weapon ? (
-                    <>
-                        <WorkspaceSection title="Weapon Stats" subtitle="Full base weapon profile from the normalized weapon catalog.">
-                            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                                {weaponStats.map((item) => (
-                                    <div key={item.label} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-3">
-                                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">{item.label}</div>
-                                        <div className="mt-1.5 text-base font-medium leading-tight text-[color:var(--wf-text-strong)]">{item.value}</div>
-                                        {item.hint ? <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{item.hint}</div> : null}
-                                    </div>
-                                ))}
-                            </div>
-                        </WorkspaceSection>
-
-                        <WorkspaceSection title="Damage Breakdown" subtitle={`Base damage split across all active types (${formatDecimal(weapon.damage.total, 2)} total).`}>
-                            <div className="grid gap-2.5 sm:grid-cols-2">
-                                {weaponDamageRows.map((row) => (
-                                    <div key={row.label} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                                        <div className="flex items-center justify-between gap-3">
-                                            <div>
-                                                <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">{row.label}</div>
-                                                <div className="mt-1 text-base font-medium text-[color:var(--wf-text-strong)]">{formatDecimal(row.value, 2)}</div>
-                                            </div>
-                                            <div className="min-w-[100px] text-right">
-                                                <div className="text-sm font-medium text-[color:var(--wf-text-strong)]">{formatCompactPercent(row.share, 1)}</div>
-                                                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[color:var(--wf-surface-2)]">
-                                                    <div
-                                                        className="h-full rounded-full bg-[color:var(--wf-accent-primary)]"
-                                                        style={{ width: `${Math.max(4, Math.min(100, row.share * 100))}%` }}
-                                                    />
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </WorkspaceSection>
-
-                        {weapon.attacks.length > 0 ? (
-                            <WorkspaceSection title="Attack Profiles" subtitle="Named attacks available on this weapon and their individual stats.">
-                                <div className="grid gap-3 xl:grid-cols-2">
-                                    {weapon.attacks.map((attack) => {
-                                        const attackDamageRows = getWeaponDamageRows(attack.damage);
-                                        return (
-                                            <div key={attack.name} className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
-                                                <div className="flex items-start justify-between gap-3">
-                                                    <div>
-                                                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Attack</div>
-                                                        <div className="mt-1 text-base font-semibold text-[color:var(--wf-text-strong)]">{attack.name}</div>
-                                                    </div>
-                                                    <div className="rounded-full border border-[color:var(--wf-border-subtle)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">
-                                                        {formatDecimal(attack.damageTotal, 2)} dmg
-                                                    </div>
-                                                </div>
-                                                <div className="mt-3 grid grid-cols-2 gap-2">
-                                                    {getAttackStatRows(attack).map((item) => (
-                                                        <div key={`${attack.name}-${item.label}`} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2">
-                                                            <div className="text-[11px] uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">{item.label}</div>
-                                                            <div className="mt-0.5 text-sm font-medium text-[color:var(--wf-text-strong)]">{item.value}</div>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                                {attackDamageRows.length > 0 ? (
-                                                    <div className="mt-3 space-y-1.5">
-                                                        {attackDamageRows.map((row) => (
-                                                            <div key={`${attack.name}-${row.label}`} className="flex items-center justify-between gap-3 rounded-xl border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-xs">
-                                                                <div className="text-[color:var(--wf-text-strong)]">{row.label}</div>
-                                                                <div className="text-right text-[color:var(--wf-text-muted)]">
-                                                                    {formatDecimal(row.value, 2)} · {formatCompactPercent(row.share, 1)}
-                                                                </div>
-                                                            </div>
-                                                        ))}
-                                                    </div>
-                                                ) : null}
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            </WorkspaceSection>
-                        ) : null}
-                    </>
                 ) : null}
             </div>
         </div>

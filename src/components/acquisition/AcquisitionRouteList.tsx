@@ -282,10 +282,10 @@ const RoutePreviewSection = memo(function RoutePreviewSection({ section, visible
         return items.map((item, index) => <RouteRow key={item.route.id} item={item} progress={progress} group={group}
             hidden={index >= visibleCount} divider={index < visibleCount - 1} />);
     }, [visibleRows, section.rows, visibleCount, group, progress]);
-    return <section className="min-w-0 [contain:layout_style]" hidden={!visible}>
-        <h4 className="border-y border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-text-muted)]">
+    return <section className="mb-3 min-w-0 overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/50 [contain:layout_style]" hidden={!visible}>
+        <h4 className="border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]/70 px-3.5 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)]">
             {title} · {totalCount.toLocaleString()}
-            {visibleCount < totalCount && <span className="ml-1.5 font-normal"> (showing {visibleCount})</span>}
+            {visibleCount < totalCount && <span className="ml-1.5 font-normal text-[color:var(--wf-text-muted)]"> (showing {visibleCount})</span>}
         </h4>
         {rows}
     </section>;
@@ -358,7 +358,7 @@ function Chevron() {
 
 function ActionLabel({ action, meta, lead }: { action: AcquisitionAction; meta?: string; lead?: boolean }) {
     return <span className="min-w-0 flex-1 leading-tight">
-        {lead && <span className="block text-[11px] font-medium text-[color:var(--wf-accent-text)]">Lead route</span>}
+        {lead && <span className="mb-1 inline-block rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[color:var(--wf-accent-text)]">Lead route</span>}
         <span className="block break-words font-semibold text-[color:var(--wf-text-strong)]">{action.action}</span>
         {action.destination && <span className="block break-words text-[11px] text-[color:var(--wf-text-muted)]">{action.destination}</span>}
         {meta && <span className="block text-[11px] text-[color:var(--wf-text-muted)] [overflow-wrap:anywhere]">{meta}</span>}
@@ -366,7 +366,7 @@ function ActionLabel({ action, meta, lead }: { action: AcquisitionAction; meta?:
 }
 
 function RouteMetric({ condition }: { condition: string }) {
-    return <span className="max-w-[42%] shrink-0 break-words text-right font-semibold leading-tight tabular-nums text-[color:var(--wf-text-strong)]">{condition}</span>;
+    return <span className="max-w-[42%] shrink-0 break-words rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-right text-xs font-semibold leading-tight tabular-nums text-[color:var(--wf-text-strong)]">{condition}</span>;
 }
 
 const RouteRow = memo(function RouteRow({ item, progress, group, lead = false, hidden = false, divider = false }: {
@@ -396,7 +396,7 @@ const RouteRow = memo(function RouteRow({ item, progress, group, lead = false, h
     return <details
         hidden={hidden}
         open={hidden && opened ? false : undefined}
-        className={lead ? "group min-w-0 border border-[color:var(--wf-border-subtle)] [contain:layout_style]"
+        className={lead ? "group mb-3 min-w-0 overflow-hidden rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)]/30 shadow-xs [contain:layout_style]"
             : divider ? "group min-w-0 border-b border-[color:var(--wf-border-subtle)] [contain:layout_style]" : "group min-w-0 [contain:layout_style]"}
         onToggle={opened ? undefined : (event) => { if (event.currentTarget.open) setOpened(true); }}
     >{contents}</details>;
@@ -410,7 +410,7 @@ export function AcquisitionPurchaseCard({ route, playerProgress }: { route: Acqu
     const requirement = gate && (isItemBalancePrerequisite(gate) ? describeAcquisitionGate(gate) : `Requires ${describeAcquisitionGate(gate)}`);
     const otherGates = route.prerequisites.length - 1;
     const meta = requirement && otherGates > 0 ? `${requirement} + ${otherGates} more` : requirement;
-    return <section aria-label="Purchase route" className="min-w-0 border border-[color:var(--wf-border-subtle)]">
+    return <section aria-label="Purchase route" className="min-w-0 overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/50">
         <div className="flex items-center gap-2 px-3 py-2.5 text-xs">
             <MethodIcon kind={route.sourceKind} />
             <ActionLabel action={action} meta={meta} />

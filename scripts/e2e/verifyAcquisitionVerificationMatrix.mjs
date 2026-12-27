@@ -212,7 +212,11 @@ export const HOW_TO_GET_TAB = /^How to Get(?:\s+[\d,]+)?$/;
 export async function getHowToGetPanel(dialog) {
     const tab = dialog.getByRole("tab", { name: HOW_TO_GET_TAB });
     await tab.waitFor({ state: "visible" });
-    assert.equal(await tab.getAttribute("aria-selected"), "true", "Playable dossier did not open on How to Get");
+    if ((await tab.getAttribute("aria-selected")) !== "true") {
+        await tab.click();
+        await dialog.locator('[role="tab"][aria-selected="true"]').filter({ hasText: HOW_TO_GET_TAB }).waitFor({ state: "visible" });
+    }
+    assert.equal(await tab.getAttribute("aria-selected"), "true", "How to Get tab did not activate");
     const panel = dialog.getByRole("tabpanel");
     await panel.waitFor({ state: "visible" });
     await panel.getByText(/^Loading acquisition methods/).waitFor({ state: "hidden" });
