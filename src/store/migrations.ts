@@ -13,6 +13,7 @@ import {
     getCurrentWeeklyMondayResetKey,
     getCurrentWeeklyFridayResetKey,
 } from "./storeUtils";
+import { normalizeFoundryCounts } from "../domain/items/foundryInventory";
 import { normalizeArcaneRankMap } from "../domain/logic/arcaneInventory";
 import { PR } from "../domain/ids/prereqIds";
 import { migratePrereqCompletionAliases } from "./prereqCompletionMigration";
@@ -246,7 +247,9 @@ function normalizeInventory(raw: unknown): Inventory {
         if (Object.hasOwn(counts, key) && (source === "profile" || source === "alecaframe" || source === "manual")) quantitySources[key] = source;
     }
     return {
-        credits, platinum, counts, quantitySources, modRanks, modRankCounts, modUnknownRankCounts,
+        credits, platinum, counts, quantitySources,
+        ...(inv.foundryCounts === undefined ? {} : { foundryCounts: normalizeFoundryCounts(inv.foundryCounts) ?? {} }),
+        modRanks, modRankCounts, modUnknownRankCounts,
         arcaneRanks, arcaneRankCounts, arcaneUnknownRankCounts,
         customRivens, alecaFrameUnresolvedRecords,
     };

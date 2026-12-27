@@ -7,6 +7,9 @@ import {
 } from "../domain/catalog/loadFullCatalog";
 import { getStandaloneCatalogRedirect } from "../domain/catalog/acquisitionEligibility";
 import { canonicalizeCatalogCounts, getCanonicalCatalogId } from "../domain/catalog/catalogIdentity";
+import { resolveCatalogMediaEntry, useCatalogMediaManifestReady, useSpoilerMediaContext } from "../domain/catalog/catalogMedia";
+import { getFoundryCount } from "../domain/items/foundryInventory";
+import { isEntitySpoilerConcealed } from "../domain/logic/spoilerVisibility";
 import { SYNDICATE_VENDOR_CATALOG } from "../domain/catalog/syndicates/syndicateVendorCatalog";
 import { isNonPlayableCatalogRecord, isRecordUnresolvedReleaseHold } from "../domain/catalog/unreleasedCatalogRecords";
 import { useTrackerStore } from "../store/store";
@@ -109,7 +112,6 @@ import {
   type ActiveGoalRequirement,
   type MasteredColumnFilter,
   type MrColumnFilterMode,
-  type OwnershipFilter,
   type ReleaseColumnFilterMode,
   type Row,
   type SafeToSellViewMode,
@@ -140,6 +142,13 @@ import {
 const INVENTORY_LABEL_COLLATOR = new Intl.Collator();
 const OPTIONAL_SELL_PROTECTIONS = Object.keys(DEFAULT_SAFE_TO_SELL_PROTECTIONS) as SafeToSellProtectionKey[];
 const RESERVED_SELL_PROTECTION = SAFE_TO_SELL_PROTECTION_META.reservedByGoalsOrSyndicates;
+const OWNERSHIP_LABELS = {
+  all: "All",
+  owned: "Owned",
+  unowned: "Unowned",
+  mastered: "Mastered",
+  foundry: "In Foundry",
+} satisfies Record<SpecialistBrowseState<"inventory">["ownershipFilter"], string>;
 
 let lazyInventoryCatalogIds: CatalogId[] | null = null;
 function getInventoryCatalogIds(): CatalogId[] {
@@ -377,6 +386,29 @@ export default function Inventory() {
   const counts = useTrackerStore(
     (s) => s.state.inventory.counts ?? EMPTY_NUM_RECORD,
   );
+  const foundryCounts = useTrackerStore((s) => s.state.inventory.foundryCounts);
+  const { spoilerProtection, completedPrereqs: mediaPrereqs } = useSpoilerMediaContext();
+  const mediaGeneration = useCatalogMediaManifestReady(Boolean(foundryCounts) && spoilerProtection);
+  const getVisibleFoundryCount = useCallback((row: Row) => {
+    const count = getFoundryCount(foundryCounts, row.id);
+    if (count <= 0 || !spoilerProtection) return count;
+
+    // Recheck once the existing media manifest can identify spoiler-gated entries.
+    void mediaGeneration;
+    const { status, spoilerPrereq } = resolveCatalogMediaEntry({
+      id: row.id,
+      name: row.label,
+      spoilerProtection,
+      completedPrereqs: mediaPrereqs,
+    });
+    if (status === "loading" || isEntitySpoilerConcealed({
+      catalogId: row.id,
+      spoilerPrereq,
+      spoilerProtection,
+      completedPrereqs: mediaPrereqs,
+    })) return 0;
+    return count;
+  }, [foundryCounts, mediaGeneration, mediaPrereqs, spoilerProtection]);
   const setCount = useTrackerStore((s) => s.setCount);
   const setMastered = useTrackerStore((s) => s.setMastered);
   const setOverLevelMastered = useTrackerStore((s) => s.setOverLevelMastered);
@@ -428,11 +460,13 @@ export default function Inventory() {
     if (activeGoals.length === 0 || !heavyCatalogMods) return null;
     return heavyCatalogMods.buildCatalogSharedRequirementPlan({
       goals: activeGoals.map((goal) => ({ ...goal, catalogId: getCanonicalCatalogId(String(goal.catalogId)) })),
-      inventory: { counts, credits: inventoryCredits, arcaneRanks },
+      inventory: { counts, credits: inventoryCredits, arcaneRanks, foundryCounts },
       completedPrereqs: effectiveCompletedPrereqs,
+      explicitCompletedPrereqs: completedPrereqs,
+      spoilerProtection,
       vaultTrader: worldState?.vaultTrader,
     });
-  }, [heavyCatalogMods, activeGoals, counts, inventoryCredits, arcaneRanks, effectiveCompletedPrereqs, worldState?.vaultTrader]);
+  }, [heavyCatalogMods, activeGoals, counts, inventoryCredits, arcaneRanks, foundryCounts, effectiveCompletedPrereqs, completedPrereqs, spoilerProtection, worldState?.vaultTrader]);
 
   const activeGoalNeedsByCatalogId = useMemo(() => {
     const byItemId = new Map<string, ActiveGoalRequirement[]>();
@@ -478,7 +512,7 @@ export default function Inventory() {
   const { updateBrowse } = codexRelease;
   const { query, sortKey, primaryTab, inventorySubtab, ownershipFilter, variantFilters, tableAccessFilter, tableMasteredFilter, safeToSellViewMode } = codexRelease.browse;
   const safeToSellOwnedOnly = primaryTab === "safeToSell" && ownershipFilter === "owned";
-  const setOwnershipFilter = (next: OwnershipFilter) => updateBrowse({ ownershipFilter: next });
+  const setOwnershipFilter = (next: typeof ownershipFilter) => updateBrowse({ ownershipFilter: next });
   const setSafeToSellViewMode = (next: SafeToSellViewMode) => updateBrowse({ safeToSellViewMode: next });
   const {
     releaseFilter: codexReleaseFilter,
@@ -962,6 +996,7 @@ export default function Inventory() {
   ]);
 
   // 5.2: Apply additional filters after category tab filtering
+  const foundryFilterCount = ownershipFilter === "foundry" ? getVisibleFoundryCount : null;
   const matchingRows = useMemo(() => {
     let result = filtered;
 
@@ -971,6 +1006,8 @@ export default function Inventory() {
         result = result.filter((r) => r.value > 0);
       } else if (ownershipFilter === "unowned") {
         result = result.filter((r) => r.value === 0);
+      } else if (foundryFilterCount) {
+        result = result.filter((r) => foundryFilterCount(r) > 0);
       } else if (ownershipFilter === "mastered") {
         result = result.filter((r) =>
           checkMastered(mastered, overLevelMastered, String(r.id), r.path),
@@ -1069,6 +1106,7 @@ export default function Inventory() {
     filtered,
     primaryTab,
     ownershipFilter,
+    foundryFilterCount,
     goalsOnly,
     goalByCatalogId,
     activeGoalNeedsByCatalogId,
@@ -1309,8 +1347,7 @@ export default function Inventory() {
     activeFilters.push({ id: "primary-category", label: `Category: ${label}`, onRemove: () => selectPrimaryTab("all") });
   }
   if (primaryTab !== "safeToSell" && ownershipFilter !== "all") {
-    const label = ownershipFilter === "mastered" ? "Mastered" : ownershipFilter === "owned" ? "Owned" : "Unowned";
-    activeFilters.push({ id: "ownership", label, onRemove: () => setOwnershipFilter("all") });
+    activeFilters.push({ id: "ownership", label: OWNERSHIP_LABELS[ownershipFilter], onRemove: () => setOwnershipFilter("all") });
   }
   if (goalsOnly) {
     activeFilters.push({ id: "goals-only", label: "In Goals", onRemove: () => setGoalsOnly(false) });
@@ -1514,8 +1551,9 @@ export default function Inventory() {
           {primaryTab !== "safeToSell" && (
             <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Quick</span>
-              <PillButton label="Owned" active={ownershipFilter === "owned"} onClick={() => setOwnershipFilter(ownershipFilter === "owned" ? "all" : "owned")} />
-              <PillButton label="Unowned" active={ownershipFilter === "unowned"} onClick={() => setOwnershipFilter(ownershipFilter === "unowned" ? "all" : "unowned")} />
+              {(["foundry", "owned", "unowned"] as const).map((filter) => (
+                <PillButton key={filter} label={OWNERSHIP_LABELS[filter]} active={ownershipFilter === filter} onClick={() => setOwnershipFilter(ownershipFilter === filter ? "all" : filter)} />
+              ))}
               <PillButton label="Unmastered" active={tableMasteredFilter === "unmastered"} onClick={() => setTableMasteredFilter(tableMasteredFilter === "unmastered" ? "all" : "unmastered")} />
               <PillButton label="In Goals" active={goalsOnly} onClick={() => setGoalsOnly((v) => !v)} />
               <CollectionTagChip label="Prime" state={variantFilters.prime} onClick={() => toggleVariantFilter("prime")} />
@@ -1549,8 +1587,8 @@ export default function Inventory() {
                 <div className="space-y-3">
                   <CollectionRefineGroup label="Ownership">
                     <div className="flex flex-wrap gap-2">
-                      {(["all", "owned", "unowned"] as const).map((filter) => (
-                        <PillButton key={filter} label={filter === "all" ? "All" : filter === "owned" ? "Owned" : "Unowned"} active={ownershipFilter === filter} onClick={() => setOwnershipFilter(filter)} />
+                      {(["all", "owned", "unowned", "foundry"] as const).map((filter) => (
+                        <PillButton key={filter} label={OWNERSHIP_LABELS[filter]} active={ownershipFilter === filter} onClick={() => setOwnershipFilter(filter)} />
                       ))}
                     </div>
                   </CollectionRefineGroup>
@@ -1853,6 +1891,7 @@ export default function Inventory() {
             windowEnd={vw.end}
             allRows={finalFiltered}
             rowHeight={ROW_H}
+            getFoundryCount={getVisibleFoundryCount}
             goalByCatalogId={goalByCatalogId}
             sellSafetyById={sellSafetyById}
             onOpenItem={openItemDossier}

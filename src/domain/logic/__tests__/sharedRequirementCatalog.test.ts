@@ -179,4 +179,91 @@ describe("canonical shared requirement adapter", () => {
         });
         expect(revealedPlan.goals[0]?.root.name).toBe("Distilled Lashali");
     });
+
+    it("derives pending from inventory.foundryCounts with cache isolation, explicit override, and spoiler policy", () => {
+        const canonicalForma = "items:/Lotus/Types/Items/MiscItems/Forma";
+        const storeAliasForma = "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma";
+
+        // 1. Central derivation from foundryCounts (including alias canonicalization) without double allocation across two goals.
+        const withOnePending = buildCatalogSharedRequirementPlan({
+            goals: [
+                { id: "rhino", type: "item", catalogId: RHINO_PRIME, qty: 1, isActive: true, priority: 2 },
+                { id: "helmet", type: "item", catalogId: RHINO_PRIME_HELMET, qty: 1, isActive: true, priority: 1 },
+            ],
+            inventory: {
+                counts: {},
+                foundryCounts: { [RHINO_PRIME_HELMET]: 1 },
+                credits: 100_000,
+            },
+            completedPrereqs: {},
+            spoilerProtection: false,
+        });
+        const helmetNeed = withOnePending.itemNeeds.find((need) => need.itemId === RHINO_PRIME_HELMET);
+        expect(helmetNeed).toMatchObject({ totalDemand: 2, ownedAllocated: 0, pending: 1, remaining: 2 });
+        const helmetBpNeed = withOnePending.itemNeeds.find((need) => need.itemId === RHINO_PRIME_HELMET_BLUEPRINT);
+        expect(helmetBpNeed).toMatchObject({ totalDemand: 1, remainingToPlan: 1, goalIds: ["helmet"] });
+
+        // 2. Cache key must distinguish changed foundryCounts and explicit pendingCrafts override (including []).
+        const withTwoPending = buildCatalogSharedRequirementPlan({
+            goals: [
+                { id: "rhino", type: "item", catalogId: RHINO_PRIME, qty: 1, isActive: true, priority: 2 },
+                { id: "helmet", type: "item", catalogId: RHINO_PRIME_HELMET, qty: 1, isActive: true, priority: 1 },
+            ],
+            inventory: {
+                counts: {},
+                foundryCounts: { [RHINO_PRIME_HELMET]: 2 },
+                credits: 100_000,
+            },
+            completedPrereqs: {},
+            spoilerProtection: false,
+        });
+        expect(withTwoPending).not.toBe(withOnePending);
+        expect(withTwoPending.itemNeeds.find((need) => need.itemId === RHINO_PRIME_HELMET_BLUEPRINT)).toBeUndefined();
+
+        const explicitEmptyOverride = buildCatalogSharedRequirementPlan({
+            goals: [{ id: "forma", type: "item", catalogId: canonicalForma, qty: 1, isActive: true }],
+            inventory: { counts: {}, foundryCounts: { [storeAliasForma]: 1 }, credits: 100_000 },
+            pendingCrafts: [],
+            completedPrereqs: {},
+            spoilerProtection: false,
+        });
+        expect(explicitEmptyOverride.goals[0]).toMatchObject({ owned: 0, pending: 0, remaining: 1 });
+        expect(explicitEmptyOverride.goals[0]?.root.remainingToPlan).toBe(1);
+        expect(explicitEmptyOverride.goals[0]?.status).not.toBe("pending");
+
+        const explicitOverride = buildCatalogSharedRequirementPlan({
+            goals: [{ id: "forma", type: "item", catalogId: canonicalForma, qty: 2, isActive: true }],
+            inventory: { counts: {}, foundryCounts: { [storeAliasForma]: 1 }, credits: 100_000 },
+            pendingCrafts: [{ itemId: canonicalForma, quantity: 2 }],
+            completedPrereqs: {},
+            spoilerProtection: false,
+        });
+        expect(explicitOverride.goals[0]).toMatchObject({ owned: 0, pending: 2, remaining: 2, status: "pending" });
+
+        const aliasDerived = buildCatalogSharedRequirementPlan({
+            goals: [{ id: "forma", type: "item", catalogId: canonicalForma, qty: 1, isActive: true }],
+            inventory: { counts: {}, foundryCounts: { [storeAliasForma]: 1 }, credits: 100_000 },
+            completedPrereqs: {},
+            spoilerProtection: false,
+        });
+        expect(aliasDerived.goals[0]).toMatchObject({ owned: 0, pending: 1, remaining: 1, status: "pending" });
+        expect(aliasDerived.acquisitionNeeds).toEqual([]);
+
+        // 3. Spoiler policy filters hidden foundryCounts when spoilerProtection is enabled.
+        const spoilerProtectedPending = buildCatalogSharedRequirementPlan({
+            goals: [{ id: "tau", type: "item", catalogId: TAU_PERITA_RESOURCE, qty: 1, isActive: true }],
+            inventory: { counts: {}, foundryCounts: { [TAU_PERITA_RESOURCE]: 1 } },
+            completedPrereqs: {},
+            spoilerProtection: true,
+        });
+        expect(spoilerProtectedPending.goals[0]?.pending).toBe(0);
+
+        const spoilerRevealedPending = buildCatalogSharedRequirementPlan({
+            goals: [{ id: "tau", type: "item", catalogId: TAU_PERITA_RESOURCE, qty: 1, isActive: true }],
+            inventory: { counts: {}, foundryCounts: { [TAU_PERITA_RESOURCE]: 1 } },
+            completedPrereqs: {},
+            spoilerProtection: false,
+        });
+        expect(spoilerRevealedPending.goals[0]).toMatchObject({ pending: 1, status: "pending" });
+    });
 });

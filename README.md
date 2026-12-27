@@ -16,6 +16,8 @@ Today's actionable checklist with reset awareness. Shows daily/weekly/Nightwave 
 ### Inventory
 Full item catalog with ownership tracking across Warframes, weapons, companions, vehicles, and resources. Each item shows its acquisition sources, crafting requirements, prerequisite quests/junctions, and drop locations. Import your live Warframe account data to sync your owned items automatically.
 
+Open a craftable item's Dossier to **Track in Foundry** after starting a build in Warframe. Use the **In Foundry** Inventory filter to find queued copies. Goals and Farming Planner account for them without treating them as owned. After collecting them in-game, use **Claim** to move them to Owned. Neither action changes tracked ingredients or Credits.
+
 ### Goals
 Add items as progression goals and Tenno Hub expands them into their full dependency trees — components, blueprints, and sub-requirements — merging shared dependencies across multiple goals so you know exactly what to farm and in what order.
 

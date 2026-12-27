@@ -160,7 +160,6 @@ export const EMPTY_ARCANE_RANKS: Record<string, Record<string, number>> = {};
 export const EMPTY_ARRAY: never[] = [];
 
 // 5.2 Filter mode types
-export type OwnershipFilter = "all" | "owned" | "unowned" | "mastered";
 export type AccessFilter = "all" | CatalogSourceAccessState;
 
 export const CATALOG_ACCESS_STATE_META: Record<

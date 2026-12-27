@@ -65,6 +65,12 @@ export interface Inventory {
     quantitySources?: Record<string, "profile" | "alecaframe" | "manual">;
 
     /**
+     * Output copies building or waiting to be claimed, keyed by canonical item ID.
+     * Not owned stock. Omitted in older saves; an empty map is a cleared queue.
+     */
+    foundryCounts?: Record<string, number>;
+
+    /**
      * Per-mod maximum owned rank keyed by raw Lotus path (without "mods:" prefix).
      * Sparse: only present when the user has entered or edited rank data.
      */

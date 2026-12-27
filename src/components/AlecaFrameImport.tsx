@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
-import type { AlecaFrameProgressSnapshot } from "../domain/types";
+import type { AlecaFrameProgressSnapshot, Inventory } from "../domain/types";
 import { useTrackerStore } from "../store/store";
 import {
   ALECAFRAME_MAX_FILE_BYTES,
@@ -13,6 +13,7 @@ import {
   buildAlecaFrameReview,
   countAlecaFrameInventoryChanges,
   reconcileAlecaFrameInventory,
+  summarizeAlecaFrameFoundryChanges,
   type AlecaFrameReconciliationMode,
 } from "../utils/alecaFrameReconcile";
 import { exactAlecaFrameCatalogMatch } from "../utils/alecaFrameCatalogMatch";
@@ -35,8 +36,8 @@ function downloadJson(filename: string, data: unknown): void {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function displayName(record: AlecaFrameRecord): string {
-  return FULL_CATALOG.recordsById[record.catalogId as CatalogId]?.displayName ?? record.catalogId;
+function displayName(catalogId: string): string {
+  return FULL_CATALOG.recordsById[catalogId as CatalogId]?.displayName ?? catalogId;
 }
 
 function sortedRanks(value: Record<string, number> | null | undefined): string {
@@ -80,6 +81,7 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const fileGeneration = useRef(0);
   const previewEpoch = useRef<number | null>(null);
+  const confirmedFoundryCounts = useRef<Inventory["foundryCounts"]>(undefined);
   const [preview, setPreview] = useState<AlecaFrameInventorySnapshot | null>(null);
   const [fileName, setFileName] = useState("");
   const [query, setQuery] = useState("");
@@ -187,7 +189,7 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
   const filteredRows = (review?.rows ?? []).filter((row) => {
     const q = query.trim().toLowerCase();
     if (!q) return true;
-    return displayName(row.record).toLowerCase().includes(q) ||
+    return displayName(row.record.catalogId).toLowerCase().includes(q) ||
       row.record.path.toLowerCase().includes(q) ||
       row.record.sourceSections.some((section) => section.toLowerCase().includes(q));
   });
@@ -208,19 +210,24 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
     JSON.stringify(preview.weeklyGuildVaultBonusInfo) !==
       JSON.stringify(alecaFrameProgress?.weeklyGuildVaultBonusInfo ?? null);
 
+  const foundrySection = preview?.sections.PendingRecipes;
+  const foundryChanges = useMemo(
+    () => review ? summarizeAlecaFrameFoundryChanges(review, mode, keepLocalIds) : null,
+    [review, mode, keepLocalIds],
+  );
+  const foundryChangeLabel = foundryChanges?.outputs
+    ? `${foundryChanges.addedCopies.toLocaleString()} copies to add, ${foundryChanges.removedCopies.toLocaleString()} copies to remove from In Foundry.`
+    : "No In Foundry changes to apply.";
   const plannedChanges = useMemo(() => {
     if (!review) return 0;
     const unresolvedReportChanges = review.unresolvedNewCount + review.unresolvedChangedCount + review.unresolvedRemovedCount;
     const progressChanges = Number(importProgression && !!accountProgress.parsed);
-    return countAlecaFrameInventoryChanges(review, mode, keepLocalIds) + unresolvedReportChanges + Number(weeklyProgressChanged) + progressChanges;
-  }, [keepLocalIds, mode, review, weeklyProgressChanged, importProgression, accountProgress]);
+    return countAlecaFrameInventoryChanges(review, mode, keepLocalIds) + (foundryChanges?.outputs ?? 0) +
+      unresolvedReportChanges + Number(weeklyProgressChanged) + progressChanges;
+  }, [keepLocalIds, mode, review, foundryChanges, weeklyProgressChanged, importProgression, accountProgress]);
 
   function setModeAndChoices(nextMode: AlecaFrameReconciliationMode): void {
     setMode(nextMode);
-    if (nextMode !== "merge") {
-      setKeepLocalIds(new Set());
-      return;
-    }
     setKeepLocalIds(new Set());
   }
 
@@ -236,11 +243,18 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
   function openImportConfirmation(event: MouseEvent<HTMLButtonElement>): void {
     if (!preview || previewEpoch.current !== getStorageScopeEpoch()) return;
     returnFocusRef.current = event.currentTarget;
+    confirmedFoundryCounts.current = inventory.foundryCounts;
     setConfirmOpen(true);
   }
 
   function applyImport(): void {
     if (!preview || !confirmOpen || previewEpoch.current !== getStorageScopeEpoch()) return;
+    const before = useTrackerStore.getState().state;
+    if (preview.foundryCounts !== undefined && before.inventory.foundryCounts !== confirmedFoundryCounts.current) {
+      setMessage("Your In Foundry counts changed after opening confirmation. Review the updated counts before importing.");
+      setConfirmOpen(false);
+      return;
+    }
 
     if (downloadBackupBeforeImport) {
       let backupPayload: unknown;
@@ -260,7 +274,6 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
       }
     }
     const importedAtIso = new Date().toISOString();
-    const before = useTrackerStore.getState().state;
     const reconciled = reconcileAlecaFrameInventory(
       before.inventory,
       preview,
@@ -282,7 +295,7 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
       const receipt = createImportReceipt("AlecaFrame lastData.dat", before, useTrackerStore.getState().state);
       onImportResult?.(receipt);
       if (!onImportResult) setMessage(receipt.changes.length
-        ? "AlecaFrame import complete. Local-only records and unrelated progress were preserved."
+        ? "AlecaFrame import complete: " + receipt.changes.join(" · ")
         : "AlecaFrame import complete. No new changes.");
       previewEpoch.current = null;
       setPreview(null);
@@ -306,6 +319,7 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
       sections: preview.sections,
       excludedSections: preview.excludedSections,
       weeklyGuildVaultBonusInfo: preview.weeklyGuildVaultBonusInfo ?? null,
+      foundryCounts: preview.foundryCounts ?? null,
       matches: preview.records.map((record) => ({
         catalogId: record.catalogId,
         kind: record.kind,
@@ -409,12 +423,21 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
 
         {preview ? (
           <div className="space-y-4">
-            <section aria-label="Import summary" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+            <section aria-label="Import summary" className={`grid gap-2 sm:grid-cols-2 ${foundrySection ? "xl:grid-cols-5" : "xl:grid-cols-4"}`}>
               {[
                 ["New Items", ((review?.newCount ?? 0)).toLocaleString(), "New inventory items"],
                 ["Updated Items", ((review?.changedCount ?? 0)).toLocaleString(), "Changed quantities or ranks"],
                 ["Rivens", ((review?.newRivenCount ?? 0) + (review?.changedRivenCount ?? 0)).toLocaleString(), "New or updated Rivens"],
-                ["Skipped", (preview.unresolvedRecords.length + excludedRecordCount).toLocaleString(), "Unrecognized or excluded records"],
+                ...(foundrySection ? [[
+                  "In Foundry",
+                  foundryChanges?.outputs
+                    ? `+${foundryChanges.addedCopies.toLocaleString()} / −${foundryChanges.removedCopies.toLocaleString()}`
+                    : "0",
+                  "Planned copy changes (not owned)",
+                ]] : []),
+                ["Skipped", (preview.unresolvedRecords.length + excludedRecordCount +
+                  (foundrySection ? foundrySection.unresolvedRecords + foundrySection.failedRecords + foundrySection.skippedRecords : 0)).toLocaleString(),
+                  "Unrecognized, skipped, or excluded records"],
               ].map(([label, value, hint]) => (
                 <div key={label} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
                   <div className="text-xs text-[color:var(--wf-text-dim)]">{label}</div>
@@ -509,14 +532,15 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
             <section className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
               <h3 className="font-semibold text-[color:var(--wf-text-strong)]">Reconciliation</h3>
               <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                Snapshot quantities replace values for the same canonical IDs; this is never added on top of local quantities.
-                IDs absent from the file remain local. Optional account progression below can update mastery, missions, challenges, intrinsics, quests and syndicates. Goals and saved builds remain unchanged.
+                Snapshot quantities replace matching values rather than adding to them. Owned items absent from the file remain local.
+                A complete Foundry snapshot can remove local Foundry entries; those changes are reviewed separately.
+                Goals and saved builds remain unchanged.
               </p>
               <div className="mt-3 grid gap-2 md:grid-cols-3" role="radiogroup" aria-label="Inventory reconciliation mode">
                 {([
-                  ["merge", "Update matching items (Recommended)", "Use snapshot values for matching items and keep unrelated local records."],
-                  ["overwrite", "Overwrite all", "Apply all reviewed values present in the file."],
-                  ["keep-local", "Only add new items", "Add new records and keep local values where they differ."],
+                  ["merge", "Update matching items (Recommended)", "Apply the reviewed changes with choices to keep individual local values."],
+                  ["overwrite", "Apply all reviewed changes", "Use the reviewed snapshot values, including listed Foundry removals."],
+                  ["keep-local", "Only add new items", "Add new records without changing or removing existing owned or Foundry counts."],
                 ] as const).map(([value, label, hint]) => (
                   <label key={value} className="flex cursor-pointer gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] p-3">
                     <input
@@ -535,7 +559,51 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
               </div>
             </section>
 
-            <details open className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]">
+            {foundrySection && review ? (
+              <section aria-labelledby="alecaframe-foundry-title" className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
+                <h3 id="alecaframe-foundry-title" className="font-semibold text-[color:var(--wf-text-strong)]">In Foundry</h3>
+                <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                  {foundrySection.importedCopies.toLocaleString()} verified output copies in the snapshot. These are not owned copies and no actions are taken in-game.
+                </p>
+                <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                  {foundrySection.status === "imported"
+                    ? "This file includes the full Foundry queue. A snapshot count of 0 removes that output from local tracking unless you keep its local count."
+                    : foundrySection.status === "unclassified"
+                      ? `${foundrySection.reason} Your In Foundry counts will be kept.`
+                      : "Some jobs could not be matched and were skipped. Verified copies can increase counts, but no local In Foundry copies will be removed."}
+                </p>
+                <p className="mt-2 text-sm text-[color:var(--wf-text-strong)]">{foundryChangeLabel}</p>
+                {review.foundryRows.length > 0 ? (
+                  <ul className="mt-2 max-h-72 divide-y divide-[color:var(--wf-border-subtle)] overflow-y-auto">
+                    {review.foundryRows.map((row) => {
+                      const name = displayName(row.catalogId);
+                      return (
+                        <li key={row.catalogId} className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-2 text-sm">
+                          <span className="font-medium text-[color:var(--wf-text-strong)]">{name}</span>
+                          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[color:var(--wf-text-muted)]">
+                            <span>Local: {row.localQuantity.toLocaleString()} · Snapshot: {row.snapshotQuantity.toLocaleString()}</span>
+                            {row.localQuantity > 0 && mode === "merge" ? (
+                              <label className="flex items-center gap-1 text-[color:var(--wf-text-strong)]">
+                                <input
+                                  type="checkbox"
+                                  aria-label={`Keep local In Foundry count for ${name}`}
+                                  checked={keepLocalIds.has(row.keepKey)}
+                                  onChange={(event) => toggleKeepLocal(row.keepKey, event.currentTarget.checked)}
+                                />
+                                Keep local count
+                              </label>
+                            ) : null}
+                            {row.localQuantity > 0 && mode === "keep-local" ? <span>Keeping local count</span> : null}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : null}
+              </section>
+            ) : null}
+
+            {preview.hasOwnedSections ? <details open className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]">
               <summary className="cursor-pointer px-3 py-3 font-medium text-[color:var(--wf-text-strong)]">
                 Review inventory values
               </summary>
@@ -557,7 +625,7 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
                   {visibleRows.map((row) => (
                     <div key={row.record.catalogId} className="flex flex-col gap-2 py-3 lg:flex-row lg:items-start lg:justify-between">
                       <div className="min-w-0">
-                        <div className="font-medium text-[color:var(--wf-text-strong)]">{displayName(row.record)}</div>
+                        <div className="font-medium text-[color:var(--wf-text-strong)]">{displayName(row.record.catalogId)}</div>
                         <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{row.record.sourceSections.join(", ")}</div>
                       </div>
                       <div className="flex shrink-0 flex-wrap gap-x-5 gap-y-1 text-xs text-[color:var(--wf-text-muted)] lg:justify-end">
@@ -603,7 +671,7 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
                   </button>
                 </div>
               </div>
-            </details>
+            </details> : null}
 
             <details className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
               <summary className="cursor-pointer font-medium text-[color:var(--wf-text-strong)]">
@@ -614,7 +682,7 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
                   {[
                     ["Source records analyzed", preview.sourceRecords.toLocaleString(), "Every top-level array entry and normalized singleton source record"],
                     ["Distinct matched catalog IDs", preview.distinctItems.toLocaleString(), "Exact canonical paths represented in the catalog"],
-                    ["Total copies", preview.totalCopies.toLocaleString(), "Matched and unresolved stack quantities plus individual instances"],
+                    ["Inventory copies", preview.totalCopies.toLocaleString(), "Matched and unresolved stack quantities plus individual instances (not Foundry)"],
                     ["Personalized Riven instances", preview.rivenRecords.length.toLocaleString(), "Unique Riven records; incomplete fields remain marked unknown"],
                     ["Unresolved identities", preview.unresolvedRecords.length.toLocaleString(), unresolvedCopies.toLocaleString() + " copies kept in the unresolved report"],
                     ["Validation issues", preview.issues.length.toLocaleString(), "Malformed supported data that blocks import; unclassified sections are warnings"],
@@ -684,7 +752,7 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
                                 const row = reviewById.get(record.catalogId);
                                 return (
                                   <li key={record.catalogId} className="py-2 text-[color:var(--wf-text-muted)]">
-                                    <span className="font-medium text-[color:var(--wf-text-strong)]">{displayName(record)}</span>
+                                    <span className="font-medium text-[color:var(--wf-text-strong)]">{displayName(record.catalogId)}</span>
                                     {" · Local " + (row?.localQuantity ?? 0)}
                                     {" → Snapshot " + record.quantity}
                                     {(record.kind === "mod" || record.kind === "arcane") ? " · " + rankLabel(record) : ""}
@@ -774,6 +842,7 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
                 <p id="alecaframe-confirm-description" className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
                   Apply {plannedChanges.toLocaleString()} reviewed changes using “{mode}”. Goals and saved builds remain unchanged.
                   {importProgression ? " Recognized mastery, missions, challenges, intrinsics, quest completions and syndicate progression may also update." : " Account progression remains unchanged."}
+                  {foundrySection ? " " + foundryChangeLabel : " This file has no Foundry section; your In Foundry counts will be kept."}
                   {emptyWeeklyImportWouldClearSavedProgress
                     ? " No new Weekly Personal Rewards records were found; your previously saved weekly progress will be kept."
                     : preview.weeklyGuildVaultBonusInfo !== undefined

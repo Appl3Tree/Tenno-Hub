@@ -218,4 +218,50 @@ describe("Goals crafting tree", () => {
         expect(markup).not.toContain("Ready to craft");
         expect(markup).not.toContain('aria-label="Cipher Blueprint"');
     });
+
+    it("renders Waiting on Foundry on Goals when a parent has an unclaimed pending subcomponent and never marks it Ready", async () => {
+        const RHINO_PRIME = "items:/Lotus/Powersuits/Rhino/RhinoPrime";
+        const RHINO_BP = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeBlueprint";
+        const RHINO_NEURO = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeHelmetComponent";
+        const RHINO_CHASSIS = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeChassisComponent";
+        const RHINO_SYSTEMS = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeSystemsComponent";
+        const OROKIN_CELL = "items:/Lotus/Types/Items/MiscItems/OrokinCell";
+
+        const previous = useTrackerStore.getState().state;
+        const state = makeDefaultState();
+        state.inventory.counts = {
+            [RHINO_BP]: 1,
+            [RHINO_CHASSIS]: 1,
+            [RHINO_SYSTEMS]: 1,
+            [OROKIN_CELL]: 3,
+        };
+        state.inventory.credits = 100_000;
+        (state.inventory as typeof state.inventory & { foundryCounts?: Record<string, number> }).foundryCounts = {
+            [RHINO_NEURO]: 1,
+        };
+        state.goals = [{
+            id: "goal-rhino-pending-neuro",
+            type: "item",
+            catalogId: RHINO_PRIME,
+            qty: 1,
+            isActive: true,
+        }];
+        const { container } = installInteractionDom();
+        const root = createRoot(container as unknown as Element);
+        try {
+            setFarmingPlannerPreferences({ spoilerProtection: false, accessibilityMode: "ignore-prerequisites" });
+            useTrackerStore.setState({ state });
+            await act(async () => root.render(createElement(Goals)));
+            const text = readText(container);
+            expect(text).toContain("Rhino Prime");
+            expect(text).toContain("Waiting on Foundry");
+            expect(text).not.toContain("Ready to craft");
+            expect(text).toContain("0 / 1");
+        } finally {
+            await act(async () => root.unmount());
+            useTrackerStore.setState({ state: previous });
+            resetFarmingPlannerPreferences();
+            vi.unstubAllGlobals();
+        }
+    });
 });

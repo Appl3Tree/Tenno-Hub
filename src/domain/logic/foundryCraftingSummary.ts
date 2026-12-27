@@ -72,6 +72,20 @@ function omitOwnedRoot(counts: Record<string, number>, outputId: string): Record
     return copy ?? counts;
 }
 
+function omitPendingRoot(
+    foundryCounts: Record<string, number> | undefined,
+    outputId: string,
+): Record<string, number> | undefined {
+    if (!foundryCounts) return undefined;
+    let copy: Record<string, number> | undefined;
+    for (const id of getCatalogIdentityIds(outputId)) {
+        if (!Object.hasOwn(foundryCounts, id)) continue;
+        delete (copy ??= { ...foundryCounts })[id];
+    }
+    if (!copy) return foundryCounts;
+    return Object.keys(copy).length > 0 ? copy : undefined;
+}
+
 const RARE_RESOURCE_CONVERSION_OUTPUT_IDS = new Set<string>([
     "items:/Lotus/Types/Items/MiscItems/OrokinCell",
     "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
@@ -188,6 +202,7 @@ export function buildFoundryCraftingPlan(args: {
     catalogId: string;
     isBlueprint: boolean;
     counts: Record<string, number>;
+    foundryCounts?: Record<string, number>;
     credits: number;
     completedPrereqs: Record<string, boolean>;
     explicitCompletedPrereqs?: Record<string, boolean>;
@@ -202,6 +217,7 @@ export function buildFoundryCraftingPlan(args: {
         catalogId,
         isBlueprint,
         counts,
+        foundryCounts,
         credits,
         completedPrereqs,
         explicitCompletedPrereqs,
@@ -239,6 +255,7 @@ export function buildFoundryCraftingPlan(args: {
         // so already owning the finished output must not short-circuit the recipe check, and
         // multi-recipe outputs (e.g. 100x Cipher vs 1x Cipher) must pin the exact blueprint recipe.
         const countsForBlueprintCraft = omitOwnedRoot(counts, targetId);
+        const foundryCountsForBlueprintCraft = omitPendingRoot(foundryCounts, targetId);
         const plan = buildPlan({
             goals: [{
                 id: `detail-blueprint-output-recipe:${blueprintRecipe.id}`,
@@ -247,7 +264,11 @@ export function buildFoundryCraftingPlan(args: {
                 qty: batchQty,
                 isActive: true,
             }],
-            inventory: { counts: countsForBlueprintCraft, credits },
+            inventory: {
+                counts: countsForBlueprintCraft,
+                ...(foundryCountsForBlueprintCraft ? { foundryCounts: foundryCountsForBlueprintCraft } : {}),
+                credits,
+            },
             completedPrereqs,
             explicitCompletedPrereqs,
             spoilerProtection,
@@ -278,9 +299,14 @@ export function buildFoundryCraftingPlan(args: {
     // Inspecting an output item's Crafting Tree asks "how do I craft 1 Foundry batch of this recipe?",
     // so already owning the finished output must never collapse/hide the Crafting Tree tab or its batch picker.
     const countsForOutputCraft = omitOwnedRoot(counts, catalogId);
+    const foundryCountsForOutputCraft = omitPendingRoot(foundryCounts, catalogId);
     const plan = buildPlan({
         goals: [{ id: "detail-crafting-tree", type: "item", catalogId, qty: requestedQty, isActive: true }],
-        inventory: { counts: countsForOutputCraft, credits },
+        inventory: {
+            counts: countsForOutputCraft,
+            ...(foundryCountsForOutputCraft ? { foundryCounts: foundryCountsForOutputCraft } : {}),
+            credits,
+        },
         completedPrereqs,
         explicitCompletedPrereqs,
         spoilerProtection,

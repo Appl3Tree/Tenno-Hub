@@ -13,6 +13,7 @@ import { assertAccountMerge, getAccountIdentity } from "./accountIdentity";
 import { reconcileSyndicateRows } from "../domain/account/standingReconciliation";
 import { reconcilePackedRanks } from "./inventoryQuantities";
 import { projectWeeklyInitiativeRecord } from "../domain/account/weeklyInitiativeSnapshot";
+import { isFoundryItemId, normalizeFoundryCounts } from "../domain/items/foundryInventory";
 
 export function makeDefaultState(): UserStateV2 {
     const iso = nowIso();
@@ -94,6 +95,8 @@ const InventorySchema = z.object({
     platinum: z.number().int().min(0),
     counts: z.record(z.string().max(512), z.number().nonnegative()),
     quantitySources: z.record(z.string().max(512), z.enum(["profile", "alecaframe", "manual"])).optional(),
+    foundryCounts: z.record(z.string().refine(isFoundryItemId), z.number().int().positive())
+        .transform(counts => normalizeFoundryCounts(counts) ?? {}).optional(),
     modRanks: z.record(z.string().max(512), z.number().int().nonnegative()).optional(),
     modRankCounts: z.record(z.string().max(512), z.record(z.string().max(16), z.number().int().nonnegative())).optional(),
     modUnknownRankCounts: z.record(z.string().max(512), z.number().int().nonnegative()).optional(),
@@ -567,6 +570,8 @@ function applyProgressPack(current: UserStateV2, incoming: Partial<z.infer<typeo
             if (source === "profile" || source === "alecaframe" || source === "manual") quantitySources[key] = source;
             else delete quantitySources[key];
         }
+        // A supplied queue is a snapshot, including an explicitly cleared queue.
+        const foundryCounts = incoming.inventory.foundryCounts ?? next.inventory.foundryCounts;
         next.inventory = {
             credits:
                 typeof incoming.inventory.credits === "number"
@@ -581,6 +586,7 @@ function applyProgressPack(current: UserStateV2, incoming: Partial<z.infer<typeo
                 ...(incoming.inventory.counts ?? {})
             },
             quantitySources,
+            ...(foundryCounts !== undefined ? { foundryCounts } : {}),
             modRanks: {
                 ...(next.inventory.modRanks ?? {}),
                 ...(incoming.inventory.modRanks ?? {})

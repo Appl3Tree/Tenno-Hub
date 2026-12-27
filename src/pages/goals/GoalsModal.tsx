@@ -22,14 +22,23 @@ export function PlannedTreeNode({ node, depth = 0 }: { node: RequirementPlanNode
                         <span className="min-w-0 break-words">{node.name}</span>
                     </div>
                     <div className="wf-tree-node-subtitle">
-                        {node.status === "complete" || node.status === "craftable-now"
+                        {node.status === "complete"
                             ? "Ready"
-                            : node.status === "progression-locked" || node.status === "unavailable" || node.status === "cycle" || node.status === "work-limit"
-                              ? "Blocked"
-                              : "Needs materials"}
+                            : node.status === "craftable-now"
+                              ? (node.action === "craft" ? "Ready to craft" : "Covered by plan")
+                              : node.status === "pending"
+                                ? (node.action === "none" ? "Pending craft" : "Waiting on inputs")
+                                : node.status === "progression-locked" || node.status === "unavailable" || node.status === "cycle" || node.status === "work-limit"
+                                  ? "Blocked"
+                                  : "Needs materials"}
                     </div>
                     <div className="wf-tree-node-metrics">
-                        {[["Need", node.requested], ["Have", node.owned], ["Left", node.remaining]].map(([label, value]) => (
+                        {[
+                            ["Need", node.requested],
+                            ["Have", node.owned],
+                            ...(node.pending > 0 ? [["Pending", node.pending] as const] : []),
+                            ["Left", node.remaining],
+                        ].map(([label, value]) => (
                             <div key={label} className={`wf-tree-node-stat ${label === "Left" && value === 0 ? "is-clear" : ""}`}>
                                 <span className="wf-tree-node-stat-label">{label}</span>
                                 <span className="wf-tree-node-stat-value">{Number(value).toLocaleString()}</span>

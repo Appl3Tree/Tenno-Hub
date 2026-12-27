@@ -169,6 +169,7 @@ export interface DossierCrossRefIndex {
 const CROSSREF_INDEX = DOSSIER_CROSSREF_RAW as DossierCrossRefIndex;
 
 export type DossierInventoryState = UserStateV2["inventory"] & {
+    foundryCounts?: Record<string, number>;
     hasInventorySnapshot?: boolean;
 };
 
@@ -698,6 +699,7 @@ export function getActiveGoalDemandState(
 
     const planInventory = {
         counts,
+        foundryCounts: rawInventory?.foundryCounts,
         credits: rawInventory?.credits,
         arcaneRanks: rawInventory?.arcaneRanks,
         arcaneRankCounts: rawInventory?.arcaneRankCounts,

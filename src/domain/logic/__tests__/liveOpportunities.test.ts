@@ -329,4 +329,36 @@ describe("live opportunities", () => {
         expect(buildLiveOpportunities(input(null))).toEqual([]);
         expect(buildLiveOpportunities(input(data()))).toEqual([]);
     });
+
+    it("stops matching live fissures for a goal already covered by inventory.foundryCounts", () => {
+        const axiFissure = {
+            id: "fissure-axi-pending",
+            node: "Hepit (Void)",
+            nodeKey: "",
+            missionType: "Capture",
+            missionTypeKey: "Capture",
+            enemyKey: "Corrupted",
+            tier: "Axi",
+            tierNum: 4,
+            activation: ACTIVE_START,
+            expiry: ACTIVE_END,
+            eta: "",
+            isStorm: false,
+            isHard: false,
+            enemy: "Corrupted",
+            expired: false,
+        };
+        const rhinoPrime = "items:/Lotus/Powersuits/Rhino/RhinoPrime";
+        const withoutPending = buildLiveOpportunities(input(data({ fissures: [axiFissure] }), {
+            goals: [{ id: "goal-rhino", catalogId: rhinoPrime, isActive: true, type: "item" }],
+            inventory: { counts: {} },
+        }));
+        expect(withoutPending[0]?.matchReasons.some((reason) => reason.includes("goal relic"))).toBe(true);
+
+        const withPending = buildLiveOpportunities(input(data({ fissures: [axiFissure] }), {
+            goals: [{ id: "goal-rhino", catalogId: rhinoPrime, isActive: true, type: "item" }],
+            inventory: { counts: {}, foundryCounts: { [rhinoPrime]: 1 } },
+        }));
+        expect(withPending[0]?.matchReasons.some((reason) => reason.includes("goal relic"))).toBe(false);
+    });
 });

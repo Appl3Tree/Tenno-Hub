@@ -1,4 +1,5 @@
 import type { AlecaFrameUnresolvedRecord, CustomRivenRecord, Inventory } from "../domain/types";
+import { getFoundryCount } from "../domain/items/foundryInventory";
 import type { AlecaFrameInventorySnapshot, AlecaFrameRecord } from "./alecaFrameImport";
 
 export type AlecaFrameReconciliationMode = "merge" | "overwrite" | "keep-local";
@@ -15,8 +16,16 @@ export interface AlecaFrameRecordDiff {
   isNew: boolean;
 }
 
+interface AlecaFrameFoundryDiff {
+  catalogId: string;
+  localQuantity: number;
+  snapshotQuantity: number;
+  keepKey: string;
+}
+
 export interface AlecaFrameReview {
   rows: AlecaFrameRecordDiff[];
+  foundryRows: AlecaFrameFoundryDiff[];
   rivenRows: Array<{
     record: CustomRivenRecord;
     localRecord: CustomRivenRecord | null;
@@ -61,6 +70,29 @@ function localUnknownRankCount(record: AlecaFrameRecord, inventory: Inventory): 
   if (record.kind === "mod") return inventory.modUnknownRankCounts?.[record.path] ?? 0;
   if (record.kind === "arcane") return inventory.arcaneUnknownRankCounts?.[record.path] ?? 0;
   return 0;
+}
+
+function reviewFoundryCounts(snapshot: AlecaFrameInventorySnapshot, local: Inventory["foundryCounts"]): AlecaFrameFoundryDiff[] {
+  const rows: AlecaFrameFoundryDiff[] = [];
+  const incoming = snapshot.foundryCounts;
+  if (!incoming) return rows;
+  const complete = snapshot.sections.PendingRecipes?.status === "imported";
+  const addRow = (catalogId: string, localQuantity: number, snapshotQuantity: number) => {
+    rows.push({ catalogId, localQuantity, snapshotQuantity, keepKey: "foundry:" + catalogId });
+  };
+  for (const [catalogId, snapshotQuantity] of Object.entries(incoming)) {
+    const localQuantity = getFoundryCount(local, catalogId);
+    // A partial snapshot only proves a lower bound, not that any local copies are gone.
+    if (snapshotQuantity > localQuantity || (complete && snapshotQuantity < localQuantity)) {
+      addRow(catalogId, localQuantity, snapshotQuantity);
+    }
+  }
+  if (complete && local) {
+    for (const [catalogId, localQuantity] of Object.entries(local)) {
+      if (!Object.hasOwn(incoming, catalogId)) addRow(catalogId, localQuantity, 0);
+    }
+  }
+  return rows.sort((a, b) => a.catalogId.localeCompare(b.catalogId));
 }
 
 export function buildAlecaFrameReview(
@@ -108,21 +140,25 @@ export function buildAlecaFrameReview(
     };
   });
   const snapshotRivenIds = new Set(snapshot.rivenRecords.map((record) => record.id));
-  const localUnresolved = inventory.alecaFrameUnresolvedRecords ?? [];
-  const localUnresolvedByKey = new Map(localUnresolved.map((record) => [unresolvedKey(record), record]));
-  const unresolvedNewCount = snapshot.unresolvedRecords.filter((record) =>
-    !localUnresolvedByKey.has(unresolvedKey(record)),
-  ).length;
-  const unresolvedChangedCount = snapshot.unresolvedRecords.filter((record) => {
-    const localRecord = localUnresolvedByKey.get(unresolvedKey(record));
-    return localRecord !== undefined && !sameUnresolvedData(localRecord, record);
-  }).length;
-  const snapshotUnresolvedKeys = new Set(snapshot.unresolvedRecords.map(unresolvedKey));
-  const unresolvedRemovedCount = localUnresolved.filter((record) =>
-    !snapshotUnresolvedKeys.has(unresolvedKey(record)),
-  ).length;
+  let unresolvedNewCount = 0;
+  let unresolvedChangedCount = 0;
+  let unresolvedUnchangedCount = 0;
+  let unresolvedRemovedCount = 0;
+  if (snapshot.hasOwnedSections) {
+    const localUnresolved = new Map((inventory.alecaFrameUnresolvedRecords ?? []).map((record) => [unresolvedKey(record), record]));
+    for (const record of snapshot.unresolvedRecords) {
+      const key = unresolvedKey(record);
+      const localRecord = localUnresolved.get(key);
+      if (!localRecord) unresolvedNewCount++;
+      else if (sameUnresolvedData(localRecord, record)) unresolvedUnchangedCount++;
+      else unresolvedChangedCount++;
+      localUnresolved.delete(key);
+    }
+    unresolvedRemovedCount = localUnresolved.size;
+  }
   return {
     rows,
+    foundryRows: reviewFoundryCounts(snapshot, inventory.foundryCounts),
     rivenRows,
     newCount: rows.filter((row) => row.isNew).length,
     unchangedCount: rows.filter((row) => !row.changed).length,
@@ -136,7 +172,7 @@ export function buildAlecaFrameReview(
     localOnlyCopies: localOnly.reduce((sum, [, quantity]) => sum + quantity, 0),
     unresolvedNewCount,
     unresolvedChangedCount,
-    unresolvedUnchangedCount: snapshot.unresolvedRecords.length - unresolvedNewCount - unresolvedChangedCount,
+    unresolvedUnchangedCount,
     unresolvedRemovedCount,
   };
 }
@@ -149,6 +185,22 @@ function shouldApplyRecord(isNew: boolean, changed: boolean, key: string, mode: 
 export function countAlecaFrameInventoryChanges(review: AlecaFrameReview, mode: AlecaFrameReconciliationMode, keep: ReadonlySet<string>): number {
   return review.rows.filter(row => shouldApplyRecord(row.isNew, row.changed, row.record.catalogId, mode, keep)).length +
     review.rivenRows.filter(row => shouldApplyRecord(row.isNew, row.changed, "riven-instance:" + row.record.id, mode, keep)).length;
+}
+
+function shouldApplyFoundryCount(row: AlecaFrameFoundryDiff, mode: AlecaFrameReconciliationMode, keep: ReadonlySet<string>): boolean {
+  return shouldApplyRecord(row.localQuantity === 0, true, row.keepKey, mode, keep);
+}
+
+export function summarizeAlecaFrameFoundryChanges(review: AlecaFrameReview, mode: AlecaFrameReconciliationMode, keep: ReadonlySet<string>) {
+  const summary = { outputs: 0, addedCopies: 0, removedCopies: 0 };
+  for (const row of review.foundryRows) {
+    if (!shouldApplyFoundryCount(row, mode, keep)) continue;
+    const delta = row.snapshotQuantity - row.localQuantity;
+    summary.outputs++;
+    if (delta > 0) summary.addedCopies += delta;
+    else summary.removedCopies -= delta;
+  }
+  return summary;
 }
 
 function unresolvedKey(record: AlecaFrameUnresolvedRecord): string {
@@ -200,7 +252,6 @@ export function reconcileAlecaFrameInventory(
     arcaneRankCounts: { ...(current.arcaneRankCounts ?? {}) },
     arcaneUnknownRankCounts: { ...(current.arcaneUnknownRankCounts ?? {}) },
     customRivens: [...(current.customRivens ?? [])],
-    alecaFrameUnresolvedRecords: [...(current.alecaFrameUnresolvedRecords ?? [])],
   };
 
   const review = buildAlecaFrameReview(snapshot, current);
@@ -231,6 +282,18 @@ export function reconcileAlecaFrameInventory(
     }
   }
 
+  let updatedFoundry: Inventory["foundryCounts"];
+  for (const row of review.foundryRows) {
+    if (!shouldApplyFoundryCount(row, mode, keepLocalCatalogIds)) continue;
+    updatedFoundry ??= { ...current.foundryCounts };
+    if (row.snapshotQuantity > 0) updatedFoundry[row.catalogId] = row.snapshotQuantity;
+    else delete updatedFoundry[row.catalogId];
+  }
+  // An explicit {} clears the queue; undefined would preserve it in the store.
+  if (updatedFoundry !== undefined) next.foundryCounts = updatedFoundry;
+  else if (mode !== "keep-local" && current.foundryCounts === undefined && snapshot.foundryCounts !== undefined &&
+      snapshot.sections.PendingRecipes?.sourceRecords === 0) next.foundryCounts = {};
+
   const rivens = new Map((next.customRivens ?? []).map((record) => [record.id, record]));
   for (const row of review.rivenRows) {
     const incoming = row.record;
@@ -243,11 +306,13 @@ export function reconcileAlecaFrameInventory(
     });
   }
   next.customRivens = [...rivens.values()];
-  next.alecaFrameUnresolvedRecords = snapshot.unresolvedRecords.map((record) => ({
-    ...record,
-    sourceSections: [...record.sourceSections],
-    ...(record.rankCounts ? { rankCounts: { ...record.rankCounts } } : {}),
-  }));
+  if (snapshot.hasOwnedSections) {
+    next.alecaFrameUnresolvedRecords = snapshot.unresolvedRecords.map((record) => ({
+      ...record,
+      sourceSections: [...record.sourceSections],
+      ...(record.rankCounts ? { rankCounts: { ...record.rankCounts } } : {}),
+    }));
+  }
   return next;
 }
 

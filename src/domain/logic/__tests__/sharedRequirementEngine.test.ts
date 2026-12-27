@@ -310,6 +310,66 @@ describe("shared global requirement allocation", () => {
         expect(plan.acquisitionNeeds).toEqual([]);
     });
 
+    it("never marks a parent or batch surplus consumer craftable-now while a component is still pending", () => {
+        const baseItems = {
+            parent: item("parent"),
+            comp: item("comp"),
+            bolt: item("bolt", { acquisitions: [route("node:bolt")] }),
+            ore: item("ore", { acquisitions: [route("node:ore")] }),
+        };
+        const baseRecipes = {
+            parent: [recipe("parent-batch", "parent", {
+                outputQuantity: 2,
+                ingredients: [
+                    { itemId: "comp", count: 1 },
+                    { itemId: "bolt", count: 1 },
+                ],
+                buildCredits: 1000,
+            })],
+            comp: [recipe("comp-recipe", "comp", {
+                ingredients: [{ itemId: "ore", count: 5 }],
+                buildCredits: 500,
+            })],
+        };
+
+        // 1. All non-pending inputs and credits owned, but comp is pending: parent and surplus consumer must be pending, never craftable-now.
+        const awaitingPending = buildSharedRequirementPlan({
+            goals: [
+                { id: "goal-a", itemId: "parent", quantity: 1 },
+                { id: "goal-b", itemId: "parent", quantity: 1 },
+            ],
+            items: baseItems,
+            recipesByOutput: baseRecipes,
+            inventory: { counts: { bolt: 1 }, credits: 1000 },
+            pendingCrafts: [{ itemId: "comp", quantity: 1 }],
+        });
+        expect(awaitingPending.goals[0]?.status).toBe("pending");
+        expect(awaitingPending.goals[1]?.status).toBe("pending");
+        expect(awaitingPending.acquisitionNeeds).toEqual([]);
+
+        // 2. Pending comp PLUS a missing farmable bolt: parent must report missing-inputs, not pending or craftable-now.
+        const alsoMissing = buildSharedRequirementPlan({
+            goals: [{ id: "goal-a", itemId: "parent", quantity: 1 }],
+            items: baseItems,
+            recipesByOutput: baseRecipes,
+            inventory: { counts: {}, credits: 1000 },
+            pendingCrafts: [{ itemId: "comp", quantity: 1 }],
+        });
+        expect(alsoMissing.goals[0]?.status).toBe("missing-inputs");
+        expect(alsoMissing.acquisitionNeeds).toEqual([
+            expect.objectContaining({ itemId: "bolt", quantity: 1 }),
+        ]);
+
+        // 3. Once comp is claimed to owned, parent becomes craftable-now.
+        const claimed = buildSharedRequirementPlan({
+            goals: [{ id: "goal-a", itemId: "parent", quantity: 1 }],
+            items: baseItems,
+            recipesByOutput: baseRecipes,
+            inventory: { counts: { comp: 1, bolt: 1 }, credits: 1000 },
+        });
+        expect(claimed.goals[0]?.status).toBe("craftable-now");
+    });
+
     it("marks a missing sparse inventory key as unrecorded rather than verified zero", () => {
         const plan = buildSharedRequirementPlan({
             goals: [{ id: "goal-a", itemId: "resource", quantity: 2 }],

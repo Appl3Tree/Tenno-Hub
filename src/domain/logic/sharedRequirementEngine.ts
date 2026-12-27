@@ -188,6 +188,7 @@ type State = {
     hasInventorySnapshot: boolean;
     pendingRemaining: Map<string, number>;
     plannedRemaining: Map<string, number>;
+    plannedBatchStatus: Map<string, RequirementStatus>;
     reusableBlueprintNeeds: Map<string, number>;
     unknownBlueprintCraftRuns: Map<string, number>;
     itemNeeds: Map<string, ItemNeedAccumulator>;
@@ -249,6 +250,7 @@ function createState(input: SharedRequirementInput): State {
         hasInventorySnapshot,
         pendingRemaining,
         plannedRemaining: new Map(),
+        plannedBatchStatus: new Map(),
         reusableBlueprintNeeds: new Map(),
         unknownBlueprintCraftRuns: new Map(),
         itemNeeds: new Map(),
@@ -270,6 +272,7 @@ function cloneState(state: State): State {
         hasInventorySnapshot: state.hasInventorySnapshot,
         pendingRemaining: new Map(state.pendingRemaining),
         plannedRemaining: new Map(state.plannedRemaining),
+        plannedBatchStatus: new Map(state.plannedBatchStatus),
         reusableBlueprintNeeds: new Map(state.reusableBlueprintNeeds),
         unknownBlueprintCraftRuns: new Map(state.unknownBlueprintCraftRuns),
         itemNeeds: new Map([...state.itemNeeds].map(([key, value]) => [key, { ...value, goalIds: new Set(value.goalIds), contributions: new Map(value.contributions) }])),
@@ -493,7 +496,7 @@ function classifyLeaf(args: {
     const knownSources = selectableAcquisitions(item, input, state);
 
     if (remaining === 0) {
-        const status: RequirementStatus = owned >= quantity ? "complete" : pending > 0 ? "pending" : planned > 0 ? "craftable-now" : "complete";
+        const status = resolvedCoveredStatus(quantity, owned, pending, planned, state.plannedBatchStatus.get(itemId));
         return {
             state,
             node: {
@@ -616,6 +619,25 @@ function statusWeight(status: RequirementStatus): number {
     if (status === "missing-inputs") return 5;
     if (status === "pending") return 2;
     return 0;
+}
+
+function worseRequirementStatus(a: RequirementStatus, b: RequirementStatus): RequirementStatus {
+    return statusWeight(a) >= statusWeight(b) ? a : b;
+}
+
+function resolvedCoveredStatus(
+    requested: number,
+    owned: number,
+    pending: number,
+    planned: number,
+    plannedBatchStatus?: RequirementStatus,
+): RequirementStatus {
+    if (owned >= requested) return "complete";
+    const plannedStatus = plannedBatchStatus ?? "craftable-now";
+    if (pending > 0 && planned > 0) return worseRequirementStatus("pending", plannedStatus);
+    if (pending > 0) return "pending";
+    if (planned > 0) return plannedStatus;
+    return "complete";
 }
 
 function walkStatusWeight(node: RequirementPlanNode): number {
@@ -815,10 +837,6 @@ function planRecipe(args: {
         allInputsOwned = false;
     }
 
-    const produced = runs * outputPerRun;
-    const extra = Math.max(0, produced - remainingToBuild);
-    if (extra > 0) state.plannedRemaining.set(itemId, (state.plannedRemaining.get(itemId) ?? 0) + extra);
-
     const childBlockedStatuses = children.map((child) => child.status);
     let status: RequirementStatus;
     if (childBlockedStatuses.includes("cycle") || childBlockedStatuses.includes("work-limit")) status = childBlockedStatuses.includes("cycle") ? "cycle" : "work-limit";
@@ -828,7 +846,19 @@ function planRecipe(args: {
     else if (childBlockedStatuses.includes("progression-locked")) status = "progression-locked";
     else if (uncertainties.length > 0) status = "acquisition-unknown";
     else if (allInputsOwned && uncertainties.length === 0) status = "craftable-now";
-    else status = children.some((child) => child.status === "pending") ? "pending" : "missing-inputs";
+    else if (creditResult.remaining > 0 || children.some((child) => child.status === "missing-inputs")) status = "missing-inputs";
+    else if (children.some((child) => child.status === "pending")) status = "pending";
+    else status = "missing-inputs";
+
+    const produced = runs * outputPerRun;
+    const extra = Math.max(0, produced - remainingToBuild);
+    if (extra > 0) {
+        state.plannedRemaining.set(itemId, (state.plannedRemaining.get(itemId) ?? 0) + extra);
+        if (status !== "craftable-now") {
+            const previous = state.plannedBatchStatus.get(itemId);
+            state.plannedBatchStatus.set(itemId, previous ? worseRequirementStatus(previous, status) : status);
+        }
+    }
 
     recordDemand({
         state,
@@ -986,15 +1016,14 @@ function planAcquisitionInputs(args: {
         const retainedFromNew = Math.max(0, newNeeded - consumedFromNew);
 
         if (newNeeded === 0) {
+            const nextPlanned = Math.max(0, plannedAvail - plannedConsumed);
+            const batchStatus = state.plannedBatchStatus.get(partId);
             state.ownedRemaining.set(partId, Math.max(0, ownedAvail - ownedConsumed));
             state.pendingRemaining.set(partId, Math.max(0, pendingAvail - pendingConsumed));
-            state.plannedRemaining.set(partId, Math.max(0, plannedAvail - plannedConsumed));
+            state.plannedRemaining.set(partId, nextPlanned);
+            if (nextPlanned === 0) state.plannedBatchStatus.delete(partId);
             state.heldBalance.set(partId, Math.max(0, (state.heldBalance.get(partId) ?? 0) - ownedConsumed));
-            const status: RequirementStatus = ownedConsumed >= consumed
-                ? "complete"
-                : pendingConsumed > 0
-                    ? "pending"
-                    : "craftable-now";
+            const status = resolvedCoveredStatus(consumed, ownedConsumed, pendingConsumed, plannedConsumed, batchStatus);
             recordDemand({
                 state,
                 input,
@@ -1086,6 +1115,8 @@ function planAcquisitionInputs(args: {
     const extra = Math.max(0, chosen.runs * (chosen.outputQuantity ?? 1) - quantity);
     if (extra > 0 && !children.some((child) => BLOCKED_CHILD_STATUS[child.status])) {
         state.plannedRemaining.set(itemId, (state.plannedRemaining.get(itemId) ?? 0) + extra);
+        const previous = state.plannedBatchStatus.get(itemId);
+        state.plannedBatchStatus.set(itemId, previous ? worseRequirementStatus(previous, "missing-inputs") : "missing-inputs");
         state.heldBalance.set(itemId, (state.heldBalance.get(itemId) ?? 0) + extra);
     }
     // Relic rewards and zero-consumption balance-gated arenas remain alternatives for the same outstanding need.
@@ -1137,11 +1168,14 @@ function planItem(args: {
     const afterPending = afterOwned - pending;
     const plannedAvailable = state.plannedRemaining.get(itemId) ?? 0;
     const planned = Math.min(afterPending, plannedAvailable);
-    state.plannedRemaining.set(itemId, Math.max(0, plannedAvailable - planned));
+    const nextPlanned = Math.max(0, plannedAvailable - planned);
+    const plannedBatchStatus = planned > 0 ? state.plannedBatchStatus.get(itemId) : undefined;
+    state.plannedRemaining.set(itemId, nextPlanned);
+    if (nextPlanned === 0) state.plannedBatchStatus.delete(itemId);
 
     const remainingToPlan = quantity - owned - pending - planned;
     if (remainingToPlan <= 0) {
-        const status: RequirementStatus = owned >= quantity ? "complete" : pending > 0 ? "pending" : planned > 0 ? "craftable-now" : "complete";
+        const status = resolvedCoveredStatus(quantity, owned, pending, planned, plannedBatchStatus);
         recordDemand({ state, input, goalId, itemId, requested: quantity, owned, planned, pending, remainingToPlan: 0 });
         return {
             state,

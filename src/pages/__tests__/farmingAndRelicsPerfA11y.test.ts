@@ -340,3 +340,31 @@ it("pages a deterministic multi-relic ranking and does not mistake an unpriced r
     expect(nodeNames()).toEqual(nodes.slice(0, 24));
     expect(cards()[0]?.textContent).toBe(firstCard);
 });
+
+it("shows off-goal Foundry In Progress items without active goals and claims them to owned without touching ingredients or credits", async () => {
+    const FORMA = "items:/Lotus/Types/Items/MiscItems/Forma";
+    const seed = makeDefaultState();
+    seed.goals = [];
+    seed.inventory.counts = { [OROKIN_CELL]: 5 };
+    seed.inventory.credits = 50_000;
+    (seed.inventory as typeof seed.inventory & { foundryCounts?: Record<string, number> }).foundryCounts = { [FORMA]: 2 };
+    useTrackerStore.setState({ state: seed });
+
+    await act(async () => root.render(createElement(Requirements)));
+
+    expect(container.textContent).toContain("No active goals yet");
+    expect(container.textContent).toContain("Foundry In Progress");
+    expect(container.textContent).toContain("Forma");
+    expect(container.textContent).toContain("2 in Foundry · not counted as owned");
+
+    const claimButton = button("Claim 2 to Owned");
+    expect(claimButton.getAttribute("aria-label")).toContain("Record claiming 2 Forma to owned inventory");
+    await activate(claimButton);
+
+    const after = useTrackerStore.getState().state.inventory as typeof seed.inventory & { foundryCounts?: Record<string, number> };
+    expect(after.counts[FORMA]).toBe(2);
+    expect(after.foundryCounts?.[FORMA]).toBeUndefined();
+    expect(after.counts[OROKIN_CELL]).toBe(5);
+    expect(after.credits).toBe(50_000);
+    expect(container.textContent).toContain("Foundry queue is clear");
+});

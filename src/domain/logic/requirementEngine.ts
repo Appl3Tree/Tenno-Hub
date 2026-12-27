@@ -21,9 +21,12 @@ import { PROGRESSION_ITEM_IDS } from "../../catalog/items/itemsIndex";
 import { SYNDICATE_VENDOR_CATALOG } from "../catalog/syndicates/syndicateVendorCatalog";
 import { getSyndicateDisplayName } from "../ids/syndicateIds";
 import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
-import { buildCatalogSharedRequirementPlan } from "./sharedRequirementCatalog";
+import { getCanonicalCatalogId } from "../catalog/catalogIdentity";
+import { isRecordPlannerEligible } from "../catalog/acquisitionEligibility";
+import { buildCatalogSharedRequirementPlan, resolveCatalogPendingCrafts } from "./sharedRequirementCatalog";
 import { isActionableAcquisitionSource, type RequirementAcquisitionOption, type RequirementStatus, type SharedRequirementPlan } from "./sharedRequirementEngine";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
+import { isEntitySpoilerConcealed } from "./spoilerVisibility";
 import { isAdversaryHuntSourceId, isAdversaryWeaponCatalogId } from "../catalog/adversaryBlueprintWrappers";
 import type { VaultTrader } from "../../lib/worldStateCache";
 import type { AcquisitionAvailability } from "../items/routeAvailabilityClassification";
@@ -108,6 +111,12 @@ export type CurrencyRequirementLine = {
     uniqueSourceCount: number;
 };
 
+export type RequirementsPendingFoundryItem = {
+    key: CatalogId;
+    name: string;
+    quantity: number;
+};
+
 export type RequirementsResult = {
     itemLines: ItemRequirementLine[];
     currencyLines: CurrencyRequirementLine[];
@@ -119,13 +128,16 @@ export type RequirementsResult = {
         totalRemainingPlatinum: number;
     };
     sharedPlan?: SharedRequirementPlan;
+    pendingFoundryItems?: RequirementsPendingFoundryItem[];
 };
 
 type InventoryLike = {
     credits?: number;
     platinum?: number;
     counts?: Record<string, number>;
+    foundryCounts?: Record<string, number>;
     arcaneRanks?: Record<string, Record<string, number>>;
+    hasInventorySnapshot?: boolean;
 };
 
 type GoalLike = {
@@ -224,6 +236,25 @@ export function buildRequirementsSnapshot(args: {
     const plannerGoals = (goals ?? []).filter((goal) =>
         goal && canShowFarmingCatalogItem(goal.catalogId, explicitCompletedPrereqs, spoilerProtection),
     );
+    const visiblePendingCrafts = resolveCatalogPendingCrafts({
+        inventory,
+        completedPrereqs: args.completedPrereqs ?? {},
+        explicitCompletedPrereqs,
+        spoilerProtection,
+    });
+    const pendingCountById = new Map<string, number>();
+    const pendingFoundryItems: RequirementsPendingFoundryItem[] = [];
+    for (const craft of visiblePendingCrafts ?? []) {
+        const canonical = getCanonicalCatalogId(craft.itemId);
+        pendingCountById.set(canonical, (pendingCountById.get(canonical) ?? 0) + craft.quantity);
+    }
+    for (const [canonical, quantity] of pendingCountById) {
+        const record = FULL_CATALOG.recordsById[canonical as CatalogId];
+        if (!record?.displayName || !record.isDisplayable) continue;
+        pendingFoundryItems.push({ key: canonical as CatalogId, name: record.displayName, quantity });
+    }
+    pendingFoundryItems.sort((a, b) => a.name.localeCompare(b.name) || String(a.key).localeCompare(String(b.key)));
+
     const sharedPlan = buildCatalogSharedRequirementPlan({
         goals: plannerGoals
             .filter((goal) => goal && (goal.type === "item" || goal.type === "mod" || goal.type === "arcane"))
@@ -392,13 +423,24 @@ export function buildRequirementsSnapshot(args: {
     const sharedNeedById = new Map(sharedPlan.itemNeeds.map((need) => [need.itemId, need]));
     const itemLines: ItemRequirementLine[] = Object.values(itemAgg)
         .map((agg) => {
-            const sharedNeed = sharedNeedById.get(String(agg.key));
+            const canonicalKey = getCanonicalCatalogId(String(agg.key));
+            const sharedNeed = sharedNeedById.get(canonicalKey) ?? sharedNeedById.get(String(agg.key));
             const ownedCount = getOwnedCountForCatalogId(agg.key, inventory);
             const sharedOwned = Math.min(sharedNeed?.ownedAllocated ?? 0, ownedCount);
             const externalNeed = Math.max(0, agg.totalNeed - (sharedNeed?.totalDemand ?? 0));
             const externalOwned = Math.min(externalNeed, Math.max(0, ownedCount - sharedOwned));
             const have = sharedOwned + externalOwned;
             const remaining = Math.max(0, agg.totalNeed - have);
+
+            const sharedPending = sharedNeed?.pending ?? 0;
+            const totalPending = pendingCountById.get(canonicalKey) ?? 0;
+            const externalPending = Math.min(
+                Math.max(0, externalNeed - externalOwned),
+                Math.max(0, totalPending - sharedPending),
+            );
+            const pending = sharedPending + externalPending;
+            const remainingToPlan = (sharedNeed?.remainingToPlan ?? 0)
+                + Math.max(0, externalNeed - externalOwned - externalPending);
 
             const sources = [...agg.sources];
             sources.sort((a, b) => (b.need ?? 0) - (a.need ?? 0));
@@ -415,9 +457,9 @@ export function buildRequirementsSnapshot(args: {
                 sources,
                 uniqueSourceCount,
                 inventoryRecorded: sharedNeed?.inventoryRecorded ?? Object.prototype.hasOwnProperty.call(inventory?.counts ?? {}, String(agg.key)),
-                pending: sharedNeed?.pending ?? 0,
+                pending,
                 planned: sharedNeed?.planned ?? 0,
-                remainingToPlan: (sharedNeed?.remainingToPlan ?? 0) + Math.max(0, externalNeed - externalOwned),
+                remainingToPlan,
             };
         })
         .filter((l) => l.remaining > 0);
@@ -468,6 +510,7 @@ export function buildRequirementsSnapshot(args: {
             totalRemainingPlatinum
         },
         sharedPlan,
+        pendingFoundryItems,
     };
     requirementsSnapshotCache.push({
         syndicates,
@@ -551,13 +594,19 @@ export type HiddenFarmingItem = {
     }>;
 };
 
+export type FarmingPendingItem = {
+    key: CatalogId;
+    name: string;
+    quantity: number;
+};
+
 export type FarmingSnapshot = {
     targeted: FarmingItemLine[];
     overlap: FarmingSourceGroup[];
     adversaryHunts: FarmingItemLine[];
     hidden: HiddenFarmingItem[];
     craftableNow: Array<{ key: CatalogId; name: string; quantity: number; goalId: string }>;
-    pending: Array<{ key: CatalogId; name: string; quantity: number; goalId: string }>;
+    pending: FarmingPendingItem[];
     stats: {
         actionableItemsWithKnownAcquisition: number;
         hiddenForOutOfScope: number;
@@ -1181,8 +1230,9 @@ export function buildFarmingSnapshot(args: {
         };
 
         for (const goal of requirements.sharedPlan.goals) {
-            if (goal.status === "craftable-now" && goal.root.planned > 0) craftableNow.push({ key: goal.itemId as CatalogId, name: goal.root.name, quantity: goal.root.planned, goalId: goal.goalId });
-            if (goal.pending > 0) pending.push({ key: goal.itemId as CatalogId, name: goal.root.name, quantity: goal.pending, goalId: goal.goalId });
+            if (goal.status === "craftable-now" && goal.root.action === "craft" && goal.root.planned > 0) {
+                craftableNow.push({ key: goal.itemId as CatalogId, name: goal.root.name, quantity: goal.root.planned, goalId: goal.goalId });
+            }
             walkPlanNode(goal.root, goal.goalId);
         }
 
@@ -1263,6 +1313,55 @@ export function buildFarmingSnapshot(args: {
             }
         }
     }
+
+    const isVisiblePendingItem = (catalogId: string): boolean => {
+        const canonical = getCanonicalCatalogId(catalogId);
+        if (!isRecordPlannerEligible(catalogId) || !isRecordPlannerEligible(canonical)) return false;
+        if (!canShowFarmingCatalogItem(catalogId, explicitCompletedPrereqs, spoilerProtection)) return false;
+        if (canonical !== catalogId && !canShowFarmingCatalogItem(canonical, explicitCompletedPrereqs, spoilerProtection)) return false;
+        if (isEntitySpoilerConcealed({
+            catalogId: canonical,
+            spoilerProtection,
+            completedPrereqs: explicitCompletedPrereqs,
+        })) return false;
+        return true;
+    };
+    if (requirements.pendingFoundryItems) {
+        const seenPending = new Set<string>();
+        for (const entry of requirements.pendingFoundryItems) {
+            const canonical = getCanonicalCatalogId(String(entry.key));
+            if (seenPending.has(canonical) || entry.quantity <= 0 || !isVisiblePendingItem(canonical)) continue;
+            const record = FULL_CATALOG.recordsById[canonical as CatalogId];
+            if (!record?.displayName || !record.isDisplayable) continue;
+            seenPending.add(canonical);
+            pending.push({
+                key: canonical as CatalogId,
+                name: record.displayName,
+                quantity: entry.quantity,
+            });
+        }
+    } else if (requirements.sharedPlan) {
+        const pendingByItemId = new Map<string, FarmingPendingItem>();
+        for (const need of requirements.sharedPlan.itemNeeds) {
+            if (need.pending <= 0) continue;
+            const canonical = getCanonicalCatalogId(need.itemId);
+            if (!isVisiblePendingItem(canonical)) continue;
+            const record = FULL_CATALOG.recordsById[canonical as CatalogId];
+            const name = record?.displayName ?? need.name;
+            const existing = pendingByItemId.get(canonical);
+            if (existing) {
+                existing.quantity += need.pending;
+            } else {
+                pendingByItemId.set(canonical, {
+                    key: canonical as CatalogId,
+                    name,
+                    quantity: need.pending,
+                });
+            }
+        }
+        pending.push(...pendingByItemId.values());
+    }
+    pending.sort((a, b) => a.name.localeCompare(b.name) || String(a.key).localeCompare(String(b.key)));
 
     targeted.sort((a, b) => {
         if (a.remaining !== b.remaining) return b.remaining - a.remaining;

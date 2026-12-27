@@ -689,8 +689,10 @@ export default function RelicPlanner() {
             goals: activePlanGoals,
             inventory,
             completedPrereqs: effectiveCompletedPrereqs,
+            explicitCompletedPrereqs: completedPrereqs,
+            spoilerProtection,
         }),
-        [effectiveCompletedPrereqs, activePlanGoals, inventory],
+        [effectiveCompletedPrereqs, completedPrereqs, spoilerProtection, activePlanGoals, inventory],
     );
 
     const allRelics = useMemo(() => getSortedAllRelics(), []);

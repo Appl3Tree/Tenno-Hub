@@ -20,6 +20,14 @@ const riven = "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare";
 const sticker = "/Lotus/Upgrades/Stickers/TestSticker";
 const legendaryCorePath = "/Lotus/Upgrades/Mods/Fusers/LegendaryModFuser";
 const legendaryCoreCatalogPath = "/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser";
+const cipherId = "items:/Lotus/Types/Restoratives/Cipher";
+const hundredCipherBlueprint = "/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint";
+const tenCipherBlueprint = "/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint";
+const greaterNaramonLensBlueprint = "/Lotus/Types/Recipes/Lens/TacticLensGreaterBlueprint";
+const greaterNaramonLensId = "items:/Lotus/Upgrades/Focus/TacticLensGreater";
+const paxChargeBlueprint = "/Lotus/Types/Recipes/SolarisRecipes/Arcanes/BulletToBatteryBlueprint";
+const grustragBoltReleaseBlueprint = "/Lotus/Types/Recipes/Components/BrandRemovalBlueprint";
+const pendingJobId = { $oid: "0123456789abcdef01234567" };
 const now = "2026-01-01T00:00:00.000Z";
 
 function fixture(): Record<string, unknown> {
@@ -353,13 +361,75 @@ describe("AlecaFrame inventory parser", () => {
     const root = fixture();
     root.MiscItems = [{ ItemType: item, ItemCount: 1 }];
     root.EmailItems = [{ ItemType: item, ItemCount: 99 }];
-    root.PendingRecipes = [{ ItemType: item, ItemId: "job-a" }];
+    root.PendingRecipes = [{ ItemType: hundredCipherBlueprint, ItemId: pendingJobId }, { ItemType: item }];
     const result = await parseAlecaFrameInventory(root, classify, resolveRiven);
     expect(result.importable).toBe(true);
-    expect(result.records).toHaveLength(1);
-    expect(result.records[0].quantity).toBe(1);
+    expect(result.records).toMatchObject([{ catalogId: `items:${item}`, quantity: 1 }]);
+    expect(result.totalCopies).toBe(1);
     expect(result.excludedSections.EmailItems?.sourceRecords).toBe(1);
-    expect(result.excludedSections.PendingRecipes?.sourceRecords).toBe(1);
+    expect(result.foundryCounts).toEqual({ [cipherId]: 100 });
+    expect(result.sections.PendingRecipes).toMatchObject({ status: "partial", unresolvedRecords: 1 });
+    expect(result.warnings).toContainEqual(expect.objectContaining({ section: "PendingRecipes", index: 1 }));
+  });
+
+  it("counts exact sibling recipe yields once per pending job without retaining job metadata", async () => {
+    const ten = { ItemType: tenCipherBlueprint, ItemId: pendingJobId, CompletionDate: { $date: { $numberLong: "1893456000000" } } };
+    const result = await parseAlecaFrameInventory({ PendingRecipes: [ten, { ItemType: hundredCipherBlueprint }, ten] }, classify, resolveRiven);
+    expect(result.importable).toBe(true);
+    expect(result.foundryCounts).toEqual({ [cipherId]: 110 });
+    expect(result.records).toEqual([]);
+    expect(result.sections.PendingRecipes).toMatchObject({ status: "imported", importedRecords: 2, skippedRecords: 1 });
+    const auditData = JSON.stringify(result);
+    expect(auditData).not.toContain(pendingJobId.$oid);
+    expect(auditData).not.toContain(ten.CompletionDate.$date.$numberLong);
+  });
+
+  it("skips conflicting job IDs and output-only rows instead of guessing a blueprint or yield", async () => {
+    const source = [
+      { ItemType: hundredCipherBlueprint, ItemId: pendingJobId },
+      { ItemType: tenCipherBlueprint, ItemId: pendingJobId },
+      { ItemType: cipherId.slice("items:".length) },
+      { ItemType: tenCipherBlueprint, ItemId: "unsupported-job-id" },
+      { ItemType: tenCipherBlueprint, ItemCount: 2 },
+    ];
+    for (const PendingRecipes of [source, [...source].reverse()]) {
+      const result = await parseAlecaFrameInventory({ PendingRecipes }, classify, resolveRiven);
+      expect(result.foundryCounts).toBeUndefined();
+      expect(result.importable).toBe(false);
+      expect(result.issues).toEqual([]);
+      expect(result.sections.PendingRecipes).toMatchObject({ status: "partial", unresolvedRecords: 3, failedRecords: 2 });
+    }
+  });
+
+  it("skips Mod/Arcane and non-ownable recipe outputs while keeping craftable Focus Lenses", async () => {
+    const result = await parseAlecaFrameInventory({
+      PendingRecipes: [
+        { ItemType: greaterNaramonLensBlueprint },
+        { ItemType: paxChargeBlueprint },
+        { ItemType: grustragBoltReleaseBlueprint },
+      ],
+    }, classify, resolveRiven);
+    expect(result.importable).toBe(true);
+    expect(result.foundryCounts).toEqual({ [greaterNaramonLensId]: 1 });
+    expect(result.records).toEqual([]);
+    expect(result.sections.PendingRecipes).toMatchObject({
+      status: "partial",
+      importedRecords: 1,
+      importedCopies: 1,
+      unresolvedRecords: 2,
+    });
+    expect(result.warnings).toHaveLength(2);
+  });
+
+  it("warns about a malformed Foundry section without blocking recognized owned inventory", async () => {
+    const result = await parseAlecaFrameInventory({
+      MiscItems: [{ ItemType: item, ItemCount: 6 }],
+      PendingRecipes: { ItemType: hundredCipherBlueprint },
+    }, classify, resolveRiven);
+    expect(result.importable).toBe(true);
+    expect(result.records).toMatchObject([{ catalogId: `items:${item}`, quantity: 6 }]);
+    expect(result.foundryCounts).toBeUndefined();
+    expect(result.warnings).toContainEqual(expect.objectContaining({ section: "PendingRecipes", index: -1 }));
   });
 
   it("rejects a save with no recognized inventory arrays", async () => {

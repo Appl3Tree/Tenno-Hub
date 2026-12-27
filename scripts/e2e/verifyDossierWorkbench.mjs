@@ -53,6 +53,7 @@ const RESOURCE = { id: "resource", family: "resource/crafting", kind: "item", pa
 const CURRENCY = { id: "currency", family: "resource/crafting", kind: "item", path: "/Lotus/Types/Items/MiscItems/SteelEssence", title: "Steel Essence" };
 const BLUEPRINT = { id: "blueprint", family: "resource/crafting", kind: "item", path: "/Lotus/Types/Recipes/Components/FormaBlueprint", title: "Forma Blueprint" };
 const FORMA = { kind: "item", path: "/Lotus/Types/Items/MiscItems/Forma", title: "Forma" };
+const CIPHER = { kind: "item", path: "/Lotus/Types/Restoratives/Cipher", title: "Cipher" };
 const WARFRAME = { id: "warframe", family: "warframe", kind: "item", path: "/Lotus/Powersuits/Excalibur/Excalibur", title: "Excalibur" };
 const WEAPON = { id: "weapon", family: "weapon", kind: "item", path: "/Lotus/Weapons/Tenno/Rifle/BratonPrime", title: "Braton Prime" };
 const MELEE = { id: "melee", family: "weapon", kind: "item", path: "/Lotus/Weapons/Tenno/Melee/Swords/StalkerTwo/StalkerTwoSmallSword", title: "Broken War" };
@@ -781,6 +782,60 @@ const FIXTURES = [
     [RESOURCE, verifyResource], [CURRENCY, verifyCurrency], [BLUEPRINT, verifyBlueprint], [WARFRAME, verifyWarframe], [WEAPON, verifyWeapon],
     [MELEE, verifyMelee], [MOD_SET, verifyModSet], [AUGMENT, verifyAugment], [ARCANE, verifyArcane], [COMPANION, verifyCompanion], [CLAWS, verifyClaws],
 ];
+async function verifyFoundryTracking(env, result) {
+    const { page, context, vp } = env;
+    const { tsImport } = await import("tsx/esm/api");
+    const { makeDefaultState } = await tsImport("../../src/store/progressPack.ts", import.meta.url);
+    const state = makeDefaultState();
+    const key = canonicalId(CIPHER);
+    const stock = {
+        "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint": 1,
+        "items:/Lotus/Types/Items/MiscItems/Ferrite": 36_000,
+        "items:/Lotus/Types/Items/MiscItems/Nanospores": 36_000,
+    };
+    state.inventory = { credits: 100_000, platinum: 0, counts: stock };
+    await context.addInitScript(({ key: persistKey, save }) => {
+        if (localStorage.getItem(persistKey) === null) localStorage.setItem(persistKey, save);
+    }, { key: PERSIST_KEY, save: JSON.stringify({ version: PERSIST_VERSION, state: { state } }) });
+    const readInventory = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)).state.state.inventory, PERSIST_KEY);
+
+    const dossier = await goToDossier(env, CIPHER);
+    const crafting = await useTab(dossier, /^Crafting Tree$/, vp);
+    await activate(crafting.getByRole("button", { name: "100× Batch", exact: true }), vp);
+    const tracking = crafting.getByRole("group", { name: /^Foundry tracking/ });
+    await activate(tracking.getByRole("button", { name: "Track in Foundry (+100)", exact: true }), vp);
+    await text(tracking, "100 in Foundry");
+    const queued = await readInventory();
+    assert.deepEqual(queued.foundryCounts, { [key]: 100 });
+    assert.deepEqual(queued.counts, stock, "Tracking a batch spent or added owned stock");
+    assert.equal(queued.credits, state.inventory.credits, "Tracking a batch spent Credits");
+
+    await page.reload({ waitUntil: "domcontentloaded" });
+    const restored = await useTab(await exactDossier(page, CIPHER), /^Crafting Tree$/, vp);
+    await text(restored.getByRole("group", { name: /^Foundry tracking/ }), "100 in Foundry");
+
+    await openPage(env, "#/inventory?q=Cipher");
+    const main = page.getByRole("main");
+    await activate(main.getByRole("button", { name: "In Foundry", exact: true }).first(), vp);
+    await page.waitForURL(url => new URLSearchParams(url.hash.split("?", 2)[1]).get("own") === "foundry");
+    await visible(main.getByText("Cipher", { exact: true }).first());
+
+    // No goal was added: the queue shows actual tracked stock, not goal allocations.
+    await openPage(env, "#/farming");
+    if (vp.mobile) await activate(main.locator("summary").filter({ hasText: "Planner summary" }), vp);
+    const queue = region(main, "Foundry In Progress");
+    await text(queue, "Cipher");
+    await activate(queue.getByRole("button", { name: /Claim/i }), vp);
+    await queue.getByText("Cipher", { exact: true }).waitFor({ state: "hidden" });
+    const claimed = await readInventory();
+    assert.deepEqual(claimed.foundryCounts, {});
+    assert.deepEqual(claimed.counts, { ...stock, [key]: 100 });
+    assert.equal(claimed.credits, state.inventory.credits);
+    const reopened = await goToDossier(env, CIPHER);
+    await text(reopened.locator("header"), "Owned 100");
+    result.foundryTracking = { batch: 100, survivesReload: true, visibleWithoutGoals: true, claimed: 100 };
+}
+
 async function verifyInventoryParity(env, result) {
     const { page } = env;
     const main = page.getByRole("main");
@@ -1145,7 +1200,7 @@ async function verifyTwoBuildPersistent(browserType, vp, theme, distDir, result)
     }
 }
 
-const JOURNEYS = ["keyboard-back", "reversed-requests", "failed-preload", "warm-cache", "inventory-parity", "populated-dossier", "two-build-persistent"];
+const JOURNEYS = ["keyboard-back", "reversed-requests", "failed-preload", "warm-cache", "inventory-parity", "populated-dossier", "foundry-tracking", "two-build-persistent"];
 const BROWSER_ENGINES = { chromium, webkit, firefox };
 
 async function createEnvironment(browser, dist, vp, theme, intercept) {
@@ -1308,6 +1363,7 @@ async function main() {
                                 else if (name === "reversed-requests") await verifyReversedRequests(env, result, gate.resolve);
                                 else if (name === "inventory-parity") await verifyInventoryParity(env, result);
                                 else if (name === "populated-dossier") await verifyPopulatedDossier(env, result);
+                                else if (name === "foundry-tracking") await verifyFoundryTracking(env, result);
                                 else if (name === "failed-preload") {
                                     await env.page.addInitScript(bucket => {
                                         const original = window.fetch;

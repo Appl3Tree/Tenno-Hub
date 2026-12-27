@@ -2108,6 +2108,7 @@ function SyndicateBountiesSection({
     const [expandedRewardPools, setExpandedRewardPools] = useState<Record<string, boolean>>({});
     const goals = useTrackerStore((s) => s.state.goals ?? EMPTY_GOAL_LIST);
     const inventoryCounts = useTrackerStore((s) => s.state.inventory.counts);
+    const foundryCounts = useTrackerStore((s) => s.state.inventory.foundryCounts);
     const completedPrereqs = useTrackerStore((s) => s.state.prereqs?.completed ?? EMPTY_BOOL_RECORD);
     const { spoilerProtection } = useFarmingPlannerPreferences();
 
@@ -2134,6 +2135,7 @@ function SyndicateBountiesSection({
         };
 
         const needIds = new Set<string>();
+        const pendingSatisfiedGoalIds = new Set<string>();
         try {
             const plan = buildCatalogSharedRequirementPlan({
                 goals: activeGoals.map((goal) => ({
@@ -2143,11 +2145,16 @@ function SyndicateBountiesSection({
                     qty: Math.max(1, goal.qty || 1),
                     isActive: true,
                 })),
-                inventory: { counts: inventoryCounts ?? {} },
+                inventory: { counts: inventoryCounts ?? {}, foundryCounts },
                 completedPrereqs,
                 explicitCompletedPrereqs: completedPrereqs,
                 spoilerProtection,
             });
+            for (const goalPlan of plan.goals) {
+                if (goalPlan.root.remainingToPlan <= 0 && goalPlan.pending > 0) {
+                    pendingSatisfiedGoalIds.add(goalPlan.goalId);
+                }
+            }
             for (const need of plan.itemNeeds) {
                 if (need.remainingToPlan <= 0) continue;
                 needIds.add(need.itemId);
@@ -2162,6 +2169,7 @@ function SyndicateBountiesSection({
         }
 
         for (const goal of activeGoals) {
+            if (pendingSatisfiedGoalIds.has(goal.id)) continue;
             const record = FULL_CATALOG.recordsById[goal.catalogId as CatalogId];
             addName(record?.displayName);
             for (const relic of getRelicsContainingItem(goal.catalogId)) {
@@ -2174,7 +2182,7 @@ function SyndicateBountiesSection({
             }
         }
         return names;
-    }, [completedPrereqs, goals, inventoryCounts, spoilerProtection]);
+    }, [completedPrereqs, foundryCounts, goals, inventoryCounts, spoilerProtection]);
 
     const matchesActiveGoal = (reward: string): boolean => {
         if (goalRewardMatchSet.size === 0) return false;

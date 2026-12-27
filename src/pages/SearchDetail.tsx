@@ -17,7 +17,7 @@ import {
 } from "../domain/codex/codexHandoff";
 import type { CodexReleaseFilter } from "../domain/codex/releaseVersion";
 import { getDossierDisplayName } from "../domain/dossier/dossierIdentity";
-import { getSpoilerSafeEntityCopy } from "../domain/logic/spoilerVisibility";
+import { getSpoilerSafeEntityCopy, isEntitySpoilerConcealed } from "../domain/logic/spoilerVisibility";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { getRecordedOwnedStock } from "../domain/catalog/catalogIdentity";
 import {
@@ -26,6 +26,7 @@ import {
     hasNoOwnedArcane,
 } from "../domain/dossier/dossierInventoryActions";
 import { isAcquisitionCurrencyId } from "../domain/items/acquisitionCurrencies";
+import { getFoundryCount, isFoundryItemId } from "../domain/items/foundryInventory";
 import { isTimedBoosterEffectId } from "../domain/items/timedBoosterEffects";
 import {
     buildSearchDetailHash,
@@ -121,9 +122,19 @@ type DossierItemActionsProps = {
     eligibility: CatalogRecordEligibility | null;
     isAppliedEffect: boolean;
     isBlueprint: boolean;
+    foundryOutputId: string | null;
+    onOpenCraftingTree?: () => void;
 };
 
-function DossierItemActions({ detailRef, summary, eligibility, isAppliedEffect, isBlueprint }: DossierItemActionsProps) {
+function DossierItemActions({
+    detailRef,
+    summary,
+    eligibility,
+    isAppliedEffect,
+    isBlueprint,
+    foundryOutputId,
+    onOpenCraftingTree,
+}: DossierItemActionsProps) {
     const { inventory, goals, mastered, overLevelMastered } = useTrackerUserState(state => ({
         inventory: state.inventory,
         goals: state.goals ?? EMPTY_GOALS,
@@ -136,6 +147,8 @@ function DossierItemActions({ detailRef, summary, eligibility, isAppliedEffect, 
     const canEditCount = !isAppliedEffect && eligibility?.canOwn && countKey;
     const recordedOwnedCount = canEditCount ? getRecordedOwnedStock(canEditCount, inventory) : null;
     const ownedCount = recordedOwnedCount ?? 0;
+    const foundryCount = foundryOutputId ? getFoundryCount(inventory.foundryCounts, foundryOutputId) : 0;
+    const foundryStatus = foundryCount > 0 ? `${foundryCount.toLocaleString()} in Foundry` : null;
     const canMarkArcaneOwned = kind === "arcane" && !isAppliedEffect && Boolean(eligibility?.canOwn) && hasNoOwnedArcane(inventory, id);
     const isMastered = catalogId ? Boolean(isOverLevel ? overLevelMastered[catalogId] || mastered[catalogId] : mastered[catalogId]) : false;
     const existingGoal = catalogId ? goals.find(goal => goal && goal.catalogId === catalogId) : undefined;
@@ -180,6 +193,23 @@ function DossierItemActions({ detailRef, summary, eligibility, isAppliedEffect, 
                 onClick={() => adjustOwnedCount(1)}
                 className="inline-flex min-h-11 min-w-11 items-center justify-center border-l border-[color:var(--wf-border-subtle)] transition hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-9 sm:min-w-8">+</button>
         </div>}
+        {onOpenCraftingTree ? (
+            <button
+                type="button"
+                onClick={onOpenCraftingTree}
+                aria-controls="dossier-panel-crafting_tree"
+                aria-label={foundryStatus ? `${foundryStatus} · Open Crafting Tree` : undefined}
+                className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-xs font-semibold tabular-nums transition hover:bg-[color:var(--wf-hover)] sm:min-h-9 ${FOCUS_RING} ${foundryStatus
+                    ? "border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]"
+                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)]"}`}
+            >
+                {foundryStatus ?? "Open Foundry"}
+            </button>
+        ) : foundryStatus && (
+            <span className="inline-flex min-h-11 items-center px-3 text-xs font-semibold text-[color:var(--wf-info)] tabular-nums sm:min-h-9">
+                {foundryStatus}
+            </span>
+        )}
         {eligibility?.canOwn && isMasterable && catalogId && <button type="button" aria-pressed={isMastered}
             onClick={() => {
                 const targetMastered = !isMastered;
@@ -324,7 +354,7 @@ function SearchDetailContent(props: SearchDetailProps & {
     const playable = eligibility?.isPlayable === true;
     const hasHowToGet = !restricted && Boolean(summary?.hasHowToGet);
     const hasRelicRewards = playable && Boolean(summary?.hasRelicRewards);
-    const hasCraftingTree = playable && Boolean(summary?.hasCraftingTree);
+    const hasCraftingTree = playable && Boolean(catalogId && summary?.hasCraftingTree);
     const hasUsedIn = playable && Boolean(summary?.hasUsedIn);
 
     const [selectedTab, setSelectedTab] = useState<DossierTab | null>(initialTab ?? null);
@@ -555,6 +585,16 @@ function SearchDetailContent(props: SearchDetailProps & {
     const displayName = spoilerSafe.label;
     const isSpoilerConcealed = spoilerSafe.concealed;
 
+    // Blueprints can point to an exact output via the prebuilt summary. Never read blueprint stock as an output job.
+    const blueprintOutput = isBlueprint && summary.blueprintLinks.length === 1 ? summary.blueprintLinks[0] : undefined;
+    const foundryCandidate = isBlueprint ? blueprintOutput?.id : catalogId;
+    const foundryOutputId = !isSpoilerConcealed && hasCraftingTree && detailRef.kind === "item"
+        && !isAppliedEffect && eligibility?.canOwn && foundryCandidate && isFoundryItemId(foundryCandidate)
+        && (!blueprintOutput || (evaluateCatalogRecordEligibility(foundryCandidate).canOwn
+            && !isTimedBoosterEffectId(foundryCandidate)
+            && !isEntitySpoilerConcealed({ catalogId: foundryCandidate, spoilerProtection, completedPrereqs })))
+        ? foundryCandidate : null;
+
     const tabs: Array<{ id: DossierTab; label: string }> = [
         { id: "overview", label: "Overview & Stats" },
         ...(hasHowToGet ? [{ id: "how_to_get" as const, label: "How to Get" }] : []),
@@ -673,8 +713,18 @@ function SearchDetailContent(props: SearchDetailProps & {
                             Reveal Spoiler
                         </button>
                     ) : (
-                        <DossierItemActions detailRef={detailRef} summary={summary} eligibility={eligibility}
-                            isAppliedEffect={isAppliedEffect} isBlueprint={isBlueprint} />
+                        <DossierItemActions
+                            detailRef={detailRef}
+                            summary={summary}
+                            eligibility={eligibility}
+                            isAppliedEffect={isAppliedEffect}
+                            isBlueprint={isBlueprint}
+                            foundryOutputId={foundryOutputId}
+                            onOpenCraftingTree={foundryOutputId && activeTab !== "crafting_tree" ? () => {
+                                setActiveTab("crafting_tree");
+                                rootRef.current?.querySelector<HTMLElement>("#dossier-tab-crafting_tree")?.focus({ preventScroll: true });
+                            } : undefined}
+                        />
                     )}
                 </div>
             </header>

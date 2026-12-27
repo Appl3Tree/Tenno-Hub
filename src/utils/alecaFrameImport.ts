@@ -4,6 +4,7 @@
  */
 import type { AlecaFrameUnresolvedRecord, CustomRivenRecord } from "../domain/types";
 import { projectWeeklyInitiativeRecord } from "../domain/account/weeklyInitiativeSnapshot";
+import { exactAlecaFrameFoundryOutput } from "./alecaFrameCatalogMatch";
 
 const KEY = new TextEncoder().encode("LEO-ALEC\tEO-ALEC");
 const IV = new Uint8Array([49, 50, 70, 71, 66, 51, 54, 45, 76, 69, 51, 45, 113, 61, 57, 0]);
@@ -78,6 +79,9 @@ export interface AlecaFrameInventorySnapshot {
   records: AlecaFrameRecord[];
   unresolvedRecords: AlecaFrameUnresolvedRecord[];
   rivenRecords: CustomRivenRecord[];
+  hasOwnedSections: boolean;
+  /** Pending output copies, separate from ownership. An empty map is a known empty queue. */
+  foundryCounts?: Record<string, number>;
   weeklyGuildVaultBonusInfo?: JsonObject[];
   issues: AlecaFrameIssue[];
   warnings: AlecaFrameIssue[];
@@ -117,7 +121,6 @@ const SUPPORTED_ITEM_SECTIONS = new Set<string>([
 
 export const EXCLUDED_SECTIONS: Record<string, string> = {
   EmailItems: "Inbox attachments are not proof that the items have been claimed.",
-  PendingRecipes: "Foundry jobs are in progress and are not collected inventory.",
   Boosters: "Active booster timers are not a reusable inventory quantity.",
   LoreFragmentScans: "Codex scan progress is progression data.",
   SpectreLoadouts: "Saved Spectre configurations are loadouts, not owned copies.",
@@ -267,6 +270,90 @@ function fingerprintObject(entry: JsonObject): JsonObject | null {
   }
 }
 
+function parsePendingRecipes(
+  source: unknown,
+  sections: Record<string, AlecaFrameSectionSummary>,
+  warnings: AlecaFrameIssue[],
+): Record<string, number> | undefined {
+  if (source === undefined) return undefined;
+  const warn = (index: number, reason: string) => warnings.push({ section: "PendingRecipes", index, path: "", reason });
+  const summary: AlecaFrameSectionSummary = {
+    sourceRecords: Array.isArray(source) ? source.length : 0,
+    importedRecords: 0, importedCopies: 0, unresolvedRecords: 0, unresolvedCopies: 0,
+    rankUnknownRecords: 0, rankUnknownCopies: 0, skippedRecords: 0, failedRecords: 0,
+    excludedRecords: 0, status: "imported",
+    reason: "Verified recipe outputs are tracked In Foundry, not owned inventory.",
+  };
+  sections.PendingRecipes = summary;
+  if (!Array.isArray(source) || source.length > MAX_ARRAY_RECORDS) {
+    summary.status = "unclassified";
+    summary.failedRecords = Array.isArray(source) ? source.length : 1;
+    summary.reason = Array.isArray(source)
+      ? "The Foundry section exceeds the supported record limit."
+      : "The Foundry section is not an array of jobs.";
+    warn(-1, summary.reason);
+    return undefined;
+  }
+
+  const counts: Record<string, number> = {};
+  const addJob = (path: string, index: number) => {
+    const output = exactAlecaFrameFoundryOutput(path);
+    if (!output || output.quantity > MAX_ITEM_QUANTITY) {
+      summary.unresolvedRecords++;
+      warn(index, "No unambiguous blueprint with a trackable item output and yield; Foundry job skipped.");
+      return;
+    }
+    counts[output.catalogId] = (counts[output.catalogId] ?? 0) + output.quantity;
+    summary.importedRecords++;
+    summary.importedCopies += output.quantity;
+  };
+  const jobs = new Map<string, { path: string; index: number } | null>();
+  for (let index = 0; index < source.length; index++) {
+    const entry: unknown = source[index];
+    if (!isObject(entry) || typeof entry.ItemType !== "string" ||
+        !entry.ItemType.startsWith("/Lotus/") || entry.ItemType.length > 512) {
+      summary.failedRecords++;
+      warn(index, "Missing or invalid Foundry recipe ItemType; job skipped.");
+      continue;
+    }
+    if (Object.hasOwn(entry, "ItemCount")) {
+      summary.failedRecords++;
+      warn(index, "Stacked Foundry records are not supported; job skipped.");
+      continue;
+    }
+    const path = entry.ItemType;
+    if (entry.ItemId === undefined) {
+      addJob(path, index);
+      continue;
+    }
+    // The client inventory serializes the pending job's ObjectId as ItemId.$oid.
+    const oid = isObject(entry.ItemId) ? entry.ItemId.$oid : undefined;
+    if (typeof oid !== "string" || !/^[0-9a-f]{24}$/i.test(oid)) {
+      summary.failedRecords++;
+      warn(index, "Unrecognized Foundry job ID format; job skipped.");
+      continue;
+    }
+    const id = oid.toLowerCase();
+    const previous = jobs.get(id);
+    if (previous === undefined) {
+      jobs.set(id, { path, index });
+    } else if (previous?.path === path) {
+      summary.skippedRecords++;
+      warn(index, "Duplicate Foundry job ignored to avoid double-counting.");
+    } else {
+      // Neither recipe can be trusted if one job ID names two different blueprints.
+      summary.unresolvedRecords += previous ? 2 : 1;
+      jobs.set(id, null);
+      warn(index, "Conflicting blueprint identities for the same Foundry job; job skipped.");
+    }
+  }
+  for (const job of jobs.values()) {
+    if (job) addJob(job.path, job.index);
+  }
+  if (summary.failedRecords || summary.unresolvedRecords) summary.status = "partial";
+  return summary.status === "imported" || summary.importedRecords > 0 ? counts : undefined;
+}
+
 export async function parseAlecaFrameInventory(
   input: unknown,
   classify: (path: string, section: string) => AlecaFrameCatalogMatch | null,
@@ -275,9 +362,8 @@ export async function parseAlecaFrameInventory(
   const value = unwrapAlecaFrameInventory(input);
   if (!isObject(value)) throw new Error("Not a supported AlecaFrame inventory snapshot.");
 
-  const presentSupported = [...SUPPORTED_ITEM_SECTIONS].some((section) => Array.isArray(value[section])) ||
-    value.WeeklyGuildVaultBonusInfo !== undefined;
-  if (!presentSupported) {
+  const hasOwnedSections = [...SUPPORTED_ITEM_SECTIONS].some((section) => Array.isArray(value[section]));
+  if (!hasOwnedSections && value.PendingRecipes === undefined && value.WeeklyGuildVaultBonusInfo === undefined) {
     throw new Error("Not a supported AlecaFrame inventory snapshot (no recognized inventory sections).");
   }
 
@@ -301,6 +387,8 @@ export async function parseAlecaFrameInventory(
 
   const issue = (target: AlecaFrameIssue[], section: string, index: number, path: string, reason: string) =>
     target.push({ section, index, path, reason });
+
+  const foundryCounts = parsePendingRecipes(value.PendingRecipes, sections, warnings);
 
   const weeklyGuildVaultBonusSource = value.WeeklyGuildVaultBonusInfo;
   let weeklyGuildVaultBonusInfo: JsonObject[] | undefined;
@@ -693,7 +781,7 @@ export async function parseAlecaFrameInventory(
   const known = new Set([
     ...SUPPORTED_ITEM_SECTIONS,
     ...Object.keys(EXCLUDED_SECTIONS),
-    "WeeklyGuildVaultBonusInfo",
+    "PendingRecipes", "WeeklyGuildVaultBonusInfo",
   ]);
   for (const [section, entries] of Object.entries(value)) {
     if (!Array.isArray(entries) || known.has(section)) continue;
@@ -752,7 +840,8 @@ export async function parseAlecaFrameInventory(
     normalizedUnresolved.reduce((sum, record) => sum + record.quantity, 0) + rivenRecords.size;
   const requiredCoverageSections = [...COUNTED_ITEM_SECTIONS, ...OWNED_ITEM_SECTIONS, ...STACKED_MOD_SECTIONS, ...INDIVIDUAL_MOD_SECTIONS];
   const coverageComplete = requiredCoverageSections.every((section) => sections[section]?.status === "imported") &&
-    Object.values(sections).every((section) => section.status !== "unclassified");
+    Object.values(sections).every((section) => section.status !== "unclassified") &&
+    (!sections.PendingRecipes || sections.PendingRecipes.status === "imported");
 
   return {
     playerLevel: isSafeInteger(playerLevel, 100) ? playerLevel : null,
@@ -761,6 +850,8 @@ export async function parseAlecaFrameInventory(
     records: normalizedRecords,
     unresolvedRecords: normalizedUnresolved,
     rivenRecords: [...rivenRecords.values()].sort((left, right) => left.id.localeCompare(right.id)),
+    hasOwnedSections,
+    ...(foundryCounts !== undefined ? { foundryCounts } : {}),
     ...(weeklyGuildVaultBonusInfo !== undefined ? { weeklyGuildVaultBonusInfo } : {}),
     issues, warnings, sections, excludedSections,
     totalArrayRecords, sourceRecords: totalArrayRecords,
@@ -773,7 +864,7 @@ export async function parseAlecaFrameInventory(
     })),
     importable: issues.length === 0 &&
       (normalizedRecords.length > 0 || normalizedUnresolved.length > 0 || rivenRecords.size > 0 ||
-        weeklyGuildVaultBonusInfo !== undefined),
+        foundryCounts !== undefined || weeklyGuildVaultBonusInfo !== undefined),
     coverageComplete,
   };
 }

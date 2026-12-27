@@ -23,7 +23,7 @@ import { WorkspaceAction, WorkspaceCommandBar, WorkspaceFilterBar, WorkspaceFilt
 import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
 import { getGoalCatalogKindForCatalogId, getOwnedCountForCatalogId } from "../domain/goals/catalogGoals";
-import { buildCatalogSharedRequirementPlan } from "../domain/logic/sharedRequirementCatalog";
+import { buildCatalogSharedRequirementPlan, resolveCatalogPendingCrafts } from "../domain/logic/sharedRequirementCatalog";
 import type { RequirementPlanNode } from "../domain/logic/sharedRequirementEngine";
 import { canShowFarmingCatalogItem } from "../domain/logic/farmingPlannerAccess";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
@@ -87,8 +87,8 @@ function InlineCountEditor(props: { catalogId: string; itemName: string; have: n
 }
 
 // A single requirements-goals row with optional crafting ingredient expansion.
-function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: number; have: number; remaining: number; syndicateLabel?: string }) {
-    const { catalogId, name, totalNeed, have, remaining, syndicateLabel } = props;
+function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: number; have: number; remaining: number; pending?: number; syndicateLabel?: string }) {
+    const { catalogId, name, totalNeed, have, remaining, pending = 0, syndicateLabel } = props;
     const [expanded, setExpanded] = useState(false);
     const [ingredients, setIngredients] = useState<Array<{ catalogId: CatalogId; name: string; count: number }>>([]);
 
@@ -158,6 +158,11 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
                 <div className="flex items-center gap-2 shrink-0">
                     <div className="text-xs font-mono text-[color:var(--wf-text-strong)] font-semibold text-right">
                         {remaining.toLocaleString()} left
+                        {pending > 0 && (
+                            <div className="text-[11px] font-medium text-[color:var(--wf-info)]">
+                                {pending.toLocaleString()} in Foundry
+                            </div>
+                        )}
                     </div>
                     {ingredients.length > 0 && (
                         <button
@@ -440,13 +445,26 @@ export default function Goals() {
 
     const requirementsLines = useMemo(() => {
         if (tab !== "requirements") return [];
+        const pendingById = new Map<string, number>();
+        for (const craft of resolveCatalogPendingCrafts({
+            inventory,
+            completedPrereqs: effectiveCompletedPrereqs,
+            explicitCompletedPrereqs: completedPrereqs,
+            spoilerProtection,
+        }) ?? []) {
+            const canonical = getCanonicalCatalogId(craft.itemId);
+            pendingById.set(canonical, (pendingById.get(canonical) ?? 0) + craft.quantity);
+        }
         const missing = [];
         for (const line of sacrificeLines) {
             const have = getOwnedCountForCatalogId(line.key, inventory);
-            if (have < line.totalNeed) missing.push({ ...line, have, remaining: line.totalNeed - have });
+            if (have < line.totalNeed) {
+                const pending = Math.min(line.totalNeed - have, pendingById.get(getCanonicalCatalogId(line.key)) ?? 0);
+                missing.push({ ...line, have, pending, remaining: line.totalNeed - have });
+            }
         }
         return missing.sort((a, b) => b.remaining - a.remaining || a.name.localeCompare(b.name));
-    }, [tab, sacrificeLines, inventory]);
+    }, [tab, sacrificeLines, inventory, effectiveCompletedPrereqs, completedPrereqs, spoilerProtection]);
 
     return (
         <div className="mx-auto flex w-full max-w-[1760px] min-w-0 flex-col gap-3">
@@ -778,6 +796,7 @@ export default function Goals() {
                                             totalNeed={l.totalNeed}
                                             have={l.have}
                                             remaining={l.remaining}
+                                            pending={l.pending}
                                             syndicateLabel={synLabels || undefined}
                                         />
                                     </div>

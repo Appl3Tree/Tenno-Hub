@@ -51,6 +51,20 @@ describe("computeProfileImportDiff", () => {
         expect(createImportReceipt("Profile Viewing Data JSON", existing, replay).changes).toEqual([]);
     });
 
+    it("reports In Foundry copies added and removed even when the total is unchanged", () => {
+        const cipher = "items:/Lotus/Types/Restoratives/Cipher";
+        const forma = "items:/Lotus/Types/Items/MiscItems/Forma";
+        const base = makeDefaultState();
+        const before = { ...base, inventory: { ...base.inventory, foundryCounts: { [cipher]: 12, [forma]: 2 } } };
+        const after = { ...base, inventory: { ...base.inventory, foundryCounts: { [cipher]: 10, [forma]: 4 } } };
+        expect(createImportReceipt("AlecaFrame lastData.dat", before, after).changes)
+            .toEqual(["In Foundry: +2 copies", "In Foundry: −2 copies"]);
+        expect(computeProfileImportDiff(before, after).newOwnedItemsCount).toBe(0);
+        const clearedBefore = makeDefaultState();
+        const clearedAfter = { ...clearedBefore, inventory: { ...clearedBefore.inventory, foundryCounts: {} } };
+        expect(createImportReceipt("AlecaFrame lastData.dat", clearedBefore, clearedAfter).changes).toEqual([]);
+    });
+
     it("formats calm freshness labels", () => {
         const now = Date.parse("2026-01-10T12:00:00.000Z");
         expect(formatSyncAge("2026-01-10T10:00:00.000Z", now)).toBe("Synced 2h ago");

@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { CustomRivenRecord, Inventory } from "../../domain/types";
 import { ProgressPackSchemaV2 } from "../../store/progressPack";
-import type { AlecaFrameInventorySnapshot } from "../alecaFrameImport";
+import { exactAlecaFrameCatalogMatch } from "../alecaFrameCatalogMatch";
+import { parseAlecaFrameInventory, type AlecaFrameInventorySnapshot } from "../alecaFrameImport";
 import {
   buildAlecaFrameReview,
   reconcileAlecaFrameInventory,
+  summarizeAlecaFrameFoundryChanges,
 } from "../alecaFrameReconcile";
 
 const modPath = "/Lotus/Upgrades/Mods/Rifle/WeaponClipMaxMod";
@@ -15,6 +17,15 @@ const rivenTemplatePath = "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRa
 const rivenTemplateId = "rivens:" + rivenTemplatePath;
 const localOnlyId = "items:/Lotus/Types/Items/MiscItems/LocalOnly";
 const now = "2026-01-01T00:00:00.000Z";
+const cipherId = "items:/Lotus/Types/Restoratives/Cipher";
+const formaId = "items:/Lotus/Types/Items/MiscItems/Forma";
+const hundredCipher = { ItemType: "/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint" };
+const tenCipher = { ItemType: "/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint" };
+const forma = { ItemType: "/Lotus/Types/Recipes/Components/FormaBlueprint" };
+
+function parseSnapshot(source: Record<string, unknown>) {
+  return parseAlecaFrameInventory(source, exactAlecaFrameCatalogMatch, async () => { throw new Error("Unexpected Riven"); });
+}
 
 function riven(id: string, name = "Riven A", value = 100): CustomRivenRecord {
   return {
@@ -71,6 +82,7 @@ function snapshot(): AlecaFrameInventorySnapshot {
       reason: "No exact canonical catalog match.",
     }],
     rivenRecords: [riven("riven-new")],
+    hasOwnedSections: true,
     issues: [],
     warnings: [],
     sections: {},
@@ -226,6 +238,58 @@ describe("AlecaFrame reconciliation", () => {
     const replaced = reconcileAlecaFrameInventory(current, source, "overwrite", new Set(), now);
     expect(replaced.customRivens?.[0].name).toBe("Riven A");
     expect(replaced.customRivens?.[0].createdAtIso).toBe(now);
+  });
+});
+
+describe("AlecaFrame Foundry reconciliation", () => {
+  it("replaces output counts once, without treating pending outputs as ownership", async () => {
+    const current = { ...inventory(), counts: { [cipherId]: 3 }, foundryCounts: { [cipherId]: 20, [formaId]: 2 } };
+    const source = await parseSnapshot({ PendingRecipes: [hundredCipher] });
+    const review = buildAlecaFrameReview(source, current);
+    expect(summarizeAlecaFrameFoundryChanges(review, "merge", new Set())).toEqual({ outputs: 2, addedCopies: 80, removedCopies: 2 });
+    const next = reconcileAlecaFrameInventory(current, source, "merge");
+    expect(next.foundryCounts).toEqual({ [cipherId]: 100 });
+    expect(next.counts).toEqual(current.counts);
+    expect(next.credits).toBe(current.credits);
+    expect(summarizeAlecaFrameFoundryChanges(buildAlecaFrameReview(source, next), "merge", new Set()).outputs).toBe(0);
+    expect(reconcileAlecaFrameInventory(next, source, "merge").foundryCounts).toEqual(next.foundryCounts);
+  });
+
+  it("allows keeping an individual removal and never replaces conflicts in keep-local mode", async () => {
+    const current = { ...inventory(), foundryCounts: { [cipherId]: 20, [formaId]: 2 } };
+    const source = await parseSnapshot({ PendingRecipes: [hundredCipher] });
+    const review = buildAlecaFrameReview(source, current);
+    const formaRemoval = review.foundryRows.find((row) => row.catalogId === formaId)!;
+    expect(formaRemoval).toMatchObject({ localQuantity: 2, snapshotQuantity: 0 });
+    const keep = new Set([formaRemoval.keepKey]);
+    expect(summarizeAlecaFrameFoundryChanges(review, "merge", keep).removedCopies).toBe(0);
+    expect(reconcileAlecaFrameInventory(current, source, "merge", keep).foundryCounts).toEqual({ [cipherId]: 100, [formaId]: 2 });
+    expect(reconcileAlecaFrameInventory(current, source, "keep-local").foundryCounts).toEqual(current.foundryCounts);
+    const newOutput = await parseSnapshot({ PendingRecipes: [forma, hundredCipher] });
+    expect(reconcileAlecaFrameInventory({ ...current, foundryCounts: { [cipherId]: 20 } }, newOutput, "keep-local").foundryCounts)
+      .toEqual({ [cipherId]: 20, [formaId]: 1 });
+  });
+
+  it("preserves absent and partial queues but supports an explicitly empty snapshot", async () => {
+    const current = { ...inventory(), foundryCounts: { [cipherId]: 20, [formaId]: 2 }, alecaFrameUnresolvedRecords: sourceUnresolved() };
+    const absent = await parseSnapshot({ Recipes: [] });
+    expect(reconcileAlecaFrameInventory(current, absent, "overwrite").foundryCounts).toEqual(current.foundryCounts);
+    const partial = await parseSnapshot({ PendingRecipes: [tenCipher, { ItemType: cipherId.slice("items:".length) }] });
+    expect(reconcileAlecaFrameInventory(current, partial, "overwrite").foundryCounts).toEqual(current.foundryCounts);
+    const higherPartial = await parseSnapshot({ PendingRecipes: [hundredCipher, null] });
+    expect(reconcileAlecaFrameInventory(current, higherPartial, "overwrite").foundryCounts).toEqual({ [cipherId]: 100, [formaId]: 2 });
+
+    const empty = await parseSnapshot({ PendingRecipes: [] });
+    expect(empty.importable).toBe(true);
+    expect(summarizeAlecaFrameFoundryChanges(buildAlecaFrameReview(empty, current), "overwrite", new Set()))
+      .toEqual({ outputs: 2, addedCopies: 0, removedCopies: 22 });
+    const cleared = reconcileAlecaFrameInventory(current, empty, "overwrite");
+    expect(cleared.foundryCounts).toEqual({});
+    expect(cleared.alecaFrameUnresolvedRecords).toEqual(current.alecaFrameUnresolvedRecords);
+    expect(reconcileAlecaFrameInventory(current, empty, "keep-local").foundryCounts).toEqual(current.foundryCounts);
+    expect(reconcileAlecaFrameInventory({ ...inventory(), foundryCounts: undefined }, empty, "overwrite").foundryCounts).toEqual({});
+    expect(reconcileAlecaFrameInventory({ ...inventory(), foundryCounts: undefined }, empty, "keep-local").foundryCounts).toBeUndefined();
+    expect(reconcileAlecaFrameInventory({ ...inventory(), foundryCounts: undefined }, absent, "overwrite").foundryCounts).toBeUndefined();
   });
 });
 

@@ -142,6 +142,20 @@ export function createImportReceipt(source: string, before: UserStateV2, after: 
     if (before.inventory !== after.inventory) {
         const local = before.inventory;
         const applied = after.inventory;
+        const beforeFoundry = local.foundryCounts;
+        const afterFoundry = applied.foundryCounts;
+        if (beforeFoundry !== afterFoundry) {
+            let added = 0;
+            let removed = 0;
+            if (afterFoundry) {
+                for (const id in afterFoundry) added += Math.max(0, afterFoundry[id]! - (beforeFoundry?.[id] ?? 0));
+            }
+            if (beforeFoundry) {
+                for (const id in beforeFoundry) removed += Math.max(0, beforeFoundry[id]! - (afterFoundry?.[id] ?? 0));
+            }
+            if (added) changes.push(`In Foundry: +${added.toLocaleString()} copies`);
+            if (removed) changes.push(`In Foundry: −${removed.toLocaleString()} copies`);
+        }
         if (!sameValue(local.customRivens ?? EMPTY_RECORDS, applied.customRivens ?? EMPTY_RECORDS, RIVEN_SAVE_TIMES)) changes.push("Rivens");
         if (!sameValue(local.alecaFrameUnresolvedRecords ?? EMPTY_RECORDS, applied.alecaFrameUnresolvedRecords ?? EMPTY_RECORDS)) {
             changes.push("Unresolved AlecaFrame records");

@@ -137,6 +137,20 @@ describe("Rhino Prime exact component blueprint identities", () => {
             expect(itemIds.has(part.blueprintId)).toBe(true);
         }
 
+        const withPendingNeuroptics = buildRelicGoalItemIds({
+            goals: [{
+                id: "fixture-rhino-prime",
+                type: "item",
+                catalogId: FRAME_ID,
+                qty: 1,
+                isActive: true,
+            }],
+            inventory: { counts: {}, foundryCounts: { [PRIME_PARTS[0].outputId]: 1 } },
+        });
+        expect(withPendingNeuroptics.has(PRIME_PARTS[0].blueprintId)).toBe(false);
+        expect(withPendingNeuroptics.has(PRIME_PARTS[1].blueprintId)).toBe(true);
+        expect(withPendingNeuroptics.has(PRIME_PARTS[2].blueprintId)).toBe(true);
+
         const scored = scoreRelicsForItems(itemIds);
         const matchedIds = new Set(scored.flatMap((row) => row.matchedItems.map((item) => item.catalogId)));
         for (const part of PRIME_PARTS) {

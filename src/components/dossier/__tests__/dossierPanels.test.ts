@@ -235,7 +235,7 @@ describe("Dossier parity", () => {
         expect($("[role='tab']").map((_, tab) => $(tab).text()).get()).toEqual(["Overview & Stats"]);
         const banner = $("[data-testid='non-playable-record-banner']");
         expect(banner.find("h4").text()).toBe(label);
-        expect($("a[href*='warframe.market'], [aria-label='Increase owned count'], a[href*='build-planner']").length).toBe(0);
+        expect($("a[href*='warframe.market'], [aria-label='Increase owned count'], a[href*='build-planner'], header button[aria-controls='dossier-panel-crafting_tree']").length).toBe(0);
         expect($("button").map((_, button) => $(button).text()).get()).not.toContain("Pin goal");
         if (target) expect(banner.find(link("item", target)).text()).toBe("Orokin Reactor Blueprint");
         else expect(banner.find("a").length).toBe(0);
@@ -391,9 +391,9 @@ describe("Foundry dossier", () => {
             [id("Akbronco Prime Blueprint")]: 1, [id("Akbronco Prime Link")]: 1,
             [broncoBlueprint]: 2, [barrel]: 1, [receiver]: 1, [OROKIN_CELL]: 13,
         };
-        function renderWith(counts: Record<string, number>, credits = 100_000) {
+        function renderWith(counts: Record<string, number>, credits = 100_000, foundryCounts?: Record<string, number>) {
             const profile = useTrackerStore.getState().state;
-            useTrackerStore.setState({ state: { ...profile, inventory: { ...profile.inventory, counts, credits },
+            useTrackerStore.setState({ state: { ...profile, inventory: { ...profile.inventory, counts, credits, foundryCounts },
                 prereqs: { ...profile.prereqs, completed: prerequisites } } });
             return renderFoundry(akbronco);
         }
@@ -410,6 +410,11 @@ describe("Foundry dossier", () => {
         expect(shortage("button[aria-label='Increase owned Bronco Prime Barrel']").length).toBeGreaterThan(0);
         expect(shortage("button[aria-label='Increase owned Bronco Prime Receiver']").length).toBeGreaterThan(0);
         expect(shortage("button[aria-label*='Relic']")).toHaveLength(0);
+
+        const queued = renderWith({ ...counts, [bronco]: 0, [OROKIN_CELL]: 5 }, 100_000, { [bronco]: 1 });
+        expect(queued("h2").first().text()).toBe("Still Needed (1 item)");
+        expect(queued.root().text()).toMatch(/0 \/ 2 owned\s*· 1 in Foundry/);
+        expect(queued.root().text()).toContain("Owned 5 / 10 · Need 5");
 
         const partial = renderWith({ ...counts, [bronco]: 1 });
         expect(partial("h2").first().text()).toBe("Craft components first");
@@ -428,6 +433,96 @@ describe("Foundry dossier", () => {
         expect($.root().text()).toContain("Nano Spores");
         expect($.root().text()).toContain("36,000");
         expect($.root().text()).not.toContain("400 Salvage");
+    });
+
+    it("renders Forma Foundry header state and single Claim controls across Overview and Crafting Tree", () => {
+        const formaRef: SearchDetailRef = { kind: "item", id: FORMA.slice("items:".length) };
+        const emptyHeader = markup(createElement(SearchDetail, { detailRef: formaRef }));
+        expect(emptyHeader("[role='tab'][aria-selected='true']").text()).toBe("Overview & Stats");
+        expect(emptyHeader("header button").map((_, el) => emptyHeader(el).text()).get()).toContain("Open Foundry");
+        expect(emptyHeader("header button").filter((_, el) => /Claim/.test(emptyHeader(el).text()))).toHaveLength(0);
+
+        useTrackerStore.setState({
+            state: {
+                ...defaultProfile,
+                inventory: { ...defaultProfile.inventory, foundryCounts: { [FORMA]: 1 } },
+            },
+        });
+
+        const header = markup(createElement(SearchDetail, { detailRef: formaRef }));
+        expect(header("[role='tab'][aria-selected='true']").text()).toBe("Overview & Stats");
+        expect(header("header button").map((_, el) => header(el).text()).get()).toContain("1 in Foundry");
+        expect(header("header button").filter((_, el) => /Claim/.test(header(el).text()))).toHaveLength(0);
+
+        const overview = renderOverview(FORMA);
+        expect(overview("[role='group'][aria-label='Foundry tracking for Forma']").text()).toContain("1 in Foundry");
+        expect(overview("button").map((_, el) => overview(el).text()).get()).toEqual(
+            expect.arrayContaining(["Add to Foundry", "Remove 1 from Foundry", "Claim 1 to Owned"]),
+        );
+        expect(overview("button").filter((_, el) => /Claim/.test(overview(el).text()))).toHaveLength(1);
+
+        const tree = renderFoundry(FORMA);
+        expect(tree("[role='group'][aria-label='Foundry tracking for Forma']").text()).toContain("1 in Foundry");
+        expect(tree("button").filter((_, el) => /Claim/.test(tree(el).text()))).toHaveLength(1);
+        expect(tree.root().text()).toContain("Forma Blueprint");
+        expect(tree.root().text()).toContain("Orokin Cell");
+        expect(tree.root().text()).toContain("35,000 Credits");
+    });
+
+    it("tracks 100x Cipher Blueprint output quantity in Foundry rather than blueprint stock", () => {
+        const blueprint = "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint";
+        const cipher = "items:/Lotus/Types/Restoratives/Cipher";
+        useTrackerStore.setState({
+            state: {
+                ...defaultProfile,
+                inventory: {
+                    ...defaultProfile.inventory,
+                    counts: { [blueprint]: 1 },
+                    foundryCounts: { [cipher]: 100 },
+                },
+            },
+        });
+
+        const detailRef: SearchDetailRef = { kind: "item", id: blueprint.slice("items:".length) };
+        const header = markup(createElement(SearchDetail, { detailRef }));
+        expect(header("button").map((_, el) => header(el).text()).get()).toContain("100 in Foundry");
+
+        const overview = renderOverview(blueprint);
+        expect(overview("[role='group'][aria-label^='Foundry tracking']")).toHaveLength(0);
+
+        const tree = renderFoundry(blueprint);
+        expect(tree.root().text()).toContain("Crafted Output · Cipher");
+        expect(tree("[role='group'][aria-label='Foundry tracking for Cipher']").text()).toContain("100 in Foundry");
+        expect(tree("button").map((_, el) => tree(el).text()).get()).toEqual(
+            expect.arrayContaining(["Add to Foundry (+100)", "Remove 100 from Foundry", "Claim 100 to Owned"]),
+        );
+    });
+
+    it("discloses no Foundry controls on non-craftable, upgrade, currency, or spoiler-protected dossiers", () => {
+        for (const detailRef of [
+            { kind: "item", id: "currency:endo" },
+            { kind: "item", id: AYA.slice("items:".length) },
+            { kind: "mod", id: VIGILANTE_ARMAMENTS },
+            { kind: "arcane", id: ARCANE_ENERGIZE },
+        ] as const) {
+            const $ = markup(createElement(SearchDetail, { detailRef }));
+            expect($("header button[aria-controls='dossier-panel-crafting_tree']")).toHaveLength(0);
+            expect($("button").filter((_, el) => /Foundry|Claim/.test($(el).text()))).toHaveLength(0);
+        }
+
+        const id = "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon";
+        useTrackerStore.setState({
+            state: {
+                ...defaultProfile,
+                inventory: { ...defaultProfile.inventory, foundryCounts: { [`items:${id}`]: 2 } },
+                prereqs: { completed: {} },
+            },
+        });
+
+        const $ = markup(createElement(SearchDetail, { detailRef: { kind: "item", id } }));
+        expect($("#search-detail-title").text()).toBe("Protected Item");
+        expect($("header button[aria-controls='dossier-panel-crafting_tree']")).toHaveLength(0);
+        expect($("header").text()).not.toContain("in Foundry");
     });
 });
 

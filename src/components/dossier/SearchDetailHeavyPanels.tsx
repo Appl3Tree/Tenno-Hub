@@ -3,7 +3,8 @@ import { buildRouteHash } from "../../app/routeHash";
 import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { getSyndicateVendorPrice, parseSyndicateVendorLabel } from "../../catalog/sources/syndicateVendorPricing";
-import { getCanonicalCatalogId } from "../../domain/catalog/catalogIdentity";
+import { evaluateCatalogRecordEligibility } from "../../domain/catalog/acquisitionEligibility";
+import { getCanonicalCatalogId, getRecordedOwnedStock } from "../../domain/catalog/catalogIdentity";
 import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { getLoadedInventoryMeta } from "../../domain/catalog/inventoryMetaLoader";
 import { loadEntityDetail, type EntityDetail } from "../../domain/catalog/entityDetailsLoader";
@@ -18,11 +19,14 @@ import {
 import type { CodexIndexEntry, CodexProvenanceEntry } from "../../domain/codex/codexTypes";
 import type { CodexReleasePrecision, CodexReleaseRecord, CodexReleaseRegistry } from "../../domain/codex/releaseVersion";
 import { getActiveGoalDemandState } from "../../domain/dossier/dossierCrossRefs";
-import { getRecordedOwnedStock } from "../../domain/catalog/catalogIdentity";
-import { resolveExactArcaneInventory } from "../../domain/logic/arcaneInventory";
-import { getModRankInventorySnapshot } from "../../domain/logic/modInventory";
+import { getFoundryCount, isFoundryItemId } from "../../domain/items/foundryInventory";
 import { formatFoundryDuration, hasUnconfirmedFoundryCredits, orderFoundryRecipeBatches } from "../../domain/items/foundryRecipePolicy";
 import { getExactProductionRecipeForBlueprint } from "../../domain/items/productionFarmingRecipes";
+import { isTimedBoosterEffectId } from "../../domain/items/timedBoosterEffects";
+import { resolveExactArcaneInventory } from "../../domain/logic/arcaneInventory";
+import { canShowFarmingCatalogItem } from "../../domain/logic/farmingPlannerAccess";
+import { getModRankInventorySnapshot } from "../../domain/logic/modInventory";
+import { isEntitySpoilerConcealed } from "../../domain/logic/spoilerVisibility";
 import { buildCatalogSharedRequirementPlan, getWfcdRequirementRecipes } from "../../domain/logic/sharedRequirementCatalog";
 import {
     buildFoundryCraftingPlan, collectFoundryStillNeeded, collectReusableBlueprintIds, summarizeFoundryReadiness,
@@ -45,6 +49,7 @@ import { computePlatPer100Ducats, formatMarketPriceTooltip, formatPlatPrice, loo
 import { useTrackerStore } from "../../store/store";
 import { formatSourceDisplayLabel } from "../../utils/sourceLabels";
 import { ItemAcquisitionMethods } from "../acquisition/ItemAcquisitionMethods";
+import { FoundryControls } from "../collection/FoundryControls";
 import { CatalogHeroArt, CatalogThumb, type CatalogThumbSize } from "../media/CatalogThumb";
 import ArcaneRankInventoryEditor from "../ArcaneRankInventoryEditor";
 import ModRankInventoryEditor from "../ModRankInventoryEditor";
@@ -56,7 +61,7 @@ import {
     type GroupedSourceEntry,
 } from "../sources/groupedSourceHelpers";
 import { WorkspaceAction, WorkspaceSection } from "../workspace/WorkspaceChrome";
-import type { DossierSummaryEntry } from "./dossierPrebuiltProjection";
+import { getAcquisitionItemDisplayName, type DossierSummaryEntry } from "./dossierPrebuiltProjection";
 import { RelicRewardsPanel, type RelicRewardsView } from "./RelicRewardsPanel";
 
 const DossierRelationships = lazy(() => import("./DossierRelationships"));
@@ -756,7 +761,10 @@ function resolveCraftingNodeStatus(node: CraftingNode): { label: string; tone: s
         return { label: baseLabel, tone: "border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]" };
     }
     if (node.status === "pending") {
-        return { label: baseLabel, tone: "border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]" };
+        return {
+            label: node.pending > 0 ? baseLabel : "Parts in Foundry",
+            tone: "border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]",
+        };
     }
     return { label: baseLabel, tone: "border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]" };
 }
@@ -1197,6 +1205,13 @@ export function SearchDetailOverviewPanel(props: {
     const ducats = summary.ducats ?? (typeof entry?.ducats === "number" ? entry.ducats : null);
     const primeSet = detailRef.kind === "item" && summary.isPrime && summary.isBuiltPrimeEquipmentPath && !isTradable;
     const showMarketStats = !nonPlayableInfo && !isAppliedEffect && (isTradable || primeSet);
+    const overviewBatchQuantity = useMemo(() => {
+        if (detailRef.kind !== "item" || isAppliedEffect || !canOwn || !summary.hasCraftingTree || !catalogId) return null;
+        // A blueprint dossier can have a Crafting Tree, but only its output has a recipe keyed by its own ID.
+        const recipes = getWfcdRequirementRecipes()[catalogId];
+        const qty = recipes && orderFoundryRecipeBatches(recipes)[0]?.outputQuantity;
+        return typeof qty === "number" && Number.isSafeInteger(qty) && qty > 0 ? qty : null;
+    }, [canOwn, catalogId, detailRef.kind, isAppliedEffect, summary.hasCraftingTree]);
 
     return (
         <div className="grid gap-5 pt-1 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start">
@@ -1246,7 +1261,7 @@ export function SearchDetailOverviewPanel(props: {
                             <div className="font-medium text-[color:var(--wf-text-strong)]">
                                 {activeNeed.totalDemand} needed
                                 {activeNeed.inventoryRecorded ? ` · ${activeNeed.ownedAllocated} owned and allocated` : ""}
-                                {activeNeed.pending > 0 ? ` · ${activeNeed.pending} pending` : ""}
+                                {activeNeed.pending > 0 ? ` · ${activeNeed.pending.toLocaleString()} in Foundry` : ""}
                                 {activeNeed.planned > 0 ? ` · ${activeNeed.planned} planned` : ""}
                                 {activeNeed.remainingToPlan > 0 ? ` · ${activeNeed.remainingToPlan} still to plan` : ""}
                             </div>
@@ -1419,7 +1434,9 @@ export function SearchDetailOverviewPanel(props: {
                             ? "Record exact owned copies at each Arcane rank."
                             : detailRef.kind === "mod"
                                 ? "Record copies owned at each mod rank."
-                                : "Update owned count and mastery."}
+                                : overviewBatchQuantity !== null
+                                    ? "Update owned count, Foundry tracking, and mastery."
+                                    : "Update owned count and mastery."}
                     >
                         {arcaneInventory ? (
                             <ArcaneRankInventoryEditor
@@ -1448,6 +1465,15 @@ export function SearchDetailOverviewPanel(props: {
                                     }}
                                     decreaseDisabled={ownedCount <= 0}
                                 />
+                                {overviewBatchQuantity !== null && catalogId && (
+                                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3.5">
+                                        <FoundryControls
+                                            catalogId={catalogId}
+                                            batchQuantity={overviewBatchQuantity}
+                                            itemName={summary.name}
+                                        />
+                                    </div>
+                                )}
                                 {detailRef.kind === "mod" ? (
                                     <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3.5">
                                         <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Owned rank inventory</div>
@@ -1600,7 +1626,7 @@ export function SearchDetailCraftingTreePanel(props: {
     }
     const setCount = useTrackerStore((s) => s.setCount);
     const inventory = useTrackerStore((s) => s.state.inventory);
-    const { counts, credits: inventoryCredits } = inventory;
+    const { counts, credits: inventoryCredits, foundryCounts } = inventory;
     const baseCompletedPrereqs = useTrackerStore((s) => s.state.prereqs?.completed ?? EMPTY_PREREQS);
     const syndicates = useTrackerStore((s) => s.state.syndicates ?? EMPTY_SYNDICATES);
     const masteryRank = useTrackerStore((s) => s.state.player?.masteryRank ?? null);
@@ -1617,26 +1643,38 @@ export function SearchDetailCraftingTreePanel(props: {
     const choices = useMemo(() => isBlueprint ? [] : orderFoundryRecipeBatches(recipes[catalogId] ?? []), [catalogId, isBlueprint, recipes]);
     const reusableBlueprintIds = useMemo(() => collectReusableBlueprintIds(recipes), [recipes]);
     const plan = useMemo(() => buildFoundryCraftingPlan({
-        catalogId, isBlueprint, counts, credits: inventoryCredits, completedPrereqs,
+        catalogId, isBlueprint, counts, foundryCounts, credits: inventoryCredits, completedPrereqs,
         explicitCompletedPrereqs: baseCompletedPrereqs, spoilerProtection, vaultTrader,
         recipesByOutput: recipes, buildPlan: buildCatalogSharedRequirementPlan, getSourceGroup,
         preferredRecipeId: selectedRecipeId,
-    }), [catalogId, isBlueprint, counts, inventoryCredits, completedPrereqs, baseCompletedPrereqs,
+    }), [catalogId, isBlueprint, counts, foundryCounts, inventoryCredits, completedPrereqs, baseCompletedPrereqs,
         spoilerProtection, vaultTrader, recipes, selectedRecipeId]);
     const craftingTree = plan.nodes;
     const stillNeededList = useMemo(() => collectFoundryStillNeeded(craftingTree, { reusableBlueprintIds }), [craftingTree, reusableBlueprintIds]);
     const readiness = summarizeFoundryReadiness({ nodes: craftingTree, stillNeeded: stillNeededList,
         rootStatus: plan.rootStatus, missingCredits: plan.missingCredits });
     const { state } = readiness;
+    const waitingOnFoundryComponents = state === "not-ready" && plan.rootStatus === "pending";
     const readinessLabel = state === "ready" ? "Ready to Craft in Foundry"
         : state === "missing-materials" ? `Still Needed (${readiness.missingCount} item${readiness.missingCount === 1 ? "" : "s"})`
         : state === "missing-credits" ? "More Credits needed"
         : state === "craft-components-first" ? "Craft components first"
+        : waitingOnFoundryComponents ? "Waiting on components in Foundry"
         : state === "materials-accounted-for" ? "Materials accounted for" : "Not ready to craft";
     const [treeExpandCommand, setTreeExpandCommand] = useState<TreeExpandCommand>({ mode: "default", version: 0 });
     const buildDurationLabel = formatFoundryDuration(plan.recipe ? plan.recipe.buildTimeSeconds : props.summary.buildTimeSeconds);
     const buildCredits = plan.recipe ? plan.recipe.buildCredits : props.summary.buildCredits;
-    const batchQuantity = plan.recipe?.outputQuantity ?? 1;
+    const rawBatchQuantity = plan.recipe?.outputQuantity;
+    const batchQuantity = typeof rawBatchQuantity === "number" && Number.isSafeInteger(rawBatchQuantity) && rawBatchQuantity > 0
+        ? rawBatchQuantity : null;
+    const outputId = plan.recipe?.outputItemId;
+    const canTrackOutput = outputId && batchQuantity !== null && isFoundryItemId(outputId)
+        && !isTimedBoosterEffectId(outputId) && evaluateCatalogRecordEligibility(outputId).canOwn
+        && (!isBlueprint || (canShowFarmingCatalogItem(outputId, baseCompletedPrereqs, spoilerProtection)
+            && !isEntitySpoilerConcealed({ catalogId: outputId, spoilerProtection, completedPrereqs: baseCompletedPrereqs })));
+    const outputName = canTrackOutput && isBlueprint
+        ? props.summary.blueprintLinks.find(link => link.id === outputId)?.name ?? getAcquisitionItemDisplayName(outputId)
+        : props.summary.name;
 
     return (
         <div className="space-y-4">
@@ -1661,7 +1699,7 @@ export function SearchDetailCraftingTreePanel(props: {
                                 Build Cost: {buildCredits.toLocaleString()} Credits
                             </span>
                         ) : null}
-                        {batchQuantity > 1 && <span className="font-medium tabular-nums">Batch Yield: {batchQuantity.toLocaleString()}×</span>}
+                        {batchQuantity !== null && batchQuantity > 1 && <span className="font-medium tabular-nums">Batch Yield: {batchQuantity.toLocaleString()}×</span>}
                         {plan.recipe && hasUnconfirmedFoundryCredits(plan.recipe) && (
                             <span className="text-[color:var(--wf-warning)]">Credits unconfirmed (Plus: 0 · Wiki: 5,000)</span>
                         )}
@@ -1676,6 +1714,22 @@ export function SearchDetailCraftingTreePanel(props: {
                     </button>)}
                 </div>}
 
+                {canTrackOutput && (
+                    <div className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-3">
+                        {isBlueprint && (
+                            <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                                Crafted Output{outputName ? ` · ${outputName}` : ""}
+                            </div>
+                        )}
+                        <FoundryControls catalogId={outputId} batchQuantity={batchQuantity} itemName={outputName} />
+                        {getFoundryCount(foundryCounts, outputId) > 0 && (
+                            <p className="mt-2 text-xs text-[color:var(--wf-text-muted)]">
+                                The recipe preview shows requirements for one additional batch.
+                            </p>
+                        )}
+                    </div>
+                )}
+
                 {plan.missingCredits > 0 && <p className="mt-3 text-sm text-[color:var(--wf-warning)]">
                     Need {plan.missingCredits.toLocaleString()} more Credits.
                 </p>}
@@ -1687,7 +1741,7 @@ export function SearchDetailCraftingTreePanel(props: {
                         ))}
                     </ul>
                 )}
-                {state === "not-ready" && <p className="mt-3 text-sm text-[color:var(--wf-text-muted)]">Check the component tree and crafting requirements.</p>}
+                {state === "not-ready" && !waitingOnFoundryComponents && <p className="mt-3 text-sm text-[color:var(--wf-text-muted)]">Check the component tree and crafting requirements.</p>}
                 {state === "missing-materials" && (
                     <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                         {stillNeededList.map((need) => {
@@ -1718,12 +1772,13 @@ export function SearchDetailCraftingTreePanel(props: {
                                                 <div className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{need.name}</div>
                                             )}
                                             <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
-                                                {need.owned === null ? `Stock unrecorded · Requires ${need.required.toLocaleString()}` : <>
-                                                    Owned {need.owned.toLocaleString()} / {need.required.toLocaleString()} ·{" "}
-                                                    <span className="font-semibold text-[color:var(--wf-warning)]">
-                                                        Need {need.missing.toLocaleString()}
-                                                    </span>
-                                                </>}
+                                                {need.owned === null
+                                                    ? `Stock unrecorded · Requires ${need.required.toLocaleString()}`
+                                                    : `Owned ${need.owned.toLocaleString()} / ${need.required.toLocaleString()}`}
+                                                {need.pending > 0 && <span className="text-[color:var(--wf-info)]"> · {need.pending.toLocaleString()} in Foundry</span>}
+                                                {(need.owned !== null || need.pending > 0) && <> · <span className="font-semibold text-[color:var(--wf-warning)]">
+                                                    {need.owned === null ? "Check stock for" : "Need"} {need.missing.toLocaleString()}
+                                                </span></>}
                                             </div>
                                             {need.sourceHint ? (
                                                 <div className="mt-0.5 truncate text-[11px] text-[color:var(--wf-text-dim)]">

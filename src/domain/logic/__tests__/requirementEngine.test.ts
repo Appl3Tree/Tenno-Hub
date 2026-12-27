@@ -252,4 +252,154 @@ describe("shared Farming Planner integration", () => {
 
         expect(snapOtherFalse).not.toBe(snapLockedHeart);
     });
+
+    it("allocates pending Foundry outputs once across goals, updates demand/craftability on claim, and lists off-goal queue without active goals", () => {
+        const RHINO_PRIME = "items:/Lotus/Powersuits/Rhino/RhinoPrime";
+        const RHINO_BP = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeBlueprint";
+        const RHINO_NEURO = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeHelmetComponent";
+        const RHINO_NEURO_BP = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeHelmetBlueprint";
+        const RHINO_CHASSIS = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeChassisComponent";
+        const RHINO_SYSTEMS = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeSystemsComponent";
+        const OROKIN_CELL = "items:/Lotus/Types/Items/MiscItems/OrokinCell";
+        const RUBEDO = "items:/Lotus/Types/Items/MiscItems/Rubedo";
+        const FORMA = "items:/Lotus/Types/Items/MiscItems/Forma";
+        const TAU_RESOURCE = "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon";
+
+        // 1. Two goals both want Rhino Prime Neuroptics while only 1 is pending in Foundry (plus off-goal Forma).
+        const baseCounts = {
+            [RHINO_BP]: 1,
+            [RHINO_CHASSIS]: 1,
+            [RHINO_SYSTEMS]: 1,
+            [OROKIN_CELL]: 3,
+        };
+        const pendingInventory = {
+            counts: baseCounts,
+            foundryCounts: { [RHINO_NEURO]: 1, [FORMA]: 2 },
+            credits: 100_000,
+            platinum: 0,
+        };
+        const goals = [
+            { id: "goal-rhino", type: "item", catalogId: RHINO_PRIME, qty: 1, isActive: true, priority: 2 },
+            { id: "goal-neuro", type: "item", catalogId: RHINO_NEURO, qty: 1, isActive: true, priority: 1 },
+        ];
+
+        const pendingReqs = buildRequirementsSnapshot({
+            syndicates: [],
+            goals,
+            completedPrereqs: {},
+            inventory: pendingInventory,
+            spoilerProtection: false,
+        });
+        const pendingFarming = buildFarmingSnapshot({
+            requirements: pendingReqs,
+            completedPrereqs: {},
+            spoilerProtection: false,
+        });
+
+        // Rhino Prime's Neuroptics is pending (not owned), so Rhino Prime must NOT be Craftable Now or owned.
+        expect(pendingReqs.sharedPlan?.goals[0]).toMatchObject({ itemId: RHINO_PRIME, owned: 0, status: "pending" });
+        expect(pendingFarming.craftableNow).toEqual([]);
+        // Only the second goal expands Neuroptics recipe (750 Rubedo for 1 copy, never 1,500 for 2; 1 Neuroptics BP).
+        const rubedoTarget = [...pendingFarming.targeted, ...pendingFarming.hidden].find((line) => line.key === RUBEDO);
+        expect(rubedoTarget?.remaining).toBe(750);
+        const neuroBpLine = pendingReqs.itemLines.find((line) => line.key === RHINO_NEURO_BP);
+        expect(neuroBpLine).toMatchObject({ totalNeed: 1, remainingToPlan: 1 });
+        // Foundry In Progress shows one row per canonical item including off-goal Forma, not per-goal allocations.
+        expect(pendingFarming.pending).toEqual([
+            { key: FORMA, name: "Forma", quantity: 2 },
+            { key: RHINO_NEURO, name: "Rhino Prime Neuroptics", quantity: 1 },
+        ]);
+
+        // 2. Claiming Rhino Prime Neuroptics moves it to owned without mutating credits/ingredients and unlocks Craftable Now for Rhino Prime.
+        const claimedReqs = buildRequirementsSnapshot({
+            syndicates: [],
+            goals,
+            completedPrereqs: {},
+            inventory: {
+                counts: { ...baseCounts, [RHINO_NEURO]: 1 },
+                foundryCounts: { [FORMA]: 2 },
+                credits: 100_000,
+                platinum: 0,
+            },
+            spoilerProtection: false,
+        });
+        const claimedFarming = buildFarmingSnapshot({
+            requirements: claimedReqs,
+            completedPrereqs: {},
+            spoilerProtection: false,
+        });
+        expect(claimedFarming.craftableNow).toContainEqual(expect.objectContaining({ key: RHINO_PRIME, quantity: 1, goalId: "goal-rhino" }));
+        expect(claimedFarming.pending).toEqual([{ key: FORMA, name: "Forma", quantity: 2 }]);
+
+        // 3. Zero active goals still surfaces the tracked Foundry queue while applying spoiler policy.
+        const emptyGoalProtectedReqs = buildRequirementsSnapshot({
+            syndicates: [],
+            goals: [],
+            completedPrereqs: {},
+            explicitCompletedPrereqs: {},
+            inventory: { counts: {}, foundryCounts: { [FORMA]: 2, [TAU_RESOURCE]: 1 }, credits: 0, platinum: 0 },
+            spoilerProtection: true,
+        });
+        const emptyGoalProtectedFarming = buildFarmingSnapshot({
+            requirements: emptyGoalProtectedReqs,
+            completedPrereqs: {},
+            explicitCompletedPrereqs: {},
+            spoilerProtection: true,
+        });
+        expect(emptyGoalProtectedFarming.pending).toEqual([{ key: FORMA, name: "Forma", quantity: 2 }]);
+
+        const emptyGoalRevealedReqs = buildRequirementsSnapshot({
+            syndicates: [],
+            goals: [],
+            completedPrereqs: {},
+            explicitCompletedPrereqs: {},
+            inventory: { counts: {}, foundryCounts: { [FORMA]: 2, [TAU_RESOURCE]: 1 }, credits: 0, platinum: 0 },
+            spoilerProtection: false,
+        });
+        const emptyGoalRevealedFarming = buildFarmingSnapshot({
+            requirements: emptyGoalRevealedReqs,
+            completedPrereqs: {},
+            explicitCompletedPrereqs: {},
+            spoilerProtection: false,
+        });
+        expect(emptyGoalRevealedFarming.pending).toEqual([
+            { key: TAU_RESOURCE, name: "Distilled Lashali", quantity: 1 },
+            { key: FORMA, name: "Forma", quantity: 2 },
+        ]);
+
+        // 4. Syndicate sacrifice uses unallocated pending without double-allocating pending already used by personal goals.
+        // Steel Meridian rank 1 -> rank 2 requires 1 Forma.
+        const syndicateCovered = buildRequirementsSnapshot({
+            syndicates: [{ id: SY.STEEL_MERIDIAN, name: "Steel Meridian", rank: 1 }],
+            goals: [],
+            completedPrereqs: {},
+            inventory: { counts: {}, foundryCounts: { [FORMA]: 1 }, credits: 0, platinum: 0 },
+            syndicateScope: "nextOnly",
+            spoilerProtection: false,
+        });
+        const formaSacrificeLine = syndicateCovered.itemLines.find((line) => line.key === FORMA);
+        expect(formaSacrificeLine).toMatchObject({ have: 0, remaining: 1, pending: 1, remainingToPlan: 0 });
+        const syndicateCoveredFarming = buildFarmingSnapshot({
+            requirements: syndicateCovered,
+            completedPrereqs: {},
+            spoilerProtection: false,
+        });
+        expect([...syndicateCoveredFarming.targeted, ...syndicateCoveredFarming.hidden].some((line) => line.key === FORMA)).toBe(false);
+
+        const sharedWithPersonal = buildRequirementsSnapshot({
+            syndicates: [{ id: SY.STEEL_MERIDIAN, name: "Steel Meridian", rank: 1 }],
+            goals: [{ id: "personal-forma", type: "item", catalogId: FORMA, qty: 1, isActive: true }],
+            completedPrereqs: {},
+            inventory: { counts: {}, foundryCounts: { [FORMA]: 1 }, credits: 0, platinum: 0 },
+            syndicateScope: "nextOnly",
+            spoilerProtection: false,
+        });
+        expect(sharedWithPersonal.itemLines.find((line) => line.key === FORMA)).toMatchObject({
+            totalNeed: 2,
+            have: 0,
+            remaining: 2,
+            pending: 1,
+            remainingToPlan: 1,
+        });
+    });
 });

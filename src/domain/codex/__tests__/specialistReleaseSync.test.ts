@@ -13,6 +13,18 @@ it("round-trips an Inventory catalog search with its weapon class, ownership, so
     expect(parseSpecialistBrowseParams("inventory", parseRouteHash(hash)!.params)).toEqual(state);
 });
 
+it("preserves In Foundry through Inventory hashes without applying it to Safe to Sell, Mods, or Arcanes", () => {
+    const state = parseSpecialistBrowseParams("inventory", new URLSearchParams("tab=warframesVehicles&own=foundry"));
+    const hash = buildRouteHash("inventory", serializeSpecialistBrowseParams("inventory", state));
+    expect(hash).toBe("#/inventory?tab=warframesVehicles&own=foundry");
+    expect(parseSpecialistBrowseParams("inventory", parseRouteHash(hash)!.params).ownershipFilter).toBe("foundry");
+    expect(serializeSpecialistBrowseParams("inventory", { ...state, primaryTab: "safeToSell" }).toString()).toBe("tab=safeToSell");
+    expect(parseSpecialistBrowseParams("inventory", new URLSearchParams("tab=safeToSell&own=foundry")).ownershipFilter).toBe("all");
+    expect(parseSpecialistBrowseParams("inventory", new URLSearchParams("tab=safeToSell&own=owned")).ownershipFilter).toBe("owned");
+    expect(parseSpecialistBrowseParams("mods", new URLSearchParams("own=foundry")).ownershipFilter).toBe("all");
+    expect(parseSpecialistBrowseParams("arcanes", new URLSearchParams("own=foundry")).ownershipFilter).toBe("all");
+});
+
 it("does not apply Secondary's Pistol chip when Back restores the Primary hash", () => {
     const primaryHash = buildRouteHash("inventory", { tab: "weapons", sub: "primary" });
     const secondaryHash = buildRouteHash("inventory", { tab: "weapons", sub: "secondary" });

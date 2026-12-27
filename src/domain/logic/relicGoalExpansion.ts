@@ -11,6 +11,7 @@ type GoalLike = {
 
 type InventoryLike = {
     counts?: Record<string, number>;
+    foundryCounts?: Record<string, number>;
     credits?: number;
     arcaneRanks?: Record<string, Record<string, number>>;
 };
@@ -29,6 +30,8 @@ export function buildRelicGoalItemIds(args: {
     goals: GoalLike[];
     inventory: InventoryLike;
     completedPrereqs?: Record<string, boolean>;
+    explicitCompletedPrereqs?: Record<string, boolean>;
+    spoilerProtection?: boolean;
     maxDepth?: number;
 }): Set<string> {
     const goals = (args.goals ?? [])
@@ -38,6 +41,8 @@ export function buildRelicGoalItemIds(args: {
         goals,
         inventory: args.inventory,
         completedPrereqs: args.completedPrereqs ?? {},
+        explicitCompletedPrereqs: args.explicitCompletedPrereqs,
+        spoilerProtection: args.spoilerProtection,
         maxDepth: args.maxDepth,
     });
 

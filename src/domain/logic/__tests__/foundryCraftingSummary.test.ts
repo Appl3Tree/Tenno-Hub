@@ -424,4 +424,77 @@ describe("foundryCraftingSummary", () => {
             },
         ]);
     });
+
+    it("counts pending subcomponents without marking the parent ready and omits pending root on output and blueprint previews", () => {
+        const recipes = getWfcdRequirementRecipes();
+        const reusableBlueprintIds = collectReusableBlueprintIds(recipes);
+        const akbroncoId = findCatalogIdByName("Akbronco Prime");
+        const akbroncoBpId = findCatalogIdByName("Akbronco Prime Blueprint");
+        const broncoId = findCatalogIdByName("Bronco Prime");
+        const counts: Record<string, number> = {
+            [akbroncoBpId]: 1,
+            [findCatalogIdByName("Akbronco Prime Link")]: 1,
+            [broncoId]: 1,
+        };
+        const foundryCounts: Record<string, number> = {
+            [akbroncoId]: 1,
+            [broncoId]: 1,
+        };
+
+        for (const [catalogId, isBlueprint] of [[akbroncoId, false], [akbroncoBpId, true]] as const) {
+            const built = buildFoundryCraftingPlan({
+                catalogId,
+                isBlueprint,
+                counts,
+                foundryCounts,
+                credits: 100_000,
+                completedPrereqs: { [PR.JUNCTION_EARTH_MARS]: true },
+                recipesByOutput: recipes,
+                buildPlan: buildCatalogSharedRequirementPlan,
+            });
+            const stillNeeded = collectFoundryStillNeeded(built.nodes, { reusableBlueprintIds });
+            const readiness = summarizeFoundryReadiness({
+                nodes: built.nodes,
+                stillNeeded,
+                rootStatus: built.rootStatus,
+                missingCredits: built.missingCredits,
+            });
+
+            // Root pending must be omitted so the recipe preview still expands another batch.
+            expect(built.nodes.map((node) => node.name)).toEqual(expect.arrayContaining([
+                "Akbronco Prime Blueprint",
+                "Akbronco Prime Link",
+                "Bronco Prime",
+            ]));
+            // Pending Bronco Prime reduces farm demand to 0, yet Akbronco Prime is NOT ready until claimed.
+            expect(stillNeeded).toEqual([]);
+            expect(built.nodes.find((node) => node.catalogId === broncoId)).toMatchObject({
+                count: 2,
+                owned: 1,
+                pending: 1,
+                status: "pending",
+            });
+            expect(built.rootStatus).toBe("pending");
+            expect(readiness).toEqual({ state: "not-ready" });
+        }
+
+        // Claiming the pending Bronco Prime to owned unlocks Ready state.
+        const claimed = buildFoundryCraftingPlan({
+            catalogId: akbroncoId,
+            isBlueprint: false,
+            counts: { ...counts, [broncoId]: 2 },
+            credits: 100_000,
+            completedPrereqs: { [PR.JUNCTION_EARTH_MARS]: true },
+            recipesByOutput: recipes,
+            buildPlan: buildCatalogSharedRequirementPlan,
+        });
+        const claimedStillNeeded = collectFoundryStillNeeded(claimed.nodes, { reusableBlueprintIds });
+        expect(claimed.rootStatus).toBe("craftable-now");
+        expect(summarizeFoundryReadiness({
+            nodes: claimed.nodes,
+            stillNeeded: claimedStillNeeded,
+            rootStatus: claimed.rootStatus,
+            missingCredits: claimed.missingCredits,
+        })).toEqual({ state: "ready" });
+    });
 });

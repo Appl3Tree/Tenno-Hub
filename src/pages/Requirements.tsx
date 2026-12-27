@@ -12,6 +12,7 @@ import {
     buildFarmingSnapshot,
     type CurrencyRequirementLine,
     type FarmingItemLine,
+    type FarmingPendingItem,
     type RequirementsResult,
     type RequirementViewMode,
     isUsefulUnverifiedFarmingSource,
@@ -40,6 +41,7 @@ import {
 } from "../components/workspace/WorkspaceChrome";
 import { InfoHint } from "../ui/components/InfoHint";
 import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
+import { resolveCatalogMediaEntry } from "../domain/catalog/catalogMedia";
 import { getAcquisitionByCatalogId, getAcquisitionRoutesByCatalogId } from "../catalog/items/itemAcquisition";
 import { getGoalCatalogKind, getOwnedCountForGoal } from "../domain/goals/catalogGoals";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
@@ -47,9 +49,12 @@ import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { PREREQ_REGISTRY } from "../catalog/prereqs/prereqRegistry";
 import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "../domain/logic/farmingPlannerAccess";
+import { isEntitySpoilerConcealed } from "../domain/logic/spoilerVisibility";
 import { getVisibleFarmingGoalLabelsById } from "../domain/logic/farmingGoalLabels";
 import { isAdversaryHuntOnlyCatalogId } from "../domain/catalog/adversaryBlueprintWrappers";
 import { isGoalActive, normalizeSharedCatalogGoals } from "../domain/logic/goalLeafPlan";
+import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
+import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
 import type { AcquisitionRoute } from "../domain/items/normalizedFarmingData";
 import { expectedEligibleRolls } from "../domain/items/expectedAcquisitionRolls";
 import type { CatalogId } from "../domain/catalog/loadFullCatalog";
@@ -823,10 +828,15 @@ function FarmRightNowPanel(props: {
 
     const matchTargets = useMemo(() => {
         if (!matcher) return null;
-        const farmableItemLines = itemLines.filter((line) => !isAdversaryHuntOnlyCatalogId(String(line.key)));
+        const farmableItemLines = itemLines.filter(
+            (line) => !isAdversaryHuntOnlyCatalogId(String(line.key)) && (line.remainingToPlan ?? line.remaining) > 0,
+        );
         return {
-            goalItems: farmableItemLines.filter((line) => line.remaining > 0)
-                .map((line) => ({ name: line.name, catalogId: String(line.key), remaining: line.remaining })),
+            goalItems: farmableItemLines.map((line) => ({
+                name: line.name,
+                catalogId: String(line.key),
+                remaining: line.remainingToPlan ?? line.remaining,
+            })),
             requiredSources: [
                 ...farmableItemLines.flatMap((line) => line.sources.map((source) => ({ sourceId: source.id, sourceLabel: source.label }))),
                 ...targeted.flatMap((line) => line.sources),
@@ -935,7 +945,7 @@ function FarmRightNowPanel(props: {
 type PlannerSummaryRailProps = {
     variant: "mobile" | "desktop";
     craftableNow: Array<{ key: CatalogId; name: string; quantity: number; goalId: string }>;
-    pending: Array<{ key: CatalogId; name: string; quantity: number; goalId: string }>;
+    pending: FarmingPendingItem[];
     currencyLines: CurrencyRequirementLine[];
     counts: Record<string, number>;
     hidden: Array<{ key: unknown; name: string; reason: string; remaining: number; blockedBySources?: readonly unknown[] }>;
@@ -946,6 +956,7 @@ type PlannerSummaryRailProps = {
 
 function PlannerSummaryRail(props: PlannerSummaryRailProps) {
     const setCount = useTrackerStore((state) => state.setCount);
+    const claimFoundryItem = useTrackerStore((state) => state.claimFoundryItem);
     const creditLine = props.currencyLines.find((line) => line.key === "credits");
     const platinumLine = props.currencyLines.find((line) => line.key === "platinum");
 
@@ -953,7 +964,7 @@ function PlannerSummaryRail(props: PlannerSummaryRailProps) {
         <div className="space-y-4">
             <WorkspaceSection
                 title="Craftable Now"
-                subtitle="Inputs are recorded in your inventory."
+                subtitle="Inputs are recorded in your inventory. Recording a craft does not change ingredients or Credits."
                 bodyClassName="space-y-2"
             >
                 {props.craftableNow.length === 0 ? (
@@ -985,13 +996,13 @@ function PlannerSummaryRail(props: PlannerSummaryRailProps) {
                             <div className="mt-2 flex flex-wrap gap-2">
                                 <WorkspaceAction
                                     variant="primary"
-                                    className="min-h-10 flex-1 px-2 text-xs"
+                                    className="min-h-11 flex-1 px-2 text-xs sm:min-h-10"
                                     onClick={() => setCount(catalogId, owned + task.quantity)}
                                 >
                                     Mark Crafted
                                 </WorkspaceAction>
                                 <WorkspaceAction
-                                    className="min-h-10 flex-1 px-2 text-xs"
+                                    className="min-h-11 flex-1 px-2 text-xs sm:min-h-10"
                                     onClick={() => setCount(catalogId, Math.max(owned, 1))}
                                 >
                                     Mark Owned
@@ -1004,15 +1015,20 @@ function PlannerSummaryRail(props: PlannerSummaryRailProps) {
 
             <WorkspaceSection
                 title="Foundry In Progress"
-                subtitle="Pending output stays separate from owned inventory."
+                subtitle="Recorded builds stay separate from owned inventory until claimed here."
                 bodyClassName="space-y-2"
             >
                 {props.pending.length === 0 ? (
-                    <WorkspaceEmptyState title="Foundry queue is clear" description="Pending crafts will show here when reported by your profile." className="px-4 py-6" />
+                    <WorkspaceEmptyState
+                        title="Foundry queue is clear"
+                        description="Record builds started in Warframe from an item's Codex Dossier or Inventory, or import from AlecaFrame."
+                        className="px-4 py-6"
+                    />
                 ) : props.pending.map((task) => {
                     const catalogId = String(task.key);
+                    const detailRef = getSearchDetailRefForCatalogId(task.key);
                     return (
-                        <div key={`${task.goalId}:${catalogId}`} className="rounded-xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-3 py-2">
+                        <div key={catalogId} className="rounded-xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-3 py-2">
                             <div className="flex min-w-0 items-start gap-2.5">
                                 <CatalogThumb
                                     catalogId={catalogId}
@@ -1020,10 +1036,33 @@ function PlannerSummaryRail(props: PlannerSummaryRailProps) {
                                     size="sm"
                                     className="mt-0.5 shrink-0"
                                 />
-                                <div className="min-w-0">
-                                    <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{task.name}</div>
-                                    <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{task.quantity.toLocaleString()} pending · not counted as owned</div>
+                                <div className="min-w-0 flex-1">
+                                    {detailRef ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => openSearchDetailFromWorkspace(detailRef)}
+                                            className={`max-w-full truncate rounded text-left text-sm font-semibold text-[color:var(--wf-accent-text)] hover:underline ${FOCUS_CLASS}`}
+                                        >
+                                            {task.name}
+                                        </button>
+                                    ) : (
+                                        <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{task.name}</div>
+                                    )}
+                                    <div className="mt-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
+                                        {task.quantity.toLocaleString()} in Foundry · not counted as owned
+                                    </div>
                                 </div>
+                            </div>
+                            <div className="mt-2">
+                                <button
+                                    type="button"
+                                    aria-label={`Record claiming ${task.quantity.toLocaleString()} ${task.name} to owned inventory`}
+                                    title="Record claiming this completed build to your owned inventory (does not affect Warframe)."
+                                    className={`wf-touch-target inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-2 text-xs font-medium text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)] sm:min-h-10 ${FOCUS_CLASS}`}
+                                    onClick={() => claimFoundryItem(catalogId)}
+                                >
+                                    Claim {task.quantity.toLocaleString()} to Owned
+                                </button>
                             </div>
                         </div>
                     );
@@ -1199,6 +1238,23 @@ export default function Requirements() {
     }, [requirements, effectiveCompletedPrereqs, completedPrereqs, accessibilityMode, spoilerProtection]);
 
     const playerHiddenItems = useMemo(() => farming.hidden.filter((item) => item.reason !== "internal-record"), [farming.hidden]);
+    const visiblePending = useMemo(() => {
+        if (!spoilerProtection || farming.pending.length === 0) return farming.pending;
+        return farming.pending.filter((item) => {
+            const media = resolveCatalogMediaEntry({
+                id: String(item.key),
+                name: item.name,
+                spoilerProtection,
+                completedPrereqs: effectiveCompletedPrereqs,
+            });
+            return media.status !== "spoiler_concealed" && !isEntitySpoilerConcealed({
+                catalogId: String(item.key),
+                spoilerPrereq: media.spoilerPrereq,
+                spoilerProtection,
+                completedPrereqs: effectiveCompletedPrereqs,
+            });
+        });
+    }, [farming.pending, spoilerProtection, effectiveCompletedPrereqs]);
 
     const sourceOptions = useMemo(() => {
         const seen = new Map<string, SourceFilterOption>();
@@ -1434,7 +1490,7 @@ export default function Requirements() {
         <PlannerSummaryRail
             variant={isBelowLg ? "mobile" : "desktop"}
             craftableNow={farming.craftableNow}
-            pending={farming.pending}
+            pending={visiblePending}
             currencyLines={requirements.currencyLines}
             counts={inventory.counts ?? EMPTY_NUMBER_MAP}
             hidden={playerHiddenItems}

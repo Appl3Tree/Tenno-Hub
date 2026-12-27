@@ -1,5 +1,18 @@
+import { evaluateCatalogRecordEligibility } from "../domain/catalog/acquisitionEligibility";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
+import { isFoundryItemId } from "../domain/items/foundryInventory";
+import { getExactProductionRecipeForBlueprint } from "../domain/items/productionFarmingRecipes";
 import type { AlecaFrameCatalogMatch } from "./alecaFrameImport";
+
+/** A pending recipe identifies its blueprint, not its output or a generic batch. */
+export function exactAlecaFrameFoundryOutput(path: string): { catalogId: string; quantity: number } | undefined {
+    const recipe = getExactProductionRecipeForBlueprint(`items:${path}`);
+    if (!recipe || recipe.outputQuantity === null || !Number.isSafeInteger(recipe.outputQuantity) || recipe.outputQuantity <= 0) return undefined;
+    const eligibility = evaluateCatalogRecordEligibility(recipe.outputItemId);
+    if (!eligibility.canOwn || !isFoundryItemId(eligibility.canonicalId) ||
+        !FULL_CATALOG.recordsById[eligibility.canonicalId as CatalogId]) return undefined;
+    return { catalogId: eligibility.canonicalId, quantity: recipe.outputQuantity };
+}
 
 /** Resolve exact inventory paths used by both the import preview and local audits. */
 export function exactAlecaFrameCatalogMatch(path: string, section: string): AlecaFrameCatalogMatch | null {

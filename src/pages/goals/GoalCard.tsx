@@ -15,15 +15,27 @@ const LazyCraftingTreeModal = lazy(() =>
     import("./GoalsTreeView").then((m) => ({ default: m.CraftingTreeModal })),
 );
 import { getGoalCatalogKind, getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
-import type { RequirementPlanNode, RequirementStatus } from "../../domain/logic/sharedRequirementEngine";
+import type { RequirementPlanNode } from "../../domain/logic/sharedRequirementEngine";
 import { openSearchDetailFromWorkspace } from "../../domain/search/searchDetailNavigation";
 import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
 
-function getGoalStatusBadge(status: RequirementStatus): { label: string; className: string } {
-    if (status === "complete" || status === "craftable-now") {
+function getGoalStatusBadge(root: RequirementPlanNode): { label: string; className: string } {
+    if (root.status === "complete") {
         return { label: "Ready", className: "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]" };
     }
-    if (status === "progression-locked" || status === "unavailable" || status === "cycle" || status === "work-limit") {
+    if (root.status === "craftable-now") {
+        return {
+            label: root.action === "craft" ? "Ready to craft" : "Covered by plan",
+            className: "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]",
+        };
+    }
+    if (root.status === "pending") {
+        return {
+            label: root.action === "none" ? "In Foundry" : "Waiting on Foundry",
+            className: "border-[color:var(--wf-info)]/50 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]",
+        };
+    }
+    if (root.status === "progression-locked" || root.status === "unavailable" || root.status === "cycle" || root.status === "work-limit") {
         return { label: "Blocked", className: "border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]" };
     }
     return { label: "Needs materials", className: "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]" };
@@ -129,6 +141,9 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
                 </div>
                 <div className="shrink-0 flex items-center gap-1.5 text-xs">
                     <span className="text-[color:var(--wf-text-muted)]">{have.toLocaleString()} / {qty.toLocaleString()}</span>
+                    {(planRoot?.pending ?? 0) > 0 && (
+                        <span className="text-[color:var(--wf-info)] font-medium">{planRoot!.pending.toLocaleString()} in Foundry</span>
+                    )}
                     {!done && <span className="text-[color:var(--wf-warning)] font-semibold">{remaining.toLocaleString()} left</span>}
                     {done && <span className="text-[color:var(--wf-success)] font-semibold">✓ Done</span>}
                 </div>
@@ -148,7 +163,7 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
             )}
 
             {planRoot && (() => {
-                const badge = getGoalStatusBadge(planRoot.status);
+                const badge = getGoalStatusBadge(planRoot);
                 return (
                     <div className="mt-1.5">
                         <span className={`rounded-full border px-2 py-0.5 text-[11px] ${badge.className}`}>

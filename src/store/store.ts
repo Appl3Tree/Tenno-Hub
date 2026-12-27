@@ -30,8 +30,9 @@ import { applyProfileQuantities, markQuantitySource, setManualQuantity } from ".
 import { reconcileSyndicatePatch, validSyndicateRank } from "../domain/account/standingReconciliation";
 
 import { SY } from "../domain/ids/syndicateIds";
-import { isRecordGoalEligible, isRecordOwnable } from "../domain/catalog/acquisitionEligibility";
-import { getCanonicalCatalogId, getCatalogIdentityIds } from "../domain/catalog/catalogIdentity";
+import { evaluateCatalogRecordEligibility, isRecordGoalEligible, isRecordOwnable } from "../domain/catalog/acquisitionEligibility";
+import { getCanonicalCatalogId, getCatalogIdentityIds, getRecordedOwnedStock } from "../domain/catalog/catalogIdentity";
+import { isFoundryItemId } from "../domain/items/foundryInventory";
 import { registerTrackerStore } from "./storeBridge";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { PERSIST_KEY, PERSIST_VERSION } from "./persistence";
@@ -77,6 +78,8 @@ export interface TrackerStore {
     bulkOverwritePrereqs: (patch: Record<string, boolean>) => void;
 
     setCount: (key: string, count: number) => void;
+    adjustFoundryCount: (catalogId: string, delta: number) => void;
+    claimFoundryItem: (catalogId: string) => void;
     setModCount: (path: string, count: number, rankForNewCopies?: number) => void;
     setModRank: (path: string, rank: number) => void;
     setModRankInventory: (path: string, rankCounts: Record<string, number>, unknownCount?: number) => void;
@@ -463,6 +466,44 @@ export const useTrackerStore = create<TrackerStore>()(
                         }
                     }
                     setManualQuantity(inventory, countKey, count);
+                    s.state.meta.updatedAtIso = nowIso();
+                });
+            },
+
+            adjustFoundryCount: (catalogId, delta) => {
+                if (!Number.isSafeInteger(delta) || delta === 0) return;
+                const eligibility = evaluateCatalogRecordEligibility(catalogId);
+                const key = getCanonicalCatalogId(eligibility.canonicalId);
+                if (!isFoundryItemId(key) || (delta > 0 && !eligibility.canOwn)) return;
+                const current = get().state.inventory.foundryCounts?.[key] ?? 0;
+                const next = Math.max(0, current + delta);
+                if (next === current || !Number.isSafeInteger(next)) return;
+                set(s => {
+                    const queue = s.state.inventory.foundryCounts ??= {};
+                    if (next > 0) queue[key] = next;
+                    else delete queue[key];
+                    s.state.meta.updatedAtIso = nowIso();
+                });
+            },
+
+            claimFoundryItem: (catalogId) => {
+                const eligibility = evaluateCatalogRecordEligibility(catalogId);
+                const key = getCanonicalCatalogId(eligibility.canonicalId);
+                if (!isFoundryItemId(key) || !eligibility.canOwn) return;
+                const inventory = get().state.inventory;
+                const quantity = inventory.foundryCounts?.[key];
+                if (!quantity) return;
+                const nextOwned = (getRecordedOwnedStock(key, inventory) ?? 0) + quantity;
+                if (!Number.isSafeInteger(nextOwned)) return;
+                set(s => {
+                    const inv = s.state.inventory;
+                    delete inv.foundryCounts![key];
+                    for (const alias of getCatalogIdentityIds(key)) {
+                        if (alias === key) continue;
+                        delete inv.counts[alias];
+                        delete inv.quantitySources?.[alias];
+                    }
+                    setManualQuantity(inv, key, nextOwned);
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },
@@ -1080,6 +1121,9 @@ export const useTrackerStore = create<TrackerStore>()(
                         return { ok: false, error: "The reviewed inventory failed validation; no changes were applied." };
                     }
                     const nextInventory = validated.data.inventory as Inventory;
+                    if (nextInventory.foundryCounts === undefined && previous.foundryCounts !== undefined) {
+                        nextInventory.foundryCounts = previous.foundryCounts;
+                    }
                     // Direct callers may supply a reviewed inventory without provenance. Preserve
                     // existing sources for unchanged rows and mark changed rows as reviewed.
                     nextInventory.quantitySources = { ...(nextInventory.quantitySources ?? {}) };

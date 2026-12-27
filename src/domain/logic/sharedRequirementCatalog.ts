@@ -29,6 +29,8 @@ import {
     resolveItemBalanceGate,
 } from "./sourcePrerequisiteAccess";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
+import { isEntitySpoilerConcealed } from "./spoilerVisibility";
+import { foundryCountsToPendingCrafts, normalizeFoundryCounts } from "../items/foundryInventory";
 import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
 import type { VaultTrader } from "../../lib/worldStateCache";
 import { getAcquisitionSourceAvailability, getReconciledRelicAvailabilityStatus, isActiveRelicOffer } from "./acquisitionAvailability";
@@ -56,6 +58,7 @@ export type SharedCatalogGoal = {
 
 export type SharedCatalogInventory = {
     counts?: Record<string, number>;
+    foundryCounts?: Record<string, number>;
     credits?: number;
     arcaneRanks?: Record<string, Record<string, number>>;
     hasInventorySnapshot?: boolean;
@@ -789,7 +792,6 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
     };
 
     for (const goal of args.goals) enqueue(goal.catalogId);
-    for (const craft of args.pendingCrafts ?? []) enqueue(craft.itemId);
 
     for (let cursor = 0; cursor < queue.length; cursor += 1) {
         const itemId = queue[cursor]!;
@@ -919,19 +921,56 @@ function computeSharedPlanCacheKey(args: SharedCatalogPlanArgs): string {
     ].join("#");
 }
 
+export function resolveCatalogPendingCrafts(args: {
+    inventory: SharedCatalogInventory;
+    pendingCrafts?: PendingCraft[];
+    completedPrereqs: Record<string, boolean>;
+    explicitCompletedPrereqs?: Record<string, boolean>;
+    spoilerProtection?: boolean;
+}): PendingCraft[] | undefined {
+    const derivedFromInventory = args.pendingCrafts === undefined;
+    const rawPending = derivedFromInventory
+        ? foundryCountsToPendingCrafts(normalizeFoundryCounts(args.inventory.foundryCounts))
+        : args.pendingCrafts;
+    if (!rawPending || rawPending.length === 0) return undefined;
+    const spoilerProtection = args.spoilerProtection !== false;
+    const explicitCompletedPrereqs = args.explicitCompletedPrereqs ?? args.completedPrereqs;
+    const filtered: PendingCraft[] = [];
+    for (const craft of rawPending) {
+        if (!craft?.itemId) continue;
+        const quantity = typeof craft.quantity === "number" && Number.isFinite(craft.quantity)
+            ? Math.floor(craft.quantity)
+            : 0;
+        if (quantity <= 0) continue;
+        const canonical = canonicalizePlannerItemId(craft.itemId);
+        if (!isRecordPlannerEligible(craft.itemId) || !isRecordPlannerEligible(canonical)) continue;
+        if (derivedFromInventory) {
+            const record = FULL_CATALOG.recordsById[canonical as CatalogId];
+            if (!record?.displayName || !record.isDisplayable) continue;
+        }
+        if (!canShowFarmingCatalogItem(craft.itemId, explicitCompletedPrereqs, spoilerProtection)) continue;
+        if (canonical !== craft.itemId && !canShowFarmingCatalogItem(canonical, explicitCompletedPrereqs, spoilerProtection)) continue;
+        if (isEntitySpoilerConcealed({
+            catalogId: canonical,
+            spoilerProtection,
+            completedPrereqs: explicitCompletedPrereqs,
+        })) continue;
+        filtered.push({ ...craft, itemId: canonical, quantity });
+    }
+    return filtered.length > 0 ? filtered : undefined;
+}
+
 export function buildCatalogSharedRequirementPlan(args: SharedCatalogPlanArgs): SharedRequirementPlan {
     const goals = args.goals.filter((goal) => isRecordPlannerEligible(goal.catalogId));
-    const pendingCrafts = args.pendingCrafts?.filter((craft) => isRecordPlannerEligible(craft.itemId));
-    if (goals.length !== args.goals.length || pendingCrafts?.length !== args.pendingCrafts?.length) {
-        args = { ...args, goals, pendingCrafts };
-    }
-    const hasActiveGoal = args.goals.some((g) => g.isActive);
-    if (!hasActiveGoal && (!args.pendingCrafts || args.pendingCrafts.length === 0)) {
-        const cacheKey = `empty#${args.goals.map((g) => `${g.id}:${g.catalogId}:${g.qty}`).join(",")}`;
+    const pendingCrafts = resolveCatalogPendingCrafts(args);
+    const effectiveArgs: SharedCatalogPlanArgs = { ...args, goals, pendingCrafts };
+    const hasActiveGoal = effectiveArgs.goals.some((g) => g.isActive);
+    if (!hasActiveGoal) {
+        const cacheKey = `empty#${effectiveArgs.goals.map((g) => `${g.id}:${g.catalogId}:${g.qty}`).join(",")}`;
         const hit = sharedPlanCache.get(cacheKey);
         if (hit) return hit;
         const emptyPlan = buildSharedRequirementPlan({
-            goals: args.goals.map((goal) => ({
+            goals: effectiveArgs.goals.map((goal) => ({
                 id: goal.id,
                 itemId: getCanonicalCatalogId(goal.catalogId),
                 quantity: goal.qty,
@@ -940,13 +979,13 @@ export function buildCatalogSharedRequirementPlan(args: SharedCatalogPlanArgs): 
             })),
             items: {},
             recipesByOutput: {},
-            inventory: { counts: {}, credits: args.inventory.credits },
+            inventory: { counts: {}, credits: effectiveArgs.inventory.credits },
         });
         sharedPlanCache.set(cacheKey, emptyPlan);
         return emptyPlan;
     }
 
-    const key = computeSharedPlanCacheKey(args);
+    const key = computeSharedPlanCacheKey(effectiveArgs);
     const cached = sharedPlanCache.get(key);
     if (cached) {
         sharedPlanCache.delete(key);
@@ -954,7 +993,7 @@ export function buildCatalogSharedRequirementPlan(args: SharedCatalogPlanArgs): 
         return cached;
     }
 
-    const computed = buildSharedRequirementPlan(buildSharedRequirementInput(args));
+    const computed = buildSharedRequirementPlan(buildSharedRequirementInput(effectiveArgs));
     if (sharedPlanCache.size >= SHARED_PLAN_LRU_MAX) {
         const oldestKey = sharedPlanCache.keys().next().value;
         if (oldestKey !== undefined) sharedPlanCache.delete(oldestKey);

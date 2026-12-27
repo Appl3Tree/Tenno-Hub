@@ -1172,4 +1172,26 @@ describe("Adversarial Review Regressions — All 6 Findings", () => {
         );
         expect(carrierPrime!.companionWeapons[0]?.buildPlannerUrl).toMatch(/^#\/build-planner\?b=/);
     });
+
+    it("forwards inventory.foundryCounts into active goal demand so pending components stop demanding sub-ingredients", () => {
+        const RHINO_PRIME = "items:/Lotus/Powersuits/Rhino/RhinoPrime";
+        const RHINO_NEURO = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeHelmetComponent";
+        const RHINO_NEURO_BP = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoPrimeHelmetBlueprint";
+        const goals = [{ id: "g-rhino", type: "item" as const, catalogId: RHINO_PRIME, qty: 1, isActive: true }];
+
+        const withoutPending = getResourceAndCraftingDossierData(
+            RHINO_NEURO_BP,
+            makeTestUserState({ goals, inventory: { counts: {}, credits: 100_000, platinum: 0 } }),
+        );
+        const withPending = getResourceAndCraftingDossierData(
+            RHINO_NEURO_BP,
+            makeTestUserState({
+                goals,
+                inventory: { counts: {}, foundryCounts: { [RHINO_NEURO]: 1 }, credits: 100_000, platinum: 0 },
+            }),
+        );
+
+        expect(withoutPending?.demandRollup.neededForActiveGoals).toBe(1);
+        expect(withPending?.demandRollup.neededForActiveGoals).toBe(0);
+    });
 });

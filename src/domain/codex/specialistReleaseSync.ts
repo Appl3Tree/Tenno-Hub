@@ -124,7 +124,7 @@ const specialistSchemas = {
         query,
         primaryTab: choice("tab", "all", "warframesVehicles", "weapons", "companions", "safeToSell", "components", "resources", "railjack", "special"),
         inventorySubtab: choice("sub", "all", ...Object.values(INVENTORY_SUBTABS).flat()),
-        ownershipFilter: choice("own", "all", "owned", "unowned", "mastered"),
+        ownershipFilter: choice("own", "all", "owned", "unowned", "mastered", "foundry"),
         sortKey: choice("sort", "az", ...sharedSorts, "type-asc", "type-desc", "mr-asc", "mr-desc", "count-asc", "count-desc", "owned-first", "unowned-first", "mastered-last"),
         variantFilters: tags("variant", "prime", "vaulted"),
         tableMasteredFilter: choice("mastery", "all", "mastered", "unmastered", "na"),

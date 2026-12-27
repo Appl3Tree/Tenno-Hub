@@ -18,6 +18,7 @@ import { BufferedSearchInput } from "../../components/collection/BufferedSearchI
 import { CollectionFiltersToggle, CollectionSortHeader, useCollectionRowWindow } from "../../components/collection/CollectionLedgerShell";
 import { SPECIALIST_QUERY_LIMIT } from "../../domain/codex/specialistReleaseSync";
 import { useTrackerStore } from "../../store/store";
+import { dispatchTrackerAction } from "../../store/storeBridge";
 import { setManualQuantity } from "../../store/inventoryQuantities";
 import { getStorageScopeEpoch } from "../../store/scopedStorageCore";
 import { nowIso } from "../../store/storeUtils";
@@ -446,6 +447,22 @@ export function InventorySearchAndBulkBar({
   );
 }
 
+function InventoryFoundryClaim({ row, count }: { row: Row; count: number }) {
+  const quantity = count.toLocaleString();
+  return (
+    <button
+      type="button"
+      aria-label={`Record claim of ${quantity} ${count === 1 ? "copy" : "copies"} of ${row.label} from Foundry to Owned`}
+      title="Record after collecting this item in Warframe"
+      className={`inline-flex min-h-11 min-w-0 max-w-full shrink-0 items-center gap-1 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 text-left text-xs font-semibold leading-none tabular-nums text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] ${FOCUS_RING} focus-visible:outline-offset-[-2px] lg:min-h-6 lg:text-[10px]`}
+      onClick={() => dispatchTrackerAction((store) => store.claimFoundryItem(row.id))}
+    >
+      <span className="truncate">In Foundry ×{quantity}</span>
+      <span className="shrink-0 whitespace-nowrap">· Claim</span>
+    </button>
+  );
+}
+
 export interface InventoryTableSectionProps {
   primaryTab: PrimaryTab;
   safeToSellSafeCount: number;
@@ -460,6 +477,7 @@ export interface InventoryTableSectionProps {
   windowEnd: number;
   allRows: Row[];
   rowHeight: number;
+  getFoundryCount: (row: Row) => number;
   goalByCatalogId: Map<string, UserGoalV1>;
   sellSafetyById: Map<string, InventorySellSafetyInfo>;
   onOpenItem: (id: CatalogId) => void;
@@ -507,6 +525,7 @@ export function InventoryTableSection({
   windowEnd,
   allRows,
   rowHeight,
+  getFoundryCount,
   goalByCatalogId,
   sellSafetyById,
   onOpenItem,
@@ -603,6 +622,7 @@ export function InventoryTableSection({
           <div className="space-y-2 p-2.5 lg:hidden">
             {mobileRows.map((r) => {
               const goal = goalByCatalogId.get(getCanonicalCatalogId(String(r.id)));
+              const foundryCount = getFoundryCount(r);
               const sellSafety = sellSafetyById.get(String(r.id));
               const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];
               const activeGoalNeeds = sellSafety?.activeGoalNeeds ?? [];
@@ -730,7 +750,7 @@ export function InventoryTableSection({
                     </span>
                   </div>
 
-                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] pt-2.5">
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] pt-2.5">
                     <div className="flex min-h-11 items-center rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)]">
                       <button
                         type="button"
@@ -785,6 +805,7 @@ export function InventoryTableSection({
                         </button>
                       )}
                     </div>
+                    {foundryCount > 0 && <InventoryFoundryClaim row={r} count={foundryCount} />}
                   </div>
                 </article>
               );
@@ -832,6 +853,8 @@ export function InventoryTableSection({
             <div ref={rowsAnchorRef} role="rowgroup" className="relative" style={{ height: allRows.length * rowHeight }}>
                 {desktopWindow.rows.map(({ row: r, index }) => {
                   const goal = goalByCatalogId.get(getCanonicalCatalogId(String(r.id)));
+                  const foundryCount = getFoundryCount(r);
+                  const hasFoundryCount = foundryCount > 0;
                   const goalTarget = goal ? safeInt(goal.qty ?? 1, 1) : 0;
                   const sellSafety = sellSafetyById.get(String(r.id));
                   const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];
@@ -891,7 +914,7 @@ export function InventoryTableSection({
                       {visibleTableColumns.map((column) => {
                         if (column === "item") {
                           return (
-                            <div key={column} role="cell" className="px-3 py-2 flex items-center gap-2 min-w-0">
+                            <div key={column} role="cell" className={`flex min-w-0 items-center gap-2 px-3 ${hasFoundryCount ? "py-0.5" : "py-2"}`}>
                               <CatalogThumb catalogId={String(r.id)} name={r.label} size="sm" />
                               <span
                                 className={[
@@ -905,7 +928,7 @@ export function InventoryTableSection({
                                 title={isMastered ? "Mastered" : isOwned ? "Owned" : "Not owned"}
                               />
                               <div className="min-w-0 flex-1 overflow-hidden">
-                                <div className="flex items-center gap-1.5 min-w-0">
+                                <div className={`flex min-w-0 items-center gap-1.5 ${hasFoundryCount ? "h-6" : ""}`}>
                                   <button
                                     className={[
                                       `min-w-0 truncate rounded text-left text-sm transition-colors hover:text-cyan-300 ${FOCUS_RING}`,
@@ -1003,9 +1026,10 @@ export function InventoryTableSection({
                                     </span>
                                   )}
                                 </div>
-                                {primaryTab === "safeToSell" && activeSellProtections.length > 0 && (
-                                  <div className="mt-1 flex flex-wrap gap-1">
-                                    {activeSellProtections.slice(0, 3).map((key) => (
+                                {(hasFoundryCount || (primaryTab === "safeToSell" && activeSellProtections.length > 0)) && (
+                                  <div className={hasFoundryCount ? "mt-0.5 flex min-w-0 items-center gap-1 overflow-hidden whitespace-nowrap" : "mt-1 flex flex-wrap gap-1"}>
+                                    {hasFoundryCount && <InventoryFoundryClaim row={r} count={foundryCount} />}
+                                    {primaryTab === "safeToSell" && activeSellProtections.slice(0, 3).map((key) => (
                                       <span
                                         key={key}
                                         className="rounded-full border border-amber-800/40 bg-amber-950/20 px-1.5 py-0.5 text-[10px] text-amber-200"
@@ -1013,7 +1037,7 @@ export function InventoryTableSection({
                                         {SAFE_TO_SELL_PROTECTION_META[key].label}
                                       </span>
                                     ))}
-                                    {activeSellProtections.length > 3 && (
+                                    {primaryTab === "safeToSell" && activeSellProtections.length > 3 && (
                                       <span className="text-[10px] text-[color:var(--wf-text-dim)]">+{activeSellProtections.length - 3} more</span>
                                     )}
                                   </div>

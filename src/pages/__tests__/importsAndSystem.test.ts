@@ -66,10 +66,10 @@ function press(element: HTMLElement, key: string) {
     element.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
 }
 
-async function alecaFile(): Promise<File> {
+async function alecaFile(source: object = { MiscItems: [{ ItemType: ALLOY_PLATE, ItemCount: 42 }] }): Promise<File> {
     const key = await webcrypto.subtle.importKey("raw", new TextEncoder().encode("LEO-ALEC\tEO-ALEC"), { name: "AES-CBC" }, false, ["encrypt"]);
     const iv = new Uint8Array([49, 50, 70, 71, 66, 51, 54, 45, 76, 69, 51, 45, 113, 61, 57, 0]);
-    const json = JSON.stringify({ MiscItems: [{ ItemType: ALLOY_PLATE, ItemCount: 42 }] });
+    const json = JSON.stringify(source);
     const encrypted = await webcrypto.subtle.encrypt({ name: "AES-CBC", iv }, key, new TextEncoder().encode(json));
     return new File([encrypted], "lastData.dat");
 }
@@ -298,6 +298,51 @@ describe("Imports & Backups", () => {
         await loadFile();
         expect(container.textContent).toContain("No new changes to apply.");
         expect(container.querySelector(receiptSelector)).toBeNull();
+    });
+
+    it("reviews Foundry-only additions and removals separately and rechecks a changed queue before applying", async () => {
+        vi.stubGlobal("crypto", webcrypto);
+        const cipherId = "items:/Lotus/Types/Restoratives/Cipher";
+        const queued = await alecaFile({ PendingRecipes: [{ ItemType: "/Lotus/Types/StoreItems/Consumables/TenCipherBlueprint" }] });
+        const empty = await alecaFile({ PendingRecipes: [] });
+        const initial = fixture();
+        initial.inventory.counts[cipherId] = 2;
+        useTrackerStore.setState({ state: initial });
+        await render(createElement(Imports));
+        await act(async () => { button("AlecaFrame").click(); await vi.dynamicImportSettled(); });
+        const input = container.querySelector<HTMLInputElement>('input[aria-label="Select AlecaFrame lastData.dat"]')!;
+        const decrypt = vi.spyOn(webcrypto.subtle, "decrypt");
+        async function loadFile(file: File) {
+            decrypt.mockClear();
+            await act(async () => {
+                selectFile(input, file);
+                await vi.waitFor(() => expect(decrypt).toHaveBeenCalledOnce(), { interval: 5 });
+                await decrypt.mock.results[0].value;
+            });
+        }
+        await loadFile(queued);
+        expect(container.textContent).toContain("10 copies to add, 0 copies to remove from In Foundry.");
+        await act(async () => button("Review 1 planned changes").click());
+        await act(async () => button("Import without backup").click());
+        expect(useTrackerStore.getState().state.inventory.foundryCounts).toEqual({ [cipherId]: 10 });
+        expect(container.querySelector(receiptSelector)?.textContent).toContain("In Foundry: +10 copies");
+
+        await loadFile(empty);
+        const keepCount = container.querySelector<HTMLInputElement>('input[aria-label^="Keep local In Foundry count for "]')!;
+        await act(async () => keepCount.click());
+        expect(button("Review 0 planned changes").disabled).toBe(true);
+        await act(async () => keepCount.click());
+        await act(async () => button("Review 1 planned changes").click());
+        expect(container.querySelector('[role="dialog"]')?.textContent).toContain("0 copies to add, 10 copies to remove from In Foundry.");
+        await act(async () => useTrackerStore.getState().adjustFoundryCount(cipherId, 1));
+        await act(async () => button("Import without backup").click());
+        expect(useTrackerStore.getState().state.inventory.foundryCounts).toEqual({ [cipherId]: 11 });
+        expect(container.querySelector(receiptSelector)).toBeNull();
+        await act(async () => button("Review 1 planned changes").click());
+        await act(async () => button("Import without backup").click());
+        expect(useTrackerStore.getState().state.inventory.foundryCounts).toEqual({});
+        expect(useTrackerStore.getState().state.inventory.counts[cipherId]).toBe(2);
+        expect(container.querySelector(receiptSelector)?.textContent).toContain("In Foundry: −11 copies");
     });
 
     it("discards a Replace picker result after the scope changes instead of merging it into the new profile", async () => {

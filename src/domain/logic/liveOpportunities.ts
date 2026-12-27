@@ -50,6 +50,7 @@ export type LiveOpportunityGoal = {
 
 export type LiveOpportunityInventory = {
     counts?: Record<string, number>;
+    foundryCounts?: Record<string, number>;
     credits?: number;
     modRanks?: Record<string, number>;
     modRankCounts?: Record<string, Record<string, number>>;
@@ -230,15 +231,24 @@ function buildGoalResolution(input: LiveOpportunityInput): GoalResolution {
     }));
 
     const relicNeedIds = new Set<string>();
+    const pendingSatisfiedGoalIds = new Set<string>();
     if (catalogGoals.length > 0) {
         try {
             const plan = buildCatalogSharedRequirementPlan({
                 goals: catalogGoals,
-                inventory: { counts: input.inventory.counts ?? {} },
+                inventory: {
+                    counts: input.inventory.counts ?? {},
+                    foundryCounts: input.inventory.foundryCounts,
+                },
                 completedPrereqs: completedBooleanMap,
                 explicitCompletedPrereqs: completedBooleanMap,
                 spoilerProtection: input.spoilerProtectionEnabled,
             });
+            for (const goalPlan of plan.goals) {
+                if (goalPlan.root.remainingToPlan <= 0 && goalPlan.pending > 0) {
+                    pendingSatisfiedGoalIds.add(goalPlan.goalId);
+                }
+            }
             for (const need of plan.itemNeeds) {
                 if (need.remainingToPlan <= 0) continue;
                 relicNeedIds.add(need.itemId);
@@ -257,7 +267,10 @@ function buildGoalResolution(input: LiveOpportunityInput): GoalResolution {
     }
 
     // 2. Also inspect direct goals (supports synthetic test fixtures and direct Requiem/Omnia/mod goals)
-    for (const goal of visibleGoals) {
+    for (let index = 0; index < visibleGoals.length; index += 1) {
+        const goal = visibleGoals[index]!;
+        const goalId = goal.id ?? `goal-${index}`;
+        if (pendingSatisfiedGoalIds.has(goalId)) continue;
         const names = namesForCatalogEntry(goal.catalogId, [goal.name, goal.displayName, goal.itemName]);
         for (const name of names) goalNames.add(name);
 
