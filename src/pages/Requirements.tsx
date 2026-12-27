@@ -20,6 +20,8 @@ import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
 import { createCatalogSourceAccessEvaluator } from "../domain/logic/sharedRequirementCatalog";
 import { useBelowLgViewport } from "../lib/useIsMobileViewport";
 import { useWorldStateData, useWorldStateNow } from "../lib/useWorldStateData";
+import { SessionTimePlannerPanel } from "../components/SessionTimePlannerPanel";
+import type { SessionFarmingSourceInput, SessionJumpHash } from "../domain/logic/sessionTimePlanner";
 import type { WorldStateData } from "../lib/worldStateCache";
 import { hasOpenAccessibleDialogs } from "../ui/hooks/useAccessibleDialog";
 import {
@@ -1411,6 +1413,23 @@ export default function Requirements() {
         [unverifiedGroups],
     );
     const platinumLine = requirements.currencyLines.find((cl) => cl.key === "platinum");
+    const topSessionFarmingSources = useMemo<SessionFarmingSourceInput[]>(
+        () =>
+            sourceFilteredOverlap.slice(0, 3).map((group) => ({
+                sourceId: String(group.sourceId),
+                sourceLabel: formatSourceDisplayLabel(group.sourceLabel || String(group.sourceId)),
+                goalCount: group.goalCount,
+                itemCount: group.itemCount,
+                jumpHash: sourceIdToStarChartNodeId(String(group.sourceId)) ? "#/star-chart" : "#/farming",
+            })),
+        [sourceFilteredOverlap],
+    );
+    const handleSessionPlannerNavigate = (hash: SessionJumpHash) => {
+        if (hash === "#/world-state") setActivePage("world_state");
+        else if (hash === "#/syndicates") setActivePage("syndicates");
+        else if (hash === "#/star-chart") setActivePage("starchart");
+        else setActivePage("requirements");
+    };
     const plannerSummary = (
         <PlannerSummaryRail
             variant={isBelowLg ? "mobile" : "desktop"}
@@ -1466,6 +1485,12 @@ export default function Requirements() {
                             setPendingStarChartNodeId(nodeId);
                             setActivePage("starchart");
                         }}
+                    />
+
+                    <SessionTimePlannerPanel
+                        activeGoalCount={activePlanGoals.length}
+                        topFarmingSources={topSessionFarmingSources}
+                        onNavigate={handleSessionPlannerNavigate}
                     />
 
             {activePlanGoals.length === 0 ? (

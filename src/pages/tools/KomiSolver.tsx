@@ -17,8 +17,30 @@ import {
     type KomiWinEstimate,
 } from "../../domain/logic/komiSolver";
 import { MiniGameSolverClient } from "../../domain/logic/miniGameSolverClient";
+import MiniGameTrainingDrawer from "../../components/MiniGameTrainingDrawer";
+import {
+    KOMI_PRACTICE_DRILLS,
+    KOMI_TRAINING_LESSONS,
+    loadMiniGameStats,
+    MINI_GAME_TRAINING_STORAGE_KEY,
+    recordKomiPracticeOutcomeWithToken,
+    resetMiniGameStats,
+    retractKomiPracticeOutcome,
+    updateMiniGameStats,
+    type MiniGameId,
+    type MiniGameRetractionToken,
+    type MiniGameStatsStore,
+} from "../../domain/logic/miniGameTraining";
 
 const FILES = "ABCDEFGHI";
+
+const KOMI_DRILL_SUMMARIES = KOMI_PRACTICE_DRILLS.map((drill) => ({
+    id: drill.id,
+    title: drill.title,
+    badge: `${drill.boardSize}×${drill.boardSize} · ${drill.difficulty.charAt(0).toUpperCase() + drill.difficulty.slice(1)}`,
+    objective: drill.objective,
+    hint: drill.hint,
+}));
 
 const MOVE_ERROR_TEXT: Record<KomiMoveError, string> = {
     finished: "This match is already over.",
@@ -40,20 +62,33 @@ function moveMessage(side: KomiSide, point: number, size: KomiBoardSize, capture
 interface KomiMatch {
     position: KomiPosition;
     undoStack: KomiPosition[];
+    initialMoveCount: number;
+    practiceDifficulty: KomiDifficulty;
+    mixedDifficulty: boolean;
 }
 
 const INITIAL_STATUS = "Choose an intersection to record the next stone.";
 
 export default function KomiSolver() {
-    const [manual, setManual] = useState<KomiMatch>(() => ({ position: createKomiPosition(), undoStack: [] }));
+    const [manual, setManual] = useState<KomiMatch>(() => ({
+        position: createKomiPosition(),
+        undoStack: [],
+        initialMoveCount: 0,
+        practiceDifficulty: "balanced",
+        mixedDifficulty: false,
+    }));
     const [practice, setPractice] = useState<KomiMatch | null>(null);
     const [difficulty, setDifficulty] = useState<KomiDifficulty>("balanced");
     const [status, setStatus] = useState(INITIAL_STATUS);
     const [showStrategy, setShowStrategy] = useState(true);
     const [estimateResult, setEstimateResult] = useState<{ position: KomiPosition; key: string; estimate: KomiWinEstimate | null } | null>(null);
     const [focusedPoint, setFocusedPoint] = useState(0);
+    const [trainingStats, setTrainingStats] = useState<MiniGameStatsStore>(() => loadMiniGameStats());
     const pointButtonRefs = useRef<Array<HTMLButtonElement | null>>([]);
     const solverRef = useRef<MiniGameSolverClient>(null);
+    const practiceMatchIdRef = useRef(0);
+    const recordedPracticeMatchIdRef = useRef<number | null>(null);
+    const retractableTokenRef = useRef<{ matchId: number; token: MiniGameRetractionToken } | null>(null);
 
     useEffect(() => {
         const solver = new MiniGameSolverClient();
@@ -65,7 +100,8 @@ export default function KomiSolver() {
     }, []);
 
     const practiceMode = practice !== null;
-    const { position, undoStack } = practice ?? manual;
+    const activeMatch = practice ?? manual;
+    const { position, undoStack } = activeMatch;
     const { board, toMove, captures, forbiddenPoints, winner } = position;
     const legalPoints = useMemo(() => new Set(getKomiLegalMoves(position)), [position]);
     const currentSideBlocked = !winner && legalPoints.size === 0;
@@ -151,7 +187,7 @@ export default function KomiSolver() {
             setStatus(`${komiPointLabel(point, position.size)}: ${MOVE_ERROR_TEXT[result.reason]}`);
             return;
         }
-        setMatch({ position: result.position, undoStack: [...undoStack, position] });
+        setMatch({ ...activeMatch, position: result.position, undoStack: [...undoStack, position] });
         setStatus(moveMessage(toMove, point, position.size, result.capturedCount));
     }
 
@@ -162,28 +198,122 @@ export default function KomiSolver() {
     function undoMove() {
         const previous = undoStack.at(-1);
         if (!previous) return;
-        setMatch({ position: previous, undoStack: undoStack.slice(0, -1) });
+        if (practiceMode) {
+            const matchId = practiceMatchIdRef.current;
+            if (retractableTokenRef.current?.matchId === matchId) {
+                const { token } = retractableTokenRef.current;
+                retractableTokenRef.current = null;
+                const next = updateMiniGameStats((latest) => retractKomiPracticeOutcome(latest, token));
+                setTrainingStats(next);
+            }
+            if (recordedPracticeMatchIdRef.current === matchId) {
+                recordedPracticeMatchIdRef.current = null;
+            }
+        }
+        setMatch({ ...activeMatch, position: previous, undoStack: undoStack.slice(0, -1) });
         setStatus(`Last ${practiceMode ? "practice turn" : "action"} undone. ${sideName(previous.toMove)} to move.`);
     }
 
     function resetMatch(size: KomiBoardSize = position.size) {
-        setMatch({ position: createKomiPosition(size), undoStack: [] });
+        if (practiceMode) {
+            practiceMatchIdRef.current += 1;
+            retractableTokenRef.current = null;
+        }
+        setMatch({
+            position: createKomiPosition(size),
+            undoStack: [],
+            initialMoveCount: 0,
+            practiceDifficulty: difficulty,
+            mixedDifficulty: false,
+        });
         setFocusedPoint(0);
         setStatus(practiceMode ? "New practice match · You play first." : "New match · You play first.");
     }
 
     function setNextSide(side: KomiSide) {
         if (practiceMode || winner || toMove === side) return;
-        setManual({ position: { ...position, toMove: side }, undoStack: [...undoStack, position] });
+        setManual({ ...manual, position: { ...position, toMove: side }, undoStack: [...undoStack, position] });
         setStatus(`${sideName(side)} is set to move next.`);
     }
 
     function beginPractice() {
         if (practiceMode) return;
-        setPractice({ position: createKomiPosition(position.size), undoStack: [] });
+        practiceMatchIdRef.current += 1;
+        retractableTokenRef.current = null;
+        setPractice({
+            position: createKomiPosition(position.size),
+            undoStack: [],
+            initialMoveCount: 0,
+            practiceDifficulty: difficulty,
+            mixedDifficulty: false,
+        });
         setFocusedPoint(0);
         setStatus("Practice match started · You play first.");
     }
+
+    function handleLoadDrill(drillId: string) {
+        const drill = KOMI_PRACTICE_DRILLS.find((entry) => entry.id === drillId);
+        if (!drill) return;
+        practiceMatchIdRef.current += 1;
+        retractableTokenRef.current = null;
+        setDifficulty(drill.difficulty);
+        setPractice({
+            position: drill.position,
+            undoStack: [],
+            initialMoveCount: drill.position.moves.length,
+            practiceDifficulty: drill.difficulty,
+            mixedDifficulty: false,
+        });
+        setFocusedPoint(0);
+        setStatus(`Drill loaded: ${drill.title}. ${drill.objective}`);
+    }
+
+    function handleResetTrainingStats(scope: MiniGameId | "all") {
+        if (scope === "all" || scope === "komi") {
+            retractableTokenRef.current = null;
+        }
+        const next = updateMiniGameStats((latest) => resetMiniGameStats(latest, scope === "all" ? undefined : scope));
+        setTrainingStats(next);
+    }
+
+    useEffect(() => {
+        function handleStorage(event: StorageEvent) {
+            if (event.key !== null && event.key !== MINI_GAME_TRAINING_STORAGE_KEY) return;
+            const latest = loadMiniGameStats();
+            setTrainingStats(latest);
+            if (latest.komi.overall.played === 0) {
+                retractableTokenRef.current = null;
+            }
+        }
+        window.addEventListener("storage", handleStorage);
+        return () => window.removeEventListener("storage", handleStorage);
+    }, []);
+
+    useEffect(() => {
+        if (!practice) return;
+        if (winner === null && !bothSidesBlocked) return;
+        const matchId = practiceMatchIdRef.current;
+        if (recordedPracticeMatchIdRef.current === matchId) return;
+        recordedPracticeMatchIdRef.current = matchId;
+        const outcome = winner === "you" ? "win" : winner === "house" ? "loss" : "draw";
+        const playedMoves = Math.max(0, position.moves.length - practice.initialMoveCount);
+        let token: MiniGameRetractionToken | null = null;
+        const next = updateMiniGameStats((latest) => {
+            const recorded = recordKomiPracticeOutcomeWithToken(latest, {
+                outcome,
+                boardSize: position.size,
+                difficulty: practice.practiceDifficulty,
+                mixedDifficulty: practice.mixedDifficulty,
+                moves: playedMoves,
+            });
+            token = recorded.token;
+            return recorded.store;
+        });
+        if (token) {
+            retractableTokenRef.current = { matchId, token };
+        }
+        setTrainingStats(next);
+    }, [bothSidesBlocked, position.moves.length, position.size, practice, winner]);
 
     function trackMatch() {
         if (!practiceMode) return;
@@ -315,7 +445,20 @@ export default function KomiSolver() {
                             value={difficulty}
                             style={{ fontSize: "12px", minHeight: "44px" }}
                             className="focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                            onChange={(event) => setDifficulty(event.target.value as KomiDifficulty)}
+                            onChange={(event) => {
+                                const nextDiff = event.target.value as KomiDifficulty;
+                                setDifficulty(nextDiff);
+                                setPractice((current) => {
+                                    if (!current) return current;
+                                    if (current.position.moves.length <= current.initialMoveCount) {
+                                        return { ...current, practiceDifficulty: nextDiff, mixedDifficulty: false };
+                                    }
+                                    if (nextDiff !== current.practiceDifficulty) {
+                                        return { ...current, mixedDifficulty: true };
+                                    }
+                                    return current;
+                                });
+                            }}
                         >
                             <option value="easy">Easy</option>
                             <option value="balanced">Balanced</option>
@@ -543,6 +686,15 @@ export default function KomiSolver() {
                     </section>
                 </aside>
             </div>
+
+            <MiniGameTrainingDrawer
+                game="komi"
+                stats={trainingStats}
+                lessons={KOMI_TRAINING_LESSONS}
+                drills={KOMI_DRILL_SUMMARIES}
+                onLoadDrill={handleLoadDrill}
+                onResetStats={handleResetTrainingStats}
+            />
         </div>
     );
 }

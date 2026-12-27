@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { WorkspaceAction, WorkspaceConfirmModal, WorkspaceHero, WorkspacePanel, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { CatalogThumb } from "../components/media/CatalogThumb";
+import { VeteranProgressionOverlay } from "../components/VeteranProgressionOverlay";
 import { InfoHint } from "../ui/components/InfoHint";
 import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import { computeMasteryPlannerSummary, countMasteryOverrides, type MasteryOverrideCounts, type MasteryPlannerCategory, type MasteryPlannerItem } from "../domain/logic/masteryPlanner";
@@ -166,6 +167,8 @@ export default function Mastery() {
                 </div>}
                 {mastery.totalXp === 0 && masteryRank == null && <div className="mt-3 rounded-xl border border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] px-3 py-2 text-sm text-[color:var(--wf-accent-text)]">Import your profile or mark mastered items below to start a tracked progression estimate.</div>}
             </WorkspacePanel>
+
+            <VeteranProgressionOverlay variant="mastery-summary" />
 
             <WorkspaceSection title="Category Completion" subtitle="Select a category to focus the action lists below.">
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">

@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import SyndicatesGrid from "../components/SyndicatesGrid";
 import SyndicateBalanceGuide from "../components/syndicates/SyndicateBalanceGuide";
+import { SessionTimePlannerPanel } from "../components/SessionTimePlannerPanel";
 import { CANONICAL_SYNDICATES } from "../components/syndicates/syndicateData";
 import { computeDailyStandingCap, findCanonNameById, hasRanksForSyndicate } from "../components/syndicates/syndicateGridHelpers";
 import { WorkspaceHero, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
@@ -135,6 +136,7 @@ export default function Syndicates() {
                 }
             />
 
+            <SessionTimePlannerPanel variant="syndicates" />
             <SyndicateBalanceGuide syndicates={syndicates} />
             <SyndicatesGrid />
         </div>

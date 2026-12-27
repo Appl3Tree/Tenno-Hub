@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { isConstrainedNetworkConnection } from "../app/pagePreload";
 import { buildRouteHash } from "../app/routeHash";
 import DashboardOnboardingCard from "../components/DashboardOnboardingCard";
+import GuidedTrackPanel from "../components/GuidedTrackPanel";
 import CommandDeck from "./dashboard/CommandDeck";
 import LiveActivitiesCard from "./dashboard/LiveActivitiesCard";
 import LiveOriginStrip from "./dashboard/LiveOriginStrip";
@@ -86,6 +87,7 @@ export default function Dashboard() {
                             </a>
                         </div>
                     )}
+                    <GuidedTrackPanel />
                 </div>
                 <LiveActivitiesCard data={activeData} />
             </div>

@@ -9,7 +9,7 @@ import {
     getActiveAcquisitionManifest,
     type ReadableAcquisitionManifest,
 } from "../../domain/items/acquisitionAssetManifest";
-import { EndoRewardLoadError, isAcquisitionCurrencyId } from "../../domain/items/acquisitionCurrencies";
+import { EndoRewardLoadError } from "../../domain/items/acquisitionCurrencies";
 import type { ItemAcquisitionDisposition } from "../../domain/items/acquisitionDispositionSnapshot";
 import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
 import type { RequirementRecipe } from "../../domain/logic/sharedRequirementEngine";
@@ -200,15 +200,12 @@ async function loadMethods(
     };
 }
 
-// The production HTML evaluates this data chunk alongside the React download.
-// Both calls use the same verified caches as a dossier opened after startup.
+// Warm only the dossier summary header on cold #search-detail links; leave
+// acquisition bucket loading to ItemAcquisitionMethods once spoiler visibility
+// and component error/retry state are mounted.
 if (typeof window !== "undefined" && typeof document !== "undefined") {
     const initialRef = parseSearchDetailHash(window.location.hash);
     if (initialRef) {
-        const { canShowAcquisitionRoutes, canonicalId } = evaluateCatalogRecordEligibility(initialRef.id);
         void loadDossierSummary(initialRef).catch(() => undefined);
-        if (canShowAcquisitionRoutes && !isAcquisitionCurrencyId(canonicalId)) {
-            void loadItemAcquisitionMethodsData(canonicalId).catch(() => undefined);
-        }
     }
 }

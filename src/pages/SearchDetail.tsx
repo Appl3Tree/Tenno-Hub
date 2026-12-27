@@ -3,7 +3,6 @@ import ErrorBoundary from "../app/ErrorBoundary";
 import { buildRouteHash, parseRouteHash } from "../app/routeHash";
 import { ItemAcquisitionMethods, type AcquisitionFilterState } from "../components/acquisition/ItemAcquisitionMethods";
 import { ProjectedCatalogThumb } from "../components/media/ProjectedCatalogThumb";
-import { loadItemAcquisitionMethodsData } from "../components/acquisition/itemAcquisitionMethodsLoader";
 import {
     getLoadedDossierSummary,
     loadDossierSummary,
@@ -281,11 +280,6 @@ function SearchDetailContent(props: SearchDetailProps & {
 
     useEffect(() => {
         if (!detailRef || summary !== undefined) return;
-        const { canShowAcquisitionRoutes, canonicalId } = evaluateCatalogRecordEligibility(detailRef.id);
-        // The first methods load and header share the same metadata request.
-        if (canShowAcquisitionRoutes && (initialTab === "how_to_get" || (!initialTab && !isCurrency))) {
-            void loadItemAcquisitionMethodsData(canonicalId);
-        }
         let cancelled = false;
         void loadDossierSummary(detailRef).then((loaded) => {
             if (!cancelled) setSummary(loaded);
@@ -293,7 +287,7 @@ function SearchDetailContent(props: SearchDetailProps & {
             if (!cancelled) setSummaryError(error instanceof Error ? error.message : "Failed to load dossier metadata.");
         });
         return () => { cancelled = true; };
-    }, [detailRef, initialTab, isCurrency, retryNonce, summary]);
+    }, [detailRef, retryNonce, summary]);
 
     useEffect(() => {
         const crumbs = props.breadcrumbs;

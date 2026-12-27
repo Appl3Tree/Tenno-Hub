@@ -22,6 +22,28 @@ import {
     type PortauSolverInput,
 } from "../../domain/logic/portauSolver";
 import { MiniGameSolverClient } from "../../domain/logic/miniGameSolverClient";
+import MiniGameTrainingDrawer from "../../components/MiniGameTrainingDrawer";
+import {
+    loadMiniGameStats,
+    MINI_GAME_TRAINING_STORAGE_KEY,
+    PORTAU_PRACTICE_SCENARIOS,
+    PORTAU_TRAINING_LESSONS,
+    recordPortauPracticeOutcomeWithToken,
+    resetMiniGameStats,
+    retractPortauPracticeOutcome,
+    updateMiniGameStats,
+    type MiniGameId,
+    type MiniGameRetractionToken,
+    type MiniGameStatsStore,
+} from "../../domain/logic/miniGameTraining";
+
+const PORTAU_DRILL_SUMMARIES = PORTAU_PRACTICE_SCENARIOS.map((scenario) => ({
+    id: scenario.id,
+    title: scenario.title,
+    badge: scenario.difficulty.charAt(0).toUpperCase() + scenario.difficulty.slice(1),
+    objective: scenario.objective,
+    hint: scenario.hint,
+}));
 
 type SlotChoice = "open" | "opening-rank" | "you-rank" | "house-rank" | "opening-joker" | "you-joker" | "house-joker";
 type HandSelection = PortauCard | "";
@@ -37,11 +59,14 @@ interface PortauMatch {
     tradesUsed: Record<PortauSide, number>;
     turnOwner: PortauSide;
     discardedCards: PortauCard[];
+    practiceMoves: number;
 }
 
 interface PortauSession {
     match: PortauMatch;
     undoStack: PortauMatch[];
+    practiceDifficulty: PortauDifficulty;
+    mixedDifficulty: boolean;
 }
 
 const MAX_UNDO_STACK = 40;
@@ -58,6 +83,7 @@ function createPortauMatch(): PortauMatch {
         tradesUsed: { you: 0, house: 0 },
         turnOwner: "you",
         discardedCards: [],
+        practiceMoves: 0,
     };
 }
 
@@ -92,7 +118,9 @@ const PORTAU_SURFACE_TOKENS = {
     "--wf-warning-soft": "rgba(245, 158, 11, 0.18)",
     "--wf-danger": "#fecdd3",
     "--wf-danger-soft": "rgba(244, 63, 94, 0.24)",
+    "--wf-surface-1": "rgba(8, 24, 36, 0.78)",
     "--wf-surface-soft": "rgba(255, 255, 255, 0.06)",
+    "--wf-hover": "rgba(255, 255, 255, 0.1)",
     "--wf-border-subtle": "rgba(167, 208, 229, 0.22)",
     "--wf-border-strong": "rgba(126, 219, 255, 0.42)",
     "--wf-focus-ring": "#8de9ff",
@@ -679,7 +707,12 @@ function Recommendation(props: {
 }
 
 export default function PortauSolver() {
-    const [manual, setManual] = useState<PortauSession>(() => ({ match: createPortauMatch(), undoStack: [] }));
+    const [manual, setManual] = useState<PortauSession>(() => ({
+        match: createPortauMatch(),
+        undoStack: [],
+        practiceDifficulty: "balanced",
+        mixedDifficulty: false,
+    }));
     const [practice, setPractice] = useState<PortauSession | null>(null);
     const [difficulty, setDifficulty] = useState<PortauDifficulty>("balanced");
     const [selectedCardIndex, setSelectedCardIndex] = useState<number | null>(null);
@@ -693,12 +726,16 @@ export default function PortauSolver() {
         error?: string;
     } | null>(null);
     const [houseFailure, setHouseFailure] = useState<{ match: PortauMatch; difficulty: PortauDifficulty; message: string } | null>(null);
+    const [trainingStats, setTrainingStats] = useState<MiniGameStatsStore>(() => loadMiniGameStats());
     const solverRef = useRef<MiniGameSolverClient>(null);
     const actionPanelRef = useRef<HTMLDivElement>(null);
     const statusRef = useRef<HTMLParagraphElement>(null);
     const selectButtonRef = useRef<HTMLButtonElement>(null);
     const focusActions = useRef(false);
     const focusStatus = useRef(false);
+    const practiceMatchIdRef = useRef(0);
+    const recordedPracticeMatchIdRef = useRef<number | null>(null);
+    const retractableTokenRef = useRef<{ matchId: number; token: MiniGameRetractionToken } | null>(null);
 
     useEffect(() => {
         const solver = new MiniGameSolverClient();
@@ -710,7 +747,8 @@ export default function PortauSolver() {
     }, []);
 
     const practiceMode = practice !== null;
-    const { match, undoStack } = practice ?? manual;
+    const activeSession = practice ?? manual;
+    const { match, undoStack } = activeSession;
     const setSession = practiceMode ? setPractice : setManual;
     const { board, hands, freshCards, pendingDraws, scores, tradesUsed, turnOwner, discardedCards } = match;
     const isYourTurn = turnOwner === "you";
@@ -803,15 +841,27 @@ export default function PortauSolver() {
             history = undoStack.slice(1 - MAX_UNDO_STACK);
             history.push(match);
         }
-        setSession({ match: next, undoStack: history });
+        setSession({ ...activeSession, match: next, undoStack: history });
         setSelectedCardIndex(null);
         setStatus(announcement);
-    }, [match, setSession, undoStack]);
+    }, [activeSession, match, setSession, undoStack]);
 
     function handleUndo() {
         const previous = undoStack.at(-1);
         if (!previous) return;
-        setSession({ match: previous, undoStack: undoStack.slice(0, -1) });
+        if (practiceMode) {
+            const matchId = practiceMatchIdRef.current;
+            if (retractableTokenRef.current?.matchId === matchId) {
+                const { token } = retractableTokenRef.current;
+                retractableTokenRef.current = null;
+                const next = updateMiniGameStats((latest) => retractPortauPracticeOutcome(latest, token));
+                setTrainingStats(next);
+            }
+            if (recordedPracticeMatchIdRef.current === matchId) {
+                recordedPracticeMatchIdRef.current = null;
+            }
+        }
+        setSession({ ...activeSession, match: previous, undoStack: undoStack.slice(0, -1) });
         setSelectedCardIndex(null);
         setStatus(`Last action undone. ${previous.turnOwner === "you" ? "Your turn" : "House turn"}.`);
     }
@@ -950,6 +1000,7 @@ export default function PortauSolver() {
             tradesUsed: nextTradeCount === tradeCount ? tradesUsed : { ...tradesUsed, [turnOwner]: nextTradeCount },
             turnOwner,
             discardedCards: nextDiscards,
+            practiceMoves: practiceMode ? match.practiceMoves + 1 : match.practiceMoves,
         };
         if (practiceMode && draws > 0) drawPracticeCards(next, turnOwner, draws, thisTurn);
         if (!thisTurn) next = nextPortauTurn(next);
@@ -960,7 +1011,7 @@ export default function PortauSolver() {
         focusStatus.current = humanAction;
         commitMatch(next, matchEnds ? message : `${message} ${next.turnOwner === "you" ? "Your turn" : "House turn"}.`, humanAction);
     }, [activeFreshCards, activeHand, activeScore, available, board, canAct, canTrade, canTradeAll, commitMatch,
-        discardedCards, freshCards, hands, isYourTurn, pendingDraws, practiceMode, scores, tradeCount, tradesUsed, turnOwner]);
+        discardedCards, freshCards, hands, isYourTurn, match.practiceMoves, pendingDraws, practiceMode, scores, tradeCount, tradesUsed, turnOwner]);
 
     useEffect(() => {
         const solver = solverRef.current;
@@ -1044,6 +1095,8 @@ export default function PortauSolver() {
     }
 
     function randomPracticeStart() {
+        practiceMatchIdRef.current += 1;
+        retractableTokenRef.current = null;
         const pool = PORTAU_CARDS.flatMap((card) => Array<PortauCard>(4).fill(card));
         const pull = () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
         const opening = pull();
@@ -1053,10 +1106,102 @@ export default function PortauSolver() {
         next.hands.you = Array.from({ length: PORTAU_HAND_SIZE }, pull);
         next.hands.house = Array.from({ length: PORTAU_HAND_SIZE }, pull);
         next.turnOwner = Math.random() < 0.5 ? "you" : "house";
-        setPractice({ match: next, undoStack: [] });
+        setPractice({
+            match: next,
+            undoStack: [],
+            practiceDifficulty: difficulty,
+            mixedDifficulty: false,
+        });
         setSelectedCardIndex(null);
         setStatus(`Random practice started. ${next.turnOwner === "you" ? "Your turn" : "House turn"}.`);
     }
+
+    function handleLoadDrill(scenarioId: string) {
+        const scenario = PORTAU_PRACTICE_SCENARIOS.find((entry) => entry.id === scenarioId);
+        if (!scenario) return;
+        practiceMatchIdRef.current += 1;
+        retractableTokenRef.current = null;
+        const next: PortauMatch = {
+            board: scenario.input.board.map((cell) => (cell ? { ...cell } : null)),
+            hands: {
+                you: [...scenario.input.youHand],
+                house: [...scenario.input.houseHand],
+            },
+            freshCards: {
+                you: [...scenario.input.youFreshCards],
+                house: Array<boolean>(PORTAU_HAND_SIZE).fill(false),
+            },
+            pendingDraws: {
+                you: Array<PendingDraw>(PORTAU_HAND_SIZE).fill(null),
+                house: Array<PendingDraw>(PORTAU_HAND_SIZE).fill(null),
+            },
+            scores: {
+                you: scenario.input.youScore,
+                house: scenario.input.houseScore,
+            },
+            tradesUsed: {
+                you: scenario.input.tradesUsedThisTurn,
+                house: 0,
+            },
+            turnOwner: "you",
+            discardedCards: [...(scenario.input.discardedCards ?? [])],
+            practiceMoves: 0,
+        };
+        setDifficulty(scenario.difficulty);
+        setPractice({
+            match: next,
+            undoStack: [],
+            practiceDifficulty: scenario.difficulty,
+            mixedDifficulty: false,
+        });
+        setSelectedCardIndex(null);
+        setShowMovePanel(true);
+        setStatus(`Drill loaded: ${scenario.title}. ${scenario.objective}`);
+    }
+
+    function handleResetTrainingStats(scope: MiniGameId | "all") {
+        if (scope === "all" || scope === "portau") {
+            retractableTokenRef.current = null;
+        }
+        const next = updateMiniGameStats((latest) => resetMiniGameStats(latest, scope === "all" ? undefined : scope));
+        setTrainingStats(next);
+    }
+
+    useEffect(() => {
+        function handleStorage(event: StorageEvent) {
+            if (event.key !== null && event.key !== MINI_GAME_TRAINING_STORAGE_KEY) return;
+            const latest = loadMiniGameStats();
+            setTrainingStats(latest);
+            if (latest.portau.overall.played === 0) {
+                retractableTokenRef.current = null;
+            }
+        }
+        window.addEventListener("storage", handleStorage);
+        return () => window.removeEventListener("storage", handleStorage);
+    }, []);
+
+    useEffect(() => {
+        if (!practice || !matchComplete) return;
+        const matchId = practiceMatchIdRef.current;
+        if (recordedPracticeMatchIdRef.current === matchId) return;
+        recordedPracticeMatchIdRef.current = matchId;
+        const outcome = scores.you > scores.house ? "win" : scores.you < scores.house ? "loss" : "draw";
+        let token: MiniGameRetractionToken | null = null;
+        const next = updateMiniGameStats((latest) => {
+            const recorded = recordPortauPracticeOutcomeWithToken(latest, {
+                outcome,
+                difficulty: practice.practiceDifficulty,
+                mixedDifficulty: practice.mixedDifficulty,
+                moves: match.practiceMoves,
+            });
+            token = recorded.token;
+            return recorded.store;
+        });
+        if (token) {
+            retractableTokenRef.current = { matchId, token };
+        }
+        setTrainingStats(next);
+    }, [match.practiceMoves, matchComplete, practice, scores.house, scores.you]);
 
     function trackMatch() {
         setPractice(null);
@@ -1069,7 +1214,12 @@ export default function PortauSolver() {
             trackMatch();
             return;
         }
-        setManual({ match: createPortauMatch(), undoStack: [] });
+        setManual({
+            match: createPortauMatch(),
+            undoStack: [],
+            practiceDifficulty: "balanced",
+            mixedDifficulty: false,
+        });
         setSelectedCardIndex(null);
         setStatus("Tracked match cleared. Your turn.");
     }
@@ -1133,6 +1283,16 @@ export default function PortauSolver() {
                                 onChange={(event) => {
                                     const next = event.target.value as PortauDifficulty;
                                     setDifficulty(next);
+                                    setPractice((current) => {
+                                        if (!current) return current;
+                                        if (current.match.practiceMoves === 0) {
+                                            return { ...current, practiceDifficulty: next, mixedDifficulty: false };
+                                        }
+                                        if (next !== current.practiceDifficulty) {
+                                            return { ...current, mixedDifficulty: true };
+                                        }
+                                        return current;
+                                    });
                                     setStatus(`Local House difficulty: ${next}. ${turnLabel}.`);
                                 }}
                             >
@@ -1304,6 +1464,15 @@ export default function PortauSolver() {
                         </div>
                     </section>
                 ))}
+
+                <MiniGameTrainingDrawer
+                    game="portau"
+                    stats={trainingStats}
+                    lessons={PORTAU_TRAINING_LESSONS}
+                    drills={PORTAU_DRILL_SUMMARIES}
+                    onLoadDrill={handleLoadDrill}
+                    onResetStats={handleResetTrainingStats}
+                />
             </div>
         </div>
     );

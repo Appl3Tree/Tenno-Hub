@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { buildRouteHash, parseRouteHash } from "../../app/routeHash";
 import type { PageKey } from "../../domain/models/userState";
+import GuidedTrackPanel from "../../components/GuidedTrackPanel";
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 import { useTrackerStore } from "../../store/store";
 import { hasOpenAccessibleDialogs, useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
@@ -12,6 +14,8 @@ import {
 import {
     HANDBOOK_TRACKS,
     getHandbookReturnPage,
+    isValidHandbookReturnPage,
+    saveHandbookReturnPage,
     type HandbookSearchResult,
 } from "./handbookTypes";
 
@@ -105,10 +109,47 @@ function scheduleSavedReadingPosition(articleId: string, scrollTop: number): voi
     }, SCROLL_SAVE_DEBOUNCE_MS);
 }
 
+function readHandbookHashParams(): { articleId: string | null; fromPage: PageKey | null } {
+    if (typeof window === "undefined") return { articleId: null, fromPage: null };
+    const parsed = parseRouteHash(window.location.hash);
+    if (!parsed || parsed.page !== "handbook") return { articleId: null, fromPage: null };
+    const rawArticle = parsed.params.get("article")?.trim() ?? "";
+    const rawFrom = parsed.params.get("from")?.trim() ?? "";
+    return {
+        articleId: rawArticle ? getHandbookArticleById(rawArticle).id : null,
+        fromPage: isValidHandbookReturnPage(rawFrom) ? rawFrom : null,
+    };
+}
+
+function syncHandbookArticleHash(articleId: string): void {
+    if (typeof window === "undefined") return;
+    try {
+        const parsed = parseRouteHash(window.location.hash);
+        if (parsed && parsed.page !== "handbook") return;
+        const nextHash = buildRouteHash("handbook", { article: articleId });
+        if (window.location.hash !== nextHash) {
+            window.history.replaceState(
+                window.history.state,
+                "",
+                `${window.location.pathname}${window.location.search}${nextHash}`,
+            );
+        }
+    } catch {
+        // Ignore history errors in restricted contexts.
+    }
+}
+
 export default function HandbookDocsShell({ initialArticleId = "quick-start-faq" }: { initialArticleId?: string }) {
     const setActivePage = useTrackerStore((s) => s.setActivePage);
     const { spoilerProtection } = useFarmingPlannerPreferences();
     const [initialPosition] = useState<{ articleId: string; scrollTop: number | null }>(() => {
+        const hashParams = readHandbookHashParams();
+        if (hashParams.fromPage) {
+            saveHandbookReturnPage(hashParams.fromPage);
+        }
+        if (hashParams.articleId) {
+            return { articleId: hashParams.articleId, scrollTop: null };
+        }
         const saved = readSavedReadingPosition();
         if (saved && (initialArticleId === "quick-start-faq" || saved.articleId === initialArticleId)) {
             return { articleId: getHandbookArticleById(saved.articleId).id, scrollTop: saved.scrollTop };
@@ -146,6 +187,22 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
     useEffect(() => {
         activeArticleIdRef.current = activeArticle.id;
     }, [activeArticle.id]);
+
+    useEffect(() => {
+        function onHashChange() {
+            const hashParams = readHandbookHashParams();
+            if (hashParams.fromPage) {
+                saveHandbookReturnPage(hashParams.fromPage);
+            }
+            if (hashParams.articleId && hashParams.articleId !== activeArticleIdRef.current) {
+                writeSavedReadingPosition(hashParams.articleId, 0);
+                setActiveArticleId(hashParams.articleId);
+                setPendingAnchorId(null);
+            }
+        }
+        window.addEventListener("hashchange", onHashChange);
+        return () => window.removeEventListener("hashchange", onHashChange);
+    }, []);
 
     useEffect(() => {
         const scrollEl = centerScrollRef.current;
@@ -234,16 +291,20 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
     }, [handleBackToApp, mobileDrawerOpen, searchQuery]);
 
     const handleSelectArticle = useCallback((articleId: string, anchorId?: string) => {
-        writeSavedReadingPosition(articleId, 0);
-        setActiveArticleId(articleId);
+        const resolvedId = getHandbookArticleById(articleId).id;
+        writeSavedReadingPosition(resolvedId, 0);
+        syncHandbookArticleHash(resolvedId);
+        setActiveArticleId(resolvedId);
         setPendingAnchorId(anchorId ?? null);
         setMobileDrawerOpen(false);
     }, []);
 
     function handleSelectSearchResult(result: HandbookSearchResult) {
+        const resolvedId = getHandbookArticleById(result.articleId).id;
         lastScrollTopRef.current = 0;
-        writeSavedReadingPosition(result.articleId, 0);
-        setActiveArticleId(result.articleId);
+        writeSavedReadingPosition(resolvedId, 0);
+        syncHandbookArticleHash(resolvedId);
+        setActiveArticleId(resolvedId);
         setPendingAnchorId(result.anchorId ?? null);
         setSearchQuery("");
         setShowAllSearchResults(false);
@@ -542,6 +603,14 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                                 </div>
                             )}
                         </header>
+
+                        <div className="mt-5">
+                            <GuidedTrackPanel
+                                variant="handbook"
+                                onSelectHandbookArticle={handleSelectArticle}
+                                onNavigatePage={handleNavigatePage}
+                            />
+                        </div>
 
                         <div className="mt-6 space-y-5">
                             {activeArticle.render({

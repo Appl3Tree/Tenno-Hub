@@ -43,6 +43,7 @@ import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { useIsMobileViewport } from "../lib/useIsMobileViewport";
 import { computeProfileImportDiff, formatSyncAge, type ProfileImportDiff } from "../utils/profileImportDiff";
 import { CatalogThumb } from "../components/media/CatalogThumb";
+import { VeteranProgressionOverlay } from "../components/VeteranProgressionOverlay";
 
 type Section = "progress" | "totals" | "equipment" | "enemies" | "scans" | "abilities" | "missions" | "pvp" | "races";
 const sections: Section[] = ["progress", "totals", "equipment", "enemies", "scans", "abilities", "missions", "pvp", "races"];
@@ -463,14 +464,17 @@ export default function AccountProfile() {
             ) : null}
 
             {!snapshot ? (
-                <WorkspacePanel className="p-6">
-                    <WorkspaceEmptyState
-                        title="No Warframe profile snapshot imported"
-                        description="Import your profile from WarframeStatus API, official Profile JSON, or AlecaFrame on the Imports & Backups page to inspect syndicate standing, daily caps, and activity logs."
-                        actionLabel="Open Imports & Backups"
-                        onAction={() => setActivePage("imports")}
-                    />
-                </WorkspacePanel>
+                <>
+                    <WorkspacePanel className="p-6">
+                        <WorkspaceEmptyState
+                            title="No Warframe profile snapshot imported"
+                            description="Import your profile from WarframeStatus API, official Profile JSON, or AlecaFrame on the Imports & Backups page to inspect syndicate standing, daily caps, and activity logs."
+                            actionLabel="Open Imports & Backups"
+                            onAction={() => setActivePage("imports")}
+                        />
+                    </WorkspacePanel>
+                    <VeteranProgressionOverlay />
+                </>
             ) : (
                 <>
                     {/* Profile Overview: Honoria, Operator, Alignment Dial, Account Age & Death Marks */}
@@ -674,6 +678,8 @@ export default function AccountProfile() {
                             })}
                         </div>
                     </WorkspaceCommandBar>
+
+                    <VeteranProgressionOverlay />
 
                     <div
                         id="account-profile-tabpanel"

@@ -33,9 +33,10 @@ describe("profile syndicate identity", () => {
         expect(getRankTitle(SY.NECRALOID, 0)).toBe("Neutral");
     });
 
-    it("infers completion for progress with an omitted requirement", () => {
+    it("requires explicit completion when a challenge omits its required count", () => {
         const challenge = { uniqueName: "/Lotus/Types/Challenges/ApplyMod", requiredCount: 0 };
-        expect(isChallengeProgressComplete(challenge, { [challenge.uniqueName]: 1 }, {})).toBe(true);
+        expect(isChallengeProgressComplete(challenge, { [challenge.uniqueName]: 1 }, {})).toBe(false);
+        expect(isChallengeProgressComplete(challenge, { [challenge.uniqueName]: 1 }, { [challenge.uniqueName]: true })).toBe(true);
         expect(isChallengeProgressComplete(challenge, { [challenge.uniqueName]: 1 }, { [challenge.uniqueName]: false })).toBe(false);
     });
 });
