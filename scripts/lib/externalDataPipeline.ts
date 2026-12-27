@@ -139,6 +139,7 @@ export interface ExternalDataIntegrityIssue {
     index: number;
     field: string;
     value: unknown;
+    recordKey?: string;
 }
 
 export function validateDropDataJsonStructure(fileName: string, value: unknown): void {
@@ -222,11 +223,12 @@ export function collectDropDataIntegrityIssues(fileName: string, value: unknown)
         const issues: ExternalDataIntegrityIssue[] = [];
         value.relics.forEach((row: unknown, index: number) => {
             if (!isRecord(row) || row.state !== "Intact") return;
+            const recordKey = `${typeof row.tier === "string" ? row.tier : ""}|${typeof row._id === "string" ? row._id : ""}`;
             if (typeof row.tier !== "string" || !row.tier.trim()) {
-                issues.push({ file: fileName, index, field: "tier", value: row.tier });
+                issues.push({ file: fileName, index, field: "tier", value: row.tier, recordKey });
             }
             if (typeof row.relicName !== "string" || !row.relicName.trim()) {
-                issues.push({ file: fileName, index, field: "relicName", value: row.relicName });
+                issues.push({ file: fileName, index, field: "relicName", value: row.relicName, recordKey });
             }
         });
         return issues;
@@ -237,37 +239,80 @@ export function collectDropDataIntegrityIssues(fileName: string, value: unknown)
     for (let index = 0; index < value.length; index++) {
         const row = value[index];
         if (rootKind(row) !== "object") continue; // Structural validator reports this.
-        const chance = (row as Record<string, unknown>).chance;
+        const record = row as Record<string, unknown>;
+        const chance = record.chance;
         const number = typeof chance === "number" ? chance : Number(chance);
         if (!Number.isFinite(number) || number < 0) {
-            issues.push({ file: fileName, index, field: "chance", value: chance });
+            const recordKey = `${typeof record.place === "string" ? record.place : ""}|${typeof record.item === "string" ? record.item : ""}`;
+            issues.push({ file: fileName, index, field: "chance", value: chance, recordKey });
         }
     }
     return issues;
 }
 
-const KNOWN_UPSTREAM_DROP_DATA_ISSUE_LIMITS = new Map([
-    ["all.slim.json|chance|NaN", 13],
-    ["relics.json|relicName|missing", 1],
-]);
+/**
+ * Exact pinned upstream WFCD warframe-drop-data defects verified at commit
+ * `6e95fef8c4aa2f083688d0e3aefa3ea1ffd7b264` (`DOC-004`). Any unrecognized row
+ * identity, changed field/value, or duplicate occurrence fails closed.
+ */
+export const KNOWN_UPSTREAM_SLIM_NAN_ROW_KEYS: readonly string[] = [
+    "Comet Shredder Captain|80 Endo",
+    "Mawbound Director|80 Endo",
+    "Elite Exo Cutter|Seeker Volley",
+    "Elite Exo Cutter|Conic Nozzle",
+    "Elite Gyre Taktis|Conic Nozzle",
+    "Mawbound Director|Ordnance Velocity",
+    "Comet Shredder Captain|Critical Focus",
+    "Mawbound Director|Ballista Measure",
+    "Comet Shredder Captain|Astral Autopsy",
+    "Comet Shredder Captain|Searing Steel",
+    "Comet Shredder Captain|Turret Velocity",
+    "Mawbound Director|Death Blossom",
+    "Mawbound Director|Sabot Rounds",
+];
+
+export const KNOWN_UPSTREAM_MISSING_RELIC_NAME_KEYS: readonly string[] = [
+    "Requiem|1079b963198b4fb65b08b3278e26245b",
+];
+
+const KNOWN_UPSTREAM_SLIM_NAN_LOOKUP: Record<string, true> = Object.fromEntries(
+    KNOWN_UPSTREAM_SLIM_NAN_ROW_KEYS.map((key) => [key, true as const]),
+);
+const KNOWN_UPSTREAM_MISSING_RELIC_LOOKUP: Record<string, true> = Object.fromEntries(
+    KNOWN_UPSTREAM_MISSING_RELIC_NAME_KEYS.map((key) => [key, true as const]),
+);
 
 export function assertOnlyKnownUpstreamDropDataIntegrityIssues(issues: ExternalDataIntegrityIssue[]): void {
-    const counts = new Map<string, number>();
+    const seen = new Set<string>();
     for (const issue of issues) {
-        const key = issue.file === "all.slim.json" && issue.field === "chance" && issue.value === "NaN"
-            ? "all.slim.json|chance|NaN"
-            : issue.file === "relics.json" && issue.field === "relicName" && issue.value === undefined
-                ? "relics.json|relicName|missing"
-                : undefined;
-        if (!key) {
-            throw new Error(`Unrecognized upstream drop-data integrity issue: ${issue.file}[${issue.index}].${issue.field}=${JSON.stringify(issue.value)}`);
+        let pinnedKey: string | undefined;
+        if (
+            issue.file === "all.slim.json" &&
+            issue.field === "chance" &&
+            issue.value === "NaN" &&
+            issue.recordKey &&
+            Object.hasOwn(KNOWN_UPSTREAM_SLIM_NAN_LOOKUP, issue.recordKey)
+        ) {
+            pinnedKey = `all.slim.json|chance|NaN|${issue.recordKey}`;
+        } else if (
+            issue.file === "relics.json" &&
+            issue.field === "relicName" &&
+            issue.value === undefined &&
+            issue.recordKey &&
+            Object.hasOwn(KNOWN_UPSTREAM_MISSING_RELIC_LOOKUP, issue.recordKey)
+        ) {
+            pinnedKey = `relics.json|relicName|missing|${issue.recordKey}`;
         }
-        const count = (counts.get(key) ?? 0) + 1;
-        counts.set(key, count);
-        const maximum = KNOWN_UPSTREAM_DROP_DATA_ISSUE_LIMITS.get(key)!;
-        if (count > maximum) {
-            throw new Error(`Known upstream defect limit exceeded for ${key}: ${count} found, maximum ${maximum}`);
+        if (!pinnedKey) {
+            throw new Error(
+                `Unrecognized upstream drop-data integrity issue: ${issue.file}[${issue.index}].${issue.field}=${JSON.stringify(issue.value)}` +
+                (issue.recordKey ? ` (${issue.recordKey})` : ""),
+            );
         }
+        if (seen.has(pinnedKey)) {
+            throw new Error(`Known upstream defect limit exceeded for ${pinnedKey}: duplicate occurrence found`);
+        }
+        seen.add(pinnedKey);
     }
 }
 

@@ -334,7 +334,7 @@ export async function verifyWave3(browser, { base, fixture, instant, veteran }) 
             await relics.getByRole('heading').first().waitFor();
             const allRelicsBtn = relics.getByRole('button', { name: 'All Relics', exact: true });
             if ((await allRelicsBtn.getAttribute('aria-pressed')) !== 'true') await allRelicsBtn.click();
-            await relics.getByRole('textbox', { name: 'Search relics or reward items' }).fill('Lith G16');
+            await relics.getByRole('searchbox', { name: 'Search relics or reward items' }).fill('Lith G16');
             await relics.getByText('Evergreen (Perita)', { exact: true }).first().waitFor();
             await relics.getByText('Unrecorded', { exact: true }).first().waitFor();
 

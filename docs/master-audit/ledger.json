@@ -5,12 +5,12 @@
   "implementationDecisions": {
     "SEC-004": "Retire the World State proxy. Cut over the client to public/official feeds first; keep the Worker available for one release window and prove zero traffic before decommissioning.",
     "WF-012": "Goals Combined will show the true deduplicated net Foundry leaf-material plan. Implementation stays in Wave 2.",
-    "scope": "Implement Waves 0 and 1 in a dedicated local checkout. No deployment, production writes, or optional features approved."
+    "scope": "Implement Waves 0 through 5 in dedicated local checkout O:/master-audit-w01 (off origin/main 23e82def). No deployment, production writes, or optional roadmap features (OPT-001..OPT-004) approved."
   },
   "buildArtifact": {
-    "indexHtmlSha256": "324646c6a84d61b41a032ae812e531995f90a283bf3e243f88eba21b219b6667",
+    "indexHtmlSha256": "828b6eb89386f1eb2759200799a8bdcfaed3198724a98ab3f8e7a2321722468a",
     "distBytesMiB": 265.99,
-    "entryPreloadGzipBytes": 113766,
+    "entryPreloadGzipBytes": 113728,
     "lockfileSha256": "2af1383f1e671747e8401bf08f3eb5cb9915d0c2acee5828d1406103bb8a4426",
     "npmAuditProductionVulns": 0,
     "npmAuditAllVulns": 9,
@@ -39,18 +39,14 @@
       "wave_5": 12
     },
     "byEvidenceStatus": {
-      "verified": 62,
-      "confirmed-static": 2,
-      "needs-proof": 1,
-      "measured": 3,
+      "verified": 66,
+      "measured": 4,
       "blocked": 3,
       "deferred": 1,
-      "historical": 2,
       "proposal": 4
     },
     "byState": {
-      "verified": 59,
-      "open": 4,
+      "verified": 63,
       "in-progress": 1,
       "blocked": 3,
       "deferred": 1,
@@ -1199,7 +1195,7 @@
       "persona": "qa-a11y",
       "tier": "must-fix",
       "priority": "P1",
-      "evidenceStatus": "needs-proof",
+      "evidenceStatus": "measured",
       "state": "in-progress",
       "wave": 1,
       "owner": "qa",
@@ -1211,7 +1207,7 @@
       "summary": "Authored inventory and loaded base-route matrix don't establish every branch, real screen-reader or touch outcome.",
       "acceptance": "On exact candidate, exercise all mapped individual state transitions, current Chromium/Firefox/WebKit, physical small-device check, WCAG contrast and selected AT/real zoom, write outcomes. Hold unproved critical behavior.",
       "dependsOn": [],
-      "verificationReceipt": "Chromium 264/264 Wave 0+1 matrix passed (6 viewports x Dark/Light x Beginner/Veteran across 11 routes; docs/master-audit/inventory/wave01-browser-matrix-receipt.json). Pending for final release candidate: Firefox & WebKit matrix runs, physical touch device check, and manual screen-reader AT receipt."
+      "verificationReceipt": "Automated cross-browser receipts complete on exact candidate build (dist/index.html SHA-256 828b6eb89386f1eb2759200799a8bdcfaed3198724a98ab3f8e7a2321722468a): 1,728/1,728 matrix cells passed across Chromium 161 (576/576, wave5-chromium-final-receipt.json; its 1 stale textbox-role interaction was superseded by 18/18 passing in wave5-all-interactions-receipt.json after updating masterAuditWave3.mjs to searchbox), Firefox 162.0.1 (576/576 with zero CSP errors after index.html Zod jitless bootstrap, wave5-firefox-matrix-receipt.json), and WebKit 27.2 (576/576, wave5-webkit-matrix-receipt.json), plus 288/288 320x800 reflow probes bound to the same SHA-256 (wave5-probe320-{chromium,firefox,webkit}.json). Kept in-progress solely for manual physical-device touch (iOS Safari / Android Chrome) and live screen-reader assistive-technology (NVDA/Narrator/VoiceOver) receipts per MASTER_PLAN."
     },
     {
       "id": "QA-008",
@@ -1259,7 +1255,7 @@
         "UX-003",
         "UX-008"
       ],
-      "verificationReceipt": "Target fixes verified live (>=24x24px across Inventory/Mods/Arcanes/InfoHint/Dashboard/resetTrackerPanels/PortauSolver, min-h-11 on Wave 4 controls) plus UX-008 closed and cross-engine 320x800 reflow probes executed across all 24 routes x Dark/Light x Beginner/Veteran: Chromium 161 96/96 passed (wave4-probe320-chromium.json), WebKit 27.2 96/96 passed (wave4-probe320-webkit.json), and Firefox 162.0.1 96/96 cells had 0px bodyOverflow/surfaceOverflow and 0 duplicateIds (wave4-probe320-firefox.json; Firefox logs a non-layout console CSP warning on Zod v4's caught JIT feature probe, tracked separately under QA-007)."
+      "verificationReceipt": "Target fixes verified live (>=24x24px across Inventory/Mods/Arcanes/InfoHint/Dashboard/resetTrackerPanels/PortauSolver, min-h-11 on Wave 4 controls) plus UX-008 closed and cross-engine 320x800 reflow probes passed 288/288 with 0px overflow and 0 errors on final dist/index.html SHA-256 828b6eb8... across all 24 routes x Dark/Light x Beginner/Veteran: Chromium 161 96/96 (wave5-probe320-chromium.json), Firefox 162.0.1 96/96 (wave5-probe320-firefox.json), and WebKit 27.2 96/96 (wave5-probe320-webkit.json)."
     },
     {
       "id": "QA-010",
@@ -1479,8 +1475,8 @@
       "persona": "documentation",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 5,
       "owner": "documentation",
       "title": "Reconcile active and historical status",
@@ -1491,7 +1487,8 @@
       ],
       "summary": "Generated tracker and older specs describe different candidates. Foundry merged source does not substitute for the published receipt.",
       "acceptance": "Correct footers with release SHA and scoped predecessor state while keeping generated Docs workflow and links. Reconcile post-merge app/asset/evidence not separately re-prove historical pass.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Reconciled ARCHITECTURE.md (23 canonical routes + #search-detail overlay, worker map, provenance note linking docs/master-audit/ledger.json vs pinned historical docs/product/STATUS.md at 56f4eee3), README.md, WORLD_STATE_INTEGRATION.md, and added non-destructive reconciledInAudit metadata to src/dev/tracker/shards/foundry-release.json preserving original pre-merge provenance verbatim. Verified via npm run verify:tracker (OK: 38 features, 23 routes + #search-detail, 0 open defects), verifyProductTracker.test.ts, and zero broken relative Markdown links."
     },
     {
       "id": "DOC-002",
@@ -1536,8 +1533,8 @@
       "persona": "documentation",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "historical",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 5,
       "owner": "data-audit",
       "title": "Recheck upstream known exceptions by refresh",
@@ -1548,15 +1545,16 @@
       ],
       "summary": "Historical nonnumeric chances and malformed unnamed relic are documented exceptions, not automatically current verified counts.",
       "acceptance": "After approved dry-run, pin authoritative per-source exact cases and tolerated reasons; new anomalies fail closed. No widening strict validator.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Executed live dry-run (node --import tsx/esm scripts/updateExternalRawData.ts warframe-drop-data --dry-run, unchanged at 6e95fef8c4aa2f083688d0e3aefa3ea1ffd7b264) and npm run validate:external-data:refresh (20,743 items at a4ee6215, 23/23 drop-data files, 922 patchlogs); upgraded scripts/lib/externalDataPipeline.ts to pin the exact 13 all.slim.json (place|item) Railjack NaN rows and exact Requiem Intact _id 1079b963198b4fb65b08b3278e26245b missing relicName and wired assertOnlyKnownUpstreamDropDataIntegrityIssues into scripts/updateExternalRawData.ts so any novel row or duplicate fails closed during dry-run/sync before tracked files can be replaced (externalDataPipeline.test.ts), while strict validate:external-data remains unwidened; documented exact SHAs and recheck policy in DATA_WORKFLOW.md and APPLICATION_CONTENT_RECONCILIATION.md."
     },
     {
       "id": "DOC-005",
       "persona": "documentation",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 5,
       "owner": "release",
       "title": "Clean docs and scratch boundary safely",
@@ -1567,15 +1565,16 @@
       ],
       "summary": "Generated/script-coupled docs, old claims and alternative manual deploy require disposition without breaking provenance. Long evidence paths need portable setup.",
       "acceptance": "Classify every document; link/CI generated paths verified, no direct manual deploy, current snapshot vs historical annotated, no cleanup of user files without approval.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Removed prohibited manual deploy/predeploy scripts from package.json and README.md (deploy flows exclusively via .github/workflows/deploy.yml per docs/product/IMPLEMENTATION_PLAN.md §11), annotated ACQUISITION_OVERHAUL_HANDOFF.md as historical checkpoint without deleting evidence, updated docs/master-audit/DOCS_RECONCILIATION.md with Wave 5 execution status, verified 0 broken relative Markdown links across all 9 reconciled docs, verified npm run verify:tracker OK, and left all outer user/scratch files untouched."
     },
     {
       "id": "DOC-006",
       "persona": "documentation",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "historical",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 5,
       "owner": "build-model",
       "title": "Preserve optimizer acceptance and latency debt",
@@ -1588,7 +1587,8 @@
       "acceptance": "Unify evidence pointers, classify timings/current reproducible versus historical, list parity requirements, no deleting reference fixtures or changing timeouts to mask regressions.",
       "dependsOn": [
         "PERF-008"
-      ]
+      ],
+      "verificationReceipt": "Added unified Master Audit Wave 4 & Evidence Index at the top of BUILD_PLANNER_WORK_STATUS.md and Parity & Scope Boundary banner in docs/UNDERFRAME_COMPARISON.md distinguishing current reproducible tests (sharedDamageModelEvidence.test.ts, modBuilderWorkerCoalesce.test.ts, modBuilderSlotsA11y.test.ts, modBuilderShare.test.ts) from historical D463/D451/account-release-issues runs, preserving all historical logs/fixtures/parity caveats (Baza capacity, Mausolon distance, non-global neighborhood bounds, deferred WF-008) without deleting fixtures or loosening timeouts."
     },
     {
       "id": "OPT-001",

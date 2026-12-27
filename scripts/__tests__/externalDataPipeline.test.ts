@@ -3,6 +3,8 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
+    KNOWN_UPSTREAM_MISSING_RELIC_NAME_KEYS,
+    KNOWN_UPSTREAM_SLIM_NAN_ROW_KEYS,
     assertNoUnexpectedGrowth,
     assertNoUnexpectedShrink,
     collectDropDataIntegrityIssues,
@@ -145,14 +147,14 @@ describe("external data source discovery", () => {
             .toThrow(/missing item/);
         expect(collectDropDataIntegrityIssues("all.slim.json", [
             { place: "Earth/Node", item: "Test Item", chance: "NaN" },
-        ])).toEqual([{ file: "all.slim.json", index: 0, field: "chance", value: "NaN" }]);
+        ])).toEqual([{ file: "all.slim.json", index: 0, field: "chance", value: "NaN", recordKey: "Earth/Node|Test Item" }]);
         expect(() => validateDropDataJsonFile("all.slim.json", [
             { place: "Earth/Node", item: "Test Item", chance: "NaN" },
         ])).toThrow(/integrity issue.*chance/);
         expect(collectDropDataIntegrityIssues("relics.json", { relics: [
             { tier: "Lith", relicName: "A1", state: "Intact" },
             { tier: "Requiem", state: "Intact" },
-        ] })).toEqual([{ file: "relics.json", index: 1, field: "relicName", value: undefined }]);
+        ] })).toEqual([{ file: "relics.json", index: 1, field: "relicName", value: undefined, recordKey: "Requiem|" }]);
         expect(() => validateDropDataJsonFile("relics.json", { relics: [
             { tier: "Requiem", state: "Intact" },
         ] })).toThrow(/relics\.json\[0\]\.relicName=undefined/);
@@ -327,17 +329,28 @@ describe("safe dataset replacement", () => {
         )).toThrow(/grew suspiciously/);
     });
 
-    it("only tolerates the bounded known WFCD defects in automation mode", () => {
-        const knownSlimRows = Array.from({ length: 13 }, () => ({ item: "Fixture", place: "Fixture", chance: "NaN" }));
+    it("only tolerates exact pinned known WFCD defects in automation mode and fails closed on novel rows", () => {
+        const knownSlimRows = KNOWN_UPSTREAM_SLIM_NAN_ROW_KEYS.map((key) => {
+            const [place, item] = key.split("|");
+            return { item, place, chance: "NaN" };
+        });
         expect(() => validateDropDataJsonFile("all.slim.json", knownSlimRows)).toThrow(/integrity issue/);
         expect(() => validateDropDataJsonFile("all.slim.json", knownSlimRows, { allowKnownUpstreamDefects: true })).not.toThrow();
 
-        const overLimitSlimRows = [...knownSlimRows, { item: "Fixture", place: "Fixture", chance: "NaN" }];
-        expect(() => validateDropDataJsonFile("all.slim.json", overLimitSlimRows, { allowKnownUpstreamDefects: true }))
+        const novelSlimRows = [{ item: "Unpinned Mod", place: "New Enemy", chance: "NaN" }];
+        expect(() => validateDropDataJsonFile("all.slim.json", novelSlimRows, { allowKnownUpstreamDefects: true }))
+            .toThrow(/Unrecognized upstream drop-data integrity issue/);
+
+        const duplicateSlimRows = [...knownSlimRows, knownSlimRows[0]];
+        expect(() => validateDropDataJsonFile("all.slim.json", duplicateSlimRows, { allowKnownUpstreamDefects: true }))
             .toThrow(/limit exceeded/);
 
-        const knownRelicIssue = { relics: [{ state: "Intact", tier: "Requiem", rewards: [] }] };
+        const [relicTier, relicId] = KNOWN_UPSTREAM_MISSING_RELIC_NAME_KEYS[0]!.split("|");
+        const knownRelicIssue = { relics: [{ _id: relicId, state: "Intact", tier: relicTier, rewards: [] }] };
         expect(() => validateDropDataJsonFile("relics.json", knownRelicIssue, { allowKnownUpstreamDefects: true })).not.toThrow();
+        const novelRelicIssue = { relics: [{ _id: "00000000000000000000000000000000", state: "Intact", tier: "Requiem", rewards: [] }] };
+        expect(() => validateDropDataJsonFile("relics.json", novelRelicIssue, { allowKnownUpstreamDefects: true }))
+            .toThrow(/Unrecognized upstream drop-data integrity issue/);
         const unexpectedRelicIssues = { relics: [{ state: "Intact", rewards: [] }] };
         expect(() => validateDropDataJsonFile("relics.json", unexpectedRelicIssues, { allowKnownUpstreamDefects: true }))
             .toThrow(/Unrecognized upstream drop-data integrity issue/);

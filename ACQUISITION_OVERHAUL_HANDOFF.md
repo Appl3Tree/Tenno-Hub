@@ -1,5 +1,7 @@
 # Tenno-Hub acquisition overhaul handoff
 
+> **Historical Checkpoint (`DOC-002` / `DOC-005`):** This file preserves the Oraxia / draft PR `#483` campaign checkpoint and census denominator (`24,555` identities) as historical provenance. It is **no longer an active session resume queue**. Active obligations, verified holds (including `ControlModuleResourceBlueprint`, `GalliumResourceBlueprint`, `MorphicsResourceBlueprint`, and `src/dev/tracker/shards/decisions.json` quarantined holds), and current release receipts are tracked in [`docs/master-audit/ledger.json`](./docs/master-audit/ledger.json) and [`docs/master-audit/DOCS_RECONCILIATION.md`](./docs/master-audit/DOCS_RECONCILIATION.md).
+
 ## Goal to paste into a new session
 
 Complete the comprehensive Tenno-Hub acquisition data and UX overhaul specified in `TENNO_HUB_ACQUISITION_OVERHAUL_CODEX_GOAL.md`. Continue the existing branch and research ledger from the Oraxia checkpoint. Audit every canonical identity and every documented acquisition alternative, correct inaccurate data and semantic duplicates, preserve distinct opportunities, resolve all unknown acquisition dispositions, and make the shared application presentation and recommendation rules consistent. Preserve the released Farming Planner, approved data rights and local-only personal imports. Finish milestones M0–M5 and every original acceptance gate, with deterministic regeneration, independent full-corpus review, regression and browser validation, and a review-ready PR. Do not merge or deploy without my explicit approval.

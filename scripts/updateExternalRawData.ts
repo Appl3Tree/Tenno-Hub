@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import {
     assertNoUnexpectedGrowth,
     assertNoUnexpectedShrink,
+    assertOnlyKnownUpstreamDropDataIntegrityIssues,
     collectDropDataIntegrityIssues,
     DROP_DATA_REQUIRED_FILES,
     discoverJsonFilesFromTree,
@@ -395,13 +396,19 @@ function validateDropDataInventory(
         }
     }
 
-    // Source defects are reported and retained for a strict offline integrity
-    // failure; synchronization never rewrites upstream rows to hide them.
+    // Known pinned upstream defects are reported and retained verbatim so strict
+    // offline validation still sees them; any novel anomaly fails closed before
+    // staging/replacement can touch tracked files.
     for (const fileName of ["all.slim.json", "relics.json"]) {
         const entry = downloaded.get(fileName);
         if (!entry) continue;
         const issues = collectDropDataIntegrityIssues(fileName, entry.info.value);
         if (issues.length === 0) continue;
+        try {
+            assertOnlyKnownUpstreamDropDataIntegrityIssues(issues);
+        } catch (error) {
+            throw new Error(`${(error as Error).message} (source URL: ${entry.url})`);
+        }
         const examples = issues.slice(0, 8).map((issue) => `${issue.file}[${issue.index}].${issue.field}=${JSON.stringify(issue.value)}`);
         console.warn(`  [upstream integrity defect] ${issues.length} issue(s) in ${fileName}; retained verbatim: ${examples.join(", ")}${issues.length > examples.length ? ", …" : ""}`);
     }

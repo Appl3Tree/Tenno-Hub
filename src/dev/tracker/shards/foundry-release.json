@@ -23,5 +23,15 @@
   },
   "pending": [
     "Push feat/foundry-recipe-overhaul, merge to main via authorized workflow, monitor GitHub Pages deployment, and verify live deployed site across cold/returning browsers on desktop & mobile."
-  ]
+  ],
+  "reconciledInAudit": {
+    "date": "2026-12-26",
+    "baselineCommit": "23e82def6ab5e8e79411671feca5285447d14113",
+    "pr504MergeCommitSha": "957eb1760742bcb290aecff088ddb7ba20cba681",
+    "pr504MergedAt": "2026-12-26T00:59:11Z",
+    "pr504DeployRunId": 51874322335,
+    "pr504DeployRunNumber": 1101,
+    "pr504DeployConclusion": "success",
+    "sourceIntegrationNote": "Historical shard preserved verbatim as provenance. Foundry source merged onto origin/main via PR #504 (957eb176) and deployed via Pages run #1101 (51874322335) prior to audit baseline 23e82def; active audit verification and current browser receipts are tracked in docs/master-audit/ledger.json without substituting historical pre-merge matrices."
+  }
 }

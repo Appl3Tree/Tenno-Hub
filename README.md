@@ -28,10 +28,10 @@ Two-mode farming view driven by your active goals and upcoming syndicate rank-up
 Complete standing tracker for all 22+ syndicates (primary, open-world, Nightwave, and misc). Shows days-to-max estimates, rank-up costs, offerings browsing, pledge conflict simulation, and faction relationship display. Supports negative-rank escape math for faction syndicates.
 
 ### Star Chart
-Interactive SVG map of the full star chart with pan/zoom, node-level completion tracking, junction prerequisites, and drop panels per node showing mission rewards and cache drops. Includes a Steel Path mode toggle.
+Interactive SVG map and accessible Quick Jump / List views across all 6 Star Chart realms (Origin System, Proxima, Duviri, Zariman, Sanctum Anatomica / 1999, Tau) with pan/zoom, node-level completion tracking, junction prerequisites, inline ownership/mastery status, and drop panels per node. Includes a Steel Path mode toggle.
 
 ### World State
-Live cycles, Void Fissures, Baro Ki'Teer / Varzia Prime Resurgence, Sorties, Archon Hunts, Invasions, and region-aware spoiler protection.
+Live cycles, Void Fissures, Baro Ki'Teer / Varzia Prime Resurgence, Sorties, Archon Hunts, Descendia, Invasions, and region-aware spoiler protection, using direct public/official feeds (`api.warframestat.us` + official Digital Extremes alerts fallback).
 
 ### Account Profile
 Warframe public profile API and AlecaFrame import/reconciliation dashboard for mastery, syndicate standing, inventory counts, mod/arcane rank distributions, and mission completions.
@@ -43,7 +43,7 @@ Dedicated Mods and Arcanes catalog ledgers with drop locations, polarity icons, 
 Track Railjack and Duviri Intrinsic ranks alongside all in-game achievement challenges with progress counters and completion status.
 
 ### Build Planner (Mod Builder)
-Weapon build tool with mod/arcane slot editing, polarity/Forma planning, exact finite-encounter TTK & strict-window DPS scoring, multi-worker Auto Optimize, and build exports (SVG + JSON snapshot).
+Weapon build tool with keyboard-accessible mod/arcane slot editing, polarity/Forma planning, exact finite-encounter TTK & strict-window DPS scoring, bounded multi-worker Auto Optimize with shared deadlines, versioned V2 share links (excluding personal inventory/history), and build exports (SVG + JSON snapshot).
 
 ### Mini-Games & Solvers
 Includes the Komi and Portau solvers.
@@ -89,8 +89,12 @@ npm run test                      # fast unit test suite
 npm run test:optimizer-exhaustive # long-running exhaustive Build Planner oracles
 npm run validate:sources          # validate curated & generated source catalog
 npm run refresh:data              # refresh external Warframe datasets & regenerate snapshots
-npm run deploy                    # build + publish to GitHub Pages
+npm run verify:dist-budget        # verify dist/ size, entry preload gzip, and worker closure budgets
+npm run verify:prod-no-dev-leak   # verify zero dev/QA tracker artifacts in dist/
+npm run verify:tracker            # verify docs/product tracker schema & shard integrity
 ```
+
+> **Production deployment:** Production publishes to GitHub Pages exclusively through the protected GitHub Actions workflow (`.github/workflows/deploy.yml`). Manual `gh-pages` deployment is intentionally removed (`docs/product/IMPLEMENTATION_PLAN.md` §11).
 
 ---
 

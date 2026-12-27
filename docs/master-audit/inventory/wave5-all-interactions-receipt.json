@@ -1,0 +1,240 @@
+{
+  "sourceHead": "85520f9306ce4b816e127237373f9f2b085690ad",
+  "indexHtmlSha256": "828b6eb89386f1eb2759200799a8bdcfaed3198724a98ab3f8e7a2321722468a",
+  "lockfileSha256": "2af1383f1e671747e8401bf08f3eb5cb9915d0c2acee5828d1406103bb8a4426",
+  "node": "v22.16.0",
+  "engine": "chromium",
+  "fixtureClock": "2026-12-24T12:00:00.000Z",
+  "veteranSha256": "8791e95e05240ea4b8a0ee2e5b90475a1ab44c999e42c0e54cb6157fed3434f8",
+  "worldStateSha256": "a096235051aa560ebc48952c21c0ebb047be98c9f6df075690798ff6a6c641f3",
+  "sessions": [],
+  "cells": [],
+  "browser": "161.0.8219.4",
+  "interactions": [
+    {
+      "id": "DEV-008/WF-012 shared Foundry stock and stable totals",
+      "ok": true,
+      "stats": [
+        "3",
+        "2",
+        "1",
+        "3"
+      ],
+      "sharedMorphicsRemaining": 2
+    },
+    {
+      "id": "WF-011 mastery override and Rank 40",
+      "ok": true,
+      "single": "canceled by Escape",
+      "batch": "confirmed",
+      "rank40": "4,000 XP"
+    },
+    {
+      "id": "UX-007 guest next unlock and optional local import",
+      "ok": true,
+      "unlockHref": "#/prereqs?focus=quest_awakening&from=dashboard",
+      "localImport": "return to Dashboard"
+    },
+    {
+      "id": "DEV-015 feed status and occurrence completion across surfaces",
+      "ok": true,
+      "surfaces": [
+        "Dashboard",
+        "Bell",
+        "World State"
+      ],
+      "restoredCompletion": "retained and undone"
+    },
+    {
+      "id": "DEV-007/QA-006 keyboard calendar and rollover while editing",
+      "ok": true,
+      "rollover": "daily and Monday",
+      "feedRefreshes": 1,
+      "preservedInput": [
+        true,
+        "braton",
+        0,
+        1
+      ]
+    },
+    {
+      "id": "DEV-001 exact Arcane rank editor across Arcanes, Dossier, and Star Chart",
+      "ok": true,
+      "totalAfterR0Decrement": 5,
+      "r0Equiv": ">=25",
+      "surfaces": [
+        "Arcanes",
+        "Dossier",
+        "StarChart"
+      ]
+    },
+    {
+      "id": "DEV-012/UX-005/DEV-004 bulk inventory preview/undo, Safe to Sell goal protection, and specialist history",
+      "ok": true,
+      "bulkOwnedOnly": true,
+      "undoRestored": true,
+      "safeToSellProtectedGoal": true,
+      "crossClassBackClean": true
+    },
+    {
+      "id": "PERF-007 Codex Grid/List zero worker re-query, versioned assets, and catalogMedia online recovery",
+      "ok": true,
+      "versionedCodexIndex": "/Tenno-Hub/data/codex-index.v1.auto.json.gz?version=85520f93",
+      "workerQueriesOnViewToggle": 0,
+      "mediaRecovery": "unavailable -> ready on online"
+    },
+    {
+      "id": "PERF-004/DEV-004/DEV-016/QA-005 Star Chart reward tables, URL redaction, and live filter remain-All",
+      "ok": true,
+      "tablesVerified": [
+        "Vesper",
+        "Desdemona",
+        "Laomedeia",
+        "Sanctuary"
+      ],
+      "secretRedacted": true,
+      "liveFilterRemainAll": true
+    },
+    {
+      "id": "WF-010 Relic Evergreen (Perita), Radshare independence, unrecorded stock, and market quote provenance",
+      "ok": true,
+      "peritaBadge": "Evergreen (Perita)",
+      "axiA24RadiantSolo": "10.0%",
+      "axiA24RadiantShare4": "34.4%",
+      "absentQuoteNoZeroP": true
+    },
+    {
+      "id": "UX-008 320px narrow reflow, landscape support, and keyboard map/board accessibility",
+      "ok": true,
+      "checked": [
+        "star-chart@320x640:0px",
+        "komi-solver@320x640:0px",
+        "portau-solver@320x640:0px",
+        "star-chart@640x360:0px",
+        "komi-solver@640x360:0px",
+        "portau-solver@640x360:0px"
+      ],
+      "komiArrowNav": true,
+      "portauSlotsAccessible": true
+    },
+    {
+      "id": "QA-002/DEV-002/PERF-008 build planner keyboard, V2/V1 share, and coalesced sim",
+      "ok": true,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "theme": "dark",
+      "v2RoundTrip": true,
+      "strippedSearchQuery": true,
+      "nestedInteractive": 0,
+      "keyboardSwap": "Slot 1 -> Slot 2",
+      "sliderCoalescedRank": "7/10",
+      "arcaneKeyboard": true,
+      "v1Disclosed": true
+    },
+    {
+      "id": "QA-003/DEV-018/WF-007 keyboard mini-games and undo",
+      "ok": true,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "theme": "dark",
+      "komi": {
+        "sizes": [
+          5,
+          9
+        ],
+        "koRejected": true,
+        "captureUndo": true,
+        "manualRestored": true
+      },
+      "portau": {
+        "joker": "no points",
+        "placement": "+2",
+        "paidTrade": "-1",
+        "drawAndTradeUndone": true
+      }
+    },
+    {
+      "id": "UX-008 Quick Jump and List with compact touch viewport",
+      "ok": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "quickJump": "E Prime",
+      "list": "E Prime",
+      "focusRestored": true,
+      "touchEmulation": true,
+      "reducedViewport": "390×420",
+      "physicalKeyboard": "not exercised"
+    },
+    {
+      "id": "PERF-006/QA-008 collapsed acquisition and source filter focus",
+      "ok": true,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "theme": "dark",
+      "collapsedBucketRequests": 0,
+      "opened": "Orokin Cell",
+      "sourceFiltersEscape": true,
+      "summaryRails": {
+        "desktop": 1,
+        "mobile": 1
+      }
+    },
+    {
+      "id": "DEV-017/QA-008 relic pagination, refinement and trace odds",
+      "ok": true,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "theme": "dark",
+      "firstPage": 36,
+      "pagingFocus": true,
+      "rewardDisclosureEscape": true,
+      "traceCapacity": 1700,
+      "radshare": {
+        "perRunPercent": 34.39,
+        "twoRunPercent": 56.95
+      }
+    },
+    {
+      "id": "DEV-003/QA-004/QA-010 local preview, apply, and exact restore",
+      "ok": true,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "theme": "dark",
+      "sourceTabs": 4,
+      "previewCancelAndMismatch": "no applied receipt",
+      "confirmed": "MR 11",
+      "replay": "no new changes",
+      "backupMergeReloadRestoreReload": true
+    },
+    {
+      "id": "DEV-014/PERF-009 support download and deferred diagnostics",
+      "ok": true,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "theme": "dark",
+      "deniedClipboard": "selectable redacted text + same JSON download",
+      "diagnostics": {
+        "landingMs": 350,
+        "eagerAuditFiles": [],
+        "unknownSourceRejected": true
+      }
+    }
+  ],
+  "expected": 0,
+  "passed": 0
+}

@@ -13,8 +13,6 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "deploy": "gh-pages -d dist",
-    "predeploy": "npm run corpus:restore && npm run audit:acquisition-complete && npx tsx scripts/runIndependentPassBReview.ts --check --allow-quarantined-holds && npm run build",
     "validate:sources": "tsx ./scripts/validateSources.cli.ts",
     "validate:starchart": "tsx scripts/generate/generateStarChartExportRegions.ts --check && tsx scripts/validateStarChartData.ts",
     "validate:external-data": "node --import tsx/esm scripts/validateExternalRawData.ts",

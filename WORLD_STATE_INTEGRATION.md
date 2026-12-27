@@ -1,5 +1,7 @@
 # World State API integration
 
+> **Current Feed Contract (2026-12-26, `SEC-004` / `DEV-015` / `PERF-005`):** Tenno-Hub fetches `https://api.warframestat.us/pc` directly from the client and refreshes mapped sections (alerts, and fissures during fallback) from Digital Extremes' official PC worldState feed when the WarframeStatus snapshot is stale or unavailable. The legacy Cloudflare Worker proxy is retired from client reads (kept available only for its one-release rollback/zero-traffic window before decommissioning). Official DE fallback coverage is asymmetric: mapped official sections update while unmapped categories retain saved WFCD data where available without fabricating unmapped community-parser fields. Active verification receipts live in [`docs/master-audit/ledger.json`](./docs/master-audit/ledger.json); the sections below preserve the original 2026-11-11 schema audit and integration contract.
+
 ## Audit and live sample
 
 The production source is the public PC endpoint `https://api.warframestat.us/pc?language=en`. I inspected its JSON in the browser on 2026-11-11. That response contained 38 top-level properties, generated at `2026-11-11T14:55:15Z`, with build label `2026.10.28.09.54/8e7dGXr3Omgob8q-e55qeg`.

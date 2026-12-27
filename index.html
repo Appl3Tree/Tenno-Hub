@@ -27,6 +27,9 @@
         <title>Tenno Hub</title>
 
         <script>
+            // Zod v4 reads this before compiling object schemas, including on cold Dossier links.
+            // Skip its JIT probe without relaxing the production CSP or preloading Zod.
+            (globalThis.__zod_globalConfig ??= {}).jitless = true;
             try {
                 const theme = window.localStorage.getItem("wft_theme_v1") === "light" ? "light" : "dark";
                 document.documentElement.classList.add(`theme-${theme}`);

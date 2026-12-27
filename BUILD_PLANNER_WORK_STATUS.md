@@ -1,8 +1,25 @@
 # Build Planner Work Status
 
-Last updated: 2026-12-16
+Last updated: 2026-12-26
 
-## Optimizer worker performance and validation
+## Master Audit Wave 4 & Evidence Index (`PERF-008`, `QA-002`, `DEV-002`, `WF-009`, `DOC-006`)
+
+- **Current reproducible proofs (post-`23e82def`):**
+  - Worker & deadline guarantees (`PERF-008`): coalesced encounter worker (`1 active + 1 latest`, zero sync main-thread fallback on dispose/supersede/timeout), compact encounter cache key, isolated 500ms `OptimizerProgress` timer, and one shared `deadlineAtMs` enforced across worker pool, pre-apply yields, post-apply `explainBuildAsync`, and Galvanized analysis (`src/pages/tools/__tests__/modBuilderWorkerCoalesce.test.ts`, `src/pages/tools/__tests__/modBuilderReviewFixes.test.ts`, `src/workers/__tests__/optimizerWorkerPool.test.ts`).
+  - Shared-model invariants (`WF-009`): deterministic fast regression suite (`src/domain/logic/__tests__/sharedDamageModelEvidence.test.ts`) verifying Damage 3.0 `1/32` quantization, slot-order + innate HCET combination, capacity/rank/polarity legality, legacy build migration, and bounded target-pool scoring disclosures.
+  - Keyboard/a11y & V2 share reproducibility (`QA-002`, `DEV-002`): zero nested interactive elements, keyboard slot/Arcane/reorder controls, bounded V2 share links excluding personal inventory/history (`src/pages/tools/__tests__/modBuilderSlotsA11y.test.ts`, `src/pages/tools/__tests__/modBuilderShare.test.ts`, `docs/master-audit/inventory/wave4-browser-receipt.json`).
+- **Retained open debt & historical vs. current boundaries (`DOC-006`, `WF-008`):**
+  - Historical `D463` / `D451` / `docs/account-release-issues.md` slow runs and interrupted full-suite attempts remain **historical evidence**, not controlled latency proof for the current build.
+  - Full exhaustive oracles (`npm run test:optimizer-exhaustive`) remain long-running desktop checks; do not raise timeouts to mask regressions or delete reference fixtures.
+  - Browser Worker / mobile p95 latency across slow eight-slot profiles remains unbenchmarked under controlled repeated conditions.
+  - Local non-improving one-/two-/four-mod neighborhoods are bounded within-model stability checks, **not** proof of global optimality or Underframe native superiority; see [`docs/UNDERFRAME_COMPARISON.md`](./docs/UNDERFRAME_COMPARISON.md) for retained native-engine/objective/capacity/range mismatches.
+  - Individual per-weapon and per-mod mechanics remain explicitly deferred (`WF-008`) unless scope is reopened by the user.
+
+---
+
+## Historical Log (2026-12-16 and earlier)
+
+### Optimizer worker performance and validation
 
 Independent searches now use a bounded worker pool, with exact-input result caching for repeated requests. The production worker is built as an ES module and reports startup failures to the UI. Search objectives and scoring remain unchanged by the worker scheduling changes.
 

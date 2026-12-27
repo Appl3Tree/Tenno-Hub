@@ -1,6 +1,8 @@
 # Tenno-Hub and Underframe comparison
 
-Research checkpoint: 2026-11-22. This comparison records verifiable product and architecture differences; it does not claim general numerical superiority from one paired fixture.
+Research checkpoint: 2026-11-22 (reconciled `2026-12-26` under `DOC-006` / `WF-009`). This comparison records verifiable product and architecture differences; it does not claim general numerical superiority or native parity from paired fixtures.
+
+> **Parity & Scope Boundary (`DOC-006`):** All historical fixtures and captures below are preserved intact for reproducibility (`scripts/fixtures/underframe*.json`). Underframe's damage core is a private stochastic simulator optimizing seeded five-second `avgDps`, whereas Tenno-Hub runs a deterministic bounded mean-field/pool-history model. Common-model rescores prove local build-choice behavior under shared inputs only—not native engine parity, global optimality, or live-game accuracy. Named unresolved comparator discrepancies (including Baza Prime capacity parity and Mausolon 1,400m vs. 300m Atmosphere cap) remain open. See [`BUILD_PLANNER_WORK_STATUS.md`](../BUILD_PLANNER_WORK_STATUS.md) and [`docs/master-audit/ledger.json`](./master-audit/ledger.json) for current reproducible shared-model checks.
 
 ## Braton Prime common-model replay (2026-11-28)
 

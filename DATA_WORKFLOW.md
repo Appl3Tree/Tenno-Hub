@@ -347,13 +347,12 @@ The automated tests include source-inventory discovery, required-file checks,
 component aggregation and resolution, extreme growth/shrink detection, and
 rollback of failed multi-dataset replacements. External validation also cross-checks each
 normalized mission-reward relic key against the named Intact relic catalog.
-The current synced item snapshot contains 26
-upstream JSON categories at commit
-`eb46cc5bf4f368ce06b4cc2c3a9e77032deb5d7d`; its complete local `All.json` has
-20,166 unique identities. The current drop-data snapshot has 23 top-level JSON
-files at commit `2b4ea47762be36453bcdd12b5228e06fc3da8b3b`. The curated Public
-Export Plus snapshot is pinned at commit
-`930e171eb426373c2accff86f0ec2579c38d2a19`.
+At the checked-in snapshot verified on `2026-12-26` (`npm run validate:external-data:refresh`):
+
+- **`warframe-items`** (`external/warframe-items/raw/.last-sync.json`, synced `2026-12-22`): 26 upstream JSON categories at commit `a4ee6215fd471469ecf33df14d62a720bea37d61`; complete local `All.json` has `20,743` unique aggregate items.
+- **`warframe-drop-data`** (`external/warframe-drop-data/raw/.last-sync.json`, synced `2026-12-18`): 23 top-level JSON files at commit `6e95fef8c4aa2f083688d0e3aefa3ea1ffd7b264`. Bounded known-exception verification (`scripts/lib/externalDataPipeline.ts`) pins exactly **13** `"NaN"` chance rows in `all.slim.json` and **1** Intact Requiem row (`_id: "1079b963198b4fb65b08b3278e26245b"`) missing `relicName` in `relics.json`. Any unrecognized defect or count increase fails closed; `npm run validate:external-data` (strict) is never widened. Re-verify exact counts on every refresh (`npm run update:data:check` then `npm run validate:external-data:refresh`) rather than assuming historical counts remain unchanged.
+- **`warframe-public-export-plus`** (`external/warframe-public-export-plus/raw/.last-sync.json`, synced `2026-12-22`): curated allowlist at commit `8ca032d0c3379476c8623d7361ad057a569d0ecc`.
+- **`warframe-patchlogs`**: `922` patchlog entries passing schema validation.
 
 At the current upstream snapshot, `npm run generate:data` creates 3,934 relic
 mission reward rows. This includes both rotational reward tables and flat

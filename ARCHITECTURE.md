@@ -3,6 +3,8 @@
 This document describes the overall structure of the Warframe Progression Tracker,
 how data flows from raw upstream sources to the UI, and the responsibilities of each layer.
 
+> **Status & Provenance (`DOC-001`):** Active audit obligations and current browser verification receipts live in [`docs/master-audit/ledger.json`](./docs/master-audit/ledger.json) (baseline `23e82def`). Generated [`docs/product/STATUS.md`](./docs/product/STATUS.md) and [`docs/product/TRACKER_SUMMARY.md`](./docs/product/TRACKER_SUMMARY.md) remain pinned to their historical M5 candidate snapshot (`56f4eee3`) and CI schema contract (`npm run verify:tracker`).
+
 ---
 
 ## Technology Stack
@@ -29,7 +31,7 @@ Warframe-Progression-Tracker/
 ├── src/
 │   ├── app/              # Shell, routing, layout (Sidebar, Topbar)
 │   │   └── layout/       # Topbar.tsx (profile pop-out), Sidebar.tsx, Shell.tsx
-│   ├── pages/            # Lazy-loaded pages (20 routes + SearchDetail)
+│   ├── pages/            # Lazy-loaded pages (23 canonical routes + #search-detail overlay)
 │   │   ├── goals/        # GoalCard, GoalsTreeView, GoalsModal, goalsUtils
 │   │   ├── inventory/    # Inventory helper modules
 │   │   ├── relics/       # RelicFarming, VoidTraceCalc, RelicRewardName
@@ -42,7 +44,7 @@ Warframe-Progression-Tracker/
 │   │   ├── syndicates/   # Syndicate modals, offerings grid
 │   │   └── workspace/    # WorkspaceChrome shared layout primitives
 │   ├── cloud/            # Firebase Auth + chunked Firestore sync
-│   ├── workers/          # Build optimizer Web Worker pool & protocol
+│   ├── workers/          # Web Workers: Build optimizer pool, catalog/codex search, media manifest, mini-game solver
 │   ├── ui/               # Reusable UI primitives (Badge, Card, DataTable, …)
 │   │   ├── components/   # Badge, Card, Collapsible, DataTable, ProgressBar, Tabs
 │   │   └── forms/        # FilePicker, SearchBox
