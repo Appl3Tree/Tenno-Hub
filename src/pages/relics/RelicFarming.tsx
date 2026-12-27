@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { getAllRelics, getRelicByKey, type RelicEntry } from "../../domain/catalog/relicCatalog";
 import { getReconciledRelicAvailabilityStatus } from "../../domain/logic/acquisitionAvailability";
-import type { RelicAvailabilityStatus } from "../../domain/catalog/relicAvailability";
+import {
+    getObservedMarketQuoteFreshness,
+    isEvergreenPeritaRelicKey,
+    isEvergreenRelicKey,
+    type RelicAvailabilityStatus,
+} from "../../domain/catalog/relicAvailability";
 import {
     expectedDucatsPerRelic,
     expectedPlatPerRelic,
@@ -130,18 +135,70 @@ function computeScores(rotations: RotationEntry[]): Pick<ScoredNode, "totalDropC
     return { totalDropCount, uniqueRelicCount: seenKeys.size, totalChance };
 }
 
-function AvailBadge({ avail }: { avail: RelicAvailabilityStatus }) {
-    if (avail === "available") return null;
+function AvailBadge({ avail, relicKey }: { avail: RelicAvailabilityStatus; relicKey?: string }) {
+    if (avail === "available") {
+        if (relicKey && isEvergreenPeritaRelicKey(relicKey)) {
+            return (
+                <span
+                    title="Evergreen Prime Legends (Perita) — permanently obtainable on Perita and from Catulast; not subject to Prime Vaulting"
+                    className="shrink-0 rounded border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-success)]"
+                >
+                    PERITA
+                </span>
+            );
+        }
+        if (relicKey && isEvergreenRelicKey(relicKey)) {
+            return (
+                <span
+                    title="Evergreen relic — permanently obtainable and not subject to Prime Vaulting"
+                    className="shrink-0 rounded border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-success)]"
+                >
+                    EVERGREEN
+                </span>
+            );
+        }
+        return null;
+    }
     if (avail === "prime_resurgence") {
-        return <span className="shrink-0 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-text)]">PR</span>;
+        return (
+            <span
+                title="Prime Resurgence — active Varzia rotation (Aya)"
+                className="shrink-0 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-text)]"
+            >
+                PR
+            </span>
+        );
     }
     if (avail === "baro") {
-        return <span className="shrink-0 rounded border border-[color:var(--wf-accent-gold)]/40 bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-gold)]">BARO</span>;
+        return (
+            <span
+                title="Baro Ki'Teer rotation"
+                className="shrink-0 rounded border border-[color:var(--wf-accent-gold)]/40 bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-gold)]"
+            >
+                BARO
+            </span>
+        );
     }
     if (avail === "vaulted" || avail === "retired") {
-        return <span className="shrink-0 rounded border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-danger)]">{avail === "retired" ? "RET" : "V"}</span>;
+        return (
+            <span
+                title={avail === "retired"
+                    ? "Retired from drop tables — owned copies can still be opened"
+                    : "Vaulted — not currently farmable; owned copies can still be opened"}
+                className="shrink-0 rounded border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-danger)]"
+            >
+                {avail === "retired" ? "RET" : "V"}
+            </span>
+        );
     }
-    return <span className="shrink-0 text-[11px] text-[color:var(--wf-text-dim)]">UNCONFIRMED</span>;
+    return (
+        <span
+            title="Current farming availability is unverified"
+            className="shrink-0 text-[11px] text-[color:var(--wf-text-dim)]"
+        >
+            UNVERIFIED
+        </span>
+    );
 }
 
 function NodeCard({
@@ -205,7 +262,7 @@ function NodeCard({
                             ) : null}
                             <div className="space-y-1">
                                 {rot.relics.map(({ relic, chance }) => {
-                                    const avail = availabilityByKey.get(relic.key) ?? "vaulted";
+                                    const avail = availabilityByKey.get(relic.key) ?? "unknown";
                                     const [relicTier, relicCode] = relic.key.trim().toLowerCase().split(/\s+/);
                                     const relicId = relicTier && relicCode ? `data:relic/${relicTier}/${relicCode}` : relic.key;
                                     return (
@@ -222,7 +279,7 @@ function NodeCard({
                                                         : "text-[color:var(--wf-text)]"
                                                 }`}
                                             />
-                                            <AvailBadge avail={avail} />
+                                            <AvailBadge avail={avail} relicKey={relic.key} />
                                             <span className="shrink-0 font-mono tabular-nums text-[color:var(--wf-text-muted)]">
                                                 {chance.toFixed(1)}%
                                             </span>
@@ -278,7 +335,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
     const filteredRelics = useMemo(() => {
         const q = search.trim().toLowerCase();
         return allRelics.filter((relic) => {
-            const avail = availabilityByKey.get(relic.key) ?? "vaulted";
+            const avail = availabilityByKey.get(relic.key) ?? "unknown";
             if (!showVaulted && (avail === "vaulted" || avail === "retired")) return false;
             if (tierFilter !== "all" && relic.tier.toLowerCase() !== tierFilter) return false;
             if (!q) return true;
@@ -387,9 +444,12 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
         ? activeFissures
         : activeFissures.slice(0, DEFAULT_VISIBLE_FISSURES);
 
-    const vaultedSelectedCount = Array.from(selectedKeys).filter(
-        (key) => (availabilityByKey.get(key) ?? "vaulted") === "vaulted",
-    ).length;
+    const { isStale: quoteIsStale, snapshotLabel } = getObservedMarketQuoteFreshness(marketIndex, now);
+
+    const vaultedSelectedCount = Array.from(selectedKeys).filter((key) => {
+        const status = availabilityByKey.get(key) ?? "unknown";
+        return status === "vaulted" || status === "retired";
+    }).length;
 
     const modeDescriptions: Record<FarmingMode, string> = {
         "max-drops": "Sorted by total relic drops across all rotations — a relic in two rotations counts twice.",
@@ -456,6 +516,11 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                     />
                 </div>
 
+                <p className="text-[11px] text-[color:var(--wf-text-dim)]">
+                    Primary value: Ducats · Platinum: observed warframe.market quotes
+                    {snapshotLabel ? ` (${quoteIsStale ? "stale · " : ""}${snapshotLabel})` : " (no recent quote)"}.
+                </p>
+
                 <div role="region" aria-label="Available relics" tabIndex={0} className="max-h-[34rem] space-y-4 overflow-y-auto pr-1">
                     {TIER_ORDER.map((tier) => {
                         const relics = byTier.get(tier) ?? [];
@@ -467,7 +532,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                 </div>
                                 <div className="space-y-1">
                                     {relics.map((relic) => {
-                                        const avail = availabilityByKey.get(relic.key) ?? "vaulted";
+                                        const avail = availabilityByKey.get(relic.key) ?? "unknown";
                                         const checked = selectedKeys.has(relic.key);
                                         const [relicTier, relicCode] = relic.key.trim().toLowerCase().split(/\s+/);
                                         const relicId = relicTier && relicCode ? `data:relic/${relicTier}/${relicCode}` : relic.key;
@@ -493,18 +558,21 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                                 />
                                                 <CatalogThumb catalogId={relicId} name={relic.displayName} size="xs" />
                                                 <RelicRewardName relic={relic} className="min-w-0 flex-1 truncate cursor-help" />
+                                                <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-gold)]" title="Primary in-game value: expected Ducats per Intact relic">
+                                                    ~{expectedDucatsPerRelic(relic.rewards, "Intact", rewardLookup).toFixed(0)}D
+                                                </span>
                                                 {(() => {
                                                     const expPlat = marketIndex ? expectedPlatPerRelic(relic.rewards, "Intact", rewardLookup) : null;
-                                                    return expPlat ? (
-                                                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-text)]" title="Expected Platinum per intact relic (warframe.market)">
-                                                            ~{formatPlatPrice(expPlat.expectedPlat)}
+                                                    return expPlat && expPlat.expectedPlat > 0 ? (
+                                                        <span
+                                                            className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-text)]"
+                                                            title={`${quoteIsStale ? "Stale observed quote" : "Observed quote"} per Intact relic from warframe.market (${expPlat.pricedSlots}/${expPlat.tradableSlots} tradable drops${snapshotLabel ? ` · ${snapshotLabel}` : ""})`}
+                                                        >
+                                                            ~{formatPlatPrice(expPlat.expectedPlat)}{quoteIsStale ? "*" : ""}
                                                         </span>
                                                     ) : null;
                                                 })()}
-                                                <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-gold)]" title="Expected Ducats per intact relic (exact part Ducat values)">
-                                                    ~{expectedDucatsPerRelic(relic.rewards, "Intact", rewardLookup).toFixed(0)}D
-                                                </span>
-                                                <AvailBadge avail={avail} />
+                                                <AvailBadge avail={avail} relicKey={relic.key} />
                                             </label>
                                         );
                                     })}
@@ -701,7 +769,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                 <InfoHint label="Ranking mode details">{modeDescriptions[farmingMode]}</InfoHint>
                                 {vaultedSelectedCount > 0 ? (
                                     <span className="ml-1.5 text-[color:var(--wf-danger)]">
-                                        ({vaultedSelectedCount} vaulted relic{vaultedSelectedCount === 1 ? "" : "s"} have no active drops.)
+                                        ({vaultedSelectedCount} vaulted/retired relic{vaultedSelectedCount === 1 ? "" : "s"} have no active drops — only owned copies can be opened.)
                                     </span>
                                 ) : null}
                             </span>

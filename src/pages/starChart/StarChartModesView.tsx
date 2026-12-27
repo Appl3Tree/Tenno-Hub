@@ -116,6 +116,9 @@ export function StarChartModesView({
     }, [liveRows]);
 
     const effectiveLiveKindFilter = resolveLiveKindFilter(liveKindFilter, liveKindCounts);
+    // Remain on All after a kind disappears, even if it later returns. This
+    // reconciles the filter only; it doesn't open or switch the user's pane.
+    if (liveKindFilter !== effectiveLiveKindFilter) setLiveKindFilter(effectiveLiveKindFilter);
 
     const shownLiveRows = useMemo(
         () => effectiveLiveKindFilter === "all" ? liveRows : liveRows.filter((row) => row.kind === effectiveLiveKindFilter),
@@ -135,7 +138,7 @@ export function StarChartModesView({
                             type="button"
                             aria-pressed={pane === "browse"}
                             onClick={() => setPane("browse")}
-                            className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] ${
+                            className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] ${
                                 pane === "browse"
                                     ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                                     : "text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
@@ -148,7 +151,7 @@ export function StarChartModesView({
                             type="button"
                             aria-pressed={pane === "live"}
                             onClick={() => { setPane("live"); onClearInspection?.(); }}
-                            className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] ${
+                            className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] ${
                                 pane === "live"
                                     ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                                     : "text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
@@ -169,7 +172,7 @@ export function StarChartModesView({
                                 aria-label="Activity category"
                                 value={selectedCategory}
                                 onChange={(event) => setSelectedCategory(event.currentTarget.value as StarChartActivityCategory | "all")}
-                                className="min-h-9 w-full min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 text-xs font-medium text-[color:var(--wf-text-strong)] sm:w-auto"
+                                className="min-h-11 w-full min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 text-xs font-medium text-[color:var(--wf-text-strong)] sm:w-auto"
                             >
                                 <option value="all">All categories ({totalForAllCategory})</option>
                                 {STAR_CHART_ACTIVITY_CATEGORIES.map((meta) => {
@@ -185,7 +188,7 @@ export function StarChartModesView({
                                 aria-label="Filter activities by realm"
                                 value={selectedRealm}
                                 onChange={(event) => setSelectedRealm(event.currentTarget.value as StarChartRealm | "all")}
-                                className="min-h-9 w-full min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 text-xs font-medium text-[color:var(--wf-text-strong)] sm:w-auto"
+                                className="min-h-11 w-full min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 text-xs font-medium text-[color:var(--wf-text-strong)] sm:w-auto"
                             >
                                 <option value="all">All realms</option>
                                 {ACTIVITY_REALM_ORDER.map((realmId) => {
@@ -202,7 +205,7 @@ export function StarChartModesView({
                                     setSelectedCategory("all");
                                     setSelectedRealm("all");
                                 }}
-                                className="col-span-2 inline-flex min-h-8 items-center justify-center rounded-lg px-2 font-semibold text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:bg-[color:var(--wf-hover)] sm:col-auto"
+                                className="col-span-2 inline-flex min-h-11 items-center justify-center rounded-lg px-2 font-semibold text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:bg-[color:var(--wf-hover)] sm:col-auto"
                             >
                                 Reset
                             </button>
@@ -211,13 +214,13 @@ export function StarChartModesView({
                 ) : (
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                         {liveKindCounts.size > 1 && (
-                            <label className="inline-flex min-h-9 items-center gap-1.5">
+                            <label className="inline-flex min-h-11 items-center gap-1.5">
                                 <span className="text-[color:var(--wf-text-muted)]">Type</span>
                                 <select
                                     aria-label="Filter live occurrences by type"
                                     value={effectiveLiveKindFilter}
                                     onChange={(event) => setLiveKindFilter(event.currentTarget.value as StarChartLiveActivityKind | "all")}
-                                    className="min-h-9 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 text-xs font-medium text-[color:var(--wf-text-strong)]"
+                                    className="min-h-11 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 text-xs font-medium text-[color:var(--wf-text-strong)]"
                                 >
                                     <option value="all">All active ({liveRows.length})</option>
                                     {[...liveKindCounts.entries()].map(([kind, count]) => (
@@ -252,7 +255,7 @@ export function StarChartModesView({
                             <button
                                 type="button"
                                 onClick={() => setPane("browse")}
-                                className="mt-3 inline-flex min-h-9 items-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-accent-border)]"
+                                className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-accent-border)]"
                             >
                                 Browse Directory ({filtered.length})
                             </button>
@@ -269,7 +272,7 @@ export function StarChartModesView({
                                     type="button"
                                     aria-pressed={selectedCategory === "all"}
                                     onClick={() => setSelectedCategory("all")}
-                                    className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] ${
+                                    className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] ${
                                         selectedCategory === "all"
                                             ? "bg-[color:var(--wf-selection)] font-semibold text-[color:var(--wf-selection-text)]"
                                             : "text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
@@ -289,7 +292,7 @@ export function StarChartModesView({
                                             type="button"
                                             aria-pressed={active}
                                             onClick={() => setSelectedCategory(active ? "all" : meta.id)}
-                                            className={`flex min-h-9 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] ${
+                                            className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] ${
                                                 active
                                                     ? "bg-[color:var(--wf-selection)] font-semibold text-[color:var(--wf-selection-text)]"
                                                     : "text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
@@ -420,7 +423,7 @@ export function StarChartModesView({
                                             setSelectedCategory("all");
                                             setSelectedRealm("all");
                                         }}
-                                        className="mt-3 inline-flex min-h-9 items-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-accent-border)]"
+                                        className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-accent-border)]"
                                     >
                                         Reset filters
                                     </button>

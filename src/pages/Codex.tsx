@@ -2,11 +2,13 @@ import {
     startTransition,
     useCallback,
     useEffect,
+    useEffectEvent,
     useId,
     useMemo,
     useRef,
     useState,
 } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { buildRouteHash, parseRouteHash } from "../app/routeHash";
 import { CodexBulkGoalsModal } from "../components/codex/CodexBulkGoalsModal";
 import {
@@ -38,6 +40,7 @@ import {
 import type {
     CodexQueryRequestPayload,
     CodexQueryResult,
+    CodexResultRow,
     CodexWorkerPlayerOverlay,
 } from "../domain/codex/codexEngine";
 import {
@@ -97,6 +100,7 @@ import { useTrackerStore } from "../store/store";
 import { hasOpenAccessibleDialogs } from "../ui/hooks/useAccessibleDialog";
 
 const CODEX_SCROLL_FOCUS_STORAGE_KEY = "tnh.codex.scrollFocusState";
+const EMPTY_CODEX_ROWS: readonly CodexResultRow[] = [];
 
 function computeOverlayFingerprint(overlay: CodexWorkerPlayerOverlay): string {
     let h = 0x811c9dc5;
@@ -125,6 +129,44 @@ function computeOverlayFingerprint(overlay: CodexWorkerPlayerOverlay): string {
     for (const k of [...overlay.completedPrereqIds].sort()) feed(`pr:${k}`);
     for (const k of [...(overlay.resurgenceCids ?? [])].sort()) feed(`rs:${k}`);
     return (h >>> 0).toString(16);
+}
+
+function getCodexQueryCriteria(state: CodexQueryState): Omit<CodexQueryRequestPayload, "overlay"> {
+    return {
+        q: state.q.trim(),
+        releaseFilter: state.releaseFilter,
+        includeCategories: state.includeCategories,
+        excludeCategories: state.excludeCategories,
+        includeAvailability: state.includeAvailability,
+        excludeAvailability: state.excludeAvailability,
+        ownership: state.ownership,
+        goalsOnly: state.goalsOnly,
+        mastery: state.mastery,
+        groupRelated: state.groupRelated,
+        releaseStatus: state.releaseStatus,
+        sort: state.sort,
+    };
+}
+
+function buildCodexRequestSignature(state: CodexQueryState, overlayFingerprint: string, retryNonce: number): string {
+    // Unlike the route, the worker needs the release mode even when an endpoint is missing.
+    return JSON.stringify([retryNonce, overlayFingerprint, getCodexQueryCriteria(state)]);
+}
+
+function pruneSelectionForResult(
+    selection: ReadonlyMap<string, CodexIndexEntry>,
+    result: CodexQueryResult,
+): ReadonlyMap<string, CodexIndexEntry> {
+    if (selection.size === 0) return selection;
+    const allowed = new Set(result.allMatchingGoalSelectableCids);
+    let kept: Map<string, CodexIndexEntry> | undefined;
+    for (const cid of selection.keys()) {
+        if (!allowed.has(cid)) {
+            kept ??= new Map(selection);
+            kept.delete(cid);
+        }
+    }
+    return kept ?? selection;
 }
 
 interface SavedCodexScrollFocusState {
@@ -308,20 +350,26 @@ export default function Codex() {
     const addBulkCatalogGoals = useTrackerStore((s) => s.addBulkCatalogGoals);
     const restoreGoalsSnapshot = useTrackerStore((s) => s.restoreGoalsSnapshot);
 
-    const fullUserState = useTrackerStore((s) => s.state);
-    const inventory = fullUserState.inventory;
-    const mastery = fullUserState.mastery;
-    const goals = fullUserState.goals;
-    const prereqsCompleted = fullUserState.prereqs.completed;
-    const syndicates = fullUserState.syndicates;
-    const masteryRank = fullUserState.player.masteryRank;
-    const accountId = fullUserState.player.accountId;
-    const nodeCompleted = fullUserState.missions.nodeCompleted;
-    const steelPathNodeCompleted = fullUserState.missions.steelPathNodeCompleted;
-    const railjackIntrinsics = fullUserState.intrinsics?.railjack;
-    const duviriIntrinsics = fullUserState.intrinsics?.duviri;
-    const accountObservations = fullUserState.accountObservations;
-    const alecaFrameProgress = fullUserState.alecaFrameProgress;
+    const codexState = useTrackerStore(useShallow(({ state }) => ({
+        inventory: state.inventory,
+        mastery: state.mastery,
+        goals: state.goals,
+        prereqsCompleted: state.prereqs.completed,
+        syndicates: state.syndicates,
+        masteryRank: state.player.masteryRank,
+        accountId: state.player.accountId,
+        nodeCompleted: state.missions.nodeCompleted,
+        steelPathNodeCompleted: state.missions.steelPathNodeCompleted,
+        intrinsics: state.intrinsics,
+        accountObservations: state.accountObservations,
+        alecaFrameProgress: state.alecaFrameProgress,
+    })));
+    const {
+        inventory, mastery, goals, prereqsCompleted, syndicates, masteryRank,
+        nodeCompleted, steelPathNodeCompleted, intrinsics, accountObservations,
+    } = codexState;
+    const railjackIntrinsics = intrinsics?.railjack;
+    const duviriIntrinsics = intrinsics?.duviri;
 
     const { spoilerProtection } = useFarmingPlannerPreferences();
 
@@ -354,18 +402,8 @@ export default function Codex() {
     );
 
     const playerSignals = useMemo(
-        () => buildCodexPlayerSignals(fullUserState, effectiveCompletedPrereqs, spoilerProtection),
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        [
-            inventory,
-            mastery,
-            goals,
-            accountObservations,
-            alecaFrameProgress,
-            accountId,
-            effectiveCompletedPrereqs,
-            spoilerProtection,
-        ],
+        () => buildCodexPlayerSignals(codexState, effectiveCompletedPrereqs, spoilerProtection),
+        [codexState, effectiveCompletedPrereqs, spoilerProtection],
     );
 
     const resurgenceCids = useMemo(
@@ -498,25 +536,13 @@ export default function Codex() {
             }
 
             const warmNext = getCachedCodexQueryResult(
-                `${retryNonce}:${nextHash}:${computeOverlayFingerprint(workerOverlay)}`,
+                buildCodexRequestSignature(next, overlayFingerprint, retryNonce),
             );
-            if (warmNext) {
-                const allowed = new Set(warmNext.allMatchingGoalSelectableCids);
-                setRawSelectedByCid((prev) => {
-                    if (prev.size === 0) return prev;
-                    let changed = false;
-                    const kept = new Map<string, CodexIndexEntry>();
-                    for (const [cid, entry] of prev) {
-                        if (allowed.has(cid)) kept.set(cid, entry);
-                        else changed = true;
-                    }
-                    return changed ? kept : prev;
-                });
-            }
+            if (warmNext) setRawSelectedByCid((prev) => pruneSelectionForResult(prev, warmNext));
 
             setQueryState(next);
         },
-        [registry, retryNonce, workerOverlay],
+        [registry, overlayFingerprint, retryNonce],
     );
 
     const handleCommitSearchQuery = useCallback(
@@ -545,21 +571,9 @@ export default function Codex() {
                 if (changed) {
                     latestQueryStateRef.current = nextFromUrl;
                     const warmNext = getCachedCodexQueryResult(
-                        `${retryNonceRef.current}:${targetHash}:${overlayFingerprintRef.current}`,
+                        buildCodexRequestSignature(nextFromUrl, overlayFingerprintRef.current, retryNonceRef.current),
                     );
-                    if (warmNext) {
-                        const allowed = new Set(warmNext.allMatchingGoalSelectableCids);
-                        setRawSelectedByCid((prev) => {
-                            if (prev.size === 0) return prev;
-                            let prunedAny = false;
-                            const kept = new Map<string, CodexIndexEntry>();
-                            for (const [cid, entry] of prev) {
-                                if (allowed.has(cid)) kept.set(cid, entry);
-                                else prunedAny = true;
-                            }
-                            return prunedAny ? kept : prev;
-                        });
-                    }
+                    if (warmNext) setRawSelectedByCid((prev) => pruneSelectionForResult(prev, warmNext));
                     setQueryState(nextFromUrl);
                 }
                 if (wasDetail && saved && saved.hash === targetHash) {
@@ -602,42 +616,16 @@ export default function Codex() {
         return () => window.removeEventListener("keydown", handleSlashShortcut);
     }, []);
 
-    const queryPayload = useMemo<CodexQueryRequestPayload>(
-        () => ({
-            q: queryState.q,
-            releaseFilter: queryState.releaseFilter,
-            includeCategories: queryState.includeCategories,
-            excludeCategories: queryState.excludeCategories,
-            includeAvailability: queryState.includeAvailability,
-            excludeAvailability: queryState.excludeAvailability,
-            ownership: queryState.ownership,
-            goalsOnly: queryState.goalsOnly,
-            mastery: queryState.mastery,
-            groupRelated: queryState.groupRelated,
-            releaseStatus: queryState.releaseStatus,
-            sort: queryState.sort,
-            overlay: workerOverlay,
-        }),
-        [
-            queryState.excludeAvailability,
-            queryState.excludeCategories,
-            queryState.goalsOnly,
-            queryState.groupRelated,
-            queryState.includeAvailability,
-            queryState.includeCategories,
-            queryState.mastery,
-            queryState.ownership,
-            queryState.q,
-            queryState.releaseFilter,
-            queryState.releaseStatus,
-            queryState.sort,
-            workerOverlay,
-        ],
-    );
+    // The signature controls when to query; equivalent inputs parsed from history
+    // must not cancel or replace an in-flight request on a view-only change.
+    const runQuery = useEffectEvent(() => getSharedCodexQueryClient().query({
+        ...getCodexQueryCriteria(queryState),
+        overlay: workerOverlay,
+    }));
 
     const requestSignature = useMemo(
-        () => `${retryNonce}:${currentCodexHash}:${overlayFingerprint}`,
-        [currentCodexHash, overlayFingerprint, retryNonce],
+        () => buildCodexRequestSignature(queryState, overlayFingerprint, retryNonce),
+        [queryState, overlayFingerprint, retryNonce],
     );
 
     const warmCachedResult = useMemo(
@@ -646,59 +634,19 @@ export default function Codex() {
     );
 
     useEffect(() => {
-        if (warmCachedResult !== null) {
-            const pendingRestore = pendingInitialRestoreRef.current;
-            if (pendingRestore && pendingRestore.hash === currentCodexHashRef.current) {
-                pendingInitialRestoreRef.current = null;
-                requestAnimationFrame(() => {
-                    resultViewsRef.current?.restoreScrollAndFocus(
-                        pendingRestore.scrollTop,
-                        pendingRestore.focusedCid,
-                    );
-                });
-            } else {
-                pendingInitialRestoreRef.current = null;
-            }
-            return;
-        }
+        if (warmCachedResult !== null) return;
 
-        const client = getSharedCodexQueryClient();
         let cancelled = false;
-
-        client
-            .query(queryPayload)
+        runQuery()
             .then((res) => {
                 if (cancelled || res === null) return;
                 setCachedCodexQueryResult(requestSignature, res);
-                const allowed = new Set(res.allMatchingGoalSelectableCids);
-                setRawSelectedByCid((prev) => {
-                    if (prev.size === 0) return prev;
-                    let changed = false;
-                    const kept = new Map<string, CodexIndexEntry>();
-                    for (const [cid, entry] of prev) {
-                        if (allowed.has(cid)) kept.set(cid, entry);
-                        else changed = true;
-                    }
-                    return changed ? kept : prev;
-                });
+                setRawSelectedByCid((prev) => pruneSelectionForResult(prev, res));
                 setQueryEnvelope({
                     result: res,
                     error: null,
                     settledKey: requestSignature,
                 });
-
-                const pendingRestore = pendingInitialRestoreRef.current;
-                if (pendingRestore && pendingRestore.hash === currentCodexHashRef.current) {
-                    pendingInitialRestoreRef.current = null;
-                    requestAnimationFrame(() => {
-                        resultViewsRef.current?.restoreScrollAndFocus(
-                            pendingRestore.scrollTop,
-                            pendingRestore.focusedCid,
-                        );
-                    });
-                } else {
-                    pendingInitialRestoreRef.current = null;
-                }
             })
             .catch((err: unknown) => {
                 if (cancelled) return;
@@ -713,15 +661,25 @@ export default function Codex() {
         return () => {
             cancelled = true;
         };
-    }, [queryPayload, requestSignature, warmCachedResult]);
+    }, [requestSignature, warmCachedResult]);
 
-    const result =
-        (queryEnvelope.settledKey === requestSignature ? queryEnvelope.result : null) ??
-        warmCachedResult ??
-        queryEnvelope.result;
+    const currentResult =
+        (queryEnvelope.settledKey === requestSignature ? queryEnvelope.result : null) ?? warmCachedResult;
+    const result = currentResult ?? queryEnvelope.result;
     const queryError = queryEnvelope.settledKey === requestSignature ? queryEnvelope.error : null;
     const isInitialLoading = result === null && queryError === null;
     const isRefreshing = result !== null && warmCachedResult === null && queryEnvelope.settledKey !== requestSignature;
+
+    useEffect(() => {
+        if (currentResult === null || queryError !== null) return;
+        const pendingRestore = pendingInitialRestoreRef.current;
+        pendingInitialRestoreRef.current = null;
+        if (pendingRestore?.hash !== currentCodexHash) return;
+        const frame = requestAnimationFrame(() => {
+            resultViewsRef.current?.restoreScrollAndFocus(pendingRestore.scrollTop, pendingRestore.focusedCid);
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [currentCodexHash, currentResult, queryError]);
 
     const resolvedRelease = useMemo(
         () => result?.resolvedRange ?? resolveCodexReleaseFilter(registry, queryState.releaseFilter),
@@ -2360,7 +2318,7 @@ export default function Codex() {
             <div className={[COLLECTION_LEDGER_SHELL_CLASS, "relative"].join(" ")}>
                 <CodexResultViews
                     ref={resultViewsRef}
-                    rows={result?.rows ?? []}
+                    rows={result?.rows ?? EMPTY_CODEX_ROWS}
                     viewMode={queryState.view}
                     verifiedChronologyCount={result?.verifiedChronologyCount ?? 0}
                     unverifiedChronologyCount={result?.unverifiedChronologyCount ?? 0}

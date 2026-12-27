@@ -1,14 +1,13 @@
-import { isAdversaryBlueprintWrapperId } from "../../domain/catalog/adversaryBlueprintWrappers";
+import { isRecordOwnable } from "../../domain/catalog/acquisitionEligibility";
 import { getCanonicalCatalogId, getCatalogIdentityIds, getRecordedOwnedStock } from "../../domain/catalog/catalogIdentity";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { getEquipmentMasteryScale } from "../../domain/catalog/masteryEquipment";
 import { isOverLevelWeapon } from "../../domain/catalog/overLevelWeapons";
-import { isNonPlayableCatalogRecord } from "../../domain/catalog/unreleasedCatalogRecords";
 import { getGoalCatalogKindForCatalogId, getOwnedCountForCatalogId, type GoalCatalogKind } from "../../domain/goals/catalogGoals";
 import { getExactProductionRecipeForBlueprint, getProductionCraftingUses } from "../../domain/items/productionFarmingRecipes";
 import { getRelicInventoryIds } from "../../domain/items/relicInventory";
 import { isTimedBoosterEffectId } from "../../domain/items/timedBoosterEffects";
-import { getHighestOwnedArcaneRankWithFallback } from "../../domain/logic/arcaneInventory";
+import { resolveExactArcaneInventory } from "../../domain/logic/arcaneInventory";
 import type { UserGoalV1 } from "../../domain/models/userState";
 import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
 import type { Inventory } from "../../domain/types";
@@ -63,8 +62,7 @@ export function resolveRelicCatalogIdForDropName(relicKey: string, dropName: str
 
 export function isOwnableRewardId(catalogId: CatalogId | null | undefined): catalogId is CatalogId {
     return Boolean(catalogId)
-        && !isNonPlayableCatalogRecord(catalogId as CatalogId)
-        && !isAdversaryBlueprintWrapperId(catalogId as CatalogId)
+        && isRecordOwnable(catalogId as CatalogId)
         && !isTimedBoosterEffectId(catalogId as CatalogId);
 }
 
@@ -120,26 +118,23 @@ export function resolveRewardCatalogKind(catalogId: CatalogId): GoalCatalogKind 
     return getGoalCatalogKindForCatalogId(catalogId);
 }
 
-export function getRecordedRewardStock(catalogId: CatalogId, inventory: Inventory): number | null {
-    const kind = resolveRewardCatalogKind(catalogId);
+export function getRewardArcaneInventory(catalogId: CatalogId, inventory: Inventory) {
+    const path = stripCatalogPrefix(catalogId);
+    const key = `mods:${path}`;
+    // Some imported Arcane aliases use the item prefix. Honor that legacy flat
+    // count only when neither of the exact editor's count keys is present.
+    const alternateCount = inventory.counts?.[key] === undefined && inventory.counts?.[path] === undefined
+        ? getRecordedOwnedStock(catalogId, inventory) : null;
+    return resolveExactArcaneInventory(alternateCount ? { ...inventory, counts: { [key]: alternateCount } } : inventory, path);
+}
+
+export function getRecordedRewardStock(catalogId: CatalogId, inventory: Inventory, kind = resolveRewardCatalogKind(catalogId)): number | null {
     const bare = stripCatalogPrefix(catalogId);
     if (kind === "arcane") {
-        const modsKey = `mods:${bare}`;
-        const recordedFlat = getRecordedOwnedStock(modsKey, inventory) ?? getRecordedOwnedStock(catalogId, inventory);
-        if (recordedFlat !== null) return recordedFlat;
-        const rankCounts = inventory.arcaneRankCounts?.[bare];
-        const unknownCount = Math.max(0, Math.floor(Number(inventory.arcaneUnknownRankCounts?.[bare] ?? 0) || 0));
-        if (rankCounts || inventory.arcaneUnknownRankCounts?.[bare] !== undefined) {
-            const rankTotal = Object.values(rankCounts ?? {}).reduce(
-                (sum, value) => sum + Math.max(0, Math.floor(Number(value) || 0)),
-                0,
-            );
-            return rankTotal + unknownCount;
-        }
-        if (inventory.arcaneRanks?.[bare] !== undefined) {
-            return getHighestOwnedArcaneRankWithFallback(inventory.arcaneRanks[bare], 0) !== null ? 1 : 0;
-        }
-        return null;
+        const { totalCopies } = getRewardArcaneInventory(catalogId, inventory);
+        if (totalCopies > 0 || inventory.arcaneRankCounts?.[bare] !== undefined
+            || inventory.arcaneUnknownRankCounts?.[bare] !== undefined || inventory.arcaneRanks?.[bare] !== undefined) return totalCopies;
+        return getRecordedOwnedStock(`mods:${bare}`, inventory) ?? getRecordedOwnedStock(catalogId, inventory);
     }
 
     const count = getOwnedCountForCatalogId(catalogId, inventory);
@@ -229,24 +224,6 @@ export function resolveRewardMasteryTarget(catalogId: CatalogId): RewardMasteryT
     return null;
 }
 
-export function canInlineStepRewardCount(status: Pick<RewardItemStatus, "kind">): boolean {
-    return status.kind !== "arcane";
-}
-
-export function hasRecordedArcaneRankData(
-    inventory: Pick<Inventory, "counts" | "arcaneRanks" | "arcaneRankCounts" | "arcaneUnknownRankCounts">,
-    rawPath: string,
-): boolean {
-    const rankCounts = inventory.arcaneRankCounts?.[rawPath];
-    if (rankCounts && Object.values(rankCounts).some((count) => Number(count) > 0)) return true;
-    const unknownCount = Math.max(0, Math.floor(Number(inventory.arcaneUnknownRankCounts?.[rawPath] ?? 0) || 0));
-    if (unknownCount > 0) return true;
-    const legacyRanks = inventory.arcaneRanks?.[rawPath];
-    if (legacyRanks && Object.values(legacyRanks).some((count) => Number(count) > 0)) return true;
-    const flatCount = Math.max(0, Math.floor(Number(inventory.counts?.[`mods:${rawPath}`] ?? inventory.counts?.[rawPath] ?? 0) || 0));
-    return flatCount > 0;
-}
-
 export function getRewardItemStatus(
     catalogId: CatalogId,
     inventory: Inventory,
@@ -255,7 +232,7 @@ export function getRewardItemStatus(
 ): RewardItemStatus {
     const canonical = getCanonicalCatalogId(catalogId) as CatalogId;
     const kind = resolveRewardCatalogKind(canonical);
-    const ownedCount = getRecordedRewardStock(canonical, inventory);
+    const ownedCount = getRecordedRewardStock(canonical, inventory, kind);
     const isOwned = (ownedCount ?? 0) > 0;
     const masteryTarget = resolveRewardMasteryTarget(canonical);
 
@@ -285,7 +262,7 @@ export function getRewardItemStatus(
 
 export function matchesRewardStatusFilter(status: RewardItemStatus | null, filter: RewardStatusFilter): boolean {
     if (filter === "all") return true;
-    if (!status) return filter === "needed";
+    if (!status) return false;
     switch (filter) {
         case "needed":
             return !status.isOwned && !status.isMastered && status.parentStatus !== "owned";

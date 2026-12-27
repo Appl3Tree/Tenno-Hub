@@ -1,10 +1,10 @@
-// Shared utilities for the Star Chart feature — item deduplication and
-// source-to-items index construction.  These functions are used by the page
-// shell, StarChartMap, and StarChartProximaView.
-
-import { normalizeSourceId } from "../../domain/ids/sourceIds";
+import ROUTE_SOURCE_INDEX_JSON from "../../data/_generated/acquisition-route-sources.v2.auto.json";
+import offeringIdentities from "../../data/_generated/syndicate-offering-identities.auto.json";
+import { evaluateCatalogRecordEligibility } from "../../domain/catalog/acquisitionEligibility";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
+import { SYNDICATE_VENDOR_CATALOG } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
+import { normalizeSourceId } from "../../domain/ids/sourceIds";
+import { canonicalizeVendorSourceId, SYNDICATE_SOURCE_IDS } from "../../domain/syndicates/vendorSourceCanonical";
 
 export type ItemRow = { catalogId: string; name: string };
 
@@ -73,37 +73,62 @@ let cachedSourceToItemsIndex: Record<string, ItemRow[]> | null = null;
 
 export function buildSourceToItemsIndex(): Record<string, ItemRow[]> {
     if (cachedSourceToItemsIndex) return cachedSourceToItemsIndex;
-    const out: Record<string, ItemRow[]> = Object.create(null);
-
-    // IMPORTANT:
-    // For the Star Chart drop panel we want "any and all items that can be earned/dropped there".
-    // Do NOT restrict to displayableInventoryItemIds, because that tends to exclude resources and other non-inventory records.
-    const recordsById = FULL_CATALOG.recordsById;
-
-    // Prefer all records, but keep a fallback to the older list if needed.
-    const allIds = Object.keys(recordsById);
-    const ids = allIds.length > 0 ? allIds : (FULL_CATALOG.displayableInventoryItemIds ?? []);
-
-    for (const catalogId of ids) {
-        const rec = recordsById[catalogId as keyof typeof recordsById] ?? null;
-
-        const name = rec?.displayName ?? safeString(catalogId);
-
-        const acq = getAcquisitionByCatalogId(catalogId as CatalogId);
-        const srcs: string[] = acq?.sources ?? [];
-
-        for (const s of srcs) {
-            const norm = safeNormalizeSourceId(String(s ?? "").trim());
-            if (!norm) continue;
-
-            if (!out[norm]) out[norm] = [];
-            out[norm].push({ catalogId: String(catalogId), name });
+    const { byCatalogId, sourcePool, canonicalByCatalogId } = ROUTE_SOURCE_INDEX_JSON as {
+        byCatalogId: Record<string, number[]>;
+        sourcePool: string[];
+        canonicalByCatalogId: Record<string, string>;
+    };
+    const idsBySource: Record<string, Set<string>> = Object.create(null);
+    const sourceIds = sourcePool.map((id) => safeNormalizeSourceId(canonicalizeVendorSourceId(id)));
+    for (const id in byCatalogId) {
+        const catalogId = canonicalByCatalogId[id] ?? id;
+        for (const poolIndex of byCatalogId[id]) {
+            const source = sourceIds[poolIndex];
+            if (source) (idsBySource[source] ??= new Set()).add(catalogId);
+        }
+    }
+    for (const syndicate of SYNDICATE_VENDOR_CATALOG) {
+        const source = SYNDICATE_SOURCE_IDS[syndicate.id];
+        if (!source) continue;
+        const normalized = normalizeSourceId(canonicalizeVendorSourceId(source));
+        const vendors = syndicate.vendors?.length ? syndicate.vendors : [{ id: "main", offerings: syndicate.offerings ?? [] }];
+        for (const vendor of vendors) for (const offering of vendor.offerings) {
+            if (!offering.costs.length) continue;
+            const id = offering.catalogId ?? (offeringIdentities as Record<string, string>)[`${syndicate.id}::${vendor.id}::${offering.name}`];
+            if (id) (idsBySource[normalized] ??= new Set()).add(id);
         }
     }
 
-    // Keep per-source lists deterministic (still may contain duplicates; we dedupe again at tab level).
-    for (const k of Object.keys(out)) {
-        out[k].sort((a, b) => a.name.localeCompare(b.name) || a.catalogId.localeCompare(b.catalogId));
+    // Route buckets carry quantities/odds, not the identity join. Make each
+    // source resolve names on first use so browsing never materializes the catalog.
+    const out: Record<string, ItemRow[]> = Object.create(null);
+    const resolved = new Map<string, ItemRow | null>();
+    for (const source in idsBySource) {
+        const ids = idsBySource[source];
+        Object.defineProperty(out, source, {
+            enumerable: true,
+            configurable: true,
+            get() {
+                const rows: ItemRow[] = [];
+                const seen = new Set<string>();
+                for (const id of ids) {
+                    let row = resolved.get(id);
+                    if (row === undefined) {
+                        const { canShowAcquisitionRoutes, canonicalId } = evaluateCatalogRecordEligibility(id);
+                        const record = canShowAcquisitionRoutes ? FULL_CATALOG.recordsById[canonicalId as CatalogId] ?? FULL_CATALOG.recordsById[id as CatalogId] : undefined;
+                        row = record ? { catalogId: record.id, name: record.displayName } : null;
+                        resolved.set(id, row);
+                    }
+                    if (row && !seen.has(row.catalogId)) {
+                        seen.add(row.catalogId);
+                        rows.push(row);
+                    }
+                }
+                rows.sort((a, b) => a.name.localeCompare(b.name) || a.catalogId.localeCompare(b.catalogId));
+                Object.defineProperty(out, source, { value: rows });
+                return rows;
+            },
+        });
     }
 
     cachedSourceToItemsIndex = out;

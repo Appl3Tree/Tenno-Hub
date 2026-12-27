@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type RefObject } from "react";
+import { createPortal } from "react-dom";
 import { useBelowLgViewport } from "../../lib/useIsMobileViewport";
 import {
   formatMarketPriceTooltip,
@@ -7,14 +8,22 @@ import {
   useMarketPrices,
 } from "../../lib/warframeMarket";
 import { type CatalogId } from "../../domain/catalog/loadFullCatalog";
+import { isRecordGoalEligible, isRecordOwnable } from "../../domain/catalog/acquisitionEligibility";
+import { getCanonicalCatalogId, getCatalogIdentityIds, getRecordedOwnedStock } from "../../domain/catalog/catalogIdentity";
 import type { getPrimeAvailabilityStatus as GetPrimeAvailabilityStatusFn } from "../../domain/catalog/vaultedItems";
-import { SAFE_TO_SELL_PROTECTION_META, type SafeToSellProtectionKey } from "../../domain/logic/safeToSell";
+import { SAFE_TO_SELL_PROTECTION_META, type SafeToSellProtectionReason } from "../../domain/logic/safeToSell";
 import type { createCatalogSourceAccessEvaluator } from "../../domain/logic/sharedRequirementCatalog";
 import { WorkspaceAction } from "../../components/workspace/WorkspaceChrome";
 import { BufferedSearchInput } from "../../components/collection/BufferedSearchInput";
-import { CollectionFiltersToggle } from "../../components/collection/CollectionLedgerShell";
+import { CollectionFiltersToggle, CollectionSortHeader, useCollectionRowWindow } from "../../components/collection/CollectionLedgerShell";
+import { SPECIALIST_QUERY_LIMIT } from "../../domain/codex/specialistReleaseSync";
+import { useTrackerStore } from "../../store/store";
+import { setManualQuantity } from "../../store/inventoryQuantities";
+import { getStorageScopeEpoch } from "../../store/scopedStorageCore";
+import { nowIso } from "../../store/storeUtils";
+import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
 import { type WorldStateData } from "../../lib/worldStateCache";
-import { type UserGoalV1 } from "../../domain/models/userState";
+import type { UserGoalV1, UserStateV2 } from "../../domain/models/userState";
 import {
   DEFAULT_INVENTORY_COLUMNS,
   formatReleaseDate,
@@ -27,189 +36,413 @@ import { SafeToSellStatusPill } from "./InventoryDetailComponents";
 import {
   CATALOG_ACCESS_STATE_META,
   checkMastered,
-  type AccessFilter,
-  type MasteredColumnFilter,
-  type MrColumnFilterMode,
-  type ReleaseColumnFilterMode,
   type Row,
   type SellSafetyInfo,
 } from "./inventoryRows";
 import { ALL_BY_UNIQUE } from "./inventorySourceHelpers";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 
+const FOCUS_RING = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]";
+const PLEXUS_PATH = "/Lotus/Types/Game/CrewShip/RailJack/DefaultHarness";
+const inventoryRowId = (row: Row) => row.id;
+
+export type InventorySellSafetyInfo = Omit<SellSafetyInfo, "protectionKeys"> & {
+  protectionReasons: readonly SafeToSellProtectionReason[];
+};
+
+type BulkRowScope = "selected" | "filtered" | "visible";
+type BulkOperation = "count" | "goal-add" | "goal-remove" | "mastery-mark" | "mastery-unmark";
+type BulkStockScope = "owned" | "catalog";
+type BulkState = Pick<UserStateV2, "inventory" | "mastery" | "goals">;
+type BulkRow = Pick<Row, "id" | "label" | "path" | "isMasterable" | "isOverLevel">;
+
+export type InventoryBulkSelection = {
+  rows: readonly BulkRow[];
+  selectedIds: ReadonlySet<string>;
+  visibleIds: ReadonlySet<string>;
+  scopeEpoch: number;
+};
+
+type BulkInventoryChange = {
+  id: string;
+  label: string;
+  before: number | null;
+  masteryPath: string;
+  overLevel: boolean;
+  goals: UserGoalV1[] | undefined;
+};
+
+type InventoryBulkPreview = {
+  snapshot: BulkState;
+  scopeEpoch: number;
+  operation: BulkOperation;
+  nextCount: number | null;
+  scopedCount: number;
+  excludedCatalogCount: number;
+  changes: BulkInventoryChange[];
+  ownedCount: number;
+  ownedCopiesBefore: number;
+  ownedCopiesAfter: number;
+  newCopies: number;
+};
+
+export type InventoryBulkUndo = { itemCount: number; restore: () => boolean };
+
+// Capture actual view bounds before opening the dialog. Rendered rows include
+// virtual overscan (and may include a retained, off-screen focused row).
+// eslint-disable-next-line react-refresh/only-export-components
+export function captureVisibleInventoryRows(scrollport: HTMLDivElement | null): Set<string> {
+  const ids = new Set<string>();
+  if (!scrollport) return ids;
+  const bounds = scrollport.getBoundingClientRect();
+  const header = scrollport.querySelector("[data-inventory-sticky-header]");
+  const top = Math.max(0, bounds.top, header?.getBoundingClientRect().bottom ?? 0);
+  const bottom = Math.min(scrollport.ownerDocument.documentElement.clientHeight, bounds.top + scrollport.clientHeight);
+  if (bottom <= top) return ids;
+  for (const row of scrollport.querySelectorAll<HTMLElement>("[data-collection-row-id]")) {
+    const rect = row.getBoundingClientRect();
+    if (rect.top < bottom && rect.bottom > top && rect.height > 0) ids.add(row.dataset.collectionRowId!);
+  }
+  return ids;
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function buildInventoryBulkPreview(
+  selection: InventoryBulkSelection,
+  snapshot: BulkState,
+  scope: BulkRowScope,
+  stockScope: BulkStockScope,
+  operation: BulkOperation,
+  nextCount: number | null,
+): InventoryBulkPreview {
+  const ids = scope === "selected" ? selection.selectedIds : scope === "visible" ? selection.visibleIds : null;
+  const goalsById = new Map<string, UserGoalV1[]>();
+  if (operation === "goal-add" || operation === "goal-remove") {
+    for (const goal of snapshot.goals) {
+      if (goal.type !== "item") continue;
+      const id = getCanonicalCatalogId(String(goal.catalogId));
+      const goals = goalsById.get(id);
+      if (goals) goals.push(goal);
+      else goalsById.set(id, [goal]);
+    }
+  }
+  const seen = new Set<string>();
+  const changes: BulkInventoryChange[] = [];
+  let scopedCount = 0;
+  let excludedCatalogCount = 0;
+  let ownedCount = 0;
+  let ownedCopiesBefore = 0;
+  let ownedCopiesAfter = 0;
+  let newCopies = 0;
+  for (const row of selection.rows) {
+    if (ids && !ids.has(String(row.id))) continue;
+    const id = getCanonicalCatalogId(String(row.id));
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const before = getRecordedOwnedStock(id, snapshot.inventory);
+    const owned = before !== null && before > 0;
+    if (stockScope === "owned" && !owned) {
+      excludedCatalogCount++;
+      continue;
+    }
+    scopedCount++;
+    const goals = goalsById.get(id);
+    switch (operation) {
+      case "count":
+        if (nextCount === null || !Number.isSafeInteger(nextCount) || nextCount < 0 || (before ?? 0) === nextCount || !isRecordOwnable(id)) continue;
+        if (owned) {
+          ownedCopiesBefore += before;
+          ownedCopiesAfter += nextCount;
+        } else {
+          newCopies += nextCount;
+        }
+        break;
+      case "goal-add":
+        if (goals?.some((goal) => goal.isActive !== false) || !isRecordGoalEligible(id)) continue;
+        break;
+      case "goal-remove":
+        if (!goals?.some((goal) => goal.isActive !== false)) continue;
+        break;
+      case "mastery-mark":
+      case "mastery-unmark": {
+        if (!row.isMasterable || !isRecordOwnable(id)) continue;
+        const { mastered, overLevelMastered } = snapshot.mastery;
+        if (checkMastered(mastered, overLevelMastered, id, row.path) === (operation === "mastery-mark")) continue;
+        break;
+      }
+    }
+    if (owned) ownedCount++;
+    changes.push({ id, label: row.label, before, masteryPath: row.path, overLevel: row.isOverLevel || row.path === PLEXUS_PATH, goals });
+  }
+  return { snapshot, scopeEpoch: selection.scopeEpoch, operation, nextCount, scopedCount, excludedCatalogCount, changes, ownedCount, ownedCopiesBefore, ownedCopiesAfter, newCopies };
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function applyInventoryBulkPreview(preview: InventoryBulkPreview): InventoryBulkUndo | null {
+  const { operation, changes, scopeEpoch, snapshot, nextCount } = preview;
+  const before = useTrackerStore.getState().state;
+  const section = operation === "count" ? "inventory" : operation.startsWith("mastery-") ? "mastery" : "goals";
+  if (!changes.length || getStorageScopeEpoch() !== scopeEpoch || before.inventory !== snapshot.inventory || before[section] !== snapshot[section]) return null;
+
+  if (operation === "goal-add") {
+    useTrackerStore.getState().addBulkCatalogGoals(changes.map((change) => ({
+      catalogId: String(change.goals?.[0]?.catalogId ?? change.id), qty: 1, goalType: "item",
+    })));
+  } else {
+    useTrackerStore.setState(({ state }) => {
+      if (operation === "count" && nextCount !== null) {
+        const { inventory } = state;
+        for (const { id } of changes) {
+          for (const alias of getCatalogIdentityIds(id)) {
+            if (alias === id) continue;
+            delete inventory.counts[alias];
+            delete inventory.quantitySources?.[alias];
+          }
+          setManualQuantity(inventory, id, nextCount);
+        }
+      } else if (operation === "goal-remove") {
+        const removeIds = new Set<string>();
+        for (const { goals } of changes) for (const goal of goals ?? []) if (goal.isActive !== false) removeIds.add(goal.id);
+        const remaining = state.goals.filter((goal) => !removeIds.has(goal.id));
+        if (remaining.some((goal) => typeof goal.priority === "number")) {
+          remaining.sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
+          remaining.forEach((goal, index) => { goal.priority = remaining.length - index; });
+        }
+        state.goals = remaining;
+      } else {
+        for (const { id, masteryPath, overLevel } of changes) {
+          if (operation === "mastery-mark") {
+            (overLevel ? state.mastery.overLevelMastered : state.mastery.mastered)[id] = true;
+          } else {
+            delete state.mastery.mastered[id];
+            delete state.mastery.mastered[masteryPath];
+            delete state.mastery.overLevelMastered[id];
+            delete state.mastery.overLevelMastered[masteryPath];
+          }
+        }
+      }
+      state.meta.updatedAtIso = nowIso();
+    });
+  }
+
+  const after = useTrackerStore.getState().state[section];
+  const prior = before[section];
+  return {
+    itemCount: changes.length,
+    restore: () => {
+      if (getStorageScopeEpoch() !== scopeEpoch || useTrackerStore.getState().state[section] !== after) return false;
+      useTrackerStore.setState(({ state }) => {
+        if (section === "inventory") state.inventory = prior as UserStateV2["inventory"];
+        else if (section === "mastery") state.mastery = prior as UserStateV2["mastery"];
+        else state.goals = prior as UserStateV2["goals"];
+        state.meta.updatedAtIso = nowIso();
+      });
+      return true;
+    },
+  };
+}
+
+export function InventoryBulkDialog({ selection, returnFocusRef, onCancel, onApply }: {
+  selection: InventoryBulkSelection;
+  returnFocusRef: RefObject<HTMLButtonElement | null>;
+  onCancel: () => void;
+  onApply: (undo: InventoryBulkUndo) => void;
+}) {
+  const titleId = useId();
+  const descId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const [snapshot] = useState<BulkState>(() => {
+    const { inventory, mastery, goals } = useTrackerStore.getState().state;
+    return { inventory, mastery, goals };
+  });
+  const [scope, setScope] = useState<BulkRowScope>(selection.selectedIds.size > 0 ? "selected" : "filtered");
+  const [operation, setOperation] = useState<BulkOperation>("count");
+  const [stockScope, setStockScope] = useState<BulkStockScope | null>(null);
+  const [count, setCount] = useState("1");
+  const [stale, setStale] = useState(false);
+  const activeStockScope = stockScope ?? (operation === "count" ? "owned" : "catalog");
+  const quantity = /^(?:0|[1-9]\d*)$/.test(count) && Number.isSafeInteger(Number(count)) ? Number(count) : null;
+  const preview = useMemo(
+    () => buildInventoryBulkPreview(selection, snapshot, scope, activeStockScope, operation, quantity),
+    [selection, snapshot, scope, activeStockScope, operation, quantity],
+  );
+  const affected = preview.changes.length;
+  const catalogAffected = affected - preview.ownedCount;
+  const sampleLimit = 6;
+
+  useAccessibleDialog({ isOpen: true, onClose: onCancel, dialogRef, initialFocusRef: cancelRef, returnFocusRef });
+
+  const fieldClass = `min-h-11 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 text-sm text-[color:var(--wf-text-strong)] ${FOCUS_RING}`;
+  return createPortal(
+    <div className="wf-dialog-frame fixed inset-0 z-[80] flex items-center justify-center p-3">
+      <div className="absolute inset-0 bg-[color:var(--wf-backdrop)] backdrop-blur-sm" aria-hidden="true" onClick={onCancel} />
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={descId} tabIndex={-1}
+        className="wf-dialog relative max-h-[90dvh] w-full max-w-xl space-y-3 overflow-y-auto rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] p-4 text-sm shadow-[var(--wf-shadow-overlay)] focus:outline-none">
+        <h2 id={titleId} className="text-lg font-semibold text-[color:var(--wf-text-strong)]">Review bulk inventory changes</h2>
+        <p id={descId} className="text-[color:var(--wf-text-muted)]">Select a scope and review the exact changes before applying. Undo restores the previous stock, mastery, or goals snapshot while on this page, unless that data has since changed.</p>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <label className="grid gap-1">Rows to review
+            <select className={fieldClass} value={scope} onChange={(event) => setScope(event.target.value as BulkRowScope)}>
+              <option value="selected">Selected rows</option>
+              <option value="filtered">All matching rows</option>
+              <option value="visible">Visible rows (on screen)</option>
+            </select>
+          </label>
+          <label className="grid gap-1">Stock scope
+            <select className={fieldClass} value={activeStockScope} onChange={(event) => setStockScope(event.target.value as BulkStockScope)}>
+              <option value="owned">Owned stock only</option>
+              <option value="catalog">Catalog rows (owned and unowned)</option>
+            </select>
+          </label>
+          <label className="grid gap-1">Action
+            <select className={fieldClass} value={operation} onChange={(event) => setOperation(event.target.value as BulkOperation)}>
+              <option value="count">Set owned count</option>
+              <option value="goal-add">Add to Goals</option>
+              <option value="goal-remove">Remove from Goals</option>
+              <option value="mastery-mark">Mark mastery</option>
+              <option value="mastery-unmark">Unmark mastery</option>
+            </select>
+          </label>
+          {operation === "count" && (
+            <label className="grid gap-1">New owned count
+              <input className={fieldClass} type="number" min={0} step={1} value={count} aria-invalid={quantity === null || undefined} onChange={(event) => setCount(event.target.value)} />
+            </label>
+          )}
+        </div>
+        <div role="status" className="space-y-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
+          <p className="font-semibold">{affected.toLocaleString()} of {preview.scopedCount.toLocaleString()} distinct items will change.</p>
+          <p>{preview.ownedCount.toLocaleString()} with owned copies · {catalogAffected.toLocaleString()} without owned copies</p>
+          {preview.excludedCatalogCount > 0 && <p>{preview.excludedCatalogCount.toLocaleString()} catalog items without owned copies are outside this stock scope.</p>}
+          {operation === "count" ? (
+            <>
+              {quantity === null && <p>Enter a nonnegative whole number.</p>}
+              <p>Existing owned stock: {preview.ownedCopiesBefore.toLocaleString()} → {preview.ownedCopiesAfter.toLocaleString()} copies across affected items.</p>
+              {catalogAffected > 0 && <p>Newly recorded stock: {preview.newCopies.toLocaleString()} copies across {catalogAffected.toLocaleString()} previously unowned or unrecorded catalog items.</p>}
+            </>
+          ) : <p>Stored quantities will not change.</p>}
+        </div>
+        {affected > 0 && (
+          <div>
+            <p className="font-semibold">Affected items{affected > sampleLimit ? " (sample)" : ""}</p>
+            <ul className="list-inside list-disc space-y-0.5 text-[color:var(--wf-text-muted)]">
+              {preview.changes.slice(0, sampleLimit).map((change) => (
+                <li key={change.id} title={change.id}>
+                  {change.label}{operation === "count" ? `: ${change.before?.toLocaleString() ?? "Unrecorded"} → ${quantity?.toLocaleString()}` : ""}
+                </li>
+              ))}
+            </ul>
+            {affected > sampleLimit && <p className="text-xs text-[color:var(--wf-text-muted)]">Plus {(affected - sampleLimit).toLocaleString()} more.</p>}
+          </div>
+        )}
+        {stale && <p role="alert" className="text-[color:var(--wf-warning)]">Inventory data changed while this preview was open. Cancel and open a fresh preview.</p>}
+        <div className="flex justify-end gap-2">
+          <button ref={cancelRef} type="button" onClick={onCancel} className={`min-h-11 rounded-xl border border-[color:var(--wf-border-subtle)] px-3 ${FOCUS_RING}`}>Cancel</button>
+          <WorkspaceAction className="min-h-11 disabled:opacity-50" disabled={!affected || stale} onClick={() => {
+            const undo = applyInventoryBulkPreview(preview);
+            if (undo) onApply(undo);
+            else setStale(true);
+          }}>Apply changes</WorkspaceAction>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
 export interface InventorySearchAndBulkBarProps {
   query: string;
   setQuery: (q: string) => void;
   activeFilterCount: number;
   filtersExpanded: boolean;
-  setFiltersExpanded: (updater: (open: boolean) => boolean) => void;
-  allDisplayedChecked: boolean;
-  toggleDisplayedSelection: (checked: boolean) => void;
-  selectedDisplayedCount: number;
-  actionsMenuOpen: boolean;
-  setActionsMenuOpen: (updater: (open: boolean) => boolean) => void;
-  applySelectedGoalAdd: () => void;
-  applySelectedGoalRemove: () => void;
-  applySelectedCountUpdate: () => void;
-  applySelectedMastery: (marked: boolean) => void;
+  onToggleFilters: () => void;
+  allMatchingSelected: boolean;
+  toggleMatchingSelection: (checked: boolean) => void;
+  selectedCount: number;
+  matchingCount: number;
+  bulkButtonRef: RefObject<HTMLButtonElement | null>;
+  onOpenBulk: () => void;
   sortKey: SortKey;
   setSortKey: (key: SortKey) => void;
   columnMenuOpen: boolean;
-  setColumnMenuOpen: (updater: (open: boolean) => boolean) => void;
+  onToggleColumns: () => void;
   visibleTableColumns: InventoryColumnKey[];
   toggleColumn: (column: InventoryColumnKey) => void;
   columnMeta: Record<InventoryColumnKey, { label: string; width: string }>;
-  finalFilteredLength: number;
-  moreMenuOpen: boolean;
-  setMoreMenuOpen: (updater: (open: boolean) => boolean) => void;
 }
 
 export function InventorySearchAndBulkBar({
-  query,
-  setQuery,
-  activeFilterCount,
-  filtersExpanded,
-  setFiltersExpanded,
-  allDisplayedChecked,
-  toggleDisplayedSelection,
-  selectedDisplayedCount,
-  actionsMenuOpen,
-  setActionsMenuOpen,
-  applySelectedGoalAdd,
-  applySelectedGoalRemove,
-  applySelectedCountUpdate,
-  applySelectedMastery,
-  sortKey,
-  setSortKey,
-  columnMenuOpen,
-  setColumnMenuOpen,
-  visibleTableColumns,
-  toggleColumn,
-  columnMeta,
-  moreMenuOpen,
-  setMoreMenuOpen,
+  query, setQuery, activeFilterCount, filtersExpanded, onToggleFilters,
+  allMatchingSelected, toggleMatchingSelection, selectedCount, matchingCount,
+  bulkButtonRef, onOpenBulk, sortKey, setSortKey, columnMenuOpen, onToggleColumns,
+  visibleTableColumns, toggleColumn, columnMeta,
 }: InventorySearchAndBulkBarProps) {
+  const mixed = selectedCount > 0 && !allMatchingSelected;
   return (
-            <div className="grid grid-cols-[76px_minmax(0,1fr)_48px] items-center gap-1.5 p-1.5 sm:flex sm:gap-2 sm:p-2">
-              <BufferedSearchInput
-                aria-label="Search inventory items"
-                className="col-span-full min-h-10 min-w-0 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] sm:flex-1 sm:text-base"
-                value={query}
-                onValueChange={setQuery}
-                placeholder="Search inventory..."
-              />
-              <CollectionFiltersToggle
-                count={activeFilterCount}
-                expanded={filtersExpanded}
-                onClick={() => setFiltersExpanded((open) => !open)}
-                controlsId="inventory-advanced-filters"
-                className="w-full gap-1 px-1.5 text-xs sm:w-auto sm:gap-2 sm:px-3 sm:text-sm"
-              />
-              <div className="relative hidden min-h-10 items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-2.5 sm:flex">
-                <label className="inline-flex min-h-6 min-w-6 cursor-pointer items-center justify-center">
-                  <input type="checkbox" className="h-4 w-4 cursor-pointer" checked={allDisplayedChecked} onChange={(event) => toggleDisplayedSelection(event.target.checked)} aria-label="Select all displayed items" />
-                </label>
-                <button
-                  className="rounded-lg border border-[color:var(--wf-border-subtle)] px-2.5 py-1.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-40"
-                  disabled={selectedDisplayedCount === 0}
-                  onClick={() => setActionsMenuOpen((open) => !open)}
-                >
-                  Actions
-                </button>
-                <span className="whitespace-nowrap text-xs text-[color:var(--wf-text-dim)]">{selectedDisplayedCount} checked</span>
-                {actionsMenuOpen && selectedDisplayedCount > 0 && (
-                  <div className="wf-popover absolute left-0 top-[calc(100%+0.5rem)] z-40 w-56 rounded-2xl border p-2 backdrop-blur">
-                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={applySelectedGoalAdd}>Add to Goals</button>
-                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={applySelectedGoalRemove}>Remove from Goals</button>
-                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={applySelectedCountUpdate}>Update Count</button>
-                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={() => applySelectedMastery(true)}>Mark Mastery</button>
-                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={() => applySelectedMastery(false)}>Unmark Mastery</button>
-                  </div>
-                )}
-              </div>
-              <label className="sr-only" htmlFor="inventory-sort">Sort inventory</label>
-              <select
-                id="inventory-sort"
-                aria-label="Sort inventory"
-                className="col-start-2 min-h-10 w-full min-w-0 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-1.5 text-[11px] text-[color:var(--wf-text)] sm:col-auto sm:w-auto sm:px-2.5 sm:text-xs"
-                value={sortKey}
-                onChange={(event) => setSortKey(event.target.value as SortKey)}
-              >
-                <option value="az">Item A→Z</option>
-                <option value="za">Item Z→A</option>
-                <option value="type-asc">Type A→Z</option>
-                <option value="type-desc">Type Z→A</option>
-                <option value="release-newest">Release newest</option>
-                <option value="release-oldest">Release oldest</option>
-                <option value="mr-asc">Mastery rank low to high</option>
-                <option value="mr-desc">Mastery rank high to low</option>
-                <option value="count-desc">Count high to low</option>
-                <option value="count-asc">Count low to high</option>
-                <option value="owned-first">Owned first</option>
-                <option value="unowned-first">Unowned first</option>
-                <option value="mastered-last">Unmastered first</option>
-              </select>
-              <div className="relative hidden sm:block">
-                <WorkspaceAction
-                  className="min-h-10 whitespace-nowrap rounded-xl px-2.5 py-2 text-xs"
-                  onClick={() => setColumnMenuOpen((open) => !open)}
-                >
-                  Columns
-                </WorkspaceAction>
-                {columnMenuOpen && (
-                  <div className="wf-popover absolute right-0 top-[calc(100%+0.5rem)] z-40 w-56 rounded-2xl border p-3 backdrop-blur">
-                    <div className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Visible Columns</div>
-                    <div className="space-y-2">
-                      {DEFAULT_INVENTORY_COLUMNS.map((column) => (
-                        <label key={column} className="flex min-h-6 cursor-pointer items-center gap-2 text-sm text-[color:var(--wf-text)]">
-                          <input type="checkbox" className="h-4 w-4 cursor-pointer" checked={visibleTableColumns.includes(column)} disabled={column === "item"} onChange={() => toggleColumn(column)} />
-                          <span>{columnMeta[column].label}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-              <div className="relative col-start-3 sm:hidden">
-                <button
-                  type="button"
-                  aria-expanded={moreMenuOpen}
-                  aria-controls="inventory-mobile-tools"
-                  aria-label="More inventory actions and columns"
-                  onClick={() => setMoreMenuOpen((open) => !open)}
-                  className="inline-flex min-h-10 w-full items-center justify-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] text-sm font-semibold text-[color:var(--wf-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-accent-primary)]"
-                >
-                  ···
-                </button>
-                {moreMenuOpen && (
-                  <div id="inventory-mobile-tools" className="wf-popover absolute right-0 top-[calc(100%+0.5rem)] z-40 max-h-[min(70vh,28rem)] w-64 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-2xl border p-3 backdrop-blur">
-                    <label className="flex min-h-6 cursor-pointer items-center gap-2 border-b border-[color:var(--wf-border-subtle)] pb-3 text-sm text-[color:var(--wf-text)]">
-                      <input type="checkbox" className="h-4 w-4 cursor-pointer" checked={allDisplayedChecked} onChange={(event) => toggleDisplayedSelection(event.target.checked)} />
-                      Select all displayed items
-                    </label>
-                    <div className="border-b border-[color:var(--wf-border-subtle)] py-3">
-                      <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Actions · {selectedDisplayedCount} selected</div>
-                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40" onClick={applySelectedGoalAdd}>Add to Goals</button>
-                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40" onClick={applySelectedGoalRemove}>Remove from Goals</button>
-                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40" onClick={applySelectedCountUpdate}>Update Count</button>
-                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40" onClick={() => applySelectedMastery(true)}>Mark Mastery</button>
-                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40" onClick={() => applySelectedMastery(false)}>Unmark Mastery</button>
-                    </div>
-                    <div className="pt-3">
-                      <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Visible Columns</div>
-                      <div className="space-y-2">
-                        {DEFAULT_INVENTORY_COLUMNS.map((column) => (
-                          <label key={column} className="flex min-h-6 cursor-pointer items-center gap-2 text-sm text-[color:var(--wf-text)]">
-                            <input type="checkbox" className="h-4 w-4 cursor-pointer" checked={visibleTableColumns.includes(column)} disabled={column === "item"} onChange={() => toggleColumn(column)} />
-                            <span>{columnMeta[column].label}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
+    <div className="flex flex-wrap items-center gap-1.5 p-1.5 sm:gap-2 sm:p-2">
+      <BufferedSearchInput
+        aria-label="Search inventory items"
+        type="search"
+        maxLength={SPECIALIST_QUERY_LIMIT}
+        className={`min-h-11 min-w-32 basis-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] sm:min-h-10 sm:flex-1 sm:basis-auto sm:text-base ${FOCUS_RING}`}
+        value={query}
+        onValueChange={setQuery}
+        placeholder="Search inventory..."
+      />
+      <CollectionFiltersToggle count={activeFilterCount} expanded={filtersExpanded} onClick={onToggleFilters} controlsId="inventory-advanced-filters" className="gap-1 px-1.5 text-xs sm:gap-2 sm:px-3 sm:text-sm" />
+      <select
+        aria-label="Sort inventory"
+        className={`min-h-11 max-w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-1.5 text-xs text-[color:var(--wf-text)] sm:min-h-10 sm:px-2.5 ${FOCUS_RING}`}
+        value={sortKey}
+        onChange={(event) => setSortKey(event.target.value as SortKey)}
+      >
+        <option value="az">Item A→Z</option>
+        <option value="za">Item Z→A</option>
+        <option value="type-asc">Type A→Z</option>
+        <option value="type-desc">Type Z→A</option>
+        <option value="release-newest">Release newest</option>
+        <option value="release-oldest">Release oldest</option>
+        <option value="mr-asc">Mastery rank low to high</option>
+        <option value="mr-desc">Mastery rank high to low</option>
+        <option value="count-desc">Count high to low</option>
+        <option value="count-asc">Count low to high</option>
+        <option value="owned-first">Owned first</option>
+        <option value="unowned-first">Unowned first</option>
+        <option value="mastered-last">Unmastered first</option>
+      </select>
+      <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-2.5 text-xs sm:min-h-10">
+        <input
+          type="checkbox"
+          className={`h-4 w-4 cursor-pointer ${FOCUS_RING}`}
+          checked={allMatchingSelected}
+          ref={(element) => { if (element) element.indeterminate = mixed; }}
+          disabled={matchingCount === 0}
+          onChange={(event) => toggleMatchingSelection(event.target.checked)}
+          aria-label="Select all matching items"
+        />
+        <span>{selectedCount.toLocaleString()} selected</span>
+      </label>
+      <button ref={bulkButtonRef} type="button" aria-haspopup="dialog" onClick={onOpenBulk} disabled={matchingCount === 0}
+        className={`min-h-11 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 text-xs font-semibold text-[color:var(--wf-accent-text)] disabled:opacity-50 sm:min-h-10 ${FOCUS_RING}`}>
+        Bulk actions
+      </button>
+      <div className="relative">
+        <button type="button" onClick={onToggleColumns} aria-expanded={columnMenuOpen} aria-controls="inventory-column-options"
+          className={`min-h-11 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-2.5 text-xs sm:min-h-10 ${FOCUS_RING}`}>
+          Columns
+        </button>
+        {columnMenuOpen && (
+          <div id="inventory-column-options" className="wf-popover absolute right-0 top-full z-40 mt-1 w-40 rounded-xl border p-2 backdrop-blur">
+            {DEFAULT_INVENTORY_COLUMNS.map((column) => (
+              <label key={column} className="flex min-h-11 cursor-pointer items-center gap-2 px-1 text-sm text-[color:var(--wf-text)] sm:min-h-7">
+                <input type="checkbox" className={`h-4 w-4 cursor-pointer ${FOCUS_RING}`} checked={visibleTableColumns.includes(column)} disabled={column === "item"} onChange={() => toggleColumn(column)} />
+                {columnMeta[column].label}
+              </label>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -222,43 +455,14 @@ export interface InventoryTableSectionProps {
   sortKey: SortKey;
   cycleSort: (nextKey: SortKey, alternateKey?: SortKey) => void;
   columnMeta: Record<InventoryColumnKey, { label: string; width: string }>;
-  allDisplayedChecked: boolean;
-  toggleDisplayedSelection: (checked: boolean) => void;
-  selectedDisplayedCount: number;
-  actionsMenuOpen: boolean;
-  setActionsMenuOpen: (updater: (open: boolean) => boolean) => void;
-  applySelectedGoalAdd: () => void;
-  applySelectedGoalRemove: () => void;
-  applySelectedCountUpdate: () => void;
-  applySelectedMastery: (marked: boolean) => void;
-  tableTypeFilter: string;
-  setTableTypeFilter: (value: string) => void;
-  tableTypeOptions: string[];
-  tableReleaseFilterMode: ReleaseColumnFilterMode;
-  setTableReleaseFilterMode: (mode: ReleaseColumnFilterMode) => void;
-  tableReleaseFilterValue: string;
-  setTableReleaseFilterValue: (value: string) => void;
-  tableAccessFilter: AccessFilter;
-  setTableAccessFilter: (filter: AccessFilter) => void;
-  tableMrFilterMode: MrColumnFilterMode;
-  setTableMrFilterMode: (mode: MrColumnFilterMode) => void;
-  tableMrFilterValue: string;
-  setTableMrFilterValue: (value: string) => void;
-  tableMrOptions: number[];
-  tableMasteredFilter: MasteredColumnFilter;
-  setTableMasteredFilter: (filter: MasteredColumnFilter) => void;
   rowsAnchorRef: RefObject<HTMLDivElement | null>;
-  totalHeight: number;
-  translateY: number;
-  slice: Row[];
+  windowStart: number;
+  windowEnd: number;
   allRows: Row[];
-  finalFilteredLength: number;
   rowHeight: number;
   goalByCatalogId: Map<string, UserGoalV1>;
-  sellSafetyById: Map<string, SellSafetyInfo>;
-  safeToSellProtections: Record<SafeToSellProtectionKey, boolean>;
-  selectedDetailId: CatalogId | null;
-  setSelectedDetailId: (id: CatalogId | null) => void;
+  sellSafetyById: Map<string, InventorySellSafetyInfo>;
+  onOpenItem: (id: CatalogId) => void;
   selectedRowIds: Set<string>;
   toggleRowSelection: (id: string, checked: boolean) => void;
   mastered: Record<string, boolean>;
@@ -279,6 +483,16 @@ export interface InventoryTableSectionProps {
   setGoalQty: (id: string, qty: number) => void;
 }
 
+const INVENTORY_COLUMN_SORT: Partial<Record<InventoryColumnKey, {
+  asc: SortKey; desc: SortKey; ascLabel: string; descLabel: string; defaultDirection?: "descending";
+}>> = {
+  item: { asc: "az", desc: "za", ascLabel: "A to Z", descLabel: "Z to A" },
+  type: { asc: "type-asc", desc: "type-desc", ascLabel: "A to Z", descLabel: "Z to A" },
+  release: { asc: "release-oldest", desc: "release-newest", ascLabel: "Oldest first", descLabel: "Newest first", defaultDirection: "descending" },
+  mr: { asc: "mr-asc", desc: "mr-desc", ascLabel: "Low to high", descLabel: "High to low" },
+  count: { asc: "count-asc", desc: "count-desc", ascLabel: "Low to high", descLabel: "High to low", defaultDirection: "descending" },
+};
+
 export function InventoryTableSection({
   primaryTab,
   safeToSellSafeCount,
@@ -288,43 +502,14 @@ export function InventoryTableSection({
   sortKey,
   cycleSort,
   columnMeta,
-  allDisplayedChecked,
-  toggleDisplayedSelection,
-  selectedDisplayedCount,
-  actionsMenuOpen,
-  setActionsMenuOpen,
-  applySelectedGoalAdd,
-  applySelectedGoalRemove,
-  applySelectedCountUpdate,
-  applySelectedMastery,
-  tableTypeFilter,
-  setTableTypeFilter,
-  tableTypeOptions,
-  tableReleaseFilterMode,
-  setTableReleaseFilterMode,
-  tableReleaseFilterValue,
-  setTableReleaseFilterValue,
-  tableAccessFilter,
-  setTableAccessFilter,
-  tableMrFilterMode,
-  setTableMrFilterMode,
-  tableMrFilterValue,
-  setTableMrFilterValue,
-  tableMrOptions,
-  tableMasteredFilter,
-  setTableMasteredFilter,
   rowsAnchorRef,
-  totalHeight,
-  translateY,
-  slice,
+  windowStart,
+  windowEnd,
   allRows,
-  finalFilteredLength,
   rowHeight,
   goalByCatalogId,
   sellSafetyById,
-  safeToSellProtections,
-  selectedDetailId,
-  setSelectedDetailId,
+  onOpenItem,
   selectedRowIds,
   toggleRowSelection,
   mastered,
@@ -372,6 +557,7 @@ export function InventoryTableSection({
   const isCompactViewport = useBelowLgViewport();
   const marketIndex = useMarketPrices();
   const mobileRows = isCompactViewport ? allRows.slice(0, mobileLimit) : [];
+  const desktopWindow = useCollectionRowWindow(allRows, windowStart, windowEnd, inventoryRowId);
 
   return (
     <div
@@ -379,14 +565,6 @@ export function InventoryTableSection({
       aria-busy={isSafeToSellPending || undefined}
       data-inventory-badges-pending={isBadgesPending ? "true" : undefined}
     >
-          <span
-            className="sr-only"
-            role="status"
-            aria-live="polite"
-            aria-label={`${allRows.length.toLocaleString()} catalog rows`}
-          >
-            {allRows.length.toLocaleString()} shown
-          </span>
           {heavyCatalogLoadError && (
             <div
               role="alert"
@@ -409,13 +587,13 @@ export function InventoryTableSection({
           {primaryTab === "safeToSell" && (
             <div className="mb-3 flex flex-wrap items-center gap-2 px-3 pt-2 text-xs text-[color:var(--wf-text-muted)]">
               <SafeToSellStatusPill tone="safe">
-                Safe now: {isSafeToSellPending ? "Checking goals…" : safeToSellSafeCount}
+                Safe owned items: {isSafeToSellPending ? "Checking reservations…" : safeToSellSafeCount}
               </SafeToSellStatusPill>
-              <SafeToSellStatusPill tone="protected">Protected: {safeToSellProtectedCount}</SafeToSellStatusPill>
+              <SafeToSellStatusPill tone="protected">Protected matches: {safeToSellProtectedCount}</SafeToSellStatusPill>
               <SafeToSellStatusPill tone="neutral">
                 {isSafeToSellPending
-                  ? "Verifying active goal crafting dependencies before marking items safe"
-                  : "Search below to check unknown item"}
+                  ? "Verifying goal and syndicate reservations before marking items safe"
+                  : "Reserved items are always protected"}
               </SafeToSellStatusPill>
             </div>
           )}
@@ -424,17 +602,14 @@ export function InventoryTableSection({
           {isCompactViewport ? (
           <div className="space-y-2 p-2.5 lg:hidden">
             {mobileRows.map((r) => {
-              const goal = goalByCatalogId.get(String(r.id));
+              const goal = goalByCatalogId.get(getCanonicalCatalogId(String(r.id)));
               const sellSafety = sellSafetyById.get(String(r.id));
               const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];
               const activeGoalNeeds = sellSafety?.activeGoalNeeds ?? [];
-              const activeSellProtections = (sellSafety?.protectionKeys ?? []).filter((key) => safeToSellProtections[key]);
-              const isSafeToSell =
-                primaryTab === "safeToSell" && !isSafeToSellPending
-                  ? activeSellProtections.length === 0 && activeGoalNeeds.length === 0
-                  : false;
-              const isSelected = selectedDetailId === r.id;
+              const activeSellProtections = sellSafety?.protectionReasons ?? [];
+              const isChecked = selectedRowIds.has(String(r.id));
               const isOwned = r.value > 0;
+              const sellLabel = activeSellProtections.length > 0 ? "Protected" : isSafeToSellPending ? "Checking…" : isOwned ? "Safe" : "No owned stock";
               const isMastered =
                 r.isMasterable &&
                 checkMastered(
@@ -470,17 +645,12 @@ export function InventoryTableSection({
                   false);
 
               return (
-                <div
-                  key={String(r.id)}
-                  onClick={() => setSelectedDetailId(isSelected ? null : r.id)}
-                  className={[
-                    "w-full min-w-0 cursor-pointer rounded-2xl border p-3 transition-colors",
-                    isSelected
-                      ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]"
-                      : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] hover:bg-[color:var(--wf-hover)]",
-                  ].join(" ")}
-                >
+                <article key={String(r.id)} data-collection-row-id={String(r.id)}
+                  className={`w-full min-w-0 rounded-2xl border p-3 ${isChecked ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]"}`}>
                   <div className="flex items-start justify-between gap-2">
+                    <label className="-ml-2 inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center">
+                      <input type="checkbox" className={`h-4 w-4 ${FOCUS_RING}`} checked={isChecked} onChange={(event) => toggleRowSelection(String(r.id), event.target.checked)} aria-label={`Select ${r.label}`} />
+                    </label>
                     <CatalogThumb catalogId={String(r.id)} name={r.label} size="md" />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 min-w-0">
@@ -494,9 +664,9 @@ export function InventoryTableSection({
                                 : "bg-[color:var(--wf-border-strong)]",
                           ].join(" ")}
                         />
-                        <span className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                        <button type="button" onClick={() => onOpenItem(r.id)} className={`min-h-11 truncate text-left text-sm font-semibold text-[color:var(--wf-text-strong)] ${FOCUS_RING}`}>
                           {r.label}
-                        </span>
+                        </button>
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[color:var(--wf-text-muted)]">
                         {r.itemType ? <span>{r.itemType}</span> : null}
@@ -540,14 +710,19 @@ export function InventoryTableSection({
                           <span
                             className={[
                               "rounded border px-1.5 py-0.5 text-[10px] font-semibold",
-                              isSafeToSell
+                              sellLabel === "Safe"
                                 ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
                                 : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)]",
                             ].join(" ")}
                           >
-                            {isSafeToSell ? "SAFE" : isSafeToSellPending && activeSellProtections.length === 0 ? "CHECKING…" : "PROTECTED"}
+                            {sellLabel}
                           </span>
                         )}
+                        {primaryTab === "safeToSell" && activeSellProtections.map((reason) => (
+                          <span key={reason} className="rounded border border-[color:var(--wf-border-subtle)] px-1.5 py-0.5" title={SAFE_TO_SELL_PROTECTION_META[reason].description}>
+                            {SAFE_TO_SELL_PROTECTION_META[reason].label}
+                          </span>
+                        ))}
                       </div>
                     </div>
                     <span className={["shrink-0 inline-flex rounded-full border px-2 py-0.5 text-[11px] font-semibold", availabilityMeta.badgeTone].join(" ")}>
@@ -555,22 +730,19 @@ export function InventoryTableSection({
                     </span>
                   </div>
 
-                  <div
-                    className="mt-2.5 flex items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] pt-2.5"
-                    onClick={(event) => event.stopPropagation()}
-                  >
-                    <div className="flex min-h-[40px] items-center overflow-hidden rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)]">
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] pt-2.5">
+                    <div className="flex min-h-11 items-center rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)]">
                       <button
                         type="button"
                         aria-label={`Decrease ${r.label} count`}
-                        className="flex h-10 w-9 items-center justify-center text-base font-bold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                        className={`flex min-h-11 min-w-11 items-center justify-center rounded-xl text-base font-bold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] ${FOCUS_RING}`}
                         onClick={() => setCount(String(r.id), Math.max(0, r.value - 1))}
                       >
                         −
                       </button>
                       <input
                         aria-label={`${r.label} count`}
-                        className="w-12 bg-transparent py-1 text-center text-sm font-semibold tabular-nums text-[color:var(--wf-text-strong)]"
+                        className={`min-h-11 w-12 rounded-lg bg-transparent py-1 text-center text-sm font-semibold tabular-nums text-[color:var(--wf-text-strong)] ${FOCUS_RING}`}
                         type="number"
                         min={0}
                         value={r.value}
@@ -582,7 +754,7 @@ export function InventoryTableSection({
                       <button
                         type="button"
                         aria-label={`Increase ${r.label} count`}
-                        className="flex h-10 w-9 items-center justify-center text-base font-bold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                        className={`flex min-h-11 min-w-11 items-center justify-center rounded-xl text-base font-bold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] ${FOCUS_RING}`}
                         onClick={() => setCount(String(r.id), r.value + 1)}
                       >
                         +
@@ -596,7 +768,7 @@ export function InventoryTableSection({
                           title={isMastered ? "Marked as mastered — click to unmark" : "Click to mark as mastered"}
                           aria-label={isMastered ? `Unmark ${r.label} mastered` : `Mark ${r.label} mastered`}
                           className={[
-                            "flex h-10 w-10 items-center justify-center rounded-full border text-sm font-bold transition-colors",
+                            `flex min-h-11 min-w-11 items-center justify-center rounded-full border text-sm font-bold transition-colors ${FOCUS_RING}`,
                             isMastered
                               ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
                               : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text)]",
@@ -612,16 +784,9 @@ export function InventoryTableSection({
                           {isMastered ? "✓" : "M"}
                         </button>
                       )}
-                      <button
-                        type="button"
-                        onClick={() => setSelectedDetailId(r.id)}
-                        className="min-h-[40px] rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                      >
-                        Details
-                      </button>
                     </div>
                   </div>
-                </div>
+                </article>
               );
             })}
             {mobileLimit < allRows.length && (
@@ -634,7 +799,7 @@ export function InventoryTableSection({
                       return { rows: allRows, limit: Math.min(allRows.length, base + 40) };
                     })
                   }
-                  className="min-h-[40px] w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                  className={`min-h-11 w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] ${FOCUS_RING}`}
                 >
                   Show more ({(allRows.length - mobileLimit).toLocaleString()} remaining)
                 </button>
@@ -644,274 +809,37 @@ export function InventoryTableSection({
 
           ) : (
           /* Desktop virtualized grid table (lg+) */
-          <div className="hidden lg:block">
-            <div className="min-w-max">
-            {/* Header */}
-            <div className="sticky top-0 z-20 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] backdrop-blur">
-              <div
-                className="grid gap-0 text-sm"
-                style={{ gridTemplateColumns: inventoryGridTemplate }}
-              >
-                <div
-                  className="flex items-center justify-center px-2 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]"
-                  title="Selection"
-                  aria-label="Selection column"
-                />
-                {visibleTableColumns.map((column) => {
-                  const sortable =
-                    column === "item" ||
-                    column === "type" ||
-                    column === "release" ||
-                    column === "mr" ||
-                    column === "count";
-                  const sortLabel =
-                    column === "item"
-                      ? sortKey === "az"
-                        ? "A→Z"
-                        : sortKey === "za"
-                          ? "Z→A"
-                          : null
-                      : column === "type"
-                        ? sortKey === "type-asc"
-                          ? "A→Z"
-                          : sortKey === "type-desc"
-                            ? "Z→A"
-                            : null
-                        : column === "release"
-                          ? sortKey === "release-newest"
-                            ? "Newest"
-                            : sortKey === "release-oldest"
-                              ? "Oldest"
-                              : null
-                          : column === "mr"
-                            ? sortKey === "mr-asc"
-                              ? "Low→High"
-                              : sortKey === "mr-desc"
-                                ? "High→Low"
-                                : null
-                            : column === "count"
-                              ? sortKey === "count-desc"
-                                ? "High→Low"
-                                : sortKey === "count-asc"
-                                  ? "Low→High"
-                                  : null
-                              : null;
-
-                  return (
-                    <button
-                      key={column}
-                      className={[
-                        "flex items-center gap-2 px-3 py-2 text-left font-semibold",
-                        sortable ? "text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" : "text-[color:var(--wf-text)]",
-                        column === "mastered" ? "justify-center" : "",
-                      ].join(" ")}
-                      disabled={!sortable}
-                      onClick={() => {
-                        if (column === "item") cycleSort("az", "za");
-                        else if (column === "type") cycleSort("type-asc", "type-desc");
-                        else if (column === "release") cycleSort("release-newest", "release-oldest");
-                        else if (column === "mr") cycleSort("mr-asc", "mr-desc");
-                        else if (column === "count") cycleSort("count-desc", "count-asc");
-                      }}
-                    >
-                      <span>{columnMeta[column].label}</span>
-                      {sortLabel && (
-                        <span className="text-[10px] font-medium uppercase tracking-wide text-[color:var(--wf-text-dim)]">
-                          {sortLabel}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-              <div
-                className="hidden"
-                style={{ gridTemplateColumns: inventoryGridTemplate }}
-              >
-                <div style={{ gridColumn: "span 2 / span 2" }}>
-                  <div
-                    className="grid items-center"
-                    style={{ gridTemplateColumns: "40px minmax(230px,1.8fr)" }}
-                  >
-                    <label className="flex min-h-6 min-w-6 cursor-pointer items-center justify-center px-2 py-2">
-                      <input
-                        type="checkbox"
-                        className="h-4 w-4 cursor-pointer"
-                        checked={allDisplayedChecked}
-                        onChange={(e) => toggleDisplayedSelection(e.target.checked)}
-                        aria-label="Select all displayed items"
-                      />
-                    </label>
-                    <div className="flex items-center gap-3 px-3 py-2">
-                      <span className="text-xs text-[color:var(--wf-text)]">Select all</span>
-                      <div className="relative">
-                        <button
-                          className="rounded-lg border border-[color:var(--wf-border-subtle)] px-2.5 py-1.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-40"
-                          disabled={selectedDisplayedCount === 0}
-                          onClick={() => setActionsMenuOpen((open) => !open)}
-                        >
-                          Actions
-                        </button>
-                        {actionsMenuOpen && selectedDisplayedCount > 0 && (
-                          <div className="wf-popover absolute left-0 top-[calc(100%+0.5rem)] z-20 w-56 rounded-2xl border p-2 backdrop-blur">
-                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={applySelectedGoalAdd}>Add to Goals</button>
-                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={applySelectedGoalRemove}>Remove from Goals</button>
-                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={applySelectedCountUpdate}>Update Count</button>
-                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={() => applySelectedMastery(true)}>Mark Mastery</button>
-                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={() => applySelectedMastery(false)}>Unmark Mastery</button>
-                          </div>
-                        )}
-                      </div>
-                      <span className="text-xs text-[color:var(--wf-text-dim)]">{selectedDisplayedCount} checked</span>
-                    </div>
-                  </div>
-                </div>
-                {visibleTableColumns.filter((column) => column !== "item").map((column) => {
-                  if (column === "type") {
-                    return (
-                      <div key={column} className="px-2 py-2">
-                        <select
-                          aria-label="Filter by item type"
-                          className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
-                          value={tableTypeFilter}
-                          onChange={(e) => setTableTypeFilter(e.target.value)}
-                        >
-                          <option value="all">All types</option>
-                          {tableTypeOptions.map((type) => (
-                            <option key={type} value={type}>
-                              {type}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    );
-                  }
-                  if (column === "release") {
-                    return (
-                      <div key={column} className="px-2 py-2 space-y-1">
-                        <select
-                          aria-label="Filter by release date mode"
-                          className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
-                          value={tableReleaseFilterMode}
-                          onChange={(e) => setTableReleaseFilterMode(e.target.value as ReleaseColumnFilterMode)}
-                        >
-                          <option value="all">All release</option>
-                          <option value="exists">Has date</option>
-                          <option value="before">Before</option>
-                          <option value="after">After</option>
-                        </select>
-                        {(tableReleaseFilterMode === "before" || tableReleaseFilterMode === "after") && (
-                          <input
-                            aria-label="Filter release date value"
-                            className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
-                            type="date"
-                            value={tableReleaseFilterValue}
-                            onChange={(e) => setTableReleaseFilterValue(e.target.value)}
-                          />
-                        )}
-                      </div>
-                    );
-                  }
-                  if (column === "available") {
-                    return (
-                      <div key={column} className="px-2 py-2">
-                        <select
-                          aria-label="Filter by acquisition access"
-                          className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
-                          value={tableAccessFilter}
-                          onChange={(e) => setTableAccessFilter(e.target.value as AccessFilter)}
-                        >
-                          <option value="all">All access</option>
-                          <option value="available">Available</option>
-                          <option value="partial">Partial</option>
-                          <option value="blocked">Locked</option>
-                          <option value="vaulted">Vaulted</option>
-                          <option value="limited">Limited</option>
-                          <option value="market">Market</option>
-                          <option value="retired">Retired</option>
-                          <option value="unknown">Unknown</option>
-                        </select>
-                      </div>
-                    );
-                  }
-                  if (column === "mr") {
-                    return (
-                      <div key={column} className="px-2 py-2 space-y-1">
-                        <select
-                          aria-label="Filter by Mastery Rank comparison"
-                          className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
-                          value={tableMrFilterMode}
-                          onChange={(e) => setTableMrFilterMode(e.target.value as MrColumnFilterMode)}
-                        >
-                          <option value="all">All MR</option>
-                          <option value="exists">Has MR</option>
-                          <option value="equals">Equals</option>
-                          <option value="lte">At or under</option>
-                          <option value="gte">At or above</option>
-                        </select>
-                        {(tableMrFilterMode === "equals" ||
-                          tableMrFilterMode === "lte" ||
-                          tableMrFilterMode === "gte") && (
-                          <select
-                            aria-label="Filter Mastery Rank value"
-                            className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
-                            value={tableMrFilterValue}
-                            onChange={(e) => setTableMrFilterValue(e.target.value)}
-                          >
-                            <option value="">Any MR</option>
-                            {tableMrOptions.map((mr) => (
-                              <option key={mr} value={String(mr)}>
-                                MR {mr}
-                              </option>
-                            ))}
-                          </select>
-                        )}
-                      </div>
-                    );
-                  }
-                  if (column === "mastered") {
-                    return (
-                      <div key={column} className="px-2 py-2">
-                        <select
-                          aria-label="Filter by mastered status"
-                          className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
-                          value={tableMasteredFilter}
-                          onChange={(e) => setTableMasteredFilter(e.target.value as MasteredColumnFilter)}
-                        >
-                          <option value="all">All states</option>
-                          <option value="mastered">Mastered</option>
-                          <option value="unmastered">Not mastered</option>
-                          <option value="na">N/A</option>
-                        </select>
-                      </div>
-                    );
-                  }
-
-                  return <div key={column} className="px-2 py-2" />;
-                })}
-              </div>
+          <div role="table" aria-label="Inventory results" aria-rowcount={allRows.length + 1} className="hidden min-w-max lg:block" onFocusCapture={desktopWindow.onFocusCapture} onBlurCapture={desktopWindow.onBlurCapture}>
+            <div role="row" aria-rowindex={1} data-inventory-sticky-header
+              className="sticky top-0 z-20 grid items-center border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-0 py-2 text-sm backdrop-blur"
+              style={{ gridTemplateColumns: inventoryGridTemplate }}>
+              <div role="columnheader" aria-label="Selection" />
+              {visibleTableColumns.map((column) => {
+                const label = columnMeta[column].label;
+                const sort = INVENTORY_COLUMN_SORT[column];
+                if (!sort) {
+                  return <div key={column} role="columnheader" aria-sort={column === "mastered" && sortKey === "mastered-last" ? "ascending" : undefined} className="px-3 text-xs font-semibold text-[color:var(--wf-text-dim)]">{label}</div>;
+                }
+                const direction = sortKey === sort.desc ? "descending" : "ascending";
+                return (
+                  <CollectionSortHeader key={column} label={label} active={sortKey === sort.asc || sortKey === sort.desc} direction={direction}
+                    initialDirection={sort.defaultDirection} ascendingLabel={sort.ascLabel} descendingLabel={sort.descLabel}
+                    otherSortLabel={column === "count" ? sortKey === "owned-first" ? "Owned first" : sortKey === "unowned-first" ? "Unowned first" : undefined : undefined}
+                    onClick={() => sort.defaultDirection === "descending" ? cycleSort(sort.desc, sort.asc) : cycleSort(sort.asc, sort.desc)} />
+                );
+              })}
             </div>
-
-            {/* Body spacer + window */}
-            <div ref={rowsAnchorRef} className="relative" style={{ height: totalHeight }}>
-              <div
-                className="absolute left-0 right-0"
-                style={{ transform: `translateY(${translateY}px)` }}
-              >
-                {slice.map((r) => {
-                  const goal = goalByCatalogId.get(String(r.id));
+            <div ref={rowsAnchorRef} role="rowgroup" className="relative" style={{ height: allRows.length * rowHeight }}>
+                {desktopWindow.rows.map(({ row: r, index }) => {
+                  const goal = goalByCatalogId.get(getCanonicalCatalogId(String(r.id)));
                   const goalTarget = goal ? safeInt(goal.qty ?? 1, 1) : 0;
                   const sellSafety = sellSafetyById.get(String(r.id));
                   const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];
                   const activeGoalNeeds = sellSafety?.activeGoalNeeds ?? [];
-                  const activeSellProtections = (sellSafety?.protectionKeys ?? []).filter((key) => safeToSellProtections[key]);
-                  const isSafeToSell =
-                    primaryTab === "safeToSell" && !isSafeToSellPending
-                      ? activeSellProtections.length === 0 && activeGoalNeeds.length === 0
-                      : false;
-                  const isSelected = selectedDetailId === r.id;
+                  const activeSellProtections = sellSafety?.protectionReasons ?? [];
                   const isChecked = selectedRowIds.has(String(r.id));
                   const isOwned = r.value > 0;
+                  const sellLabel = activeSellProtections.length > 0 ? "Protected" : isSafeToSellPending ? "Checking…" : isOwned ? "Safe" : "No owned stock";
                   const isMastered =
                     r.isMasterable &&
                     checkMastered(
@@ -943,25 +871,27 @@ export function InventoryTableSection({
                   return (
                     <div
                       key={String(r.id)}
-                      className={[
-                        "grid border-b border-[color:var(--wf-border-subtle)] items-center",
-                        isSelected ? "bg-[color:var(--wf-selection)]" : "",
-                      ].join(" ")}
-                      style={{ gridTemplateColumns: inventoryGridTemplate, height: rowHeight }}
+                      role="row"
+                      aria-rowindex={index + 2}
+                      data-collection-row-id={String(r.id)}
+                      className={`absolute inset-x-0 grid items-center border-b border-[color:var(--wf-border-subtle)] ${isChecked ? "bg-[color:var(--wf-selection)]" : ""}`}
+                      style={{ gridTemplateColumns: inventoryGridTemplate, height: rowHeight, top: index * rowHeight }}
                     >
-                      <label className="flex min-h-6 min-w-6 cursor-pointer items-center justify-center px-2 py-2">
-                        <input
-                          type="checkbox"
-                          className="h-4 w-4 cursor-pointer"
-                          checked={isChecked}
-                          onChange={(e) => toggleRowSelection(String(r.id), e.target.checked)}
-                          aria-label={`Select ${r.label}`}
-                        />
-                      </label>
+                      <div role="cell">
+                        <label className="flex min-h-6 min-w-6 cursor-pointer items-center justify-center px-2 py-2">
+                          <input
+                            type="checkbox"
+                            className={`h-4 w-4 cursor-pointer ${FOCUS_RING}`}
+                            checked={isChecked}
+                            onChange={(e) => toggleRowSelection(String(r.id), e.target.checked)}
+                            aria-label={`Select ${r.label}`}
+                          />
+                        </label>
+                      </div>
                       {visibleTableColumns.map((column) => {
                         if (column === "item") {
                           return (
-                            <div key={column} className="px-3 py-2 flex items-center gap-2 min-w-0">
+                            <div key={column} role="cell" className="px-3 py-2 flex items-center gap-2 min-w-0">
                               <CatalogThumb catalogId={String(r.id)} name={r.label} size="sm" />
                               <span
                                 className={[
@@ -978,10 +908,11 @@ export function InventoryTableSection({
                                 <div className="flex items-center gap-1.5 min-w-0">
                                   <button
                                     className={[
-                                      "min-w-0 truncate text-left text-sm transition-colors hover:text-cyan-300",
+                                      `min-w-0 truncate rounded text-left text-sm transition-colors hover:text-cyan-300 ${FOCUS_RING}`,
                                       isMastered ? "text-cyan-400/80" : isOwned ? "text-[color:var(--wf-text-strong)]" : "text-[color:var(--wf-text-muted)]",
                                     ].join(" ")}
-                                    onClick={() => setSelectedDetailId(isSelected ? null : r.id)}
+                                    type="button"
+                                    onClick={() => onOpenItem(r.id)}
                                     title="Click for details"
                                   >
                                     {r.label}
@@ -1058,21 +989,17 @@ export function InventoryTableSection({
                                     <span
                                       className={[
                                         "shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold",
-                                        isSafeToSell
+                                        sellLabel === "Safe"
                                           ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
                                           : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)]",
                                       ].join(" ")}
                                       title={
-                                        isSafeToSell
-                                          ? "Safe to sell under the current rules."
-                                          : isSafeToSellPending && activeSellProtections.length === 0
-                                            ? "Verifying active goal crafting dependencies…"
-                                            : activeGoalNeeds.length > 0 && activeSellProtections.length === 0
-                                              ? `Needed by active goal: ${activeGoalNeeds.map((n) => n.goalName).join(", ")}`
-                                              : `Protected by ${activeSellProtections.map((key) => SAFE_TO_SELL_PROTECTION_META[key].label).join(", ")}`
+                                        activeSellProtections.length > 0
+                                          ? activeSellProtections.map((key) => SAFE_TO_SELL_PROTECTION_META[key].label).join(", ")
+                                          : sellLabel === "Safe" ? "Safe to sell under the current rules." : undefined
                                       }
                                     >
-                                      {isSafeToSell ? "SAFE" : isSafeToSellPending && activeSellProtections.length === 0 ? "CHECKING…" : "PROTECTED"}
+                                      {sellLabel}
                                     </span>
                                   )}
                                 </div>
@@ -1098,7 +1025,7 @@ export function InventoryTableSection({
 
                         if (column === "type") {
                           return (
-                            <div key={column} className="px-3 py-2 text-sm text-[color:var(--wf-text)]">
+                            <div key={column} role="cell" className="px-3 py-2 text-sm text-[color:var(--wf-text)]">
                               {r.itemType || "—"}
                             </div>
                           );
@@ -1106,7 +1033,7 @@ export function InventoryTableSection({
 
                         if (column === "release") {
                           return (
-                            <div key={column} className="px-3 py-2 text-sm text-[color:var(--wf-text)]">
+                            <div key={column} role="cell" className="px-3 py-2 text-sm text-[color:var(--wf-text)]">
                               {formatReleaseDate(r.releaseDate) ?? "—"}
                             </div>
                           );
@@ -1114,7 +1041,7 @@ export function InventoryTableSection({
 
                         if (column === "mr") {
                           return (
-                            <div key={column} className="px-3 py-2 text-sm text-[color:var(--wf-text)]">
+                            <div key={column} role="cell" className="px-3 py-2 text-sm text-[color:var(--wf-text)]">
                               {r.masteryReq > 0 ? `MR ${r.masteryReq}` : "—"}
                             </div>
                           );
@@ -1122,7 +1049,7 @@ export function InventoryTableSection({
 
                         if (column === "available") {
                           return (
-                            <div key={column} className="px-3 py-2">
+                            <div key={column} role="cell" className="px-3 py-2">
                               <span className={["inline-flex rounded-full border px-2 py-1 text-xs font-semibold", availabilityTone].join(" ")}>
                                 {availabilityLabel}
                               </span>
@@ -1132,17 +1059,18 @@ export function InventoryTableSection({
 
                         if (column === "count") {
                           return (
-                            <div key={column} className="px-2 py-2 flex items-center gap-1">
+                            <div key={column} role="cell" className="px-2 py-2 flex items-center gap-1">
                               <button
-                                className="shrink-0 w-7 h-8 rounded bg-[color:var(--wf-surface-soft)] hover:bg-[color:var(--wf-hover)] text-[color:var(--wf-text)] text-base font-bold leading-none flex items-center justify-center"
+                                type="button"
+                                aria-label={`Decrease ${r.label} count`}
+                                className={`flex h-8 w-7 shrink-0 items-center justify-center rounded bg-[color:var(--wf-surface-soft)] text-base font-bold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] ${FOCUS_RING}`}
                                 onClick={() => setCount(String(r.id), Math.max(0, r.value - 1))}
-                                tabIndex={-1}
                               >
                                 −
                               </button>
                               <input
                                 aria-label={`Owned quantity for ${r.label}`}
-                                className="w-14 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] py-1.5 text-center text-sm text-[color:var(--wf-text-strong)]"
+                                className={`w-14 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] py-1.5 text-center text-sm text-[color:var(--wf-text-strong)] ${FOCUS_RING}`}
                                 type="number"
                                 min={0}
                                 value={r.value}
@@ -1152,9 +1080,10 @@ export function InventoryTableSection({
                                 }}
                               />
                               <button
-                                className="shrink-0 w-7 h-8 rounded bg-[color:var(--wf-surface-soft)] hover:bg-[color:var(--wf-hover)] text-[color:var(--wf-text)] text-base font-bold leading-none flex items-center justify-center"
+                                type="button"
+                                aria-label={`Increase ${r.label} count`}
+                                className={`flex h-8 w-7 shrink-0 items-center justify-center rounded bg-[color:var(--wf-surface-soft)] text-base font-bold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] ${FOCUS_RING}`}
                                 onClick={() => setCount(String(r.id), r.value + 1)}
-                                tabIndex={-1}
                               >
                                 +
                               </button>
@@ -1164,12 +1093,14 @@ export function InventoryTableSection({
 
                         if (column === "mastered") {
                           return (
-                            <div key={column} className="px-2 py-2 flex items-center justify-center">
+                            <div key={column} role="cell" className="px-2 py-2 flex items-center justify-center">
                               {r.isMasterable && (
                                 <button
+                                  type="button"
+                                  aria-label={isMastered ? `Unmark ${r.label} mastered` : `Mark ${r.label} mastered`}
                                   title={isMastered ? "Marked as mastered — click to unmark" : "Click to mark as mastered"}
                                   className={[
-                                    "flex h-8 w-8 items-center justify-center rounded-full border text-sm font-bold transition-colors",
+                                    `flex h-8 w-8 items-center justify-center rounded-full border text-sm font-bold transition-colors ${FOCUS_RING}`,
                                     isMastered
                                       ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]"
                                       : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text)]",
@@ -1190,12 +1121,12 @@ export function InventoryTableSection({
                         }
 
                         return (
-                          <div key={column} className="px-2 py-2">
+                          <div key={column} role="cell" className="px-2 py-2">
                             <div className="flex items-center gap-1.5">
                               <input
                                 aria-label={`Goal target quantity for ${r.label}`}
                                 className={[
-                                  "w-full rounded-lg border px-2 py-1.5 text-sm text-[color:var(--wf-text-strong)]",
+                                  `w-full rounded-lg border px-2 py-1.5 text-sm text-[color:var(--wf-text-strong)] ${FOCUS_RING}`,
                                   goal ? "border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)]" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]",
                                 ].join(" ")}
                                 type="number"
@@ -1224,13 +1155,11 @@ export function InventoryTableSection({
                     </div>
                   );
                 })}
-              </div>
-            </div>
             </div>
           </div>
           )}
 
-          {finalFilteredLength === 0 && (
+          {allRows.length === 0 && (
             <div className="px-3 py-3 text-sm text-[color:var(--wf-text-muted)]">
               No matches.
             </div>

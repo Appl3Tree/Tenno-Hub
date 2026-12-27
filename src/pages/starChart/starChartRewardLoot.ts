@@ -30,6 +30,8 @@ export type RewardTab = {
     label: string;
     sources: string[];
     rolls: Roll[];
+    fallbackSources: string[];
+    usesNormalFallback?: boolean;
     currencySources: string[];
     currencyRotations?: ReadonlyMap<string, ReadonlySet<string>>;
 };
@@ -105,13 +107,15 @@ function sourcesForRolls(rolls: readonly Roll[]) {
 }
 
 function nodeTable(nodeId: string, planet: StarChartPlanet | undefined, index: ReadonlyMap<string, Table>) {
-    const exact = getDropSourcesForStarChartNode(nodeId).find((source) => source.startsWith("data:node/"));
+    const sources = getDropSourcesForStarChartNode(nodeId);
+    const exact = sources.find((source) => source.startsWith("data:node/"));
     const canonical = currencySourceForStarChartNode(nodeId);
-    const found = (exact && index.get(exact)) || (canonical && index.get(canonical));
-    if (found) return found;
-    if (!planet?.id.endsWith("_proxima") || !exact) return undefined;
-    // The published table files group some Railjack regions under the parent planet.
-    return index.get(`data:node/${sourceToken(planet.name.replace(/ Proxima$/, ""))}/${exact.split("/").at(-1)}`);
+    const shared = !exact && sources.find((source) => /^data:missionreward\/[^/]+\/[^/]+$/.test(source));
+    return (exact && index.get(exact)) || (canonical && index.get(canonical))
+        // Some Fornax routes share the standard mission table with the reverse route.
+        || (shared && index.get(shared.replace("data:missionreward/", "data:node/")))
+        // The published tables group some Railjack regions under the parent planet.
+        || (planet?.id.endsWith("_proxima") && exact ? index.get(`data:node/${sourceToken(planet.name.replace(/ Proxima$/, ""))}/${exact.split("/").at(-1)}`) : undefined);
 }
 
 export function buildRewardSelection(
@@ -126,11 +130,15 @@ export function buildRewardSelection(
         const byId = new Map<string, Roll>();
         const unrestricted = new Set<string>();
         const currencyRotations = new Map<string, Set<string>>();
+        const fallbackSources: string[] = [];
         for (const source of sourceIds) {
             const match = /^(data:missionreward\/[^/]+\/[^/]+)\/rotation([abc])$/i.exec(source);
             const table = index.get((match?.[1] ?? source).replace("data:missionreward/", "data:node/"))
                 ?? (source.startsWith("data:caches/") ? index.get(`${source.replace("data:caches/", "data:node/")}-caches`) : undefined);
-            if (!table) continue;
+            if (!table) {
+                fallbackSources.push(source);
+                continue;
+            }
             const rotation = match?.[2].toUpperCase() as Rotation | undefined;
             if (rotation && !unrestricted.has(table.nodeSource)) {
                 const rotations = currencyRotations.get(table.nodeSource) ?? new Set<string>();
@@ -144,7 +152,7 @@ export function buildRewardSelection(
         }
         const rolls = [...byId.values()];
         return {
-            tabs: [{ kind: "all", label: "All", sources: sourceIds, rolls, currencySources: [...new Set(rolls.map(({ table }) => table.nodeSource))], currencyRotations }],
+            tabs: [{ kind: "all", label: "All", sources: sourceIds, rolls, fallbackSources, currencySources: [...new Set(rolls.map(({ table }) => table.nodeSource))], currencyRotations }],
             knownRolls: rolls,
         };
     }
@@ -160,12 +168,14 @@ export function buildRewardSelection(
     for (const table of normalTables) {
         const cacheTable = index.get(`${table.nodeSource}-caches`);
         if (cacheTable) caches.add(cacheTable);
-        const extraTable = steelPath ? index.get(`${table.nodeSource}-extra`) : undefined;
+        const extraTable = index.get(`${table.nodeSource}-extra`);
         if (extraTable) extra.add(extraTable);
     }
-    const useExtra = steelPath && (extra.size > 0 || extraIds.length > 0);
-    const missions = [...(useExtra ? extra : normalTables)].flatMap((table) => tableRolls(table));
+    const normalRolls = [...normalTables].flatMap((table) => tableRolls(table));
+    const extraRolls = [...extra].flatMap((table) => tableRolls(table));
     const cacheRolls = [...caches].flatMap((table) => tableRolls(table));
+    const useExtra = steelPath && extraRolls.length > 0;
+    const missions = useExtra ? extraRolls : normalRolls;
     const mappedSources = (ids: readonly string[]) => ids.flatMap(getDropSourcesForStarChartNode);
     const dropSources = mappedSources(normalIds).filter((source) => !source.startsWith("data:missionreward/"));
     const missionSources = mappedSources(useExtra ? extraIds : rewardIds).filter((source) => useExtra || source.startsWith("data:missionreward/"));
@@ -175,22 +185,24 @@ export function buildRewardSelection(
     const tab = (kind: RewardTab["kind"], label: string, sourceIds: string[], rolls: Roll[], ids: readonly string[]): RewardTab => ({
         kind, label, rolls,
         sources: [...new Set([...sourceIds, ...sourcesForRolls(rolls)])],
-        currencySources: [...new Set([
-            ...rolls.map(({ table }) => table.nodeSource),
-            ...ids.flatMap((id) => currencySourceForStarChartNode(id) ?? []),
-        ])],
+        fallbackSources: rolls.length ? [] : sourceIds,
+        currencySources: [...new Set(rolls.length ? rolls.map(({ table }) => table.nodeSource)
+            : ids.flatMap((id) => currencySourceForStarChartNode(id) ?? []))],
     });
-    const mission = tab("mission", "Mission Rewards", missionSources, missions, useExtra ? extraIds : rewardIds);
+    const mission = tab("mission", useExtra ? "Extra (Steel Path)" : "Mission Rewards", missionSources, missions, useExtra ? extraIds : rewardIds);
+    mission.usesNormalFallback = steelPath && !useExtra && missions.length > 0;
     const cache = tab("caches", "Caches", cacheSources, cacheRolls, cacheIds);
     const drops = tab("drops", "Drops", dropSources, [], []);
     const all: RewardTab = {
         kind: "all", label: "All", rolls: [...missions, ...cacheRolls],
         sources: [...new Set([...drops.sources, ...mission.sources, ...cache.sources])],
+        fallbackSources: [...new Set([...drops.fallbackSources, ...mission.fallbackSources, ...cache.fallbackSources])],
+        usesNormalFallback: mission.usesNormalFallback,
         currencySources: [...new Set([...mission.currencySources, ...cache.currencySources])],
     };
     return {
         tabs: [all, drops, mission, cache].filter((entry) => entry.kind === "all" || entry.sources.length > 0 || entry.rolls.length > 0),
-        knownRolls: useExtra ? [...all.rolls, ...[...normalTables].flatMap((table) => tableRolls(table))] : all.rolls,
+        knownRolls: [...normalRolls, ...extraRolls, ...cacheRolls],
     };
 }
 
@@ -210,16 +222,28 @@ export function collectLoot(tab: RewardTab, knownRolls: readonly Roll[]): LootRo
     if (!tab.sources.length && !tab.rolls.length) return [];
     const byId = new Map<CatalogId, ItemRow>();
     const names = new Map<string, CatalogId[]>();
+    const addName = (name: string, id: CatalogId) => {
+        const key = itemNameKey(name);
+        const ids = names.get(key);
+        if (ids) {
+            if (!ids.includes(id)) ids.push(id);
+        } else names.set(key, [id]);
+    };
+    const fallbackSources = new Set(tab.fallbackSources);
+    const fallbackIds = new Set<CatalogId>();
     const sourceToItems = buildSourceToItemsIndex();
     for (const source of tab.sources) {
         for (const row of sourceToItems[source] ?? []) {
             const id = getCanonicalCatalogId(row.catalogId) as CatalogId;
+            if (fallbackSources.has(source)) fallbackIds.add(id);
             if (byId.has(id)) continue;
-            const name = itemNameKey(row.name);
-            byId.set(id, { catalogId: id, name: FULL_CATALOG.recordsById[id]?.displayName ?? row.name });
-            const ids = names.get(name);
-            if (ids) ids.push(id);
-            else names.set(name, [id]);
+            const record = FULL_CATALOG.recordsById[id];
+            byId.set(id, { catalogId: id, name: record?.displayName ?? row.name });
+            addName(row.name, id);
+            // Some blueprint projections use a short inventory label such as
+            // "Chassis Blueprint". Match the table's full name on this source.
+            const rawName = (record?.raw as { name?: unknown } | undefined)?.name;
+            if (typeof rawName === "string" && rawName !== row.name) addName(rawName, id);
         }
     }
     const shownIds = new Set<CatalogId>();
@@ -252,7 +276,7 @@ export function collectLoot(tab: RewardTab, knownRolls: readonly Roll[]): LootRo
             if (visibleRolls.has(roll)) rows.push({ key: `${roll.table.nodeSource}/${roll.rotation ?? "completion"}/${name}`, name, catalogId, relicKey, roll, slots });
         }
     }
-    const catalogRows = [...byId.values()].sort((a, b) => a.name.localeCompare(b.name) || a.catalogId.localeCompare(b.catalogId));
+    const catalogRows = [...fallbackIds].map((id) => byId.get(id)!).sort((a, b) => a.name.localeCompare(b.name) || a.catalogId.localeCompare(b.catalogId));
     for (const row of catalogRows) {
         const name = itemNameKey(row.name);
         const catalogId = row.catalogId as CatalogId;

@@ -1,14 +1,20 @@
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { CatalogThumb } from "../../../components/media/CatalogThumb";
+import { loadHtml } from "../../../test/htmlQuery";
 import { SY } from "../../ids/syndicateIds";
 import {
     buildSameOriginMediaUrls,
     clearCatalogMediaManifestCache,
+    getCatalogMediaManifestStatus,
     loadCatalogMediaManifest,
     resolveCatalogMediaEntry,
     seedCatalogMediaManifest,
+    subscribeCatalogMediaManifest,
 } from "../catalogMedia";
 
 const MANIFEST_PATH = path.resolve(process.cwd(), "public/data/catalog-media.v1.auto.json.gz");
@@ -224,17 +230,50 @@ describe("catalog media asset loading", () => {
         });
     });
 
-    it("can retry an unavailable asset and resolve art from raw gzip", async () => {
+    it("notifies subscribers of the static thumbnail fallback and recovers from raw gzip on online", async () => {
         clearCatalogMediaManifestCache();
-        vi.stubGlobal("fetch", vi.fn()
+        const browser = new EventTarget();
+        const fetchMock = vi.fn()
             .mockResolvedValueOnce(new Response(null, { status: 503 }))
-            .mockResolvedValueOnce(new Response(zlib.gzipSync(JSON.stringify(doc)))));
-        expect(await loadCatalogMediaManifest()).toBeNull();
-        expect(resolveCatalogMediaEntry({ name: "Test Item" }).status).toBe("loading");
+            .mockResolvedValueOnce(new Response(zlib.gzipSync(JSON.stringify(doc))));
+        vi.stubGlobal("window", browser);
+        vi.stubGlobal("fetch", fetchMock);
+        const statuses: string[] = [];
+        const unsubscribe = subscribeCatalogMediaManifest(() => statuses.push(getCatalogMediaManifestStatus()));
+        try {
+            const loading = loadCatalogMediaManifest();
+            expect(getCatalogMediaManifestStatus()).toBe("loading");
+            expect(await loading).toBeNull();
+            expect(statuses).toContain("unavailable");
+            expect(resolveCatalogMediaEntry({ name: "Test Item" }).status).toBe("unavailable");
 
-        await loadCatalogMediaManifest();
-        expect(resolveCatalogMediaEntry({ name: "Test Item" })).toMatchObject({
-            canonicalId: "items:test", status: "resolved", assetKey: "abcdef0123456789",
-        });
+            const $ = loadHtml(renderToStaticMarkup(createElement(CatalogThumb, { name: "Test Item", alt: "Test Item" })));
+            const fallback = $('[data-catalog-thumb][data-media-status="unavailable"][aria-label="Test Item"]');
+            expect(fallback.length).toBe(1);
+            expect(fallback.find("svg").length).toBe(1);
+            expect($("[data-catalog-thumb].animate-pulse, [data-catalog-thumb] .animate-pulse").length).toBe(0);
+
+            browser.dispatchEvent(new Event("online"));
+            browser.dispatchEvent(new Event("online"));
+            expect(fetchMock).toHaveBeenCalledTimes(2);
+            await loadCatalogMediaManifest();
+            expect(statuses.at(-1)).toBe("ready");
+            expect(resolveCatalogMediaEntry({ name: "Test Item" })).toMatchObject({
+                canonicalId: "items:test", status: "resolved", assetKey: "abcdef0123456789",
+            });
+        } finally {
+            unsubscribe();
+        }
+    });
+
+    it.each(["network error", "null manifest"])("becomes unavailable on %s", async (failure) => {
+        const fetchMock = vi.fn();
+        if (failure === "network error") fetchMock.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+        else fetchMock.mockResolvedValueOnce(new Response("null", { headers: { "content-encoding": "gzip" } }));
+        clearCatalogMediaManifestCache();
+        vi.stubGlobal("fetch", fetchMock);
+
+        expect(await loadCatalogMediaManifest()).toBeNull();
+        expect(resolveCatalogMediaEntry({ id: "items:test" }).status).toBe("unavailable");
     });
 });

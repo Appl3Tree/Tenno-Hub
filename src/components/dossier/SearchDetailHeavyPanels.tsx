@@ -19,7 +19,7 @@ import type { CodexIndexEntry, CodexProvenanceEntry } from "../../domain/codex/c
 import type { CodexReleasePrecision, CodexReleaseRecord, CodexReleaseRegistry } from "../../domain/codex/releaseVersion";
 import { getActiveGoalDemandState } from "../../domain/dossier/dossierCrossRefs";
 import { getRecordedOwnedStock } from "../../domain/catalog/catalogIdentity";
-import { getHighestOwnedArcaneRankWithFallback } from "../../domain/logic/arcaneInventory";
+import { resolveExactArcaneInventory } from "../../domain/logic/arcaneInventory";
 import { getModRankInventorySnapshot } from "../../domain/logic/modInventory";
 import { formatFoundryDuration, hasUnconfirmedFoundryCredits, orderFoundryRecipeBatches } from "../../domain/items/foundryRecipePolicy";
 import { getExactProductionRecipeForBlueprint } from "../../domain/items/productionFarmingRecipes";
@@ -46,6 +46,7 @@ import { useTrackerStore } from "../../store/store";
 import { formatSourceDisplayLabel } from "../../utils/sourceLabels";
 import { ItemAcquisitionMethods } from "../acquisition/ItemAcquisitionMethods";
 import { CatalogHeroArt, CatalogThumb, type CatalogThumbSize } from "../media/CatalogThumb";
+import ArcaneRankInventoryEditor from "../ArcaneRankInventoryEditor";
 import ModRankInventoryEditor from "../ModRankInventoryEditor";
 import { GroupedSourceList } from "../sources/GroupedSourceList";
 import {
@@ -96,7 +97,6 @@ type StepperControlProps = {
 const EMPTY_MOD_RANKS: Record<string, number> = {};
 const EMPTY_MOD_RANK_COUNTS: Record<string, Record<string, number>> = {};
 const EMPTY_MOD_UNKNOWN_RANK_COUNTS: Record<string, number> = {};
-const EMPTY_ARCANE_RANKS: Record<string, Record<string, number>> = {};
 const EMPTY_PREREQS: Record<string, boolean> = {};
 const EMPTY_SYNDICATES: never[] = [];
 const EMPTY_NODE_COMPLETIONS: Record<string, boolean> = {};
@@ -1044,13 +1044,9 @@ export function SearchDetailOverviewPanel(props: {
 
     const inventory = playerState.inventory;
     const {
-        counts,
         modRanks = EMPTY_MOD_RANKS,
         modRankCounts = EMPTY_MOD_RANK_COUNTS,
         modUnknownRankCounts = EMPTY_MOD_UNKNOWN_RANK_COUNTS,
-        arcaneRanks = EMPTY_ARCANE_RANKS,
-        arcaneRankCounts = EMPTY_ARCANE_RANKS,
-        arcaneUnknownRankCounts = EMPTY_MOD_UNKNOWN_RANK_COUNTS,
     } = inventory;
     const { plan: activeGoalPlan } = getActiveGoalDemandState(playerState, vaultTrader, preferences);
 
@@ -1195,22 +1191,9 @@ export function SearchDetailOverviewPanel(props: {
         ? getModRankInventorySnapshot(detailRef.id, ownedCount, maxRank, modRanks[detailRef.id], modRankCounts, modUnknownRankCounts)
         : null;
     const ownedRank = detailRef.kind === "mod" ? (modRankInventory?.highestOwnedRank ?? 0) : null;
-    const ownedArcaneRanks = detailRef.kind === "arcane" ? arcaneRanks[detailRef.id] ?? {} : {};
-    const exactArcaneRankCounts = detailRef.kind === "arcane" ? arcaneRankCounts[detailRef.id] ?? {} : {};
-    const unknownArcaneCount = detailRef.kind === "arcane" ? Math.max(0, Math.floor(Number(arcaneUnknownRankCounts[detailRef.id] ?? 0) || 0)) : 0;
-    const recordedArcaneCount = detailRef.kind === "arcane" ? counts[`mods:${detailRef.id}`] ?? counts[detailRef.id] : undefined;
-    const displayArcaneRankCounts = Object.keys(exactArcaneRankCounts).length > 0 || unknownArcaneCount > 0 || recordedArcaneCount === 0
-        ? exactArcaneRankCounts
-        : ownedArcaneRanks;
-    const fallbackArcaneCount = unknownArcaneCount > 0 ? 0 : Number(recordedArcaneCount ?? 0);
-    const highestOwnedArcaneRank = detailRef.kind === "arcane" ? getHighestOwnedArcaneRankWithFallback(displayArcaneRankCounts, fallbackArcaneCount) : null;
-    const exactArcaneSummary = detailRef.kind === "arcane"
-        ? [
-            ...Object.entries(displayArcaneRankCounts).filter(([, count]) => Number(count) > 0).map(([rank, count]) => `R${rank} ×${count}`),
-            ...(unknownArcaneCount > 0 ? [`Unknown ×${unknownArcaneCount}`] : []),
-        ].join(", ")
-        : "";
-    const isOwned = detailRef.kind === "arcane" ? highestOwnedArcaneRank !== null || unknownArcaneCount > 0 : ownedCount > 0;
+    const arcaneInventory = detailRef.kind === "arcane"
+        ? resolveExactArcaneInventory(inventory, detailRef.id)
+        : null;
     const ducats = summary.ducats ?? (typeof entry?.ducats === "number" ? entry.ducats : null);
     const primeSet = detailRef.kind === "item" && summary.isPrime && summary.isBuiltPrimeEquipmentPath && !isTradable;
     const showMarketStats = !nonPlayableInfo && !isAppliedEffect && (isTradable || primeSet);
@@ -1406,7 +1389,7 @@ export function SearchDetailOverviewPanel(props: {
                                         const isMax = row.rank === rankEffects[rankEffects.length - 1]!.rank;
                                         const isOwnedRank =
                                             (detailRef.kind === "mod" && ownedCount > 0 && ownedRank === row.rank) ||
-                                            (detailRef.kind === "arcane" && highestOwnedArcaneRank === row.rank);
+                                            (arcaneInventory?.rankCounts[String(row.rank)] ?? 0) > 0;
                                         return (
                                             <tr
                                                 key={row.rank}
@@ -1457,77 +1440,33 @@ export function SearchDetailOverviewPanel(props: {
                 ) : canOwn ? (
                     <WorkspaceSection
                         title="Collection"
-                        subtitle={detailRef.kind === "arcane"
-                            ? "Track owned arcane ranks."
+                        subtitle={arcaneInventory
+                            ? "Record exact owned copies at each Arcane rank."
                             : detailRef.kind === "mod"
                                 ? "Record copies owned at each mod rank."
                                 : "Update owned count and mastery."}
                     >
-                        {detailRef.kind === "arcane" ? (
-                            <div className="space-y-3">
-                                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-3">
-                                    <div>
-                                        <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Ownership</div>
-                                        <div className="mt-1 text-base font-medium text-[color:var(--wf-text-strong)]">{isOwned ? "Owned" : "Not owned"}</div>
-                                    <div className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">
-                                        {exactArcaneSummary || (highestOwnedArcaneRank === null ? "No owned rank tracked yet." : `Highest owned rank: R${highestOwnedArcaneRank}`)}
-                                    </div>
-                                </div>
-                                {isOwned ? (
-                                    <WorkspaceAction className={`min-h-11 sm:min-h-0 ${FOCUS_RING}`} onClick={() => props.onClearDetailAndGo("arcanes")}>Manage</WorkspaceAction>
-                                ) : (
-                                    <WorkspaceAction className={`min-h-11 sm:min-h-0 ${FOCUS_RING}`} onClick={() => setArcaneRankInventory(detailRef.id, { "0": 1 }, 0)}>Mark R0</WorkspaceAction>
-                                )}
-                            </div>
-                            <div className="flex flex-wrap items-center gap-1.5">
-                                {Array.from({ length: maxRank + 1 }, (_, rank) => {
-                                    const countAtRank = Math.max(0, Math.floor(Number(displayArcaneRankCounts[String(rank)] ?? 0) || 0));
-                                    const isSelected = countAtRank > 0 || (highestOwnedArcaneRank === rank && Object.keys(displayArcaneRankCounts).length === 0);
-                                    return (
-                                        <button
-                                            key={rank}
-                                            type="button"
-                                            className={[
-                                                "min-h-11 min-w-[54px] rounded-xl border px-2 py-1.5 text-[11px] font-semibold transition-colors sm:min-h-[34px]",
-                                                FOCUS_RING,
-                                                isSelected
-                                                    ? "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
-                                            ].join(" ")}
-                                            onClick={() => {
-                                                const nextCounts: Record<string, number> = { ...displayArcaneRankCounts };
-                                                if (isSelected) delete nextCounts[String(rank)];
-                                                else nextCounts[String(rank)] = 1;
-                                                setArcaneRankInventory(detailRef.id, nextCounts, unknownArcaneCount);
-                                            }}
-                                        >
-                                            R{rank}{countAtRank > 1 ? ` ×${countAtRank}` : ""}
-                                        </button>
-                                    );
-                                })}
-                                <button
-                                    type="button"
-                                    className={`min-h-11 rounded-xl border border-[color:var(--wf-border-subtle)] bg-transparent px-3 py-1.5 text-[11px] font-semibold text-[color:var(--wf-text-dim)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] sm:min-h-[34px] ${FOCUS_RING}`}
-                                    onClick={() => setArcaneRankInventory(detailRef.id, {}, 0)}
-                                >
-                                    Clear
-                                </button>
-                            </div>
-                        </div>
-                        ) : (
+                        {arcaneInventory ? (
+                            <ArcaneRankInventoryEditor
+                                arcaneName={entity?.name ?? summary.name}
+                                maxRank={maxRank}
+                                rankCounts={arcaneInventory.rankCounts}
+                                unknownCount={arcaneInventory.unknownCount}
+                                onChange={(rankCounts, unknownCount) => setArcaneRankInventory(detailRef.id, rankCounts, unknownCount)}
+                                mode="inline"
+                            />
+                        ) : countKey ? (
                             <div className="grid gap-3 sm:grid-cols-2">
                                 <StepperControl
                                     label="Owned Copies"
                                     value={recordedOwnedCount?.toLocaleString() ?? "Unrecorded"}
                                     hint={detailRef.kind === "mod" ? "Collection count for this mod" : "Collection count for this item"}
                                     onDecrease={() => {
-                                        if (!countKey) return;
                                         const nextCount = Math.max(0, ownedCount - 1);
                                         if (detailRef.kind === "mod") setModCount(detailRef.id, nextCount, ownedRank ?? maxRank);
                                         else setCount(countKey, nextCount);
                                     }}
                                     onIncrease={() => {
-                                        if (!countKey) return;
                                         const wasUnowned = ownedCount <= 0;
                                         if (detailRef.kind === "mod") setModCount(detailRef.id, ownedCount + 1, wasUnowned ? maxRank : ownedRank ?? maxRank);
                                         else setCount(countKey, ownedCount + 1);
@@ -1552,7 +1491,7 @@ export function SearchDetailOverviewPanel(props: {
                                     </div>
                                 ) : null}
                             </div>
-                        )}
+                        ) : null}
                     </WorkspaceSection>
                 ) : null}
 

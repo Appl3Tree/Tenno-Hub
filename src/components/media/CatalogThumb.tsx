@@ -64,7 +64,8 @@ export const CatalogThumb = memo(function CatalogThumb({
             spoilerProtection: effectiveSpoilerProtection,
             completedPrereqs,
         }),
-        // manifestGen triggers synchronous recomputation the instant the compact manifest loads
+        // Re-resolve on manifest failure or recovery. Only loading uses the placeholder;
+        // the view renders unavailable artwork with its static fallback.
         // eslint-disable-next-line react-hooks/exhaustive-deps
         [
             manifestGen,

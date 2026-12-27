@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import MODS_RAW from "../data/_generated/mods-lean.auto.json";
 import ALL_RAW from "../../external/warframe-items/raw/Arcanes.json";
@@ -13,11 +12,9 @@ import {
   WorkspaceStat,
 } from "../components/workspace/WorkspaceChrome";
 import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
-import {
-  getHighestOwnedArcaneRank,
-  getHighestOwnedArcaneRankWithFallback,
-  hasOwnedArcane,
-} from "../domain/logic/arcaneInventory";
+import ArcaneRankInventoryEditor from "../components/ArcaneRankInventoryEditor";
+import { formatExactArcaneInventorySummary, resolveExactArcaneInventory, type ExactArcaneInventoryState } from "../domain/logic/arcaneInventory";
+import { cycleTriStateFilterMode } from "../domain/filters/triStateFilter";
 import {
   CollectionActiveFilterSummary,
   CollectionChipRail,
@@ -25,8 +22,11 @@ import {
   CollectionFiltersToggle,
   CollectionRefineGroup,
   CollectionRefineBand,
+  CollectionResultCount,
   CollectionSortHeader,
   CollectionScrollSurface,
+  CollectionTagChip,
+  useCollectionRowWindow,
   type CollectionActiveFilter,
 } from "../components/collection/CollectionLedgerShell";
 import { BufferedSearchInput } from "../components/collection/BufferedSearchInput";
@@ -41,22 +41,12 @@ import {
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { buildArcaneBrowseEntries, type ArcaneBrowseEntry as ModEntry } from "../domain/catalog/arcaneBrowseCatalog";
 import { CodexReleasePicker } from "../components/codex/CodexReleasePicker";
-import { useSpecialistCodexReleaseFilter } from "../domain/codex/specialistReleaseSync";
+import { SPECIALIST_QUERY_LIMIT, useSpecialistCodexReleaseFilter, type SpecialistBrowseState } from "../domain/codex/specialistReleaseSync";
 import type { CodexReleaseFilter } from "../domain/codex/releaseVersion";
 
 type TagFilterState = "include" | "exclude";
 type OwnershipFilter = "all" | "owned" | "unowned";
-type ModSortKey =
-  | "az"
-  | "za"
-  | "release-newest"
-  | "release-oldest"
-  | "rarity-asc"
-  | "rarity-desc"
-  | "rank-asc"
-  | "rank-desc"
-  | "owned-rank-asc"
-  | "owned-rank-desc";
+type ArcaneSortKey = SpecialistBrowseState<"arcanes">["sortKey"];
 
 type ArcaneCategory =
   | "all"
@@ -97,24 +87,13 @@ interface AllModEntry {
 }
 
 
-const EMPTY_COUNTS: Record<string, number> = {};
-const EMPTY_ARCANE_RANKS: Record<string, Record<string, number>> = {};
-const EMPTY_ARCANE_RANK_COUNTS: Record<string, Record<string, number>> = {};
-const EMPTY_ARCANE_UNKNOWN_RANK_COUNTS: Record<string, number> = {};
-
-function formatArcaneRankCounts(rankCounts: Record<string, number> | undefined, unknownCount = 0): string {
-  const parts = Object.entries(rankCounts ?? {})
-    .filter(([, count]) => count > 0)
-    .sort(([left], [right]) => Number(left) - Number(right))
-    .map(([rank, count]) => "R" + rank + " × " + count)
-  if (unknownCount > 0) parts.push("Unknown rank × " + unknownCount);
-  return parts.join(" · ");
-}
+const EMPTY_ARCANE_INVENTORY = resolveExactArcaneInventory(null, "");
+const arcaneRowId = (entry: ModEntry) => entry.path;
 const VANILLA_DATE = "2012-10-25";
 const LEDGER_ROW_HEIGHT = 56;
 const LEDGER_OVERSCAN = 8;
 
-const MOD_SORT_OPTIONS: Array<{ value: ModSortKey; label: string }> = [
+const ARCANE_SORT_OPTIONS: Array<{ value: ArcaneSortKey; label: string }> = [
   { value: "az", label: "Name A→Z" },
   { value: "za", label: "Name Z→A" },
   { value: "release-newest", label: "Release: Newest first" },
@@ -245,7 +224,7 @@ function WikiLink({ name }: { name: string }) {
       rel="noopener noreferrer"
       title={`${name} on Warframe Wiki`}
       onClick={(event) => event.stopPropagation()}
-      className="inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center rounded text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-text)]"
+      className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-6 sm:min-w-6"
       aria-label={`${name} wiki`}
     >
       <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -294,29 +273,6 @@ function countTriStateFilters<T extends string>(filters: Partial<Record<T, TagFi
   return Object.keys(filters).length;
 }
 
-function matchesOwnershipFilter(totalOwned: number, filter: OwnershipFilter) {
-  if (filter === "owned") return totalOwned > 0;
-  if (filter === "unowned") return totalOwned === 0;
-  return true;
-}
-
-function SubPill({ label, active, onClick }: { label: ReactNode; active: boolean; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      className={[
-        "whitespace-nowrap rounded-md border px-2.5 py-1 text-xs transition-colors",
-        active
-          ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
-          : "border-[color:var(--wf-border-subtle)] bg-transparent text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
-      ].join(" ")}
-      onClick={onClick}
-    >
-      {label}
-    </button>
-  );
-}
-
 function OwnershipPill({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
   return <WorkspacePillButton label={label} active={active} onClick={onClick} />;
 }
@@ -331,9 +287,8 @@ function CatalogControlBand({
   onRetryReleaseDataset,
   sortValue,
   onSortChange,
-  onClearDetail,
-  hasSelection,
   rowCount,
+  ownedMatchingCount,
   activeFilterCount,
   filtersExpanded,
   onToggleFilters,
@@ -347,9 +302,8 @@ function CatalogControlBand({
   onRetryReleaseDataset: () => void;
   sortValue: string;
   onSortChange: (value: string) => void;
-  onClearDetail: () => void;
-  hasSelection: boolean;
   rowCount: number;
+  ownedMatchingCount: number;
   activeFilterCount: number;
   filtersExpanded: boolean;
   onToggleFilters: () => void;
@@ -360,7 +314,8 @@ function CatalogControlBand({
         <BufferedSearchInput
           type="search"
           aria-label="Search arcane catalog"
-          className="min-h-10 min-w-[180px] flex-1 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+          maxLength={SPECIALIST_QUERY_LIMIT}
+          className="min-h-11 min-w-[180px] flex-1 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-10"
           value={query}
           onValueChange={onQueryChange}
           placeholder="Search arcanes..."
@@ -385,11 +340,11 @@ function CatalogControlBand({
         ) : null}
         <select
           aria-label="Sort arcane catalog"
-          className="min-h-10 max-w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2.5 py-2 text-xs text-[color:var(--wf-text-strong)]"
+          className="min-h-11 max-w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2.5 py-2 text-xs text-[color:var(--wf-text-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-10"
           value={sortValue}
           onChange={(event) => onSortChange(event.target.value)}
         >
-          {MOD_SORT_OPTIONS.map((option) => (
+          {ARCANE_SORT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>{option.label}</option>
           ))}
         </select>
@@ -400,17 +355,7 @@ function CatalogControlBand({
           controlsId="arcanes-advanced-filters"
           className="text-xs"
         />
-        <span
-          aria-label={`${rowCount.toLocaleString()} catalog rows`}
-          className="whitespace-nowrap rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]"
-        >
-          {rowCount.toLocaleString()} shown
-        </span>
-        {hasSelection ? (
-          <WorkspaceAction onClick={onClearDetail} className="min-h-10 px-2.5 py-1.5 text-xs">
-            Clear Detail
-          </WorkspaceAction>
-        ) : null}
+        <CollectionResultCount matching={rowCount} total={ARCANE_ENTRIES.length} owned={ownedMatchingCount} />
       </div>
     </WorkspaceCommandBar>
   );
@@ -421,27 +366,31 @@ function openArcaneDossier(entry: ModEntry) {
 }
 
 export default function ArcanesPage() {
-  const counts = useTrackerStore((state) => state.state.inventory.counts ?? EMPTY_COUNTS);
-  const arcaneRanksMap = useTrackerStore((state) => state.state.inventory.arcaneRanks ?? EMPTY_ARCANE_RANKS);
-  const arcaneRankCountsMap = useTrackerStore((state) => state.state.inventory.arcaneRankCounts ?? EMPTY_ARCANE_RANK_COUNTS);
-  const arcaneUnknownRankCountsMap = useTrackerStore((state) => state.state.inventory.arcaneUnknownRankCounts ?? EMPTY_ARCANE_UNKNOWN_RANK_COUNTS);
+  const { counts, arcaneRanks, arcaneRankCounts, arcaneUnknownRankCounts } = useTrackerStore((state) => state.state.inventory);
+  const setArcaneRankInventory = useTrackerStore((state) => state.setArcaneRankInventory);
   const addGoalCatalog = useTrackerStore((state) => state.addGoalCatalog);
-
   const isCompactViewport = useBelowLgViewport();
   const marketIndex = useMarketPrices();
-  const [categoryFilters, setCategoryFilters] = useState<Partial<Record<ArcaneFilterCategory, TagFilterState>>>({});
-  const [query, setQuery] = useState("");
-  const codexRelease = useSpecialistCodexReleaseFilter("arcanes", {
-    onInitialQuery: setQuery,
-  });
+  const codexRelease = useSpecialistCodexReleaseFilter("arcanes");
+  const { query, categoryFilters, sortKey, ownershipFilter } = codexRelease.browse;
+  const { updateBrowse } = codexRelease;
   const {
     releaseFilter: codexReleaseFilter,
     resolvedRange: codexResolvedRange,
     matchesPath: matchesCodexPath,
   } = codexRelease;
-  const [sortKey, setSortKey] = useState<ModSortKey>("az");
-  const [ownershipFilter, setOwnershipFilter] = useState<OwnershipFilter>("all");
   const [filtersExpanded, setFiltersExpanded] = useState(false);
+  const setOwnershipFilter = (value: OwnershipFilter) => updateBrowse({ ownershipFilter: value });
+  const ownedByPath = useMemo(() => {
+    const result = new Map<string, ExactArcaneInventoryState>();
+    const stock = { counts, arcaneRanks, arcaneRankCounts, arcaneUnknownRankCounts };
+    for (const { path } of ARCANE_ENTRIES) {
+      if (!counts?.[modKey(path)] && !counts?.[path] && !arcaneRanks?.[path] && !arcaneRankCounts?.[path] && !arcaneUnknownRankCounts?.[path]) continue;
+      const exact = resolveExactArcaneInventory(stock, path);
+      if (exact.totalCopies > 0) result.set(path, exact);
+    }
+    return result;
+  }, [counts, arcaneRanks, arcaneRankCounts, arcaneUnknownRankCounts]);
 
   const { included: includedCategories, excluded: excludedCategories } = useMemo(
     () => splitTagFilterState(categoryFilters),
@@ -454,22 +403,15 @@ export default function ArcanesPage() {
     }
 
     const q = normalize(query.trim());
-    let list = ARCANE_ENTRIES.filter((entry) => {
+    const list = ARCANE_ENTRIES.filter((entry) => {
       if (codexReleaseFilter.mode !== "any" && !matchesCodexPath(entry.path)) {
         return false;
       }
       const category = classifyArcaneCategory(entry);
       if (includedCategories.length > 0 && (!category || !includedCategories.includes(category))) return false;
       if (category && excludedCategories.includes(category)) return false;
-      return true;
-    });
-
-    if (q) list = list.filter((entry) => normalize(entry.name).includes(q));
-
-    list = list.filter((entry) => {
-      const fallbackCount = Number(counts[modKey(entry.path)] ?? counts[entry.path] ?? 0);
-      const isOwned = hasOwnedArcane(arcaneRanksMap[entry.path], fallbackCount);
-      return matchesOwnershipFilter(isOwned ? 1 : 0, ownershipFilter);
+      if (q && !normalize(entry.name).includes(q)) return false;
+      return ownershipFilter === "all" || ownedByPath.has(entry.path) === (ownershipFilter === "owned");
     });
 
     const compareNames = (left: ModEntry, right: ModEntry) =>
@@ -501,16 +443,8 @@ export default function ArcanesPage() {
         if (leftRank !== rightRank) return sortKey === "rank-asc" ? leftRank - rightRank : rightRank - leftRank;
       }
       if (sortKey === "owned-rank-asc" || sortKey === "owned-rank-desc") {
-        const getOwnedRank = (entry: ModEntry) => {
-          const rankCounts = arcaneRanksMap[entry.path] ?? {};
-          const fallbackCount = Number(counts[modKey(entry.path)] ?? counts[entry.path] ?? 0);
-          const unknownRankCount = arcaneUnknownRankCountsMap[entry.path] ?? 0;
-          return unknownRankCount > 0
-            ? getHighestOwnedArcaneRank(rankCounts)
-            : getHighestOwnedArcaneRankWithFallback(rankCounts, fallbackCount);
-        };
-        const leftRank = getOwnedRank(left) ?? -1;
-        const rightRank = getOwnedRank(right) ?? -1;
+        const leftRank = ownedByPath.get(left.path)?.highestKnownRank ?? -1;
+        const rightRank = ownedByPath.get(right.path)?.highestKnownRank ?? -1;
         if (leftRank !== rightRank) return sortKey === "owned-rank-asc" ? leftRank - rightRank : rightRank - leftRank;
       }
       return compareNames(left, right);
@@ -518,11 +452,9 @@ export default function ArcanesPage() {
 
     return list;
   }, [
-    arcaneRanksMap,
-    arcaneUnknownRankCountsMap,
+    ownedByPath,
     codexReleaseFilter.mode,
     codexResolvedRange.valid,
-    counts,
     matchesCodexPath,
     excludedCategories,
     includedCategories,
@@ -539,6 +471,7 @@ export default function ArcanesPage() {
     recompute,
     resetScroll,
   } = useCollectionVirtualWindow(filteredArcanes.length, LEDGER_ROW_HEIGHT, LEDGER_OVERSCAN);
+  const desktopWindow = useCollectionRowWindow(filteredArcanes, windowState.start, windowState.end, arcaneRowId);
   const mobileFilterKey = useMemo(
     () => `${query}|${sortKey}|${ownershipFilter}|${JSON.stringify(codexRelease.releaseFilter)}|${JSON.stringify(categoryFilters)}`,
     [categoryFilters, codexRelease.releaseFilter, ownershipFilter, query, sortKey],
@@ -550,24 +483,17 @@ export default function ArcanesPage() {
     (ownershipFilter !== "all" ? 1 : 0) +
     (codexRelease.releaseFilter.mode !== "any" ? 1 : 0);
   const arcaneBrowseGridClasses = "grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)_84px] xl:grid-cols-[minmax(0,1.8fr)_92px_minmax(0,1fr)_84px]";
-  const toggleArcaneSort = (ascending: ModSortKey, descending: ModSortKey, initial: "ascending" | "descending" = "ascending") => {
-    setSortKey((current) => {
-      if (current === ascending) return descending;
-      if (current === descending) return ascending;
-      return initial === "ascending" ? ascending : descending;
-    });
+  const toggleArcaneSort = (ascending: ArcaneSortKey, descending: ArcaneSortKey, initial: "ascending" | "descending" = "ascending") => {
+    updateBrowse(({ sortKey }) => ({ sortKey: sortKey === ascending ? descending : sortKey === descending || initial === "ascending" ? ascending : descending }));
   };
-  const clearFilters = () => {
-    setCategoryFilters({});
-    setOwnershipFilter("all");
-    codexRelease.setReleaseFilter({ mode: "any" });
-  };
+  const clearFilters = () => updateBrowse({ query: "", categoryFilters: {}, ownershipFilter: "all", releaseFilter: { mode: "any" } });
 
   useEffect(() => {
     resetScroll();
   }, [categoryFilters, codexRelease.releaseFilter, ownershipFilter, query, sortKey, resetScroll]);
 
   const activeFilters: CollectionActiveFilter[] = [];
+  if (query.trim()) activeFilters.push({ id: "search", label: `Search: ${query}`, onRemove: () => updateBrowse({ query: "" }) });
   if (codexRelease.releaseFilter.mode !== "any") {
     activeFilters.push({
       id: "codex-release",
@@ -580,10 +506,10 @@ export default function ArcanesPage() {
     activeFilters.push({
       id: `category-${key}`,
       label: `Category: ${label} ${state === "include" ? "included" : "excluded"}`,
-      onRemove: () => setCategoryFilters((current) => {
-        const next = { ...current };
+      onRemove: () => updateBrowse(({ categoryFilters }) => {
+        const next = { ...categoryFilters };
         delete next[key];
-        return next;
+        return { categoryFilters: next };
       }),
     });
   }
@@ -591,13 +517,9 @@ export default function ArcanesPage() {
     activeFilters.push({ id: "ownership", label: ownershipFilter === "owned" ? "Owned" : "Unowned", onRemove: () => setOwnershipFilter("all") });
   }
 
-  const ownedArcanesCount = useMemo(
-    () =>
-      ARCANE_ENTRIES.reduce((sum, entry) => {
-        const fallbackCount = Number(counts[modKey(entry.path)] ?? counts[entry.path] ?? 0);
-        return sum + (hasOwnedArcane(arcaneRanksMap[entry.path], fallbackCount) ? 1 : 0);
-      }, 0),
-    [arcaneRanksMap, counts],
+  const ownedMatchingCount = useMemo(
+    () => filteredArcanes.reduce((sum, entry) => sum + Number(ownedByPath.has(entry.path)), 0),
+    [filteredArcanes, ownedByPath],
   );
 
   return (
@@ -624,7 +546,7 @@ export default function ArcanesPage() {
         stats={(
           <>
             <WorkspaceStat label="Catalog" value={ARCANE_ENTRIES.length.toLocaleString()} />
-            <WorkspaceStat label="Owned Arcanes" value={ownedArcanesCount.toLocaleString()} />
+            <WorkspaceStat label="Owned Arcanes" value={ownedByPath.size.toLocaleString()} />
           </>
         )}
       />
@@ -635,17 +557,16 @@ export default function ArcanesPage() {
       >
         <CatalogControlBand
           query={query}
-          onQueryChange={(value) => setQuery(value)}
+          onQueryChange={(value) => updateBrowse({ query: value }, "replace")}
           releaseFilter={codexRelease.releaseFilter}
           onReleaseFilterChange={codexRelease.setReleaseFilter}
           isLoadingReleaseDataset={codexRelease.isLoadingDataset}
           releaseDatasetError={codexRelease.datasetError}
           onRetryReleaseDataset={codexRelease.retryLoadDataset}
           sortValue={sortKey}
-          onSortChange={(value) => setSortKey(value as ModSortKey)}
-          onClearDetail={() => {}}
-          hasSelection={false}
+          onSortChange={(value) => updateBrowse({ sortKey: value as ArcaneSortKey })}
           rowCount={filteredArcanes.length}
+          ownedMatchingCount={ownedMatchingCount}
           activeFilterCount={activeFilterCount}
           filtersExpanded={filtersExpanded}
           onToggleFilters={() => setFiltersExpanded((open) => !open)}
@@ -653,22 +574,21 @@ export default function ArcanesPage() {
 
             <CollectionRefineBand title="Arcane categories" className="shrink-0 border-b border-[color:var(--wf-border-subtle)]">
               <CollectionChipRail>
-                <SubPill label="All" active={Object.keys(categoryFilters).length === 0} onClick={() => setCategoryFilters({})} />
+                <WorkspacePillButton label="All categories" active={Object.keys(categoryFilters).length === 0} onClick={() => updateBrowse({ categoryFilters: {} })} className="min-h-11 whitespace-nowrap sm:min-h-8" />
                 {ARCANE_CATEGORIES.filter((entry) => entry.key !== "all").map((entry) => {
                   const key = entry.key as ArcaneFilterCategory;
                   return (
-                    <SubPill
+                    <CollectionTagChip
                       key={entry.key}
                       label={entry.label}
-                      active={categoryFilters[key] === "include"}
-                      onClick={() =>
-                        setCategoryFilters((current) => {
-                          const next = { ...current };
-                          if (next[key] === "include") delete next[key];
-                          else next[key] = "include";
-                          return next;
-                        })
-                      }
+                      state={categoryFilters[key]}
+                      onClick={() => updateBrowse(({ categoryFilters }) => {
+                        const next = { ...categoryFilters };
+                        const state = cycleTriStateFilterMode(next[key] ?? "neutral");
+                        if (state === "neutral") delete next[key];
+                        else next[key] = state;
+                        return { categoryFilters: next };
+                      })}
                     />
                   );
                 })}
@@ -723,37 +643,23 @@ export default function ArcanesPage() {
                   {isCompactViewport ? (
                   <div className="space-y-2 p-3 lg:hidden">
                     {filteredArcanes.slice(0, mobileVisibleCount).map((entry) => {
-                      const isSelected = false;
-                      const fallbackCount = Number(counts[modKey(entry.path)] ?? counts[entry.path] ?? 0);
                       const maxRank = getArcaneMaxRank(entry);
-                      const rankCounts = arcaneRanksMap[entry.path] ?? {};
-                      const unknownRankCopies = arcaneUnknownRankCountsMap[entry.path] ?? 0;
-                      const highestRank = unknownRankCopies > 0
-                        ? getHighestOwnedArcaneRank(rankCounts)
-                        : getHighestOwnedArcaneRankWithFallback(rankCounts, fallbackCount);
+                      const exact = ownedByPath.get(entry.path) ?? EMPTY_ARCANE_INVENTORY;
                       const rarity = (ALL_ARCANES_BY_NAME[entry.name]?.rarity ?? "").toUpperCase();
                       const category = classifyArcaneCategory(entry);
                       const marketPrice = lookupMarketPrice(marketIndex, { uniqueName: entry.path, name: entry.name });
                       return (
-                        <article
-                          key={entry.path}
-                          className={[
-                            "rounded-2xl border p-3 transition-colors",
-                            isSelected
-                              ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]"
-                              : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]",
-                          ].join(" ")}
-                        >
+                        <article key={entry.path} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
                           <div className="flex min-w-0 items-start gap-2.5">
                             <CatalogThumb catalogId={`items:${entry.path}`} entityKind="arcane" name={entry.name} size="md" />
                             <button
                               type="button"
-                              className="flex min-w-0 flex-1 items-start justify-between gap-3 text-left"
+                              className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
                               onClick={() => openArcaneDossier(entry)}
                             >
                               <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{entry.name}</span>
-                              <WikiLink name={entry.name} />
                             </button>
+                            <WikiLink name={entry.name} />
                           </div>
                           <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
                             <span className={["rounded-full border px-2 py-0.5 font-medium", rarityBg(rarity), rarityColor(rarity)].join(" ")}>
@@ -774,31 +680,27 @@ export default function ArcanesPage() {
                                 {marketPrice.maxRankAvgPrice && marketPrice.maxRank ? ` · R${marketPrice.maxRank} ~${formatPlatPrice(marketPrice.maxRankAvgPrice)}` : ""}
                               </span>
                             ) : null}
-                            {highestRank !== null || unknownRankCopies > 0 ? (
-                              <span className="rounded-full border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-2 py-0.5 font-semibold text-[color:var(--wf-success)]">
-                                {unknownRankCopies > 0 ? highestRank !== null ? `≥R${highestRank}` : "Rank ?" : `R${highestRank}`}
-                              </span>
-                            ) : null}
                           </div>
                           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs text-[color:var(--wf-text-muted)]">
-                              Owned rank: {highestRank === null ? "—" : `R${highestRank}`}
+                              {exact.totalCopies > 0 ? formatExactArcaneInventorySummary(exact.rankCounts, exact.unknownCount) : "Not owned"}
                             </span>
-                            <div className="flex items-center gap-2">
+                            <div className="ml-auto flex items-center gap-2">
                               <button
                                 type="button"
-                                className="min-h-[40px] rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)]"
+                                className="min-h-11 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
                                 onClick={() => addGoalCatalog(modKey(entry.path), 1, "arcane")}
                               >
                                 Goal
                               </button>
-                              <button
-                                type="button"
-                                className="min-h-[40px] rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-semibold text-[color:var(--wf-text-strong)]"
-                                onClick={() => openArcaneDossier(entry)}
-                              >
-                                Edit rank
-                              </button>
+                              <ArcaneRankInventoryEditor
+                                arcaneName={entry.name}
+                                maxRank={maxRank}
+                                rankCounts={exact.rankCounts}
+                                unknownCount={exact.unknownCount}
+                                onChange={(rankCounts, unknownCount) => setArcaneRankInventory(entry.path, rankCounts, unknownCount)}
+                                mode="popover"
+                              />
                             </div>
                           </div>
                         </article>
@@ -822,9 +724,10 @@ export default function ArcanesPage() {
                   </div>
 
                   ) : (
-                  <div role="table" aria-label="Arcanes catalog results" className="hidden min-w-0 lg:block">
+                  <div role="table" aria-label="Arcanes catalog results" aria-rowcount={filteredArcanes.length + 1} className="hidden min-w-0 lg:block" onFocusCapture={desktopWindow.onFocusCapture} onBlurCapture={desktopWindow.onBlurCapture}>
                     <div
                       role="row"
+                      aria-rowindex={1}
                       className={["sticky top-0 z-20 grid gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)] backdrop-blur", arcaneBrowseGridClasses].join(" ")}
                     >
                       <CollectionSortHeader
@@ -847,7 +750,7 @@ export default function ArcanesPage() {
                         />
                       </div>
                       <CollectionSortHeader
-                        label="Highest Owned Rank"
+                        label="Owned Rank Copies"
                         active={sortKey === "owned-rank-asc" || sortKey === "owned-rank-desc"}
                         direction={sortKey === "owned-rank-desc" ? "descending" : "ascending"}
                         initialDirection="descending"
@@ -858,35 +761,23 @@ export default function ArcanesPage() {
                       <div role="columnheader" aria-label="Actions" />
                     </div>
                     <div ref={rowsAnchorRef} role="rowgroup" className="relative" style={{ height: filteredArcanes.length * LEDGER_ROW_HEIGHT }}>
-                      <div
-                        role="presentation"
-                        className="absolute left-0 right-0 px-4 py-2"
-                        style={{ transform: `translateY(${windowState.start * LEDGER_ROW_HEIGHT}px)` }}
-                      >
-                        {filteredArcanes.slice(windowState.start, windowState.end).map((entry) => {
-                          const isSelected = false;
-                          const rankCounts = arcaneRanksMap[entry.path] ?? {};
-                          const exactOwnedCopies = formatArcaneRankCounts(
-                            arcaneRankCountsMap[entry.path],
-                            arcaneUnknownRankCountsMap[entry.path] ?? 0,
-                          );
-                          const fallbackCount = Number(counts[modKey(entry.path)] ?? counts[entry.path] ?? 0);
-                          const unknownRankCopies = arcaneUnknownRankCountsMap[entry.path] ?? 0;
-                          const highestOwnedRank = unknownRankCopies > 0
-                            ? getHighestOwnedArcaneRank(rankCounts)
-                            : getHighestOwnedArcaneRankWithFallback(rankCounts, fallbackCount);
+                        {desktopWindow.rows.map(({ row: entry, index }) => {
+                          const exact = ownedByPath.get(entry.path) ?? EMPTY_ARCANE_INVENTORY;
+                          const exactOwnedCopies = exact.totalCopies > 0 ? formatExactArcaneInventorySummary(exact.rankCounts, exact.unknownCount) : "";
                           const marketPrice = lookupMarketPrice(marketIndex, { uniqueName: entry.path, name: entry.name });
                           return (
-                            <div key={entry.path} role="row" className={["mb-1 grid min-h-[52px] items-center gap-2", arcaneBrowseGridClasses].join(" ")}>
+                            <div
+                              key={entry.path}
+                              role="row"
+                              aria-rowindex={index + 2}
+                              data-collection-row-id={entry.path}
+                              className={["absolute inset-x-0 grid h-[56px] items-center gap-2 px-4 focus-within:z-10", arcaneBrowseGridClasses].join(" ")}
+                              style={{ top: index * LEDGER_ROW_HEIGHT }}
+                            >
                               <div role="cell" className="min-w-0">
                                 <button
                                   type="button"
-                                  className={[
-                                    "flex w-full min-w-0 items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
-                                    isSelected
-                                      ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
-                                      : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
-                                  ].join(" ")}
+                                  className="flex w-full min-w-0 items-center gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-left text-sm text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
                                   onClick={() => openArcaneDossier(entry)}
                                 >
                                   <CatalogThumb catalogId={`items:${entry.path}`} entityKind="arcane" name={entry.name} size="xs" />
@@ -899,14 +790,6 @@ export default function ArcanesPage() {
                                       ~{formatPlatPrice(marketPrice.avgPrice)}
                                     </span>
                                   ) : null}
-                                  {highestOwnedRank !== null || unknownRankCopies > 0 ? (
-                                    <span
-                                      title={unknownRankCopies > 0 ? "Some copies have unknown rank; displayed rank is the known minimum." : undefined}
-                                      className="shrink-0 rounded-full border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-2 py-0.5 text-[10px] font-semibold text-[color:var(--wf-success)]"
-                                    >
-                                      {unknownRankCopies > 0 ? highestOwnedRank !== null ? `≥R${highestOwnedRank}` : "Rank ?" : `R${highestOwnedRank}`}
-                                    </span>
-                                  ) : null}
                                   {exactOwnedCopies ? (
                                     <span className="hidden max-w-[140px] truncate text-[10px] text-[color:var(--wf-text-muted)] 2xl:inline" title={exactOwnedCopies}>
                                       {exactOwnedCopies}
@@ -917,14 +800,15 @@ export default function ArcanesPage() {
                               <div role="cell" className="hidden px-2 text-xs text-[color:var(--wf-text-muted)] xl:block">
                                 {formatReleaseDate(ALL_ARCANES_BY_NAME[entry.name]?.releaseDate) ?? "—"}
                               </div>
-                              <div role="cell" className="min-w-0 px-1" onClick={(event) => event.stopPropagation()}>
-                                <button
-                                  type="button"
-                                  className="min-h-9 max-w-full truncate rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1.5 text-[11px] font-semibold text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]"
-                                  onClick={() => openArcaneDossier(entry)}
-                                >
-                                  Edit rank counts
-                                </button>
+                              <div role="cell" className="min-w-0 px-1">
+                                <ArcaneRankInventoryEditor
+                                  arcaneName={entry.name}
+                                  maxRank={getArcaneMaxRank(entry)}
+                                  rankCounts={exact.rankCounts}
+                                  unknownCount={exact.unknownCount}
+                                  onChange={(rankCounts, unknownCount) => setArcaneRankInventory(entry.path, rankCounts, unknownCount)}
+                                  mode="popover"
+                                />
                               </div>
                               <div role="cell" className="flex items-center justify-end gap-1.5">
                                 <button
@@ -943,7 +827,6 @@ export default function ArcanesPage() {
                             </div>
                           );
                         })}
-                      </div>
                     </div>
                   </div>
                   )}

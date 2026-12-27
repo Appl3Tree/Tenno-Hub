@@ -7,15 +7,18 @@ import { buildCodexReleaseRegistry, type CodexReleaseRecord, type CodexReleaseRe
 const CODEX_INDEX_PATH = "data/codex-index.v1.auto.json.gz";
 const CODEX_PROVENANCE_PREFIX = "data/codex-provenance/v1";
 const PROVENANCE_BUCKETS = 64;
+// Vite injects the same build ID into index.html and the search worker bundle.
+const CODEX_ASSET_VERSION = encodeURIComponent(typeof __BUILD_ID__ === "string" ? __BUILD_ID__ : metaRaw.indexSha256);
 
 let cachedRegistry: CodexReleaseRegistry | null = null;
 let cachedDataset: PreparedCodexDataset | null = null;
 let pendingDataset: Promise<PreparedCodexDataset> | null = null;
 const provenanceBucketCache = new Map<number, Promise<Record<string, CodexProvenanceEntry> | null>>();
 
-function getBaseUrl(): string {
+function getVersionedAssetUrl(path: string): string {
     const raw = import.meta.env.BASE_URL ?? "/";
-    return raw.endsWith("/") ? raw : `${raw}/`;
+    const base = raw.endsWith("/") ? raw : `${raw}/`;
+    return `${base}${path}?version=${CODEX_ASSET_VERSION}`;
 }
 
 function fnv1aBucket(id: string): number {
@@ -57,7 +60,7 @@ export async function loadCodexDataset(): Promise<PreparedCodexDataset> {
     if (cachedDataset) return cachedDataset;
     if (pendingDataset) return pendingDataset;
 
-    const url = `${getBaseUrl()}${CODEX_INDEX_PATH}`;
+    const url = getVersionedAssetUrl(CODEX_INDEX_PATH);
     pendingDataset = fetch(url)
         .then(async (response) => {
             if (!response.ok) {
@@ -89,13 +92,16 @@ export async function loadCodexProvenance(cid: string): Promise<CodexProvenanceE
     let bucketPromise = provenanceBucketCache.get(bucketIdx);
     if (!bucketPromise) {
         const fname = `bucket-${String(bucketIdx).padStart(3, "0")}.json`;
-        const url = `${getBaseUrl()}${CODEX_PROVENANCE_PREFIX}/${fname}`;
+        const url = getVersionedAssetUrl(`${CODEX_PROVENANCE_PREFIX}/${fname}`);
         bucketPromise = fetch(url)
             .then(async (res) => {
-                if (!res.ok) return null;
+                if (!res.ok) throw new Error(`Failed to load Codex provenance (${res.status}).`);
                 return (await res.json()) as Record<string, CodexProvenanceEntry>;
             })
-            .catch(() => null);
+            .catch(() => {
+                provenanceBucketCache.delete(bucketIdx);
+                return null;
+            });
         provenanceBucketCache.set(bucketIdx, bucketPromise);
     }
     const bucket = await bucketPromise;

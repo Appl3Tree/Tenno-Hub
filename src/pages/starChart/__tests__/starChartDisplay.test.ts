@@ -1,6 +1,19 @@
-import { describe, expect, it } from "vitest";
+// @vitest-environment happy-dom
+import { webcrypto } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { gunzipSync } from "node:zlib";
+import { act, createElement } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getCurrencyRewardsForSource } from "../../../catalog/items/currencyRewards";
+import { makeDefaultState } from "../../../store/progressPack";
+import { useTrackerStore } from "../../../store/store";
+import { StarChartInspector } from "../StarChartInspector";
+import { chartGroupsByNode } from "../starChartLocations";
 import { STAR_CHART_DATA } from "../../../domain/catalog/starChart";
 import { STAR_CHART_ACTIVITIES } from "../../../domain/catalog/starChart/starChartModeMetadata";
+import type { UserStateV2 } from "../../../domain/models/userState";
 import {
     MANUAL_POS,
     PLANET_IMAGES,
@@ -19,9 +32,7 @@ import {
     resolveLiveKindFilter,
 } from "../starChartModeDirectory";
 import {
-    canInlineStepRewardCount,
     getRewardItemStatus,
-    hasRecordedArcaneRankData,
     isGenericRelicTierPlaceholder,
     isOwnableRewardId,
     matchesRewardStatusFilter,
@@ -172,11 +183,11 @@ describe("Star Chart display helpers", () => {
         expect(progress).toEqual({ total: 2, owned: 1, masterableTotal: 1, mastered: 1 });
     });
 
-    it("keeps mixed-rank and unknown-rank Arcanes read-only for inline stepping while summing all copies", () => {
+    it("uses exact Arcane quantities in reward status even when a flat count is stale", () => {
         const arcanePath = "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup";
         const arcaneId = `mods:${arcanePath}` as CatalogId;
         const mixedInventory = {
-            counts: {},
+            counts: { [arcaneId]: 1 },
             arcaneRankCounts: { [arcanePath]: { "5": 1, "0": 2 } },
             arcaneUnknownRankCounts: { [arcanePath]: 1 },
         } as Parameters<typeof getRewardItemStatus>[1];
@@ -184,9 +195,6 @@ describe("Star Chart display helpers", () => {
         expect(status.kind).toBe("arcane");
         expect(status.ownedCount).toBe(4);
         expect(status.isOwned).toBe(true);
-        expect(canInlineStepRewardCount(status)).toBe(false);
-        expect(hasRecordedArcaneRankData(mixedInventory, arcanePath)).toBe(true);
-        expect(hasRecordedArcaneRankData({ counts: {} }, arcanePath)).toBe(false);
 
         const itemPrefixedArcane = "items:/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit" as CatalogId;
         const itemArcanePath = "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit";
@@ -201,7 +209,179 @@ describe("Star Chart display helpers", () => {
         );
         expect(itemArcaneStatus.kind).toBe("arcane");
         expect(itemArcaneStatus.ownedCount).toBe(2);
-        expect(canInlineStepRewardCount(itemArcaneStatus)).toBe(false);
+    });
+});
+
+const VESPER = "node:mr/venus/vesper-strait";
+const DESDEMONA = "node:mr/uranus/desdemona-(caches)";
+const LAOMEDEIA = "node:mr/neptune/laomedeia";
+const ARCANE_TEMPO = "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit";
+const KHORA_CHASSIS = "items:/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisBlueprint";
+const KHORA = "items:/Lotus/Powersuits/Khora/Khora";
+
+function rewardButton(name: string | RegExp, scope: ParentNode = document): HTMLButtonElement {
+    const found = [...scope.querySelectorAll("button")].find((button) => {
+        const label = button.getAttribute("aria-label") ?? button.textContent?.trim();
+        return typeof name === "string" ? label === name : name.test(label ?? "");
+    });
+    if (!found) throw new Error(`Reward action not found: ${name}`);
+    return found;
+}
+
+async function selectRewardFilter(label: string, value: string) {
+    const select = document.querySelector<HTMLSelectElement>(`select[aria-label="${label}"]`)!;
+    await act(async () => {
+        select.value = value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+}
+
+function publishedCurrencyRows() {
+    const section = [...document.querySelectorAll("section")].find((candidate) =>
+        candidate.querySelector(":scope > h3")?.textContent === "Published currency rewards");
+    return [...(section?.querySelectorAll("li") ?? [])].map((li) => li.textContent ?? "");
+}
+
+async function awaitCurrency(...sources: string[]) {
+    // Use the same verified requests as the inspector, served from the checked-in asset beneath fetch.
+    await act(async () => { await Promise.all(sources.map((source) => getCurrencyRewardsForSource(source))); });
+}
+
+describe("Star Chart inspector published reward tables", () => {
+    let container: HTMLDivElement;
+    let root: Root;
+    let saved: UserStateV2;
+
+    beforeEach(() => {
+        vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+        vi.stubGlobal("crypto", webcrypto);
+        vi.stubGlobal("fetch", async (path: string) => {
+            if (!/^\/data\/acquisition-fp\/currency-rewards\/[\w.]+\.json\.gz$/.test(path)) return new Response(null, { status: 404 });
+            const file = resolve(process.cwd(), "public", path.slice(1));
+            return new Response(new Uint8Array(gunzipSync(readFileSync(file))));
+        });
+        saved = useTrackerStore.getState().state;
+        useTrackerStore.setState({ state: makeDefaultState() });
+        container = document.createElement("div");
+        document.body.append(container);
+        root = createRoot(container);
+    });
+
+    afterEach(async () => {
+        await act(async () => root.unmount());
+        container.remove();
+        useTrackerStore.setState({ state: saved });
+        vi.unstubAllGlobals();
+    });
+
+    async function renderNode(id: string, steelPathMode = false) {
+        const group = chartGroupsByNode.get(id);
+        if (!group) throw new Error(`Node group not found: ${id}`);
+        await act(async () => root.render(createElement(StarChartInspector, { group, steelPathMode, onClose: () => {} })));
+    }
+
+    async function chooseVariant(name: RegExp) {
+        const tabs = document.querySelector('[role="group"][aria-label="Drop variants"]')!;
+        await act(async () => rewardButton(name, tabs).click());
+    }
+
+    it("switches exact Normal, Caches and Extra tables without leaking sibling items or currencies", async () => {
+        await renderNode(VESPER);
+        await awaitCurrency("data:node/venus/vesper-strait", "data:node/venus/vesper-strait-caches");
+        await chooseVariant(/^Mission Rewards/);
+        const tempo = rewardButton("Edit exact owned rank copies for Arcane Tempo");
+        expect(tempo.closest("li")?.textContent).toContain("Rotation C · 10.34%");
+        expect(document.body.textContent).not.toMatch(/\bTether\b|200X Cubic Diodes/);
+        expect(publishedCurrencyRows()).toHaveLength(2);
+        expect(publishedCurrencyRows()).toEqual(expect.arrayContaining([
+            expect.stringContaining("100 Endo"), expect.stringContaining("150 Endo"),
+        ]));
+
+        await chooseVariant(/^Caches/);
+        expect(document.body.textContent).toContain("Tether");
+        expect(document.body.textContent).not.toContain("Arcane Tempo");
+        await selectRewardFilter("Reward rotation", "A");
+        expect(document.body.textContent).not.toContain("Athodai Blueprint");
+        expect(publishedCurrencyRows()).toEqual([
+            expect.stringContaining("150 Endo"), expect.stringContaining("100 Endo"),
+        ]);
+
+        await renderNode(VESPER, true);
+        await awaitCurrency("data:node/venus/vesper-strait-extra", "data:node/venus/vesper-strait-caches");
+        await chooseVariant(/^Extra \(Steel Path\)/);
+        expect(document.body.textContent).toContain("200X Cubic Diodes");
+        expect(document.body.textContent).toContain("Steel Path table · Mission completion · 28.57%");
+        expect(document.body.textContent).not.toMatch(/Arcane Tempo|\bTether\b/);
+        expect(publishedCurrencyRows()).toEqual([]);
+    });
+
+    it("retains each cache slot chance and each published credit bundle on Normal fallback", async () => {
+        await renderNode(DESDEMONA);
+        await awaitCurrency("data:node/uranus/desdemona-caches");
+        await chooseVariant(/^Caches/);
+        await selectRewardFilter("Reward rotation", "C");
+        expect(publishedCurrencyRows()).toEqual([expect.stringMatching(/400 Endo.*Find 3 caches.*15\.49% \/ 4\.51%/)]);
+        expect(document.body.textContent).toMatch(/2X Gallium.*15\.49%/);
+        expect(document.body.textContent).toMatch(/3X Gallium.*15\.49%/);
+        expect(document.body.textContent).not.toContain("3,000 Credits");
+
+        await renderNode(LAOMEDEIA, true);
+        await awaitCurrency("data:node/neptune/laomedeia");
+        await chooseVariant(/^Mission Rewards/);
+        expect(document.body.textContent).toContain("Normal table fallback");
+        expect(publishedCurrencyRows()).toEqual([
+            expect.stringMatching(/2 × 10,000 Credits.*Rotation A.*100%/),
+            expect.stringMatching(/3 × 10,000 Credits.*Rotation B.*100%/),
+            expect.stringMatching(/5 × 10,000 Credits.*Rotation C.*95%/),
+        ]);
+    });
+
+    it("keeps published rows unchanged when toggling parent mastery and filters only eligible rows", async () => {
+        useTrackerStore.getState().setCount(KHORA_CHASSIS, 2);
+        await act(async () => root.render(createElement(StarChartInspector, {
+            activity: { title: "Sanctuary Onslaught", sourceIds: ["data:node/sanctuary/sanctuary-onslaught"] },
+            steelPathMode: false, onClose: () => {},
+        })));
+        await awaitCurrency("data:node/sanctuary/sanctuary-onslaught");
+        await selectRewardFilter("Reward rotation", "A");
+        const chassis = rewardButton("Increase owned count: Khora Chassis Blueprint").closest("li")!;
+        const before = [...chassis.parentElement!.children].map((row) => row.querySelector("p")?.textContent);
+        const currencyBefore = publishedCurrencyRows();
+        await act(async () => rewardButton("Mark mastered: Khora", chassis).click());
+        expect(useTrackerStore.getState().state.mastery.mastered[KHORA]).toBe(true);
+        expect(useTrackerStore.getState().state.inventory.counts[KHORA_CHASSIS]).toBe(2);
+        expect([...chassis.parentElement!.children].map((row) => row.querySelector("p")?.textContent)).toEqual(before);
+        expect(publishedCurrencyRows()).toEqual(currencyBefore);
+        expect(chassis.textContent).toContain("Rotation A · 7.14%");
+
+        await selectRewardFilter("Reward ownership status", "mastered");
+        expect(document.body.textContent).toContain("Khora Chassis Blueprint");
+        expect(document.body.textContent).not.toContain("Synthetic Eidolon Shard");
+        expect(publishedCurrencyRows()).toEqual([]);
+        await selectRewardFilter("Reward ownership status", "needed");
+        expect(document.body.textContent).toContain("Synthetic Eidolon Shard");
+        expect(document.body.textContent).not.toContain("Khora Chassis Blueprint");
+    });
+
+    it("edits exact Arcane rank buckets in place and preserves the other copies", async () => {
+        useTrackerStore.getState().setArcaneRankInventory(ARCANE_TEMPO, { "0": 3, "5": 1 }, 2);
+        await renderNode(VESPER);
+        await awaitCurrency("data:node/venus/vesper-strait", "data:node/venus/vesper-strait-caches");
+        await chooseVariant(/^Mission Rewards/);
+
+        const trigger = rewardButton("Edit exact owned rank copies for Arcane Tempo");
+        expect(trigger.closest("li")?.querySelector('[aria-label="Increase owned count: Arcane Tempo"]')).toBeNull();
+        await act(async () => trigger.click());
+        const editor = document.getElementById(trigger.getAttribute("aria-controls")!)!;
+        expect(editor.querySelector("[data-arcane-total-copies]")?.textContent).toBe("Total owned: 6");
+        await act(async () => rewardButton("Remove one R0 copy of Arcane Tempo", editor).click());
+        const inventory = useTrackerStore.getState().state.inventory;
+        expect(inventory.arcaneRankCounts?.[ARCANE_TEMPO]).toEqual({ "0": 2, "5": 1 });
+        expect(inventory.arcaneUnknownRankCounts?.[ARCANE_TEMPO]).toBe(2);
+        expect(inventory.arcaneRanks?.[ARCANE_TEMPO]).toEqual({ "5": 1 });
+        expect(inventory.counts[`mods:${ARCANE_TEMPO}`]).toBe(5);
+        expect(editor.querySelector("[data-arcane-total-copies]")?.textContent).toBe("Total owned: 5");
+        expect(editor.querySelector("[data-arcane-r0-equivalent]")?.textContent).toContain("25 R0 eq.");
     });
 
     it("resolves refined relic drop rows to their matching Bronze/Silver/Gold/Platinum CatalogId and excludes generic tier placeholders from activity progress", () => {

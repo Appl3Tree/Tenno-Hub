@@ -1,11 +1,13 @@
 // ===== FILE: src/pages/Inventory.tsx =====
 // src/pages/Inventory.tsx
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   FULL_CATALOG,
   type CatalogId,
 } from "../domain/catalog/loadFullCatalog";
 import { getStandaloneCatalogRedirect } from "../domain/catalog/acquisitionEligibility";
+import { canonicalizeCatalogCounts, getCanonicalCatalogId } from "../domain/catalog/catalogIdentity";
+import { SYNDICATE_VENDOR_CATALOG } from "../domain/catalog/syndicates/syndicateVendorCatalog";
 import { isNonPlayableCatalogRecord, isRecordUnresolvedReleaseHold } from "../domain/catalog/unreleasedCatalogRecords";
 import { useTrackerStore } from "../store/store";
 import {
@@ -19,7 +21,6 @@ import {
   SafeToSellModeButton,
   SafeToSellRuleChip,
   SafeToSellStatusPill,
-  FilterTagButton,
 } from "./inventory/InventoryDetailComponents";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import {
@@ -34,9 +35,12 @@ import {
 import { useWorldStateData } from "../lib/useWorldStateData";
 import {
   SAFE_TO_SELL_PROTECTION_META,
+  collectSafeToSellReservations,
+  getActiveSafeToSellProtectionReasons,
   type SafeToSellProtectionKey,
 } from "../domain/logic/safeToSell";
-import { WorkspaceCommandBar } from "../components/workspace/WorkspaceChrome";
+import { WorkspaceAction, WorkspaceCommandBar } from "../components/workspace/WorkspaceChrome";
+import { getStorageScopeEpoch } from "../store/scopedStorageCore";
 import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
 import {
@@ -47,7 +51,9 @@ import {
   CollectionModeBand,
   CollectionRefineBand,
   CollectionRefineGroup,
+  CollectionResultCount,
   CollectionScrollSurface,
+  CollectionTagChip,
   CollectionUtilityPanel,
   type CollectionActiveFilter,
 } from "../components/collection/CollectionLedgerShell";
@@ -55,7 +61,6 @@ import { useCollectionVirtualWindow } from "../components/collection/useCollecti
 import { getManualReleaseDateFallback } from "../catalog/items/manualReleaseDates";
 import { normalize } from "./inventory/inventoryHelpers";
 import {
-  ALL_BY_UNIQUE,
   ensureInventorySourceMeta,
   getAllEntry,
 } from "./inventory/inventorySourceHelpers";
@@ -108,19 +113,33 @@ import {
   type ReleaseColumnFilterMode,
   type Row,
   type SafeToSellViewMode,
-  type SellSafetyInfo,
   type VariantFilter,
 } from "./inventory/inventoryRows";
-import { InventorySearchAndBulkBar, InventoryTableSection } from "./inventory/inventoryTableSection";
+import {
+  InventoryBulkDialog,
+  InventorySearchAndBulkBar,
+  InventoryTableSection,
+  captureVisibleInventoryRows,
+  type InventoryBulkSelection,
+  type InventoryBulkUndo,
+  type InventorySellSafetyInfo,
+} from "./inventory/inventoryTableSection";
 import {
   getLoadedInventoryHeavyCatalogModules,
   loadInventoryHeavyCatalogModules,
   type InventoryHeavyCatalogModules,
 } from "./inventory/inventoryHeavyModules";
 import { CodexReleasePicker } from "../components/codex/CodexReleasePicker";
-import { useSpecialistCodexReleaseFilter } from "../domain/codex/specialistReleaseSync";
+import {
+  inventoryWeaponTypeFiltersForBrowse,
+  useSpecialistCodexReleaseFilter,
+  type InventoryWeaponTypeFilterScope,
+  type SpecialistBrowseState,
+} from "../domain/codex/specialistReleaseSync";
 
 const INVENTORY_LABEL_COLLATOR = new Intl.Collator();
+const OPTIONAL_SELL_PROTECTIONS = Object.keys(DEFAULT_SAFE_TO_SELL_PROTECTIONS) as SafeToSellProtectionKey[];
+const RESERVED_SELL_PROTECTION = SAFE_TO_SELL_PROTECTION_META.reservedByGoalsOrSyndicates;
 
 let lazyInventoryCatalogIds: CatalogId[] | null = null;
 function getInventoryCatalogIds(): CatalogId[] {
@@ -399,29 +418,21 @@ export default function Inventory() {
       if (!g) continue;
       if (g.type !== "item") continue;
       if (g.isActive === false) continue;
-      map.set(String(g.catalogId), g);
+      map.set(getCanonicalCatalogId(String(g.catalogId)), g);
     }
     return map;
   }, [goals]);
 
+  const activeGoals = useMemo(() => goals.filter((goal) => goal && goal.isActive !== false && (goal.type === "item" || goal.type === "mod" || goal.type === "arcane")), [goals]);
   const sharedGoalPlan = useMemo(() => {
-    const activeGoals = (goals ?? [])
-      .filter((goal) => goal && goal.isActive !== false && (goal.type === "item" || goal.type === "mod" || goal.type === "arcane"))
-      .map((goal) => ({
-        id: goal.id,
-        type: goal.type,
-        catalogId: String(goal.catalogId),
-        qty: goal.qty,
-        isActive: goal.isActive,
-      }));
     if (activeGoals.length === 0 || !heavyCatalogMods) return null;
     return heavyCatalogMods.buildCatalogSharedRequirementPlan({
-      goals: activeGoals,
+      goals: activeGoals.map((goal) => ({ ...goal, catalogId: getCanonicalCatalogId(String(goal.catalogId)) })),
       inventory: { counts, credits: inventoryCredits, arcaneRanks },
       completedPrereqs: effectiveCompletedPrereqs,
       vaultTrader: worldState?.vaultTrader,
     });
-  }, [heavyCatalogMods, goals, counts, inventoryCredits, arcaneRanks, effectiveCompletedPrereqs, worldState?.vaultTrader]);
+  }, [heavyCatalogMods, activeGoals, counts, inventoryCredits, arcaneRanks, effectiveCompletedPrereqs, worldState?.vaultTrader]);
 
   const activeGoalNeedsByCatalogId = useMemo(() => {
     const byItemId = new Map<string, ActiveGoalRequirement[]>();
@@ -452,9 +463,10 @@ export default function Inventory() {
       visit(goal.root);
 
       for (const [itemId, requirement] of perGoal) {
-        const existing = byItemId.get(itemId) ?? [];
-        existing.push(requirement);
-        byItemId.set(itemId, existing);
+        const canonicalId = getCanonicalCatalogId(itemId);
+        const existing = byItemId.get(canonicalId);
+        if (existing) existing.push(requirement);
+        else byItemId.set(canonicalId, [requirement]);
       }
     }
 
@@ -462,30 +474,30 @@ export default function Inventory() {
     return byItemId;
   }, [sharedGoalPlan]);
 
-  const [query, setQuery] = useState("");
-  const codexRelease = useSpecialistCodexReleaseFilter("inventory", {
-    onInitialQuery: setQuery,
-  });
+  const codexRelease = useSpecialistCodexReleaseFilter("inventory");
+  const { updateBrowse } = codexRelease;
+  const { query, sortKey, primaryTab, inventorySubtab, ownershipFilter, variantFilters, tableAccessFilter, tableMasteredFilter, safeToSellViewMode } = codexRelease.browse;
+  const safeToSellOwnedOnly = primaryTab === "safeToSell" && ownershipFilter === "owned";
+  const setOwnershipFilter = (next: OwnershipFilter) => updateBrowse({ ownershipFilter: next });
+  const setSafeToSellViewMode = (next: SafeToSellViewMode) => updateBrowse({ safeToSellViewMode: next });
   const {
     releaseFilter: codexReleaseFilter,
     resolvedRange: codexResolvedRange,
     matchesCid: matchesCodexCid,
   } = codexRelease;
-  const [sortKey, setSortKey] = useState<SortKey>("az");
   const [filtersExpanded, setFiltersExpanded] = useState(false);
 
   // 5.2: Additional filter state
-  const [ownershipFilter, setOwnershipFilter] =
-    useState<OwnershipFilter>("all");
   const [goalsOnly, setGoalsOnly] = useState(false);
   const [showAvailableNow, setShowAvailableNow] = useState(false);
   const [showAvailableOnly, setShowAvailableOnly] = useState(false);
-  const [variantFilters, setVariantFilters] = useState<Partial<Record<VariantFilter, TagFilterState>>>({});
+  const setVariantFilters = (update: (current: typeof variantFilters) => typeof variantFilters) =>
+    updateBrowse((current) => ({ variantFilters: update(current.variantFilters) }));
   const [tableTypeFilter, setTableTypeFilter] = useState("all");
-  const [tableAccessFilter, setTableAccessFilter] = useState<AccessFilter>("all");
+  const setTableAccessFilter = (value: AccessFilter) => updateBrowse({ tableAccessFilter: value });
   const [tableMrFilterMode, setTableMrFilterMode] = useState<MrColumnFilterMode>("all");
   const [tableMrFilterValue, setTableMrFilterValue] = useState("");
-  const [tableMasteredFilter, setTableMasteredFilter] = useState<MasteredColumnFilter>("all");
+  const setTableMasteredFilter = (value: MasteredColumnFilter) => updateBrowse({ tableMasteredFilter: value });
   const [tableReleaseFilterMode, setTableReleaseFilterMode] = useState<ReleaseColumnFilterMode>("all");
   const [tableReleaseFilterValue, setTableReleaseFilterValue] = useState("");
 
@@ -498,16 +510,7 @@ export default function Inventory() {
     return false;
   }, [effectiveCompletedPrereqs, counts, worldState?.vaultTrader]);
 
-  const hasActiveGoals = useMemo(
-    () =>
-      (goals ?? []).some(
-        (goal) =>
-          Boolean(goal) &&
-          goal.isActive !== false &&
-          (goal.type === "item" || goal.type === "mod" || goal.type === "arcane"),
-      ),
-    [goals],
-  );
+  const hasActiveGoals = activeGoals.length > 0;
 
   const hasOwnedRelics = useMemo(
     () =>
@@ -521,8 +524,6 @@ export default function Inventory() {
   const needsFullDispositions = tableAccessFilter !== "all" || showAvailableNow || showAvailableOnly;
   const needsDynamicCatalogModules =
     hasDynamicAccessInputs || hasActiveGoals || (needsFullDispositions && hasDynamicAccessInputs);
-
-  const [primaryTab, setPrimaryTab] = useState<PrimaryTab>("all");
 
   const retryHeavyCatalogLoad = useCallback(() => {
     setHeavyCatalogLoadError(null);
@@ -629,8 +630,7 @@ export default function Inventory() {
     worldState,
   ]);
 
-  const openItemDossier = useCallback((id: CatalogId | null) => {
-    if (!id) return;
+  const openItemDossier = useCallback((id: CatalogId) => {
     const rawId = String(id);
     const ref = getSearchDetailRefForCatalogId(id) ?? {
       kind: "item" as const,
@@ -639,24 +639,32 @@ export default function Inventory() {
     openSearchDetailFromWorkspace(ref);
   }, []);
 
-  const [wfVehTab, setWfVehTab] = useState<WarframesVehiclesTab>("all");
-  const [companionsTab, setCompanionsTab] = useState<CompanionsTab>("all");
-  const [specialTab, setSpecialTab] = useState<SpecialInventoryTab | "all">("all");
+  const wfVehTab = primaryTab === "warframesVehicles" ? inventorySubtab as WarframesVehiclesTab : "all";
+  const companionsTab = primaryTab === "companions" ? inventorySubtab as CompanionsTab : "all";
+  const specialTab = primaryTab === "special" ? inventorySubtab as SpecialInventoryTab | "all" : "all";
+  const weaponClassTab = primaryTab === "weapons" ? inventorySubtab as WeaponClassTab : "all";
+  const setInventorySubtab = (next: SpecialistBrowseState<"inventory">["inventorySubtab"]) => updateBrowse({ inventorySubtab: next });
+  const [weaponTypeScope, setWeaponTypeScope] = useState<InventoryWeaponTypeFilterScope | null>(null);
+  const weaponTypeFilters = inventoryWeaponTypeFiltersForBrowse(codexRelease.browse, weaponTypeScope);
 
-  const [weaponClassTab, setWeaponClassTab] = useState<WeaponClassTab>("all");
-  const [weaponTypeFilters, setWeaponTypeFilters] = useState<Partial<Record<string, TagFilterState>>>({});
+  function updateWeaponTypeFilters(update: (current: typeof weaponTypeFilters) => InventoryWeaponTypeFilterScope["filters"]) {
+    setWeaponTypeScope((current) => ({
+      weaponClass: weaponClassTab,
+      filters: update(inventoryWeaponTypeFiltersForBrowse(codexRelease.browse, current)),
+    }));
+  }
   const [safeToSellProtections, setSafeToSellProtections] = useState<Record<SafeToSellProtectionKey, boolean>>(
     DEFAULT_SAFE_TO_SELL_PROTECTIONS,
   );
-  const [safeToSellViewMode, setSafeToSellViewMode] = useState<SafeToSellViewMode>("all");
-  const [safeToSellOwnedOnly, setSafeToSellOwnedOnly] = useState(false);
   const [visibleColumns, setVisibleColumns] = useState<InventoryColumnKey[]>(() =>
     loadVisibleInventoryColumns(),
   );
   const [selectedRowIds, setSelectedRowIds] = useState<Set<string>>(() => new Set());
   const [columnMenuOpen, setColumnMenuOpen] = useState(false);
-  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
-  const [actionsMenuOpen, setActionsMenuOpen] = useState(false);
+  const bulkButtonRef = useRef<HTMLButtonElement>(null);
+  const [bulkSelection, setBulkSelection] = useState<InventoryBulkSelection | null>(null);
+  const [bulkUndo, setBulkUndo] = useState<InventoryBulkUndo | null>(null);
+  const [bulkNotice, setBulkNotice] = useState<string | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -668,18 +676,18 @@ export default function Inventory() {
 
 
   function selectPrimaryTab(next: PrimaryTab) {
-    setPrimaryTab(next);
-
-    setWfVehTab("all");
-    setCompanionsTab("all");
-    setSpecialTab("all");
-
-    setWeaponTypeFilters({});
+    updateBrowse((current) => ({
+      primaryTab: next,
+      inventorySubtab: "all",
+      safeToSellViewMode: "all",
+      ownershipFilter: next === "safeToSell" && current.ownershipFilter !== "owned" ? "all" : current.ownershipFilter,
+    }));
+    setWeaponTypeScope(null);
   }
 
   function selectWeaponClass(next: WeaponClassTab) {
-    setWeaponClassTab(next);
-    setWeaponTypeFilters({});
+    setInventorySubtab(next);
+    setWeaponTypeScope(null);
   }
 
   const columnMeta = useMemo<Record<InventoryColumnKey, { label: string; width: string }>>(() => ({
@@ -705,23 +713,21 @@ export default function Inventory() {
   }
 
   function cycleSort(nextKey: SortKey, alternateKey?: SortKey) {
-    setSortKey((current) => {
-      if (current === nextKey && alternateKey) return alternateKey;
-      return nextKey;
-    });
+    updateBrowse(({ sortKey }) => ({ sortKey: sortKey === nextKey && alternateKey ? alternateKey : nextKey }));
   }
 
+  const canonicalCounts = useMemo(() => canonicalizeCatalogCounts(counts), [counts]);
   const baseRows = useMemo<Row[]>(() => {
     const staticRows = getBaseInventoryRows(Boolean(inventoryMeta));
     return staticRows.map((row) => {
-      const value = safeInt(counts[String(row.id)] ?? 0, 0);
+      const value = safeInt(canonicalCounts[getCanonicalCatalogId(String(row.id))] ?? 0, 0);
       const isVaulted = row.isPrime
         ? getFastPrimeAvailabilityStatus(String(row.id), worldState) === "vaulted"
         : false;
       if (value === row.value && isVaulted === row.isVaulted) return row;
       return { ...row, value, isVaulted };
     });
-  }, [counts, inventoryMeta, worldState]);
+  }, [canonicalCounts, inventoryMeta, worldState]);
 
   const rows = useMemo<Row[]>(() => {
     const q = normalize(query);
@@ -740,8 +746,6 @@ export default function Inventory() {
     list.sort((a, b) => {
       const aCount = a.value;
       const bCount = b.value;
-      const aMastered = checkMastered(mastered, overLevelMastered, String(a.id), a.path);
-      const bMastered = checkMastered(mastered, overLevelMastered, String(b.id), b.path);
 
       switch (sortKey) {
         case "za":
@@ -771,8 +775,8 @@ export default function Inventory() {
           break;
         }
         case "mastered-last": {
-          const am = aMastered ? 1 : 0,
-            bm = bMastered ? 1 : 0;
+          const am = Number(checkMastered(mastered, overLevelMastered, String(a.id), a.path));
+          const bm = Number(checkMastered(mastered, overLevelMastered, String(b.id), b.path));
           if (am !== bm) return am - bm;
           break;
         }
@@ -789,14 +793,14 @@ export default function Inventory() {
           break;
         }
         case "mr-asc": {
-          const am = ALL_BY_UNIQUE[a.path]?.masteryReq ?? 0;
-          const bm = ALL_BY_UNIQUE[b.path]?.masteryReq ?? 0;
+          const am = a.masteryReq;
+          const bm = b.masteryReq;
           if (am !== bm) return am - bm;
           break;
         }
         case "mr-desc": {
-          const am = ALL_BY_UNIQUE[a.path]?.masteryReq ?? 0;
-          const bm = ALL_BY_UNIQUE[b.path]?.masteryReq ?? 0;
+          const am = a.masteryReq;
+          const bm = b.masteryReq;
           if (am !== bm) return bm - am;
           break;
         }
@@ -809,126 +813,41 @@ export default function Inventory() {
     return list;
   }, [baseRows, mastered, overLevelMastered, query, sortKey]);
 
+  const reservedIds = useMemo(() => primaryTab !== "safeToSell" ? null : collectSafeToSellReservations({
+    goals: activeGoals,
+    goalRequirements: activeGoalNeedsByCatalogId.keys(),
+    syndicates,
+    rankCosts: SYNDICATE_VENDOR_CATALOG,
+    lookupItemIds: (name) => FULL_CATALOG.nameIndex[normalize(name)],
+    canonicalizeId: getCanonicalCatalogId,
+  }), [primaryTab, activeGoals, activeGoalNeedsByCatalogId, syndicates]);
+
+  const isSafeToSellVerificationBlocked = primaryTab === "safeToSell" && hasActiveGoals && !heavyCatalogMods;
   const sellSafetyById = useMemo(() => {
-    const map = new Map<string, SellSafetyInfo>();
+    const map = new Map<string, InventorySellSafetyInfo>();
     const index = getFastWeaponIngredientIndex();
-    if (primaryTab !== "safeToSell") {
-      for (const [key, weaponRecipeUses] of index.entries()) {
-        if (weaponRecipeUses.length > 0) {
-          map.set(key, {
-            protectionKeys: [],
-            weaponRecipeUses,
-            activeGoalNeeds: activeGoalNeedsByCatalogId.get(key) ?? [],
-          });
-        }
+    if (!reservedIds) {
+      for (const [key, weaponRecipeUses] of index) {
+        if (weaponRecipeUses.length > 0) map.set(key, { protectionReasons: [], weaponRecipeUses, activeGoalNeeds: activeGoalNeedsByCatalogId.get(key) ?? EMPTY_ARRAY });
       }
-      for (const [key, activeGoalNeeds] of activeGoalNeedsByCatalogId.entries()) {
-        if (activeGoalNeeds.length > 0 && !map.has(key)) {
-          map.set(key, { protectionKeys: [], weaponRecipeUses: [], activeGoalNeeds });
-        }
+      for (const [key, activeGoalNeeds] of activeGoalNeedsByCatalogId) {
+        if (!map.has(key)) map.set(key, { protectionReasons: [], weaponRecipeUses: EMPTY_ARRAY, activeGoalNeeds });
       }
       return map;
     }
-
     for (const row of rows) {
-      const key = String(row.id);
-      const weaponRecipeUses = index.get(key) ?? [];
-      const protectionKeys = getFastSafeToSellProtectionKeys(row.id);
-
-      map.set(key, {
-        protectionKeys,
-        weaponRecipeUses,
-        activeGoalNeeds: activeGoalNeedsByCatalogId.get(key) ?? [],
+      if (!isSafeToSellSlotBearingRow(row)) continue;
+      const canonical = getCanonicalCatalogId(String(row.id));
+      map.set(String(row.id), {
+        protectionReasons: getActiveSafeToSellProtectionReasons(getFastSafeToSellProtectionKeys(row.id), safeToSellProtections, reservedIds.has(canonical)),
+        weaponRecipeUses: index.get(canonical) ?? EMPTY_ARRAY,
+        activeGoalNeeds: activeGoalNeedsByCatalogId.get(canonical) ?? EMPTY_ARRAY,
       });
     }
-
     return map;
-  }, [primaryTab, rows, activeGoalNeedsByCatalogId]);
+  }, [reservedIds, rows, safeToSellProtections, activeGoalNeedsByCatalogId]);
 
-  const isSafeToSellVerificationBlocked =
-    primaryTab === "safeToSell" && hasActiveGoals && !heavyCatalogMods;
-
-  const safeToSellCandidateRows = useMemo(() => {
-    return primaryTab === "safeToSell" ? rows.filter(isSafeToSellSlotBearingRow) : [];
-  }, [primaryTab, rows]);
-
-  const safeToSellRows = useMemo(() => {
-    if (isSafeToSellVerificationBlocked) return [];
-    return safeToSellCandidateRows.filter((row) => {
-      const info = sellSafetyById.get(String(row.id));
-      const matchedProtections = info?.protectionKeys ?? [];
-      const hasGoalNeed = (info?.activeGoalNeeds.length ?? 0) > 0;
-      return !hasGoalNeed && !matchedProtections.some((key) => safeToSellProtections[key]);
-    });
-  }, [isSafeToSellVerificationBlocked, safeToSellCandidateRows, safeToSellProtections, sellSafetyById]);
-
-  const protectedFromSellRows = useMemo(() => {
-    return safeToSellCandidateRows.filter((row) => {
-      const info = sellSafetyById.get(String(row.id));
-      const matchedProtections = info?.protectionKeys ?? [];
-      return matchedProtections.some((key) => safeToSellProtections[key]);
-    });
-  }, [safeToSellCandidateRows, safeToSellProtections, sellSafetyById]);
-
-  const safeToSellDisplayRows = useMemo(() => {
-    let rowsForDisplay = safeToSellCandidateRows;
-
-    if (safeToSellOwnedOnly) {
-      rowsForDisplay = rowsForDisplay.filter((row) => safeInt(counts[String(row.id)] ?? 0, 0) > 0);
-    }
-
-    const allowedIds = new Set(rowsForDisplay.map((row) => String(row.id)));
-
-    if (safeToSellViewMode === "safe") {
-      return safeToSellRows.filter((row) => allowedIds.has(String(row.id)));
-    }
-    if (safeToSellViewMode === "protected") {
-      return protectedFromSellRows.filter((row) => allowedIds.has(String(row.id)));
-    }
-    return rowsForDisplay;
-  }, [
-    counts,
-    protectedFromSellRows,
-    safeToSellCandidateRows,
-    safeToSellOwnedOnly,
-    safeToSellRows,
-    safeToSellViewMode,
-  ]);
-
-  const safeToSellSafeCount = useMemo(() => {
-    if (!safeToSellOwnedOnly) return safeToSellRows.length;
-    return safeToSellRows.filter((row) => safeInt(counts[String(row.id)] ?? 0, 0) > 0).length;
-  }, [counts, safeToSellOwnedOnly, safeToSellRows]);
-
-  const safeToSellProtectedCount = useMemo(() => {
-    if (!safeToSellOwnedOnly) return protectedFromSellRows.length;
-    return protectedFromSellRows.filter((row) => safeInt(counts[String(row.id)] ?? 0, 0) > 0).length;
-  }, [counts, protectedFromSellRows, safeToSellOwnedOnly]);
-
-  const activeSafeToSellProtectionCount = useMemo(
-    () =>
-      (Object.keys(safeToSellProtections) as SafeToSellProtectionKey[]).filter((key) => safeToSellProtections[key]).length,
-    [safeToSellProtections],
-  );
-
-  const availableCompanionTabs = useMemo(() => {
-    const available = new Set<CompanionsTab>(["all"]);
-    for (const row of rows) {
-      if (!row.cls.groups.has("companions")) continue;
-      if (row.cls.groups.has("components")) continue;
-      for (const sub of row.cls.companionsSub) {
-        available.add(sub);
-      }
-    }
-    return available;
-  }, [rows]);
-
-  useEffect(() => {
-    if (companionsTab !== "all" && !availableCompanionTabs.has(companionsTab)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setCompanionsTab("all");
-    }
-  }, [companionsTab, availableCompanionTabs]);
+  const activeSafeToSellProtectionCount = OPTIONAL_SELL_PROTECTIONS.filter((key) => safeToSellProtections[key]).length + 1;
 
   // 5.2: Ownership + availability filter applied after category filtering
   // (computationally expensive filters run only on already-filtered set)
@@ -959,7 +878,7 @@ export default function Inventory() {
     }
 
     if (primaryTab === "safeToSell") {
-      return safeToSellDisplayRows;
+      return rows.filter((row) => isSafeToSellSlotBearingRow(row) && (!safeToSellOwnedOnly || row.value > 0));
     }
 
     // All includes every displayable inventory category.
@@ -1007,6 +926,7 @@ export default function Inventory() {
     }
 
     // Weapons — exclude blueprints/parts
+    const { included, excluded } = splitTagFilterState(weaponTypeFilters);
     return rows.filter((r) => {
       if (!r.cls.groups.has("weapons")) return false;
       if (r.cls.groups.has("components")) return false;
@@ -1017,11 +937,10 @@ export default function Inventory() {
 
       // Type sub-filter (not applicable to companion tab or all tab)
       if (
-        Object.keys(weaponTypeFilters).length > 0 &&
+        (included.length > 0 || excluded.length > 0) &&
         weaponClassTab !== "companion" &&
         weaponClassTab !== "all"
       ) {
-        const { included, excluded } = splitTagFilterState(weaponTypeFilters);
         const types = r.cls.weaponTypesByClass[weaponClassTab];
         if (!types || types.size === 0) return false;
         const normalizedTypes = Array.from(types).map((t) => normalize(t));
@@ -1033,7 +952,7 @@ export default function Inventory() {
     });
   }, [
     rows,
-    safeToSellDisplayRows,
+    safeToSellOwnedOnly,
     primaryTab,
     wfVehTab,
     companionsTab,
@@ -1043,17 +962,15 @@ export default function Inventory() {
   ]);
 
   // 5.2: Apply additional filters after category tab filtering
-  const finalFiltered = useMemo(() => {
+  const matchingRows = useMemo(() => {
     let result = filtered;
 
     if (primaryTab !== "safeToSell") {
       // Ownership / mastery filter
       if (ownershipFilter === "owned") {
-        result = result.filter((r) => safeInt(counts[String(r.id)] ?? 0, 0) > 0);
+        result = result.filter((r) => r.value > 0);
       } else if (ownershipFilter === "unowned") {
-        result = result.filter(
-          (r) => safeInt(counts[String(r.id)] ?? 0, 0) === 0,
-        );
+        result = result.filter((r) => r.value === 0);
       } else if (ownershipFilter === "mastered") {
         result = result.filter((r) =>
           checkMastered(mastered, overLevelMastered, String(r.id), r.path),
@@ -1124,7 +1041,10 @@ export default function Inventory() {
     }
 
     if (goalsOnly) {
-      result = result.filter((r) => goalByCatalogId.has(String(r.id)) || activeGoalNeedsByCatalogId.has(String(r.id)));
+      result = result.filter((r) => {
+        const id = getCanonicalCatalogId(String(r.id));
+        return goalByCatalogId.has(id) || activeGoalNeedsByCatalogId.has(id);
+      });
     }
 
     if (tableReleaseFilterMode !== "all") {
@@ -1155,7 +1075,6 @@ export default function Inventory() {
     showAvailableNow,
     showAvailableOnly,
     variantFilters,
-    counts,
     mastered,
     overLevelMastered,
     evaluateSourceAccess,
@@ -1171,6 +1090,22 @@ export default function Inventory() {
     codexResolvedRange.valid,
     matchesCodexCid,
   ]);
+
+  const { finalFiltered, safeToSellSafeCount, safeToSellProtectedCount } = useMemo(() => {
+    if (primaryTab !== "safeToSell") return { finalFiltered: matchingRows, safeToSellSafeCount: 0, safeToSellProtectedCount: 0 };
+    const scopedRows: Row[] = [];
+    let safeToSellSafeCount = 0;
+    let safeToSellProtectedCount = 0;
+    for (const row of matchingRows) {
+      const info = sellSafetyById.get(String(row.id));
+      const protectedItem = (info?.protectionReasons.length ?? 0) > 0;
+      const safe = info && !protectedItem && !isSafeToSellVerificationBlocked && row.value > 0;
+      if (safe) safeToSellSafeCount++;
+      if (protectedItem) safeToSellProtectedCount++;
+      if ((safeToSellViewMode === "safe" && safe) || (safeToSellViewMode === "protected" && protectedItem)) scopedRows.push(row);
+    }
+    return { finalFiltered: safeToSellViewMode === "all" ? matchingRows : scopedRows, safeToSellSafeCount, safeToSellProtectedCount };
+  }, [primaryTab, matchingRows, sellSafetyById, isSafeToSellVerificationBlocked, safeToSellViewMode]);
 
   const visibleTableColumns = useMemo(() => {
     const ensured = visibleColumns.includes("item")
@@ -1202,10 +1137,8 @@ export default function Inventory() {
 
   function resetColumnFilters() {
     setTableTypeFilter("all");
-    setTableAccessFilter("all");
     setTableMrFilterMode("all");
     setTableMrFilterValue("");
-    setTableMasteredFilter("all");
     setTableReleaseFilterMode("all");
     setTableReleaseFilterValue("");
   }
@@ -1228,18 +1161,12 @@ export default function Inventory() {
   }
 
   function clearAllFilters() {
-    selectPrimaryTab("all");
-    setWeaponClassTab("all");
-    setOwnershipFilter("all");
+    updateBrowse({ query: "", primaryTab: "all", inventorySubtab: "all", ownershipFilter: "all", variantFilters: {}, tableAccessFilter: "all", tableMasteredFilter: "all", safeToSellViewMode: "all", releaseFilter: { mode: "any" } });
     setGoalsOnly(false);
     setShowAvailableNow(false);
     setShowAvailableOnly(false);
-    setVariantFilters({});
-    setWeaponTypeFilters({});
+    setWeaponTypeScope(null);
     setSafeToSellProtections(DEFAULT_SAFE_TO_SELL_PROTECTIONS);
-    setSafeToSellViewMode("all");
-    setSafeToSellOwnedOnly(false);
-    codexRelease.setReleaseFilter({ mode: "any" });
     resetColumnFilters();
   }
 
@@ -1291,49 +1218,6 @@ export default function Inventory() {
     });
   }
 
-  function clearSelectedRows() {
-    setSelectedRowIds(new Set());
-    setActionsMenuOpen(false);
-  }
-
-  function applyToSelectedRows(run: (row: Row) => void) {
-    for (const row of finalFiltered) {
-      if (selectedRowIds.has(String(row.id))) run(row);
-    }
-    clearSelectedRows();
-  }
-
-  function applySelectedCountUpdate() {
-    const input = window.prompt("Set count for selected items:", "1");
-    if (input === null) return;
-    const nextCount = Math.max(0, safeInt(input, 0));
-    applyToSelectedRows((row) => setCount(String(row.id), nextCount));
-  }
-
-  function applySelectedGoalAdd() {
-    applyToSelectedRows((row) => {
-      if (!goalByCatalogId.has(String(row.id))) addGoalItem(String(row.id), 1);
-    });
-  }
-
-  function applySelectedGoalRemove() {
-    applyToSelectedRows((row) => {
-      const goal = goalByCatalogId.get(String(row.id));
-      if (goal) removeGoal(goal.id);
-    });
-  }
-
-  function applySelectedMastery(marked: boolean) {
-    applyToSelectedRows((row) => {
-      if (!row.isMasterable) return;
-      if (row.isOverLevel) {
-        setOverLevelMastered(String(row.id), marked);
-      } else {
-        setMastered(String(row.id), marked);
-      }
-    });
-  }
-
   // -------- Virtualization (manual, no deps) --------
   // Fixed row height; keep consistent with the row layout below.
   const ROW_H = 56;
@@ -1354,6 +1238,7 @@ export default function Inventory() {
     primaryTab,
     wfVehTab,
     companionsTab,
+    specialTab,
     weaponClassTab,
     weaponTypeFilters,
     safeToSellProtections,
@@ -1384,11 +1269,26 @@ export default function Inventory() {
 
   // -----------------------------------------------
 
-  const totalHeight = finalFiltered.length * ROW_H;
-  const slice = finalFiltered.slice(vw.start, vw.end);
-  const translateY = vw.start * ROW_H;
+  function restoreBulkFocus() {
+    requestAnimationFrame(() => {
+      const button = bulkButtonRef.current;
+      if (button && !button.disabled) button.focus({ preventScroll: true });
+      else scrollportRef.current?.focus({ preventScroll: true });
+    });
+  }
+
+  function openBulkReview() {
+    setColumnMenuOpen(false);
+    setBulkSelection({
+      rows: finalFiltered,
+      selectedIds: selectedRowIds,
+      visibleIds: captureVisibleInventoryRows(scrollportRef.current),
+      scopeEpoch: getStorageScopeEpoch(),
+    });
+  }
 
   const activeFilters: CollectionActiveFilter[] = [];
+  if (query.trim()) activeFilters.push({ id: "search", label: `Search: ${query}`, onRemove: () => updateBrowse({ query: "" }) });
   const addTagFilter = (id: string, label: string, state: TagFilterState | undefined, onRemove: () => void) => {
     if (state) activeFilters.push({ id, label: `${label} ${state === "include" ? "included" : "excluded"}`, onRemove });
   };
@@ -1408,7 +1308,7 @@ export default function Inventory() {
                 : "Railjack";
     activeFilters.push({ id: "primary-category", label: `Category: ${label}`, onRemove: () => selectPrimaryTab("all") });
   }
-  if (ownershipFilter !== "all") {
+  if (primaryTab !== "safeToSell" && ownershipFilter !== "all") {
     const label = ownershipFilter === "mastered" ? "Mastered" : ownershipFilter === "owned" ? "Owned" : "Unowned";
     activeFilters.push({ id: "ownership", label, onRemove: () => setOwnershipFilter("all") });
   }
@@ -1424,14 +1324,14 @@ export default function Inventory() {
   }
   if (primaryTab === "warframesVehicles" && wfVehTab !== "all") {
     const label = wfVehTab === "warframes" ? "Warframes" : wfVehTab === "archwings" ? "Archwings" : "Necramechs";
-    activeFilters.push({ id: "warframe-vehicle-subcategory", label: `Type: ${label}`, onRemove: () => setWfVehTab("all") });
+    activeFilters.push({ id: "warframe-vehicle-subcategory", label: `Type: ${label}`, onRemove: () => setInventorySubtab("all") });
   }
   if (primaryTab === "companions" && companionsTab !== "all") {
-    activeFilters.push({ id: "companion-subcategory", label: `Companion: ${titleCase(companionsTab)}`, onRemove: () => setCompanionsTab("all") });
+    activeFilters.push({ id: "companion-subcategory", label: `Companion: ${titleCase(companionsTab)}`, onRemove: () => setInventorySubtab("all") });
   }
   if (primaryTab === "weapons") {
     for (const [type, state] of Object.entries(weaponTypeFilters) as Array<[string, TagFilterState]>) {
-      addTagFilter(`weapon-type-${type}`, `Weapon type: ${titleCase(type)}`, state, () => setWeaponTypeFilters((current) => { const next = { ...current }; delete next[type]; return next; }));
+      addTagFilter(`weapon-type-${type}`, `Weapon type: ${titleCase(type)}`, state, () => updateWeaponTypeFilters((current) => { const next = { ...current }; delete next[type]; return next; }));
     }
   }
   if (tableTypeFilter !== "all") activeFilters.push({ id: "table-type", label: `Type: ${tableTypeFilter}`, onRemove: () => setTableTypeFilter("all") });
@@ -1460,8 +1360,8 @@ export default function Inventory() {
   }
   if (primaryTab === "safeToSell") {
     if (safeToSellViewMode !== "all") activeFilters.push({ id: "safe-view", label: safeToSellViewMode === "safe" ? "Safe only" : "Protected only", onRemove: () => setSafeToSellViewMode("all") });
-    if (safeToSellOwnedOnly) activeFilters.push({ id: "safe-owned", label: "Owned only", onRemove: () => setSafeToSellOwnedOnly(false) });
-    for (const key of Object.keys(SAFE_TO_SELL_PROTECTION_META) as SafeToSellProtectionKey[]) {
+    if (safeToSellOwnedOnly) activeFilters.push({ id: "safe-owned", label: "Owned stock only", onRemove: () => setOwnershipFilter("all") });
+    for (const key of OPTIONAL_SELL_PROTECTIONS) {
       if (safeToSellProtections[key] !== DEFAULT_SAFE_TO_SELL_PROTECTIONS[key]) {
         activeFilters.push({
           id: `safe-rule-${key}`,
@@ -1479,6 +1379,15 @@ export default function Inventory() {
 
   return (
     <section aria-labelledby="inventory-page-title" className="flex min-h-0 flex-1 flex-col gap-2 lg:h-full">
+      {bulkSelection && (
+        <InventoryBulkDialog selection={bulkSelection} returnFocusRef={bulkButtonRef} onCancel={() => setBulkSelection(null)} onApply={(undo) => {
+          setBulkUndo(undo);
+          setBulkNotice(`Updated ${undo.itemCount.toLocaleString()} ${undo.itemCount === 1 ? "item" : "items"}.`);
+          setSelectedRowIds(new Set());
+          setBulkSelection(null);
+          restoreBulkFocus();
+        }} />
+      )}
       <WorkspaceCommandBar className="relative z-30 shrink-0 space-y-2 p-2 sm:p-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -1498,40 +1407,42 @@ export default function Inventory() {
               {codexRelease.handoffContext ? "← Back to Codex" : "← Full Codex"}
             </button>
           </div>
-          <span
-            aria-label={`${finalFiltered.length.toLocaleString()} inventory rows`}
-            className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-0.5 text-xs tabular-nums text-[color:var(--wf-text-muted)]"
-          >
-            {finalFiltered.length.toLocaleString()} item{finalFiltered.length === 1 ? "" : "s"} · {ownedShownCount.toLocaleString()} owned
-          </span>
+          <CollectionResultCount matching={finalFiltered.length} total={baseRows.length} owned={ownedShownCount} />
         </div>
 
         <InventorySearchAndBulkBar
           query={query}
-          setQuery={setQuery}
+          setQuery={(value) => updateBrowse({ query: value }, "replace")}
           activeFilterCount={activeFilters.length}
           filtersExpanded={filtersExpanded}
-          setFiltersExpanded={setFiltersExpanded}
-          allDisplayedChecked={allDisplayedChecked}
-          toggleDisplayedSelection={toggleDisplayedSelection}
-          selectedDisplayedCount={selectedDisplayedCount}
-          actionsMenuOpen={actionsMenuOpen}
-          setActionsMenuOpen={setActionsMenuOpen}
-          applySelectedGoalAdd={applySelectedGoalAdd}
-          applySelectedGoalRemove={applySelectedGoalRemove}
-          applySelectedCountUpdate={applySelectedCountUpdate}
-          applySelectedMastery={applySelectedMastery}
+          onToggleFilters={() => setFiltersExpanded((open) => !open)}
+          allMatchingSelected={allDisplayedChecked}
+          toggleMatchingSelection={toggleDisplayedSelection}
+          selectedCount={selectedDisplayedCount}
+          matchingCount={finalFiltered.length}
+          bulkButtonRef={bulkButtonRef}
+          onOpenBulk={openBulkReview}
           sortKey={sortKey}
-          setSortKey={setSortKey}
+          setSortKey={(value) => updateBrowse({ sortKey: value })}
           columnMenuOpen={columnMenuOpen}
-          setColumnMenuOpen={setColumnMenuOpen}
+          onToggleColumns={() => setColumnMenuOpen((open) => !open)}
           visibleTableColumns={visibleTableColumns}
           toggleColumn={toggleColumn}
           columnMeta={columnMeta}
-          finalFilteredLength={finalFiltered.length}
-          moreMenuOpen={moreMenuOpen}
-          setMoreMenuOpen={setMoreMenuOpen}
         />
+        {bulkNotice && (
+          <div className="flex flex-wrap items-center gap-2 px-1 text-sm text-[color:var(--wf-text-muted)]">
+            <p role="status">{bulkNotice}</p>
+            {bulkUndo && (
+              <WorkspaceAction className="min-h-11 text-xs" onClick={() => {
+                const restored = bulkUndo.restore();
+                setBulkUndo(null);
+                setBulkNotice(restored ? "Restored the exact pre-bulk snapshot." : "Cannot undo: inventory, mastery, or goal data has changed since the bulk action.");
+                restoreBulkFocus();
+              }}>Undo bulk change</WorkspaceAction>
+            )}
+          </div>
+        )}
 
         <CollectionModeBand className="overflow-x-auto border-b-0 bg-transparent px-0 py-0" segmentedClassName="!w-max !min-w-full !flex-nowrap">
           <TabButton
@@ -1607,8 +1518,8 @@ export default function Inventory() {
               <PillButton label="Unowned" active={ownershipFilter === "unowned"} onClick={() => setOwnershipFilter(ownershipFilter === "unowned" ? "all" : "unowned")} />
               <PillButton label="Unmastered" active={tableMasteredFilter === "unmastered"} onClick={() => setTableMasteredFilter(tableMasteredFilter === "unmastered" ? "all" : "unmastered")} />
               <PillButton label="In Goals" active={goalsOnly} onClick={() => setGoalsOnly((v) => !v)} />
-              <FilterTagButton label="Prime" state={variantFilters.prime} title="Toggle Prime items" onClick={() => toggleVariantFilter("prime")} />
-              <FilterTagButton label="Vaulted" state={variantFilters.vaulted} title="Toggle Vaulted items" onClick={() => toggleVariantFilter("vaulted")} />
+              <CollectionTagChip label="Prime" state={variantFilters.prime} onClick={() => toggleVariantFilter("prime")} />
+              <CollectionTagChip label="Vaulted" state={variantFilters.vaulted} onClick={() => toggleVariantFilter("vaulted")} />
             </div>
           )}
         </div>
@@ -1627,7 +1538,7 @@ export default function Inventory() {
           {primaryTab === "special" && (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {(["all", "kdrives", "archonShards", "amps", "companionClaws", "forma"] as const).map((tab) => (
-                <PillButton key={tab} label={tab === "all" ? "All special" : tab === "archonShards" ? "Archon Shards" : tab === "companionClaws" ? "Companion Claws" : tab === "kdrives" ? "K-Drives" : tab.charAt(0).toUpperCase() + tab.slice(1)} active={specialTab === tab} onClick={() => setSpecialTab(tab)} />
+                <PillButton key={tab} label={tab === "all" ? "All special" : tab === "archonShards" ? "Archon Shards" : tab === "companionClaws" ? "Companion Claws" : tab === "kdrives" ? "K-Drives" : tab.charAt(0).toUpperCase() + tab.slice(1)} active={specialTab === tab} onClick={() => setInventorySubtab(tab)} />
               ))}
             </div>
           )}
@@ -1654,8 +1565,8 @@ export default function Inventory() {
               ) : null}
               <CollectionRefineGroup label="Prime & vaulted">
                 <div className="flex flex-wrap gap-2">
-                  <FilterTagButton label="Prime" state={variantFilters.prime} title={variantFilters.prime === "include" ? "Showing Prime items only. Click again to exclude them." : variantFilters.prime === "exclude" ? "Prime items are excluded. Click again to clear." : "Click to show Prime items only."} onClick={() => toggleVariantFilter("prime")} />
-                  <FilterTagButton label="Vaulted" state={variantFilters.vaulted} title={variantFilters.vaulted === "include" ? "Showing vaulted items only. Click again to exclude them." : variantFilters.vaulted === "exclude" ? "Vaulted items are excluded. Click again to clear." : "Click to show vaulted items only."} onClick={() => toggleVariantFilter("vaulted")} />
+                  <CollectionTagChip label="Prime" state={variantFilters.prime} onClick={() => toggleVariantFilter("prime")} />
+                  <CollectionTagChip label="Vaulted" state={variantFilters.vaulted} onClick={() => toggleVariantFilter("vaulted")} />
                 </div>
               </CollectionRefineGroup>
               <div className="min-w-0 xl:col-span-2">
@@ -1760,7 +1671,7 @@ export default function Inventory() {
                     Object.keys(weaponTypeFilters).length > 0 ? (
                       <button
                         className="text-xs text-[color:var(--wf-text)] underline hover:text-[color:var(--wf-text-strong)]"
-                        onClick={() => setWeaponTypeFilters({})}
+                        onClick={() => setWeaponTypeScope(null)}
                       >
                         Clear type filters
                       </button>
@@ -1771,19 +1682,12 @@ export default function Inventory() {
                     {weaponTypeOptions.map((t) => {
                       const state = weaponTypeFilters[t];
                       return (
-                        <FilterTagButton
+                        <CollectionTagChip
                           key={t}
                           label={titleCase(t)}
                           state={state}
-                          title={
-                            state === "include"
-                              ? `Including ${titleCase(t)}. Click again to exclude it.`
-                              : state === "exclude"
-                                ? `Excluding ${titleCase(t)}. Click again to clear it.`
-                                : `Click to include ${titleCase(t)}.`
-                          }
                           onClick={() => {
-                            setWeaponTypeFilters((prev) => {
+                            updateWeaponTypeFilters((prev) => {
                               const nextState = cycleTagFilterState(prev[t]);
                               const next = { ...prev };
                               if (!nextState) delete next[t];
@@ -1804,22 +1708,22 @@ export default function Inventory() {
                 <SubTabButton
                   label="All"
                   active={wfVehTab === "all"}
-                  onClick={() => setWfVehTab("all")}
+                  onClick={() => setInventorySubtab("all")}
                 />
                 <SubTabButton
                   label="Warframes"
                   active={wfVehTab === "warframes"}
-                  onClick={() => setWfVehTab("warframes")}
+                  onClick={() => setInventorySubtab("warframes")}
                 />
                 <SubTabButton
                   label="Archwings"
                   active={wfVehTab === "archwings"}
-                  onClick={() => setWfVehTab("archwings")}
+                  onClick={() => setInventorySubtab("archwings")}
                 />
                 <SubTabButton
                   label="Necramechs"
                   active={wfVehTab === "necramechs"}
-                  onClick={() => setWfVehTab("necramechs")}
+                  onClick={() => setInventorySubtab("necramechs")}
                 />
               </CollectionChipRail>
             </CollectionRefineBand>
@@ -1829,42 +1733,42 @@ export default function Inventory() {
                 <SubTabButton
                   label="All"
                   active={companionsTab === "all"}
-                  onClick={() => setCompanionsTab("all")}
+                  onClick={() => setInventorySubtab("all")}
                 />
                 <SubTabButton
                   label="Hound"
                   active={companionsTab === "hound"}
-                  onClick={() => setCompanionsTab("hound")}
+                  onClick={() => setInventorySubtab("hound")}
                 />
                 <SubTabButton
                   label="Kavat"
                   active={companionsTab === "kavat"}
-                  onClick={() => setCompanionsTab("kavat")}
+                  onClick={() => setInventorySubtab("kavat")}
                 />
                 <SubTabButton
                   label="Kubrow"
                   active={companionsTab === "kubrow"}
-                  onClick={() => setCompanionsTab("kubrow")}
+                  onClick={() => setInventorySubtab("kubrow")}
                 />
                 <SubTabButton
                   label="Predasite"
                   active={companionsTab === "predasite"}
-                  onClick={() => setCompanionsTab("predasite")}
+                  onClick={() => setInventorySubtab("predasite")}
                 />
                 <SubTabButton
                   label="Vulpaphyla"
                   active={companionsTab === "vulpaphyla"}
-                  onClick={() => setCompanionsTab("vulpaphyla")}
+                  onClick={() => setInventorySubtab("vulpaphyla")}
                 />
                 <SubTabButton
                   label="Moa"
                   active={companionsTab === "moa"}
-                  onClick={() => setCompanionsTab("moa")}
+                  onClick={() => setInventorySubtab("moa")}
                 />
                 <SubTabButton
                   label="Sentinel"
                   active={companionsTab === "sentinel"}
-                  onClick={() => setCompanionsTab("sentinel")}
+                  onClick={() => setInventorySubtab("sentinel")}
                 />
               </CollectionChipRail>
             </CollectionRefineBand>
@@ -1898,7 +1802,7 @@ export default function Inventory() {
                     <PillButton
                       label="Owned only"
                       active={safeToSellOwnedOnly}
-                      onClick={() => setSafeToSellOwnedOnly((value) => !value)}
+                      onClick={() => setOwnershipFilter(safeToSellOwnedOnly ? "all" : "owned")}
                     />
                   </div>
                 </div>
@@ -1915,7 +1819,11 @@ export default function Inventory() {
                   </div>
 
                   <div className="grid gap-2 sm:grid-cols-2 2xl:grid-cols-3">
-                    {(Object.keys(SAFE_TO_SELL_PROTECTION_META) as SafeToSellProtectionKey[]).map((key) => (
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">
+                      <p className="font-semibold text-[color:var(--wf-text-strong)]">Always protect: {RESERVED_SELL_PROTECTION.label}</p>
+                      <p>{RESERVED_SELL_PROTECTION.description}</p>
+                    </div>
+                    {OPTIONAL_SELL_PROTECTIONS.map((key) => (
                       <SafeToSellRuleChip
                         key={key}
                         label={SAFE_TO_SELL_PROTECTION_META[key].label}
@@ -1940,43 +1848,14 @@ export default function Inventory() {
             sortKey={sortKey}
             cycleSort={cycleSort}
             columnMeta={columnMeta}
-            allDisplayedChecked={allDisplayedChecked}
-            toggleDisplayedSelection={toggleDisplayedSelection}
-            selectedDisplayedCount={selectedDisplayedCount}
-            actionsMenuOpen={actionsMenuOpen}
-            setActionsMenuOpen={setActionsMenuOpen}
-            applySelectedGoalAdd={applySelectedGoalAdd}
-            applySelectedGoalRemove={applySelectedGoalRemove}
-            applySelectedCountUpdate={applySelectedCountUpdate}
-            applySelectedMastery={applySelectedMastery}
-            tableTypeFilter={tableTypeFilter}
-            setTableTypeFilter={setTableTypeFilter}
-            tableTypeOptions={tableTypeOptions}
-            tableReleaseFilterMode={tableReleaseFilterMode}
-            setTableReleaseFilterMode={setTableReleaseFilterMode}
-            tableReleaseFilterValue={tableReleaseFilterValue}
-            setTableReleaseFilterValue={setTableReleaseFilterValue}
-            tableAccessFilter={tableAccessFilter}
-            setTableAccessFilter={setTableAccessFilter}
-            tableMrFilterMode={tableMrFilterMode}
-            setTableMrFilterMode={setTableMrFilterMode}
-            tableMrFilterValue={tableMrFilterValue}
-            setTableMrFilterValue={setTableMrFilterValue}
-            tableMrOptions={tableMrOptions}
-            tableMasteredFilter={tableMasteredFilter}
-            setTableMasteredFilter={setTableMasteredFilter}
             rowsAnchorRef={rowsAnchorRef}
-            totalHeight={totalHeight}
-            translateY={translateY}
-            slice={slice}
+            windowStart={vw.start}
+            windowEnd={vw.end}
             allRows={finalFiltered}
-            finalFilteredLength={finalFiltered.length}
             rowHeight={ROW_H}
             goalByCatalogId={goalByCatalogId}
             sellSafetyById={sellSafetyById}
-            safeToSellProtections={safeToSellProtections}
-            selectedDetailId={null}
-            setSelectedDetailId={openItemDossier}
+            onOpenItem={openItemDossier}
             selectedRowIds={selectedRowIds}
             toggleRowSelection={toggleRowSelection}
             mastered={mastered}

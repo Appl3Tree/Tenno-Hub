@@ -76,7 +76,7 @@ function ActivityDetails({
                     <button
                         type="button"
                         onClick={() => onOpenNode!(activity.nodeId!)}
-                        className="inline-flex min-h-9 items-center rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] px-2.5 text-xs font-semibold text-[color:var(--wf-selection-text)] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+                        className="inline-flex min-h-11 items-center rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] px-2.5 text-xs font-semibold text-[color:var(--wf-selection-text)] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
                     >
                         View on Star Chart →
                     </button>

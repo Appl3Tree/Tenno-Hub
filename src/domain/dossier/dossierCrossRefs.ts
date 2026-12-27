@@ -58,7 +58,11 @@ import {
 } from "../catalog/modCatalog";
 import { isOverLevelWeapon } from "../catalog/overLevelWeapons";
 import { PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH } from "../catalog/primeInheritedParents";
-import type { RelicAvailabilityStatus } from "../catalog/relicAvailability";
+import {
+    formatRelicAvailabilityLabel,
+    type RelicAvailabilityLabel,
+    type RelicAvailabilityStatus,
+} from "../catalog/relicAvailability";
 import {
     getAllRelics,
     getRelicByKey,
@@ -775,23 +779,7 @@ async function encodeCompressedBuildPlannerUrl(payload: SharedBuildPayloadV1): P
 // 1. Relics Dossier Data
 // ---------------------------------------------------------------------------
 
-export type RelicDossierAvailabilityLabel =
-    | "Active"
-    | "Vaulted"
-    | "Prime Resurgence"
-    | "Available via Palladino"
-    | "Baro"
-    | "Retired"
-    | "Availability unverified";
-
-const RELIC_AVAILABILITY_LABELS: Record<RelicAvailabilityStatus, RelicDossierAvailabilityLabel> = {
-    available: "Active",
-    prime_resurgence: "Prime Resurgence",
-    baro: "Baro",
-    retired: "Retired",
-    vaulted: "Vaulted",
-    unknown: "Availability unverified",
-};
+export type RelicDossierAvailabilityLabel = RelicAvailabilityLabel;
 
 export interface RelicParentPrimeInfo {
     catalogId: CatalogId;
@@ -1130,7 +1118,7 @@ export function getRelicDossierData(
 
     const isEterna = relic.key === "requiem eterna";
     const rawAvailabilityStatus = isEterna ? "available" : getReconciledRelicAvailabilityStatus(relic.key, vaultTrader);
-    const availability = /^requiem\s+(?:i|ii|iii|iv)$/i.test(relic.key) ? "Available via Palladino" : RELIC_AVAILABILITY_LABELS[rawAvailabilityStatus];
+    const availability: RelicDossierAvailabilityLabel = formatRelicAvailabilityLabel(rawAvailabilityStatus, relic.key);
 
     const rewardsByRarity: Record<RelicRarity, RelicDossierRewardSlot[]> = {
         Common: [],

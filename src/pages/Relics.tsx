@@ -6,7 +6,13 @@ import IconUncommon from "../assets/rarity/IconUncommon.png";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { useTrackerStore } from "../store/store";
 import { getAllRelics, scoreRelicsForItems, type RelicEntry, type RelicReward } from "../domain/catalog/relicCatalog";
-import type { RelicAvailabilityStatus } from "../domain/catalog/relicAvailability";
+import {
+    formatRelicAvailabilityLabel,
+    getObservedMarketQuoteFreshness,
+    type RelicAvailabilityStatus,
+} from "../domain/catalog/relicAvailability";
+import { getRecordedOwnedStock } from "../domain/catalog/catalogIdentity";
+import { getOwnedCountForCatalogId } from "../domain/goals/catalogGoals";
 import { getReconciledRelicAvailabilityStatus } from "../domain/logic/acquisitionAvailability";
 import { buildRelicGoalItemIds } from "../domain/logic/relicGoalExpansion";
 import { isGoalActive, normalizeSharedCatalogGoals } from "../domain/logic/goalLeafPlan";
@@ -153,6 +159,8 @@ function RewardRow({
     search,
     marketIndex,
     rewardLookup,
+    ownedRewardCount,
+    quoteIsStale,
 }: {
     reward: RelicReward;
     refinement: RefinementTier;
@@ -160,6 +168,8 @@ function RewardRow({
     search: string;
     marketIndex: MarketPriceIndex | null;
     rewardLookup: RelicRewardPriceLookup;
+    ownedRewardCount: number;
+    quoteIsStale: boolean;
 }) {
     const rate = getRefinementDefinition(refinement).rates[reward.rarity] * 100;
     const isForma = /forma\s+blueprint/i.test(reward.itemName);
@@ -167,6 +177,7 @@ function RewardRow({
     const marketPrice = !isForma && marketIndex
         ? lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName })
         : null;
+    const validQuote = marketPrice && marketPrice.avgPrice !== null && marketPrice.avgPrice > 0 ? marketPrice : null;
 
     return (
         <div
@@ -191,23 +202,31 @@ function RewardRow({
                 />
             </div>
             <div className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] tabular-nums">
+                {ownedRewardCount > 0 ? (
+                    <span
+                        className="rounded border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-1 py-px text-[10px] font-semibold text-[color:var(--wf-success)]"
+                        title={`You already own ${ownedRewardCount} cop${ownedRewardCount === 1 ? "y" : "ies"} of this reward item`}
+                    >
+                        Owned ×{ownedRewardCount}
+                    </span>
+                ) : null}
                 {ducats > 0 ? (
-                    <span className="text-[color:var(--wf-accent-gold)]" title={`${ducats} Ducats`}>
+                    <span className="text-[color:var(--wf-accent-gold)]" title={`Primary in-game value: ${ducats} Ducats`}>
                         {ducats}D
                     </span>
                 ) : null}
-                {marketPrice && marketPrice.avgPrice !== null ? (
+                {validQuote ? (
                     <a
-                        href={marketPrice.marketUrl}
+                        href={validQuote.marketUrl}
                         target="_blank"
                         rel="noreferrer"
-                        title={formatMarketPriceTooltip(marketPrice, marketIndex?.generatedAtIso)}
+                        title={`${quoteIsStale ? "Stale observed quote — " : "Observed quote — "}${formatMarketPriceTooltip(validQuote, marketIndex?.generatedAtIso)}`}
                         className="rounded border border-[color:var(--wf-accent-border)]/60 bg-[color:var(--wf-accent-soft)] px-1 py-px text-[10px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
                     >
-                        ~{formatPlatPrice(marketPrice.avgPrice)}
+                        ~{formatPlatPrice(validQuote.avgPrice!)}{quoteIsStale ? "*" : ""}
                     </a>
                 ) : null}
-                <span className="text-[color:var(--wf-text-muted)]">
+                <span className="text-[color:var(--wf-text-muted)]" title={`Single-relic ${refinement} drop chance`}>
                     {rate.toFixed(2)}%
                 </span>
             </div>
@@ -229,7 +248,9 @@ function RelicCard({
     goalItems,
     availability,
     ownedCount,
+    stockRecorded,
     inventoryCounts,
+    inventoryState,
     search,
     showAllByDefault,
     farming,
@@ -244,7 +265,9 @@ function RelicCard({
     goalItems: Set<string>;
     availability: RelicAvailabilityStatus;
     ownedCount: number;
+    stockRecorded: boolean;
     inventoryCounts: Record<string, number>;
+    inventoryState: { counts: Record<string, number> };
     search: string;
     showAllByDefault: boolean;
     farming: boolean;
@@ -287,29 +310,28 @@ function RelicCard({
     const squadEff = rarestTarget ? calculateRelicEfficiency(refinement, rarestTarget.rarity, 4) : null;
     const expectedDucats = expectedDucatsPerRelic(relic.rewards, refinement, rewardLookup);
     const intactDucats = refinement === "Intact" ? expectedDucats : expectedDucatsPerRelic(relic.rewards, "Intact", rewardLookup);
-    const expectedPlat = marketIndex ? expectedPlatPerRelic(relic.rewards, refinement, rewardLookup) : null;
-    const intactPlat = marketIndex && refinement !== "Intact" ? expectedPlatPerRelic(relic.rewards, "Intact", rewardLookup) : expectedPlat;
-    const relicMarketPrice = marketIndex
+    const rawExpectedPlat = marketIndex ? expectedPlatPerRelic(relic.rewards, refinement, rewardLookup) : null;
+    const expectedPlat = rawExpectedPlat && rawExpectedPlat.expectedPlat > 0 ? rawExpectedPlat : null;
+    const rawIntactPlat = marketIndex && refinement !== "Intact" ? expectedPlatPerRelic(relic.rewards, "Intact", rewardLookup) : expectedPlat;
+    const intactPlat = rawIntactPlat && rawIntactPlat.expectedPlat > 0 ? rawIntactPlat : null;
+    const rawRelicMarketPrice = marketIndex
         ? lookupMarketPrice(marketIndex, { name: `${relic.displayName} ${refinement}` })
           ?? lookupMarketPrice(marketIndex, { name: `${relic.displayName} Intact` })
         : null;
+    const relicMarketPrice = rawRelicMarketPrice && rawRelicMarketPrice.avgPrice !== null && rawRelicMarketPrice.avgPrice > 0
+        ? rawRelicMarketPrice
+        : null;
+    const { isStale: quoteIsStale, snapshotLabel } = getObservedMarketQuoteFreshness(marketIndex, now);
 
     const resurgenceCountdown = formatCountdown(vaultTrader?.expiry, now);
     const resurgenceOffer = availability === "prime_resurgence" && vaultTrader && isWorldStateEntryActive(vaultTrader, now)
         ? vaultTrader.inventory.find((item) => new RegExp(`\\b${relic.tier}\\s+${relic.relicName}\\b`, "i").test(item.item ?? item.uniqueName ?? ""))
         : null;
     const ayaCostLabel = resurgenceOffer?.credits && resurgenceOffer.credits > 0 ? `${resurgenceOffer.credits} Aya` : "1 Aya";
-    const statusText = availability === "prime_resurgence"
-        ? "Prime Resurgence"
-        : availability === "baro"
-            ? "Baro Rotation"
-            : availability === "available"
-                ? "Available"
-                : availability === "vaulted"
-                    ? "Vaulted"
-                    : availability === "retired"
-                        ? "Retired"
-                        : "Unconfirmed";
+    const statusText = availability === "baro"
+        ? "Baro Rotation"
+        : formatRelicAvailabilityLabel(availability, relic.key);
+    const heldWhileNotFarmable = (availability === "vaulted" || availability === "retired") && stockRecorded && ownedCount > 0;
 
     return (
         <article
@@ -340,7 +362,7 @@ function RelicCard({
                         {ayaCostLabel} · {resurgenceCountdown}
                     </span>
                 ) : null}
-                {(availability === "available" || farming || relic.missions.length > 0) ? (
+                {(farming || (availability !== "vaulted" && availability !== "retired" && (availability === "available" || relic.missions.length > 0))) ? (
                     <button
                         type="button"
                         aria-pressed={farming}
@@ -357,7 +379,7 @@ function RelicCard({
             </header>
 
             <div className="mt-3 flex flex-wrap items-center gap-2 border-b border-[color:var(--wf-border-subtle)] pb-3">
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Owned</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Stock</span>
                 <button
                     type="button"
                     aria-label={`Decrease owned ${relic.displayName}`}
@@ -369,9 +391,11 @@ function RelicCard({
                 </button>
                 <span
                     className="min-w-8 text-center font-mono text-sm font-semibold tabular-nums text-[color:var(--wf-text-strong)]"
-                    title={`${activeOwned} ${refinement} · ${ownedCount} total across all refinements`}
+                    title={stockRecorded
+                        ? `${activeOwned} ${refinement} · ${ownedCount} total across all refinements`
+                        : "Relic stock unrecorded — use + to record owned copies"}
                 >
-                    {ownedCount}
+                    {stockRecorded ? ownedCount : "Unrecorded"}
                 </span>
                 <button
                     type="button"
@@ -382,41 +406,53 @@ function RelicCard({
                 >
                     +
                 </button>
-                {ownedCount > activeOwned ? (
+                {stockRecorded && ownedCount > activeOwned ? (
                     <span className="text-[11px] text-[color:var(--wf-text-dim)]">({activeOwned} {refinement})</span>
                 ) : null}
+                {heldWhileNotFarmable ? (
+                    <span
+                        className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]"
+                        title="Owned copies can still be opened in Void Fissures, even though this relic is not currently farmable."
+                    >
+                        Held · not farmable
+                    </span>
+                ) : null}
                 <div className="ml-auto flex flex-wrap items-center justify-end gap-2 font-mono text-[11px] tabular-nums">
-                    {expectedPlat ? (
-                        <span
-                            className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 font-semibold text-[color:var(--wf-accent-text)]"
-                            title={`Expected Platinum per ${refinement} relic from warframe.market averages (${expectedPlat.pricedSlots}/${expectedPlat.tradableSlots} tradable drops priced)`}
-                        >
-                            ~{formatPlatPrice(expectedPlat.expectedPlat)}/run
-                            {refinement !== "Intact" && intactPlat ? (
-                                <span className="ml-1 font-normal text-[color:var(--wf-text-muted)]">
-                                    (Intact ~{formatPlatPrice(intactPlat.expectedPlat)})
-                                </span>
-                            ) : null}
-                        </span>
-                    ) : null}
                     <span
                         className="text-[color:var(--wf-accent-gold)]"
-                        title={`Expected Ducats per ${refinement} relic (using exact per-part Ducat values)`}
+                        title={`Primary in-game value: expected Ducats per ${refinement} relic (exact per-part Ducats)`}
                     >
                         ~{expectedDucats.toFixed(1)}D
                         {refinement !== "Intact" ? (
                             <span className="ml-1 text-[color:var(--wf-text-dim)]">(Intact ~{intactDucats.toFixed(1)}D)</span>
                         ) : null}
                     </span>
-                    {relicMarketPrice && relicMarketPrice.avgPrice !== null ? (
+                    {expectedPlat ? (
+                        <span
+                            className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 font-semibold text-[color:var(--wf-accent-text)]"
+                            title={`${quoteIsStale ? "Stale observed quote" : "Observed quote"} from warframe.market (${expectedPlat.pricedSlots}/${expectedPlat.tradableSlots} tradable drops quoted${snapshotLabel ? ` · ${snapshotLabel}` : ""})`}
+                        >
+                            {quoteIsStale ? "Stale" : "Observed"} ~{formatPlatPrice(expectedPlat.expectedPlat)}/run
+                            {refinement !== "Intact" && intactPlat ? (
+                                <span className="ml-1 font-normal text-[color:var(--wf-text-muted)]">
+                                    (Intact ~{formatPlatPrice(intactPlat.expectedPlat)})
+                                </span>
+                            ) : null}
+                        </span>
+                    ) : (
+                        <span className="text-[color:var(--wf-text-dim)]" title="No recent observed warframe.market quote for this relic's tradable drops">
+                            No recent quote
+                        </span>
+                    )}
+                    {relicMarketPrice ? (
                         <a
                             href={relicMarketPrice.marketUrl}
                             target="_blank"
                             rel="noreferrer"
-                            title={`Unopened relic price — ${formatMarketPriceTooltip(relicMarketPrice, marketIndex?.generatedAtIso)}`}
+                            title={`Observed unopened relic quote — ${formatMarketPriceTooltip(relicMarketPrice, marketIndex?.generatedAtIso)}`}
                             className="text-[color:var(--wf-text-muted)] underline-offset-2 hover:text-[color:var(--wf-accent-text)] hover:underline"
                         >
-                            Relic ~{formatPlatPrice(relicMarketPrice.avgPrice)}
+                            Relic ~{formatPlatPrice(relicMarketPrice.avgPrice!)}{quoteIsStale ? "*" : ""}
                         </a>
                     ) : null}
                 </div>
@@ -452,13 +488,17 @@ function RelicCard({
 
             {rarestTarget && soloEff && squadEff ? (
                 <div className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">
-                    <span className="font-semibold text-[color:var(--wf-text-strong)]">{rarestTarget.rarity} target:</span>{" "}
-                    Solo ~{soloEff.expectedRuns.toFixed(1)} runs ({Math.round(soloEff.expectedTracesPerPlayer).toLocaleString()} traces) ·{" "}
-                    4-man Radshare ~{squadEff.expectedRuns.toFixed(1)} runs ({Math.round(squadEff.expectedTracesPerPlayer).toLocaleString()} traces)
+                    <span className="font-semibold text-[color:var(--wf-text-strong)]">{rarestTarget.rarity} target ({refinement}):</span>{" "}
+                    Solo {(soloEff.perRunProbability * 100).toFixed(1)}%/run (~{soloEff.expectedRuns.toFixed(1)} runs, {Math.round(soloEff.expectedTracesPerPlayer).toLocaleString()} Void Traces) ·{" "}
+                    4-player {refinement === "Radiant" ? "Radshare" : `${refinement} share`} (independent, 4× {refinement}): {(squadEff.perRunProbability * 100).toFixed(1)}%/run (~{squadEff.expectedRuns.toFixed(1)} runs, {Math.round(squadEff.expectedTracesPerPlayer).toLocaleString()} Void Traces/player)
                 </div>
             ) : null}
 
             <div className="mt-3 space-y-1">
+                <div className="flex items-center justify-between gap-2 px-1 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">
+                    <span>Possible drops (not owned)</span>
+                    <span>Single-relic odds</span>
+                </div>
                 {goalRewards.map((reward, index) => (
                     <RewardRow
                         key={`goal-${reward.itemName}-${index}`}
@@ -468,6 +508,8 @@ function RelicCard({
                         search={search}
                         marketIndex={marketIndex}
                         rewardLookup={rewardLookup}
+                        ownedRewardCount={reward.catalogId ? getOwnedCountForCatalogId(reward.catalogId, inventoryState) : 0}
+                        quoteIsStale={quoteIsStale}
                     />
                 ))}
                 {goalRewards.length === 0 ? (
@@ -481,7 +523,7 @@ function RelicCard({
                         onClick={() => setLocalExpanded((value) => !(value ?? showAllByDefault))}
                         className="min-h-10 px-1 text-xs font-medium text-[color:var(--wf-text-muted)] underline underline-offset-2 hover:text-[color:var(--wf-text-strong)]"
                     >
-                        {expanded ? "Hide other rewards" : `Show ${otherRewards.length} other rewards`}
+                        {expanded ? "Hide other possible rewards" : `Show ${otherRewards.length} other possible rewards`}
                     </button>
                 ) : null}
                 {expanded ? (
@@ -495,6 +537,8 @@ function RelicCard({
                                 search={search}
                                 marketIndex={marketIndex}
                                 rewardLookup={rewardLookup}
+                                ownedRewardCount={reward.catalogId ? getOwnedCountForCatalogId(reward.catalogId, inventoryState) : 0}
+                                quoteIsStale={quoteIsStale}
                             />
                         ))}
                     </div>
@@ -647,6 +691,20 @@ export default function RelicPlanner() {
         () => new Map(allRelics.map((relic) => [relic.key, getOwnedRelicCount(relic.key, inventory.counts ?? EMPTY_NUMBER_RECORD)] as const)),
         [allRelics, inventory.counts],
     );
+    const stockRecordedByKey = useMemo(() => {
+        const hasSnapshot = "hasInventorySnapshot" in inventory && inventory.hasInventorySnapshot === true;
+        return new Map(allRelics.map((relic) => {
+            if (hasSnapshot) return [relic.key, true] as const;
+            const [tier, name] = relic.key.toLowerCase().split(/\s+/);
+            const ids = tier && name ? getRelicInventoryIds(`data:relic/${tier}/${name}`) : [];
+            const recorded = ids.some((id) => getRecordedOwnedStock(id, inventory) !== null);
+            return [relic.key, recorded] as const;
+        }));
+    }, [allRelics, inventory]);
+    const hasAnyRelicStockRecorded = useMemo(
+        () => [...stockRecordedByKey.values()].some(Boolean),
+        [stockRecordedByKey],
+    );
     const [visibleLimit, setVisibleLimit] = useState(RELIC_VISIBLE_PAGE_SIZE);
 
     const [tab, setTab] = useState<PlannerTab>("goals");
@@ -751,7 +809,7 @@ export default function RelicPlanner() {
                         <WorkspaceStat label="Active goals" value={activeGoalsCount} />
                         <WorkspaceStat label="Target parts" value={goalItemIds.size} />
                         <WorkspaceStat label="Goal relics" value={goalKeys.size} />
-                        <WorkspaceStat label="Owned relics" value={ownedTotal.toLocaleString()} />
+                        <WorkspaceStat label="Owned relics" value={hasAnyRelicStockRecorded ? ownedTotal.toLocaleString() : "Unrecorded"} />
                         <WorkspaceStat label="Active matching fissures" value={matchingFissures.length} />
                     </>
                 }
@@ -908,7 +966,9 @@ export default function RelicPlanner() {
                                         goalItems={goalItemIds}
                                         availability={availabilityByKey.get(relic.key) ?? "unknown"}
                                         ownedCount={ownedByKey.get(relic.key) ?? 0}
+                                        stockRecorded={stockRecordedByKey.get(relic.key) ?? false}
                                         inventoryCounts={inventory.counts ?? EMPTY_NUMBER_RECORD}
+                                        inventoryState={inventory}
                                         search={search}
                                         showAllByDefault={expandAllRewards}
                                         farming={farmingSelectedKeys.has(relic.key)}

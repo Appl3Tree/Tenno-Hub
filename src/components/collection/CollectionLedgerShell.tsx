@@ -1,4 +1,4 @@
-import { useId, useState, type KeyboardEvent as ReactKeyboardEvent, type Ref, type ReactNode } from "react";
+import { useId, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent as ReactKeyboardEvent, type Ref, type ReactNode } from "react";
 
 import { WorkspaceSegmented, WorkspaceSegmentedButton } from "../workspace/WorkspaceChrome";
 
@@ -18,11 +18,90 @@ export type CollectionActiveFilter = {
   onRemove: () => void;
 };
 
+export function CollectionResultCount({ matching, total, owned, scope = "catalog items" }: {
+  matching: number;
+  total: number;
+  owned: number;
+  scope?: string;
+}) {
+  return (
+    <span role="status" className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
+      {matching.toLocaleString()} of {total.toLocaleString()} {scope} match · {owned.toLocaleString()} owned matches
+    </span>
+  );
+}
+
+export function CollectionTagChip({ label, state, leading, onClick }: {
+  label: string;
+  state?: "include" | "exclude";
+  leading?: ReactNode;
+  onClick: () => void;
+}) {
+  const action = state === "include" ? "exclude" : state === "exclude" ? "clear" : "include";
+  const status = state === "include" ? "Included" : state === "exclude" ? "Excluded" : "Not filtered";
+  return (
+    <button
+      type="button"
+      aria-label={`${label}: ${status}. Activate to ${action}.`}
+      onClick={onClick}
+      className={joinClasses(
+        "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs transition-colors sm:min-h-8",
+        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]",
+        state === "include"
+          ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+          : state === "exclude"
+            ? "border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]"
+            : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)]",
+      )}
+    >
+      {leading}
+      {label}{state ? `: ${status}` : ""}
+    </button>
+  );
+}
+
+// Keep a focused row mounted even if it leaves the virtual window. Indexing it
+// separately avoids rendering the rows between the focus and the viewport.
+// eslint-disable-next-line react-refresh/only-export-components
+export function useCollectionRowWindow<T>(rows: readonly T[], start: number, end: number, getId: (row: T) => string) {
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const focusedIndex = useMemo(
+    () => focusedId === null ? -1 : rows.findIndex((row) => getId(row) === focusedId),
+    [rows, focusedId, getId],
+  );
+  const visibleRows = useMemo(() => {
+    const result: Array<{ row: T; index: number }> = [];
+    if (focusedIndex >= 0 && focusedIndex < start) result.push({ row: rows[focusedIndex]!, index: focusedIndex });
+    for (let index = start; index < end && index < rows.length; index++) {
+      result.push({ row: rows[index]!, index });
+    }
+    if (focusedIndex >= end) result.push({ row: rows[focusedIndex]!, index: focusedIndex });
+    return result;
+  }, [end, focusedIndex, rows, start]);
+
+  return {
+    rows: visibleRows,
+    onFocusCapture: (event: FocusEvent<HTMLDivElement>) => {
+      // A React portal bubbles through the row but lives outside the scrollport.
+      if (!event.currentTarget.contains(event.target)) return;
+      setFocusedId(event.target.closest<HTMLElement>("[data-collection-row-id]")?.dataset.collectionRowId ?? null);
+    },
+    onBlurCapture: (event: FocusEvent<HTMLDivElement>) => {
+      const next = event.relatedTarget;
+      if (!next || event.currentTarget.contains(next)) return;
+      const dialog = next.closest("[role=dialog]");
+      if (dialog && (dialog === event.target.closest("[role=dialog]") || dialog.id === event.target.getAttribute("aria-controls"))) return;
+      setFocusedId(null);
+    },
+  };
+}
+
 export function CollectionSortHeader({
   label,
   active,
   direction,
   initialDirection = "ascending",
+  otherSortLabel,
   ascendingLabel,
   descendingLabel,
   onClick,
@@ -31,27 +110,28 @@ export function CollectionSortHeader({
   active: boolean;
   direction: "ascending" | "descending";
   initialDirection?: "ascending" | "descending";
+  otherSortLabel?: string;
   ascendingLabel: string;
   descendingLabel: string;
   onClick: () => void;
 }) {
-  const currentLabel = direction === "ascending" ? ascendingLabel : descendingLabel;
+  const currentLabel = otherSortLabel ?? (active ? (direction === "ascending" ? ascendingLabel : descendingLabel) : undefined);
   const nextLabel = active
     ? direction === "ascending" ? descendingLabel : ascendingLabel
     : initialDirection === "ascending" ? ascendingLabel : descendingLabel;
 
   return (
-    <div role="columnheader" aria-sort={active ? direction : undefined}>
+    <div role="columnheader" aria-sort={otherSortLabel ? "other" : active ? direction : undefined}>
       <button
         type="button"
         onClick={onClick}
-        aria-label={`Sort by ${label}. ${active ? `Currently ${currentLabel}. ` : ""}Activate to sort ${nextLabel}.`}
-        title={`Sort by ${label}${active ? ` (${currentLabel})` : ""}`}
-        className="group flex min-h-6 w-full min-w-0 items-center justify-between gap-1 rounded px-1 text-left font-semibold text-[color:var(--wf-text-dim)] transition-colors hover:bg-[color:var(--wf-surface-1)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-accent-primary)]"
+        aria-label={`Sort by ${label}. ${currentLabel ? `Currently ${currentLabel}. ` : ""}Activate to sort ${nextLabel}.`}
+        title={`Sort by ${label}${currentLabel ? ` (${currentLabel})` : ""}`}
+        className="group flex min-h-11 w-full min-w-0 items-center justify-between gap-1 rounded px-1 text-left font-semibold text-[color:var(--wf-text-dim)] transition-colors hover:bg-[color:var(--wf-surface-1)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-6"
       >
         <span className="truncate">{label}</span>
-        <span aria-hidden="true" className={active ? "shrink-0 text-[10px] font-bold text-[color:var(--wf-accent-primary)]" : "shrink-0 text-[10px] text-[color:var(--wf-text-dim)] opacity-60 group-hover:opacity-100"}>
-          {active ? direction === "ascending" ? "↑" : "↓" : "↕"}
+        <span aria-hidden="true" className={currentLabel ? "shrink-0 text-[10px] font-bold text-[color:var(--wf-accent-primary)]" : "shrink-0 text-[10px] text-[color:var(--wf-text-dim)] opacity-60 group-hover:opacity-100"}>
+          {otherSortLabel ?? (active ? direction === "ascending" ? "↑" : "↓" : "↕")}
         </span>
       </button>
     </div>
@@ -73,6 +153,16 @@ export function CollectionScrollSurface({
   children: ReactNode;
   className?: string;
 }) {
+  const lastFocus = useRef<{ element: HTMLElement; surface: HTMLDivElement } | null>(null);
+  useLayoutEffect(() => {
+    const focused = lastFocus.current;
+    if (!focused || focused.element.isConnected) return;
+    lastFocus.current = null;
+    if (focused.surface.isConnected && focused.surface.ownerDocument.activeElement === focused.surface.ownerDocument.body) {
+      focused.surface.focus({ preventScroll: true });
+    }
+  });
+
   function handleScrollKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return;
     const scrollport = event.currentTarget;
@@ -98,6 +188,12 @@ export function CollectionScrollSurface({
       role="region"
       aria-label={ariaLabel}
       tabIndex={0}
+      onFocusCapture={(event) => {
+        lastFocus.current = { element: event.target, surface: event.currentTarget };
+      }}
+      onBlurCapture={(event) => {
+        if (event.relatedTarget && event.relatedTarget !== event.currentTarget.ownerDocument.body && !event.currentTarget.contains(event.relatedTarget)) lastFocus.current = null;
+      }}
       onKeyDown={handleScrollKeyDown}
       onScroll={onScroll}
       className={["relative min-h-0 flex-1 overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[color:var(--wf-accent-primary)]", className].join(" ")}
@@ -128,7 +224,7 @@ export function CollectionFiltersToggle({
       aria-expanded={expanded}
       aria-controls={controlsId}
       onClick={onClick}
-      className={joinClasses("inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-accent-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-accent-primary)]", className)}
+      className={joinClasses("inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-accent-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-10", className)}
     >
       <span>Filters</span>
       <span className="rounded-full bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
@@ -191,7 +287,7 @@ export function CollectionActiveFilterSummary({
               aria-label={`Remove ${filter.label} filter`}
               title={`Remove ${filter.label}`}
               onClick={filter.onRemove}
-              className="rounded-full px-1 text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-surface-2)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-accent-primary)]"
+              className="min-h-11 min-w-11 rounded-full px-1 text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-surface-2)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-6 sm:min-w-6"
             >
               ×
             </button>
@@ -204,7 +300,7 @@ export function CollectionActiveFilterSummary({
           aria-expanded={expanded}
           aria-controls={summaryId}
           onClick={() => setExpanded(true)}
-          className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-[color:var(--wf-accent-primary)] hover:bg-[color:var(--wf-surface-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-accent-primary)]"
+          className="min-h-11 shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-[color:var(--wf-accent-primary)] hover:bg-[color:var(--wf-surface-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-8"
         >
           +{hiddenCount} more
         </button>
@@ -214,7 +310,7 @@ export function CollectionActiveFilterSummary({
           aria-expanded={expanded}
           aria-controls={summaryId}
           onClick={() => setExpanded(false)}
-          className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-[color:var(--wf-accent-primary)] hover:bg-[color:var(--wf-surface-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-accent-primary)]"
+          className="min-h-11 shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-[color:var(--wf-accent-primary)] hover:bg-[color:var(--wf-surface-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-8"
         >
           Show fewer
         </button>
@@ -222,7 +318,7 @@ export function CollectionActiveFilterSummary({
       <button
         type="button"
         onClick={onClear}
-        className="shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] underline decoration-[color:var(--wf-border-subtle)] underline-offset-2 hover:text-[color:var(--wf-text-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-accent-primary)]"
+        className="min-h-11 shrink-0 rounded-lg px-2 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] underline decoration-[color:var(--wf-border-subtle)] underline-offset-2 hover:text-[color:var(--wf-text-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-8"
       >
         Clear
       </button>
@@ -324,7 +420,7 @@ export function CollectionModeButton({
   className?: string;
 }) {
   return (
-    <WorkspaceSegmentedButton active={active} onClick={onClick} className={joinClasses("px-3 py-2 text-sm", className)}>
+    <WorkspaceSegmentedButton active={active} onClick={onClick} className={joinClasses("min-h-11 px-3 py-2 text-sm sm:min-h-8", className)}>
       {children}
     </WorkspaceSegmentedButton>
   );
@@ -380,7 +476,7 @@ export function CollectionChipRail({
 }) {
   return (
     <div className="overflow-x-auto overflow-y-hidden">
-      <div className="flex h-10 w-max min-w-full items-center gap-2 pr-2">{children}</div>
+      <div className="flex min-h-12 w-max min-w-full items-center gap-2 px-0.5 sm:min-h-10">{children}</div>
     </div>
   );
 }

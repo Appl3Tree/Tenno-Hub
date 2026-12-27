@@ -149,7 +149,7 @@ const ORBITER_SEGMENT_PREREQ_BY_PATH: Readonly<Record<string, string>> = {
 };
 
 export function buildCodexPlayerSignals(
-    state: UserStateV2,
+    state: Pick<UserStateV2, "inventory" | "mastery" | "goals" | "accountObservations" | "alecaFrameProgress">,
     effectiveCompletedPrereqs: Readonly<Record<string, boolean>>,
     spoilerProtection: boolean,
 ): CodexPlayerSignals {

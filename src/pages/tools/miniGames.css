@@ -123,13 +123,6 @@
     background: radial-gradient(ellipse at 50% 90%, rgba(19, 116, 158, 0.18), transparent 72%), linear-gradient(180deg, rgba(12,31,44,0.98), rgba(7,19,29,0.97));
     box-shadow: inset 0 1px rgba(255,255,255,0.035);
 }
-.portau-board-scroll {
-    overflow-x: auto;
-    padding: 0.35rem 0 0.15rem;
-    overscroll-behavior-inline: contain;
-    scrollbar-color: rgba(79, 197, 239, 0.35) transparent;
-    scrollbar-width: thin;
-}
 .portau-board-rail {
     position: relative;
     display: flex;
@@ -277,8 +270,7 @@
 .portau-fresh-badge.is-active { border-color: #4ad4f6; color: #042432; background: #79e7ff; box-shadow: 0 0 8px rgba(65, 207, 245, 0.6); }
 .portau-table-surface { padding: 0.42rem 0.35rem 0.28rem; }
 .portau-table-surface > div:first-child { margin-bottom: 0.25rem; }
-.portau-board-scroll { overflow: visible; padding: 0; }
-.portau-board-rail { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); width: 100%; min-width: 0; align-items: stretch; gap: 0.03rem; padding: 0.08rem 0.04rem 0; }
+.portau-board-rail { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); width: 100%; min-width: 0; align-items: stretch; gap: 0.03rem; padding: 0.08rem 0.04rem 0; overscroll-behavior-inline: contain; scrollbar-color: #5287a1 #07131e; }
 .portau-board-cell { width: auto; height: 4.55rem; min-width: 0; flex: initial; }
 .portau-slot-frame { width: calc(100% - 1px); max-width: 2rem; height: 3.72rem; }
 .portau-slot-inner { inset: 2px; }
@@ -451,7 +443,7 @@
 .komi-board-panel-head h2 { margin: 0; color: #eaf8ff; font-size: 0.81rem; font-weight: 850; }
 .komi-board-panel-head p { margin: 0.15rem 0 0; color: #88a3b2; font-size: 0.6rem; }
 .komi-orthogonal-tag { flex: 0 0 auto; border: 1px solid rgba(89, 173, 207, 0.2); border-radius: 999px; padding: 0.22rem 0.42rem; color: #8cb4c5; background: rgba(12, 56, 74, 0.34); font-size: 0.46rem; font-weight: 900; letter-spacing: 0.06em; }
-.komi-coordinate-frame { display: grid; width: min(100%, 690px, calc(100vh - 270px)); grid-template-columns: 1.3rem minmax(0, 1fr); grid-template-rows: 1.1rem minmax(0, 1fr); margin-inline: auto; }
+.komi-coordinate-frame { display: grid; width: min(100%, 690px, max(15rem, calc(100dvh - 16rem))); grid-template-columns: 1.3rem minmax(0, 1fr); grid-template-rows: 1.1rem minmax(0, 1fr); margin-inline: auto; }
 .komi-axis-corner { grid-column: 1; grid-row: 1; }
 .komi-files { display: grid; grid-column: 2; grid-row: 1; align-items: center; color: #8ba8b6; font-size: 0.58rem; font-weight: 850; text-align: center; }
 .komi-ranks { display: grid; grid-column: 1; grid-row: 2; align-items: center; color: #8ba8b6; font-size: 0.58rem; font-weight: 850; text-align: center; }
@@ -567,4 +559,66 @@
 .komi-recommendation-action-slot { display: flex; min-height: 3.8rem; align-items: flex-start; box-sizing: border-box; }
 .komi-recommendation-action-slot .komi-apply-button,
 .komi-recommendation-action-slot .komi-cpu-note { margin-top: 0.55rem; }
-.komi-recommendation-action-slot .komi-cpu-note { margin-top: 0.55rem; }
+
+/* The boards may scroll sideways; the actions and controls always reflow. */
+.portau-page, .komi-page {
+    min-width: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.portau-table-surface { container-type: inline-size; }
+.portau-board-cell:focus-within {
+    outline: 2px solid #8de9ff;
+    outline-offset: -2px;
+}
+.komi-point:focus-visible {
+    outline: 2px solid #8de9ff;
+    outline-offset: -2px;
+}
+.komi-header-actions, .portau-hero-actions, .komi-mode-switch { flex-wrap: wrap; min-width: 0; }
+.komi-board-foot, .komi-card-topline { flex-wrap: wrap; }
+
+@media (max-width: 640px), (pointer: coarse) {
+    .portau-board-rail {
+        /* The markup sizes desktop ranks to 24px; keep touch rank targets larger. */
+        grid-template-columns: repeat(13, minmax(2.75rem, 1fr)) !important;
+    }
+    .portau-page :is(.portau-turn-toggle, .portau-random-button, .portau-reset, .portau-difficulty-select,
+        .portau-score-input, .portau-discard-slot, .portau-trades-input, .portau-find-button, .portau-hide-move-button,
+        .portau-panel-toggle, .portau-apply-button, .portau-full-trade-button, summary),
+    .komi-page :is(.komi-quiet-button, .komi-apply-button, .komi-strategy-toggle, select, summary) {
+        min-height: 2.75rem;
+    }
+    .portau-page summary, .komi-page summary { align-content: center; }
+    .portau-score-input, .portau-trades-input { min-width: 2.75rem; font-size: 1rem; }
+    .portau-hand-grid { grid-template-columns: repeat(auto-fit, minmax(2.75rem, 3rem)); }
+    .portau-hand-card { min-height: 4.5rem; }
+    .portau-card-editor:not(.is-empty) { inset: 0 0 auto; width: 100%; height: 1.5rem; }
+    .portau-card-play-button { top: 1.5rem; bottom: 1.5rem; height: auto; }
+    .portau-fresh-badge { bottom: 0; left: 0; width: 1.5rem; height: 1.5rem; }
+    .portau-table-status { align-items: flex-start; }
+    .portau-unseen-details[open] .portau-unseen-list { position: static; margin-top: 0.25rem; }
+    @container (width < 36rem) {
+        .portau-table-surface > div:first-child::after {
+            content: "← More ranks: scroll sideways →" / "";
+            flex-basis: 100%;
+            color: #b3c9d5;
+            font-size: 0.75rem;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .portau-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .portau-hero-actions { grid-column: 1 / -1; justify-self: start; }
+    .portau-seat-row { grid-template-columns: minmax(0, 1fr); }
+    .portau-turn-controls { grid-template-columns: minmax(0, 1fr) auto; }
+    .portau-turn-controls > :last-child { grid-column: 1 / -1; }
+    .komi-turn-indicator { min-width: 0; }
+    .komi-board-panel { padding-inline: 0.4rem; }
+}
+
+@media (orientation: landscape) and (max-height: 480px) {
+    .portau-page, .komi-page {
+        padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    }
+}

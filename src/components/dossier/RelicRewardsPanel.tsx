@@ -1,12 +1,25 @@
 import { useMemo, useState } from "react";
 import { evaluateCatalogRecordEligibility } from "../../domain/catalog/acquisitionEligibility";
+import { getObservedMarketQuoteFreshness } from "../../domain/catalog/relicAvailability";
 import {
     getRelicDossierData,
     type RelicDossierAvailabilityLabel,
     type RelicDossierData,
 } from "../../domain/dossier/dossierCrossRefs";
-import { REFINEMENT_DEFINITIONS, type RefinementTier } from "../../domain/logic/relicEfficiency";
+import {
+    expectedPlatPerRelic,
+    REFINEMENT_DEFINITIONS,
+    type RefinementTier,
+    type RelicRewardPriceLookup,
+} from "../../domain/logic/relicEfficiency";
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
+import {
+    formatMarketPriceTooltip,
+    formatPlatPrice,
+    lookupMarketPrice,
+    useMarketPrices,
+    type MarketPriceIndex,
+} from "../../lib/warframeMarket";
 import type { VaultTrader } from "../../lib/worldStateCache";
 import { useTrackerStore } from "../../store/store";
 import { CatalogThumb } from "../media/CatalogThumb";
@@ -22,6 +35,7 @@ import {
 } from "./ContextualCrossRefSections";
 
 const AVAILABILITY_TONE: Record<RelicDossierAvailabilityLabel, string> = {
+    "Evergreen (Perita)": "text-[color:var(--wf-success)]",
     Active: "text-[color:var(--wf-success)]",
     Vaulted: "text-[color:var(--wf-text-muted)]",
     "Prime Resurgence": "text-[color:var(--wf-info)]",
@@ -49,23 +63,29 @@ type RelicViewProps = {
     onViewChange?: (next: RelicRewardsView) => void;
 };
 
-export function RelicRewardsPanel({ catalogId, userState, onNavigate, vaultTrader, ...viewProps }: DossierSectionProps & RelicViewProps & {
+export function RelicRewardsPanel({ catalogId, userState, onNavigate, vaultTrader, marketIndex, ...viewProps }: DossierSectionProps & RelicViewProps & {
     vaultTrader?: VaultTrader | null;
+    marketIndex?: MarketPriceIndex | null;
 }) {
     const state = useTrackerStore((store) => userState === undefined ? store.state : userState);
+    const liveMarketIndex = useMarketPrices();
+    const effectiveMarketIndex = marketIndex === undefined ? liveMarketIndex : marketIndex;
     const preferences = useFarmingPlannerPreferences();
     const data = useMemo(
         () => evaluateCatalogRecordEligibility(catalogId).isPlayable
             ? getRelicDossierData(catalogId, state, vaultTrader, preferences) : null,
         [catalogId, state, vaultTrader, preferences],
     );
-    return data ? <RelicRewards key={catalogId} data={data} catalogId={catalogId} onNavigate={onNavigate} {...viewProps} /> : null;
+    return data
+        ? <RelicRewards key={catalogId} data={data} catalogId={catalogId} onNavigate={onNavigate} marketIndex={effectiveMarketIndex} {...viewProps} />
+        : null;
 }
 
-function RelicRewards({ data, catalogId, onNavigate, view, defaultView, onViewChange }: RelicViewProps & {
+function RelicRewards({ data, catalogId, onNavigate, marketIndex, view, defaultView, onViewChange }: RelicViewProps & {
     data: RelicDossierData;
     catalogId: string;
     onNavigate: DossierSectionProps["onNavigate"];
+    marketIndex: MarketPriceIndex | null;
 }) {
     const [ownView, setOwnView] = useState<RelicRewardsView>(() => defaultView ?? { refinement: initialRefinement(catalogId), share: "solo" });
     const { refinement: selectedRefinement, share } = view ?? ownView;
@@ -74,6 +94,22 @@ function RelicRewards({ data, catalogId, onNavigate, view, defaultView, onViewCh
         if (!view) setOwnView(next);
         onViewChange?.(next);
     };
+    const rewardLookup = useMemo<RelicRewardPriceLookup>(
+        () => (reward) => lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName }),
+        [marketIndex],
+    );
+    const expectedPlat = useMemo(
+        () => marketIndex ? expectedPlatPerRelic(data.rewards, refinement, rewardLookup) : null,
+        [data.rewards, marketIndex, refinement, rewardLookup],
+    );
+    const [nowMs] = useState(() => Date.now());
+    const hasObservedPlat = Boolean(expectedPlat && expectedPlat.expectedPlat > 0);
+    const { isStale, snapshotLabel } = getObservedMarketQuoteFreshness(marketIndex, nowMs);
+    const heldWhileNotFarmable = (data.rawAvailabilityStatus === "vaulted" || data.rawAvailabilityStatus === "retired")
+        && data.stockRecorded
+        && data.ownedRelicCount > 0;
+    const traceCost = REFINEMENT_DEFINITIONS.find((entry) => entry.tier === refinement)?.traces ?? 0;
+
     return (
         <DossierSection title="Relic Rewards">
             <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
@@ -83,6 +119,9 @@ function RelicRewards({ data, catalogId, onNavigate, view, defaultView, onViewCh
                         {!data.isRefinable && <span className={`rounded-sm border px-1.5 py-0.5 text-xs font-medium ${DOSSIER_HAIRLINE} text-[color:var(--wf-text-muted)]`}>Unrefinable</span>}
                         <span className="tabular-nums">{data.stockRecorded ? `Owned Relics: ${qty.format(data.ownedRelicCount)}` : "Relic stock unrecorded"}</span>
                     </div>
+                    {heldWhileNotFarmable && (
+                        <p className="text-xs text-[color:var(--wf-text-muted)]">Not currently farmable — owned copies can still be opened in Void Fissures.</p>
+                    )}
                     {data.isRefinable && data.ownedRelicCount > 0 && (
                         <ul aria-label="Owned relics by refinement" className="flex flex-wrap gap-x-3 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
                             {REFINEMENT_DEFINITIONS.map(({ tier }) => data.ownedByRefinement[tier] > 0 && (
@@ -105,19 +144,28 @@ function RelicRewards({ data, catalogId, onNavigate, view, defaultView, onViewCh
                     </div>
                 </div>
             </div>
-            {share === "squad4" && <p className="text-xs text-[color:var(--wf-text-muted)]">Chance at least one player rolls the reward. All four players use the same relic and refinement.</p>}
+            <p className="text-xs text-[color:var(--wf-text-muted)]">
+                {share === "squad4"
+                    ? "Possible rewards from opening this relic (not items you own). 4-Player Share uses independent squad odds 1 − (1 − p)⁴ assuming all four players run the same relic and refinement."
+                    : "Possible rewards from opening this relic (not items you own). Owned badges reflect copies already in your inventory; Solo drop chance is per single relic opened."}
+            </p>
             <table className={`w-full border-y ${DOSSIER_HAIRLINE}`}>
                 <caption className="sr-only">Drop Table · {refinement} · {share === "solo" ? "Solo" : "4-Player Share"}</caption>
                 <thead className={`border-b ${DOSSIER_HAIRLINE} text-xs text-[color:var(--wf-text-muted)]`}>
                     <tr>
-                        <th scope="col" className="py-2 text-left font-medium">Reward</th>
-                        <th scope="col" className="pl-2 text-right font-medium">Value</th>
+                        <th scope="col" className="py-2 text-left font-medium">Possible Reward</th>
+                        <th scope="col" className="pl-2 text-right font-medium">Primary Value</th>
                         <th scope="col" className="pl-2 text-right font-medium">Drop Chance <span className="block sm:inline">/ run</span></th>
                     </tr>
                 </thead>
                 <tbody className={DOSSIER_ROWS}>
                     {RARITIES.flatMap((rarity) => data.rewardsByRarity[rarity].map((reward, index) => {
                         const parent = reward.parentPrime;
+                        const isForma = /forma\s+blueprint/i.test(reward.itemName);
+                        const price = !isForma && marketIndex
+                            ? lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName })
+                            : null;
+                        const validQuote = price && price.avgPrice !== null && price.avgPrice > 0 ? price : null;
                         return (
                             <tr key={`${rarity}:${index}`}>
                                 <th scope="row" className="py-1.5 text-left font-normal">
@@ -131,6 +179,18 @@ function RelicRewards({ data, catalogId, onNavigate, view, defaultView, onViewCh
                                             <div className="flex flex-wrap items-center gap-x-2 text-xs text-[color:var(--wf-text-muted)]">
                                                 <span>{rarity}</span>
                                                 {parent && parent.catalogId !== reward.catalogId && <DossierCrossLink detailRef={parent.ref} onNavigate={onNavigate}>{parent.name}</DossierCrossLink>}
+                                                {!isForma && marketIndex ? (
+                                                    validQuote ? (
+                                                        <span
+                                                            className="tabular-nums text-[color:var(--wf-accent-text)]"
+                                                            title={formatMarketPriceTooltip(validQuote, marketIndex.generatedAtIso)}
+                                                        >
+                                                            Observed quote ~{formatPlatPrice(validQuote.avgPrice!)}{isStale ? " (stale)" : ""}
+                                                        </span>
+                                                    ) : (
+                                                        <span>No recent quote</span>
+                                                    )
+                                                ) : null}
                                             </div>
                                             <DossierStatus owned={reward.partOwnedCount} mastered={parent?.mastered} activeGoal={reward.partInActiveGoals || parent?.inActiveGoals} />
                                         </div>
@@ -143,6 +203,21 @@ function RelicRewards({ data, catalogId, onNavigate, view, defaultView, onViewCh
                     }))}
                 </tbody>
             </table>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
+                <span>
+                    Primary value ({refinement}{data.isRefinable ? ` · ${traceCost} Void Traces` : ""}): ~{data.expectedDucatsByRefinement[refinement].toFixed(1)} Ducats / relic
+                </span>
+                <span>
+                    {hasObservedPlat && expectedPlat ? (
+                        <>
+                            {isStale ? "Stale observed quote" : "Observed quote"} (warframe.market): ~{formatPlatPrice(expectedPlat.expectedPlat)}/relic
+                            {" "}({expectedPlat.pricedSlots}/{expectedPlat.tradableSlots} tradable drops{snapshotLabel ? ` · ${snapshotLabel}` : ""})
+                        </>
+                    ) : (
+                        "Observed quote (warframe.market): No recent quote"
+                    )}
+                </span>
+            </div>
         </DossierSection>
     );
 }

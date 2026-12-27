@@ -243,6 +243,7 @@ export function activitySearchPriority(activity: Pick<StarChartActivity, "title"
     return 3;
 }
 
+/** Persist the resolved filter so a returning kind doesn't override All. */
 export function resolveLiveKindFilter(
     selected: StarChartLiveActivityKind | "all",
     availableCounts: ReadonlyMap<StarChartLiveActivityKind, number>,

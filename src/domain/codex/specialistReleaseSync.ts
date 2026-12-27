@@ -1,6 +1,7 @@
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { buildRouteHash, parseRouteHash } from "../../app/routeHash";
 import { useTrackerStore } from "../../store/store";
+import { parseTriStateParam } from "../filters/triStateFilter";
 import {
     getCodexReleaseRegistry,
     getLoadedCodexDataset,
@@ -26,11 +27,222 @@ import {
 
 export type SpecialistCatalogPageKey = "inventory" | "mods" | "arcanes";
 
-export interface UseSpecialistCodexReleaseFilterOptions {
-    onInitialQuery?: (query: string) => void;
+const ANY_RELEASE: CodexReleaseFilter = { mode: "any" };
+const HANDOFF_STATE_KEY = "tennoHubSpecialistHandoff";
+const RELEASE_KEYS = ["update", "op", "patch", "from", "to"];
+export const SPECIALIST_QUERY_LIMIT = 160;
+
+type TagFilters<Key extends string> = Partial<Record<Key, "include" | "exclude">>;
+type BrowseField<T> = {
+    read: (params: URLSearchParams) => T;
+    write: (params: URLSearchParams, value: T) => void;
+};
+type BrowseSchema<T> = { [K in keyof T]: BrowseField<T[K]> };
+
+function choice<const Value extends string>(key: string, fallback: Value, ...values: Value[]): BrowseField<Value> {
+    const allowed = new Set([fallback, ...values]);
+    return {
+        read: (params) => {
+            const value = params.get(key)?.trim() as Value | undefined;
+            return value !== undefined && allowed.has(value) ? value : fallback;
+        },
+        write: (params, value) => {
+            if (value !== fallback && allowed.has(value)) params.set(key, value);
+        },
+    };
 }
 
-export interface SpecialistCodexReleaseSyncResult {
+function tags<const Key extends string>(key: string, ...values: Key[]): BrowseField<TagFilters<Key>> {
+    const allowed = new Set(values);
+    const excludeKey = `x${key}`;
+    return {
+        read: (params) => {
+            const result: TagFilters<Key> = {};
+            for (const value of parseTriStateParam(params, excludeKey, allowed)) result[value] = "exclude";
+            for (const value of parseTriStateParam(params, key, allowed)) result[value] = "include";
+            return result;
+        },
+        write: (params, filters) => {
+            const include: Key[] = [];
+            const exclude: Key[] = [];
+            for (const value of values) {
+                if (filters[value] === "include") include.push(value);
+                else if (filters[value] === "exclude") exclude.push(value);
+            }
+            if (include.length) params.set(key, include.join(","));
+            if (exclude.length) params.set(excludeKey, exclude.join(","));
+        },
+    };
+}
+
+function publicSearchQuery(value: string) {
+    return value.replace(/[\n\r\t]/g, " ").slice(0, SPECIALIST_QUERY_LIMIT);
+}
+
+const query: BrowseField<string> = {
+    read: (params) => publicSearchQuery(params.get("q") ?? ""),
+    write: (params, value) => { if (value.trim()) params.set("q", publicSearchQuery(value)); },
+};
+
+function writeReleaseParams(params: URLSearchParams, filter: CodexReleaseFilter) {
+    for (const key of RELEASE_KEYS) params.delete(key);
+    for (const [key, value] of Object.entries(serializeCodexReleaseFilterToParams(filter))) {
+        if (value) params.set(key, value);
+    }
+}
+
+const releaseFilter: BrowseField<CodexReleaseFilter> = {
+    read: (params) => {
+        const filter = parseCodexReleaseFilterFromParams(params);
+        return filter.mode === "any" || resolveCodexReleaseFilter(getCodexReleaseRegistry(), filter).valid ? filter : ANY_RELEASE;
+    },
+    write: (params, filter) => {
+        if (filter.mode !== "any" && resolveCodexReleaseFilter(getCodexReleaseRegistry(), filter).valid) {
+            writeReleaseParams(params, filter);
+        }
+    },
+};
+
+const INVENTORY_SUBTABS = {
+    warframesVehicles: ["warframes", "archwings", "necramechs"],
+    weapons: ["primary", "secondary", "melee", "companion"],
+    companions: ["hound", "kavat", "kubrow", "moa", "sentinel", "predasite", "vulpaphyla"],
+    special: ["kdrives", "archonShards", "amps", "companionClaws", "forma"],
+} as const;
+export const SPECIALIST_MOD_SUBTYPES = {
+    weapons: ["primary", "rifle", "assault-rifle", "shotgun", "sniper", "bow", "pistol", "tome", "melee"],
+    companions: ["companion", "robotic", "sentinel", "moa", "hound", "beast", "beast-claws", "kubrow", "kavat", "predasite", "vulpaphyla"],
+    archwing: ["archwing", "archgun", "archmelee"],
+    augments: ["warframe-augment", "weapon-augment"],
+} as const;
+
+const standardOwnership = choice("own", "all", "owned", "unowned");
+const sharedSorts = ["za", "release-newest", "release-oldest"] as const;
+const rankSorts = ["rarity-asc", "rarity-desc", "rank-asc", "rank-desc", "owned-rank-asc", "owned-rank-desc"] as const;
+const specialistSchemas = {
+    inventory: {
+        query,
+        primaryTab: choice("tab", "all", "warframesVehicles", "weapons", "companions", "safeToSell", "components", "resources", "railjack", "special"),
+        inventorySubtab: choice("sub", "all", ...Object.values(INVENTORY_SUBTABS).flat()),
+        ownershipFilter: choice("own", "all", "owned", "unowned", "mastered"),
+        sortKey: choice("sort", "az", ...sharedSorts, "type-asc", "type-desc", "mr-asc", "mr-desc", "count-asc", "count-desc", "owned-first", "unowned-first", "mastered-last"),
+        variantFilters: tags("variant", "prime", "vaulted"),
+        tableMasteredFilter: choice("mastery", "all", "mastered", "unmastered", "na"),
+        tableAccessFilter: choice("access", "all", "available", "partial", "blocked", "vaulted", "limited", "market", "retired", "unknown"),
+        safeToSellViewMode: choice("sell", "all", "safe", "protected"),
+        releaseFilter,
+    },
+    mods: {
+        query,
+        modGroup: choice("tab", "all", "warframes", "weapons", "companions", "archwing", "necramechs", "kdrives", "augments", "conclave", "railjack", "parazon", "antique", "rivens"),
+        ownershipFilter: standardOwnership,
+        sortKey: choice("sort", "az", ...sharedSorts, ...rankSorts, "polarity-asc", "polarity-desc", "count-asc", "count-desc"),
+        modSubtypeFilters: tags("sub", ...Object.values(SPECIALIST_MOD_SUBTYPES).flat()),
+        modSpecialFlagFilters: tags("flag", "aura", "stance", "exilus"),
+        modPolarityFilters: tags("pol", "madurai", "vazarin", "naramon", "zenurik", "umbra", "penjaga", "any"),
+        parazonFilters: tags("parazon", "requiem", "antivirus"),
+        releaseFilter,
+    },
+    arcanes: {
+        query,
+        ownershipFilter: standardOwnership,
+        sortKey: choice("sort", "az", ...sharedSorts, ...rankSorts),
+        categoryFilters: tags("cat", "warframe", "operator", "amps", "tektolyst", "primary", "secondary", "melee", "kitguns", "zaws"),
+        releaseFilter,
+    },
+};
+
+type SchemaFor<Page extends SpecialistCatalogPageKey> = (typeof specialistSchemas)[Page];
+export type SpecialistBrowseState<Page extends SpecialistCatalogPageKey> = {
+    [Key in keyof SchemaFor<Page>]: SchemaFor<Page>[Key] extends BrowseField<infer Value> ? Value : never;
+};
+
+export type InventoryWeaponTypeFilterScope = {
+    weaponClass: "all" | (typeof INVENTORY_SUBTABS.weapons)[number];
+    filters: TagFilters<string>;
+};
+
+const EMPTY_WEAPON_TYPE_FILTERS: Readonly<TagFilters<string>> = {};
+
+/** Local weapon type chips apply only to the class in which they were selected. */
+export function inventoryWeaponTypeFiltersForBrowse(
+    browse: Pick<SpecialistBrowseState<"inventory">, "primaryTab" | "inventorySubtab">,
+    scope: InventoryWeaponTypeFilterScope | null,
+): Readonly<TagFilters<string>> {
+    return browse.primaryTab === "weapons" && scope?.weaponClass === browse.inventorySubtab
+        ? scope.filters
+        : EMPTY_WEAPON_TYPE_FILTERS;
+}
+
+export function parseSpecialistBrowseParams<Page extends SpecialistCatalogPageKey>(page: Page, params: URLSearchParams): SpecialistBrowseState<Page> {
+    const schema = specialistSchemas[page] as unknown as BrowseSchema<SpecialistBrowseState<Page>>;
+    const result = {} as SpecialistBrowseState<Page>;
+    for (const key in schema) result[key] = schema[key].read(params);
+
+    if (page === "inventory") {
+        const inventory = result as SpecialistBrowseState<"inventory">;
+        const tabs: Readonly<Partial<Record<typeof inventory.primaryTab, readonly string[]>>> = INVENTORY_SUBTABS;
+        if (!tabs[inventory.primaryTab]?.includes(inventory.inventorySubtab)) inventory.inventorySubtab = "all";
+        if (inventory.primaryTab !== "safeToSell") inventory.safeToSellViewMode = "all";
+        else if (inventory.ownershipFilter !== "owned") inventory.ownershipFilter = "all";
+    } else if (page === "mods") {
+        const mods = result as SpecialistBrowseState<"mods">;
+        if (mods.modGroup === "rivens") mods.query = "";
+        if (mods.modGroup !== "parazon") mods.parazonFilters = {};
+        if (mods.modGroup === "all" || mods.modGroup === "antique" || mods.modGroup === "parazon") mods.modPolarityFilters = {};
+        if (mods.modGroup === "rivens" || mods.modGroup === "parazon") mods.modSpecialFlagFilters = {};
+        const types: readonly string[] | undefined = SPECIALIST_MOD_SUBTYPES[mods.modGroup as keyof typeof SPECIALIST_MOD_SUBTYPES];
+        for (const tag of Object.keys(mods.modSubtypeFilters) as Array<keyof typeof mods.modSubtypeFilters>) {
+            if (!types?.includes(tag)) delete mods.modSubtypeFilters[tag];
+        }
+    }
+    return result;
+}
+
+export function serializeSpecialistBrowseParams<Page extends SpecialistCatalogPageKey>(page: Page, state: SpecialistBrowseState<Page>): URLSearchParams {
+    const schema = specialistSchemas[page] as unknown as BrowseSchema<SpecialistBrowseState<Page>>;
+    const params = new URLSearchParams();
+    for (const key in schema) schema[key].write(params, state[key]);
+    if (page === "inventory") {
+        const inventory = state as SpecialistBrowseState<"inventory">;
+        const tabs: Readonly<Partial<Record<typeof inventory.primaryTab, readonly string[]>>> = INVENTORY_SUBTABS;
+        if (!tabs[inventory.primaryTab]?.includes(inventory.inventorySubtab)) params.delete("sub");
+        if (inventory.primaryTab !== "safeToSell") params.delete("sell");
+        else if (inventory.ownershipFilter !== "owned") params.delete("own");
+    } else if (page === "mods") {
+        const mods = state as SpecialistBrowseState<"mods">;
+        if (mods.modGroup === "rivens") params.delete("q");
+        if (mods.modGroup !== "parazon") {
+            params.delete("parazon");
+            params.delete("xparazon");
+        }
+        if (mods.modGroup === "all" || mods.modGroup === "antique" || mods.modGroup === "parazon") {
+            params.delete("pol");
+            params.delete("xpol");
+        }
+        if (mods.modGroup === "rivens" || mods.modGroup === "parazon") {
+            params.delete("flag");
+            params.delete("xflag");
+        }
+        const types: readonly string[] | undefined = SPECIALIST_MOD_SUBTYPES[mods.modGroup as keyof typeof SPECIALIST_MOD_SUBTYPES];
+        for (const key of ["sub", "xsub"]) {
+            const values = params.get(key);
+            if (!values) continue;
+            const scoped = types ? values.split(",").filter((value) => types.includes(value)) : [];
+            if (scoped.length) params.set(key, scoped.join(","));
+            else params.delete(key);
+        }
+    }
+    return params;
+}
+
+type BrowseUpdate<Page extends SpecialistCatalogPageKey> =
+    | Partial<SpecialistBrowseState<Page>>
+    | ((current: SpecialistBrowseState<Page>) => Partial<SpecialistBrowseState<Page>>);
+
+export interface SpecialistCodexReleaseSyncResult<Page extends SpecialistCatalogPageKey> {
+    browse: SpecialistBrowseState<Page>;
+    updateBrowse: (update: BrowseUpdate<Page>, historyMode?: "push" | "replace") => void;
     releaseFilter: CodexReleaseFilter;
     setReleaseFilter: (next: CodexReleaseFilter) => void;
     resolvedRange: ResolvedReleaseRange;
@@ -44,9 +256,9 @@ export interface SpecialistCodexReleaseSyncResult {
     browseInCodex: (currentQuery?: string) => void;
 }
 
-interface InitialSpecialistContext {
-    initialFilter: CodexReleaseFilter;
-    initialQuery: string | null;
+interface SpecialistLocation<Page extends SpecialistCatalogPageKey> {
+    hash: string;
+    browse: SpecialistBrowseState<Page>;
     handoff: CodexHandoffContext | null;
 }
 
@@ -95,128 +307,83 @@ function matchesSyntheticSpecialistPath(
     );
 }
 
-function releaseFiltersEqual(a: CodexReleaseFilter, b: CodexReleaseFilter): boolean {
-    return (
-        a.mode === b.mode &&
-        a.from?.kind === b.from?.kind &&
-        a.from?.value === b.from?.value &&
-        a.to?.kind === b.to?.kind &&
-        a.to?.value === b.to?.value
+function readSpecialistLocation<Page extends SpecialistCatalogPageKey>(page: Page): SpecialistLocation<Page> {
+    const hash = typeof window === "undefined" ? "" : window.location.hash;
+    const parsed = parseRouteHash(hash);
+    const params = parsed?.page === page ? parsed.params : new URLSearchParams();
+    const fromCodex = typeof window !== "undefined" && parsed?.page === page && (
+        params.get("from") === "codex" || window.history.state?.[HANDOFF_STATE_KEY] === page
     );
-}
-
-function readInitialSpecialistContext(pageKey: SpecialistCatalogPageKey): InitialSpecialistContext {
-    if (typeof window === "undefined") {
-        return { initialFilter: { mode: "any" }, initialQuery: null, handoff: null };
-    }
-
-    const parsedHash = parseRouteHash(window.location.hash);
-    const hashMatchesPage = parsedHash?.page === pageKey;
-    const fromCodexParam = hashMatchesPage && parsedHash.params.get("from") === "codex";
-    const handoff = fromCodexParam ? readCodexHandoffContext() : null;
-    const hashFilter = hashMatchesPage
-        ? parseCodexReleaseFilterFromParams(parsedHash.params)
-        : ({ mode: "any" } satisfies CodexReleaseFilter);
-    const hashQuery = hashMatchesPage ? parsedHash.params.get("q") : null;
-
     return {
-        initialFilter: hashFilter,
-        initialQuery: hashQuery && hashQuery.trim() ? hashQuery : null,
-        handoff,
+        hash,
+        browse: parseSpecialistBrowseParams(page, params),
+        handoff: fromCodex ? readCodexHandoffContext() : null,
     };
 }
 
-export function useSpecialistCodexReleaseFilter(
-    pageKey: SpecialistCatalogPageKey,
-    options?: UseSpecialistCodexReleaseFilterOptions,
-): SpecialistCodexReleaseSyncResult {
-    const setActivePage = useTrackerStore((s) => s.setActivePage);
+function writeSpecialistHistory(page: SpecialistCatalogPageKey, hash: string, handoff: CodexHandoffContext | null, mode: "push" | "replace") {
+    const state = { ...window.history.state, tennoHubRoute: page, [HANDOFF_STATE_KEY]: handoff ? page : null };
+    const url = `${window.location.pathname}${window.location.search}${hash}`;
+    if (mode === "replace") window.history.replaceState(state, "", url);
+    else window.history.pushState(state, "", url);
+}
 
-    const [initialContext] = useState<InitialSpecialistContext>(() =>
-        readInitialSpecialistContext(pageKey),
-    );
-    const [releaseFilter, setReleaseFilterState] = useState<CodexReleaseFilter>(
-        () => initialContext.initialFilter,
-    );
-    const [handoffContext, setHandoffContext] = useState<CodexHandoffContext | null>(
-        () => initialContext.handoff,
-    );
+export function useSpecialistCodexReleaseFilter<Page extends SpecialistCatalogPageKey>(
+    pageKey: Page,
+): SpecialistCodexReleaseSyncResult<Page> {
+    const setActivePage = useTrackerStore((s) => s.setActivePage);
+    const [location, setLocation] = useState(() => readSpecialistLocation(pageKey));
+    const locationRef = useRef(location);
+    const { browse, handoff: handoffContext } = location;
+    const releaseFilter = browse.releaseFilter as CodexReleaseFilter;
     const [dataset, setDataset] = useState<PreparedCodexDataset | null>(() => getLoadedCodexDataset());
     const [datasetError, setDatasetError] = useState<string | null>(null);
     const [retryTick, setRetryTick] = useState(0);
 
-    const consumedInitialQueryRef = useRef(false);
-    const onInitialQueryRef = useRef(options?.onInitialQuery);
-    useEffect(() => {
-        onInitialQueryRef.current = options?.onInitialQuery;
-    }, [options?.onInitialQuery]);
-
-    useEffect(() => {
-        if (consumedInitialQueryRef.current) return;
-        consumedInitialQueryRef.current = true;
-        if (initialContext.initialQuery && onInitialQueryRef.current) {
-            onInitialQueryRef.current(initialContext.initialQuery);
-        }
-    }, [initialContext.initialQuery]);
-
     useEffect(() => {
         if (typeof window === "undefined") return;
-        const onHashOrPop = () => {
-            const parsed = parseRouteHash(window.location.hash);
-            if (!parsed || parsed.page !== pageKey) return;
-            const fromHash = parseCodexReleaseFilterFromParams(parsed.params);
-            setReleaseFilterState((current) => (releaseFiltersEqual(current, fromHash) ? current : fromHash));
-        };
-        window.addEventListener("hashchange", onHashOrPop);
-        window.addEventListener("popstate", onHashOrPop);
+        function restoreLocation() {
+            const hash = window.location.hash;
+            if (parseRouteHash(hash)?.page !== pageKey) return;
+            const current = locationRef.current;
+            const next = hash === current.hash ? current : readSpecialistLocation(pageKey);
+            const canonicalHash = buildRouteHash(pageKey, serializeSpecialistBrowseParams(pageKey, next.browse));
+            if (canonicalHash !== hash) writeSpecialistHistory(pageKey, canonicalHash, next.handoff, "replace");
+            if (next !== current || canonicalHash !== current.hash) {
+                locationRef.current = { ...next, hash: canonicalHash };
+                setLocation(locationRef.current);
+                setDatasetError(null);
+            }
+        }
+        restoreLocation();
+        window.addEventListener("hashchange", restoreLocation);
+        window.addEventListener("popstate", restoreLocation);
         return () => {
-            window.removeEventListener("hashchange", onHashOrPop);
-            window.removeEventListener("popstate", onHashOrPop);
+            window.removeEventListener("hashchange", restoreLocation);
+            window.removeEventListener("popstate", restoreLocation);
         };
     }, [pageKey]);
 
-    const setReleaseFilter = useCallback(
-        (next: CodexReleaseFilter) => {
-            setReleaseFilterState(next);
-            if (next.mode === "any") {
-                setDatasetError(null);
-            }
-            setHandoffContext((prev) => {
-                if (!prev) return null;
-                const parsedPrev = parseRouteHash(prev.codexHash);
-                const prevParams = new URLSearchParams(parsedPrev?.params ?? "");
-                for (const key of ["update", "op", "patch", "from", "to"]) {
-                    prevParams.delete(key);
-                }
-                const nextRelParams = serializeCodexReleaseFilterToParams(next);
-                for (const [key, val] of Object.entries(nextRelParams)) {
-                    if (val) prevParams.set(key, val);
-                }
-                const updated: CodexHandoffContext = {
-                    ...prev,
-                    codexHash: buildRouteHash("codex", prevParams),
-                    releaseFilter: next,
-                };
-                saveCodexHandoffContext(updated);
-                return updated;
-            });
-            if (typeof window === "undefined") return;
-            const parsed = parseRouteHash(window.location.hash);
-            if (parsed && parsed.page !== pageKey) return;
-            const params = new URLSearchParams(parsed?.params ?? "");
-            for (const key of ["update", "op", "patch", "from", "to"]) {
-                params.delete(key);
-            }
-            const serialized = serializeCodexReleaseFilterToParams(next);
-            for (const [key, val] of Object.entries(serialized)) {
-                if (val) params.set(key, val);
-            }
-            const nextHash = buildRouteHash(pageKey, params);
-            const nextUrl = `${window.location.pathname}${window.location.search}${nextHash}`;
-            window.history.replaceState(window.history.state, "", nextUrl);
-        },
-        [pageKey],
-    );
+    const updateBrowse = useCallback((update: BrowseUpdate<Page>, mode: "push" | "replace" = "push") => {
+        const current = locationRef.current;
+        const patch = typeof update === "function" ? update(current.browse) : update;
+        if ((Object.keys(patch) as Array<keyof SpecialistBrowseState<Page>>).every((key) => patch[key] === current.browse[key])) return;
+        const nextBrowse = { ...current.browse, ...patch };
+        const hash = buildRouteHash(pageKey, serializeSpecialistBrowseParams(pageKey, nextBrowse));
+        if (typeof window !== "undefined" && parseRouteHash(window.location.hash)?.page === pageKey && hash !== window.location.hash) {
+            writeSpecialistHistory(pageKey, hash, current.handoff, mode);
+        }
+        const next = { ...current, hash, browse: nextBrowse };
+        locationRef.current = next;
+        setLocation(next);
+        if (nextBrowse.releaseFilter !== current.browse.releaseFilter && (nextBrowse.releaseFilter as CodexReleaseFilter).mode === "any") {
+            setDatasetError(null);
+        }
+    }, [pageKey]);
+
+    const setReleaseFilter = useCallback((next: CodexReleaseFilter) => {
+        updateBrowse({ releaseFilter: next } as Partial<SpecialistBrowseState<Page>>);
+    }, [updateBrowse]);
 
     const activeDataset = dataset ?? getLoadedCodexDataset();
 
@@ -327,13 +494,7 @@ export function useSpecialistCodexReleaseFilter(
             if (handoffContext?.codexHash) {
                 const parsed = parseRouteHash(handoffContext.codexHash);
                 const params = new URLSearchParams(parsed?.params ?? "");
-                for (const key of ["update", "op", "patch", "from", "to"]) {
-                    params.delete(key);
-                }
-                const serialized = serializeCodexReleaseFilterToParams(releaseFilter);
-                for (const [key, val] of Object.entries(serialized)) {
-                    if (val) params.set(key, val);
-                }
+                writeReleaseParams(params, releaseFilter);
                 if (typeof currentQuery === "string" && currentQuery.trim() !== handoffContext.query.trim()) {
                     const trimmed = currentQuery.trim();
                     if (trimmed) params.set("q", trimmed);
@@ -368,6 +529,8 @@ export function useSpecialistCodexReleaseFilter(
 
     return useMemo(
         () => ({
+            browse,
+            updateBrowse,
             releaseFilter,
             setReleaseFilter,
             resolvedRange,
@@ -382,6 +545,7 @@ export function useSpecialistCodexReleaseFilter(
         }),
         [
             activeDatasetError,
+            browse,
             browseInCodex,
             handoffContext,
             isLoadingDataset,
@@ -392,6 +556,7 @@ export function useSpecialistCodexReleaseFilter(
             retryLoadDataset,
             returnToCodex,
             setReleaseFilter,
+            updateBrowse,
         ],
     );
 }

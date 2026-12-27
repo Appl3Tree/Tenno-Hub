@@ -8,9 +8,9 @@
     "scope": "Implement Waves 0 and 1 in a dedicated local checkout. No deployment, production writes, or optional features approved."
   },
   "buildArtifact": {
-    "indexHtmlSha256": "a4556d3e58b0171b090c16cc31c0f24bad2c0b6f2d1172b787f616ddc2602b20",
-    "distBytesMiB": 265.93,
-    "entryPreloadGzipBytes": 113766,
+    "indexHtmlSha256": "b481462f8a7b4c0d0eabab3485170f2e95a7fe9cc8c0b247748be4151041c64d",
+    "distBytesMiB": 265.95,
+    "entryPreloadGzipBytes": 113898,
     "lockfileSha256": "2af1383f1e671747e8401bf08f3eb5cb9915d0c2acee5828d1406103bb8a4426",
     "npmAuditProductionVulns": 0,
     "npmAuditAllVulns": 9,
@@ -39,21 +39,21 @@
       "wave_5": 12
     },
     "byEvidenceStatus": {
-      "confirmed-static": 15,
-      "verified": 36,
-      "needs-proof": 13,
+      "verified": 45,
+      "confirmed-static": 11,
+      "needs-proof": 7,
+      "measured": 5,
       "blocked": 3,
       "deferred": 1,
-      "measured": 4,
       "historical": 2,
       "proposal": 4
     },
     "byState": {
-      "open": 29,
-      "verified": 34,
+      "verified": 43,
+      "open": 19,
+      "in-progress": 3,
       "blocked": 3,
       "deferred": 1,
-      "in-progress": 2,
       "verified-client-infra-hold": 5,
       "proposed": 4
     }
@@ -64,8 +64,8 @@
       "persona": "developer",
       "tier": "must-fix",
       "priority": "P1",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 3,
       "owner": "collection-state",
       "title": "Exact Arcane rank quantities",
@@ -75,7 +75,8 @@
       ],
       "summary": "The rank toggle can discard a whole imported bucket or only create a single copy even though the store preserves exact and unknown copy counts.",
       "acceptance": "Use the same exact Arcane editor from Dossier, Arcanes and Star Chart. From R0\u00d73/R5\u00d71/unknown\u00d72 decrement only R0; persisted counts, equivalence and total update together and flat steppers remain reserved for eligible non-Arcane records.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Published shared ArcaneRankInventoryEditor (portaled accessible dialog in compact rows, inline in Dossier) and exact helpers in arcaneInventory.ts (resolveExactArcaneInventory preserves explicit empties and treats flat-only legacy stock as Unknown rather than inferred R0). Wired across Arcanes.tsx, SearchDetailHeavyPanels.tsx, and StarChartInspector.tsx while keeping flat steppers reserved for eligible non-Arcane items. Verified via arcaneInventory.test.ts, modRankInventory.test.ts, starChartDisplay.test.ts, and Playwright 'DEV-001 exact Arcane rank editor across Arcanes, Dossier, and Star Chart' (R0x3/R5x1/Unknownx2 -> R0x2/R5x1/Unknownx2, Total 5, >=25 R0 eq.) in docs/master-audit/inventory/wave3-browser-receipt.json."
     },
     {
       "id": "DEV-002",
@@ -123,8 +124,8 @@
       "persona": "developer",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 3,
       "owner": "collection",
       "title": "Copyable specialist and Star Chart browse state",
@@ -137,7 +138,8 @@
       "acceptance": "Use page-specific schema; keep valid realm/node/difficulty/view and documented collection filters across copy/reload/Back. Unknown/locked node redacted, ephemeral UI and private values never serialized.",
       "dependsOn": [
         "DEV-005"
-      ]
+      ],
+      "verificationReceipt": "Implemented validated copyable URL hash schemas for Star Chart (starChartNav.ts, StarChart.tsx, WorldStateDescendiaSection.tsx) and specialist collection workspaces Inventory/Mods/Arcanes (specialistReleaseSync.ts, Inventory.tsx, Mods.tsx, Arcanes.tsx), redacting unknown/spoiler-locked nodes and never serializing private Riven searches or ephemeral UI/selection state; scoped Inventory weapon-type chips by originating weapon class so Back/Forward never leaks Secondary chips onto Primary. Verified via specialistReleaseSync.test.ts, starChartPerfAndState.test.ts, and Playwright Wave 3 interactions in docs/master-audit/inventory/wave3-browser-receipt.json."
     },
     {
       "id": "DEV-005",
@@ -286,8 +288,8 @@
       "persona": "developer",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 3,
       "owner": "collection",
       "title": "Bulk inventory and Safe to Sell guardrails",
@@ -298,7 +300,8 @@
       ],
       "summary": "Bulk filtered versus visible affects separate stock scopes and the result count can be misread if it includes unowned items. Verify preview/undo end to end.",
       "acceptance": "Before applying show actual affected stable identities, stored quantities, recoverability and owned versus catalog scope. Editing selected/filtered/virtualized subset is independently tested; do not recommend spending reserved materials.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Added explicit 'Review bulk inventory changes' modal in inventoryTableSection.tsx/Inventory.tsx separating Selected, All matching, and viewport-captured Visible rows plus Owned stock only vs Catalog rows scope, showing exact affected stable identities, existing vs newly recorded copies, and snapshot-verified Undo; extended safeToSell.ts so items reserved by active goals or syndicate rank sacrifices are always Protected. Verified via inventoryBulk.test.ts, safeToSell.test.ts, and Playwright 'DEV-012/UX-005/DEV-004 bulk inventory preview/undo, Safe to Sell goal protection, and specialist history' in docs/master-audit/inventory/wave3-browser-receipt.json."
     },
     {
       "id": "DEV-013",
@@ -364,8 +367,8 @@
       "persona": "developer",
       "tier": "high-value-polish",
       "priority": "P3",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 3,
       "owner": "star-chart",
       "title": "Live filter reappearance semantics",
@@ -375,7 +378,8 @@
       ],
       "summary": "PR 509 correctly falls back to All when the active kind disappears; underlying preference can reapply if it returns.",
       "acceptance": "Decide/document restore-prior versus remain-All. Test disappearance, broad All list, return, then explicit selection; don't reopen resolved empty panel.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Adopted documented remain-All semantics in StarChartModesView.tsx/starChartModeDirectory.ts: when the active live activity kind disappears, the filter falls back and resets to 'all', stays on 'all' if that kind returns, and only switches back on explicit user selection without reopening a resolved empty panel. Verified via starChartPerfAndState.test.ts and Playwright 'PERF-004/DEV-004/DEV-016/QA-005' in docs/master-audit/inventory/wave3-browser-receipt.json."
     },
     {
       "id": "DEV-017",
@@ -506,8 +510,8 @@
       "persona": "designer",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 3,
       "owner": "collection-design",
       "title": "Collection grammar and accessible tables",
@@ -520,7 +524,8 @@
       "acceptance": "Consistent parse state, clear count and ownership meaning, sticky labels/visible scroll where needed; per-row selectors, selected/sorted/unavailable and focus preserved across virtualization.",
       "dependsOn": [
         "DEV-004"
-      ]
+      ],
+      "verificationReceipt": "Standardized collection grammar across CollectionLedgerShell.tsx, Inventory, Mods, and Arcanes with explicit matching/total/owned count summaries, non-color-dependent included/excluded filter chip labels, aria-sort headers, accessible per-row selection labels, and preserved/fallback focus across virtualized rows and portaled dialogs. Verified via inventoryBulk.test.ts, specialistReleaseSync.test.ts, and 576/576 + Wave 3 Playwright interactions in docs/master-audit/inventory/wave3-browser-receipt.json."
     },
     {
       "id": "UX-006",
@@ -569,8 +574,8 @@
       "persona": "designer",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "measured",
+      "state": "in-progress",
       "wave": 3,
       "owner": "responsive-design",
       "title": "Responsive maps, boards and grids",
@@ -583,7 +588,8 @@
       "acceptance": "320 CSS px reflow except valid content exceptions, keyboard navigable list/grid, pointer alternative, mobile keyboard/fixed surfaces never obscure required actions; landscape support.",
       "dependsOn": [
         "QA-003"
-      ]
+      ],
+      "verificationReceipt": "Partial Wave 3 browser measurements recorded in docs/master-audit/inventory/wave3-browser-receipt.json ('UX-008 320px narrow reflow, landscape support, and keyboard map/board accessibility'): 0px horizontal overflow at 320x640 and 640x360 across Star Chart, Komi Solver, and Portau Solver; ArrowRight focus movement inside Komi [role='grid']; Portau 'All 13 Portau rank slots' group rendered. Kept in-progress pending live interaction checks for Star Chart Quick Jump/List alternatives, mobile keyboard/fixed-surface non-occlusion, and Wave 4 dependency QA-003 (Komi ARIA row/gridcell hierarchy and full Portau non-drag move parity)."
     },
     {
       "id": "WF-001",
@@ -830,8 +836,8 @@
       "persona": "warframe-veteran",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 3,
       "owner": "collection-guidance",
       "title": "Exact availability, odds and observed value",
@@ -845,7 +851,8 @@
       "acceptance": "Prove single/radshare/drop independence, contextual eligibility, primary currency versus price provenance, per-node quantities and ownership, no mislabeled assumed zeros.",
       "dependsOn": [
         "QA-005"
-      ]
+      ],
+      "verificationReceipt": "Unified Relic availability classification in relicAvailability.ts (including checked-in permanent Prime Legends Evergreen (Perita) classification derived from farming-route-access.v2.auto.json while excluding Vanguard/Vaulted/Retired Meso V20) across dossierCrossRefs.ts, RelicRewardsPanel.tsx, Relics.tsx, and RelicFarming.tsx; verified exact Solo p vs independent 4-player radshare 1-(1-p)^4 odds, possible-reward vs owned-item wording, 'Relic stock unrecorded'/'Unrecorded' without assumed zeros, and primary Ducats/Void Traces separated from observed/stale/absent warframe.market quotes (never 0p). Verified via relicAvailability.test.ts, RelicRewardsPanel.test.ts, dossierCrossRefs.test.ts, dossierPanels.test.ts, reconciledRelicAvailability.test.ts, and Playwright 'WF-010' in docs/master-audit/inventory/wave3-browser-receipt.json."
     },
     {
       "id": "PERF-001",
@@ -911,8 +918,8 @@
       "persona": "performance",
       "tier": "must-fix",
       "priority": "P1",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 3,
       "owner": "star-chart",
       "title": "Star Chart eager FULL_CATALOG materializeAll() & 1s full-tree overlay re-render",
@@ -923,7 +930,8 @@
       ],
       "summary": "Star Chart mount calls Object.keys(FULL_CATALOG.recordsById), tripping Proxy materializeAll() across 20k+ records synchronously, and ticks useWorldStateNow(1000) at root invalidating StarChartMap every second.",
       "acceptance": "Derive inverted source index from ROUTE_SOURCE_INDEX_JSON + vendor catalog with lazy displayName; defer search index until search/idle; throttle page overlay clock to 15-30s/expiry boundary while keeping 1s leaf timers. Verify 0 ownKeys traps on mount and 0 idle map commits/sec.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Eliminated synchronous FULL_CATALOG.recordsById Object.keys() enumeration in starChartUtils.ts (0 ownKeys Proxy traps on mount), deferred buildStarChartSearchIndex until search/wanted/idle, and throttled StarChart root overlay clock to 30s while keeping leaf 1s countdowns local (0 idle map commits over 2s). Verified via starChartPerfAndState.test.ts and Playwright 'PERF-004/DEV-004/DEV-016/QA-005' in docs/master-audit/inventory/wave3-browser-receipt.json."
     },
     {
       "id": "PERF-005",
@@ -972,8 +980,8 @@
       "persona": "performance",
       "tier": "must-fix",
       "priority": "P1",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 3,
       "owner": "collection-platform",
       "title": "Codex view-toggle cache bust, root store selector, permanent thumb loading hang & unversioned .gz assets",
@@ -984,7 +992,8 @@
       ],
       "summary": "Grid/List toggle includes view in requestSignature, re-cloning 20k rows from worker; Codex subscribes to full s.state; failed catalogMedia manifest leaves thumbs pulsing in loading forever; static .gz/provenance lack build-ID busting and permanently cache null on 503.",
       "acceptance": "Exclude view from querySignature, use useShallow on 12 consumed slices, add unavailable+online recovery state to catalogMedia, append build/hash version to static .gz URLs, and evict failed provenance promises.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Excluded view from Codex querySignature (0 worker query messages on Grid<->List toggle), narrowed Codex store subscription with useShallow + single overlayFingerprint computation + narrowed buildCodexPlayerSignals signature, added catalogMedia 'unavailable' state with single window online retry and non-pulsing CatalogThumb fallback, versioned static codex .gz/provenance URLs with ?version=<buildId>, and evicted failed provenance promises on error/503. Verified via codexPerf.test.ts, catalogMedia.test.ts, codexDataLoader.test.ts, codexEngineAndOwnership.test.ts, and Playwright 'PERF-007' in docs/master-audit/inventory/wave3-browser-receipt.json."
     },
     {
       "id": "PERF-008",
@@ -1138,8 +1147,8 @@
       "persona": "qa-a11y",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 3,
       "owner": "star-chart",
       "title": "Reward inspector coverage for published quantities",
@@ -1150,7 +1159,8 @@
       ],
       "summary": "Existing reward stock/mode contracts need exact table-path acceptance at viewer, separate from unit shape.",
       "acceptance": "Normal/Cache/Extra switches and control filters only publish eligible rows; fallback labeled; repeated slots retain individual odds, multiple amounts/bundles unchanged, parent mastery doesn't mutate rewards; update live handoffs.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Verified exact published Star Chart reward table switching (Normal / Caches / Extra Steel Path without sibling leakage), Normal table fallback labeling (Laomedeia credit bundles 2/3/5 x 10,000 Credits), repeated cache slot odds preserved (Desdemona Rotation C 400 Endo 15.49% / 4.51%), parent mastery toggling preserving published drop rows/quantities (Sanctuary Onslaught Khora), and exact Arcane reward editing (Vesper Strait Arcane Tempo). Verified via starChartDisplay.test.ts and Playwright 'PERF-004/DEV-004/DEV-016/QA-005' in docs/master-audit/inventory/wave3-browser-receipt.json."
     },
     {
       "id": "QA-006",

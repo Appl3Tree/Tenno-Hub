@@ -1,6 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useShallow } from "zustand/react/shallow";
+import wfcdArcanes from "../../../external/warframe-items/raw/Arcanes.json";
+import ArcaneRankInventoryEditor from "../../components/ArcaneRankInventoryEditor";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { getCurrencyRewardsForSource } from "../../catalog/items/currencyRewards";
 import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
@@ -39,10 +41,9 @@ import {
     type Rotation,
 } from "./starChartRewardLoot";
 import {
-    canInlineStepRewardCount,
     getRecordedRewardStock,
+    getRewardArcaneInventory,
     getRewardItemStatus,
-    hasRecordedArcaneRankData,
     isOwnableRewardId,
     matchesRewardStatusFilter,
     type RewardItemStatus,
@@ -50,8 +51,8 @@ import {
 } from "./starChartRewardStatus";
 
 const CONTROL = "inline-flex min-h-11 min-w-11 max-w-full items-center justify-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)] aria-disabled:opacity-60";
-const ACTION_SM = "inline-flex min-h-9 max-w-full items-center justify-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-strong)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:bg-[color:var(--wf-hover)] aria-disabled:opacity-55";
-const FIELD = "min-h-11 w-full min-w-0 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 text-sm text-[color:var(--wf-text-strong)]";
+const ACTION_SM = "inline-flex min-h-11 min-w-11 max-w-full items-center justify-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-strong)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:bg-[color:var(--wf-hover)] aria-disabled:opacity-55";
+const FIELD = "min-h-11 w-full min-w-0 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 text-base sm:text-sm text-[color:var(--wf-text-strong)]";
 const CARD = "space-y-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3";
 const HEADING = "text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-strong)]";
 const MUTED = "text-sm text-[color:var(--wf-text-muted)]";
@@ -81,18 +82,36 @@ const HUB_ROLES: Readonly<Record<string, string>> = {
     "pontis-tower": "Railjack hub — Uranus Proxima outpost.",
 };
 
-function setRewardOwnedCount(catalogId: CatalogId, kind: RewardItemStatus["kind"], nextCount: number) {
+function setRewardOwnedCount(catalogId: CatalogId, kind: Exclude<RewardItemStatus["kind"], "arcane">, nextCount: number) {
     const store = useTrackerStore.getState();
     const safeCount = Math.max(0, Math.floor(nextCount));
-    const path = catalogId.slice(catalogId.indexOf(":") + 1);
-    if (kind === "arcane") {
-        // Never overwrite existing Arcane rank distributions or unknown-rank copies from a flat stepper.
-        if (safeCount !== 1 || hasRecordedArcaneRankData(store.state.inventory, path)) return;
-        store.setArcaneRankInventory(path, { "0": 1 }, 0);
-        return;
-    }
-    if (kind === "mod") store.setModCount(path, safeCount, 0);
+    if (kind === "mod") store.setModCount(catalogId.slice(catalogId.indexOf(":") + 1), safeCount, 0);
     else store.setCount(catalogId, safeCount);
+}
+
+const LEGACY_ARCANE_MAX_RANK: Readonly<Record<string, number>> = { QA_NONE: 0, QA_LOW: 3, QA_MEDIUM: 5, QA_HIGH: 5, QA_VERY_HIGH: 10 };
+let arcaneMaxRankByPath: Map<string, number> | undefined;
+
+function getRewardArcaneMaxRank(catalogId: CatalogId, path: string) {
+    if (!arcaneMaxRankByPath) {
+        arcaneMaxRankByPath = new Map();
+        for (const { uniqueName, levelStats } of wfcdArcanes) {
+            if (levelStats?.length) arcaneMaxRankByPath.set(uniqueName, levelStats.length - 1);
+        }
+    }
+    const publishedRank = arcaneMaxRankByPath.get(path);
+    if (publishedRank !== undefined) return publishedRank;
+    const raw = FULL_CATALOG.recordsById[catalogId]?.raw as { data?: { FusionLimit?: string } } | undefined;
+    return LEGACY_ARCANE_MAX_RANK[raw?.data?.FusionLimit ?? ""] ?? 5;
+}
+
+function ArcaneRewardEditor({ catalogId, name }: { catalogId: CatalogId; name: string }) {
+    const inventory = useTrackerStore((store) => store.state.inventory);
+    const path = catalogId.slice(catalogId.indexOf(":") + 1);
+    const exact = useMemo(() => getRewardArcaneInventory(catalogId, inventory), [catalogId, inventory]);
+    return <ArcaneRankInventoryEditor mode="popover" arcaneName={name} maxRank={getRewardArcaneMaxRank(catalogId, path)}
+        rankCounts={exact.rankCounts} unknownCount={exact.unknownCount}
+        onChange={(rankCounts, unknownCount) => useTrackerStore.getState().setArcaneRankInventory(path, rankCounts, unknownCount)} />;
 }
 
 function RewardItem({
@@ -112,6 +131,7 @@ function RewardItem({
     const ownable = isOwnableRewardId(catalogId) && itemStatus !== null;
     const detail = catalogId ? getSearchDetailRefForCatalogId(catalogId) : null;
     const eventNote = roll?.table.isEvent ? "Event table · current availability unconfirmed" : null;
+    const kind = itemStatus?.kind;
     const rotationLabel = roll?.rotation ? `Rotation ${roll.rotation}` : "Mission completion";
     const ownedCount = itemStatus?.ownedCount ?? null;
     const isOwned = itemStatus?.isOwned ?? false;
@@ -183,59 +203,34 @@ function RewardItem({
                             {slots.length > 1 ? " per table roll" : ""}
                             {eventNote && ` · ${eventNote}`}
                         </p>
-                    ) : <p className="text-xs text-[color:var(--wf-text-muted)]">Chance not published here.</p>}
+                    ) : <p className="text-xs text-[color:var(--wf-text-muted)]">Catalog source · chance not published here.</p>}
                 </div>
             </div>
             {(detail || relicKey || ownable) && (
                 <div className="flex flex-wrap items-center gap-1.5">
-                    {ownable && catalogId && itemStatus && (
-                        isOwned ? (
-                            canInlineStepRewardCount(itemStatus) ? (
-                                <div className="inline-flex min-h-9 items-center overflow-hidden rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-xs tabular-nums">
-                                    <button
-                                        type="button"
-                                        aria-label={`Decrease owned count: ${name}`}
-                                        onClick={() => setRewardOwnedCount(catalogId, itemStatus.kind, (ownedCount ?? 1) - 1)}
-                                        className="inline-flex min-h-9 min-w-8 items-center justify-center px-2 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
-                                    >
-                                        −
-                                    </button>
-                                    <span className="border-x border-[color:var(--wf-border-subtle)] px-2 font-mono font-semibold text-[color:var(--wf-text-strong)]">
-                                        {(ownedCount ?? 0).toLocaleString()}
-                                    </span>
-                                    <button
-                                        type="button"
-                                        aria-label={`Increase owned count: ${name}`}
-                                        onClick={() => setRewardOwnedCount(catalogId, itemStatus.kind, (ownedCount ?? 0) + 1)}
-                                        className="inline-flex min-h-9 min-w-8 items-center justify-center px-2 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
-                                    >
-                                        +
-                                    </button>
-                                </div>
-                            ) : (
-                                <button
-                                    type="button"
-                                    className={ACTION_SM}
-                                    aria-label={`Edit Arcane ranks: ${name}`}
-                                    onClick={() => {
-                                        useTrackerStore.getState().setActivePage("arcanes");
-                                        closeOnNavigation();
-                                    }}
-                                >
-                                    Edit ranks
-                                </button>
-                            )
-                        ) : (
-                            <button
-                                type="button"
-                                className={ACTION_SM}
-                                aria-label={`Mark owned: ${name}`}
-                                onClick={() => setRewardOwnedCount(catalogId, itemStatus.kind, 1)}
-                            >
-                                Mark owned
+                    {ownable && catalogId && kind && (kind === "arcane" ? (
+                        <ArcaneRewardEditor catalogId={catalogId} name={name} />
+                    ) : isOwned ? (
+                        <div className="inline-flex min-h-11 max-w-full items-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-xs tabular-nums">
+                            <button type="button" aria-label={`Decrease owned count: ${name}`}
+                                onClick={() => setRewardOwnedCount(catalogId, kind, (ownedCount ?? 1) - 1)}
+                                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-s-lg px-2 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]">
+                                −
                             </button>
-                        )
-                    )}
+                            <span className="border-x border-[color:var(--wf-border-subtle)] px-2 font-mono font-semibold text-[color:var(--wf-text-strong)]">
+                                {(ownedCount ?? 0).toLocaleString()}
+                            </span>
+                            <button type="button" aria-label={`Increase owned count: ${name}`}
+                                onClick={() => setRewardOwnedCount(catalogId, kind, (ownedCount ?? 0) + 1)}
+                                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-e-lg px-2 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]">
+                                +
+                            </button>
+                        </div>
+                    ) : (
+                        <button type="button" className={ACTION_SM} aria-label={`Mark owned: ${name}`} onClick={() => setRewardOwnedCount(catalogId, kind, 1)}>
+                            Mark owned
+                        </button>
+                    ))}
                     {canToggleMastery && masteryTarget && (
                         <button
                             type="button"
@@ -246,7 +241,7 @@ function RewardItem({
                                 if (masteryTarget.isOverLevel) store.setOverLevelMastered(masteryTarget.catalogId, !isMastered);
                                 else store.setMastered(masteryTarget.catalogId, !isMastered);
                             }}
-                            className={`inline-flex min-h-9 max-w-full items-center justify-center rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
+                            className={`inline-flex min-h-11 min-w-11 max-w-full items-center justify-center rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                                 isMastered
                                     ? "border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)] hover:opacity-90"
                                     : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-accent-border)] hover:bg-[color:var(--wf-hover)]"
@@ -347,7 +342,7 @@ function CurrencyRewards({ rewards, steelPathMode }: { rewards: readonly Currenc
                     <div className="font-semibold text-[color:var(--wf-text-strong)]">{reward.bundleCount > 1 ? `${reward.bundleCount} × ` : ""}{reward.unitsPerBundle.toLocaleString()} {currencyRewardDisplayName(reward)}</div>
                     {context && <p className={MUTED}>{context}</p>}
                     {reward.indexWager && <p className={MUTED}>{reward.indexWager.risk} risk · {reward.indexWager.entryCredits.toLocaleString()} Credits wager per match · {reward.indexWager.pointTarget} points for full return</p>}
-                    <p>{odds}{reward.publishedSlotChances && ` · Published slots: ${reward.publishedSlotChances.map((value) => `${NUMBER.format(value * 100)}%`).join(" / ")}`}</p>
+                    <p>{odds}{reward.publishedSlotChances && ` · Published slot chances: ${reward.publishedSlotChances.map((value) => `${NUMBER.format(value * 100)}%`).join(" / ")}`}</p>
                     {reward.indexWager && <a className={EXTERNAL_LINK} href="https://wiki.warframe.com/w/The_Index" target="_blank" rel="noreferrer">Wager details</a>}
                 </li>;
             })}
@@ -447,8 +442,8 @@ function RewardList({ tab, loot, currency, steelPathMode, closeOnNavigation }: {
         (!rotation || row.roll?.rotation === rotation)
         && (!q || itemNameKey(row.name).includes(q) || row.catalogId?.toLowerCase().includes(q))
         && matchesRewardStatusFilter(statusByKey.get(row.key) ?? null, statusFilter));
-    const filteredCurrency = availableCurrency.filter((reward) => (!rotation || reward.context.rotation === rotation)
-        && (!q || itemNameKey(reward.sourceLabel).includes(q) || itemNameKey(currencyRewardDisplayName(reward)).includes(q)));
+    const filteredCurrency = statusFilter === "all" ? availableCurrency.filter((reward) => (!rotation || reward.context.rotation === rotation)
+        && (!q || itemNameKey(reward.sourceLabel).includes(q) || itemNameKey(currencyRewardDisplayName(reward)).includes(q))) : [];
     const hasRotations = tab.rolls.some((roll) => roll.rotation);
     const showTable = tab.rolls.some((roll) => roll.table !== tab.rolls[0]?.table);
     return <div className="space-y-3">
@@ -466,6 +461,7 @@ function RewardList({ tab, loot, currency, steelPathMode, closeOnNavigation }: {
                 {ROTATIONS.filter((letter) => tab.rolls.some((roll) => roll.rotation === letter)).map((letter) => <option key={letter} value={letter}>Rotation {letter}</option>)}
             </select>}
         </div>
+        {tab.usesNormalFallback && <p className={MUTED}>Normal table fallback · No separate Steel Path reward table is published for this mission.</p>}
         <details className={CARD}>
             <summary className="flex min-h-11 cursor-pointer items-center font-medium text-[color:var(--wf-accent-text)] before:mr-2 before:content-['▸']">Drop tables and sources</summary>
             {tab.sources.length ? <ul className="space-y-1 text-xs">
@@ -474,8 +470,8 @@ function RewardList({ tab, loot, currency, steelPathMode, closeOnNavigation }: {
             {tab.rolls.length > 0 && <a className={EXTERNAL_LINK} href={TABLE_LINK} target="_blank" rel="noreferrer">Official drop tables</a>}
         </details>
         <WantedHere sources={tab.sources} />
-        {!currency && tab.currencySources.length > 0 && <p role="status" className={MUTED}>Loading currency rewards…</p>}
-        {currency?.incomplete && <p className="text-sm text-[color:var(--wf-warning)]">Some currency reward data could not be loaded.</p>}
+        {statusFilter === "all" && !currency && tab.currencySources.length > 0 && <p role="status" className={MUTED}>Loading currency rewards…</p>}
+        {statusFilter === "all" && currency?.incomplete && <p className="text-sm text-[color:var(--wf-warning)]">Some currency reward data could not be loaded.</p>}
         <CurrencyRewards rewards={filteredCurrency} steelPathMode={steelPathMode} />
         <section className={CARD}>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -700,6 +696,7 @@ export function StarChartInspector({ planet, group, activity, steelPathMode, isI
     const mobile = useBelowLgViewport();
     const headingId = useId();
     const dialogRef = useRef<HTMLElement>(null);
+    const frameRef = useRef<HTMLDivElement>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
     const returnFocusRef = useRef<HTMLElement | SVGElement | null>(null);
     const node = group ? NODE_BY_ID.get(group.baseNodeId) : undefined;
@@ -710,6 +707,24 @@ export function StarChartInspector({ planet, group, activity, steelPathMode, isI
     const rewards = useMemo(() => group || sourceIds ? buildRewardSelection(group, region, sourceIds, steelPathMode) : undefined, [group, region, sourceIds, steelPathMode]);
 
     useAccessibleDialog({ isOpen: mobile && Boolean(title), onClose, dialogRef, initialFocusRef: closeRef });
+    useEffect(() => {
+        const frame = frameRef.current;
+        const viewport = window.visualViewport;
+        if (!frame || !viewport) return;
+        // The on-screen keyboard can shrink the visual viewport without
+        // resizing fixed CSS boxes. Keep the header and scroller on screen.
+        const fitViewport = () => {
+            frame.style.top = `${viewport.offsetTop}px`;
+            frame.style.height = `${viewport.height}px`;
+        };
+        fitViewport();
+        viewport.addEventListener("resize", fitViewport);
+        viewport.addEventListener("scroll", fitViewport);
+        return () => {
+            viewport.removeEventListener("resize", fitViewport);
+            viewport.removeEventListener("scroll", fitViewport);
+        };
+    }, [mobile, title]);
     useEffect(() => {
         if (mobile || !selection) return;
         const target = document.activeElement;
@@ -733,7 +748,7 @@ export function StarChartInspector({ planet, group, activity, steelPathMode, isI
             </div>
             <button ref={closeRef} type="button" className={`${CONTROL} shrink-0`} aria-label="Close Star Chart inspector" onClick={close}>Close</button>
         </header>
-        <div key={selection} className="pointer-events-auto min-h-0 min-w-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-3 [overflow-wrap:anywhere]">
+        <div key={selection} className="min-h-0 min-w-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-3 scroll-py-3 [overflow-wrap:anywhere]">
             {lockReason && <p className="rounded-lg border border-[color:var(--wf-warning)]/35 bg-[color:var(--wf-warning-soft)] p-2 text-sm text-[color:var(--wf-warning)]">{lockReason}</p>}
             {!activity && <LocationProgress node={node} planet={region} steelPathMode={steelPathMode} lockReason={lockReason} prerequisites={prerequisites} nodeProgress={nodeProgress} />}
             {children}
@@ -746,7 +761,7 @@ export function StarChartInspector({ planet, group, activity, steelPathMode, isI
     </>;
 
     if (mobile) return createPortal(
-        <div className="wf-dialog-frame fixed inset-0 z-[60] flex items-end justify-center">
+        <div ref={frameRef} className="wf-dialog-frame fixed inset-x-0 top-0 z-[60] flex h-dvh items-end justify-center [@media(orientation:landscape)]:items-center">
             <div aria-hidden="true" className="wf-modal-backdrop absolute inset-0" onClick={onClose} />
             <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={headingId} tabIndex={-1}
                 className="wf-dialog relative flex max-h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl border focus:outline-none">
@@ -756,7 +771,7 @@ export function StarChartInspector({ planet, group, activity, steelPathMode, isI
         document.body,
     );
 
-    return <aside ref={dialogRef} aria-labelledby={headingId} className={`wf-inspector flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border lg:sticky lg:top-4 ${isInModal ? "max-h-[clamp(24rem,68dvh,46rem)]" : "max-h-[max(540px,calc(100dvh-215px))]"}`}>
+    return <aside ref={dialogRef} aria-labelledby={headingId} className={`wf-inspector flex min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border lg:sticky lg:top-4 ${isInModal ? "max-h-[calc(100dvh-6rem)]" : "max-h-[calc(100dvh-2rem)]"}`}>
         {panel}
     </aside>;
 }

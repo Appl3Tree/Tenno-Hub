@@ -1,9 +1,36 @@
 import { describe, expect, it } from "vitest";
 import { isQuestRewardRegistryItem } from "../../catalog/questRewardRegistry";
+import { STEEL_MERIDIAN_VENDOR_ENTRY } from "../../catalog/syndicates/vendorEntries/steelMeridian";
 import {
     buildWeaponIngredientIndex,
+    collectSafeToSellReservations,
+    getActiveSafeToSellProtectionReasons,
     getSafeToSellProtectionKeys,
 } from "../safeToSell";
+
+it("does not waive active goal or rank sacrifice reservations when optional sell rules are off", () => {
+    const cell = "items:/Lotus/Types/Items/MiscItems/OrokinCell";
+    const forma = "items:/Lotus/Types/Items/MiscItems/Forma";
+    const alias = "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma";
+    const morphics = "items:/Lotus/Types/Items/MiscItems/Morphic";
+    const inactive = "items:/Lotus/Powersuits/Alchemist/LavosPrime";
+    const active = "items:/Lotus/Powersuits/Alchemist/Alchemist";
+    const costsByName: Record<string, string[]> = { Forma: [alias], Morphics: [morphics] };
+    const reserved = collectSafeToSellReservations({
+        goals: [{ catalogId: active, isActive: true }, { catalogId: inactive, isActive: false }],
+        goalRequirements: [cell],
+        syndicates: [{ id: STEEL_MERIDIAN_VENDOR_ENTRY.id, rank: 1 }],
+        rankCosts: [STEEL_MERIDIAN_VENDOR_ENTRY],
+        lookupItemIds: (name) => costsByName[name],
+        canonicalizeId: (id) => id === alias ? forma : id,
+    });
+    for (const id of [active, cell, forma]) {
+        expect(getActiveSafeToSellProtectionReasons(["dojoResearch"], {}, reserved.has(id))).toEqual(["reservedByGoalsOrSyndicates"]);
+    }
+    for (const id of [inactive, morphics]) {
+        expect(getActiveSafeToSellProtectionReasons(["dojoResearch"], {}, reserved.has(id))).toEqual([]);
+    }
+});
 
 describe("quest reward registry", () => {
     it("matches researched quest reward items by display name", () => {

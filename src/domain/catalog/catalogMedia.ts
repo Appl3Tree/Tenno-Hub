@@ -41,7 +41,7 @@ export interface CatalogMediaLookupOptions {
 }
 
 export interface ResolvedCatalogMedia {
-    status: "loading" | "resolved" | "spoiler_concealed" | "unmapped";
+    status: "loading" | "unavailable" | "resolved" | "spoiler_concealed" | "unmapped";
     canonicalId: string | null;
     assetKey: string | null;
     thumbUrl: string | null;
@@ -77,7 +77,10 @@ const REFINEMENT_TO_INDEX: Readonly<Record<RelicRefinementTier, 0 | 1 | 2 | 3>> 
 const MANIFEST_PATH = "data/catalog-media.v1.auto.json.gz";
 const LEGACY_CACHE_NAME = "tenno-hub-catalog-img-v1";
 
+type CatalogMediaManifestStatus = "idle" | "loading" | "ready" | "unavailable";
+
 let cachedManifest: CatalogMediaManifestDoc | null = null;
+let manifestStatus: CatalogMediaManifestStatus = "idle";
 let manifestGeneration = 0;
 let inflightManifest: Promise<CatalogMediaManifestDoc | null> | null = null;
 let legacyCacheCleanupScheduled = false;
@@ -125,20 +128,38 @@ export function getCatalogMediaManifestGeneration(): number {
     return manifestGeneration;
 }
 
-export function seedCatalogMediaManifest(doc: CatalogMediaManifestDoc): void {
-    cachedManifest = doc;
+export function getCatalogMediaManifestStatus(): CatalogMediaManifestStatus {
+    return manifestStatus;
+}
+
+function retryManifestWhenOnline(): void {
+    void loadCatalogMediaManifest();
+}
+
+function setManifestStatus(status: CatalogMediaManifestStatus): void {
+    const previous = manifestStatus;
+    manifestStatus = status;
+    if (typeof window !== "undefined") {
+        if (status === "unavailable") window.addEventListener("online", retryManifestWhenOnline);
+        else if (previous === "unavailable") window.removeEventListener("online", retryManifestWhenOnline);
+    }
+    // Both idle and initial loading display the same placeholder.
+    if (previous === "idle" && status === "loading") return;
     manifestGeneration += 1;
-    inflightManifest = null;
     resolvedEntryMemo.clear();
     notifyListeners();
 }
 
+export function seedCatalogMediaManifest(doc: CatalogMediaManifestDoc): void {
+    cachedManifest = doc;
+    inflightManifest = null;
+    setManifestStatus("ready");
+}
+
 export function clearCatalogMediaManifestCache(): void {
     cachedManifest = null;
-    manifestGeneration += 1;
     inflightManifest = null;
-    resolvedEntryMemo.clear();
-    notifyListeners();
+    setManifestStatus("idle");
 }
 
 async function fetchCatalogMediaManifest(url: string): Promise<{ response: Response; rawGzip: boolean }> {
@@ -197,26 +218,27 @@ export async function loadCatalogMediaManifest(): Promise<CatalogMediaManifestDo
     if (inflightManifest) return inflightManifest;
     cleanupLegacyImageCacheOnce();
 
-    if (typeof fetch !== "function") return null;
+    if (typeof fetch !== "function") {
+        setManifestStatus("unavailable");
+        return null;
+    }
     const url = `${getMediaBaseUrl()}${MANIFEST_PATH}`;
 
     const pending = readCatalogMediaManifest(url)
+        .catch(() => null)
         .then((doc) => {
             if (inflightManifest !== pending) return cachedManifest;
-            if (!doc) return null;
-            seedCatalogMediaManifest(doc);
+            inflightManifest = null;
+            if (doc) seedCatalogMediaManifest(doc);
+            else setManifestStatus("unavailable");
             return doc;
-        })
-        .catch(() => null)
-        .finally(() => {
-            if (inflightManifest === pending) inflightManifest = null;
         });
     inflightManifest = pending;
+    setManifestStatus("loading");
     return pending;
 }
 
-
-function subscribeCatalogMediaManifest(onStoreChange: () => void): () => void {
+export function subscribeCatalogMediaManifest(onStoreChange: () => void): () => void {
     const listener = () => onStoreChange();
     listeners.add(listener);
     return () => { listeners.delete(listener); };
@@ -229,7 +251,7 @@ export function useCatalogMediaManifestReady(enabled = true): number {
         getCatalogMediaManifestGeneration,
     );
     useEffect(() => {
-        if (enabled && cachedManifest === null && inflightManifest === null) void loadCatalogMediaManifest();
+        if (enabled && manifestStatus === "idle") void loadCatalogMediaManifest();
     }, [enabled]);
     return generation;
 }
@@ -329,7 +351,7 @@ export function resolveCatalogMediaEntry(options: CatalogMediaLookupOptions): Re
     const doc = cachedManifest;
     if (!doc) {
         return {
-            status: "loading",
+            status: manifestStatus === "unavailable" ? "unavailable" : "loading",
             canonicalId: null,
             assetKey: null,
             thumbUrl: null,

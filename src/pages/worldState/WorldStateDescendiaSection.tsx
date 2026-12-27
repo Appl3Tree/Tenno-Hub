@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import { buildRouteHash, parseRouteHash } from "../../app/routeHash";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import {
     WorkspaceAction,
@@ -775,9 +776,13 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
             };
         });
         if (typeof window !== "undefined" && !parseSearchDetailHash(window.location.hash)) {
-            const nextHash = steelPathMode === undefined
-                ? `#/world-state?tab=descendia&floor=${floorIndex}`
-                : `#/star-chart?realm=dark-refractory&floor=${floorIndex}`;
+            const route = parseRouteHash(window.location.hash);
+            const inStarChart = steelPathMode !== undefined;
+            const params = inStarChart && route?.page === "starchart" ? route.params : new URLSearchParams();
+            if (inStarChart) params.set("realm", "dark-refractory");
+            else params.set("tab", "descendia");
+            params.set("floor", String(floorIndex));
+            const nextHash = buildRouteHash(inStarChart ? "starchart" : "world_state", params);
             const currentState =
                 window.history.state && typeof window.history.state === "object" ? window.history.state : {};
             window.history.replaceState(

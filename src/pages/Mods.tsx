@@ -36,8 +36,11 @@ import {
   CollectionModeButton,
   CollectionRefineBand,
   CollectionRefineGroup,
+  CollectionResultCount,
   CollectionSortHeader,
   CollectionScrollSurface,
+  CollectionTagChip,
+  useCollectionRowWindow,
   type CollectionActiveFilter,
 } from "../components/collection/CollectionLedgerShell";
 import { BufferedSearchInput } from "../components/collection/BufferedSearchInput";
@@ -47,7 +50,7 @@ import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { InfoHint } from "../ui/components/InfoHint";
 import { CodexReleasePicker } from "../components/codex/CodexReleasePicker";
-import { useSpecialistCodexReleaseFilter } from "../domain/codex/specialistReleaseSync";
+import { SPECIALIST_MOD_SUBTYPES, SPECIALIST_QUERY_LIMIT, useSpecialistCodexReleaseFilter } from "../domain/codex/specialistReleaseSync";
 import type { CodexReleaseFilter } from "../domain/codex/releaseVersion";
 
 const EMPTY_CUSTOM_RIVENS: CustomRivenInventoryRecord[] = [];
@@ -194,6 +197,8 @@ interface ModEntry {
   parents?: string[];
 }
 
+const modRowId = (entry: ModEntry) => entry.path;
+
 type OwnershipFilter = "all" | "owned" | "unowned";
 
 const EMPTY_COUNTS: Record<string, number> = {};
@@ -305,12 +310,6 @@ const MOD_SUBTYPE_LABELS: Record<ModSubtype, string> = {
   "weapon-augment": "Weapon Augments",
 };
 
-const MOD_GROUP_SUBTYPES: Partial<Record<ModGroup, ModSubtype[]>> = {
-  weapons: ["primary", "rifle", "assault-rifle", "shotgun", "sniper", "bow", "pistol", "tome", "melee"],
-  companions: ["companion", "robotic", "sentinel", "moa", "hound", "beast", "beast-claws", "kubrow", "kavat", "predasite", "vulpaphyla"],
-  archwing: ["archwing", "archgun", "archmelee"],
-  augments: ["warframe-augment", "weapon-augment"],
-};
 
 const MOD_SPECIAL_FLAG_ORDER: ModSpecialFlag[] = ["aura", "stance", "exilus"];
 const MOD_SPECIAL_FLAG_LABELS: Record<ModSpecialFlag, string> = {
@@ -953,11 +952,12 @@ function SubPill({
     <button
       type="button"
       className={[
-        "px-2.5 py-1 rounded-md text-xs border transition-colors whitespace-nowrap",
+        "min-h-11 px-2.5 py-1 rounded-md text-xs border transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-8",
         active
           ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)] border-[color:var(--wf-selection-border)]"
           : "bg-transparent text-[color:var(--wf-text-muted)] border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
       ].join(" ")}
+      aria-pressed={active}
       onClick={onClick}
     >
       {label}
@@ -979,38 +979,6 @@ function splitTagFilterState<T extends string>(filters: Partial<Record<T, TagFil
     if (value === "exclude") excluded.push(key);
   }
   return { included, excluded };
-}
-
-function FilterTagPill({
-  label,
-  state,
-  onClick,
-  title,
-}: {
-  label: ReactNode;
-  state?: TagFilterState;
-  onClick: () => void;
-  title?: string;
-}) {
-  return (
-    <button
-      type="button"
-      title={title}
-      className={[
-        "px-2.5 py-1 rounded-md text-xs border transition-colors whitespace-nowrap",
-        state === "include"
-          ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)] border-[color:var(--wf-selection-border)]"
-          : state === "exclude"
-            ? "bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)] border-[color:var(--wf-danger)]/50"
-            : "bg-transparent text-[color:var(--wf-text-muted)] border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
-      ].join(" ")}
-      onClick={onClick}
-    >
-      <span className={state === "exclude" ? "line-through" : undefined}>
-        {label}
-      </span>
-    </button>
-  );
 }
 
 function OwnershipPill({
@@ -1043,10 +1011,11 @@ function CatalogControlBand({
   sortValue,
   onSortChange,
   sortOptions,
-  onClearDetail,
-  hasSelection,
   extraAction,
   rowCount,
+  totalRowCount,
+  ownedMatchingCount,
+  resultScope,
   activeFilterCount,
   filtersExpanded,
   onToggleFilters,
@@ -1063,10 +1032,11 @@ function CatalogControlBand({
   sortValue: string;
   onSortChange: (value: string) => void;
   sortOptions: Array<{ value: string; label: string }>;
-  onClearDetail: () => void;
-  hasSelection: boolean;
   extraAction?: ReactNode;
   rowCount: number;
+  totalRowCount: number;
+  ownedMatchingCount: number;
+  resultScope?: string;
   activeFilterCount: number;
   filtersExpanded: boolean;
   onToggleFilters: () => void;
@@ -1078,7 +1048,8 @@ function CatalogControlBand({
         <BufferedSearchInput
           type="search"
           aria-label="Search mod catalog"
-          className="min-h-10 min-w-[180px] flex-1 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+          maxLength={SPECIALIST_QUERY_LIMIT}
+          className="min-h-11 min-w-[180px] flex-1 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-10"
           value={query}
           onValueChange={onQueryChange}
           placeholder={queryPlaceholder}
@@ -1103,7 +1074,7 @@ function CatalogControlBand({
         ) : null}
         <select
           aria-label="Sort mod catalog"
-          className="min-h-10 max-w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2.5 py-2 text-xs text-[color:var(--wf-text-strong)]"
+          className="min-h-11 max-w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2.5 py-2 text-xs text-[color:var(--wf-text-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)] sm:min-h-10"
           value={sortValue}
           onChange={(event) => onSortChange(event.target.value)}
         >
@@ -1118,17 +1089,7 @@ function CatalogControlBand({
           controlsId={filterPanelId}
           className="text-xs"
         />
-        <span
-          aria-label={`${rowCount.toLocaleString()} catalog rows`}
-          className="whitespace-nowrap rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]"
-        >
-          {rowCount.toLocaleString()} shown
-        </span>
-        {hasSelection ? (
-          <WorkspaceAction onClick={onClearDetail} className="min-h-10 px-2.5 py-1.5 text-xs">
-            Clear Detail
-          </WorkspaceAction>
-        ) : null}
+        <CollectionResultCount matching={rowCount} total={totalRowCount} owned={ownedMatchingCount} scope={resultScope} />
         {extraAction}
       </div>
     </WorkspaceCommandBar>
@@ -1173,22 +1134,29 @@ function ModsPage() {
   const upsertCustomRiven = useTrackerStore((s) => s.upsertCustomRiven);
   const deleteCustomRiven = useTrackerStore((s) => s.deleteCustomRiven);
 
-  const [modGroup, setModGroup] = useState<ModGroup>("all");
-  const [modSubtypeFilters, setModSubtypeFilters] = useState<Partial<Record<Exclude<ModSubtype, "all">, TagFilterState>>>({});
-  const [modSpecialFlagFilters, setModSpecialFlagFilters] = useState<Partial<Record<ModSpecialFlag, TagFilterState>>>({});
-  const [modPolarityFilters, setModPolarityFilters] = useState<Partial<Record<Polarity, TagFilterState>>>({});
-  const [parazonFilters, setParazonFilters] = useState<Partial<Record<ParazonFilter, TagFilterState>>>({});
-  const [query, setQuery] = useState("");
-  const codexRelease = useSpecialistCodexReleaseFilter("mods", {
-    onInitialQuery: setQuery,
-  });
+  const codexRelease = useSpecialistCodexReleaseFilter("mods");
+  const { updateBrowse } = codexRelease;
+  const { modGroup, modSubtypeFilters, modSpecialFlagFilters, modPolarityFilters, parazonFilters, query: catalogQuery, sortKey, ownershipFilter } = codexRelease.browse;
+  const [rivenQuery, setRivenQuery] = useState("");
+  const query = modGroup === "rivens" ? rivenQuery : catalogQuery;
+  const setModSubtypeFilters: React.Dispatch<React.SetStateAction<typeof modSubtypeFilters>> = (update) =>
+    updateBrowse((current) => ({ modSubtypeFilters: typeof update === "function" ? update(current.modSubtypeFilters) : update }));
+  const setModSpecialFlagFilters: React.Dispatch<React.SetStateAction<typeof modSpecialFlagFilters>> = (update) =>
+    updateBrowse((current) => ({ modSpecialFlagFilters: typeof update === "function" ? update(current.modSpecialFlagFilters) : update }));
+  const setModPolarityFilters: React.Dispatch<React.SetStateAction<typeof modPolarityFilters>> = (update) =>
+    updateBrowse((current) => ({ modPolarityFilters: typeof update === "function" ? update(current.modPolarityFilters) : update }));
+  const setParazonFilters: React.Dispatch<React.SetStateAction<typeof parazonFilters>> = (update) =>
+    updateBrowse((current) => ({ parazonFilters: typeof update === "function" ? update(current.parazonFilters) : update }));
+  const setOwnershipFilter = (next: OwnershipFilter) => updateBrowse({ ownershipFilter: next });
+  const setQuery = (next: string) => {
+    if (modGroup === "rivens") setRivenQuery(next);
+    else updateBrowse({ query: next }, "replace");
+  };
   const {
     releaseFilter: codexReleaseFilter,
     resolvedRange: codexResolvedRange,
     matchesPath: matchesCodexPath,
   } = codexRelease;
-  const [sortKey, setSortKey] = useState<ModSortKey>("az");
-  const [ownershipFilter, setOwnershipFilter] = useState<OwnershipFilter>("all");
   const [filtersExpanded, setFiltersExpanded] = useState(false);
   const addGoalCatalog = useTrackerStore((s) => s.addGoalCatalog);
   const [editingRiven, setEditingRiven] = useState<CustomRivenInventoryRecord | null>(null);
@@ -1254,8 +1222,8 @@ function ModsPage() {
   ]);
 
   const availableModSubtypeOptions = useMemo<Array<Exclude<ModSubtype, "all">>>(() => {
-    const orderedSubtypes = MOD_GROUP_SUBTYPES[modGroup];
-    if (!orderedSubtypes || modGroup === "rivens" || modGroup === "all") return [];
+    const orderedSubtypes: readonly Exclude<ModSubtype, "all">[] | undefined = SPECIALIST_MOD_SUBTYPES[modGroup as keyof typeof SPECIALIST_MOD_SUBTYPES];
+    if (!orderedSubtypes) return [];
     const options = new Set<Exclude<ModSubtype, "all">>();
     for (const entry of MOD_ENTRIES) {
       const taxonomy = getModTaxonomy(entry);
@@ -1264,9 +1232,7 @@ function ModsPage() {
         if (subtype !== "all") options.add(subtype);
       }
     }
-    return orderedSubtypes.filter(
-      (subtype): subtype is Exclude<ModSubtype, "all"> => subtype !== "all" && options.has(subtype),
-    );
+    return orderedSubtypes.filter((subtype) => options.has(subtype));
   }, [modGroup]);
 
   const availableModSpecialFlags = useMemo<ModSpecialFlag[]>(
@@ -1452,6 +1418,7 @@ function ModsPage() {
     recompute,
     resetScroll,
   } = useCollectionVirtualWindow(filteredMods.length, LEDGER_ROW_HEIGHT, LEDGER_OVERSCAN);
+  const desktopWindow = useCollectionRowWindow(filteredMods, windowState.start, windowState.end, modRowId);
   const showPolarityFilter =
     modGroup !== "all" &&
     modGroup !== "antique" &&
@@ -1476,29 +1443,17 @@ function ModsPage() {
   const mobileVisibleCount = mobilePagination.key === mobileFilterKey ? mobilePagination.count : 20;
   const modBrowseGridClasses = "grid-cols-[minmax(0,1.7fr)_minmax(0,0.85fr)_92px_minmax(0,0.95fr)_84px] xl:grid-cols-[minmax(0,1.7fr)_88px_minmax(0,0.85fr)_84px_92px_minmax(0,0.95fr)_84px]";
   const toggleModSort = (ascending: ModSortKey, descending: ModSortKey, initial: "ascending" | "descending" = "ascending") => {
-    setSortKey((current) => {
-      if (current === ascending) return descending;
-      if (current === descending) return ascending;
-      return initial === "ascending" ? ascending : descending;
-    });
+    updateBrowse(({ sortKey }) => ({ sortKey: sortKey === ascending ? descending : sortKey === descending || initial === "ascending" ? ascending : descending }));
   };
 
   const resetFilters = () => {
-    setModGroup("all");
-    setModSubtypeFilters({});
-    setModSpecialFlagFilters({});
-    setModPolarityFilters({});
-    setParazonFilters({});
-    setOwnershipFilter("all");
-    codexRelease.setReleaseFilter({ mode: "any" });
+    setRivenQuery("");
+    updateBrowse({ query: "", modGroup: "all", modSubtypeFilters: {}, modSpecialFlagFilters: {}, modPolarityFilters: {}, parazonFilters: {}, ownershipFilter: "all", releaseFilter: { mode: "any" } });
   };
 
   const selectModGroup = (group: ModGroup) => {
-    setModGroup(group);
-    setModSubtypeFilters({});
-    setModSpecialFlagFilters({});
-    setModPolarityFilters({});
-    setParazonFilters({});
+    setRivenQuery("");
+    updateBrowse({ modGroup: group, modSubtypeFilters: {}, modSpecialFlagFilters: {}, modPolarityFilters: {}, parazonFilters: {}, ...(group === "rivens" ? { query: "" } : {}) });
   };
 
   useEffect(() => {
@@ -1517,6 +1472,7 @@ function ModsPage() {
   ]);
 
   const activeFilters: CollectionActiveFilter[] = [];
+  if (query.trim()) activeFilters.push({ id: "search", label: `Search: ${query}`, onRemove: () => setQuery("") });
   const removeTag = <T extends string>(
     setter: React.Dispatch<React.SetStateAction<Partial<Record<T, TagFilterState>>>>,
     key: T,
@@ -1557,10 +1513,19 @@ function ModsPage() {
     activeFilters.push({ id: "ownership", label: ownershipFilter === "owned" ? "Owned" : "Unowned", onRemove: () => setOwnershipFilter("all") });
   }
 
-  const shownRowCount = modGroup === "rivens" ? filteredCustomRivens.length + filteredRivenStacks.length : filteredMods.length;
+  const isRivenTab = modGroup === "rivens";
+  const shownRowCount = isRivenTab ? filteredCustomRivens.length + filteredRivenStacks.length : filteredMods.length;
+  const totalRivenRows = useMemo(
+    () => isRivenTab ? customRivens.length + RIVEN_TEMPLATE_CATALOG.reduce((sum, entry) => sum + Number((counts[entry.catalogId] ?? 0) > 0), 0) : 0,
+    [counts, customRivens, isRivenTab],
+  );
   const ownedModEntriesCount = useMemo(
-    () => MOD_ENTRIES.reduce((sum, entry) => sum + ((counts[modKey(entry.path)] ?? 0) > 0 ? 1 : 0), 0),
+    () => MOD_ENTRIES.reduce((sum, entry) => sum + Number((counts[modKey(entry.path)] ?? 0) > 0), 0),
     [counts],
+  );
+  const ownedMatchingCount = useMemo(
+    () => isRivenTab ? shownRowCount : filteredMods.reduce((sum, entry) => sum + Number((counts[modKey(entry.path)] ?? 0) > 0), 0),
+    [counts, filteredMods, isRivenTab, shownRowCount],
   );
 
   return (
@@ -1594,8 +1559,8 @@ function ModsPage() {
             type="button"
             onClick={() =>
               codexRelease.handoffContext
-                ? codexRelease.returnToCodex(query)
-                : codexRelease.browseInCodex(query)
+                ? codexRelease.returnToCodex(catalogQuery)
+                : codexRelease.browseInCodex(catalogQuery)
             }
             className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-accent-text)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:bg-[color:var(--wf-accent-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
           >
@@ -1625,11 +1590,12 @@ function ModsPage() {
           releaseDatasetError={codexRelease.datasetError}
           onRetryReleaseDataset={codexRelease.retryLoadDataset}
           sortValue={sortKey}
-          onSortChange={(value) => setSortKey(value as ModSortKey)}
+          onSortChange={(value) => updateBrowse({ sortKey: value as ModSortKey })}
           sortOptions={MOD_SORT_OPTIONS}
-          onClearDetail={() => {}}
-          hasSelection={false}
           rowCount={shownRowCount}
+          totalRowCount={isRivenTab ? totalRivenRows : MOD_ENTRIES.length}
+          ownedMatchingCount={ownedMatchingCount}
+          resultScope={isRivenTab ? "recorded Riven entries" : undefined}
           activeFilterCount={activeFilterCount}
           filtersExpanded={filtersExpanded}
           onToggleFilters={() => setFiltersExpanded((open) => !open)}
@@ -1686,7 +1652,7 @@ function ModsPage() {
                             onClick={() => setModSubtypeFilters({})}
                           />
                           {availableModSubtypeOptions.map((subtype) => (
-                            <FilterTagPill
+                            <CollectionTagChip
                               key={subtype}
                               label={MOD_SUBTYPE_LABELS[subtype]}
                               state={modSubtypeFilters[subtype]}
@@ -1716,7 +1682,7 @@ function ModsPage() {
                                 onClick={() => setParazonFilters({})}
                               />
                               {(["requiem", "antivirus"] as const).map((filter) => (
-                                <FilterTagPill
+                                <CollectionTagChip
                                   key={filter}
                                   label={filter === "requiem" ? "Requiem" : "Antivirus"}
                                   state={parazonFilters[filter]}
@@ -1740,7 +1706,7 @@ function ModsPage() {
                                 onClick={() => setModSpecialFlagFilters({})}
                               />
                               {availableModSpecialFlags.map((flag) => (
-                                <FilterTagPill
+                                <CollectionTagChip
                                   key={flag}
                                   label={MOD_SPECIAL_FLAG_LABELS[flag]}
                                   state={modSpecialFlagFilters[flag]}
@@ -1772,9 +1738,10 @@ function ModsPage() {
                           {POLARITIES.map((polarity) => {
                             const icon = polImg(polarity.ap);
                             return (
-                              <FilterTagPill
+                              <CollectionTagChip
                                 key={polarity.key}
-                                title={polarity.label}
+                                label={polarity.label}
+                                leading={icon ? <img src={icon} alt="" className="h-4 w-4 object-contain pol-icon" /> : undefined}
                                 state={modPolarityFilters[polarity.key]}
                                 onClick={() =>
                                   setModPolarityFilters((current) => {
@@ -1784,13 +1751,6 @@ function ModsPage() {
                                     else next[polarity.key] = nextState;
                                     return next;
                                   })
-                                }
-                                label={
-                                  icon ? (
-                                    <img src={icon} alt={polarity.label} className="h-4 w-4 object-contain pol-icon" />
-                                  ) : (
-                                    <span>{polarity.label}</span>
-                                  )
                                 }
                               />
                             );
@@ -2054,9 +2014,10 @@ function ModsPage() {
                     ) : null}
                   </div>
                   ) : (
-                  <div role="table" aria-label="Mods catalog results" className="hidden min-w-0 lg:block">
+                  <div role="table" aria-label="Mods catalog results" aria-rowcount={filteredMods.length + 1} className="hidden min-w-0 lg:block" onFocusCapture={desktopWindow.onFocusCapture} onBlurCapture={desktopWindow.onBlurCapture}>
                     <div
                       role="row"
+                      aria-rowindex={1}
                       className={["sticky top-0 z-20 grid gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)] backdrop-blur", modBrowseGridClasses].join(" ")}
                     >
                       <CollectionSortHeader
@@ -2117,12 +2078,7 @@ function ModsPage() {
                       <div role="columnheader" aria-label="Actions" />
                     </div>
                     <div ref={rowsAnchorRef} role="rowgroup" className="relative" style={{ height: filteredMods.length * LEDGER_ROW_HEIGHT }}>
-                      <div
-                        role="presentation"
-                        className="absolute left-0 right-0 px-4 py-2"
-                        style={{ transform: `translateY(${windowState.start * LEDGER_ROW_HEIGHT}px)` }}
-                      >
-                        {filteredMods.slice(windowState.start, windowState.end).map((entry) => {
+                        {desktopWindow.rows.map(({ row: entry, index }) => {
                           const isSelected = false;
                           const allEntry = ALL_MODS_BY_PATH[entry.path] ?? ALL_MODS_BY_NAME[entry.name];
                           const polarity = entry.data?.ArtifactPolarity ?? toAP(allEntry?.polarity);
@@ -2142,7 +2098,14 @@ function ModsPage() {
                           const rankDistribution = formatModRankCounts(rankInventory.rankCounts, rankInventory.unknownCount);
                           const marketPrice = lookupMarketPrice(marketIndex, { uniqueName: entry.path, name: entry.name });
                           return (
-                            <div key={entry.path} role="row" className={["mb-1 grid min-h-[52px] items-center gap-2", modBrowseGridClasses].join(" ")}>
+                            <div
+                              key={entry.path}
+                              role="row"
+                              aria-rowindex={index + 2}
+                              data-collection-row-id={entry.path}
+                              className={["absolute inset-x-0 grid h-[56px] items-center gap-2 px-4 focus-within:z-10", modBrowseGridClasses].join(" ")}
+                              style={{ top: index * LEDGER_ROW_HEIGHT }}
+                            >
                               <div role="cell" className="min-w-0">
                                 <button
                                   type="button"
@@ -2249,7 +2212,6 @@ function ModsPage() {
                             </div>
                           );
                         })}
-                      </div>
                     </div>
                   </div>
                   )}

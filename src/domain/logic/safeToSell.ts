@@ -1,4 +1,6 @@
 import { isQuestRewardRegistryItem } from "../catalog/questRewardRegistry";
+import type { SyndicateVendorEntry } from "../catalog/syndicates/syndicateVendorCatalog";
+import type { UserGoalV1 } from "../models/userState";
 
 export type SafeToSellProtectionKey =
     | "eventItems"
@@ -12,12 +14,18 @@ export type SafeToSellProtectionKey =
     | "nightwaveOfferings"
     | "weaponIngredients";
 
+export type SafeToSellProtectionReason = SafeToSellProtectionKey | "reservedByGoalsOrSyndicates";
+
 export type SafeToSellProtectionMeta = {
     label: string;
     description: string;
 };
 
-export const SAFE_TO_SELL_PROTECTION_META: Record<SafeToSellProtectionKey, SafeToSellProtectionMeta> = {
+export const SAFE_TO_SELL_PROTECTION_META: Record<SafeToSellProtectionReason, SafeToSellProtectionMeta> = {
+    reservedByGoalsOrSyndicates: {
+        label: "Reserved for goals or rank sacrifices",
+        description: "Items committed to active personal goals or remaining syndicate rank sacrifices are always protected.",
+    },
     eventItems: {
         label: "Event Items",
         description: "Protect items tied to limited-time or seasonal event sources.",
@@ -350,6 +358,51 @@ export function getSafeToSellProtectionKeys(args: SafeToSellProtectionArgs): Saf
     }
 
     return uniqueSorted(matches);
+}
+
+/** Reservation protection is mandatory even when every optional rule is turned off. */
+export function getActiveSafeToSellProtectionReasons(
+    keys: readonly SafeToSellProtectionKey[],
+    protections: Readonly<Partial<Record<SafeToSellProtectionKey, boolean>>>,
+    reservedByGoalsOrSyndicates: boolean,
+): SafeToSellProtectionReason[] {
+    const reasons: SafeToSellProtectionReason[] = [];
+    if (reservedByGoalsOrSyndicates) reasons.push("reservedByGoalsOrSyndicates");
+    for (const key of keys) if (protections[key]) reasons.push(key);
+    return reasons;
+}
+
+/** Collect stable stock identities, independent of whether the requirements are already covered. */
+export function collectSafeToSellReservations({
+    goals,
+    goalRequirements,
+    syndicates,
+    rankCosts,
+    lookupItemIds,
+    canonicalizeId,
+}: {
+    goals: readonly Pick<UserGoalV1, "catalogId" | "isActive">[];
+    goalRequirements: Iterable<string>;
+    syndicates: readonly { id: string; rank: number }[];
+    rankCosts: readonly Pick<SyndicateVendorEntry, "id" | "rankUps">[];
+    lookupItemIds: (name: string) => readonly string[] | undefined;
+    canonicalizeId: (id: string) => string;
+}): Set<string> {
+    const reserved = new Set<string>();
+    for (const goal of goals) if (goal?.isActive !== false && goal?.catalogId) reserved.add(canonicalizeId(goal.catalogId));
+    for (const id of goalRequirements) reserved.add(canonicalizeId(id));
+    for (const syndicate of syndicates) {
+        const ranks = rankCosts.find((entry) => entry.id === syndicate.id)?.rankUps;
+        if (!ranks) continue;
+        for (const rank of ranks) {
+            if (rank.rank <= syndicate.rank) continue;
+            for (const cost of rank.costs) {
+                if (cost.kind !== "item") continue;
+                for (const id of lookupItemIds(cost.name) ?? []) reserved.add(canonicalizeId(id));
+            }
+        }
+    }
+    return reserved;
 }
 
 export type WeaponIngredientUse = {

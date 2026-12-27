@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Dispatch, KeyboardEvent, MouseEvent, ReactNode, SetStateAction } from "react";
 import { STAR_CHART_DATA } from "../../domain/catalog/starChart";
 import { PLANET_ENTRY_NODE_IDS } from "../../domain/catalog/starChart/exportRegions";
@@ -172,7 +172,7 @@ function boxOverlapArea(a: ScreenBox, b: ScreenBox, pad = 0): number {
     return oy > 0 ? ox * oy : 0;
 }
 
-export default function StarChartMap({
+export default memo(function StarChartMap({
     isInModal,
     vb,
     setVb,
@@ -195,7 +195,7 @@ export default function StarChartMap({
     selectedPlanetId: PlanetId | null;
     setSelectedPlanetId: Dispatch<SetStateAction<PlanetId | null>>;
     selectedGroupKey: string | null;
-    setSelectedGroupKey: Dispatch<SetStateAction<string | null>>;
+    setSelectedGroupKey: (key: string | null) => void;
     steelPathMode: boolean;
     tauVisuals?: boolean;
     planetFilter?: (planet: StarChartPlanet) => boolean;
@@ -245,6 +245,7 @@ export default function StarChartMap({
     const paintId = (id: string) => `${chartId}-${id}`;
     const paint = (id: string) => `url(#${paintId(id)})`;
     const quickJumpId = `${chartId}-jump`;
+    const controlsId = `${chartId}-controls`;
     const svgRef = useRef<SVGSVGElement | null>(null);
     const vbRef = useRef<ViewBox>(vb);
     useEffect(() => {
@@ -549,11 +550,12 @@ export default function StarChartMap({
         };
 
         const wheel = (event: WheelEvent) => {
-            if (!event.deltaY) return;
+            const delta = event.deltaY || event.deltaX;
+            if (!event.shiftKey || !delta) return;
             event.preventDefault();
             cancelZoomAnim();
             const view = vbRef.current;
-            const target = vbZoomAt(view, worldAtClient(svg.getBoundingClientRect(), view, event.clientX, event.clientY), event.deltaY < 0 ? 1 / 1.18 : 1.18);
+            const target = vbZoomAt(view, worldAtClient(svg.getBoundingClientRect(), view, event.clientX, event.clientY), delta < 0 ? 1 / 1.18 : 1.18);
             vbRef.current = target;
             setVb(target);
         };
@@ -844,9 +846,9 @@ export default function StarChartMap({
 
     function inspectPlanet(id: PlanetId) {
         setSelectedPlanetId(id);
-        setSelectedGroupKey(null);
         if (groupedByPlanet.get(id)?.length) zoomIntoPlanet(id);
-        onInspectPlanet?.(id);
+        if (onInspectPlanet) onInspectPlanet(id);
+        else setSelectedGroupKey(null);
     }
 
     function inspectGroup(group: NodeGroup, jump = false) {
@@ -1323,9 +1325,9 @@ export default function StarChartMap({
     return (
         <div
             data-starchart-canvas-root=""
-            className={`flex w-full min-w-0 flex-col gap-2 ${isInModal ? "h-[clamp(24rem,68dvh,46rem)] min-h-[24rem]" : "h-[calc(100dvh-215px)] min-h-[540px]"}`}
+            className="w-full min-w-0 space-y-2"
         >
-            <form className="flex min-w-0 flex-wrap items-center gap-2" onSubmit={(event) => {
+            <form className="flex min-w-0 flex-wrap items-center gap-2" aria-describedby={controlsId} onSubmit={(event) => {
                 event.preventDefault();
                 if (!availableJumpValue) return;
                 const group = jumpTargets.get(availableJumpValue);
@@ -1344,23 +1346,94 @@ export default function StarChartMap({
                 </select>
                 <button type="submit" className={`${CONTROL} disabled:opacity-50`} disabled={!availableJumpValue} onClick={(event) => event.currentTarget.focus({ preventScroll: true })}>Go</button>
             </form>
-            <div className="wf-preserve-dark relative min-h-0 flex-1 overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[#010412] select-none">
+            <p id={controlsId} className="text-xs text-[color:var(--wf-text-muted)]">
+                Use Quick Jump or switch to List to reach any visible mission without panning. Drag to pan; pinch or Shift + scroll to zoom. Scroll outside the map to continue down the page.
+            </p>
+            <div className="flex min-w-0 flex-wrap items-center gap-1.5" role="group" aria-label="Map controls">
+                <span className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] px-2 py-1.5 text-xs text-[color:var(--wf-text)] tabular-nums">
+                    {Math.round(scale * 100)}%
+                </span>
+                {([[-1, "+", "Zoom In"], [1, "−", "Zoom Out"]] as const).map(([direction, glyph, label]) => (
+                    <button key={label} type="button" className={`${CONTROL} text-base`} aria-label={label} title={label}
+                        onClick={() => {
+                            cancelZoomAnim();
+                            setVb((view) => vbZoomAt(view, { x: view.x + view.w / 2, y: view.y + view.h / 2 }, 1.18 ** direction));
+                        }}>{glyph}</button>
+                ))}
+                {(selectedPlanetId !== null || scale > 1.15) && (
+                    <button type="button" className={`${CONTROL} gap-1`} onClick={backToSystem} title="Return to system overview">
+                        <span aria-hidden="true">←</span> Back to System
+                    </button>
+                )}
+                <button type="button" className={CONTROL} aria-expanded={showLegend} aria-controls={showLegend ? `${chartId}-legend` : undefined}
+                    onClick={() => setShowLegend((v) => !v)}>{showLegend ? "Hide Legend" : "Legend"}</button>
+            </div>
+            {showLegend && (
+                <div id={`${chartId}-legend`} className="grid gap-3 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] px-4 py-3 text-xs text-[color:var(--wf-text)] sm:grid-cols-2">
+                    <div>
+                        <div className="mb-2 text-[10px] uppercase tracking-widest text-[color:var(--wf-text-muted)]">Node Types</div>
+                        {([
+                            { label: "Mission", desc: "Standard mission", shape: "diamond" },
+                            { label: "Junction", desc: "Unlocks next planet", shape: "junction" },
+                            { label: "Boss", desc: "Assassination encounter", shape: "boss" },
+                            { label: "Quest", desc: "Story mission", shape: "quest" },
+                            { label: "Hub", desc: "Relay / social hub", shape: "hub" },
+                            { label: "Special", desc: "Unique one-off node", shape: "special" },
+                        ] as const).map(({ label, desc, shape }) => (
+                            <div key={label} className="flex items-center gap-2.5 py-0.5">
+                                <svg aria-hidden="true" width="18" height="18" viewBox="-9 -9 18 18" className="shrink-0">
+                                    {shape === "diamond" && <polygon points="0,-6 6,0 0,6 -6,0" fill="rgba(147,197,253,0.10)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.2" />}
+                                    {shape === "junction" && <>
+                                        <polygon points="0,-6.5 6.5,0 0,6.5 -6.5,0" fill="rgba(10,20,50,0.75)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.2" />
+                                        <polygon points="-2.8,-3.5 4,0 -2.8,3.5" fill="rgba(147,197,253,0.85)" />
+                                    </>}
+                                    {shape === "boss" && <polygon points="0,-7 1.82,-2.51 6.66,-2.16 2.95,0.96 4.11,5.66 0,3.1 -4.11,5.66 -2.95,0.96 -6.66,-2.16 -1.82,-2.51" fill="rgba(147,197,253,0.10)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.2" />}
+                                    {shape === "quest" && <polygon points="0,-7 6.5,4.5 -6.5,4.5" fill="rgba(147,197,253,0.10)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.2" />}
+                                    {shape === "hub" && <>
+                                        <circle cx="-2.5" cy="-0.5" r="3" fill="rgba(147,197,253,0.10)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.1" />
+                                        <circle cx="2.5" cy="0.5" r="3" fill="rgba(147,197,253,0.10)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.1" />
+                                    </>}
+                                    {shape === "special" && <polygon points="2.3,-5.54 5.54,-2.3 5.54,2.3 2.3,5.54 -2.3,5.54 -5.54,2.3 -5.54,-2.3 -2.3,-5.54" fill="rgba(147,197,253,0.10)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.2" />}
+                                </svg>
+                                <div>
+                                    <span className="font-semibold text-[color:var(--wf-text-strong)]">{label}</span>
+                                    <span className="ml-1.5 text-[color:var(--wf-text-muted)]">{desc}</span>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    <div>
+                        <div className="mb-1.5 text-[10px] uppercase tracking-widest text-[color:var(--wf-text-muted)]">Completion</div>
+                        {([
+                            { label: "Available", stroke: "rgba(147,197,253,0.85)", fill: "rgba(59,130,246,0.10)" },
+                            { label: "Completed", stroke: "rgba(148,163,184,0.70)", fill: "rgba(51,65,85,0.50)" },
+                            { label: "Locked", stroke: "rgba(100,116,139,0.45)", fill: "rgba(1,4,18,0.35)" },
+                        ] as const).map(({ label, stroke, fill }) => (
+                            <div key={label} className="flex items-center gap-2.5 py-0.5">
+                                <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-sm border" style={{ borderColor: stroke, background: fill }} />
+                                <span className="text-[color:var(--wf-text)]">{label}</span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+            <div className={`wf-preserve-dark relative min-w-0 overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[#010412] select-none ${isInModal
+                ? "h-[clamp(12rem,60dvh,42rem)]" : "h-[clamp(12rem,55dvh,30rem)] lg:h-[clamp(16rem,calc(100dvh-16rem),44rem)]"}`}>
                 <svg
                     ref={svgRef}
-                    className="absolute inset-0 z-10 h-full w-full cursor-grab active:cursor-grabbing"
-                    style={{ touchAction: "none" }}
+                    className="absolute inset-0 z-10 h-full w-full cursor-grab touch-none active:cursor-grabbing"
                     viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
                     preserveAspectRatio="xMidYMid meet"
                     role="group"
                     aria-label="Star Chart map"
-                    aria-describedby={`${chartId}-controls`}
+                    aria-describedby={`${chartId}-keyboard ${controlsId}`}
                     onClick={(event) => {
                         if (event.target instanceof Element && event.target.closest('[data-clickable="true"]')) return;
                         if (event.detail > 0 && suppressClickRef.current) return;
                         setSelectedGroupKey(null);
                     }}
                 >
-                    <desc id={`${chartId}-controls`}>Arrow keys move between visible targets. Press Enter to inspect. Quick Jump reaches destinations and nodes outside the current view. Drag to pan or pinch and scroll to zoom.</desc>
+                    <desc id={`${chartId}-keyboard`}>Arrow keys move between visible targets. Press Enter to inspect.</desc>
                     <defs>
                         {/* Nebula background gradients */}
                         <radialGradient id={paintId("bg0")} cx="50%" cy="50%" r="70%">
@@ -1859,101 +1932,7 @@ export default function StarChartMap({
                         );
                     })}
                 </div>
-
-                {/* ── Bottom-right controls: Legend ──────────────────────────── */}
-                <div className="absolute right-3 bottom-3 z-30 flex max-w-[calc(100%_-_1.5rem)] items-end gap-2">
-                    {/* Collapsible legend panel */}
-                    <div className="flex flex-col items-end gap-2">
-                        {showLegend && (
-                            <div id={`${chartId}-legend`} className="max-h-[45dvh] overflow-y-auto rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] px-4 py-3 text-xs text-[color:var(--wf-text)] backdrop-blur-sm">
-                                <div className="mb-2 text-[10px] uppercase tracking-widest text-[color:var(--wf-text-muted)]">Node Types</div>
-                                {([
-                                    { label: "Mission",  desc: "Standard mission",           shape: "diamond"  },
-                                    { label: "Junction", desc: "Unlocks next planet",        shape: "junction" },
-                                    { label: "Boss",     desc: "Assassination encounter",    shape: "boss"     },
-                                    { label: "Quest",    desc: "Story mission",              shape: "quest"    },
-                                    { label: "Hub",      desc: "Relay / social hub",         shape: "hub"      },
-                                    { label: "Special",  desc: "Unique one-off node",        shape: "special"  },
-                                ] as const).map(({ label, desc, shape }) => (
-                                    <div key={label} className="flex items-center gap-2.5 py-0.5">
-                                        <svg width="18" height="18" viewBox="-9 -9 18 18" className="shrink-0">
-                                            {shape === "diamond"  && <polygon points="0,-6 6,0 0,6 -6,0" fill="rgba(147,197,253,0.10)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.2" />}
-                                            {shape === "junction" && <>
-                                                <polygon points="0,-6.5 6.5,0 0,6.5 -6.5,0" fill="rgba(10,20,50,0.75)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.2" />
-                                                <polygon points="-2.8,-3.5 4,0 -2.8,3.5" fill="rgba(147,197,253,0.85)" />
-                                            </>}
-                                            {shape === "boss"     && (() => {
-                                                const pts = Array.from({length:10},(_,i)=>{const a=(i*Math.PI/5)-Math.PI/2,rr=i%2===0?7:3;return `${Math.cos(a)*rr},${Math.sin(a)*rr}`;}).join(" ");
-                                                return <polygon points={pts} fill="rgba(147,197,253,0.10)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.2" />;
-                                            })()}
-                                            {shape === "quest"    && <polygon points="0,-7 6.5,4.5 -6.5,4.5" fill="rgba(147,197,253,0.10)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.2" />}
-                                            {shape === "hub"      && <>
-                                                <circle cx="-2.5" cy="-0.5" r="3" fill="rgba(147,197,253,0.10)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.1" />
-                                                <circle cx="2.5"  cy="-0.5" r="3" fill="rgba(147,197,253,0.10)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.1" />
-                                            </>}
-                                            {shape === "special"  && (() => {
-                                                const pts = Array.from({length:8},(_,i)=>{const a=(i*Math.PI/4)-Math.PI/8;return `${Math.cos(a)*6},${Math.sin(a)*6}`;}).join(" ");
-                                                return <polygon points={pts} fill="rgba(147,197,253,0.10)" stroke="rgba(147,197,253,0.85)" strokeWidth="1.2" />;
-                                            })()}
-                                        </svg>
-                                        <div>
-                                            <span className="font-semibold text-[color:var(--wf-text-strong)]">{label}</span>
-                                            <span className="ml-1.5 text-[color:var(--wf-text-muted)]">{desc}</span>
-                                        </div>
-                                    </div>
-                                ))}
-                                <div className="mt-2 border-t border-[color:var(--wf-border-subtle)] pt-2">
-                                    <div className="mb-1.5 text-[10px] uppercase tracking-widest text-[color:var(--wf-text-muted)]">Completion</div>
-                                    {([
-                                        { label: "Available",  stroke: "rgba(147,197,253,0.85)", fill: "rgba(59,130,246,0.10)"  },
-                                        { label: "Completed",  stroke: "rgba(148,163,184,0.70)", fill: "rgba(51,65,85,0.50)"    },
-                                        { label: "Locked",     stroke: "rgba(100,116,139,0.45)", fill: "rgba(1,4,18,0.35)"      },
-                                    ] as const).map(({ label, stroke, fill }) => (
-                                        <div key={label} className="flex items-center gap-2.5 py-0.5">
-                                            <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-sm border" style={{ borderColor: stroke, background: fill }} />
-                                            <span className="text-[color:var(--wf-text)]">{label}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-                        <button
-                            type="button"
-                            className={CONTROL}
-                            aria-expanded={showLegend}
-                            aria-controls={showLegend ? `${chartId}-legend` : undefined}
-                            onClick={() => setShowLegend((v) => !v)}
-                        >
-                            {showLegend ? "Hide Legend" : "Legend"}
-                        </button>
-                    </div>
-
-                </div>
-
-                <div className="pointer-events-none absolute inset-x-3 top-3 z-30 flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] px-2 py-1.5 text-xs text-[color:var(--wf-text)] tabular-nums">
-                        {Math.round(scale * 100)}%
-                    </span>
-                    {([[-1, "+", "Zoom In"], [1, "−", "Zoom Out"]] as const).map(([direction, glyph, label]) => (
-                        <button
-                            key={label}
-                            type="button"
-                            className={`${CONTROL} pointer-events-auto text-base`}
-                            onClick={() => {
-                                cancelZoomAnim();
-                                setVb((view) => vbZoomAt(view, { x: view.x + view.w / 2, y: view.y + view.h / 2 }, 1.18 ** direction));
-                            }}
-                            aria-label={label}
-                            title={label}
-                        >{glyph}</button>
-                    ))}
-                    {(selectedPlanetId !== null || scale > 1.15) && (
-                        <button type="button" className={`${CONTROL} pointer-events-auto gap-1`} onClick={backToSystem} title="Return to system overview">
-                            <span aria-hidden="true">←</span> Back to System
-                        </button>
-                    )}
-                </div>
             </div>
         </div>
     );
-}
+});
