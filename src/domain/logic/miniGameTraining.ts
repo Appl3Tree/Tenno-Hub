@@ -33,9 +33,18 @@ export interface MiniGameStatBucket {
     totalMoves: number;
 }
 
-export interface MiniGameStatsStore {
-    version: 1;
-    updatedAt: string | null;
+export interface MiniGameRecordedResult {
+    id: string;
+    game: MiniGameId;
+    outcome: MiniGameOutcome;
+    moves: number;
+    boardSize?: KomiBoardSize;
+    difficulty: MiniGameDifficulty;
+    mixedDifficulty: boolean;
+    recordedAt: string;
+}
+
+export interface MiniGameStatsBuckets {
     komi: {
         overall: MiniGameStatBucket;
         byKey: Record<string, MiniGameStatBucket>;
@@ -46,7 +55,15 @@ export interface MiniGameStatsStore {
     };
 }
 
+export interface MiniGameStatsStore extends MiniGameStatsBuckets {
+    version: 1;
+    updatedAt: string | null;
+    baseline?: MiniGameStatsBuckets;
+    results?: MiniGameRecordedResult[];
+}
+
 export interface MiniGameRetractionToken {
+    resultId: string;
     game: MiniGameId;
     outcome: MiniGameOutcome;
     moves: number;
@@ -54,10 +71,6 @@ export interface MiniGameRetractionToken {
     difficulty: MiniGameDifficulty;
     mixedDifficulty: boolean;
     recordedAt: string;
-    prevOverallCurrentStreak: number;
-    prevOverallBestStreak: number;
-    prevBucketCurrentStreak: number;
-    prevBucketBestStreak: number;
 }
 
 export interface MiniGameTrainingLesson {
@@ -100,10 +113,11 @@ export function createEmptyStatBucket(): MiniGameStatBucket {
     };
 }
 
-export function createEmptyMiniGameStatsStore(): MiniGameStatsStore {
+const MAX_RETAINED_RESULTS = 500;
+let resultIdSequence = 0;
+
+function createEmptyStatsBuckets(): MiniGameStatsBuckets {
     return {
-        version: 1,
-        updatedAt: null,
         komi: {
             overall: createEmptyStatBucket(),
             byKey: {},
@@ -116,6 +130,47 @@ export function createEmptyMiniGameStatsStore(): MiniGameStatsStore {
                 expert: createEmptyStatBucket(),
             },
         },
+    };
+}
+
+function cloneStatsBuckets(buckets: MiniGameStatsBuckets): MiniGameStatsBuckets {
+    const byKey: Record<string, MiniGameStatBucket> = {};
+    for (const [key, bucket] of Object.entries(buckets.komi.byKey)) {
+        byKey[key] = { ...bucket };
+    }
+    return {
+        komi: {
+            overall: { ...buckets.komi.overall },
+            byKey,
+        },
+        portau: {
+            overall: { ...buckets.portau.overall },
+            byDifficulty: {
+                easy: { ...buckets.portau.byDifficulty.easy },
+                balanced: { ...buckets.portau.byDifficulty.balanced },
+                expert: { ...buckets.portau.byDifficulty.expert },
+            },
+        },
+    };
+}
+
+function generateResultId(game: MiniGameId, recordedAt: string): string {
+    resultIdSequence += 1;
+    const randomPart = typeof globalThis.crypto?.randomUUID === "function"
+        ? globalThis.crypto.randomUUID()
+        : `${Date.now().toString(36)}-${resultIdSequence.toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    return `${game}:${recordedAt}:${resultIdSequence}:${randomPart}`;
+}
+
+export function createEmptyMiniGameStatsStore(): MiniGameStatsStore {
+    const empty = createEmptyStatsBuckets();
+    return {
+        version: 1,
+        updatedAt: null,
+        komi: empty.komi,
+        portau: empty.portau,
+        baseline: createEmptyStatsBuckets(),
+        results: [],
     };
 }
 
@@ -156,39 +211,112 @@ function applyOutcomeToBucket(
     };
 }
 
-function retractOutcomeFromBucket(
-    bucket: MiniGameStatBucket,
-    outcome: MiniGameOutcome,
-    moves: number,
-    exactRevert: boolean,
-    prevCurrentStreak: number,
-    prevBestStreak: number,
-): MiniGameStatBucket | null {
-    const safeMoves = sanitizeMoves(moves);
-    if (bucket.played <= 0 || bucket.totalMoves < safeMoves) return null;
-    if (outcome === "win" && bucket.wins <= 0) return null;
-    if (outcome === "loss" && bucket.losses <= 0) return null;
-    if (outcome === "draw" && bucket.draws <= 0) return null;
-
-    const nextWins = bucket.wins - (outcome === "win" ? 1 : 0);
-    const nextLosses = bucket.losses - (outcome === "loss" ? 1 : 0);
-    const nextDraws = bucket.draws - (outcome === "draw" ? 1 : 0);
-    const nextPlayed = bucket.played - 1;
-    const nextCurrentStreak = exactRevert
-        ? Math.min(prevCurrentStreak, nextWins)
-        : Math.min(bucket.currentStreak, nextWins);
-    const nextBestStreak = exactRevert
-        ? Math.max(nextCurrentStreak, Math.min(prevBestStreak, nextWins))
-        : Math.max(nextCurrentStreak, Math.min(bucket.bestStreak, nextWins));
-
+function applyResultToBuckets(
+    buckets: MiniGameStatsBuckets,
+    result: MiniGameRecordedResult,
+): MiniGameStatsBuckets {
+    if (result.game === "komi") {
+        const boardSize: KomiBoardSize = result.boardSize === 5 ? 5 : 9;
+        const key = komiStatsKey(boardSize, result.difficulty);
+        const existing = buckets.komi.byKey[key] ?? createEmptyStatBucket();
+        return {
+            ...buckets,
+            komi: {
+                overall: applyOutcomeToBucket(buckets.komi.overall, result.outcome, result.moves),
+                byKey: result.mixedDifficulty
+                    ? buckets.komi.byKey
+                    : {
+                        ...buckets.komi.byKey,
+                        [key]: applyOutcomeToBucket(existing, result.outcome, result.moves),
+                    },
+            },
+        };
+    }
+    const existing = buckets.portau.byDifficulty[result.difficulty] ?? createEmptyStatBucket();
     return {
-        played: nextPlayed,
-        wins: nextWins,
-        losses: nextLosses,
-        draws: nextDraws,
-        currentStreak: nextCurrentStreak,
-        bestStreak: nextBestStreak,
-        totalMoves: bucket.totalMoves - safeMoves,
+        ...buckets,
+        portau: {
+            overall: applyOutcomeToBucket(buckets.portau.overall, result.outcome, result.moves),
+            byDifficulty: result.mixedDifficulty
+                ? buckets.portau.byDifficulty
+                : {
+                    ...buckets.portau.byDifficulty,
+                    [result.difficulty]: applyOutcomeToBucket(existing, result.outcome, result.moves),
+                },
+        },
+    };
+}
+
+function replayMiniGameStats(
+    baseline: MiniGameStatsBuckets,
+    results: readonly MiniGameRecordedResult[],
+): MiniGameStatsBuckets {
+    let current = cloneStatsBuckets(baseline);
+    for (const result of results) {
+        current = applyResultToBuckets(current, result);
+    }
+    return current;
+}
+
+function resolveBaselineAndResults(store: MiniGameStatsStore): {
+    baseline: MiniGameStatsBuckets;
+    results: MiniGameRecordedResult[];
+} {
+    if (Array.isArray(store.results)) {
+        const baseline = store.baseline
+            ? cloneStatsBuckets(store.baseline)
+            : createEmptyStatsBuckets();
+        return { baseline, results: [...store.results] };
+    }
+    // Legacy v1 store without match-keyed results: treat persisted aggregates as baseline.
+    return {
+        baseline: cloneStatsBuckets({ komi: store.komi, portau: store.portau }),
+        results: [],
+    };
+}
+
+function appendRecordedResult(
+    store: MiniGameStatsStore,
+    result: MiniGameRecordedResult,
+): MiniGameStatsStore {
+    const resolved = resolveBaselineAndResults(store);
+    let { baseline } = resolved;
+    const { results } = resolved;
+    results.push(result);
+    while (results.length > MAX_RETAINED_RESULTS) {
+        const oldest = results.shift()!;
+        baseline = applyResultToBuckets(baseline, oldest);
+    }
+    const replayed = replayMiniGameStats(baseline, results);
+    return {
+        version: 1,
+        updatedAt: result.recordedAt,
+        komi: replayed.komi,
+        portau: replayed.portau,
+        baseline,
+        results,
+    };
+}
+
+function retractRecordedResult(
+    store: MiniGameStatsStore,
+    token: MiniGameRetractionToken,
+    retractedAt?: string,
+): MiniGameStatsStore {
+    const { baseline, results } = resolveBaselineAndResults(store);
+    const index = results.findIndex(
+        (entry) => entry.id === token.resultId && entry.game === token.game,
+    );
+    if (index === -1) return store;
+    const nextResults = [...results.slice(0, index), ...results.slice(index + 1)];
+    const replayed = replayMiniGameStats(baseline, nextResults);
+    return {
+        version: 1,
+        updatedAt: retractedAt ?? new Date().toISOString(),
+        komi: replayed.komi,
+        portau: replayed.portau,
+        baseline,
+        results: nextResults,
     };
 }
 
@@ -206,10 +334,10 @@ export function recordKomiPracticeOutcomeWithToken(
     const mixedDifficulty = Boolean(params.mixedDifficulty);
     const recordedAt = params.recordedAt ?? new Date().toISOString();
     const safeMoves = sanitizeMoves(params.moves);
-    const key = komiStatsKey(params.boardSize, params.difficulty);
-    const existing = store.komi.byKey[key] ?? createEmptyStatBucket();
+    const resultId = generateResultId("komi", recordedAt);
 
-    const token: MiniGameRetractionToken = {
+    const record: MiniGameRecordedResult = {
+        id: resultId,
         game: "komi",
         outcome: params.outcome,
         moves: safeMoves,
@@ -217,26 +345,18 @@ export function recordKomiPracticeOutcomeWithToken(
         difficulty: params.difficulty,
         mixedDifficulty,
         recordedAt,
-        prevOverallCurrentStreak: store.komi.overall.currentStreak,
-        prevOverallBestStreak: store.komi.overall.bestStreak,
-        prevBucketCurrentStreak: existing.currentStreak,
-        prevBucketBestStreak: existing.bestStreak,
     };
-
-    const nextStore: MiniGameStatsStore = {
-        ...store,
-        updatedAt: recordedAt,
-        komi: {
-            overall: applyOutcomeToBucket(store.komi.overall, params.outcome, safeMoves),
-            byKey: mixedDifficulty
-                ? store.komi.byKey
-                : {
-                    ...store.komi.byKey,
-                    [key]: applyOutcomeToBucket(existing, params.outcome, safeMoves),
-                },
-        },
+    const token: MiniGameRetractionToken = {
+        resultId,
+        game: "komi",
+        outcome: params.outcome,
+        moves: safeMoves,
+        boardSize: params.boardSize,
+        difficulty: params.difficulty,
+        mixedDifficulty,
+        recordedAt,
     };
-    return { store: nextStore, token };
+    return { store: appendRecordedResult(store, record), token };
 }
 
 export function recordKomiPracticeOutcome(
@@ -259,48 +379,7 @@ export function retractKomiPracticeOutcome(
     retractedAt?: string,
 ): MiniGameStatsStore {
     if (token.game !== "komi" || !token.boardSize) return store;
-    const exactRevert = store.updatedAt === token.recordedAt;
-    const nextOverall = retractOutcomeFromBucket(
-        store.komi.overall,
-        token.outcome,
-        token.moves,
-        exactRevert,
-        token.prevOverallCurrentStreak,
-        token.prevOverallBestStreak,
-    );
-    if (!nextOverall) return store;
-
-    let nextByKey = store.komi.byKey;
-    if (!token.mixedDifficulty) {
-        const key = komiStatsKey(token.boardSize, token.difficulty);
-        const existing = store.komi.byKey[key];
-        if (!existing) return store;
-        const nextBucket = retractOutcomeFromBucket(
-            existing,
-            token.outcome,
-            token.moves,
-            exactRevert,
-            token.prevBucketCurrentStreak,
-            token.prevBucketBestStreak,
-        );
-        if (!nextBucket) return store;
-        if (nextBucket.played === 0) {
-            const { [key]: _removed, ...rest } = store.komi.byKey;
-            void _removed;
-            nextByKey = rest;
-        } else {
-            nextByKey = { ...store.komi.byKey, [key]: nextBucket };
-        }
-    }
-
-    return {
-        ...store,
-        updatedAt: retractedAt ?? new Date().toISOString(),
-        komi: {
-            overall: nextOverall,
-            byKey: nextByKey,
-        },
-    };
+    return retractRecordedResult(store, token, retractedAt);
 }
 
 export function recordPortauPracticeOutcomeWithToken(
@@ -316,35 +395,27 @@ export function recordPortauPracticeOutcomeWithToken(
     const mixedDifficulty = Boolean(params.mixedDifficulty);
     const recordedAt = params.recordedAt ?? new Date().toISOString();
     const safeMoves = sanitizeMoves(params.moves);
-    const existing = store.portau.byDifficulty[params.difficulty] ?? createEmptyStatBucket();
+    const resultId = generateResultId("portau", recordedAt);
 
-    const token: MiniGameRetractionToken = {
+    const record: MiniGameRecordedResult = {
+        id: resultId,
         game: "portau",
         outcome: params.outcome,
         moves: safeMoves,
         difficulty: params.difficulty,
         mixedDifficulty,
         recordedAt,
-        prevOverallCurrentStreak: store.portau.overall.currentStreak,
-        prevOverallBestStreak: store.portau.overall.bestStreak,
-        prevBucketCurrentStreak: existing.currentStreak,
-        prevBucketBestStreak: existing.bestStreak,
     };
-
-    const nextStore: MiniGameStatsStore = {
-        ...store,
-        updatedAt: recordedAt,
-        portau: {
-            overall: applyOutcomeToBucket(store.portau.overall, params.outcome, safeMoves),
-            byDifficulty: mixedDifficulty
-                ? store.portau.byDifficulty
-                : {
-                    ...store.portau.byDifficulty,
-                    [params.difficulty]: applyOutcomeToBucket(existing, params.outcome, safeMoves),
-                },
-        },
+    const token: MiniGameRetractionToken = {
+        resultId,
+        game: "portau",
+        outcome: params.outcome,
+        moves: safeMoves,
+        difficulty: params.difficulty,
+        mixedDifficulty,
+        recordedAt,
     };
-    return { store: nextStore, token };
+    return { store: appendRecordedResult(store, record), token };
 }
 
 export function recordPortauPracticeOutcome(
@@ -366,44 +437,7 @@ export function retractPortauPracticeOutcome(
     retractedAt?: string,
 ): MiniGameStatsStore {
     if (token.game !== "portau") return store;
-    const exactRevert = store.updatedAt === token.recordedAt;
-    const nextOverall = retractOutcomeFromBucket(
-        store.portau.overall,
-        token.outcome,
-        token.moves,
-        exactRevert,
-        token.prevOverallCurrentStreak,
-        token.prevOverallBestStreak,
-    );
-    if (!nextOverall) return store;
-
-    let nextByDifficulty = store.portau.byDifficulty;
-    if (!token.mixedDifficulty) {
-        const existing = store.portau.byDifficulty[token.difficulty];
-        if (!existing) return store;
-        const nextBucket = retractOutcomeFromBucket(
-            existing,
-            token.outcome,
-            token.moves,
-            exactRevert,
-            token.prevBucketCurrentStreak,
-            token.prevBucketBestStreak,
-        );
-        if (!nextBucket) return store;
-        nextByDifficulty = {
-            ...store.portau.byDifficulty,
-            [token.difficulty]: nextBucket,
-        };
-    }
-
-    return {
-        ...store,
-        updatedAt: retractedAt ?? new Date().toISOString(),
-        portau: {
-            overall: nextOverall,
-            byDifficulty: nextByDifficulty,
-        },
-    };
+    return retractRecordedResult(store, token, retractedAt);
 }
 
 export function resetMiniGameStats(
@@ -416,17 +450,20 @@ export function resetMiniGameStats(
         return empty;
     }
     const timestamp = recordedAt ?? new Date().toISOString();
-    if (game === "komi") {
-        return {
-            ...store,
-            updatedAt: timestamp,
-            komi: empty.komi,
-        };
-    }
+    const { baseline, results } = resolveBaselineAndResults(store);
+    const emptyBuckets = createEmptyStatsBuckets();
+    const nextBaseline: MiniGameStatsBuckets = game === "komi"
+        ? { komi: emptyBuckets.komi, portau: baseline.portau }
+        : { komi: baseline.komi, portau: emptyBuckets.portau };
+    const nextResults = results.filter((entry) => entry.game !== game);
+    const replayed = replayMiniGameStats(nextBaseline, nextResults);
     return {
-        ...store,
+        version: 1,
         updatedAt: timestamp,
-        portau: empty.portau,
+        komi: replayed.komi,
+        portau: replayed.portau,
+        baseline: nextBaseline,
+        results: nextResults,
     };
 }
 
@@ -460,42 +497,30 @@ function parseStatBucket(raw: unknown): MiniGameStatBucket | null {
 
 const KOMI_KEY_PATTERN = /^(?:5x5|9x9):(?:easy|balanced|expert)$/;
 
-export function parseMiniGameStatsStore(raw: unknown): MiniGameStatsStore {
-    if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
-        return createEmptyMiniGameStatsStore();
-    }
-    const root = raw as Partial<{ version: unknown; updatedAt: unknown; komi: unknown; portau: unknown }>;
-    if (root.version !== 1) {
-        return createEmptyMiniGameStatsStore();
-    }
-    const updatedAt = root.updatedAt === null || typeof root.updatedAt === "string" ? root.updatedAt : null;
+function parseStatsBuckets(rawKomiInput: unknown, rawPortauInput: unknown): MiniGameStatsBuckets | null {
     if (
-        typeof root.komi !== "object" || root.komi === null || Array.isArray(root.komi) ||
-        typeof root.portau !== "object" || root.portau === null || Array.isArray(root.portau)
+        typeof rawKomiInput !== "object" || rawKomiInput === null || Array.isArray(rawKomiInput) ||
+        typeof rawPortauInput !== "object" || rawPortauInput === null || Array.isArray(rawPortauInput)
     ) {
-        return createEmptyMiniGameStatsStore();
+        return null;
     }
-    const rawKomi = root.komi as Partial<{ overall: unknown; byKey: unknown }>;
-    const rawPortau = root.portau as Partial<{ overall: unknown; byDifficulty: unknown }>;
+    const rawKomi = rawKomiInput as Partial<{ overall: unknown; byKey: unknown }>;
+    const rawPortau = rawPortauInput as Partial<{ overall: unknown; byDifficulty: unknown }>;
     const komiOverall = parseStatBucket(rawKomi.overall);
     const portauOverall = parseStatBucket(rawPortau.overall);
-    if (!komiOverall || !portauOverall) {
-        return createEmptyMiniGameStatsStore();
-    }
+    if (!komiOverall || !portauOverall) return null;
     if (
         typeof rawKomi.byKey !== "object" || rawKomi.byKey === null || Array.isArray(rawKomi.byKey) ||
         typeof rawPortau.byDifficulty !== "object" || rawPortau.byDifficulty === null || Array.isArray(rawPortau.byDifficulty)
     ) {
-        return createEmptyMiniGameStatsStore();
+        return null;
     }
 
     const komiByKey: Record<string, MiniGameStatBucket> = {};
     for (const [key, value] of Object.entries(rawKomi.byKey as Record<string, unknown>)) {
-        if (!KOMI_KEY_PATTERN.test(key)) {
-            return createEmptyMiniGameStatsStore();
-        }
+        if (!KOMI_KEY_PATTERN.test(key)) return null;
         const parsed = parseStatBucket(value);
-        if (!parsed) return createEmptyMiniGameStatsStore();
+        if (!parsed) return null;
         komiByKey[key] = parsed;
     }
 
@@ -507,21 +532,155 @@ export function parseMiniGameStatsStore(raw: unknown): MiniGameStatsStore {
     };
     for (const diff of MINI_GAME_DIFFICULTIES) {
         const parsed = parseStatBucket(rawPortauDiffs[diff]);
-        if (!parsed) return createEmptyMiniGameStatsStore();
+        if (!parsed) return null;
         portauByDifficulty[diff] = parsed;
+    }
+
+    return {
+        komi: { overall: komiOverall, byKey: komiByKey },
+        portau: { overall: portauOverall, byDifficulty: portauByDifficulty },
+    };
+}
+
+function parseRecordedResult(raw: unknown): MiniGameRecordedResult | null {
+    if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return null;
+    const candidate = raw as Partial<Record<keyof MiniGameRecordedResult, unknown>>;
+    if (typeof candidate.id !== "string" || candidate.id.length === 0) return null;
+    if (candidate.game !== "komi" && candidate.game !== "portau") return null;
+    if (candidate.outcome !== "win" && candidate.outcome !== "loss" && candidate.outcome !== "draw") return null;
+    if (!isNonNegativeSafeInt(candidate.moves)) return null;
+    if (
+        candidate.difficulty !== "easy" &&
+        candidate.difficulty !== "balanced" &&
+        candidate.difficulty !== "expert"
+    ) {
+        return null;
+    }
+    if (typeof candidate.mixedDifficulty !== "boolean") return null;
+    if (typeof candidate.recordedAt !== "string") return null;
+    if (candidate.game === "komi") {
+        if (candidate.boardSize !== 5 && candidate.boardSize !== 9) return null;
+        return {
+            id: candidate.id,
+            game: "komi",
+            outcome: candidate.outcome,
+            moves: candidate.moves,
+            boardSize: candidate.boardSize,
+            difficulty: candidate.difficulty,
+            mixedDifficulty: candidate.mixedDifficulty,
+            recordedAt: candidate.recordedAt,
+        };
+    }
+    if (candidate.boardSize !== undefined) return null;
+    return {
+        id: candidate.id,
+        game: "portau",
+        outcome: candidate.outcome,
+        moves: candidate.moves,
+        difficulty: candidate.difficulty,
+        mixedDifficulty: candidate.mixedDifficulty,
+        recordedAt: candidate.recordedAt,
+    };
+}
+
+function bucketsEqual(a: MiniGameStatBucket, b: MiniGameStatBucket): boolean {
+    return (
+        a.played === b.played &&
+        a.wins === b.wins &&
+        a.losses === b.losses &&
+        a.draws === b.draws &&
+        a.currentStreak === b.currentStreak &&
+        a.bestStreak === b.bestStreak &&
+        a.totalMoves === b.totalMoves
+    );
+}
+
+function statsBucketsEqual(a: MiniGameStatsBuckets, b: MiniGameStatsBuckets): boolean {
+    if (!bucketsEqual(a.komi.overall, b.komi.overall)) return false;
+    if (!bucketsEqual(a.portau.overall, b.portau.overall)) return false;
+    const aKeys = Object.keys(a.komi.byKey);
+    const bKeys = Object.keys(b.komi.byKey);
+    if (aKeys.length !== bKeys.length) return false;
+    for (const key of aKeys) {
+        const bVal = b.komi.byKey[key];
+        if (!bVal || !bucketsEqual(a.komi.byKey[key]!, bVal)) return false;
+    }
+    for (const diff of MINI_GAME_DIFFICULTIES) {
+        if (!bucketsEqual(a.portau.byDifficulty[diff], b.portau.byDifficulty[diff])) return false;
+    }
+    return true;
+}
+
+export function parseMiniGameStatsStore(raw: unknown): MiniGameStatsStore {
+    if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+        return createEmptyMiniGameStatsStore();
+    }
+    const root = raw as Partial<{
+        version: unknown;
+        updatedAt: unknown;
+        komi: unknown;
+        portau: unknown;
+        baseline: unknown;
+        results: unknown;
+    }>;
+    if (root.version !== 1) {
+        return createEmptyMiniGameStatsStore();
+    }
+    const updatedAt = root.updatedAt === null || typeof root.updatedAt === "string" ? root.updatedAt : null;
+    const buckets = parseStatsBuckets(root.komi, root.portau);
+    if (!buckets) {
+        return createEmptyMiniGameStatsStore();
+    }
+
+    if (root.results === undefined && root.baseline === undefined) {
+        // Legacy v1 store without match-keyed results: preserve aggregates as baseline.
+        return {
+            version: 1,
+            updatedAt,
+            komi: buckets.komi,
+            portau: buckets.portau,
+            baseline: cloneStatsBuckets(buckets),
+            results: [],
+        };
+    }
+
+    if (!Array.isArray(root.results) || root.results.length > MAX_RETAINED_RESULTS) {
+        return createEmptyMiniGameStatsStore();
+    }
+    const parsedResults: MiniGameRecordedResult[] = [];
+    const seenIds = new Set<string>();
+    for (const entry of root.results) {
+        const parsed = parseRecordedResult(entry);
+        if (!parsed || seenIds.has(parsed.id)) {
+            return createEmptyMiniGameStatsStore();
+        }
+        seenIds.add(parsed.id);
+        parsedResults.push(parsed);
+    }
+
+    let baseline = createEmptyStatsBuckets();
+    if (root.baseline !== undefined) {
+        if (typeof root.baseline !== "object" || root.baseline === null || Array.isArray(root.baseline)) {
+            return createEmptyMiniGameStatsStore();
+        }
+        const rawBase = root.baseline as Partial<{ komi: unknown; portau: unknown }>;
+        const parsedBase = parseStatsBuckets(rawBase.komi, rawBase.portau);
+        if (!parsedBase) return createEmptyMiniGameStatsStore();
+        baseline = parsedBase;
+    }
+
+    const replayed = replayMiniGameStats(baseline, parsedResults);
+    if (!statsBucketsEqual(replayed, buckets)) {
+        return createEmptyMiniGameStatsStore();
     }
 
     return {
         version: 1,
         updatedAt,
-        komi: {
-            overall: komiOverall,
-            byKey: komiByKey,
-        },
-        portau: {
-            overall: portauOverall,
-            byDifficulty: portauByDifficulty,
-        },
+        komi: replayed.komi,
+        portau: replayed.portau,
+        baseline,
+        results: parsedResults,
     };
 }
 

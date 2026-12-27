@@ -301,6 +301,153 @@ describe("miniGameTraining statistics", () => {
         expect(portauStore.portau.byDifficulty.expert.currentStreak).toBe(1);
     });
 
+    it("preserves exact streaks when retracting across interleaved cross-tab saves and scoped resets", () => {
+        const sharedStorage = createMemoryStorage();
+
+        // 1. Komi win establishes streak = 1
+        updateMiniGameStats(
+            (latest) =>
+                recordKomiPracticeOutcome(latest, {
+                    outcome: "win",
+                    boardSize: 9,
+                    difficulty: "balanced",
+                    moves: 14,
+                    recordedAt: "2026-04-01T00:00:00.000Z",
+                }),
+            sharedStorage,
+        );
+
+        // 2. Komi loss breaks streak to 0
+        let komiLossToken: ReturnType<typeof recordKomiPracticeOutcomeWithToken>["token"] | null = null;
+        const afterKomiLoss = updateMiniGameStats((latest) => {
+            const recorded = recordKomiPracticeOutcomeWithToken(latest, {
+                outcome: "loss",
+                boardSize: 9,
+                difficulty: "balanced",
+                moves: 16,
+                recordedAt: "2026-04-01T00:01:00.000Z",
+            });
+            komiLossToken = recorded.token;
+            return recorded.store;
+        }, sharedStorage);
+        expect(afterKomiLoss.komi.overall.currentStreak).toBe(0);
+        expect(afterKomiLoss.komi.byKey[komiStatsKey(9, "balanced")].currentStreak).toBe(0);
+
+        // 3. Portau save in another tab updates the shared store timestamp
+        const afterPortauSave = updateMiniGameStats(
+            (latest) =>
+                recordPortauPracticeOutcome(latest, {
+                    outcome: "win",
+                    difficulty: "expert",
+                    moves: 10,
+                    recordedAt: "2026-04-01T00:02:00.000Z",
+                }),
+            sharedStorage,
+        );
+        expect(afterPortauSave.portau.overall.currentStreak).toBe(1);
+
+        // 4. Undo Komi loss -> exact replay restores Komi streak = 1 without losing Portau save
+        const afterUndoKomiLoss = updateMiniGameStats(
+            (latest) => retractKomiPracticeOutcome(latest, komiLossToken!, "2026-04-01T00:03:00.000Z"),
+            sharedStorage,
+        );
+        expect(afterUndoKomiLoss.komi.overall).toEqual({
+            played: 1,
+            wins: 1,
+            losses: 0,
+            draws: 0,
+            currentStreak: 1,
+            bestStreak: 1,
+            totalMoves: 14,
+        });
+        expect(afterUndoKomiLoss.komi.byKey[komiStatsKey(9, "balanced")]).toEqual({
+            played: 1,
+            wins: 1,
+            losses: 0,
+            draws: 0,
+            currentStreak: 1,
+            bestStreak: 1,
+            totalMoves: 14,
+        });
+        expect(afterUndoKomiLoss.portau.overall.played).toBe(1);
+        expect(afterUndoKomiLoss.portau.overall.currentStreak).toBe(1);
+
+        // 5. Same-game cross-tab undo (Tab A win -> Tab B loss -> Undo Tab A win) replays exact streaks
+        let tabAWinToken: ReturnType<typeof recordKomiPracticeOutcomeWithToken>["token"] | null = null;
+        updateMiniGameStats((latest) => {
+            const recorded = recordKomiPracticeOutcomeWithToken(latest, {
+                outcome: "win",
+                boardSize: 9,
+                difficulty: "balanced",
+                moves: 12,
+                recordedAt: "2026-04-01T00:04:00.000Z",
+            });
+            tabAWinToken = recorded.token;
+            return recorded.store;
+        }, sharedStorage);
+        updateMiniGameStats(
+            (latest) =>
+                recordKomiPracticeOutcome(latest, {
+                    outcome: "loss",
+                    boardSize: 9,
+                    difficulty: "balanced",
+                    moves: 9,
+                    recordedAt: "2026-04-01T00:05:00.000Z",
+                }),
+            sharedStorage,
+        );
+        // Scoped Portau reset in another tab does not invalidate Komi's match-keyed undo token
+        updateMiniGameStats(
+            (latest) => resetMiniGameStats(latest, "portau", "2026-04-01T00:06:00.000Z"),
+            sharedStorage,
+        );
+        const afterTabAUndo = updateMiniGameStats(
+            (latest) => retractKomiPracticeOutcome(latest, tabAWinToken!, "2026-04-01T00:07:00.000Z"),
+            sharedStorage,
+        );
+        expect(afterTabAUndo.komi.overall).toEqual({
+            played: 2,
+            wins: 1,
+            losses: 1,
+            draws: 0,
+            currentStreak: 0,
+            bestStreak: 1,
+            totalMoves: 23,
+        });
+        expect(afterTabAUndo.portau.overall.played).toBe(0);
+
+        // 6. Legacy v1 payload without baseline/results parses cleanly and preserves aggregates
+        const legacyPayload = {
+            version: 1,
+            updatedAt: "2026-04-01T00:00:00.000Z",
+            komi: {
+                overall: { played: 2, wins: 2, losses: 0, draws: 0, currentStreak: 2, bestStreak: 2, totalMoves: 24 },
+                byKey: {
+                    "9x9:balanced": { played: 2, wins: 2, losses: 0, draws: 0, currentStreak: 2, bestStreak: 2, totalMoves: 24 },
+                },
+            },
+            portau: {
+                overall: { played: 0, wins: 0, losses: 0, draws: 0, currentStreak: 0, bestStreak: 0, totalMoves: 0 },
+                byDifficulty: {
+                    easy: { played: 0, wins: 0, losses: 0, draws: 0, currentStreak: 0, bestStreak: 0, totalMoves: 0 },
+                    balanced: { played: 0, wins: 0, losses: 0, draws: 0, currentStreak: 0, bestStreak: 0, totalMoves: 0 },
+                    expert: { played: 0, wins: 0, losses: 0, draws: 0, currentStreak: 0, bestStreak: 0, totalMoves: 0 },
+                },
+            },
+        };
+        const migrated = parseMiniGameStatsStore(legacyPayload);
+        expect(migrated.komi.overall.currentStreak).toBe(2);
+        const afterNewWin = recordKomiPracticeOutcome(migrated, {
+            outcome: "win",
+            boardSize: 9,
+            difficulty: "balanced",
+            moves: 10,
+            recordedAt: "2026-04-01T00:08:00.000Z",
+        });
+        expect(afterNewWin.komi.overall.currentStreak).toBe(3);
+        expect(afterNewWin.komi.overall.bestStreak).toBe(3);
+    });
+
     it("uses atomic updateMiniGameStats so concurrent tabs never overwrite or resurrect history", () => {
         const sharedStorage = createMemoryStorage();
 
