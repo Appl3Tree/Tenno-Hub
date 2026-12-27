@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
 import type { AlecaFrameProgressSnapshot } from "../domain/types";
 import { useTrackerStore } from "../store/store";
@@ -20,6 +20,8 @@ import { formatRivenStatValue, getCustomRivenStatDef } from "../domain/rivens";
 import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
 import { WorkspacePanel } from "./workspace/WorkspaceChrome";
 import { readAlecaFrameProgression } from "../utils/alecaFrameProgression";
+import { getStorageScopeEpoch, subscribeStorageScope } from "../store/scopedStorageCore";
+import { createImportReceipt, type ImportReceiptHandler } from "../utils/profileImportDiff";
 
 function downloadJson(filename: string, data: unknown): void {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -71,10 +73,13 @@ function formatSnapshotJson(value: unknown): string {
   return json.length <= maxChars ? json : json.slice(0, maxChars) + "\n… truncated for display.";
 }
 
-export default function AlecaFrameImport() {
+export default function AlecaFrameImport({ onImportResult }: { onImportResult?: ImportReceiptHandler } = {}) {
   const fileInput = useRef<HTMLInputElement>(null);
   const confirmDialogRef = useRef<HTMLElement>(null);
   const confirmCancelRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const fileGeneration = useRef(0);
+  const previewEpoch = useRef<number | null>(null);
   const [preview, setPreview] = useState<AlecaFrameInventorySnapshot | null>(null);
   const [fileName, setFileName] = useState("");
   const [query, setQuery] = useState("");
@@ -87,6 +92,7 @@ export default function AlecaFrameImport() {
     onClose: () => setConfirmOpen(false),
     dialogRef: confirmDialogRef,
     initialFocusRef: confirmCancelRef,
+    returnFocusRef,
   });
   const [accountProgress, setAccountProgress] = useState<ReturnType<typeof readAlecaFrameProgression>>({ sections: [] });
   const [importProgression, setImportProgression] = useState(false);
@@ -99,6 +105,27 @@ export default function AlecaFrameImport() {
   const exportProgressPackJson = useTrackerStore((store) => store.exportProgressPackJson);
   const applyAlecaFrameInventory = useTrackerStore((store) => store.applyAlecaFrameInventory);
 
+  useEffect(() => {
+    const generationRef = fileGeneration;
+    const unsubscribe = subscribeStorageScope(() => {
+      generationRef.current++;
+      previewEpoch.current = null;
+      returnFocusRef.current = fileInput.current;
+      setConfirmOpen(false);
+      setPreview(null);
+      setFileName("");
+      setMode("merge");
+      setAccountProgress({ sections: [] });
+      setImportProgression(false);
+      setMessage("");
+      setBusy(false);
+    });
+    return () => {
+      generationRef.current++;
+      unsubscribe();
+    };
+  }, []);
+
   const review = useMemo(
     () => preview ? buildAlecaFrameReview(preview, inventory) : null,
     [preview, inventory],
@@ -109,6 +136,11 @@ export default function AlecaFrameImport() {
   );
 
   async function readFile(file: File): Promise<void> {
+    onImportResult?.(null);
+    const generation = ++fileGeneration.current;
+    const epoch = getStorageScopeEpoch();
+    const isCurrent = () => generation === fileGeneration.current && epoch === getStorageScopeEpoch();
+    previewEpoch.current = null;
     setPreview(null);
     setAccountProgress({ sections: [] });
     setImportProgression(false);
@@ -127,9 +159,10 @@ export default function AlecaFrameImport() {
       return;
     }
     try {
-      const decrypted = await decryptAlecaFrameDat(await file.arrayBuffer());
-      setAccountProgress(readAlecaFrameProgression(decrypted));
-
+      const input = await file.arrayBuffer();
+      if (!isCurrent()) return;
+      const decrypted = await decryptAlecaFrameDat(input);
+      if (!isCurrent()) return;
       const result = await parseAlecaFrameInventory(
         decrypted,
         exactAlecaFrameCatalogMatch,
@@ -140,11 +173,14 @@ export default function AlecaFrameImport() {
           return { record: normalized.record, warnings: normalized.warnings };
         },
       );
+      if (!isCurrent()) return;
+      previewEpoch.current = epoch;
+      setAccountProgress(readAlecaFrameProgression(decrypted));
       setPreview(result);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Unable to analyze this AlecaFrame snapshot.");
+      if (isCurrent()) setMessage(error instanceof Error ? error.message : "Unable to analyze this AlecaFrame snapshot.");
     } finally {
-      setBusy(false);
+      if (isCurrent()) setBusy(false);
     }
   }
 
@@ -197,15 +233,14 @@ export default function AlecaFrameImport() {
     });
   }
 
-  function openImportConfirmation(): void {
-    if (!preview || !(preview.importable || (importProgression && accountProgress.parsed)) || !plannedChanges || preview.issues.length > 0) return;
+  function openImportConfirmation(event: MouseEvent<HTMLButtonElement>): void {
+    if (!preview || previewEpoch.current !== getStorageScopeEpoch()) return;
+    returnFocusRef.current = event.currentTarget;
     setConfirmOpen(true);
   }
 
   function applyImport(): void {
-    if (!preview || !(preview.importable || (importProgression && accountProgress.parsed)) || !plannedChanges) return;
-    if (preview.issues.length > 0) return;
-    if (!confirmOpen) return;
+    if (!preview || !confirmOpen || previewEpoch.current !== getStorageScopeEpoch()) return;
 
     if (downloadBackupBeforeImport) {
       let backupPayload: unknown;
@@ -225,8 +260,9 @@ export default function AlecaFrameImport() {
       }
     }
     const importedAtIso = new Date().toISOString();
+    const before = useTrackerStore.getState().state;
     const reconciled = reconcileAlecaFrameInventory(
-      inventory,
+      before.inventory,
       preview,
       mode,
       keepLocalIds,
@@ -242,11 +278,18 @@ export default function AlecaFrameImport() {
     });
 
     setConfirmOpen(false);
-    setMessage(result.ok
-      ? "Applied " + plannedChanges.toLocaleString() + " reviewed changes. Local-only records and unrelated progress were preserved."
-      : (result.error ?? (downloadBackupBeforeImport
-        ? "Import failed. Use the downloaded Progress Pack backup if recovery is needed."
-        : "Import failed. No inventory changes were applied.")));
+    if (result.ok) {
+      const receipt = createImportReceipt("AlecaFrame lastData.dat", before, useTrackerStore.getState().state);
+      onImportResult?.(receipt);
+      if (!onImportResult) setMessage(receipt.changes.length
+        ? "AlecaFrame import complete. Local-only records and unrelated progress were preserved."
+        : "AlecaFrame import complete. No new changes.");
+      previewEpoch.current = null;
+      setPreview(null);
+      returnFocusRef.current = fileInput.current;
+    } else {
+      setMessage(result.error ?? "Import failed. No inventory changes were applied.");
+    }
   }
 
   function downloadAudit(): void {
@@ -322,7 +365,7 @@ export default function AlecaFrameImport() {
               accept=".dat,application/octet-stream"
               disabled={busy}
               aria-label="Select AlecaFrame lastData.dat"
-              className="mt-2 block w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2 text-[color:var(--wf-text-strong)] file:mr-3 file:rounded-md file:border-0 file:bg-[color:var(--wf-accent-primary)] file:px-3 file:py-2 file:font-medium file:text-white"
+              className="mt-2 block min-h-11 w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2 text-[color:var(--wf-text-strong)] file:mr-3 file:rounded-md file:border-0 file:bg-[color:var(--wf-accent-primary)] file:px-3 file:py-2 file:font-medium file:text-white focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
               onChange={(event) => {
                 const file = event.currentTarget.files?.[0];
                 if (file) void readFile(file);
@@ -708,9 +751,12 @@ export default function AlecaFrameImport() {
             <div className="flex flex-wrap gap-2 border-t border-[color:var(--wf-border-subtle)] pt-3">
               <button type="button" onClick={openImportConfirmation}
                 disabled={!(preview.importable || (importProgression && accountProgress.parsed)) || !!preview.issues.length || !plannedChanges || busy}
-                className="rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
+                className="min-h-11 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]">
                 Review {plannedChanges.toLocaleString()} planned changes
               </button>
+              {!plannedChanges && preview.issues.length === 0 ? (
+                <p className="self-center text-sm text-[color:var(--wf-text-muted)]">No new changes to apply.</p>
+              ) : null}
             </div>
             {confirmOpen ? (
               <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -720,11 +766,12 @@ export default function AlecaFrameImport() {
                   role="dialog"
                   aria-modal="true"
                   aria-labelledby="alecaframe-confirm-title"
+                  aria-describedby="alecaframe-confirm-description"
                   tabIndex={-1}
                   className="wf-dialog relative z-10 w-full max-w-lg rounded-2xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-dialog)] p-5 shadow-[var(--wf-shadow-overlay)]"
                 >
                 <h3 id="alecaframe-confirm-title" className="font-semibold text-[color:var(--wf-text-strong)]">Confirm AlecaFrame import</h3>
-                <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
+                <p id="alecaframe-confirm-description" className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
                   Apply {plannedChanges.toLocaleString()} reviewed changes using “{mode}”. Goals and saved builds remain unchanged.
                   {importProgression ? " Recognized mastery, missions, challenges, intrinsics, quest completions and syndicate progression may also update." : " Account progression remains unchanged."}
                   {emptyWeeklyImportWouldClearSavedProgress
@@ -747,11 +794,11 @@ export default function AlecaFrameImport() {
                 </label>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button ref={confirmCancelRef} type="button" onClick={() => setConfirmOpen(false)}
-                    className="wf-touch-target min-h-10 rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]">
+                    className="wf-touch-target min-h-11 rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]">
                     Cancel
                   </button>
                   <button type="button" onClick={applyImport}
-                    className="wf-touch-target min-h-10 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]">
+                    className="wf-touch-target min-h-11 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]">
                     {downloadBackupBeforeImport ? "Download backup and import" : "Import without backup"}
                   </button>
                 </div>

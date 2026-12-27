@@ -1,25 +1,5 @@
+import { z } from "zod";
 import { buildRouteHref, parseRouteHash } from "../../app/routeHash";
-
-export interface SharedBuildPayloadV1 {
-    v: 1;
-    w: string;
-    a: number;
-    c: boolean;
-    e: boolean;
-    ve?: string;
-    vb?: number;
-    inc?: Record<string, string>;
-    sp?: string[];
-    ms: Array<[string, number] | null>;
-    st?: [string, number] | null;
-    ex?: [string, number] | null;
-    ar?: [string, number] | null;
-    f?: string;
-    el?: number;
-    spMode?: boolean;
-    hl?: string;
-    obj?: string;
-}
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -27,6 +7,133 @@ const decoder = new TextDecoder();
 const MAX_ENCODED_LENGTH = 8_192;
 const MAX_DECOMPRESSED_BYTES = 16_384;
 const MAX_STRING_LENGTH = 256;
+
+export const SHARED_BUILD_V1_SCOPE = "Legacy V1 link: weapon rank, Stance and Exilus polarities, target profile, custom target pools, hit location, and conditional settings were not shared. Missing settings use planner defaults.";
+export const SHARED_BUILD_V2_SCOPE = "V2 links include the weapon, attack, ranks, capacity settings, equipped catalog mods and Arcane, evolutions, objective, target, and conditional settings. They exclude personal inventory (including custom Rivens), saved-build history, and account identifiers.";
+
+const shortString = z.string().max(MAX_STRING_LENGTH);
+const level = z.number().int().min(1).max(9_999);
+const slotRank = z.number().int().min(0).max(20);
+const slot = z.tuple([shortString, slotRank]).nullable();
+const catalogSlot = z.tuple([shortString.refine((id) => !id.startsWith("__riven_inventory_")), slotRank]).nullable();
+const buildShape = {
+    w: shortString.min(1),
+    c: z.boolean(),
+    e: z.boolean(),
+    ve: shortString.optional(),
+    vb: z.number().min(0).max(1).optional(),
+    inc: z.record(shortString, shortString).refine((entries) => Object.keys(entries).length <= 8).optional(),
+};
+const sharedBuildV1 = z.object({
+    ...buildShape,
+    v: z.literal(1),
+    a: z.number().int().min(0).max(16),
+    sp: z.array(shortString).max(8).optional(),
+    ms: z.array(slot).max(8),
+    st: slot.optional(),
+    ex: slot.optional(),
+    ar: slot.optional(),
+    f: shortString.optional(),
+    el: level.optional(),
+    spMode: z.boolean().optional(),
+    hl: shortString.optional(),
+    obj: shortString.optional(),
+});
+
+const optionalNumber = z.number().optional();
+const optionalBoolean = z.boolean().optional();
+const targetPool = z.number().min(0).max(1_000_000_000);
+const sharedBuildV2 = z.object({
+    ...buildShape,
+    v: z.literal(2),
+    a: z.number().int().min(0).max(255),
+    wr: z.number().int().min(0).max(40),
+    mr: z.number().int().min(0).max(40),
+    sp: z.array(shortString).max(8),
+    stp: shortString,
+    exp: shortString,
+    ms: z.array(catalogSlot).max(8),
+    st: catalogSlot,
+    ex: catalogSlot,
+    ar: catalogSlot,
+    it: z.number().int().min(0).max(5).optional(),
+    arcaneStats: z.boolean(),
+    obj: z.enum(["burst", "scaling", "timeToKill", "windowDps", "meleeDps", "tennokaiDps", "vileDischargeDps"]),
+    target: z.object({
+        enabled: z.boolean(),
+        faction: shortString,
+        headshotRatePercent: z.number().min(0).max(100).optional(),
+        enemyProfileId: shortString.optional(),
+        isEximus: optionalBoolean,
+        bossBlastStackCap: optionalBoolean,
+        punctureVipStackCap: optionalBoolean,
+        isSteelPath: optionalBoolean,
+        useCustomStats: z.boolean(),
+        baseStats: z.object({ health: targetPool, shields: targetPool, overguard: targetPool, armor: targetPool }),
+        scaleByLevel: z.boolean(),
+        scalingFaction: shortString,
+        baseLevel: level,
+        currentLevel: level,
+        toxinBypassesShields: z.boolean(),
+        enemyShieldGateHitMode: z.enum(["body", "weakspot", "blockedArea"]).optional(),
+        nearbyEnemyCount: optionalNumber,
+        nearbyGasOuterEnemyCount: optionalNumber,
+        nearbyBlastEnemyCount: optionalNumber,
+        nearbySwipeTargetCount: optionalNumber,
+        nearbyVulcanBlitzEnemyCount: optionalNumber,
+        nearbyVulcanBlitzAverageDistanceMeters: optionalNumber,
+        nearbyAcidShellsEnemyCount: optionalNumber,
+        nearbyAcidShellsAverageDistanceMeters: optionalNumber,
+        nearbyThermomagneticShellsEnemyCount: optionalNumber,
+        nearbyThermomagneticShellsAverageDistanceMeters: optionalNumber,
+        nearbyCombustionBeamEnemyCount: optionalNumber,
+        nearbyCombustionBeamAverageDistanceMeters: optionalNumber,
+        statusImmunities: z.array(shortString).max(32),
+    }),
+    cond: z.object({
+        conditionalMode: z.enum(["initial", "realistic", "fullyStacked", "custom"]),
+        externalConditionalStacks: optionalNumber,
+        externalStatusTypeCount: optionalNumber,
+        externalVigilanteSetModCount: optionalNumber,
+        externalGladiatorSetModCount: optionalNumber,
+        externalNiraSetModCount: optionalNumber,
+        strainInfectionCystsAtImpact: optionalNumber,
+        dreadfulKillshotCurrentHealth: optionalNumber,
+        necrophagicVigorHealthDrained: optionalNumber,
+        deadlyManeuversShotsRemaining: optionalNumber,
+        criticalPrecisionHeadshotProjectiles: optionalNumber,
+        unseenDreadInvisibilityActive: optionalBoolean,
+        criticalMutationPriorKills: optionalNumber,
+        fluxOverdriveOscillatingStatusChancePercent: optionalNumber,
+        energyChannelEnergySpent: optionalNumber,
+        avengingTruthIncomingDamageBlocked: optionalNumber,
+        battacorAltFireChargeCount: optionalNumber,
+        sentientBarrageNextDischargeReady: optionalBoolean,
+        externalStatusTypes: z.array(shortString).max(32).optional(),
+        targetStartsWithHeat: optionalBoolean,
+        externalHeatElementalDamageBonusPercent: optionalNumber,
+        externalHeatFactionDamageBonusPercent: optionalNumber,
+        playerSlidingAtImpact: optionalBoolean,
+        meleeComboMultiplier: optionalNumber,
+        tennokaiRegularHitsBetweenHeavy: optionalNumber,
+        tennokaiBlockedHitsBetweenHeavy: optionalNumber,
+        staticDischargeStartingOrder: z.enum(["spinThenOverhead", "overheadThenSpin"]).optional(),
+        staticDischargeFirstAnimationSeconds: optionalNumber,
+        phantasmaChargeAmmo: optionalNumber,
+        targetDistanceMeters: optionalNumber,
+        attackFalloffDistanceMeters: optionalNumber,
+        targetRadiusMeters: optionalNumber,
+        overpressuredRoundsSpreadMinimumDegrees: optionalNumber,
+        overpressuredRoundsSpreadMaximumDegrees: optionalNumber,
+        warframeArmor: optionalNumber,
+        warframeMaxEnergy: optionalNumber,
+        warframeEnergyPercent: optionalNumber,
+    }),
+});
+
+export type SharedBuildPayloadV1 = z.infer<typeof sharedBuildV1>;
+export type SharedBuildPayloadV2 = z.infer<typeof sharedBuildV2>;
+export type SharedBuildPayload = SharedBuildPayloadV1 | SharedBuildPayloadV2;
 
 type CompressionConstructor = new (format: "deflate-raw") => CompressionStream;
 type DecompressionConstructor = new (format: "deflate-raw") => DecompressionStream;
@@ -40,7 +147,7 @@ function toBase64Url(bytes: Uint8Array): string {
     return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 
-function fromBase64Url(value: string): Uint8Array | null {
+function fromBase64Url(value: string): Uint8Array<ArrayBuffer> | null {
     if (!/^[A-Za-z0-9_-]*$/.test(value)) return null;
     try {
         const padded = value.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (value.length % 4)) % 4);
@@ -52,13 +159,11 @@ function fromBase64Url(value: string): Uint8Array | null {
 }
 
 async function transformBytes(
-    bytes: Uint8Array,
+    bytes: Uint8Array<ArrayBuffer>,
     stream: CompressionStream | DecompressionStream,
     maxOutputBytes?: number,
-): Promise<Uint8Array> {
-    const bufferCopy = new Uint8Array(bytes.byteLength);
-    bufferCopy.set(bytes);
-    const readable = new Blob([bufferCopy]).stream().pipeThrough(stream);
+): Promise<Uint8Array<ArrayBuffer>> {
+    const readable = new Blob([bytes]).stream().pipeThrough(stream);
     const reader = readable.getReader();
     const chunks: Uint8Array[] = [];
     let size = 0;
@@ -86,85 +191,50 @@ function compressionAvailable(): boolean {
     return typeof CompressionStream !== "undefined" && typeof DecompressionStream !== "undefined";
 }
 
-function isPayload(value: unknown): value is SharedBuildPayloadV1 {
-    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-    const candidate = value as Partial<SharedBuildPayloadV1>;
-    const validShortString = (str: unknown): str is string => typeof str === "string" && str.length <= MAX_STRING_LENGTH;
-    const validSlot = (slot: unknown): slot is [string, number] | null => slot === null ||
-        (Array.isArray(slot) && slot.length === 2 && validShortString(slot[0]) &&
-            typeof slot[1] === "number" && Number.isInteger(slot[1]) && slot[1] >= 0 && slot[1] <= 20);
-    if (
-        candidate.v !== 1 ||
-        !validShortString(candidate.w) || candidate.w.length === 0 ||
-        typeof candidate.a !== "number" || !Number.isInteger(candidate.a) || candidate.a < 0 || candidate.a > 16 ||
-        typeof candidate.c !== "boolean" ||
-        typeof candidate.e !== "boolean" ||
-        !Array.isArray(candidate.ms) || candidate.ms.length > 8 || !candidate.ms.every(validSlot)
-    ) {
-        return false;
-    }
-    if (candidate.ve !== undefined && !validShortString(candidate.ve)) return false;
-    if (candidate.vb !== undefined && (typeof candidate.vb !== "number" || !Number.isFinite(candidate.vb) || candidate.vb < 0 || candidate.vb > 1)) return false;
-    if (candidate.inc !== undefined) {
-        if (typeof candidate.inc !== "object" || candidate.inc === null || Array.isArray(candidate.inc)) return false;
-        const incEntries = Object.entries(candidate.inc);
-        if (incEntries.length > 8 || incEntries.some(([k, v]) => k.length > MAX_STRING_LENGTH || !validShortString(v))) return false;
-    }
-    if (candidate.sp !== undefined && (!Array.isArray(candidate.sp) || candidate.sp.length > 8 || candidate.sp.some((polarity) => !validShortString(polarity)))) return false;
-    if (candidate.st !== undefined && !validSlot(candidate.st)) return false;
-    if (candidate.ex !== undefined && !validSlot(candidate.ex)) return false;
-    if (candidate.ar !== undefined && !validSlot(candidate.ar)) return false;
-    if (candidate.f !== undefined && !validShortString(candidate.f)) return false;
-    if (candidate.el !== undefined && (typeof candidate.el !== "number" || !Number.isInteger(candidate.el) || candidate.el < 1 || candidate.el > 9999)) return false;
-    if (candidate.spMode !== undefined && typeof candidate.spMode !== "boolean") return false;
-    if (candidate.hl !== undefined && !validShortString(candidate.hl)) return false;
-    if (candidate.obj !== undefined && !validShortString(candidate.obj)) return false;
-    return true;
-}
-
-export async function encodeSharedBuild(payload: SharedBuildPayloadV1): Promise<string> {
-    const json = JSON.stringify(payload);
-    const input = encoder.encode(json);
+export async function encodeSharedBuild(payload: SharedBuildPayload): Promise<string> {
+    // Project onto the versioned schema before serializing. Even structurally
+    // assignable objects may carry private state in extra properties.
+    const schema = payload.v === 1 ? sharedBuildV1 : sharedBuildV2;
+    const input = encoder.encode(JSON.stringify(schema.parse(payload)));
+    if (input.byteLength > MAX_DECOMPRESSED_BYTES) throw new Error("Shared build is too large.");
     if (compressionAvailable()) {
         try {
             const compressed = await transformBytes(input, new (CompressionStream as CompressionConstructor)("deflate-raw"));
-            return `z1.${toBase64Url(compressed)}`;
+            const encoded = `z${payload.v}.${toBase64Url(compressed)}`;
+            if (encoded.length <= MAX_ENCODED_LENGTH) return encoded;
         } catch {
-            // A browser may expose the constructor but fail to support raw deflate.
+            // Some implementations expose the constructor without raw deflate.
         }
     }
-    return `u1.${toBase64Url(input)}`;
+    const encoded = `u${payload.v}.${toBase64Url(input)}`;
+    if (encoded.length > MAX_ENCODED_LENGTH) throw new Error("Shared build is too large.");
+    return encoded;
 }
 
-export async function decodeSharedBuild(encoded: string): Promise<SharedBuildPayloadV1 | null> {
+export async function decodeSharedBuild(encoded: string): Promise<SharedBuildPayload | null> {
     try {
-        if (typeof encoded !== "string" || encoded.length === 0 || encoded.length > MAX_ENCODED_LENGTH) return null;
-        const separator = encoded.indexOf(".");
-        if (separator <= 0) return null;
-        const prefix = encoded.slice(0, separator);
-        const bytes = fromBase64Url(encoded.slice(separator + 1));
-        if (!bytes || bytes.length === 0) return null;
+        if (typeof encoded !== "string" || encoded.length > MAX_ENCODED_LENGTH || !/^[zu][12]\./.test(encoded)) return null;
+        const bytes = fromBase64Url(encoded.slice(3));
+        if (!bytes?.byteLength) return null;
         let decodedBytes = bytes;
-        if (prefix === "z1") {
+        if (encoded[0] === "z") {
             if (!compressionAvailable()) return null;
             decodedBytes = await transformBytes(
                 bytes,
                 new (DecompressionStream as DecompressionConstructor)("deflate-raw"),
                 MAX_DECOMPRESSED_BYTES,
             );
-        } else if (prefix === "u1") {
-            if (bytes.byteLength > MAX_DECOMPRESSED_BYTES) return null;
-        } else {
-            return null;
         }
-        const parsed: unknown = JSON.parse(decoder.decode(decodedBytes));
-        return isPayload(parsed) ? parsed : null;
+        if (decodedBytes.byteLength > MAX_DECOMPRESSED_BYTES) return null;
+        const schema = encoded[1] === "1" ? sharedBuildV1 : sharedBuildV2;
+        const parsed = schema.safeParse(JSON.parse(decoder.decode(decodedBytes)));
+        return parsed.success ? parsed.data : null;
     } catch {
         return null;
     }
 }
 
-export async function buildSharedBuildUrl(payload: SharedBuildPayloadV1): Promise<string> {
+export async function buildSharedBuildUrl(payload: SharedBuildPayload): Promise<string> {
     // Strip arbitrary window.location.search params so share links stay canonical and never leak query tokens.
     const locationLike = typeof window === "undefined"
         ? { origin: "", pathname: "/Tenno-Hub/", search: "" }

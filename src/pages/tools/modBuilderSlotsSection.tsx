@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import type { ArcaneEntry } from "../../domain/catalog/arcaneCatalog";
 import type { ModEntry } from "../../domain/catalog/modCatalog";
@@ -6,8 +7,8 @@ import { getArcaneEffectAtRank } from "../../domain/logic/arcaneEffects";
 import type { OptimizeGoal, TargetProfileOverride } from "../../domain/logic/buildOptimizer";
 import { effectiveDrain } from "../../domain/logic/capacityCalc";
 import type { TargetProfileAssumptions } from "../../domain/logic/buildOptimizer";
-import { SLOT_COUNT, type DragSlotRef } from "./modBuilderHelpers";
-import { ArcaneSlot, ModSlot, PolarityPicker } from "./modBuilderPanels";
+import { getBuilderDisplayModName, SLOT_COUNT, type DragSlotRef } from "./modBuilderHelpers";
+import { ArcaneSlot, ModSlot } from "./modBuilderPanels";
 
 export interface ModBuilderSlotsSectionProps {
     weapon: WeaponEntry;
@@ -61,6 +62,7 @@ export interface ModBuilderSlotsSectionProps {
     setDragOverSlot: (ref: DragSlotRef | null) => void;
     canSwapSlots: (source: DragSlotRef | null, target: DragSlotRef | null) => boolean;
     handleDropSwap: (target: DragSlotRef) => void;
+    onSwapSlots: (source: DragSlotRef, target: DragSlotRef) => void;
     arcane1: ArcaneEntry | null;
     arcane1Rank: number;
     setArcane1: (arcane: ArcaneEntry | null) => void;
@@ -73,6 +75,61 @@ export interface ModBuilderSlotsSectionProps {
     setWarframeArmorInput: (value: string) => void;
     warframeArmor: number | undefined;
     warframeEnergyArcanePanel: React.ReactNode;
+}
+
+const MAIN_SLOT_CHOICES = Array.from({ length: SLOT_COUNT }, (_, index) => ({
+    id: String(index), name: `Slot ${index + 1}`, ref: { kind: "main", index } as const,
+}));
+const EXILUS_CHOICE = { id: "exilus", name: "Exilus", ref: { kind: "exilus", index: 0 } } as const;
+const SLOT_CONTROL = "min-h-11 w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-2 text-[color:var(--wf-text)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-accent-primary)]";
+
+export function SlotReorderControls({ slots, hasExilus, exilusMod, canSwapSlots, onSwapSlots }: Pick<
+    ModBuilderSlotsSectionProps, "slots" | "hasExilus" | "exilusMod" | "canSwapSlots" | "onSwapSlots"
+>) {
+    const [from, setFrom] = useState("");
+    const [to, setTo] = useState("");
+    const [announcement, setAnnouncement] = useState("");
+    const choices = hasExilus ? [...MAIN_SLOT_CHOICES, EXILUS_CHOICE] : MAIN_SLOT_CHOICES;
+    const sources = choices.flatMap((choice) => {
+        const mod = choice.ref.kind === "exilus" ? exilusMod : slots[choice.ref.index];
+        return mod ? [{ ...choice, modName: getBuilderDisplayModName(mod) }] : [];
+    });
+    if (sources.length === 0) return null;
+    const source = sources.find((choice) => choice.id === from);
+    const destinations = source ? choices.filter((choice) => canSwapSlots(source.ref, choice.ref)) : [];
+    const destination = destinations.find((choice) => choice.id === to);
+    return (
+        <div role="group" aria-label="Reorder mods" className="space-y-2 rounded-xl border border-[color:var(--wf-border-subtle)] p-2.5 text-xs">
+            <p className="text-[color:var(--wf-text-muted)]">Move or swap mods to change elemental order. Slot polarities stay in place.</p>
+            <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
+                <label className="min-w-0 space-y-1">
+                    <span>Move mod from slot</span>
+                    <select className={SLOT_CONTROL} value={source?.id ?? ""} onChange={(event) => { setFrom(event.currentTarget.value); setTo(""); setAnnouncement(""); }}>
+                        <option value="">Select a mod</option>
+                        {sources.map((choice) => <option key={choice.id} value={choice.id}>{choice.name}: {choice.modName}</option>)}
+                    </select>
+                </label>
+                <label className="min-w-0 space-y-1">
+                    <span>Move mod to slot</span>
+                    <select className={SLOT_CONTROL} disabled={!source} value={destination?.id ?? ""} onChange={(event) => { setTo(event.currentTarget.value); setAnnouncement(""); }}>
+                        <option value="">Select a destination</option>
+                        {destinations.map((choice) => <option key={choice.id} value={choice.id}>{choice.name}</option>)}
+                    </select>
+                </label>
+                <button type="button" aria-disabled={!destination} className={`${SLOT_CONTROL} hover:bg-[color:var(--wf-hover)] aria-disabled:opacity-50`}
+                    onClick={() => {
+                        if (!source || !destination) return;
+                        onSwapSlots(source.ref, destination.ref);
+                        setFrom(destination.id);
+                        setTo("");
+                        setAnnouncement(`Moved ${source.modName} to ${destination.name}.`);
+                    }}>
+                    Move / Swap Mod
+                </button>
+            </div>
+            <p role="status" className="sr-only">{announcement}</p>
+        </div>
+    );
 }
 
 export function ModBuilderSlotsSection({
@@ -127,6 +184,7 @@ export function ModBuilderSlotsSection({
     setDragOverSlot,
     canSwapSlots,
     handleDropSwap,
+    onSwapSlots,
     arcane1,
     arcane1Rank,
     setArcane1,
@@ -179,10 +237,10 @@ export function ModBuilderSlotsSection({
             <div className="mb-2 flex items-center justify-between">
                 <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Arcane</div>
                 {arcane1 && (
-                    <button
+                    <button type="button" aria-label="Include Arcane stats" aria-pressed={includeArcaneStats}
                         onClick={() => setIncludeArcaneStats(v => !v)}
                         className={[
-                            "rounded-full border px-2 py-0.5 text-[9px] transition-colors",
+                            "min-h-11 rounded-full border px-2 text-xs transition-colors focus-visible:ring-2 focus-visible:ring-violet-400",
                             includeArcaneStats
                                 ? "border-violet-700/60 bg-violet-950/30 text-violet-300"
                                 : "border-[color:var(--wf-border-strong)] text-[color:var(--wf-text-dim)]",
@@ -227,8 +285,9 @@ export function ModBuilderSlotsSection({
         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-2 2xl:col-start-3">
             <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">
                 <span>Exilus</span>
-                <button onClick={() => { setHasExilus(v => !v); if (hasExilus) { setExilusMod(null); setExilusRank(0); } }}
-                    className="rounded-full border border-[color:var(--wf-border-strong)] px-2 py-0.5 text-[9px] text-[color:var(--wf-text)]">
+                <button type="button" aria-label="Install Exilus Adapter" aria-pressed={hasExilus}
+                    onClick={() => { setHasExilus(v => !v); if (hasExilus) { setExilusMod(null); setExilusRank(0); } }}
+                    className="min-h-11 rounded-full border border-[color:var(--wf-border-strong)] px-2 text-xs text-[color:var(--wf-text)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-accent-primary)]">
                     {hasExilus ? "Installed" : "Unlock"}
                 </button>
             </div>
@@ -294,6 +353,7 @@ export function ModBuilderSlotsSection({
             </div>
 
             <div className="space-y-3">
+                <SlotReorderControls slots={slots} hasExilus={hasExilus} exilusMod={exilusMod} canSwapSlots={canSwapSlots} onSwapSlots={onSwapSlots} />
                 {supportsStanceLikeMods(weapon) ? (
                     <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_280px]">
                         <div className="space-y-3">
@@ -302,7 +362,6 @@ export function ModBuilderSlotsSection({
                                 <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-2 2xl:col-start-2">
                                     <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">
                                         <span>Stance</span>
-                                        <PolarityPicker value={stancePol} onChange={setStancePol} />
                                     </div>
                                     {stanceMods.length > 0 ? (
                                         <ModSlot {...sharedSlotProps} key={`${weapon.uniqueName}:stance`} index={0} label="Stance" mod={stanceMod} rank={stanceRank}

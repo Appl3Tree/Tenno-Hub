@@ -1,28 +1,24 @@
 // ===== FILE: src/pages/Diagnostics.tsx =====
 // src/pages/Diagnostics.tsx
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
-import { buildRequirementsSnapshot, buildFarmingSnapshot, type FarmingItemLine } from "../domain/logic/requirementEngine";
-import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
-import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
-import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
-import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
-import type { SourceId } from "../domain/ids/sourceIds";
+import type * as CatalogModule from "../domain/catalog/loadFullCatalog";
+import type * as AcquisitionModule from "../catalog/items/itemAcquisition";
+import type * as SourceModule from "../catalog/sources/sourceCatalog";
+import type * as DefectModule from "../domain/logic/defectRegistry";
+import type * as PlannerModule from "../domain/logic/requirementEngine";
+import type * as PrerequisitesModule from "../domain/logic/syndicatePrereqs";
+import type * as StarChartModule from "../domain/catalog/starChart";
+import type * as NodeDropModule from "../domain/catalog/starChart/nodeDropSourceMap";
+import type { FarmingItemLine } from "../domain/logic/requirementEngine";
+import type { Source } from "../catalog/sources/sourceCatalog";
+import { normalizeSourceId, type SourceId } from "../domain/ids/sourceIds";
 import type { AcquisitionDef as DropAcquisitionDef } from "../catalog/items/acquisitionFromDropData";
-import {
-    getAcquisitionCoverageSummary,
-    getDefectSummary,
-    getDefectsByCategory,
-    getReleaseBlockingDefects,
-    hydrateDefectRegistryDispositions,
-    isItemMissingAcquisition,
-    type DefectCategory,
-} from "../domain/logic/defectRegistry";
-import { STAR_CHART_DATA } from "../domain/catalog/starChart";
-import { getDropSourcesForStarChartNode } from "../domain/catalog/starChart/nodeDropSourceMap";
+import type { DefectCategory } from "../domain/logic/defectRegistry";
 import type { NodeLootItem } from "../domain/logic/nodeLootIndex";
-import { WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
+import { WorkspaceAction, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
+import { assertTextWithinImportLimit } from "../lib/importBounds";
 import {
     QUARANTINE_REASON_LABELS,
     QUARANTINE_REASONS,
@@ -33,6 +29,7 @@ import {
 } from "../domain/items/acquisitionQuarantine";
 
 type DropMap = Record<string, DropAcquisitionDef>;
+type SourceIndex = Readonly<Record<SourceId, Source>>;
 
 const EMPTY_LIST: never[] = [];
 const EMPTY_BOOLEAN_MAP: Record<string, boolean> = {};
@@ -83,8 +80,7 @@ function fmtI(v: unknown): string {
     return "0";
 }
 
-function downloadJson(filename: string, obj: unknown) {
-    const json = JSON.stringify(obj, null, 2);
+function downloadJson(filename: string, json: string) {
     const blob = new Blob([json], { type: "application/json" });
     const url = URL.createObjectURL(blob);
 
@@ -96,6 +92,36 @@ function downloadJson(filename: string, obj: unknown) {
     a.remove();
 
     URL.revokeObjectURL(url);
+}
+
+function useDiagnosticExport() {
+    const [exportError, setExportError] = useState("");
+    function exportJson(filename: string, value: unknown, validate?: (json: string) => void) {
+        try {
+            const json = JSON.stringify(value, null, 2);
+            assertTextWithinImportLimit(json, "Diagnostic export");
+            validate?.(json);
+            downloadJson(filename, json);
+            setExportError("");
+        } catch (error) {
+            setExportError(`${error instanceof Error ? error.message : "Could not download the diagnostic export."} Narrow the diagnostic selection, or report the error if it persists.`);
+        }
+    }
+    return { exportJson, exportError, setExportError };
+}
+
+function DiagnosticError({ children }: { children: ReactNode }) {
+    return <div role="alert" className="rounded-xl border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] p-3 text-sm text-[color:var(--wf-danger)]">{children}</div>;
+}
+
+function AuditDisclosure({ label, render }: { label: string; render: () => ReactNode }) {
+    const [open, setOpen] = useState(false);
+    return (
+        <details className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3" onToggle={(event) => setOpen(event.currentTarget.open)}>
+            <summary className="min-h-11 cursor-pointer rounded-lg py-2 text-sm font-medium text-[color:var(--wf-text-strong)] focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]">{label}</summary>
+            {open ? render() : null}
+        </details>
+    );
 }
 
 function snapshotStamp(): string {
@@ -117,11 +143,8 @@ function snapshotStamp(): string {
     );
 }
 
-/**
- * Fail-closed guard: these legacy ids should never appear in the completeness export.
- * If they do, throw hard so you catch regression immediately.
- */
-function assertNoLegacyMissionRewardIds(obj: unknown): void {
+/** These retired IDs must not appear in the completeness export. */
+function assertNoLegacyMissionRewardIds(json: string): void {
     const legacy = [
         "data:missionreward/deimos/albrechts-laboratories",
         "data:missionreward/deimos/albrechts-laboratories/rotationc",
@@ -129,10 +152,9 @@ function assertNoLegacyMissionRewardIds(obj: unknown): void {
         "data:missionreward/saturn/lunaro/rotationb"
     ];
 
-    const haystack = JSON.stringify(obj);
-    const hit = legacy.find((s) => haystack.includes(s));
+    const hit = legacy.find((id) => json.includes(`"${id}"`));
     if (hit) {
-        throw new Error(`Legacy missionreward id detected in completeness export: ${hit}`);
+        throw new Error(`Cannot export: retired source ID “${hit}”. Correct this reference to its current source ID in the catalog.`);
     }
 }
 
@@ -145,31 +167,126 @@ function isRecipeKey(catalogId: string): boolean {
     return catalogId.includes("/Lotus/Types/Recipes/");
 }
 
-type DiagnosticsSectionKey = "all" | "defects" | "progress" | "quarantine" | "exports" | "debug";
+type AuditSection = "defects" | "progress" | "quarantine" | "exports" | "debug";
+type DiagnosticsSectionKey = AuditSection | "overview" | "all";
 
-const DIAGNOSTICS_SECTION_TABS: Array<{ key: DiagnosticsSectionKey; label: string }> = [
+const AUDIT_SECTIONS: Array<{ key: AuditSection; label: string }> = [
     { key: "defects", label: "Defects & Coverage" },
     { key: "quarantine", label: "Quarantined Routes" },
     { key: "progress", label: "Progress Audit" },
     { key: "exports", label: "Snapshots & Sanity" },
     { key: "debug", label: "Debug Browsers" },
-    { key: "all", label: "All Sections" },
 ];
 
-export default function Diagnostics() {
-    const [activeSection, setActiveSection] = useState<DiagnosticsSectionKey>("defects");
-    const [defectFilter, setDefectFilter] = useState<"all" | DefectCategory>("all");
-    const [defectRevision, setDefectRevision] = useState(0);
+const DIAGNOSTICS_SECTION_TABS: Array<{ key: DiagnosticsSectionKey; label: string }> = [
+    { key: "overview", label: "Overview" }, ...AUDIT_SECTIONS, { key: "all", label: "All Sections" },
+];
 
+type DataAuditSection = Exclude<AuditSection, "quarantine">;
+type AuditAssets = {
+    catalog: typeof CatalogModule;
+    acquisition: typeof AcquisitionModule;
+    sources: typeof SourceModule;
+    registry: typeof DefectModule | null;
+    planner: [typeof PlannerModule, typeof PrerequisitesModule] | null;
+    starChart: [typeof StarChartModule, typeof NodeDropModule] | null;
+};
+
+async function loadAuditAssets(section: DataAuditSection): Promise<AuditAssets> {
+    // These modules parse large catalogs and build indexes at evaluation time, so load them only on section entry.
+    const [catalog, acquisition, sources, registry, planner, starChart] = await Promise.all([
+        import("../domain/catalog/loadFullCatalog"),
+        import("../catalog/items/itemAcquisition"),
+        import("../catalog/sources/sourceCatalog"),
+        section === "defects" ? import("../domain/logic/defectRegistry") : null,
+        section !== "defects" ? Promise.all([
+            import("../domain/logic/requirementEngine"),
+            import("../domain/logic/syndicatePrereqs"),
+        ]) : null,
+        section === "debug" ? Promise.all([
+            import("../domain/catalog/starChart"),
+            import("../domain/catalog/starChart/nodeDropSourceMap"),
+        ]) : null,
+    ]);
+    if (registry) await registry.hydrateDefectRegistryDispositions();
+    return { catalog, acquisition, sources, registry, planner, starChart };
+}
+
+function AuditPanel({ section }: { section: DataAuditSection }) {
+    const [result, setResult] = useState<{ assets: AuditAssets } | { error: string } | null>(null);
     useEffect(() => {
         let active = true;
-        void hydrateDefectRegistryDispositions().then(() => {
-            if (active) setDefectRevision((n) => n + 1);
-        });
-        return () => {
-            active = false;
-        };
-    }, []);
+        void loadAuditAssets(section).then(
+            (assets) => { if (active) setResult({ assets }); },
+            (error: unknown) => {
+                if (active) setResult({ error: error instanceof Error ? error.message : "Audit data is unavailable." });
+            },
+        );
+        return () => { active = false; };
+    }, [section]);
+
+    if (!result) return <p role="status" className="px-1 text-sm text-[color:var(--wf-text-muted)]">Loading audit data…</p>;
+    if ("error" in result) return <DiagnosticError>Could not open this audit. {result.error} Reload Tenno-Hub to retry.</DiagnosticError>;
+    return <DiagnosticsAudit activeSection={section} assets={result.assets} />;
+}
+
+function DiagnosticsPanel({ section }: { section: AuditSection }) {
+    if (section === "quarantine") return <QuarantinedRoutesReviewSection />;
+    if (section === "exports") {
+        return (
+            <div className="space-y-4">
+                <SourceIdLookup />
+                <AuditDisclosure label="Planner snapshots and drop-data checks" render={() => <AuditPanel section="exports" />} />
+            </div>
+        );
+    }
+    return <AuditPanel section={section} />;
+}
+
+export default function Diagnostics() {
+    const [activeSection, setActiveSection] = useState<DiagnosticsSectionKey>("overview");
+    return (
+        <div className="space-y-6">
+            <header className="flex flex-col gap-3 px-1">
+                <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">App &amp; Data</div>
+                    <h2 className="mt-1 text-2xl font-semibold tracking-tight text-[color:var(--wf-text-strong)]">Diagnostics</h2>
+                    <p className="mt-1 max-w-3xl text-sm text-[color:var(--wf-text-muted)]">Review V2 acquisition coverage, reconciled catalog defects, quarantined routes, validation results, and technical exports.</p>
+                </div>
+                <nav aria-label="Diagnostics sections" className="overflow-x-auto pb-1">
+                    <WorkspaceSegmented className="flex-wrap">
+                        {DIAGNOSTICS_SECTION_TABS.map((item) => (
+                            <WorkspaceSegmentedButton
+                                key={item.key}
+                                active={activeSection === item.key}
+                                onClick={() => setActiveSection(item.key)}
+                                className="min-h-11 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                {item.label}
+                            </WorkspaceSegmentedButton>
+                        ))}
+                    </WorkspaceSegmented>
+                </nav>
+            </header>
+            {activeSection === "overview" ? (
+                <Section title="Choose a diagnostic section" subtitle="Individual audits load only when you open them.">
+                    <p className="text-sm text-[color:var(--wf-text-muted)]">For a source ID lookup or planner export, open Snapshots &amp; Sanity. For an item or Star Chart node lookup, open Debug Browsers.</p>
+                </Section>
+            ) : activeSection === "all" ? (
+                AUDIT_SECTIONS.map(({ key, label }) => <AuditDisclosure key={key} label={label} render={() => <DiagnosticsPanel section={key} />} />)
+            ) : <DiagnosticsPanel key={activeSection} section={activeSection} />}
+        </div>
+    );
+}
+
+function DiagnosticsAudit({ activeSection, assets }: { activeSection: DataAuditSection; assets: AuditAssets }) {
+    const { catalog: { FULL_CATALOG }, acquisition: { getAcquisitionByCatalogId }, sources: { SOURCE_INDEX }, registry, planner, starChart } = assets;
+    const showDefects = activeSection === "defects";
+    const showProgress = activeSection === "progress";
+    const showExports = activeSection === "exports";
+    const showDebug = activeSection === "debug";
+    const [defectFilter, setDefectFilter] = useState<"all" | DefectCategory>("all");
+    const { exportJson, exportError, setExportError } = useDiagnosticExport();
 
     const syndicates = useTrackerStore((s) => s.state.syndicates ?? EMPTY_LIST);
     const goals = useTrackerStore((s) => s.state.goals ?? EMPTY_LIST);
@@ -179,74 +296,56 @@ export default function Diagnostics() {
     const masteryRank = useTrackerStore((s) => s.state.player?.masteryRank ?? null);
     const nodeCompletedMap = useTrackerStore((s) => s.state.missions?.nodeCompleted ?? EMPTY_BOOLEAN_MAP);
     const railjackIntrinsics = useTrackerStore((s) => s.state.intrinsics?.railjack ?? EMPTY_NUMBER_MAP);
-    const effectiveCompletedPrereqs = useMemo(
-        () => deriveCompletedMap(completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventory.counts ?? EMPTY_NUMBER_MAP),
-        [completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventory.counts],
-    );
-
-    const needsPlannerSnapshots = activeSection === "all" || activeSection === "progress" || activeSection === "exports" || activeSection === "debug";
-    const needsDropCrossChecks = activeSection === "all" || activeSection === "exports";
-    const [dropMapOverride, setDropMapOverride] = useState<DropMap | null>(null);
+    const [dropMap, setDropMap] = useState<DropMap | null>(null);
+    const [dropError, setDropError] = useState("");
 
     useEffect(() => {
-        if (!needsDropCrossChecks || dropMapOverride !== null) return;
+        if (!showExports) return;
         let active = true;
+        // Drop-data derivation initializes large reverse indexes; only open in Snapshots & Sanity or on export.
         void import("../catalog/items/acquisitionFromDropData")
             .then((mod) => {
                 if (!active) return;
-                setDropMapOverride(mod.deriveDropDataAcquisitionByCatalogId());
+                setDropMap(mod.deriveDropDataAcquisitionByCatalogId());
             })
-            .catch(() => {
-                if (active) setDropMapOverride({});
+            .catch((error: unknown) => {
+                if (active) setDropError(`Could not load drop-data checks. ${error instanceof Error ? error.message : "Drop data is unavailable."} Reload Tenno-Hub to retry.`);
             });
         return () => {
             active = false;
         };
-    }, [dropMapOverride, needsDropCrossChecks]);
+    }, [showExports]);
 
-    const computePlannerPair = useCallback(() => {
-        const req = buildRequirementsSnapshot({
-            syndicates,
-            goals,
-            completedPrereqs: effectiveCompletedPrereqs,
-            inventory,
-        });
-        const farm = buildFarmingSnapshot({
-            requirements: req,
-            completedPrereqs: effectiveCompletedPrereqs,
-        });
-        return { requirements: req, farming: farm };
-    }, [syndicates, goals, effectiveCompletedPrereqs, inventory]);
-
-    const plannerPair = useMemo(
-        () => (needsPlannerSnapshots ? computePlannerPair() : null),
-        [needsPlannerSnapshots, computePlannerPair],
-    );
+    const plannerResult = useMemo(() => {
+        if (!planner) return null;
+        const [{ buildRequirementsSnapshot, buildFarmingSnapshot }, { deriveCompletedMap }] = planner;
+        try {
+            const completed = deriveCompletedMap(completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventory.counts);
+            const requirements = buildRequirementsSnapshot({ syndicates, goals, completedPrereqs: completed, inventory });
+            const farming = buildFarmingSnapshot({ requirements, completedPrereqs: completed });
+            return { snapshots: { requirements, farming } };
+        } catch (error) {
+            return { error: `${error instanceof Error ? error.message : "Planner data is unavailable."} Review the source and catalog IDs in your goals before retrying.` };
+        }
+    }, [planner, completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventory, goals]);
+    const plannerPair = plannerResult?.snapshots;
 
     const farming = plannerPair?.farming ?? null;
 
-    const unknownAcquisition = useMemo(() => {
-        const hidden = Array.isArray(farming?.hidden) ? farming.hidden : [];
-        return hidden.filter((h) => h?.reason === "unknown-acquisition");
-    }, [farming]);
-
-    const unknownRecipeAcquisition = useMemo(() => {
-        const hidden = Array.isArray(farming?.hidden) ? farming.hidden : [];
-        return hidden.filter((h) => h?.reason === "unknown-recipe-acquisition");
-    }, [farming]);
+    const unknownAcquisition = useMemo(() => showDebug
+        ? farming?.hidden.filter((h) => h.reason === "unknown-acquisition") ?? EMPTY_LIST
+        : EMPTY_LIST, [farming, showDebug]);
+    const unknownRecipeAcquisition = useMemo(() => showDebug
+        ? farming?.hidden.filter((h) => h.reason === "unknown-recipe-acquisition") ?? EMPTY_LIST
+        : EMPTY_LIST, [farming, showDebug]);
 
     // Cross-check: items flagged unknown-acquisition vs derived drop-data acquisition map (by catalogId)
     // IMPORTANT: This explicitly excludes /Lotus/Types/Recipes/ so it matches the UI subtitle.
     const unknownAcqCrossCheck = useMemo(() => {
-        if (!needsDropCrossChecks) {
-            return { unknownCount: 0, withDropDataCount: 0, withoutDropDataCount: 0, withDropData: [], withoutDropData: [] };
-        }
-        const hidden = Array.isArray(farming?.hidden) ? farming.hidden : [];
-        const unknown = hidden
+        if (!dropMap || !farming) return null;
+        const unknown = farming.hidden
             .filter((h) => h?.reason === "unknown-acquisition")
             .filter((h) => !isRecipeKey(String(h?.key ?? "")));
-
-        const dropMap: DropMap = dropMapOverride ?? {};
 
         const withDropData: Array<{ catalogId: string; name: string; dropSources: string[] }> = [];
         const withoutDropData: Array<{ catalogId: string; name: string }> = [];
@@ -275,18 +374,13 @@ export default function Diagnostics() {
             withDropData,
             withoutDropData
         };
-    }, [dropMapOverride, farming, needsDropCrossChecks]);
+    }, [dropMap, farming]);
 
     // Cross-check: items flagged unknown-recipe-acquisition vs derived drop-data acquisition map (by catalogId)
     // This is intentionally recipe-only (so you can see whether drop-data has anything for these blueprint/part recipes).
     const unknownRecipeAcqCrossCheck = useMemo(() => {
-        if (!needsDropCrossChecks) {
-            return { unknownCount: 0, withDropDataCount: 0, withoutDropDataCount: 0, withDropData: [], withoutDropData: [] };
-        }
-        const hidden = Array.isArray(farming?.hidden) ? farming.hidden : [];
-        const unknown = hidden.filter((h) => h?.reason === "unknown-recipe-acquisition");
-
-        const dropMap: DropMap = dropMapOverride ?? {};
+        if (!dropMap || !farming) return null;
+        const unknown = farming.hidden.filter((h) => h.reason === "unknown-recipe-acquisition");
 
         const withDropData: Array<{ catalogId: string; name: string; dropSources: string[] }> = [];
         const withoutDropData: Array<{ catalogId: string; name: string }> = [];
@@ -315,9 +409,10 @@ export default function Diagnostics() {
             withDropData,
             withoutDropData
         };
-    }, [dropMapOverride, farming, needsDropCrossChecks]);
+    }, [dropMap, farming]);
 
     const blocking = useMemo(() => {
+        if (!showProgress || !farming) return EMPTY_LIST;
         const rows = new Map<
             string,
             { blockedItemCount: number; blockedRemainingTotal: number; items: Array<{ name: string; remaining: number }> }
@@ -365,9 +460,10 @@ export default function Diagnostics() {
         });
 
         return out.slice(0, 15);
-    }, [farming]);
+    }, [farming, showProgress]);
 
     const completeness = useMemo(() => {
+        if (!registry) return null;
         const displayableInventoryIds = FULL_CATALOG.displayableInventoryItemIds;
 
         const missingAcq: CompletenessIssueRow[] = [];
@@ -381,7 +477,7 @@ export default function Diagnostics() {
             const srcs = acq && Array.isArray(acq.sources) ? acq.sources : [];
 
             if (srcs.length === 0) {
-                if (isItemMissingAcquisition(id)) {
+                if (registry.isItemMissingAcquisition(id)) {
                     missingAcq.push({ catalogId: String(id), name, issue: "missing-acquisition" });
                 }
                 continue;
@@ -389,7 +485,7 @@ export default function Diagnostics() {
 
             const unknown = srcs
                 .map((s) => String(s))
-                .filter((s) => !SOURCE_INDEX[s as SourceId]);
+                .filter((s) => !Object.hasOwn(SOURCE_INDEX, s));
 
             if (unknown.length > 0) {
                 unknownSourceRefs.push({
@@ -405,33 +501,21 @@ export default function Diagnostics() {
         unknownSourceRefs.sort((a, b) => a.name.localeCompare(b.name));
 
         return {
-            displayableInventoryCount: displayableInventoryIds.length + (defectRevision * 0),
+            displayableInventoryCount: displayableInventoryIds.length,
             missingAcquisitionCount: missingAcq.length,
             unknownSourceRefCount: unknownSourceRefs.length,
             missingAcq,
             unknownSourceRefs
         };
-    }, [defectRevision]);
-    
-    const dropAcqMapStats = useMemo(() => {
-        if (!needsDropCrossChecks || !dropMapOverride) return { catalogIdsWithSources: 0 };
-        return {
-            catalogIdsWithSources: Object.keys(dropMapOverride).length,
-        };
-    }, [dropMapOverride, needsDropCrossChecks]);
+    }, [FULL_CATALOG, SOURCE_INDEX, getAcquisitionByCatalogId, registry]);
 
-    const dropMapSanity = useMemo(() => {
-        if (!needsDropCrossChecks) {
-            return { debugCatalogIds: DEBUG_CATALOG_IDS, derivedDropMapKeys: 0, rows: [] };
-        }
-        const dropMap: DropMap = dropMapOverride ?? {};
+    function buildDropMapSanity(dropMap: DropMap) {
 
         const rows = Object.entries(DEBUG_CATALOG_IDS).map(([k, catalogId]) => {
             const drop = dropMap[catalogId] ?? null;
             const dropSources: string[] = Array.isArray(drop?.sources) ? drop.sources.map(String) : [];
 
-            const dropSourcesKnown: string[] = dropSources.filter((s) => Boolean(SOURCE_INDEX[s as SourceId]));
-            const dropSourcesUnknown: string[] = dropSources.filter((s) => !SOURCE_INDEX[s as SourceId]);
+            const dropSourcesUnknown = dropSources.filter((s) => !Object.hasOwn(SOURCE_INDEX, s));
 
             const catalogRec = FULL_CATALOG.recordsById[catalogId as keyof typeof FULL_CATALOG.recordsById] ?? null;
             const catalogName =
@@ -448,7 +532,7 @@ export default function Diagnostics() {
                 catalogName,
                 dropMapHasEntry: Boolean(drop),
                 dropSourcesCount: dropSources.length,
-                dropSourcesKnownCount: dropSourcesKnown.length,
+                dropSourcesKnownCount: dropSources.length - dropSourcesUnknown.length,
                 dropSourcesUnknownCount: dropSourcesUnknown.length,
                 dropSourcesPreview: dropSources.slice(0, 25),
                 dropSourcesUnknownPreview: dropSourcesUnknown.slice(0, 25),
@@ -462,9 +546,11 @@ export default function Diagnostics() {
             derivedDropMapKeys: Object.keys(dropMap).length,
             rows
         };
-    }, [dropMapOverride, needsDropCrossChecks]);
+    }
+    const dropMapSanity = dropMap ? buildDropMapSanity(dropMap) : null;
 
     const priceCoverage = useMemo(() => {
+        if (!showDefects) return null;
         const ids = FULL_CATALOG.displayableInventoryItemIds;
 
         let withBuildPrice = 0;
@@ -494,19 +580,13 @@ export default function Diagnostics() {
             withBuildPrice,
             withMarketCost
         };
-    }, []);
+    }, [FULL_CATALOG, showDefects]);
 
-    const farmingStats = farming?.stats ?? {
-        actionableItemsWithKnownAcquisition: 0,
-        hiddenForUnknownAcquisition: 0,
-        hiddenForUnknownRecipeAcquisition: 0,
-        hiddenForMissingPrereqs: 0,
-        hiddenForNoAccessibleSources: 0,
-        overlapSourceCount: 0
-    };
+    const farmingStats = farming?.stats;
 
     const progressAudit = useMemo(() => {
-        const hidden = Array.isArray(farming?.hidden) ? farming.hidden : [];
+        if (!showProgress || !farming) return null;
+        const hidden = farming.hidden;
 
         const lockedByPrereq = hidden.filter((h) => h?.reason === "missing-prereqs");
         const lockedByNoSource = hidden.filter((h) => h?.reason === "no-accessible-sources");
@@ -530,28 +610,35 @@ export default function Diagnostics() {
             actionableWithRemainingCount: actionable.filter((l) => (l.remaining ?? 0) > 0).length,
             resourceShortages
         };
-    }, [farming]);
+    }, [farming, showProgress]);
 
-    // Base export object (without meta). We’ll attach meta + stamp at download time.
-    const completenessExportObject = useMemo(() => {
-        return {
-            stats: {
-                displayableInventoryCount: completeness.displayableInventoryCount,
-                missingAcquisitionCount: completeness.missingAcquisitionCount,
-                unknownSourceRefCount: completeness.unknownSourceRefCount,
-                dropDataCatalogIdsWithSources: dropAcqMapStats.catalogIdsWithSources
-            },
-            missingAcquisition: completeness.missingAcq.map((x) => ({ catalogId: x.catalogId, name: x.name })),
-            unknownSourceRefs: completeness.unknownSourceRefs.map((x) => ({
-                catalogId: x.catalogId,
-                name: x.name,
-                sources: x.sources ?? []
-            })),
-            dropMapSanity
-        };
-    }, [completeness, dropAcqMapStats, dropMapSanity]);
+    async function exportCompleteness() {
+        if (!completeness) return;
+        setExportError("");
+        try {
+            // A completeness download includes drop-data sanity; don't build that index for the preview.
+            const mod = await import("../catalog/items/acquisitionFromDropData");
+            const sanity = buildDropMapSanity(mod.deriveDropDataAcquisitionByCatalogId());
+            const stamp = snapshotStamp();
+            exportJson(`catalog-completeness-${stamp}.json`, {
+                meta: { stamp, mode: import.meta.env.MODE ?? null, gitSha: import.meta.env.VITE_GIT_SHA ?? null },
+                stats: {
+                    displayableInventoryCount: completeness.displayableInventoryCount,
+                    missingAcquisitionCount: completeness.missingAcquisitionCount,
+                    unknownSourceRefCount: completeness.unknownSourceRefCount,
+                    dropDataCatalogIdsWithSources: sanity.derivedDropMapKeys,
+                },
+                missingAcquisition: completeness.missingAcq.map(({ catalogId, name }) => ({ catalogId, name })),
+                unknownSourceRefs: completeness.unknownSourceRefs.map(({ catalogId, name, sources }) => ({ catalogId, name, sources })),
+                dropMapSanity: sanity,
+            }, assertNoLegacyMissionRewardIds);
+        } catch (error) {
+            setExportError(`Could not prepare the completeness export. ${error instanceof Error ? error.message : "Drop data is unavailable."} Reload Tenno-Hub to retry.`);
+        }
+    }
 
     const masteryDebug = useMemo(() => {
+        if (!showDebug) return EMPTY_LIST;
         const mastered = { ...(masteryState?.mastered ?? {}), ...(masteryState?.overLevelMastered ?? {}) };
         const xpByItem = masteryState?.xpByItem ?? {};
         const rows: Array<{ catalogId: string; name: string; xp: number; path: string; isOverLevel?: boolean }> = [];
@@ -571,64 +658,23 @@ export default function Diagnostics() {
         }
         rows.sort((a, b) => a.name.localeCompare(b.name));
         return rows;
-    }, [masteryState]);
+    }, [FULL_CATALOG, masteryState, showDebug]);
 
-    const defectSummary = useMemo(() => {
-        void defectRevision;
-        return getDefectSummary();
-    }, [defectRevision]);
-    const releaseBlockingDefects = useMemo(() => {
-        void defectRevision;
-        return getReleaseBlockingDefects();
-    }, [defectRevision]);
-    const coverageSummary = useMemo(() => {
-        void defectRevision;
-        return getAcquisitionCoverageSummary();
-    }, [defectRevision]);
+    const defectSummary = useMemo(() => registry?.getDefectSummary(), [registry]);
+    const releaseBlockingDefects = useMemo(() => registry?.getReleaseBlockingDefects() ?? EMPTY_LIST, [registry]);
+    const coverageSummary = useMemo(() => registry?.getAcquisitionCoverageSummary(), [registry]);
     const filteredDefects = useMemo(() => {
-        void defectRevision;
-        if (defectFilter === "all") {
-            return [
-                ...getDefectsByCategory("missing-acquisition"),
-                ...getDefectsByCategory("unknown-source"),
-                ...getDefectsByCategory("unresolved-wfcd"),
-            ];
-        }
-        return [...getDefectsByCategory(defectFilter)];
-    }, [defectFilter, defectRevision]);
-
-    const showDefects = activeSection === "all" || activeSection === "defects";
-    const showProgress = activeSection === "all" || activeSection === "progress";
-    const showQuarantine = activeSection === "all" || activeSection === "quarantine";
-    const showExports = activeSection === "all" || activeSection === "exports";
-    const showDebug = activeSection === "all" || activeSection === "debug";
-    const coveredCount = Math.max(0, coverageSummary.totalDisplayable - coverageSummary.unaccounted);
+        if (!registry) return EMPTY_LIST;
+        if (defectFilter === "all") return registry.DEFECT_REGISTRY;
+        return registry.getDefectsByCategory(defectFilter);
+    }, [defectFilter, registry]);
+    const coveredCount = coverageSummary ? Math.max(0, coverageSummary.totalDisplayable - coverageSummary.unaccounted) : 0;
 
     return (
         <div className="space-y-6">
-            <header className="flex flex-col gap-3 px-1">
-                <div>
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">App &amp; Data</div>
-                    <h2 className="mt-1 text-2xl font-semibold tracking-tight text-[color:var(--wf-text-strong)]">Diagnostics</h2>
-                    <p className="mt-1 max-w-3xl text-sm text-[color:var(--wf-text-muted)]">Review V2 acquisition coverage, reconciled catalog defects, quarantined routes, validation results, and technical exports.</p>
-                </div>
-                <nav aria-label="Diagnostics sections" className="overflow-x-auto pb-1">
-                    <WorkspaceSegmented className="flex-wrap">
-                        {DIAGNOSTICS_SECTION_TABS.map((item) => (
-                            <WorkspaceSegmentedButton
-                                key={item.key}
-                                active={activeSection === item.key}
-                                onClick={() => setActiveSection(item.key)}
-                                className="min-h-10 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                            >
-                                {item.label}
-                            </WorkspaceSegmentedButton>
-                        ))}
-                    </WorkspaceSegmented>
-                </nav>
-            </header>
-
-            {showDefects && (
+            {exportError ? <DiagnosticError>{exportError}</DiagnosticError> : null}
+            {plannerResult?.error ? <DiagnosticError>Could not generate the planner snapshot. {plannerResult.error}</DiagnosticError> : null}
+            {showDefects && defectSummary && coverageSummary && (
                 <Section
                     title="V2 Acquisition Coverage & Defect Registry"
                     subtitle="Reconciled against normalized V2 routes, PRODUCTION_CRAFTING_RECIPES, internal/inherent exclusions, and explicit item dispositions."
@@ -654,12 +700,7 @@ export default function Diagnostics() {
                                 {coveredCount.toLocaleString()} / {coverageSummary.totalDisplayable.toLocaleString()} accounted
                             </span>
                         </div>
-                        <div className="h-3 rounded-full bg-[color:var(--wf-surface-2)] overflow-hidden">
-                            <div
-                                className="h-full rounded-full bg-[color:var(--wf-success)] transition-all"
-                                style={{ width: `${coverageSummary.coveragePct}%` }}
-                            />
-                        </div>
+                        <progress aria-label="V2 acquisition coverage" className="h-3 w-full accent-[color:var(--wf-success)]" max={100} value={coverageSummary.coveragePct} />
                         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[color:var(--wf-text-muted)]">
                             <span>Direct / Alternative: <strong className="font-mono text-[color:var(--wf-text)]">{fmtI(coverageSummary.directOrAlternative)}</strong></span>
                             <span>Craftable: <strong className="font-mono text-[color:var(--wf-text)]">{fmtI(coverageSummary.craftable)}</strong></span>
@@ -720,7 +761,7 @@ export default function Diagnostics() {
                             className="min-h-10 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             onClick={() => {
                                 const stamp = snapshotStamp();
-                                downloadJson(`diagnostic-snapshot-${stamp}.json`, {
+                                exportJson(`diagnostic-snapshot-${stamp}.json`, {
                                     stamp,
                                     coverageSummary,
                                     defectSummary,
@@ -768,7 +809,7 @@ export default function Diagnostics() {
                 </Section>
             )}
 
-            {showProgress && (
+            {showProgress && progressAudit && (
                 <Section
                     title="Progress Audit"
                     subtitle="Unified view of what is blocking or slowing progress right now."
@@ -812,8 +853,6 @@ export default function Diagnostics() {
                 </Section>
             )}
 
-            {showQuarantine && <QuarantinedRoutesReviewSection />}
-
             {showExports && (
             <>
             <Section
@@ -823,33 +862,24 @@ export default function Diagnostics() {
                 <div className="flex flex-wrap gap-2">
                     <button
                         className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                        onClick={() => {
-                            const stamp = snapshotStamp();
-                            const pair = plannerPair ?? computePlannerPair();
-                            downloadJson(`requirements-snapshot-${stamp}.json`, pair.requirements);
-                        }}
+                        disabled={!plannerPair}
+                        onClick={() => { if (plannerPair) exportJson(`requirements-snapshot-${snapshotStamp()}.json`, plannerPair.requirements); }}
                     >
                         Download requirements snapshot
                     </button>
 
                     <button
                         className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                        onClick={() => {
-                            const stamp = snapshotStamp();
-                            const pair = plannerPair ?? computePlannerPair();
-                            downloadJson(`farming-snapshot-${stamp}.json`, pair.farming);
-                        }}
+                        disabled={!plannerPair}
+                        onClick={() => { if (plannerPair) exportJson(`farming-snapshot-${snapshotStamp()}.json`, plannerPair.farming); }}
                     >
                         Download farming snapshot
                     </button>
 
                     <button
                         className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                        onClick={() => {
-                            const stamp = snapshotStamp();
-                            const pair = plannerPair ?? computePlannerPair();
-                            downloadJson(`planner-snapshots-${stamp}.json`, pair);
-                        }}
+                        disabled={!plannerPair}
+                        onClick={() => { if (plannerPair) exportJson(`planner-snapshots-${snapshotStamp()}.json`, plannerPair); }}
                     >
                         Download combined (requirements + farming)
                     </button>
@@ -866,42 +896,27 @@ export default function Diagnostics() {
                 title="Drop-map sanity checks (Orokin Cell + Neurodes)"
                 subtitle="Shows (1) what the drop-data layer returns, (2) which of those sources are missing from SOURCE_INDEX, and (3) what getAcquisitionByCatalogId ultimately returns."
             >
-                <div className="flex flex-wrap gap-2">
-                    <button
-                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                        onClick={() => downloadJson("drop-map-sanity.json", dropMapSanity)}
-                    >
-                        Download sanity JSON
-                    </button>
-
-                    <button
-                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                        onClick={() => {
-                            void import("../catalog/items/acquisitionFromDropData").then((mod) => {
-                                downloadJson("drop-data-acquisition-map.json", mod.deriveDropDataAcquisitionByCatalogId());
-                            });
-                        }}
-                    >
-                        Download drop-data acquisition map (JSON)
-                    </button>
-                </div>
-
-                <details className="mt-3">
-                    <summary className="cursor-pointer text-xs text-[color:var(--wf-text)]">Show sanity JSON</summary>
-                    <pre className="mt-2 whitespace-pre-wrap break-words text-xs text-[color:var(--wf-text)] font-mono">
-                        {JSON.stringify(dropMapSanity, null, 2)}
-                    </pre>
-                </details>
-
-                <div className="mt-3 text-xs text-[color:var(--wf-text-muted)]">
-                    CatalogIds with any sources from drop-data:{" "}
-                    <span className="font-mono">{fmtI(dropAcqMapStats.catalogIdsWithSources)}</span>
-                </div>
+                {dropError ? <DiagnosticError>{dropError}</DiagnosticError> : !dropMap || !dropMapSanity ? (
+                    <p role="status" className="text-sm text-[color:var(--wf-text-muted)]">Loading drop-data checks…</p>
+                ) : (
+                    <div className="space-y-3">
+                        <div className="flex flex-wrap gap-2">
+                            <WorkspaceAction onClick={() => exportJson("drop-map-sanity.json", dropMapSanity)}>Download sanity JSON</WorkspaceAction>
+                            <WorkspaceAction onClick={() => exportJson("drop-data-acquisition-map.json", dropMap)}>Download drop-data acquisition map (JSON)</WorkspaceAction>
+                        </div>
+                        <AuditDisclosure label="Show sanity JSON" render={() => (
+                            <pre className="whitespace-pre-wrap break-words font-mono text-xs text-[color:var(--wf-text)]">{JSON.stringify(dropMapSanity, null, 2)}</pre>
+                        )} />
+                        <p className="text-xs text-[color:var(--wf-text-muted)]">
+                            CatalogIds with any sources from drop-data: <span className="font-mono">{fmtI(dropMapSanity.derivedDropMapKeys)}</span>
+                        </p>
+                    </div>
+                )}
             </Section>
             </>
             )}
 
-            {showDefects && (
+            {showDefects && completeness && priceCoverage && (
             <>
             <Section
                 title="Catalog Completeness"
@@ -981,35 +996,15 @@ export default function Diagnostics() {
                         </div>
                         <button
                             className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                            onClick={() => {
-                                const stamp = snapshotStamp();
-
-                                // Attach meta at export time so each download is provably unique.
-                                const obj = {
-                                    meta: {
-                                        stamp,
-                                        mode: import.meta.env.MODE ?? null,
-                                        gitSha: import.meta.env.VITE_GIT_SHA ?? null
-                                    },
-                                    ...completenessExportObject
-                                };
-
-                                // Fail closed if legacy ids ever regress back into the export.
-                                assertNoLegacyMissionRewardIds(obj);
-
-                                downloadJson(`catalog-completeness-${stamp}.json`, obj);
-                            }}
+                            onClick={() => { void exportCompleteness(); }}
                         >
                             Download catalog completeness JSON
                         </button>
                     </div>
 
-                    <details className="mt-3">
-                        <summary className="cursor-pointer text-xs text-[color:var(--wf-text)]">Show JSON</summary>
-                        <pre className="mt-2 whitespace-pre-wrap break-words text-xs text-[color:var(--wf-text)] font-mono">
-                            {JSON.stringify(completenessExportObject, null, 2)}
-                        </pre>
-                    </details>
+                    <AuditDisclosure label="Show completeness JSON preview" render={() => (
+                        <pre className="whitespace-pre-wrap break-words font-mono text-xs text-[color:var(--wf-text)]">{JSON.stringify(completeness, null, 2)}</pre>
+                    )} />
                 </div>
             </Section>
 
@@ -1026,7 +1021,7 @@ export default function Diagnostics() {
             </>
             )}
 
-            {showExports && (
+            {showExports && unknownAcqCrossCheck && unknownRecipeAcqCrossCheck && (
             <>
             <Section
                 title="Unknown-acquisition cross-check (Drop-data)"
@@ -1045,7 +1040,7 @@ export default function Diagnostics() {
                 <div className="mt-4 flex flex-wrap gap-2">
                     <button
                         className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                        onClick={() => downloadJson("unknown-acq-crosscheck.json", unknownAcqCrossCheck)}
+                        onClick={() => exportJson("unknown-acq-crosscheck.json", unknownAcqCrossCheck)}
                     >
                         Download cross-check (JSON)
                     </button>
@@ -1069,7 +1064,7 @@ export default function Diagnostics() {
                 <div className="mt-4 flex flex-wrap gap-2">
                     <button
                         className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                        onClick={() => downloadJson("unknown-recipe-acq-crosscheck.json", unknownRecipeAcqCrossCheck)}
+                        onClick={() => exportJson("unknown-recipe-acq-crosscheck.json", unknownRecipeAcqCrossCheck)}
                     >
                         Download cross-check (JSON)
                     </button>
@@ -1078,7 +1073,7 @@ export default function Diagnostics() {
             </>
             )}
 
-            {showProgress && (
+            {showProgress && farmingStats && (
             <>
             <Section
                 title="Planner Status Summary"
@@ -1138,7 +1133,7 @@ export default function Diagnostics() {
             </>
             )}
 
-            {showDebug && (
+            {showDebug && plannerPair && (
             <>
             <Section
                 title="Unknown Acquisition (Debug)"
@@ -1200,6 +1195,11 @@ export default function Diagnostics() {
                 )}
             </Section>
 
+            </>
+            )}
+
+            {showDebug && starChart && (
+            <>
             <Section
                 title="Mastery Debug"
                 subtitle="All items currently flagged as mastered in the store, with their XP values. Use this to cross-reference against the in-game codex."
@@ -1207,7 +1207,7 @@ export default function Diagnostics() {
                 <div className="flex flex-wrap gap-2 mb-3">
                     <button
                         className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                        onClick={() => downloadJson(`mastery-debug-${snapshotStamp()}.json`, masteryDebug)}
+                        onClick={() => exportJson(`mastery-debug-${snapshotStamp()}.json`, masteryDebug)}
                     >
                         Download mastered list (JSON)
                     </button>
@@ -1220,8 +1220,7 @@ export default function Diagnostics() {
                         No mastered items in store. Import a profile first.
                     </div>
                 ) : (
-                    <details>
-                        <summary className="cursor-pointer text-xs text-[color:var(--wf-text-muted)]">Show all {masteryDebug.length} mastered items</summary>
+                    <AuditDisclosure label={`Show all ${masteryDebug.length} mastered items`} render={() => (
                         <div className="mt-2 space-y-1 max-h-96 overflow-auto">
                             {masteryDebug.map((r) => (
                                 <div key={r.catalogId} className="flex items-baseline gap-2 text-xs">
@@ -1231,68 +1230,117 @@ export default function Diagnostics() {
                                 </div>
                             ))}
                         </div>
-                    </details>
+                    )} />
                 )}
             </Section>
 
-            <StarChartBrowser />
-            <CatalogEntryBrowser />
+            <StarChartBrowser starChart={starChart} sourceIndex={SOURCE_INDEX} />
+            <CatalogEntryBrowser assets={assets} />
             </>
             )}
         </div>
     );
 }
 
-// ---------------------------------------------------------------------------
-// Debug tools (moved from Systems page)
-// ---------------------------------------------------------------------------
+function SourceIdLookup() {
+    const inputId = useId();
+    const [query, setQuery] = useState("");
+    const [result, setResult] = useState<{ source: Source } | { error: string } | null>(null);
+    const [index, setIndex] = useState<{ sources: SourceIndex } | { error: string }>();
 
-function StarChartBrowser() {
-    const planets = useMemo(() => {
-        const ps = [...STAR_CHART_DATA.planets];
-        ps.sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name));
-        return ps;
+    useEffect(() => {
+        let active = true;
+        // Load just the source index; an exact lookup does not need planner or drop snapshots.
+        void import("../catalog/sources/sourceCatalog").then(
+            ({ SOURCE_INDEX }) => { if (active) setIndex({ sources: SOURCE_INDEX }); },
+            (error: unknown) => {
+                if (active) setIndex({ error: error instanceof Error ? error.message : "Source index is unavailable." });
+            },
+        );
+        return () => { active = false; };
     }, []);
+
+    function lookup() {
+        if (!index || !("sources" in index)) return;
+        const sourceIndex = index.sources;
+        let id: SourceId;
+        try {
+            id = normalizeSourceId(query);
+        } catch {
+            setResult({ error: "Invalid source ID. Copy the exact ID from Catalog Completeness or the Star Chart Browser and try again." });
+            return;
+        }
+        const source = Object.hasOwn(sourceIndex, id) ? sourceIndex[id] : undefined;
+        if (!source || source.id !== id) {
+            setResult({ error: `Unknown source ID “${id}”. Copy the exact ID from Catalog Completeness or the Star Chart Browser and try again.` });
+            return;
+        }
+        setResult({ source });
+    }
+
+    return (
+        <Section title="Source ID lookup" subtitle="Look up an exact acquisition source ID in the current catalog.">
+            <form className="flex flex-wrap items-end gap-2" onSubmit={(event) => { event.preventDefault(); lookup(); }}>
+                <label htmlFor={inputId} className="min-w-[12rem] flex-1 text-sm text-[color:var(--wf-text)]">
+                    Source ID
+                    <input
+                        id={inputId}
+                        type="search"
+                        maxLength={1024}
+                        className="mt-1 block min-h-11 w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 font-mono text-sm focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+                        value={query}
+                        aria-invalid={result && "error" in result ? true : undefined}
+                        onChange={(event) => { setQuery(event.target.value); setResult(null); }}
+                    />
+                </label>
+                <WorkspaceAction type="submit" disabled={!index || "error" in index} className="min-h-11">Look up source</WorkspaceAction>
+            </form>
+            <div className="mt-3">
+                {!index ? <p role="status" className="text-sm text-[color:var(--wf-text-muted)]">Loading source index…</p> : null}
+                {index && "error" in index ? <DiagnosticError>{index.error} Reload Tenno-Hub and try again.</DiagnosticError> : null}
+                {result && "error" in result ? <DiagnosticError>{result.error}</DiagnosticError> : null}
+                {result && "source" in result ? (
+                    <p role="status" aria-label="Source lookup result" className="break-words text-sm text-[color:var(--wf-text)]">
+                        {result.source.label} · <code>{result.source.id}</code> · {result.source.type}
+                    </p>
+                ) : null}
+            </div>
+        </Section>
+    );
+}
+
+function StarChartBrowser({ starChart, sourceIndex }: { starChart: NonNullable<AuditAssets["starChart"]>; sourceIndex: SourceIndex }) {
+    const [{ STAR_CHART_DATA }, { getDropSourcesForStarChartNode }] = starChart;
+    const planets = useMemo(() => {
+        return [...STAR_CHART_DATA.planets].sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name));
+    }, [STAR_CHART_DATA]);
 
     const nodes = useMemo(() => {
-        const ns = [...STAR_CHART_DATA.nodes];
-        ns.sort((a, b) => a.name.localeCompare(b.name));
-        return ns;
-    }, []);
+        return [...STAR_CHART_DATA.nodes].sort((a, b) => a.name.localeCompare(b.name));
+    }, [STAR_CHART_DATA]);
 
     const [planetId, setPlanetId] = useState<string>(() => planets[0]?.id ?? "");
     const nodesForPlanet = useMemo(() => nodes.filter((n) => n.planetId === planetId), [nodes, planetId]);
     const [nodeId, setNodeId] = useState<string>(() => nodesForPlanet[0]?.id ?? "");
-    // Derive a safe selection during render instead of synchronously updating state.
-    const validNodeId = nodesForPlanet.some((n) => n.id === nodeId) ? nodeId : nodesForPlanet[0]?.id ?? "";
-    const selectedNode = useMemo(() => nodes.find((n) => n.id === validNodeId) ?? null, [nodes, validNodeId]);
-    const planetName = useMemo(() => planets.find((p) => p.id === planetId)?.name ?? planetId, [planets, planetId]);
-
-    const dropSourceIds = useMemo(() => (validNodeId ? getDropSourcesForStarChartNode(validNodeId) : []), [validNodeId]);
-    const [lootState, setLootState] = useState<{ nodeId: string; rows: NodeLootItem[] }>({
-        nodeId: "",
-        rows: [],
-    });
+    const selectedNode = nodesForPlanet.find((n) => n.id === nodeId);
+    const planetName = planets.find((p) => p.id === planetId)?.name ?? planetId;
+    const dropSourceIds = useMemo(() => selectedNode ? getDropSourcesForStarChartNode(selectedNode.id) : EMPTY_LIST, [getDropSourcesForStarChartNode, selectedNode]);
+    const invalidSourceId = dropSourceIds.find((id) => !Object.hasOwn(sourceIndex, id));
+    const [lootState, setLootState] = useState<{ nodeId: string } & ({ rows: NodeLootItem[] } | { error: string })>();
     useEffect(() => {
-        if (!validNodeId) return;
+        if (!selectedNode || !dropSourceIds.length || invalidSourceId) return;
         let active = true;
+        // The reverse loot index is needed only for a selected node with valid sources.
         void import("../domain/logic/nodeLootIndex")
             .then((mod) => {
-                if (!active) return;
-                try {
-                    setLootState({ nodeId: validNodeId, rows: mod.getLootForStarChartNode(validNodeId) });
-                } catch {
-                    setLootState({ nodeId: validNodeId, rows: [] });
-                }
+                if (active) setLootState({ nodeId: selectedNode.id, rows: mod.getLootForStarChartNode(selectedNode.id) });
             })
-            .catch(() => {
-                if (active) setLootState({ nodeId: validNodeId, rows: [] });
+            .catch((error: unknown) => {
+                if (active) setLootState({ nodeId: selectedNode.id, error: error instanceof Error ? error.message : "Loot data is unavailable." });
             });
-        return () => {
-            active = false;
-        };
-    }, [validNodeId]);
-    const loot = lootState.nodeId === validNodeId ? lootState.rows : [];
+        return () => { active = false; };
+    }, [dropSourceIds, invalidSourceId, selectedNode]);
+    const loot = lootState?.nodeId === selectedNode?.id ? lootState : undefined;
 
     return (
         <Section
@@ -1306,7 +1354,7 @@ function StarChartBrowser() {
                         id="diagnostics-planet-select"
                         className="min-h-10 w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         value={planetId}
-                        onChange={(e) => setPlanetId(e.target.value)}
+                        onChange={(e) => { setPlanetId(e.target.value); setNodeId(""); }}
                     >
                         {planets.map((p) => (
                             <option key={p.id} value={p.id}>{p.name} ({p.id})</option>
@@ -1318,15 +1366,12 @@ function StarChartBrowser() {
                     <select
                         id="diagnostics-node-select"
                         className="min-h-10 w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                        value={validNodeId}
+                        value={nodeId}
                         onChange={(e) => setNodeId(e.target.value)}
                         disabled={nodesForPlanet.length === 0}
                     >
-                        {nodesForPlanet.length === 0
-                            ? <option value="">(No nodes defined for {planetName} yet)</option>
-                            : nodesForPlanet.map((n) => (
-                                <option key={n.id} value={n.id}>{n.name} [{n.nodeType}]</option>
-                            ))}
+                        <option value="">{nodesForPlanet.length ? "Choose a node" : `No nodes defined for ${planetName}`}</option>
+                        {nodesForPlanet.map((n) => <option key={n.id} value={n.id}>{n.name} [{n.nodeType}]</option>)}
                     </select>
                 </div>
             </div>
@@ -1347,7 +1392,7 @@ function StarChartBrowser() {
                 {dropSourceIds.length > 0 && (
                     <div className="mt-2 space-y-1">
                         {dropSourceIds.slice(0, 10).map((sid) => {
-                            const label = SOURCE_INDEX[sid as SourceId]?.label ?? null;
+                            const label = Object.hasOwn(sourceIndex, sid) ? sourceIndex[sid as SourceId].label : null;
                             return (
                                 <div key={sid} className="text-xs break-words">
                                     <span className="font-mono text-[color:var(--wf-text)]">{sid}</span>
@@ -1363,26 +1408,32 @@ function StarChartBrowser() {
             </div>
 
             <div className="mt-4 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
-                <div className="flex items-baseline justify-between gap-2">
-                    <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Obtainable items (by source reference)</div>
-                    <div className="text-xs text-[color:var(--wf-text-muted)]">Count: <span className="font-mono">{loot.length}</span></div>
-                </div>
-                {dropSourceIds.length === 0 ? (
-                    <div className="mt-2 text-sm text-[color:var(--wf-text-muted)]">This node has no mapped drop sources yet.</div>
-                ) : loot.length === 0 ? (
-                    <div className="mt-2 text-sm text-[color:var(--wf-text-muted)]">No catalog items currently reference these sources.</div>
+                <div className="mb-2 text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Obtainable items (by source reference)</div>
+                {invalidSourceId ? (
+                    <DiagnosticError>Unknown source ID “{invalidSourceId}” for {selectedNode?.name}. Correct the node’s source mapping in Catalog Completeness before using this loot list.</DiagnosticError>
+                ) : !selectedNode ? (
+                    nodeId ? <DiagnosticError>Unknown node ID “{nodeId}”. Choose a valid node for {planetName}.</DiagnosticError>
+                        : <p className="text-sm text-[color:var(--wf-text-muted)]">Choose a node to inspect its drop sources.</p>
+                ) : !dropSourceIds.length ? (
+                    <p className="text-sm text-[color:var(--wf-text-muted)]">This node has no mapped drop sources yet.</p>
+                ) : !loot ? (
+                    <p role="status" className="text-sm text-[color:var(--wf-text-muted)]">Loading node loot…</p>
+                ) : "error" in loot ? (
+                    <DiagnosticError>Could not load loot for {selectedNode.name}. {loot.error} Reload Tenno-Hub to retry.</DiagnosticError>
+                ) : loot.rows.length === 0 ? (
+                    <p className="text-sm text-[color:var(--wf-text-muted)]">No catalog items currently reference these sources.</p>
                 ) : (
-                    <ul className="mt-3 list-disc pl-5 space-y-0.5 text-sm text-[color:var(--wf-text)]">
-                        {loot.slice(0, 200).map((it) => (
-                            <li key={it.catalogId} className="break-words">
-                                <span className="font-semibold">{it.name}</span>{" "}
-                                <span className="text-[color:var(--wf-text-dim)] font-mono">({it.catalogId})</span>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-                {loot.length > 200 && (
-                    <div className="mt-2 text-xs text-[color:var(--wf-text-dim)]">Rendering capped at 200 items.</div>
+                    <>
+                        <p className="text-xs text-[color:var(--wf-text-muted)]">{loot.rows.length.toLocaleString()} items{loot.rows.length > 200 ? " · showing first 200" : ""}</p>
+                        <ul className="mt-3 list-disc pl-5 space-y-0.5 text-sm text-[color:var(--wf-text)]">
+                            {loot.rows.slice(0, 200).map((it) => (
+                                <li key={it.catalogId} className="break-words">
+                                    <span className="font-semibold">{it.name}</span>{" "}
+                                    <span className="text-[color:var(--wf-text-dim)] font-mono">({it.catalogId})</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </>
                 )}
             </div>
         </Section>
@@ -1407,6 +1458,7 @@ function quarantineReasonBadgeStyle(reason: QuarantineReason): string {
 }
 
 function QuarantinedRoutesReviewSection() {
+    const { exportJson, exportError } = useDiagnosticExport();
     const [ledger, setLedger] = useState<AcquisitionQuarantineLedger | null>(null);
     const [loading, setLoading] = useState(true);
     const [reasonFilter, setReasonFilter] = useState<QuarantineReason | "all">("all");
@@ -1444,6 +1496,7 @@ function QuarantinedRoutesReviewSection() {
             title="Quarantined & Pruned Acquisition Routes (Review)"
             subtitle="Lazily loaded audit ledger of uncorroborated secondary, invalid, replaced, or retired routes removed from player-facing acquisition tables."
         >
+            {exportError ? <DiagnosticError>{exportError}</DiagnosticError> : null}
             {loading ? (
                 <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4 text-sm text-[color:var(--wf-text-muted)]">
                     Loading quarantine review ledger...
@@ -1521,7 +1574,7 @@ function QuarantinedRoutesReviewSection() {
                         <button
                             type="button"
                             className="shrink-0 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text-strong)] transition-colors hover:bg-[color:var(--wf-hover)]"
-                            onClick={() => downloadJson(`acquisition-quarantine-${snapshotStamp()}.json`, ledger)}
+                            onClick={() => exportJson(`acquisition-quarantine-${snapshotStamp()}.json`, ledger)}
                         >
                             Download Quarantine JSON
                         </button>
@@ -1629,9 +1682,11 @@ function QuarantinedRoutesReviewSection() {
     );
 }
 
-function CatalogEntryBrowser() {
+function CatalogEntryBrowser({ assets }: { assets: AuditAssets }) {
+    const { catalog: { FULL_CATALOG }, acquisition: { getAcquisitionByCatalogId }, sources: { SOURCE_INDEX } } = assets;
     const [query, setQuery] = useState("");
     const [submittedQuery, setSubmittedQuery] = useState("");
+    const [selectedId, setSelectedId] = useState<string | null>(null);
 
     const searchResults = useMemo(() => {
         const q = submittedQuery.trim().toLowerCase();
@@ -1649,39 +1704,43 @@ function CatalogEntryBrowser() {
         }
         results.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
         return results.slice(0, 20);
-    }, [submittedQuery]);
+    }, [FULL_CATALOG, submittedQuery]);
 
-    const [selectedId, setSelectedId] = useState<string | null>(null);
-    const selectedRec = useMemo(() => (selectedId ? FULL_CATALOG.recordsById[selectedId as keyof typeof FULL_CATALOG.recordsById] ?? null : null), [selectedId]);
-    const selectedAcq = useMemo(() => {
-        if (!selectedId) return null;
-        try { return getAcquisitionByCatalogId(selectedId as keyof typeof FULL_CATALOG.recordsById); } catch { return null; }
-    }, [selectedId]);
+    const selectedRec = selectedId ? FULL_CATALOG.recordsById[selectedId as keyof typeof FULL_CATALOG.recordsById] : undefined;
+    const acquisition = useMemo(() => {
+        if (!selectedRec) return null;
+        try {
+            const data = getAcquisitionByCatalogId(selectedRec.id);
+            const unknown = data?.sources.find((id) => !Object.hasOwn(SOURCE_INDEX, id));
+            return unknown ? { error: `Unknown source ID “${unknown}”. Correct the item’s source reference in Catalog Completeness.` } : { data };
+        } catch (error) {
+            return { error: `Could not read acquisition data. ${error instanceof Error ? error.message : "Data is unavailable."} Check the catalog ID or reload Tenno-Hub.` };
+        }
+    }, [SOURCE_INDEX, getAcquisitionByCatalogId, selectedRec]);
+    const selectedAcq = acquisition?.data;
 
     return (
         <Section
             title="Catalog Entry Browser (Debug)"
             subtitle="Search for any catalog item by name or ID and inspect its raw record and acquisition data."
         >
-            <div className="flex gap-2">
+            <form className="flex gap-2" onSubmit={(event) => {
+                event.preventDefault();
+                setSelectedId(null);
+                setSubmittedQuery(query.trim());
+            }}>
                 <input
                     aria-label="Search catalog entries by name or ID"
                     className="min-h-10 flex-1 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] placeholder:text-[color:var(--wf-text-dim)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     placeholder="Search by name or catalog ID..."
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === "Enter") setSubmittedQuery(query); }}
                 />
-                <button
-                    className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                    onClick={() => setSubmittedQuery(query)}
-                >
-                    Search
-                </button>
-            </div>
+                <WorkspaceAction type="submit" className="min-h-11">Search</WorkspaceAction>
+            </form>
 
             {submittedQuery && searchResults.length === 0 && (
-                <div className="mt-3 text-sm text-[color:var(--wf-text-muted)]">No matches for "{submittedQuery}".</div>
+                <DiagnosticError>No catalog entry matches “{submittedQuery}”. Check the name or paste the exact catalog ID.</DiagnosticError>
             )}
 
             {searchResults.length > 0 && (
@@ -1713,16 +1772,13 @@ function CatalogEntryBrowser() {
                         {selectedRec.categories.length > 0 && (
                             <div className="text-xs text-[color:var(--wf-text-muted)] mt-1">Category: {selectedRec.categories.join(", ")}</div>
                         )}
-                        <details className="mt-3">
-                            <summary className="cursor-pointer text-xs text-[color:var(--wf-text-muted)]">Show raw record JSON</summary>
-                            <pre className="mt-2 whitespace-pre-wrap break-words text-xs text-[color:var(--wf-text)] font-mono max-h-64 overflow-auto">
-                                {JSON.stringify(selectedRec, null, 2)}
-                            </pre>
-                        </details>
+                        <AuditDisclosure label="Show raw record JSON" render={() => (
+                            <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words font-mono text-xs text-[color:var(--wf-text)]">{JSON.stringify(selectedRec, null, 2)}</pre>
+                        )} />
                     </div>
                     <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                         <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Acquisition Data</div>
-                        {selectedAcq ? (
+                        {acquisition?.error ? <DiagnosticError>{acquisition.error}</DiagnosticError> : selectedAcq ? (
                             <div>
                                 <div className="text-xs text-[color:var(--wf-text-muted)] mb-1">
                                     Sources: {selectedAcq.sources.length}
@@ -1736,12 +1792,9 @@ function CatalogEntryBrowser() {
                                         </div>
                                     );
                                 })}
-                                <details className="mt-3">
-                                    <summary className="cursor-pointer text-xs text-[color:var(--wf-text-muted)]">Show raw acquisition JSON</summary>
-                                    <pre className="mt-2 whitespace-pre-wrap break-words text-xs text-[color:var(--wf-text)] font-mono max-h-64 overflow-auto">
-                                        {JSON.stringify(selectedAcq, null, 2)}
-                                    </pre>
-                                </details>
+                                <AuditDisclosure label="Show raw acquisition JSON" render={() => (
+                                    <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words font-mono text-xs text-[color:var(--wf-text)]">{JSON.stringify(selectedAcq, null, 2)}</pre>
+                                )} />
                             </div>
                         ) : (
                             <div className="text-sm text-[color:var(--wf-text-muted)]">No acquisition data mapped for this item.</div>

@@ -237,9 +237,18 @@ function invasionMatches(
 
 function boardMatches(board: Partial<SyndicateMissionBoard>, names: readonly string[], now: number): FarmRightNowMatch | null {
     if (!active(board, now)) return null;
-    const rewards = (board.jobs ?? []).flatMap((job) => job.rewardPool ?? []);
-    const reward = rewards.find((value) => matchesGoal(value, names));
+    let reward: string | undefined;
+    let jobRemaining: number | null = null;
+    for (const job of board.jobs ?? []) {
+        if (!active(job, now)) continue;
+        reward = job.rewardPool?.find((value) => matchesGoal(value, names));
+        if (reward) {
+            jobRemaining = remainingMs(job.expiry, now);
+            break;
+        }
+    }
     if (!reward) return null;
+    const boardRemaining = remainingMs(board.expiry, now);
     const node = board.nodes?.[0] ?? board.syndicate;
     return {
         id: `bounty:${board.id ?? node ?? "active"}`,
@@ -247,7 +256,8 @@ function boardMatches(board: Partial<SyndicateMissionBoard>, names: readonly str
         title: node || "Active Bounty",
         badge: board.syndicate || "Bounty",
         why: `Matches ${reward}`,
-        timeRemainingMs: remainingMs(board.expiry, now),
+        timeRemainingMs: boardRemaining === null || jobRemaining === null
+            ? boardRemaining ?? jobRemaining : Math.min(boardRemaining, jobRemaining),
         node,
         worldStateAnchor: board.id ?? node ?? "active",
         starChartNodeId: node ? starChartId(node) : undefined,

@@ -158,17 +158,17 @@ export function ModBuilderWeaponConfigPanel({
             <div className="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                     <div>
-                        <label className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-muted)] block mb-1.5">Weapon Rank</label>
+                        <label htmlFor="planner-weapon-rank" className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-muted)] block mb-1.5">Weapon Rank</label>
                         <div className="flex items-center gap-2">
-                            <input type="range" min={0} max={maxWeaponRank(weapon?.canOverLevel ?? false)} value={buildCfg.weaponRank}
+                            <input id="planner-weapon-rank" type="range" min={0} max={maxWeaponRank(weapon?.canOverLevel ?? false)} value={buildCfg.weaponRank}
                                 onChange={e => setBuildCfg(p => ({ ...p, weaponRank: +e.target.value }))} className="flex-1 accent-sky-500" />
                             <span className="text-sm font-mono text-[color:var(--wf-text)] w-7 text-right">{buildCfg.weaponRank}</span>
                         </div>
                     </div>
                     <div>
-                        <label className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-muted)] block mb-1.5">Mastery Rank</label>
+                        <label htmlFor="planner-mastery-rank" className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-muted)] block mb-1.5">Mastery Rank</label>
                         <div className="flex items-center gap-2">
-                            <input type="range" min={0} max={40} value={buildCfg.masteryRank}
+                            <input id="planner-mastery-rank" type="range" min={0} max={40} value={buildCfg.masteryRank}
                                 onChange={e => setBuildCfg(p => ({ ...p, masteryRank: +e.target.value }))} className="flex-1 accent-sky-500" />
                             <span className="text-sm font-mono text-[color:var(--wf-text)] w-7 text-right">{buildCfg.masteryRank}</span>
                         </div>
@@ -176,9 +176,10 @@ export function ModBuilderWeaponConfigPanel({
                     {weapon?.isProgenitorWeapon && (
                         <>
                             <div>
-                                <label className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-muted)] block mb-1.5">Valence Bonus</label>
+                                <label htmlFor="planner-valence-bonus" className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-muted)] block mb-1.5">Valence Bonus</label>
                                 <div className="flex items-center gap-2">
                                     <input
+                                        id="planner-valence-bonus"
                                         type="range"
                                         min={0}
                                         max={60}

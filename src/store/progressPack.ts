@@ -502,8 +502,8 @@ function normalizeArcaneRanksMap(value: unknown): Record<string, Record<string, 
 export function mergeProgressPackIntoState(current: UserStateV2, incoming: Partial<z.infer<typeof ProgressPackSchemaV2>>): UserStateV2 {
     // A fresh, untouched state has no account progress to contaminate. Legacy
     // identity-less data can otherwise only be restored through full replacement.
-    const withoutMeta = (state: UserStateV2) => JSON.stringify({ ...state, meta: undefined });
-    const pristine = !getAccountIdentity(current) && withoutMeta(current) === withoutMeta(makeDefaultState());
+    const withoutMetaOrUi = (state: UserStateV2) => JSON.stringify({ ...state, meta: undefined, ui: undefined });
+    const pristine = !getAccountIdentity(current) && withoutMetaOrUi(current) === withoutMetaOrUi(makeDefaultState());
     assertAccountMerge(current, incoming, !pristine);
     return applyProgressPack(current, incoming);
 }

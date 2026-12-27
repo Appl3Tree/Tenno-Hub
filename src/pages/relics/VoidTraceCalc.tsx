@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { useTrackerStore } from "../../store/store";
 import { getAllRelics } from "../../domain/catalog/relicCatalog";
@@ -10,11 +10,12 @@ import {
     calculateRelicEfficiency,
     compareDucatValue,
     comparePlatValue,
+    getRefinementDefinition,
     getVoidTraceCapacity,
     recommendRefinement,
     resolveRelicRewardDucats,
+    type RelicDucatReward,
     type RelicRarity,
-    type RelicRewardPriceLookup,
     type RefinementTier,
 } from "../../domain/logic/relicEfficiency";
 import {
@@ -29,6 +30,13 @@ const RARITIES: RelicRarity[] = ["Rare", "Uncommon", "Common"];
 const VOID_TRACES_MIN_PER_RUN = 6;
 const VOID_TRACES_AVG_PER_RUN = 18;
 const VOID_TRACES_MAX_PER_RUN = 30;
+const MAX_PLANNED_RUNS = 1000;
+
+function boundedCount(input: string, min: number, max: number) {
+    const parsed = input === "" ? Number.NaN : Number(input);
+    const value = Number.isFinite(parsed) ? Math.max(min, Math.min(max, Math.floor(parsed))) : min;
+    return { value, adjusted: value !== parsed };
+}
 
 export interface VoidTraceCalcProps {
     selectedRelicKey?: string;
@@ -37,16 +45,21 @@ export interface VoidTraceCalcProps {
 
 export default function VoidTraceCalc({ selectedRelicKey, compact = false }: VoidTraceCalcProps = {}) {
     const ownedTraces = useTrackerStore((state) => Number(state.state.inventory.counts?.[VOID_TRACES_ID] ?? 0));
-    const [traces, setTraces] = useState(() => ownedTraces);
+    const [traceDraft, setTraceDraft] = useState<string | null>(null);
     const [target, setTarget] = useState<RefinementTier>("Radiant");
     const [rarity, setRarity] = useState<RelicRarity>("Rare");
-    const [runs, setRuns] = useState(10);
+    const [runsDraft, setRunsDraft] = useState("10");
     const [hasBooster, setHasBooster] = useState(false);
     const [overrideRelicId, setOverrideRelicId] = useState<string | null>(null);
+    const tracesInputRef = useRef<HTMLInputElement>(null);
     const tracesInputId = useId();
+    const traceCapacityId = useId();
+    const tracesValidationId = useId();
     const targetRefinementLabelId = useId();
+    const oddsAssumptionId = useId();
     const ducatRelicSelectId = useId();
     const plannedRunsInputId = useId();
+    const runsValidationId = useId();
     const [trackedPropKey, setTrackedPropKey] = useState(selectedRelicKey);
     if (selectedRelicKey !== trackedPropKey) {
         setTrackedPropKey(selectedRelicKey);
@@ -55,10 +68,14 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
     const selectedRelicId = overrideRelicId ?? selectedRelicKey ?? "";
     const masteryRank = useTrackerStore((state) => state.state.player?.masteryRank);
     const { capacity: traceCapacity, isDefaultMr0 } = getVoidTraceCapacity(masteryRank);
+    const ownedBudget = boundedCount(String(ownedTraces), 0, traceCapacity).value;
+    const traceInput = traceDraft ?? String(ownedTraces);
+    const { value: traces, adjusted: invalidTraces } = boundedCount(traceInput, 0, traceCapacity);
+    const { value: runs, adjusted: invalidRuns } = boundedCount(runsDraft, 1, MAX_PLANNED_RUNS);
     const allRelics = useMemo(() => getAllRelics(), []);
     const marketIndex = useMarketPrices();
-    const rewardLookup = useMemo<RelicRewardPriceLookup>(
-        () => (reward) => lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName }),
+    const rewardLookup = useMemo(
+        () => (reward: RelicDucatReward) => lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName }),
         [marketIndex],
     );
     const selectedRelic = useMemo(
@@ -70,7 +87,7 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
         const [tier, code] = selectedRelic.key.trim().toLowerCase().split(/\s+/);
         return tier && code ? `data:relic/${tier}/${code}` : selectedRelic.key;
     }, [selectedRelic]);
-    const targetLevel = REFINEMENT_DEFINITIONS.find((entry) => entry.tier === target) ?? REFINEMENT_DEFINITIONS[0];
+    const targetLevel = getRefinementDefinition(target);
     const canRefine = targetLevel.traces > 0 ? Math.floor(traces / targetLevel.traces) : Infinity;
     const recommendation = recommendRefinement(rarity);
     const solo = useMemo(() => calculateRelicEfficiency(target, rarity, 1), [target, rarity]);
@@ -116,10 +133,13 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
                     <div>
                         <div className="mb-1 flex items-center justify-between gap-2">
                             <label htmlFor={tracesInputId} className="block text-xs text-[color:var(--wf-text-muted)]">Void traces you have</label>
-                            {ownedTraces > 0 && traces !== ownedTraces ? (
+                            {traceDraft !== null && ownedBudget > 0 && (traces !== ownedBudget || invalidTraces) ? (
                                 <button
                                     type="button"
-                                    onClick={() => setTraces(Math.min(traceCapacity, ownedTraces))}
+                                    onClick={() => {
+                                        setTraceDraft(String(ownedBudget));
+                                        tracesInputRef.current?.focus();
+                                    }}
                                     className="min-h-11 px-1 text-[11px] font-medium text-[color:var(--wf-accent-text)] underline focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                 >
                                     Use owned ({ownedTraces.toLocaleString()})
@@ -127,15 +147,22 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
                             ) : null}
                         </div>
                         <input
+                            ref={tracesInputRef}
                             id={tracesInputId}
                             type="number"
                             min={0}
                             max={traceCapacity}
-                            value={traces}
-                            onChange={(event) => setTraces(Math.max(0, Math.min(traceCapacity, Number(event.target.value) || 0)))}
+                            step={1}
+                            aria-invalid={invalidTraces}
+                            aria-describedby={invalidTraces ? `${traceCapacityId} ${tracesValidationId}` : traceCapacityId}
+                            value={traceInput}
+                            onChange={(event) => setTraceDraft(event.currentTarget.value)}
                             className="min-h-11 w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm font-mono tabular-nums text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         />
-                        <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[color:var(--wf-text-dim)]">Max capacity: {traceCapacity.toLocaleString()} traces{isDefaultMr0 ? " (MR 0 default)" : ""} <InfoHint label="Void Trace capacity details">Warframe Void Trace capacity is 100 + 50 × Mastery Rank. When Mastery Rank is unset, MR 0 (100 traces) is used as the default.</InfoHint></div>
+                        <div id={traceCapacityId} className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-[color:var(--wf-text-dim)]">Max capacity: {traceCapacity.toLocaleString()} traces{isDefaultMr0 ? " (MR 0 default)" : ""} <InfoHint label="Void Trace capacity details">Warframe Void Trace capacity is 100 + 50 × Mastery Rank. When Mastery Rank is unset, MR 0 (100 traces) is used as the default.</InfoHint></div>
+                        <p id={tracesValidationId} role="status" className="mt-1 text-xs text-[color:var(--wf-danger)]">
+                            {invalidTraces && <>Enter a whole number from 0 to {traceCapacity.toLocaleString()}. Using {traces.toLocaleString()} traces for this plan.</>}
+                        </p>
                     </div>
                     <div>
                         <div id={targetRefinementLabelId} className="mb-1 block text-xs text-[color:var(--wf-text-muted)]">Target refinement</div>
@@ -165,7 +192,9 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
 
             <WorkspacePanel className={compact ? "p-3" : "p-4"}>
                 <div className={compact ? "mb-1 text-sm font-semibold text-[color:var(--wf-text-strong)]" : "mb-1 text-lg font-semibold text-[color:var(--wf-text-strong)]"}>Target Part / Rarity Optimizer</div>
-                <p className={compact ? "mb-3 text-xs text-[color:var(--wf-text-muted)]" : "mb-4 text-sm text-[color:var(--wf-text-muted)]"}>Compare expected runs and trace cost by rarity.</p>
+                <p id={oddsAssumptionId} className={compact ? "mb-3 text-xs text-[color:var(--wf-text-muted)]" : "mb-4 text-sm text-[color:var(--wf-text-muted)]"}>
+                    These odds assume every player opens one {target} relic on every run. They do not account for your Void Trace budget or relic stock.
+                </p>
                 <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Target part rarity">
                     {RARITIES.map((value) => (
                         <button
@@ -180,8 +209,18 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
                     ))}
                     <span className="ml-auto rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--wf-accent-text)]">Recommended: {recommendation.tier}</span>
                 </div>
-                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {[solo, squad].map((result) => <div key={result.squadSize} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs font-semibold text-[color:var(--wf-text-strong)]">{result.squadSize === 1 ? "Solo" : "4-player Radshare"}</div><div className="mt-1 font-mono text-sm tabular-nums text-[color:var(--wf-text)]">{(result.perRunProbability * 100).toFixed(2)}% per run</div><div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">~{result.expectedRuns.toFixed(2)} runs · ~{result.expectedTracesPerPlayer.toFixed(1)} traces/player</div></div>)}
+                <div role="group" aria-label="Conditional reward odds" aria-describedby={oddsAssumptionId} className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {[solo, squad].map((result) => {
+                        const plannedProbability = -Math.expm1(runs * Math.log1p(-result.perRunProbability));
+                        return (
+                            <div key={result.squadSize} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
+                                <div className="text-xs font-semibold text-[color:var(--wf-text-strong)]">{result.squadSize === 1 ? "Solo" : target === "Radiant" ? "4-player Radshare" : `4-player ${target} share`}</div>
+                                <div className="mt-1 font-mono text-sm tabular-nums text-[color:var(--wf-text)]">{(result.perRunProbability * 100).toFixed(2)}% per run</div>
+                                <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{(plannedProbability * 100).toFixed(2)}% in {runs.toLocaleString()} {runs === 1 ? "run" : "runs"}</div>
+                                <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">~{result.expectedRuns.toFixed(2)} runs · ~{result.expectedTracesPerPlayer.toFixed(1)} traces/player</div>
+                            </div>
+                        );
+                    })}
                 </div>
             </WorkspacePanel>
 
@@ -233,15 +272,15 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
                         </div>
                     </div>
                 </div>
+                {selectedRelic && !platValue ? <p className="mt-2 text-xs text-[color:var(--wf-text-muted)]">No recent quote</p> : null}
                 {selectedRelic ? (
                     <div className="mt-3 space-y-1">
                         {selectedRelic.rewards.map((r, index) => {
                             const rate = targetLevel.rates[r.rarity as RelicRarity] * 100;
                             const isForma = /forma\s+blueprint/i.test(r.itemName);
                             const ducats = isForma ? 0 : resolveRelicRewardDucats(r, rewardLookup);
-                            const price = !isForma && marketIndex
-                                ? lookupMarketPrice(marketIndex, { catalogId: r.catalogId, name: r.itemName })
-                                : null;
+                            const quote = !isForma ? rewardLookup(r) : null;
+                            const price = quote?.avgPrice;
                             return (
                                 <div
                                     key={`${r.itemName}-${index}`}
@@ -253,15 +292,15 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
                                     </span>
                                     <span className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] tabular-nums">
                                         {ducats > 0 ? <span className="text-[color:var(--wf-accent-gold)]">{ducats}D</span> : null}
-                                        {price && price.avgPrice !== null ? (
+                                        {quote && price != null && price >= 0 ? (
                                             <a
-                                                href={price.marketUrl}
+                                                href={quote.marketUrl}
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                title={formatMarketPriceTooltip(price, marketIndex?.generatedAtIso)}
-                                                className="rounded border border-[color:var(--wf-accent-border)]/60 bg-[color:var(--wf-accent-soft)] px-1 py-px text-[10px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                                                title={formatMarketPriceTooltip(quote, marketIndex?.generatedAtIso)}
+                                                className="inline-flex min-h-11 items-center rounded border border-[color:var(--wf-accent-border)]/60 bg-[color:var(--wf-accent-soft)] px-1 text-[10px] font-semibold text-[color:var(--wf-accent-text)] hover:underline focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-6"
                                             >
-                                                ~{formatPlatPrice(price.avgPrice)}
+                                                ~{formatPlatPrice(price)}
                                             </a>
                                         ) : null}
                                         <span className="text-[color:var(--wf-text-muted)]">
@@ -310,11 +349,17 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
                                 id={plannedRunsInputId}
                                 type="number"
                                 min={1}
-                                max={1000}
-                                value={runs}
-                                onChange={(event) => setRuns(Math.max(1, Math.min(1000, Number(event.target.value) || 1)))}
+                                max={MAX_PLANNED_RUNS}
+                                step={1}
+                                aria-invalid={invalidRuns}
+                                aria-describedby={invalidRuns ? runsValidationId : undefined}
+                                value={runsDraft}
+                                onChange={(event) => setRunsDraft(event.currentTarget.value)}
                                 className="min-h-11 w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm font-mono tabular-nums text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             />
+                            <p id={runsValidationId} role="status" className="mt-1 text-xs text-[color:var(--wf-danger)]">
+                                {invalidRuns && <>Enter a whole number from 1 to {MAX_PLANNED_RUNS.toLocaleString()}. Using {runs.toLocaleString()} {runs === 1 ? "run" : "runs"} for this plan.</>}
+                            </p>
                         </div>
                         {runsForOneTargetRefinement ? (
                             <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">

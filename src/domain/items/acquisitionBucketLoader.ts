@@ -3,8 +3,16 @@ import { fetchAcquisitionAssetJson, type ReadableAcquisitionManifest } from "./a
 import { acquisitionBucketForId } from "./acquisitionRouteBuckets";
 import type { AcquisitionRoute } from "./normalizedFarmingData";
 
-const bucketCache = new Map<string, Promise<Map<string, AcquisitionRoute[]>>>();
-const MAX_CACHED_BUCKETS = 8;
+type AcquisitionBucket = Map<string, AcquisitionRoute[]>;
+
+const inFlightBuckets = new Map<string, Promise<AcquisitionBucket>>();
+const settledBuckets = new Map<string, Promise<AcquisitionBucket>>();
+const MAX_CACHED_BUCKETS = 48;
+
+export function clearAcquisitionBucketCacheForTests(): void {
+    inFlightBuckets.clear();
+    settledBuckets.clear();
+}
 
 export function normalizeAcquisitionRouteVendorIds(route: AcquisitionRoute): AcquisitionRoute {
     const sourceId = canonicalizeVendorSourceId(route.sourceId);
@@ -16,14 +24,17 @@ export function normalizeAcquisitionRouteVendorIds(route: AcquisitionRoute): Acq
 export function loadVerifiedAcquisitionBucket(
     bucket: number,
     manifest: ReadableAcquisitionManifest,
-): Promise<Map<string, AcquisitionRoute[]>> {
+): Promise<AcquisitionBucket> {
     const key = `${manifest.manifestVersion}::${bucket}`;
-    const cached = bucketCache.get(key);
+    const cached = settledBuckets.get(key);
     if (cached) {
-        bucketCache.delete(key);
-        bucketCache.set(key, cached);
+        settledBuckets.delete(key);
+        settledBuckets.set(key, cached);
         return cached;
     }
+    const loading = inFlightBuckets.get(key);
+    if (loading) return loading;
+
     const pending = fetchAcquisitionAssetJson("bucket", bucket, manifest)
         .then((payload) => {
             if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
@@ -45,15 +56,18 @@ export function loadVerifiedAcquisitionBucket(
             for (const routes of byCatalogId.values()) {
                 routes.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
             }
+            if (inFlightBuckets.get(key) === pending) {
+                // Only verified, decoded buckets count toward the LRU budget.
+                settledBuckets.set(key, pending);
+                if (settledBuckets.size > MAX_CACHED_BUCKETS) {
+                    settledBuckets.delete(settledBuckets.keys().next().value!);
+                }
+            }
             return byCatalogId;
         })
-        .catch((error: unknown) => {
-            if (bucketCache.get(key) === pending) bucketCache.delete(key);
-            throw error;
+        .finally(() => {
+            if (inFlightBuckets.get(key) === pending) inFlightBuckets.delete(key);
         });
-    bucketCache.set(key, pending);
-    if (bucketCache.size > MAX_CACHED_BUCKETS) {
-        bucketCache.delete(bucketCache.keys().next().value!);
-    }
+    inFlightBuckets.set(key, pending);
     return pending;
 }

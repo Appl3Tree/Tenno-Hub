@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { getAllRelics, getRelicByKey, type RelicEntry } from "../../domain/catalog/relicCatalog";
 import { getReconciledRelicAvailabilityStatus } from "../../domain/logic/acquisitionAvailability";
 import {
@@ -13,7 +13,7 @@ import {
     type RelicRewardPriceLookup,
 } from "../../domain/logic/relicEfficiency";
 import { formatPlatPrice, lookupMarketPrice, useMarketPrices } from "../../lib/warframeMarket";
-import { useWorldStateData } from "../../lib/useWorldStateData";
+import { useWorldStateData, useWorldStateNow } from "../../lib/useWorldStateData";
 import { isWorldStateEntryActive } from "../../lib/worldStateCache";
 import missionRewardsRaw from "../../../external/warframe-drop-data/raw/missionRewards.json";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
@@ -46,6 +46,8 @@ const OMNIA_COMPATIBLE_TIERS: Record<string, true> = {
     Axi: true,
 };
 const DEFAULT_VISIBLE_FISSURES = 9;
+const NODE_PAGE_SIZE = 24;
+const FOCUS_CLASS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]";
 
 type FarmingMode = "max-drops" | "coverage" | "total-chance";
 type RotationLimit = null | "A" | "B";
@@ -303,11 +305,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
         [marketIndex],
     );
     const vaultTrader = worldState?.vaultTrader ?? null;
-    const [now, setNow] = useState(() => Date.now());
-    useEffect(() => {
-        const timer = window.setInterval(() => setNow(Date.now()), 30_000);
-        return () => window.clearInterval(timer);
-    }, []);
+    const now = useWorldStateNow(30_000);
 
     const allRelics = useMemo(() => getAllRelics().slice().sort((a, b) => a.relicName.localeCompare(b.relicName)), []);
     const availabilityByKey = useMemo(
@@ -357,19 +355,22 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
         for (const key of selectedKeys) {
             const relic = getRelicByKey(key);
             if (!relic) continue;
-            const bestByPath = new Map<string, number>();
-            for (const mission of relic.missions) {
-                const prev = bestByPath.get(mission.pathLabel) ?? 0;
-                if (mission.chance > prev) bestByPath.set(mission.pathLabel, mission.chance);
-            }
-            for (const [pathLabel, chance] of bestByPath) {
+            for (const { pathLabel, chance } of relic.missions) {
+                if (!(chance > 0)) continue;
                 const { planet, node, rotation } = parsePath(pathLabel);
                 const groupKey = `${planet} / ${node}`;
-                if (!nodeMap.has(groupKey)) nodeMap.set(groupKey, { planet, node, rotationMap: new Map() });
-                const entry = nodeMap.get(groupKey)!;
-                if (!entry.rotationMap.has(rotation)) entry.rotationMap.set(rotation, new Map());
-                const prev = entry.rotationMap.get(rotation)!.get(key);
-                if (!prev || chance > prev.chance) entry.rotationMap.get(rotation)!.set(key, { relic, chance });
+                let entry = nodeMap.get(groupKey);
+                if (!entry) {
+                    entry = { planet, node, rotationMap: new Map() };
+                    nodeMap.set(groupKey, entry);
+                }
+                let rotationRelics = entry.rotationMap.get(rotation);
+                if (!rotationRelics) {
+                    rotationRelics = new Map();
+                    entry.rotationMap.set(rotation, rotationRelics);
+                }
+                const previous = rotationRelics.get(key);
+                if (!previous || chance > previous.chance) rotationRelics.set(key, { relic, chance });
             }
         }
 
@@ -377,7 +378,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
             const rotations: RotationEntry[] = Array.from(rotationMap.entries())
                 .map(([rotation, relicMap]) => ({
                     rotation,
-                    relics: Array.from(relicMap.values()).sort((a, b) => b.chance - a.chance),
+                    relics: Array.from(relicMap.values()).sort((a, b) => b.chance - a.chance || a.relic.key.localeCompare(b.relic.key)),
                 }))
                 .sort((a, b) => a.rotation.localeCompare(b.rotation));
             const groupKey = `${planet} / ${node}`;
@@ -392,27 +393,33 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
     }, [scoredNodes]);
 
     const sortedNodes = useMemo(() => {
-        const list = scoredNodes
-            .map((node) => {
-                const allowedRotations = node.rotations.filter((rot) => {
-                    if (rotationLimit === null || rot.rotation === "") return true;
-                    return rotationLimit === "A" ? rot.rotation === "A" : rot.rotation === "A" || rot.rotation === "B";
-                });
-                if (allowedRotations.length === 0) return null;
-                if (excludedMissionTypes.has(node.missionType ?? "Unknown")) return null;
-                return { ...node, rotations: allowedRotations, ...computeScores(allowedRotations) };
-            })
-            .filter((node): node is ScoredNode => node !== null);
-
-        if (farmingMode === "coverage") {
-            list.sort((a, b) => b.uniqueRelicCount - a.uniqueRelicCount || b.totalChance - a.totalChance);
-        } else if (farmingMode === "total-chance") {
-            list.sort((a, b) => b.totalChance - a.totalChance || b.totalDropCount - a.totalDropCount);
-        } else {
-            list.sort((a, b) => b.totalDropCount - a.totalDropCount || b.totalChance - a.totalChance);
+        const list: ScoredNode[] = [];
+        for (const node of scoredNodes) {
+            if (excludedMissionTypes.has(node.missionType ?? "Unknown")) continue;
+            if (rotationLimit === null) {
+                list.push(node);
+                continue;
+            }
+            const rotations = node.rotations.filter(({ rotation }) => rotation === "" || rotation === "A" || (rotationLimit === "B" && rotation === "B"));
+            if (rotations.length > 0) list.push({ ...node, rotations, ...computeScores(rotations) });
         }
-        return list;
+        return list.sort((a, b) => {
+            const score = farmingMode === "coverage"
+                ? b.uniqueRelicCount - a.uniqueRelicCount || b.totalChance - a.totalChance
+                : farmingMode === "total-chance"
+                    ? b.totalChance - a.totalChance || b.totalDropCount - a.totalDropCount
+                    : b.totalDropCount - a.totalDropCount || b.totalChance - a.totalChance;
+            return score || a.groupKey.localeCompare(b.groupKey);
+        });
     }, [excludedMissionTypes, farmingMode, rotationLimit, scoredNodes]);
+    const [nodePage, setNodePage] = useState(0);
+    const [trackedNodes, setTrackedNodes] = useState(sortedNodes);
+    if (trackedNodes !== sortedNodes) {
+        setTrackedNodes(sortedNodes);
+        setNodePage(0);
+    }
+    const firstNode = nodePage * NODE_PAGE_SIZE;
+    const lastNode = Math.min(firstNode + NODE_PAGE_SIZE, sortedNodes.length);
 
     const selectedTiers = useMemo(() => {
         const tiers = new Set<string>();
@@ -495,7 +502,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                     onChange={(event) => setSearch(event.target.value)}
                     placeholder="Search relic name or reward…"
                     aria-label="Search relic name or reward"
-                    className="min-h-10 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] outline-none focus:border-[color:var(--wf-accent-border)]"
+                    className={`min-h-11 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] ${FOCUS_CLASS}`}
                 />
 
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -536,6 +543,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                         const checked = selectedKeys.has(relic.key);
                                         const [relicTier, relicCode] = relic.key.trim().toLowerCase().split(/\s+/);
                                         const relicId = relicTier && relicCode ? `data:relic/${relicTier}/${relicCode}` : relic.key;
+                                        const expPlat = marketIndex ? expectedPlatPerRelic(relic.rewards, "Intact", rewardLookup) : null;
                                         return (
                                             <label
                                                 key={relic.key}
@@ -561,17 +569,18 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                                 <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-gold)]" title="Primary in-game value: expected Ducats per Intact relic">
                                                     ~{expectedDucatsPerRelic(relic.rewards, "Intact", rewardLookup).toFixed(0)}D
                                                 </span>
-                                                {(() => {
-                                                    const expPlat = marketIndex ? expectedPlatPerRelic(relic.rewards, "Intact", rewardLookup) : null;
-                                                    return expPlat && expPlat.expectedPlat > 0 ? (
-                                                        <span
-                                                            className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-text)]"
-                                                            title={`${quoteIsStale ? "Stale observed quote" : "Observed quote"} per Intact relic from warframe.market (${expPlat.pricedSlots}/${expPlat.tradableSlots} tradable drops${snapshotLabel ? ` · ${snapshotLabel}` : ""})`}
-                                                        >
-                                                            ~{formatPlatPrice(expPlat.expectedPlat)}{quoteIsStale ? "*" : ""}
-                                                        </span>
-                                                    ) : null;
-                                                })()}
+                                                {expPlat ? (
+                                                    <span
+                                                        className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-text)]"
+                                                        title={`${quoteIsStale ? "Stale observed quote" : "Observed quote"} per Intact relic from warframe.market (${expPlat.pricedSlots}/${expPlat.tradableSlots} tradable drops${snapshotLabel ? ` · ${snapshotLabel}` : ""})`}
+                                                    >
+                                                        ~{formatPlatPrice(expPlat.expectedPlat)}{quoteIsStale ? "*" : ""}
+                                                    </span>
+                                                ) : (
+                                                    <span className="shrink-0 text-[11px] text-[color:var(--wf-text-dim)]" title="No recent observed warframe.market quote for this relic's tradable drops">
+                                                        No quote
+                                                    </span>
+                                                )}
                                                 <AvailBadge avail={avail} relicKey={relic.key} />
                                             </label>
                                         );
@@ -777,8 +786,29 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                 Clear selected relics
                             </WorkspaceAction>
                         </div>
+                        {sortedNodes.length > NODE_PAGE_SIZE ? (
+                            <nav aria-label="Ranked node pages" className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--wf-text-muted)]">
+                                <button
+                                    type="button"
+                                    aria-disabled={firstNode === 0}
+                                    onClick={() => { if (firstNode > 0) setNodePage((page) => page - 1); }}
+                                    className={`min-h-11 rounded-lg border border-[color:var(--wf-border-strong)] px-3 font-semibold aria-disabled:opacity-50 ${FOCUS_CLASS}`}
+                                >
+                                    Previous nodes
+                                </button>
+                                <span role="status">Showing {firstNode + 1}–{lastNode} of {sortedNodes.length} nodes</span>
+                                <button
+                                    type="button"
+                                    aria-disabled={lastNode === sortedNodes.length}
+                                    onClick={() => { if (lastNode < sortedNodes.length) setNodePage((page) => page + 1); }}
+                                    className={`min-h-11 rounded-lg border border-[color:var(--wf-border-strong)] px-3 font-semibold aria-disabled:opacity-50 ${FOCUS_CLASS}`}
+                                >
+                                    Next nodes
+                                </button>
+                            </nav>
+                        ) : null}
                         <div className="grid min-w-0 grid-cols-1 gap-3 xl:grid-cols-2">
-                            {sortedNodes.map((node) => (
+                            {sortedNodes.slice(firstNode, lastNode).map((node) => (
                                 <NodeCard key={node.groupKey} node={node} availabilityByKey={availabilityByKey} mode={farmingMode} />
                             ))}
                         </div>

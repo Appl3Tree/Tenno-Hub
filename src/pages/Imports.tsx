@@ -1,18 +1,14 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { buildRouteHash, parseRouteHash } from "../app/routeHash";
 import ExportImport from "../components/ExportImport";
 import { useTrackerStore } from "../store/store";
-import { computeProfileImportDiff, formatSyncAge, type ProfileImportDiff } from "../utils/profileImportDiff";
-
-const AlecaFrameImport = lazy(() => import("../components/AlecaFrameImport"));
+import { createImportReceipt, formatSyncAge, type ImportReceipt } from "../utils/profileImportDiff";
 import {
     WorkspaceAction,
     WorkspaceCommandBar,
     WorkspaceHero,
     WorkspacePanel,
     WorkspaceSection,
-    WorkspaceSegmented,
-    WorkspaceSegmentedButton,
     WorkspaceStat,
 } from "../components/workspace/WorkspaceChrome";
 import { fetchWarframeStatProfile, getWarframeStatProfileUrl, type WarframeStatProfile } from "../lib/warframeStatProfile";
@@ -26,6 +22,9 @@ import { getStorageScope, getStorageScopeEpoch, subscribeStorageScope } from "..
 import { assertFileSizeWithinImportLimit, assertTextWithinImportLimit } from "../lib/importBounds";
 import type { UserStateV2 } from "../domain/models/userState";
 import { parseProfileImportText, parseWarframeStatApiProfile, type ProfileImportResult } from "../utils/profileImport";
+
+const AlecaFrameImport = lazy(() => import("../components/AlecaFrameImport"));
+type ProfileApplyResult = { ok: boolean; error?: string };
 
 type ImportSourceTab = "warframestat" | "profile-json" | "alecaframe" | "backup";
 type PlatformOptionValue = "PC" | "PlayStation" | "Xbox" | "Switch" | "Mobile" | "Android";
@@ -100,7 +99,7 @@ function summarizeParsedPreview(
 ): ParsedImportPreviewSummary {
     const existingMastered = accountState.mastery.mastered;
     const newlyMastered = Object.entries(parsed.mastery.mastered).filter(
-        ([k, v]) => v === true && existingMastered[k] !== true,
+        ([k, v]) => v === true && existingMastered[k.startsWith("items:") ? k : `items:${k}`] !== true,
     ).length;
 
     const existingNodes = accountState.missions?.nodeCompleted ?? {};
@@ -146,9 +145,10 @@ export default function Imports() {
     const importProfileFromWarframeStatApi = useTrackerStore((state) => state.importProfileFromWarframeStatApi);
 
     const importedAt = accountState.accountObservations?.importedAt;
-    const previousStateRef = useRef(accountState);
-    const [importDiff, setImportDiff] = useState<ProfileImportDiff | null>(null);
+    const [importReceipt, setImportReceipt] = useState<ImportReceipt | null>(null);
     const [activeSource, setActiveSource] = useState<ImportSourceTab>("warframestat");
+    const sourceTabId = useId();
+    const sourceTabs = useRef<Partial<Record<ImportSourceTab, HTMLButtonElement | null>>>({});
 
     // Shared Account ID & Platform draft for WarframeStatus API / Profile JSON
     const [accountIdOverride, setAccountIdOverride] = useState<string | null>(null);
@@ -157,9 +157,9 @@ export default function Imports() {
     // WarframeStatus API state
     const [apiBusy, setApiBusy] = useState(false);
     const [apiError, setApiError] = useState<string | null>(null);
-    const [apiStatus, setApiStatus] = useState<string | null>(null);
     const [fetchedApiProfile, setFetchedApiProfile] = useState<{
         profile: WarframeStatProfile;
+        accountId: string;
         summary: ParsedImportPreviewSummary;
         isCurrent: () => boolean;
     } | null>(null);
@@ -171,7 +171,6 @@ export default function Imports() {
     const [jsonText, setJsonText] = useState("");
     const [jsonBusy, setJsonBusy] = useState(false);
     const [jsonError, setJsonError] = useState<string | null>(null);
-    const [jsonStatus, setJsonStatus] = useState<string | null>(null);
     const [pendingJsonPreview, setPendingJsonPreview] = useState<{
         raw: string;
         sourceLabel: string;
@@ -191,9 +190,8 @@ export default function Imports() {
             setAccountIdOverride(null);
             setJsonText("");
             setJsonError(null);
-            setJsonStatus(null);
             setApiError(null);
-            setApiStatus(null);
+            setImportReceipt(null);
             setJsonBusy(false);
             setApiBusy(false);
         });
@@ -204,6 +202,7 @@ export default function Imports() {
     }, []);
 
     function capturePreview() {
+        setImportReceipt(null);
         const generation = ++previewGeneration.current;
         const epoch = getStorageScopeEpoch();
         return () => previewGeneration.current === generation && getStorageScopeEpoch() === epoch;
@@ -211,6 +210,7 @@ export default function Imports() {
 
     function clearActivePreviews() {
         previewGeneration.current++;
+        setImportReceipt(null);
         setPendingJsonPreview(null);
         setFetchedApiProfile(null);
         setJsonBusy(false);
@@ -228,13 +228,61 @@ export default function Imports() {
         setActiveSource(source);
     }
 
-    useEffect(() => {
-        const previous = previousStateRef.current;
-        if (previous !== accountState && previous.meta.updatedAtIso !== accountState.meta.updatedAtIso) {
-            setImportDiff(computeProfileImportDiff(previous, accountState));
+    function handleSourceKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+        let nextIndex: number;
+        switch (event.key) {
+            case "ArrowLeft": nextIndex = (index + SOURCE_CARDS.length - 1) % SOURCE_CARDS.length; break;
+            case "ArrowRight": nextIndex = (index + 1) % SOURCE_CARDS.length; break;
+            case "Home": nextIndex = 0; break;
+            case "End": nextIndex = SOURCE_CARDS.length - 1; break;
+            default: return;
         }
-        previousStateRef.current = accountState;
-    }, [accountState]);
+        event.preventDefault();
+        const { id } = SOURCE_CARDS[nextIndex];
+        changeSource(id);
+        sourceTabs.current[id]?.focus();
+    }
+
+    async function commitProfileImport(
+        source: string,
+        isCurrent: () => boolean,
+        commit: (guard: () => boolean) => Promise<ProfileApplyResult>,
+    ): Promise<ProfileApplyResult | undefined> {
+        const operation: {
+            snapshots?: { before: UserStateV2; after: UserStateV2; generation: number; epoch: number };
+            unsubscribe?: () => void;
+        } = {};
+        try {
+            const result = await commit(() => {
+                if (!isCurrent()) return false;
+                // The store calls this after awaiting the parser, immediately before its synchronous commit.
+                const before = useTrackerStore.getState().state;
+                const snapshots = { before, after: before, generation: previewGeneration.current, epoch: getStorageScopeEpoch() };
+                operation.snapshots = snapshots;
+                operation.unsubscribe = useTrackerStore.subscribe(({ state: after }) => {
+                    if (after === before) return;
+                    snapshots.after = after;
+                    // Binding an Account ID can invalidate the preview as part of this very commit.
+                    snapshots.generation = previewGeneration.current;
+                    snapshots.epoch = getStorageScopeEpoch();
+                    operation.unsubscribe?.();
+                });
+                return true;
+            });
+            if (!result.ok) return isCurrent() ? result : undefined;
+            const snapshots = operation.snapshots;
+            if (snapshots?.generation !== previewGeneration.current || snapshots.epoch !== getStorageScopeEpoch()) return;
+            setImportReceipt(createImportReceipt(source, snapshots.before, snapshots.after));
+            try {
+                localStorage.setItem("wft_last_profile_import", new Date().toLocaleString());
+            } catch {
+                // The import has already completed; an unavailable freshness marker must not change its result.
+            }
+            return result;
+        } finally {
+            operation.unsubscribe?.();
+        }
+    }
 
     const selectedEndpoint = useMemo(
         () => PLATFORM_ENDPOINTS.find((p) => p.value === storedPlatform) ?? PLATFORM_ENDPOINTS[0],
@@ -254,13 +302,12 @@ export default function Imports() {
         const isCurrent = capturePreview();
         setApiBusy(true);
         setApiError(null);
-        setApiStatus(null);
         setFetchedApiProfile(null);
         try {
             const profile = await fetchWarframeStatProfile(id);
             if (!isCurrent()) return;
             const parsed = parseWarframeStatApiProfile(profile);
-            setFetchedApiProfile({ profile, summary: summarizeParsedPreview(parsed, accountState), isCurrent });
+            setFetchedApiProfile({ profile, accountId: id, summary: summarizeParsedPreview(parsed, useTrackerStore.getState().state), isCurrent });
         } catch (err: unknown) {
             const msg = err instanceof Error ? err.message : String(err);
             if (isCurrent()) setApiError(`WarframeStatus fetch failed: ${msg}. Try the Profile JSON source if the public API is unavailable.`);
@@ -270,27 +317,26 @@ export default function Imports() {
     }
 
     async function handleConfirmWarframeStatImport() {
-        if (!fetchedApiProfile?.isCurrent()) return;
-        const scope = getStorageScope();
+        const preview = fetchedApiProfile;
+        if (!preview?.isCurrent() || apiBusy) return;
         setApiBusy(true);
         setApiError(null);
         try {
             if (apiBackupBeforeImport) {
                 downloadBackupSnapshot(exportProgressPackJson(), "tenno-hub-before-warframestat");
             }
-            const res = await importProfileFromWarframeStatApi(fetchedApiProfile.profile, { isCurrent: fetchedApiProfile.isCurrent });
-            if (scope !== getStorageScope()) return;
-            if (!res.ok) {
-                setApiError(res.error ?? "Import failed.");
-            } else {
-                const ts = new Date().toLocaleString();
-                localStorage.setItem("wft_last_profile_import", ts);
-                setApiStatus(`Imported ${fetchedApiProfile.summary.displayName || "profile"} at ${ts}.`);
-                setFetchedApiProfile(null);
-            }
-        } finally {
+        } catch {
+            setApiError("Could not download the Progress Pack backup. No import was applied.");
             setApiBusy(false);
+            return;
         }
+        const result = await commitProfileImport("WarframeStatus API", preview.isCurrent, (isCurrent) =>
+            importProfileFromWarframeStatApi(preview.profile, { isCurrent, expectedAccountId: preview.accountId }),
+        );
+        if (!result) return;
+        setApiBusy(false);
+        if (result.ok) setFetchedApiProfile(null);
+        else setApiError(result.error ?? "Import failed.");
     }
 
     async function handleFetchOfficialProfileViaExtension() {
@@ -298,7 +344,6 @@ export default function Imports() {
         setJsonBusy(true);
         setPendingJsonPreview(null);
         setJsonError(null);
-        setJsonStatus(null);
         try {
             let id = accountIdDraft.trim();
             if (!id) {
@@ -316,7 +361,7 @@ export default function Imports() {
             setPendingJsonPreview({
                 raw: official.raw,
                 sourceLabel: `Official Warframe API (${selectedEndpoint.label}, via extension)`,
-                summary: summarizeParsedPreview(parsed, accountState),
+                summary: summarizeParsedPreview(parsed, useTrackerStore.getState().state),
                 candidateAccountId: id,
                 isCurrent,
             });
@@ -335,14 +380,14 @@ export default function Imports() {
         }
         setJsonBusy(true);
         setJsonError(null);
-        setJsonStatus(null);
         try {
             assertTextWithinImportLimit(raw, sourceLabel);
             const parsed = parseProfileImportText(raw);
             setPendingJsonPreview({
                 raw,
                 sourceLabel,
-                summary: summarizeParsedPreview(parsed, accountState),
+                summary: summarizeParsedPreview(parsed, useTrackerStore.getState().state),
+                candidateAccountId: accountIdDraft.trim() || undefined,
                 isCurrent,
             });
         } catch (err: unknown) {
@@ -354,35 +399,29 @@ export default function Imports() {
     }
 
     async function handleConfirmProfileJsonImport() {
-        if (!pendingJsonPreview) return;
-        if (!pendingJsonPreview.isCurrent()) {
-            setPendingJsonPreview(null);
-            setJsonError("Active profile changed before import was confirmed. Please preview again.");
-            return;
-        }
-        const scope = getStorageScope();
+        const preview = pendingJsonPreview;
+        if (!preview?.isCurrent() || jsonBusy) return;
         setJsonBusy(true);
         setJsonError(null);
         try {
             if (jsonBackupBeforeImport) {
                 downloadBackupSnapshot(exportProgressPackJson(), "tenno-hub-before-profile-json");
             }
-            const res = await importProfileViewingDataJson(pendingJsonPreview.raw, {
-                expectedAccountId: pendingJsonPreview.candidateAccountId,
-                isCurrent: pendingJsonPreview.isCurrent,
-            });
-            if (scope !== getStorageScope()) return;
-            if (!res.ok) {
-                setJsonError(res.error ?? "Profile JSON import failed.");
-            } else {
-                const ts = new Date().toLocaleString();
-                localStorage.setItem("wft_last_profile_import", ts);
-                setJsonStatus(`Imported ${pendingJsonPreview.summary.displayName || "profile"} (${pendingJsonPreview.sourceLabel}) at ${ts}.`);
-                setPendingJsonPreview(null);
-                setJsonText("");
-            }
-        } finally {
+        } catch {
+            setJsonError("Could not download the Progress Pack backup. No import was applied.");
             setJsonBusy(false);
+            return;
+        }
+        const result = await commitProfileImport(`Profile Viewing Data JSON (${preview.sourceLabel})`, preview.isCurrent, (isCurrent) =>
+            importProfileViewingDataJson(preview.raw, { isCurrent, expectedAccountId: preview.candidateAccountId }),
+        );
+        if (!result) return;
+        setJsonBusy(false);
+        if (result.ok) {
+            setPendingJsonPreview(null);
+            setJsonText("");
+        } else {
+            setJsonError(result.error ?? "Profile JSON import failed.");
         }
     }
 
@@ -421,58 +460,46 @@ export default function Imports() {
                 }
             />
 
-            {importDiff ? (
-                <div
-                    role="status"
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm text-[color:var(--wf-accent-text)] tabular-nums"
-                >
-                    <span>
-                        Applied import diff: +{importDiff.newlyMasteredCount} mastered (XP claimed) · +{importDiff.newModsCount} owned mods · +{importDiff.newOwnedItemsCount} owned items
-                        {importDiff.newArcanesCount ? ` · +${importDiff.newArcanesCount} owned arcanes` : ""}
+            {importReceipt ? (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm text-[color:var(--wf-accent-text)] tabular-nums">
+                    <span role="status" aria-label="Import result">
+                        {importReceipt.changes.length
+                            ? `Applied import diff: ${importReceipt.source} · ${importReceipt.changes.join(" · ")}`
+                            : `Import complete: ${importReceipt.source} · No new changes`}
                     </span>
-                    <button type="button" className="text-xs underline underline-offset-2" onClick={() => setImportDiff(null)}>
-                        Dismiss
-                    </button>
+                    <WorkspaceAction onClick={() => setImportReceipt(null)} className="min-h-11">Dismiss</WorkspaceAction>
                 </div>
             ) : null}
 
-            {/* Unified Import Source Selector */}
             <WorkspaceCommandBar className="space-y-3 p-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[color:var(--wf-text-dim)]">
-                        Import Source Selector
-                    </div>
-                    <WorkspaceSegmented className="hidden flex-wrap md:flex">
-                        {SOURCE_CARDS.map((src) => (
-                            <WorkspaceSegmentedButton
-                                key={src.id}
-                                active={activeSource === src.id}
-                                onClick={() => changeSource(src.id)}
-                            >
-                                {src.label}
-                            </WorkspaceSegmentedButton>
-                        ))}
-                    </WorkspaceSegmented>
+                <div className="text-xs font-semibold uppercase tracking-wider text-[color:var(--wf-text-dim)]">
+                    Import source
                 </div>
-
-                <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4" role="tablist" aria-label="Import sources">
-                    {SOURCE_CARDS.map((src) => {
+                <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4" role="tablist" aria-label="Import source">
+                    {SOURCE_CARDS.map((src, index) => {
                         const active = activeSource === src.id;
                         return (
                             <button
                                 key={src.id}
                                 type="button"
                                 role="tab"
+                                id={`${sourceTabId}-tab-${src.id}`}
+                                aria-label={src.label}
                                 aria-selected={active}
+                                aria-controls={`${sourceTabId}-panel-${src.id}`}
+                                aria-describedby={`${sourceTabId}-description-${src.id}`}
+                                tabIndex={active ? 0 : -1}
+                                ref={(element) => { sourceTabs.current[src.id] = element; }}
                                 onClick={() => changeSource(src.id)}
+                                onKeyDown={(event) => handleSourceKey(event, index)}
                                 className={[
-                                    "flex flex-col items-start rounded-xl border p-3 text-left transition-colors",
+                                    "flex min-h-11 min-w-0 flex-col items-start rounded-xl border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]",
                                     active
                                         ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                                         : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]",
                                 ].join(" ")}
                             >
-                                <div className="flex w-full items-center justify-between gap-2">
+                                <span className="flex w-full flex-wrap items-center justify-between gap-2">
                                     <span className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{src.label}</span>
                                     <span
                                         className={[
@@ -484,8 +511,8 @@ export default function Imports() {
                                     >
                                         {src.badge}
                                     </span>
-                                </div>
-                                <span className="mt-1.5 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">
+                                </span>
+                                <span id={`${sourceTabId}-description-${src.id}`} className="mt-1.5 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">
                                     {src.summary}
                                 </span>
                             </button>
@@ -494,14 +521,14 @@ export default function Imports() {
                 </div>
             </WorkspaceCommandBar>
 
-            {/* Active workflow panel */}
-            <div role="tabpanel" aria-label={SOURCE_CARDS.find((s) => s.id === activeSource)?.label}>
-                {activeSource === "warframestat" && (
+            {SOURCE_CARDS.map(({ id }) => (
+                <div key={id} id={`${sourceTabId}-panel-${id}`} role="tabpanel" aria-labelledby={`${sourceTabId}-tab-${id}`} hidden={activeSource !== id}>
+                {id === "warframestat" && activeSource === id && (
                     <WorkspaceSection
                         title="WarframeStatus API Import"
                         subtitle="Step 1: Confirm your Account ID. Step 2: Fetch & review before/after changes. Step 3: Apply."
                     >
-                        <div className="space-y-4">
+                        <div className="space-y-4 [&_button]:min-h-11 [&_input[type=text]]:min-h-11 [&_select]:min-h-11">
                             <div className="grid gap-3 sm:grid-cols-2">
                                 <label className="block text-xs font-medium text-[color:var(--wf-text-muted)]">
                                     Warframe Account ID
@@ -550,12 +577,6 @@ export default function Imports() {
                             {apiError ? (
                                 <div role="alert" className="rounded-xl border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] px-3 py-2.5 text-sm text-[color:var(--wf-danger)]">
                                     {apiError}
-                                </div>
-                            ) : null}
-
-                            {apiStatus ? (
-                                <div role="status" className="rounded-xl border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-3 py-2.5 text-sm text-[color:var(--wf-success)]">
-                                    ✓ {apiStatus}
                                 </div>
                             ) : null}
 
@@ -620,12 +641,12 @@ export default function Imports() {
                     </WorkspaceSection>
                 )}
 
-                {activeSource === "profile-json" && (
+                {id === "profile-json" && activeSource === id && (
                     <WorkspaceSection
                         title="Official Profile JSON Import"
                         subtitle="Step 1: Open your platform's getProfileViewingData endpoint. Step 2: Upload or paste JSON to review diffs. Step 3: Apply."
                     >
-                        <div className="space-y-4">
+                        <div className="space-y-4 [&_button]:min-h-11 [&_input[type=text]]:min-h-11 [&_select]:min-h-11">
                             <div className="grid gap-3 sm:grid-cols-2">
                                 <label className="block text-xs font-medium text-[color:var(--wf-text-muted)]">
                                     Warframe Account ID
@@ -700,7 +721,7 @@ export default function Imports() {
                                     ref={jsonFileRef}
                                     type="file"
                                     accept="application/json,.json,text/html,.htm,.html"
-                                    aria-label="Select official profile JSON file"
+                                    aria-label="Select official profile JSON or HTML file"
                                     className="hidden"
                                     onChange={async (e) => {
                                         const input = e.currentTarget;
@@ -708,6 +729,8 @@ export default function Imports() {
                                         if (!file) return;
                                         const isCurrent = capturePreview();
                                         setPendingJsonPreview(null);
+                                        setJsonError(null);
+                                        setJsonBusy(true);
                                         try {
                                             assertFileSizeWithinImportLimit(file);
                                             const raw = await file.text();
@@ -715,6 +738,7 @@ export default function Imports() {
                                         } catch (error) {
                                             if (isCurrent()) setJsonError(error instanceof Error ? error.message : "Unable to read profile file.");
                                         } finally {
+                                            if (isCurrent()) setJsonBusy(false);
                                             input.value = "";
                                         }
                                     }}
@@ -726,9 +750,7 @@ export default function Imports() {
                                 <textarea
                                     value={jsonText}
                                     onChange={(e) => {
-                                        previewGeneration.current++;
-                                        setPendingJsonPreview(null);
-                                        setJsonBusy(false);
+                                        clearActivePreviews();
                                         setJsonText(e.target.value);
                                     }}
                                     placeholder='{"Results":[{"DisplayName":"...","PlayerLevel":...}]}'
@@ -762,12 +784,6 @@ export default function Imports() {
                             {jsonError ? (
                                 <div role="alert" className="rounded-xl border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] px-3 py-2.5 text-sm text-[color:var(--wf-danger)]">
                                     {jsonError}
-                                </div>
-                            ) : null}
-
-                            {jsonStatus ? (
-                                <div role="status" className="rounded-xl border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-3 py-2.5 text-sm text-[color:var(--wf-success)]">
-                                    ✓ {jsonStatus}
                                 </div>
                             ) : null}
 
@@ -832,7 +848,7 @@ export default function Imports() {
                     </WorkspaceSection>
                 )}
 
-                {activeSource === "alecaframe" && (
+                {id === "alecaframe" && activeSource === id && (
                     <Suspense
                         fallback={
                             <WorkspacePanel className="p-6 text-sm text-[color:var(--wf-text-muted)]">
@@ -840,12 +856,13 @@ export default function Imports() {
                             </WorkspacePanel>
                         }
                     >
-                        <AlecaFrameImport />
+                        <AlecaFrameImport onImportResult={setImportReceipt} />
                     </Suspense>
                 )}
 
-                {activeSource === "backup" && <ExportImport />}
-            </div>
+                {id === "backup" && activeSource === id && <ExportImport onImportResult={setImportReceipt} />}
+                </div>
+            ))}
         </div>
     );
 }

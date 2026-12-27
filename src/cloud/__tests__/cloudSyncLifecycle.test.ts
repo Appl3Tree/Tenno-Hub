@@ -115,7 +115,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { CloudBoundary } from "../CloudAccount";
 import { CloudSync, cloudSync, formatCloudErrorText } from "../cloudSync";
 import { useTrackerStore } from "../../store/store";
-import { getStorageScope, setStorageScope, storageKey, writeScopedState } from "../../store/scopedStorage";
+import { getStorageScope, readScopedState, setStorageScope, storageKey, writeScopedState } from "../../store/scopedStorage";
+import { loadHtml } from "../../test/htmlQuery";
 import { getStorageScopeEpoch, scopedBackupKey, subscribeStorageScope } from "../../store/scopedStorageCore";
 
 function state(credits: number, name = "", extraChars = 0): UserStateV2 {
@@ -178,6 +179,7 @@ describe("cloud progress lifecycle", () => {
         stop?.();
         stop = undefined;
         vi.unstubAllEnvs();
+        vi.useRealTimers();
     });
 
     it("round-trips multi-device revisions and rejects a stale writer", async () => {
@@ -284,6 +286,52 @@ describe("cloud progress lifecycle", () => {
         await vi.waitFor(() => expect(syncConflict.getSnapshot().phase).toBe("ready"));
         expect(await syncConflict.flush()).toBe(true);
         expect((await loadCloud("alice"))?.state.inventory.credits).toBe(40);
+    });
+
+    it("keeps pending account progress through conflict, sign-out, reauthentication, and auth revocation", async () => {
+        const guest = state(44, "Guest survives sign-out");
+        writeScopedState(null, guest);
+        const guestBefore = readScopedState(null);
+        await saveCloud("conflicting-account", state(100, "Initial cloud"), 0);
+
+        const deviceA = new CloudSync();
+        stop = deviceA.start();
+        await vi.waitFor(() => expect(mocks.getAuthCallback()).not.toBeNull());
+        signInAs("conflicting-account");
+        await vi.waitFor(() => expect(deviceA.getSnapshot().phase).toBe("ready"));
+        const deviceB = state(600, "Device B");
+        await saveCloud("conflicting-account", deviceB, 1);
+        useTrackerStore.getState().setCredits(275);
+        useTrackerStore.getState().addGoalItem("items:/Lotus/Types/Items/MiscItems/OrokinCell", 3);
+        const pending = readScopedState("conflicting-account");
+
+        expect(await deviceA.flush()).toBe(false);
+        expect(deviceA.getSnapshot()).toMatchObject({ phase: "choose", conflict: true, hasCloud: true });
+        expect(useTrackerStore.getState().state).toEqual(pending);
+        await deviceA.signOut();
+        expect(deviceA.getSnapshot()).toMatchObject({ phase: "guest", user: null });
+        expect(useTrackerStore.getState().state).toEqual(guestBefore);
+        expect(readScopedState("conflicting-account")).toEqual(pending);
+        expect(await loadCloud("conflicting-account")).toMatchObject({ revision: 2, state: { player: { displayName: "Device B" }, inventory: { credits: 600 } } });
+
+        useTrackerStore.getState().setPlatinum(27);
+        const guestWithEdit = readScopedState(null);
+        signInAs("conflicting-account");
+        await vi.waitFor(() => expect(deviceA.getSnapshot().phase).toBe("choose"));
+        expect(useTrackerStore.getState().state).toEqual(pending);
+        deviceA.choose("local");
+        expect(await deviceA.flush()).toBe(true);
+        expect(await loadCloud("conflicting-account")).toMatchObject({
+            revision: 3,
+            state: { inventory: { credits: 275 }, goals: [{ catalogId: "items:/Lotus/Types/Items/MiscItems/OrokinCell", qty: 3 }] },
+        });
+
+        // The auth provider can revoke the session without the app's Sign out button being used.
+        signInAs(null);
+        expect(getStorageScope()).toBeNull();
+        expect(deviceA.getSnapshot()).toMatchObject({ phase: "guest", user: null });
+        expect(useTrackerStore.getState().state).toEqual(guestWithEdit);
+        expect(readScopedState("conflicting-account")).toEqual(pending);
     });
 
     it("wipes multi-chunk cloud progress and local account cache via CloudSync.deleteCloudProgress while preserving guest", async () => {
@@ -506,9 +554,9 @@ describe("cloud progress lifecycle", () => {
                 throw Object.assign(new Error("Recent login needed"), { code: "auth/requires-recent-login" });
             });
             await expect(cloudSync.deleteAccount()).rejects.toMatchObject({ cloudErased: true });
-            const pendingHtml = renderToStaticMarkup(createElement(CloudBoundary, null, createElement("div", null, "app")));
-            expect(pendingHtml).toContain("Account deletion incomplete");
-            expect(pendingHtml).toContain("local data will not be re-uploaded");
+            const pendingHtml = loadHtml(renderToStaticMarkup(createElement(CloudBoundary, null, createElement("div", null, "app"))));
+            expect(pendingHtml('[role="status"]').text()).toContain("Account deletion incomplete");
+            expect(pendingHtml('[role="status"]').text()).toContain("local data will not be re-uploaded");
 
             // Now retry deletion, and simulate a fresh user signing in while deleteUser settles
             mocks.deleteUser.mockImplementationOnce(async () => {

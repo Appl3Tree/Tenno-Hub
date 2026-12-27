@@ -8,9 +8,9 @@
     "scope": "Implement Waves 0 and 1 in a dedicated local checkout. No deployment, production writes, or optional features approved."
   },
   "buildArtifact": {
-    "indexHtmlSha256": "b481462f8a7b4c0d0eabab3485170f2e95a7fe9cc8c0b247748be4151041c64d",
-    "distBytesMiB": 265.95,
-    "entryPreloadGzipBytes": 113898,
+    "indexHtmlSha256": "324646c6a84d61b41a032ae812e531995f90a283bf3e243f88eba21b219b6667",
+    "distBytesMiB": 265.99,
+    "entryPreloadGzipBytes": 113766,
     "lockfileSha256": "2af1383f1e671747e8401bf08f3eb5cb9915d0c2acee5828d1406103bb8a4426",
     "npmAuditProductionVulns": 0,
     "npmAuditAllVulns": 9,
@@ -39,22 +39,22 @@
       "wave_5": 12
     },
     "byEvidenceStatus": {
-      "verified": 45,
-      "confirmed-static": 11,
-      "needs-proof": 7,
-      "measured": 5,
+      "verified": 62,
+      "confirmed-static": 2,
+      "needs-proof": 1,
+      "measured": 3,
       "blocked": 3,
       "deferred": 1,
       "historical": 2,
       "proposal": 4
     },
     "byState": {
-      "verified": 43,
-      "open": 19,
-      "in-progress": 3,
+      "verified": 59,
+      "open": 4,
+      "in-progress": 1,
       "blocked": 3,
       "deferred": 1,
-      "verified-client-infra-hold": 5,
+      "verified-client-infra-hold": 6,
       "proposed": 4
     }
   },
@@ -83,8 +83,8 @@
       "persona": "developer",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "build-planner",
       "title": "Build share scope and reproducibility",
@@ -96,15 +96,16 @@
       "acceptance": "Disclose V1 scope, define compatibility and a versioned bounded format before replication. Round-trip legal rank/capacity, Exilus/stance/polarity and objective/context where claimed; intentionally exclude personal inventory/history; retain existing V1 ingress and decode limits.",
       "dependsOn": [
         "SEC-008"
-      ]
+      ],
+      "verificationReceipt": "Published bounded versioned SharedBuildPayloadV2 (z2./u2.) in modBuilderShare.ts and modBuilderEncounterSection.tsx with explicit V1/V2 scope disclosures, stripping location.search query strings and blocking personal inventory/custom Rivens/saved history/account IDs while retaining bounded V1 decode compatibility (8 KiB encoded / 16 KiB decompressed). Verified via modBuilderShare.test.ts, modBuilderSlotsA11y.test.ts, dossierCrossRefs.test.ts, and Playwright 'QA-002/DEV-002/PERF-008 build planner keyboard, V2/V1 share, and coalesced sim' in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "DEV-003",
       "persona": "developer",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "system",
       "title": "Bind applied import diff to operation",
@@ -117,7 +118,8 @@
       "acceptance": "Changing form/local state shows no applied banner; real changed categories shown once with source, status and refresh. Preview, cancel, rejected/mismatched or unchanged replay never claim applied changes.",
       "dependsOn": [
         "SEC-007"
-      ]
+      ],
+      "verificationReceipt": "Bound applied import receipt in Imports.tsx, ExportImport.tsx, AlecaFrameImport.tsx, and profileImportDiff.ts to concrete completed import operations (before/after snapshot diff with source label, status, and unchanged-replay distinction); form edits (Account ID/Platform), preview, cancel, and account-mismatch rejections never emit an applied diff. Verified via profileImportDiff.test.ts, importsAndSystem.test.ts, and Playwright 'DEV-003/QA-004/QA-010 local preview, apply, and exact restore' in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "DEV-004",
@@ -328,8 +330,8 @@
       "persona": "developer",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "system",
       "title": "Recoverable support and diagnostics",
@@ -339,7 +341,8 @@
       ],
       "summary": "Clipboard fallback and export guard errors need actual visible downloadable/copyable support rather than instructions or uncaught failure.",
       "acceptance": "Clipboard denied \u2192 redacted actionable selection/download; large export bound; invalid source ID fails with actionable UI, not a substituted snapshot.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Settings Troubleshooting renders selectable redacted JSON fallback + matching file download when navigator.clipboard.writeText rejects (zero accountId/displayName leakage); Diagnostics bounds JSON exports with assertTextWithinImportLimit and rejects malformed/unknown source IDs with role='alert' guidance instead of substituted snapshots. Verified via importsAndSystem.test.ts and Playwright 'DEV-014/PERF-009 support download and deferred diagnostics' in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "DEV-015",
@@ -386,8 +389,8 @@
       "persona": "developer",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "relic-planner",
       "title": "Relic pagination and planner precision",
@@ -398,15 +401,16 @@
       ],
       "summary": "Filter changes after Show More can keep a large visible count; price, drop/refinement calculations and availability need scope-aware acceptance.",
       "acceptance": "Test 36-row paging reset/thumb focus after filter, zero/negative/adjusted trace cap, exact four-reward probability, empty quote vs 0, bounded multi-relic ranking.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Relics.tsx resets 36-row paging on every filter/search change and focuses the first newly revealed card heading on Show More; VoidTraceCalc.tsx enforces MR-derived trace cap with explicit invalid/adjusted feedback (0/-1/1701), exact four-player radshare probability (34.39% per run, 56.95% in 2 runs), and distinguishes unpriced ('No recent quote') from explicit 0p quotes (including RelicRewardsPanel.tsx); RelicFarming.tsx preserves bounded multi-relic ranking. Verified via voidTraceCalc.test.ts, RelicRewardsPanel.test.ts, farmingAndRelicsPerfA11y.test.ts, and Playwright 'DEV-017/QA-008 relic pagination, refinement and trace odds' in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "DEV-018",
       "persona": "developer",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "minigames",
       "title": "Preserve legal Portau/Komi input state",
@@ -418,7 +422,8 @@
       "acceptance": "Finite non-negative integer scores/trades, invalid move does not mutate history, prior draw/trade restored on undo, both board sizes and terminal states, game hints expressed as local assumptions.",
       "dependsOn": [
         "WF-007"
-      ]
+      ],
+      "verificationReceipt": "Hardened KomiSolver (5x5 and 9x9, ko/suicide/terminal checks never mutate move history, full undo) and PortauSolver (finite non-negative integer score/trade invariants, joker capture without points, paid trade -1, draw/trade undo history stack, practice reset isolated from manual state). Verified via komiSolver.test.ts, portauSolver.test.ts, PortauSolver.test.ts, miniGamesA11yAndState.test.ts, and Playwright 'QA-003/DEV-018/WF-007 keyboard mini-games and undo' in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "UX-001",
@@ -574,8 +579,8 @@
       "persona": "designer",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "measured",
-      "state": "in-progress",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 3,
       "owner": "responsive-design",
       "title": "Responsive maps, boards and grids",
@@ -589,7 +594,7 @@
       "dependsOn": [
         "QA-003"
       ],
-      "verificationReceipt": "Partial Wave 3 browser measurements recorded in docs/master-audit/inventory/wave3-browser-receipt.json ('UX-008 320px narrow reflow, landscape support, and keyboard map/board accessibility'): 0px horizontal overflow at 320x640 and 640x360 across Star Chart, Komi Solver, and Portau Solver; ArrowRight focus movement inside Komi [role='grid']; Portau 'All 13 Portau rank slots' group rendered. Kept in-progress pending live interaction checks for Star Chart Quick Jump/List alternatives, mobile keyboard/fixed-surface non-occlusion, and Wave 4 dependency QA-003 (Komi ARIA row/gridcell hierarchy and full Portau non-drag move parity)."
+      "verificationReceipt": "Completed across Wave 3 + Wave 4: 0px horizontal overflow at 320x640, 640x360, and 320x800 across Chromium/Firefox/WebKit (wave3-browser-receipt.json + wave4-probe320-{chromium,firefox,webkit}.json); Playwright 'UX-008 Quick Jump and List with compact touch viewport' in docs/master-audit/inventory/wave4-browser-receipt.json verified Quick Jump and List alternatives to E Prime with emulated touch, reduced 390x420 viewport non-occlusion on search and inspector Close, and Escape focus restoration; QA-003 verified Komi row/gridcell hierarchy and full Portau non-drag move parity. Physical hardware keyboard/touch remains a manual release receipt per MASTER_PLAN."
     },
     {
       "id": "WF-001",
@@ -776,8 +781,8 @@
       "persona": "warframe-veteran",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "rules-guidance",
       "title": "Mini-game rules, estimates and wording",
@@ -789,7 +794,8 @@
       ],
       "summary": "A1 advice and hidden CPU/hand assumptions are bounded; no legal move under model is not confirmation of an in-game draw.",
       "acceptance": "Capture modeled sequence/error cases, visible deck eligibility, estimate/seed/no-deterministic-proof wording, remove unjustified guarantees. Every practice mode can reset without corrupting manual tracking.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Framed Komi A1 line, win-estimate percentages, and Portau rollout odds as local heuristic assumptions (capped non-immediate Komi estimates, visible deck eligibility, modeled-lock wording without claiming unverified in-game draw rules) and isolated Practice vs CPU reset from manual match tracking. Verified via komiSolver.test.ts, portauSolver.test.ts, miniGamesA11yAndState.test.ts, and Playwright 'QA-003/DEV-018/WF-007 keyboard mini-games and undo' in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "WF-008",
@@ -815,8 +821,8 @@
       "persona": "warframe-veteran",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "build-model",
       "title": "Shared damage and optimizer model evidence",
@@ -829,7 +835,8 @@
       "acceptance": "Keep exact objective/capacity/rank fixtures and compare only shared inputs. Prove migration, quantization, element order, model boundaries and target scoring; don't treat non-improving neighbors as proof of global best.",
       "dependsOn": [
         "PERF-008"
-      ]
+      ],
+      "verificationReceipt": "Added deterministic shared-model evidence suite in src/domain/logic/__tests__/sharedDamageModelEvidence.test.ts covering Damage 3.0 1/32 quantization, slot-order + innate HCET elemental combination, capacity/rank/polarity legality, legacy objective/build migration, and bounded target-pool scoring disclosures without adding per-weapon/per-mod mechanics (WF-008 preserved). Verified 5/5 passing in 31ms alongside full Wave 4 Vitest suite (20/20 files, 160/160 tests)."
     },
     {
       "id": "WF-010",
@@ -962,8 +969,8 @@
       "persona": "performance",
       "tier": "must-fix",
       "priority": "P1",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "planning",
       "title": "Farming collapsed Targeted eager fetches, 8-bucket LRU thrash & duplicate SummaryRail",
@@ -973,7 +980,8 @@
       ],
       "summary": "Collapsed Targeted rows mount ItemAcquisitionMethods + 300ms route loaders, thrashing MAX_CACHED_BUCKETS=8 into duplicate SHA-256/gunzip/JSON.parse decodes; PlannerSummaryRail mounts twice; Farm Right Now lacks expiry ticks.",
       "acceptance": "Gate SourceRouteDetails behind disclosure expansion, separate inFlight from settled LRU raised to 32-64 buckets, render single viewport-gated PlannerSummaryRail, and add 30s expiry ticks + useDeferredValue(query). 25-goal test triggers 0 collapsed dossier fetches and 0 duplicate decodes.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Gated TargetedRoutes/ItemAcquisitionMethods behind RouteDisclosure expansion in Requirements.tsx (0 collapsed bucket requests), separated inFlight deduplication from settled LRU raised to 48 buckets in acquisitionBucketLoader.ts, rendered single viewport-gated PlannerSummaryRail (desktop 1 / mobile 1), added 30s expiry ticks in FarmRightNowPanel + farmRightNow.ts, and deferred search query with useDeferredValue. Verified via acquisitionBucketLoader.test.ts, farmingAndRelicsPerfA11y.test.ts (25-goal collapsed test), and Playwright 'PERF-006/QA-008 collapsed acquisition and source filter focus' in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "PERF-007",
@@ -1000,8 +1008,8 @@
       "persona": "performance",
       "tier": "must-fix",
       "priority": "P1",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "worker-platform",
       "title": "Encounter worker unmount/timeout sync UI-thread fallback, unbounded slider queue & full-catalog cache key",
@@ -1013,15 +1021,16 @@
       ],
       "summary": "disposeEncounterSimWorker() on unmount rejects pending jobs into .catch(() => simulateExpectedWeaponEncounter(input)) synchronously on main thread (same freeze on timeout); slider edits queue unbounded FIFO sims; cache key JSON.stringifies full mod catalogs; 45s timeout is per-job not per-run.",
       "acceptance": "Never run sync fallback on dispose/supersede/timeout (respawn worker on timeout); coalesce to 1 active + 1 latest encounter sim; compact cache key; enforce shared wall-clock deadline; isolate 500ms progress timer in leaf component.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Removed sync UI-thread fallback on dispose/supersede/timeout in modBuilderMath.ts/modBuilderCalculationsHook.ts (respawns fresh worker on timeout), coalesced encounter simulation queue to 1 active + 1 latest request with compact buildCompactEncounterKey (<256 chars), enforced one shared wall-clock deadlineAtMs end-to-end across optimizerWorkerPool.ts, pre-apply yields, post-apply explainBuildAsync (cancels withheld rAF at deadline), and post-apply estimateGalvanizedPerStatusKillRateAsync (caps queued and active encounter jobs to remaining deadlineAtMs instead of independent 15s budgets, reporting a distinct post-apply notice while clearing optimizing=false), and isolated the 500ms elapsed timer in OptimizerProgress leaf component. Verified via modBuilderWorkerCoalesce.test.ts (including pre-apply and post-apply withheld-rAF and Galvanized deadline regressions), modBuilderReviewFixes.test.ts, optimizerWorkerPool.test.ts, and Playwright 'QA-002/DEV-002/PERF-008' in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "PERF-009",
       "persona": "performance",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "minigames",
       "title": "Komi per-render JSON.stringify, synchronous 9x9 rollouts, Mods O(n^2) init & Diagnostics 3s mount",
@@ -1035,7 +1044,8 @@
       "acceptance": "Offload Komi/Portau rollouts to a shared solver worker with typed-array group scans and memoized key; single-pass O(n) Mods family map; lazy-mount Diagnostics sections (<500ms initial mount).",
       "dependsOn": [
         "PERF-001"
-      ]
+      ],
+      "verificationReceipt": "Offloaded Komi/Portau rollouts to shared src/workers/miniGameSolver.worker.ts (11.49 kB chunk) via miniGameSolverClient.ts with typed-array group scans and memoized position keys (0 main-thread rollouts when Worker exists); replaced Mods.tsx O(n^2) family scan with single-pass O(n) Map; lazy-mounted Diagnostics.tsx sections behind dynamic imports. Verified via miniGamesA11yAndState.test.ts, komiSolver.test.ts, portauSolver.test.ts, importsAndSystem.test.ts, and Playwright 'DEV-014/PERF-009' measuring 353ms Diagnostics landing (<500ms budget) with 0 eager audit bundle fetches in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "PERF-010",
@@ -1087,8 +1097,8 @@
       "persona": "qa-a11y",
       "tier": "must-fix",
       "priority": "P1",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "build-planner",
       "title": "Keyboard and named actions in build slots",
@@ -1101,15 +1111,16 @@
       "acceptance": "Independent native reachable selection/exclude, named clear/delete, slot chooser, rank/polarity keyboard+touch routing, drag alternative; no nested buttons or hidden Tab destinations.",
       "dependsOn": [
         "QA-001"
-      ]
+      ],
+      "verificationReceipt": "Eliminated nested interactive controls across modBuilderPanels.tsx and modBuilderSlotsSection.tsx (0 nested buttons/inputs), split mod equip and exclude into sibling native buttons, made Arcane slot + removal native keyboard buttons with Escape focus restoration, moved Share/Import form out of ARIA menu into a native Tab disclosure, added keyboard-only 'Reorder mods' drag alternative, and associated Weapon Rank/Mastery Rank/Valence Bonus labels via htmlFor/id in modBuilderWeaponConfigPanel.tsx. Verified via modBuilderSlotsA11y.test.ts and Playwright 'QA-002/DEV-002/PERF-008' in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "QA-003",
       "persona": "qa-a11y",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "minigames",
       "title": "Komi grid and Portau drag alternative",
@@ -1119,15 +1130,16 @@
       ],
       "summary": "Komi grid declares grid semantic but lacks required accessible row/cell hierarchy; board and drag interactions need equivalent controls and status.",
       "acceptance": "Choose proper grid or group; test keyboard movement/valid and disabled action and announced coordinates; non-drag path for every legal Portau move/state change.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Implemented full ARIA grid -> row -> gridcell hierarchy with roving arrow-key navigation, coordinate labels, and live status announcements for ko/disabled points in KomiSolver.tsx (5x5 and 9x9), plus complete non-drag keyboard move/capture/placement/trade selection region with status announcements in PortauSolver.tsx. Verified via miniGamesA11yAndState.test.ts and Playwright 'QA-003/DEV-018/WF-007 keyboard mini-games and undo' in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "QA-004",
       "persona": "qa-a11y",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "system",
       "title": "One Imports source/selection semantics",
@@ -1140,7 +1152,8 @@
       "acceptance": "One discoverable source group at each size; ARIA tabs/panels+keys or native disclosure, labelled paste/file choices, clear keyboard preview/apply/cancel focus before state changes.",
       "dependsOn": [
         "QA-001"
-      ]
+      ],
+      "verificationReceipt": "Unified Imports.tsx onto a single responsive ARIA tablist ('Import source', 4 tabs with ArrowRight/ArrowLeft/Home/End roving keyboard navigation) across both 1280x720 and 390x844, labeled paste/file inputs in Imports.tsx/ExportImport.tsx/AlecaFrameImport.tsx, and enforced Cancel-first focus + Escape restoration on destructive Replace alertdialog. Verified via importsAndSystem.test.ts and Playwright 'DEV-003/QA-004/QA-010' in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "QA-005",
@@ -1205,8 +1218,8 @@
       "persona": "qa-a11y",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 4,
       "owner": "planning-accessibility",
       "title": "Relic/Farming disclosure and filter state",
@@ -1219,15 +1232,16 @@
       "acceptance": "Programmatic selected/expanded, Esc/outside click and parent focus; duplicate same-tier recommendation action not misleading; typing focus visible in dark/light.",
       "dependsOn": [
         "QA-001"
-      ]
+      ],
+      "verificationReceipt": "Wired programmatic aria-pressed on Relics refinement groups, aria-expanded/aria-controls + Escape/parent-focus restoration on Relics reward disclosures and Requirements Customize Sources popover, deduplicated same-tier recommendation actions, and ensured visible focus indicators in dark and light themes. Verified via farmingAndRelicsPerfA11y.test.ts and Playwright 'PERF-006/QA-008' + 'DEV-017/QA-008' in docs/master-audit/inventory/wave4-browser-receipt.json."
     },
     {
       "id": "QA-009",
       "persona": "qa-a11y",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "measured",
-      "state": "in-progress",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 1,
       "owner": "qa",
       "title": "WCAG 2.2 AA 2.5.8 target size (<24x24px) & 320px reflow verification",
@@ -1245,15 +1259,15 @@
         "UX-003",
         "UX-008"
       ],
-      "verificationReceipt": "Wave 1 target fixes verified live: Inventory checkboxes, Mods/Arcanes WikiLink (24x24), InfoHint (24x24), Dashboard Daily Reset (90x26), MissionFocus Plan/Mark Done (>=26px), resetTrackerPanels pills (>=24x24), PortauSolver 390x844 mounted board rank buttons (25.1x72.8px, overflow-x:auto rail), and 320x800 reflow probe (36/36 passed; docs/master-audit/inventory/wave01-probe320-receipt.json). Kept in-progress pending Wave 4 dependency UX-008."
+      "verificationReceipt": "Target fixes verified live (>=24x24px across Inventory/Mods/Arcanes/InfoHint/Dashboard/resetTrackerPanels/PortauSolver, min-h-11 on Wave 4 controls) plus UX-008 closed and cross-engine 320x800 reflow probes executed across all 24 routes x Dark/Light x Beginner/Veteran: Chromium 161 96/96 passed (wave4-probe320-chromium.json), WebKit 27.2 96/96 passed (wave4-probe320-webkit.json), and Firefox 162.0.1 96/96 cells had 0px bodyOverflow/surfaceOverflow and 0 duplicateIds (wave4-probe320-firefox.json; Firefox logs a non-layout console CSP warning on Zod v4's caught JIT feature probe, tracked separately under QA-007)."
     },
     {
       "id": "QA-010",
       "persona": "qa-a11y",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified-client-infra-hold",
       "wave": 4,
       "owner": "qa",
       "title": "Verify operation-state branches for local and cloud",
@@ -1267,7 +1281,8 @@
       "acceptance": "Test synthetic staging tenants, migration/no ID mismatch writes, backup \u2192 apply \u2192 reload \u2192 restore, no dynamic import blind state switch, two devices/revoke/recovery after least-privilege review.",
       "dependsOn": [
         "SEC-007"
-      ]
+      ],
+      "verificationReceipt": "Client/local + mocked-cloud branches verified: backup -> merge -> reload -> confirmed replace -> reload exact restore, account-ID mismatch rejection without write, stale scope/file-picker discard, pristine-guest first merge ignoring ephemeral ui state (progressPack.ts), and synthetic two-device/revocation/corruption/rollback cloud lifecycle (cloudSyncLifecycle.test.ts, importsAndSystem.test.ts, progressPack.test.ts, and Playwright 'DEV-003/QA-004/QA-010' in docs/master-audit/inventory/wave4-browser-receipt.json). Held as verified-client-infra-hold pending live Firebase Emulator (npm run test:firebase-emulators) and authenticated two-device staging Firebase/Drive run after SEC-001/SEC-002/SEC-007 infra deployment."
     },
     {
       "id": "SEC-001",

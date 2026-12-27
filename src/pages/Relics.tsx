@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { useShallow } from "zustand/react/shallow";
 import IconCommon from "../assets/rarity/IconCommon.png";
 import IconRare from "../assets/rarity/IconRare.png";
@@ -41,11 +41,12 @@ import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRe
 import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import { useVaultTraderData } from "../lib/useVaultTraderData";
 import { getPendingRelicSearch } from "../store/starChartNav";
-import { useWorldStateData } from "../lib/useWorldStateData";
+import { useWorldStateData, useWorldStateNow } from "../lib/useWorldStateData";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { isWorldStateEntryActive, type Fissure, type VaultTrader } from "../lib/worldStateCache";
 import { RelicAcquisitionMethods } from "../components/acquisition/RelicAcquisitionMethods";
 import { InfoHint } from "../ui/components/InfoHint";
+import { hasOpenAccessibleDialogs } from "../ui/hooks/useAccessibleDialog";
 import { RelicRewardLink } from "./relics/RelicRewardName";
 import {
     WorkspaceCommandBar,
@@ -65,6 +66,7 @@ const EMPTY_NUMBER_RECORD: Record<string, number> = {};
 const EMPTY_LIST: never[] = [];
 const RELIC_NAME_COLLATOR = new Intl.Collator();
 const RELIC_VISIBLE_PAGE_SIZE = 36;
+const FOCUS_CLASS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]";
 
 let cachedSortedAllRelics: RelicEntry[] | null = null;
 function getSortedAllRelics(): RelicEntry[] {
@@ -95,6 +97,16 @@ const ERA_FILTERS = ["all", "lith", "meso", "neo", "axi", "requiem"] as const;
 type EraFilter = typeof ERA_FILTERS[number];
 type PlannerTab = "goals" | "farming" | "traces";
 type FissureDifficultyFilter = "all" | "normal" | "steelPath";
+
+type RelicFilters = {
+    era: EraFilter;
+    goalOnly: boolean;
+    search: string;
+    showVaulted: boolean;
+    ownedOnly: boolean;
+};
+
+const BROWSE_ALL_FILTERS: RelicFilters = { era: "all", goalOnly: false, search: "", showVaulted: true, ownedOnly: false };
 
 const RARITY_ICONS: Record<RelicRarity, string> = { Rare: IconRare, Uncommon: IconUncommon, Common: IconCommon };
 const RARITY_RANK: Record<RelicRarity, number> = { Rare: 3, Uncommon: 2, Common: 1 };
@@ -177,7 +189,7 @@ function RewardRow({
     const marketPrice = !isForma && marketIndex
         ? lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName })
         : null;
-    const validQuote = marketPrice && marketPrice.avgPrice !== null && marketPrice.avgPrice > 0 ? marketPrice : null;
+    const price = marketPrice?.avgPrice;
 
     return (
         <div
@@ -215,15 +227,15 @@ function RewardRow({
                         {ducats}D
                     </span>
                 ) : null}
-                {validQuote ? (
+                {marketPrice && price != null && price >= 0 ? (
                     <a
-                        href={validQuote.marketUrl}
+                        href={marketPrice.marketUrl}
                         target="_blank"
                         rel="noreferrer"
-                        title={`${quoteIsStale ? "Stale observed quote — " : "Observed quote — "}${formatMarketPriceTooltip(validQuote, marketIndex?.generatedAtIso)}`}
-                        className="rounded border border-[color:var(--wf-accent-border)]/60 bg-[color:var(--wf-accent-soft)] px-1 py-px text-[10px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                        title={`${quoteIsStale ? "Stale observed quote — " : "Observed quote — "}${formatMarketPriceTooltip(marketPrice, marketIndex?.generatedAtIso)}`}
+                        className={`inline-flex min-h-11 items-center rounded border border-[color:var(--wf-accent-border)]/60 bg-[color:var(--wf-accent-soft)] px-1 text-[10px] font-semibold text-[color:var(--wf-accent-text)] hover:underline sm:min-h-6 ${FOCUS_CLASS}`}
                     >
-                        ~{formatPlatPrice(validQuote.avgPrice!)}{quoteIsStale ? "*" : ""}
+                        ~{formatPlatPrice(price)}{quoteIsStale ? "*" : ""}
                     </a>
                 ) : null}
                 <span className="text-[color:var(--wf-text-muted)]" title={`Single-relic ${refinement} drop chance`}>
@@ -245,6 +257,7 @@ function getRefinementInventoryIds(relicKey: string): Array<{ tier: RefinementTi
 
 function RelicCard({
     relic,
+    headingRef,
     goalItems,
     availability,
     ownedCount,
@@ -262,6 +275,7 @@ function RelicCard({
     rewardLookup,
 }: {
     relic: RelicEntry;
+    headingRef?: Ref<HTMLHeadingElement>;
     goalItems: Set<string>;
     availability: RelicAvailabilityStatus;
     ownedCount: number;
@@ -285,6 +299,10 @@ function RelicCard({
         setLocalExpanded(null);
     }
     const expanded = localExpanded ?? showAllByDefault;
+    const headingId = useId();
+    const recommendationId = useId();
+    const otherRewardsId = useId();
+    const rewardTriggerRef = useRef<HTMLButtonElement>(null);
 
     const [refinement, setRefinement] = useState<RefinementTier>("Intact");
     const refinementIds = getRefinementInventoryIds(relic.key);
@@ -310,17 +328,13 @@ function RelicCard({
     const squadEff = rarestTarget ? calculateRelicEfficiency(refinement, rarestTarget.rarity, 4) : null;
     const expectedDucats = expectedDucatsPerRelic(relic.rewards, refinement, rewardLookup);
     const intactDucats = refinement === "Intact" ? expectedDucats : expectedDucatsPerRelic(relic.rewards, "Intact", rewardLookup);
-    const rawExpectedPlat = marketIndex ? expectedPlatPerRelic(relic.rewards, refinement, rewardLookup) : null;
-    const expectedPlat = rawExpectedPlat && rawExpectedPlat.expectedPlat > 0 ? rawExpectedPlat : null;
-    const rawIntactPlat = marketIndex && refinement !== "Intact" ? expectedPlatPerRelic(relic.rewards, "Intact", rewardLookup) : expectedPlat;
-    const intactPlat = rawIntactPlat && rawIntactPlat.expectedPlat > 0 ? rawIntactPlat : null;
-    const rawRelicMarketPrice = marketIndex
+    const expectedPlat = marketIndex ? expectedPlatPerRelic(relic.rewards, refinement, rewardLookup) : null;
+    const intactPlat = marketIndex && refinement !== "Intact" ? expectedPlatPerRelic(relic.rewards, "Intact", rewardLookup) : null;
+    const relicMarketPrice = marketIndex
         ? lookupMarketPrice(marketIndex, { name: `${relic.displayName} ${refinement}` })
           ?? lookupMarketPrice(marketIndex, { name: `${relic.displayName} Intact` })
         : null;
-    const relicMarketPrice = rawRelicMarketPrice && rawRelicMarketPrice.avgPrice !== null && rawRelicMarketPrice.avgPrice > 0
-        ? rawRelicMarketPrice
-        : null;
+    const quotedRelicPrice = relicMarketPrice?.avgPrice;
     const { isStale: quoteIsStale, snapshotLabel } = getObservedMarketQuoteFreshness(marketIndex, now);
 
     const resurgenceCountdown = formatCountdown(vaultTrader?.expiry, now);
@@ -335,6 +349,7 @@ function RelicCard({
 
     return (
         <article
+            aria-labelledby={headingId}
             className={`flex min-w-0 flex-col rounded-2xl border p-4 shadow-[var(--wf-shadow-panel)] ${
                 availability === "vaulted" || availability === "retired"
                     ? "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
@@ -351,7 +366,7 @@ function RelicCard({
                 <span className={`shrink-0 rounded-md border px-2 py-1 text-[10px] font-bold uppercase ${tierClass(relic.tier)}`}>
                     {relic.tier}
                 </span>
-                <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                <h3 id={headingId} ref={headingRef} tabIndex={-1} className={`min-w-0 flex-1 truncate rounded text-sm font-semibold text-[color:var(--wf-text-strong)] ${FOCUS_CLASS}`}>
                     {highlight(relic.displayName, search)}
                 </h3>
                 <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${availabilityClass(availability)}`}>
@@ -444,7 +459,7 @@ function RelicCard({
                             No recent quote
                         </span>
                     )}
-                    {relicMarketPrice ? (
+                    {relicMarketPrice && quotedRelicPrice != null && quotedRelicPrice >= 0 ? (
                         <a
                             href={relicMarketPrice.marketUrl}
                             target="_blank"
@@ -452,20 +467,22 @@ function RelicCard({
                             title={`Observed unopened relic quote — ${formatMarketPriceTooltip(relicMarketPrice, marketIndex?.generatedAtIso)}`}
                             className="text-[color:var(--wf-text-muted)] underline-offset-2 hover:text-[color:var(--wf-accent-text)] hover:underline"
                         >
-                            Relic ~{formatPlatPrice(relicMarketPrice.avgPrice!)}{quoteIsStale ? "*" : ""}
+                            Relic ~{formatPlatPrice(quotedRelicPrice)}{quoteIsStale ? "*" : ""}
                         </a>
                     ) : null}
                 </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                <span className="mr-0.5 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Refinement</span>
+            <div role="group" aria-label={`Refinement for ${relic.displayName}`} className="mt-3 flex flex-wrap items-center gap-1.5">
+                <span aria-hidden="true" className="mr-0.5 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Refinement</span>
                 {REFINEMENT_DEFINITIONS.map((entry) => (
                     <button
                         key={entry.tier}
                         type="button"
+                        aria-pressed={refinement === entry.tier}
+                        aria-describedby={recommendation?.tier === entry.tier ? recommendationId : undefined}
                         onClick={() => setRefinement(entry.tier)}
-                        className={`min-h-10 rounded-full border px-2.5 text-xs transition-colors ${
+                        className={`min-h-11 rounded-full border px-2.5 text-xs transition-colors ${FOCUS_CLASS} ${
                             refinement === entry.tier
                                 ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] font-semibold text-[color:var(--wf-selection-text)]"
                                 : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]"
@@ -475,14 +492,9 @@ function RelicCard({
                     </button>
                 ))}
                 {recommendation ? (
-                    <button
-                        type="button"
-                        title={recommendation.reason}
-                        onClick={() => setRefinement(recommendation.tier)}
-                        className="min-h-10 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 text-xs font-semibold text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)]"
-                    >
-                        Use {recommendation.tier}
-                    </button>
+                    <span id={recommendationId} title={recommendation.reason} className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-1 text-xs font-semibold text-[color:var(--wf-accent-text)]">
+                        Recommended: {recommendation.tier}<span className="sr-only">. {recommendation.reason}</span>
+                    </span>
                 ) : null}
             </div>
 
@@ -518,35 +530,43 @@ function RelicCard({
                     </div>
                 ) : null}
                 {otherRewards.length > 0 ? (
-                    <button
-                        type="button"
-                        onClick={() => setLocalExpanded((value) => !(value ?? showAllByDefault))}
-                        className="min-h-10 px-1 text-xs font-medium text-[color:var(--wf-text-muted)] underline underline-offset-2 hover:text-[color:var(--wf-text-strong)]"
-                    >
-                        {expanded ? "Hide other possible rewards" : `Show ${otherRewards.length} other possible rewards`}
-                    </button>
-                ) : null}
-                {expanded ? (
-                    <div className="space-y-1">
-                        {otherRewards.map((reward, index) => (
-                            <RewardRow
-                                key={`other-${reward.itemName}-${index}`}
-                                reward={reward}
-                                refinement={refinement}
-                                goal={false}
-                                search={search}
-                                marketIndex={marketIndex}
-                                rewardLookup={rewardLookup}
-                                ownedRewardCount={reward.catalogId ? getOwnedCountForCatalogId(reward.catalogId, inventoryState) : 0}
-                                quoteIsStale={quoteIsStale}
-                            />
-                        ))}
+                    <div onKeyDown={(event) => {
+                        if (!expanded || event.key !== "Escape" || event.defaultPrevented || hasOpenAccessibleDialogs()) return;
+                        event.preventDefault();
+                        setLocalExpanded(false);
+                        rewardTriggerRef.current?.focus();
+                    }}>
+                        <button
+                            ref={rewardTriggerRef}
+                            type="button"
+                            aria-expanded={expanded}
+                            aria-controls={otherRewardsId}
+                            onClick={() => setLocalExpanded((value) => !(value ?? showAllByDefault))}
+                            className={`min-h-11 rounded px-1 text-xs font-medium text-[color:var(--wf-text-muted)] underline underline-offset-2 hover:text-[color:var(--wf-text-strong)] ${FOCUS_CLASS}`}
+                        >
+                            {expanded ? "Hide other possible rewards" : `Show ${otherRewards.length} other possible rewards`}
+                        </button>
+                        <div id={otherRewardsId} hidden={!expanded} className="space-y-1">
+                            {expanded && otherRewards.map((reward, index) => (
+                                <RewardRow
+                                    key={`other-${reward.itemName}-${index}`}
+                                    reward={reward}
+                                    refinement={refinement}
+                                    goal={false}
+                                    search={search}
+                                    marketIndex={marketIndex}
+                                    rewardLookup={rewardLookup}
+                                    ownedRewardCount={reward.catalogId ? getOwnedCountForCatalogId(reward.catalogId, inventoryState) : 0}
+                                    quoteIsStale={quoteIsStale}
+                                />
+                            ))}
+                        </div>
                     </div>
                 ) : null}
             </div>
 
             <details className="mt-auto border-t border-[color:var(--wf-border-subtle)] pt-3">
-                <summary className="flex min-h-10 cursor-pointer items-center text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)]">
+                <summary className={`flex min-h-11 cursor-pointer items-center rounded text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)] ${FOCUS_CLASS}`}>
                     Where to farm
                 </summary>
                 <div className="mt-2">
@@ -640,11 +660,7 @@ export default function RelicPlanner() {
         [marketIndex],
     );
     const { spoilerProtection } = useFarmingPlannerPreferences();
-    const [now, setNow] = useState(() => Date.now());
-    useEffect(() => {
-        const timer = window.setInterval(() => setNow(Date.now()), 30_000);
-        return () => window.clearInterval(timer);
-    }, []);
+    const now = useWorldStateNow(30_000);
 
     const { goals, inventory, completedPrereqs, syndicates, masteryRank, nodeCompleted, railjackIntrinsics, setCount } = useTrackerStore(
         useShallow((state) => ({
@@ -705,27 +721,33 @@ export default function RelicPlanner() {
         () => [...stockRecordedByKey.values()].some(Boolean),
         [stockRecordedByKey],
     );
-    const [visibleLimit, setVisibleLimit] = useState(RELIC_VISIBLE_PAGE_SIZE);
-
     const [tab, setTab] = useState<PlannerTab>("goals");
     const [farmingSelectedKeys, setFarmingSelectedKeys] = useState<Set<string>>(new Set());
-    const [era, setEra] = useState<EraFilter>("all");
-    const [search, setSearch] = useState("");
-    const [goalOnly, setGoalOnly] = useState(goalKeys.size > 0);
-    const [showVaulted, setShowVaulted] = useState(false);
-    const [ownedOnly, setOwnedOnly] = useState(false);
+    const [{ era, search, goalOnly, showVaulted, ownedOnly, visibleLimit }, setBrowsing] = useState(() => ({
+        ...BROWSE_ALL_FILTERS,
+        goalOnly: goalKeys.size > 0,
+        showVaulted: false,
+        visibleLimit: RELIC_VISIBLE_PAGE_SIZE,
+    }));
+    const searchRef = useRef<HTMLInputElement>(null);
+    const firstNewRelicHeading = useRef<HTMLHeadingElement>(null);
+    const firstNewRelicIndex = visibleLimit > RELIC_VISIBLE_PAGE_SIZE ? visibleLimit - RELIC_VISIBLE_PAGE_SIZE : -1;
+
+    function changeFilters(patch: Partial<RelicFilters>) {
+        setBrowsing((current) => ({ ...current, ...patch, visibleLimit: RELIC_VISIBLE_PAGE_SIZE }));
+    }
+
     useEffect(() => {
         const query = getPendingRelicSearch();
         if (!query) return;
         queueMicrotask(() => {
             setTab("goals");
-            setEra("all");
-            setSearch(query);
-            setGoalOnly(false);
-            setShowVaulted(true);
-            setOwnedOnly(false);
+            setBrowsing({ ...BROWSE_ALL_FILTERS, search: query, visibleLimit: RELIC_VISIBLE_PAGE_SIZE });
         });
     }, []);
+    useLayoutEffect(() => {
+        if (firstNewRelicIndex !== -1) firstNewRelicHeading.current?.focus();
+    }, [firstNewRelicIndex]);
     const [expandAllRewards, setExpandAllRewards] = useState(false);
     const [fissureDifficulty, setFissureDifficulty] = useState<FissureDifficultyFilter>("all");
 
@@ -823,13 +845,13 @@ export default function RelicPlanner() {
             />
 
             <WorkspaceSegmented className="w-full max-w-full overflow-x-auto">
-                <WorkspaceSegmentedButton active={tab === "goals"} onClick={() => setTab("goals")} className="min-h-10 flex-1 whitespace-nowrap text-sm">
+                <WorkspaceSegmentedButton active={tab === "goals"} onClick={() => setTab("goals")} className={`min-h-11 flex-1 whitespace-nowrap text-sm ${FOCUS_CLASS}`}>
                     Goal Tracker
                 </WorkspaceSegmentedButton>
-                <WorkspaceSegmentedButton active={tab === "farming"} onClick={() => setTab("farming")} className="min-h-10 flex-1 whitespace-nowrap text-sm">
+                <WorkspaceSegmentedButton active={tab === "farming"} onClick={() => setTab("farming")} className={`min-h-11 flex-1 whitespace-nowrap text-sm ${FOCUS_CLASS}`}>
                     Relic Farming{farmingSelectedKeys.size > 0 ? ` (${farmingSelectedKeys.size})` : ""}
                 </WorkspaceSegmentedButton>
-                <WorkspaceSegmentedButton active={tab === "traces"} onClick={() => setTab("traces")} className="min-h-10 flex-1 whitespace-nowrap text-sm">
+                <WorkspaceSegmentedButton active={tab === "traces"} onClick={() => setTab("traces")} className={`min-h-11 flex-1 whitespace-nowrap text-sm ${FOCUS_CLASS}`}>
                     Void Trace Calc
                 </WorkspaceSegmentedButton>
             </WorkspaceSegmented>
@@ -839,8 +861,8 @@ export default function RelicPlanner() {
                     <WorkspaceCommandBar className="p-3">
                         <div className="flex min-w-0 flex-wrap items-center gap-2">
                             <div className="flex items-center gap-1.5">
-                                <WorkspacePillButton label="Goal Relics" active={goalOnly} onClick={() => setGoalOnly(true)} className="min-h-10 text-xs" />
-                                <WorkspacePillButton label="All Relics" active={!goalOnly} onClick={() => setGoalOnly(false)} className="min-h-10 text-xs" />
+                                <WorkspacePillButton label="Goal Relics" active={goalOnly} onClick={() => { if (!goalOnly) changeFilters({ goalOnly: true }); }} className="min-h-11 text-xs" />
+                                <WorkspacePillButton label="All Relics" active={!goalOnly} onClick={() => { if (goalOnly) changeFilters({ goalOnly: false }); }} className="min-h-11 text-xs" />
                                 <InfoHint label="Goal vs All relics">
                                     Goal Relics filters to relics containing rewards from your active goals. All Relics browses the entire relic catalog.
                                 </InfoHint>
@@ -854,38 +876,39 @@ export default function RelicPlanner() {
                                         key={value}
                                         label={value === "all" ? "All" : value[0]!.toUpperCase() + value.slice(1)}
                                         active={era === value}
-                                        onClick={() => setEra(value)}
-                                        className="min-h-10 px-2.5 text-xs"
+                                        onClick={() => { if (era !== value) changeFilters({ era: value }); }}
+                                        className="min-h-11 px-2.5 text-xs"
                                     />
                                 ))}
                             </div>
 
                             <input
-                                type="text"
+                                ref={searchRef}
+                                type="search"
                                 value={search}
-                                onChange={(event) => setSearch(event.target.value)}
+                                onChange={(event) => changeFilters({ search: event.target.value })}
                                 placeholder="Search relics or reward items…"
                                 aria-label="Search relics or reward items"
-                                className="min-h-10 min-w-[190px] flex-1 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 text-sm text-[color:var(--wf-text-strong)] outline-none focus:border-[color:var(--wf-accent-border)]"
+                                className={`min-h-11 min-w-0 flex-1 basis-44 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 text-sm text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] ${FOCUS_CLASS}`}
                             />
 
                             <WorkspacePillButton
                                 label={showVaulted ? "Hide Vaulted" : "Show Vaulted"}
                                 active={showVaulted}
-                                onClick={() => setShowVaulted((value) => !value)}
-                                className="min-h-10 text-xs"
+                                onClick={() => changeFilters({ showVaulted: !showVaulted })}
+                                className="min-h-11 text-xs"
                             />
                             <WorkspacePillButton
                                 label="Owned Only"
                                 active={ownedOnly}
-                                onClick={() => setOwnedOnly((value) => !value)}
-                                className="min-h-10 text-xs"
+                                onClick={() => changeFilters({ ownedOnly: !ownedOnly })}
+                                className="min-h-11 text-xs"
                             />
                             <WorkspacePillButton
                                 label={expandAllRewards ? "Collapse Rewards" : "Expand All Rewards"}
                                 active={expandAllRewards}
                                 onClick={() => setExpandAllRewards((value) => !value)}
-                                className="min-h-10 text-xs"
+                                className="min-h-11 text-xs"
                             />
                         </div>
                     </WorkspaceCommandBar>
@@ -934,35 +957,36 @@ export default function RelicPlanner() {
                                 : "Adjust the era, vaulted, owned, or search filters to view matching relics."}
                             actionLabel="Browse All Relics"
                             onAction={() => {
-                                setGoalOnly(false);
-                                setOwnedOnly(false);
-                                setShowVaulted(true);
-                                setEra("all");
-                                setSearch("");
+                                searchRef.current?.focus({ preventScroll: true });
+                                changeFilters(BROWSE_ALL_FILTERS);
                             }}
                         />
                     ) : (
                         <div className="space-y-3">
                             <div className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--wf-text-muted)]">
-                                <span>
-                                    Showing {filteredRelics.length.toLocaleString()} relic{filteredRelics.length === 1 ? "" : "s"}
+                                <span role="status">
+                                    Showing {Math.min(visibleLimit, filteredRelics.length).toLocaleString()} of {filteredRelics.length.toLocaleString()} relic{filteredRelics.length === 1 ? "" : "s"}
                                     {goalKeys.size > 0 ? " · Goal matches prioritized" : " · Sorted alphabetically"}
                                 </span>
                                 {!showVaulted && hiddenVaultedGoalCount > 0 ? (
                                     <button
                                         type="button"
-                                        onClick={() => setShowVaulted(true)}
-                                        className="font-medium text-[color:var(--wf-danger)] underline"
+                                        onClick={() => {
+                                            searchRef.current?.focus({ preventScroll: true });
+                                            changeFilters({ showVaulted: true });
+                                        }}
+                                        className={`min-h-11 rounded font-medium text-[color:var(--wf-danger)] underline ${FOCUS_CLASS}`}
                                     >
                                         {hiddenVaultedGoalCount} vaulted goal relic{hiddenVaultedGoalCount === 1 ? "" : "s"} hidden (Show)
                                     </button>
                                 ) : null}
                             </div>
                             <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-                                {filteredRelics.slice(0, visibleLimit).map((relic) => (
+                                {filteredRelics.slice(0, visibleLimit).map((relic, index) => (
                                     <RelicCard
                                         key={relic.key}
                                         relic={relic}
+                                        headingRef={index === firstNewRelicIndex ? firstNewRelicHeading : undefined}
                                         goalItems={goalItemIds}
                                         availability={availabilityByKey.get(relic.key) ?? "unknown"}
                                         ownedCount={ownedByKey.get(relic.key) ?? 0}
@@ -979,19 +1003,19 @@ export default function RelicPlanner() {
                                             return next;
                                         })}
                                         setCount={setCount}
-                                    vaultTrader={vaultTrader}
-                                    now={now}
-                                    marketIndex={marketIndex}
-                                    rewardLookup={rewardLookup}
-                                />
+                                        vaultTrader={vaultTrader}
+                                        now={now}
+                                        marketIndex={marketIndex}
+                                        rewardLookup={rewardLookup}
+                                    />
                                 ))}
                             </div>
                             {filteredRelics.length > visibleLimit ? (
                                 <div className="flex justify-center pt-2">
                                     <button
                                         type="button"
-                                        onClick={() => setVisibleLimit((limit) => limit + RELIC_VISIBLE_PAGE_SIZE)}
-                                        className="min-h-10 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                                        onClick={() => setBrowsing((current) => ({ ...current, visibleLimit: current.visibleLimit + RELIC_VISIBLE_PAGE_SIZE }))}
+                                        className={`min-h-11 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)] ${FOCUS_CLASS}`}
                                     >
                                         Show more relics ({Math.min(visibleLimit, filteredRelics.length)} of {filteredRelics.length} shown)
                                     </button>

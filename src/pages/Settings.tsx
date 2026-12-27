@@ -19,9 +19,11 @@ import {
 } from "../lib/farmingPlannerPreferences";
 import { InfoHint } from "../ui/components/InfoHint";
 import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
+import { assertTextWithinImportLimit } from "../lib/importBounds";
 
 const Diagnostics = lazy(() => import("./Diagnostics"));
 const EMPTY_HIDDEN_CATEGORIES: readonly string[] = [];
+const MAX_TROUBLESHOOTING_BYTES = 16 * 1024;
 
 // Common timezone options
 const TIMEZONE_OPTIONS = [
@@ -152,32 +154,94 @@ const WORLD_STATE_CATEGORIES: Array<{ key: string; label: string; description: s
     { key: "events",    label: "Events",            description: "Timed in-game events" },
 ];
 
-function TroubleshootingTab(props: { initialView?: "support" | "diagnostics" }) {
-    const state = useTrackerStore((store) => store.state);
-    const [view, setView] = useState<"support" | "diagnostics">(props.initialView ?? "support");
-    const [copyStatus, setCopyStatus] = useState("");
+type TroubleshootingExport = { kind: "copied" } | { kind: "fallback"; json: string } | { kind: "error"; message: string };
+
+function SupportDiagnostics({ openDiagnostics }: { openDiagnostics: () => void }) {
+    const counts = useTrackerStore((s) => s.state.inventory.counts);
+    const goalCount = useTrackerStore((s) => s.state.goals.length);
+    const profileSaved = useTrackerStore((s) => Boolean(s.state.player.accountId || s.state.player.displayName));
+    const platform = useTrackerStore((s) => s.state.player.platform);
+    const [result, setResult] = useState<TroubleshootingExport | null>(null);
+    const [copying, setCopying] = useState(false);
+    const [downloadFailed, setDownloadFailed] = useState(false);
     const buildId = typeof document !== "undefined"
         ? document.querySelector<HTMLMetaElement>('meta[name="wfpt-build-id"]')?.content ?? "unknown"
         : "unknown";
-    const inventoryCount = Object.keys(state.inventory.counts ?? {}).length;
-    const goalCount = state.goals.length;
-    const profileSaved = Boolean(state.player.accountId || state.player.displayName);
+    const inventoryCount = Object.keys(counts).length;
 
     async function copyTroubleshootingInfo() {
-        const payload = {
-            build: buildId,
-            profile: profileSaved ? "saved" : "not set",
-            goals: goalCount,
-            inventory: inventoryCount,
-            platform: state.player.platform,
-        };
+        setDownloadFailed(false);
+        let json: string;
         try {
-            await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
-            setCopyStatus("Copied");
+            // Only support metadata and aggregates; no names, Account IDs, token data, or individual progress entries.
+            assertTextWithinImportLimit(buildId, "Build ID", MAX_TROUBLESHOOTING_BYTES);
+            json = JSON.stringify({ build: buildId, profile: profileSaved ? "saved" : "not set", goals: goalCount, inventory: inventoryCount, platform }, null, 2);
+            assertTextWithinImportLimit(json, "Troubleshooting info", MAX_TROUBLESHOOTING_BYTES);
         } catch {
-            setCopyStatus("Copy unavailable — select and copy manually from your browser.");
+            setResult({ kind: "error", message: "Troubleshooting info exceeds 16 KiB. Reload and try again, or share only the build and profile status shown above." });
+            return;
+        }
+        setCopying(true);
+        try {
+            await navigator.clipboard.writeText(json);
+            setResult({ kind: "copied" });
+        } catch {
+            setResult({ kind: "fallback", json });
+        } finally {
+            setCopying(false);
         }
     }
+
+    return (
+        <SettingsSection title="App & Save Diagnostics" description="A quick health check you can share when asking for help.">
+            <div className="grid gap-3 sm:grid-cols-4">
+                <div className="min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Build</div><div className="mt-1 truncate font-mono text-sm text-[color:var(--wf-text-strong)]">{buildId}</div></div>
+                <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Profile</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{profileSaved ? "Saved" : "Not set"}</div></div>
+                <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Goals</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{goalCount}</div></div>
+                <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Inventory entries</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{inventoryCount}</div></div>
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+                <button type="button" onClick={() => void copyTroubleshootingInfo()} disabled={copying} className="min-h-11 rounded-lg bg-[color:var(--wf-accent-primary)] px-3 py-2 text-sm font-semibold text-[color:var(--wf-selection-text)] hover:opacity-90 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Copy Troubleshooting Info</button>
+                <button type="button" onClick={openDiagnostics} className="min-h-11 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Open Catalog &amp; Data Diagnostics</button>
+                {result?.kind === "copied" ? <span role="status" className="text-xs text-[color:var(--wf-text-muted)]">Copied</span> : null}
+            </div>
+            {result?.kind === "error" ? <p role="alert" className="mt-3 text-sm text-[color:var(--wf-danger)]">{result.message}</p> : null}
+            {result?.kind === "fallback" ? (
+                <div className="mt-3 space-y-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
+                    <p role="status" className="text-sm text-[color:var(--wf-text-muted)]">Clipboard unavailable. Select and copy the redacted info below, or download it as JSON.</p>
+                    <label className="block text-sm font-medium text-[color:var(--wf-text)]">
+                        Redacted troubleshooting info
+                        <textarea
+                            readOnly
+                            rows={7}
+                            value={result.json}
+                            onFocus={(event) => event.currentTarget.select()}
+                            className="mt-1 block w-full resize-y rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] p-2 font-mono text-xs text-[color:var(--wf-text-strong)] focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+                        />
+                    </label>
+                    <button
+                        type="button"
+                        className="min-h-11 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+                        onClick={() => {
+                            try {
+                                downloadProgressBackupJson(result.json, "tenno-hub-troubleshooting");
+                                setDownloadFailed(false);
+                            } catch {
+                                setDownloadFailed(true);
+                            }
+                        }}
+                    >
+                        Download Troubleshooting Info
+                    </button>
+                    {downloadFailed ? <p role="alert" className="text-sm text-[color:var(--wf-danger)]">Could not start the download. Select the redacted text above to copy it manually.</p> : null}
+                </div>
+            ) : null}
+        </SettingsSection>
+    );
+}
+
+function TroubleshootingTab({ initialView = "support" }: { initialView?: "support" | "diagnostics" }) {
+    const [view, setView] = useState(initialView);
 
     return (
         <div className="space-y-4">
@@ -202,19 +266,7 @@ function TroubleshootingTab(props: { initialView?: "support" | "diagnostics" }) 
 
             {view === "support" ? (
                 <>
-                    <SettingsSection title="App & Save Diagnostics" description="A quick health check you can share when asking for help.">
-                        <div className="grid gap-3 sm:grid-cols-4">
-                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Build</div><div className="mt-1 font-mono text-sm text-[color:var(--wf-text-strong)]">{buildId}</div></div>
-                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Profile</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{profileSaved ? "Saved" : "Not set"}</div></div>
-                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Goals</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{goalCount}</div></div>
-                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Inventory entries</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{inventoryCount}</div></div>
-                        </div>
-                        <div className="mt-3 flex flex-wrap items-center gap-3">
-                            <button type="button" onClick={() => void copyTroubleshootingInfo()} className="min-h-11 rounded-lg bg-[color:var(--wf-accent-primary)] px-3 py-2 text-sm font-semibold text-[color:var(--wf-selection-text)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Copy Troubleshooting Info</button>
-                            <button type="button" onClick={() => setView("diagnostics")} className="min-h-11 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Open Catalog &amp; Data Diagnostics</button>
-                            {copyStatus ? <span role="status" className="text-xs text-[color:var(--wf-text-muted)]">{copyStatus}</span> : null}
-                        </div>
-                    </SettingsSection>
+                    <SupportDiagnostics openDiagnostics={() => setView("diagnostics")} />
 
                     <SettingsSection title="Account ID help" description="If support asks for your Warframe Account ID, copy the gid cookie from warframe.com.">
                         <ol className="ml-5 list-decimal space-y-1 text-sm text-[color:var(--wf-text-muted)]">
@@ -246,7 +298,7 @@ function ResetConfirmModal(props: {
     const descId = useId();
     const dialogRef = useRef<HTMLDivElement | null>(null);
     const cancelRef = useRef<HTMLButtonElement | null>(null);
-    const [backupDownloaded, setBackupDownloaded] = useState(false);
+    const [backupResult, setBackupResult] = useState<{ ok: boolean; message: string } | null>(null);
     const { mode, onCancel } = props;
 
     useAccessibleDialog({
@@ -296,17 +348,23 @@ function ResetConfirmModal(props: {
                             : "If you are signed out, only this browser is affected. If you are signed in to Cloud Sync, the reset state will also sync to and overwrite your cloud profile."}
                     </p>
                 </div>
-                {backupDownloaded ? (
-                    <div role="status" className="mt-3 rounded-lg border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-3 py-2 text-xs text-[color:var(--wf-success)]">
-                        Progress Pack JSON backup downloaded.
-                    </div>
+                {backupResult ? (
+                    <p role={backupResult.ok ? "status" : "alert"} className={backupResult.ok
+                        ? "mt-3 text-sm text-[color:var(--wf-success)]"
+                        : "mt-3 text-sm text-[color:var(--wf-danger)]"}>
+                        {backupResult.message}
+                    </p>
                 ) : null}
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
                     <button
                         type="button"
                         onClick={() => {
-                            props.onDownloadBackup();
-                            setBackupDownloaded(true);
+                            try {
+                                props.onDownloadBackup();
+                                setBackupResult({ ok: true, message: "Progress Pack JSON backup downloaded." });
+                            } catch (error) {
+                                setBackupResult({ ok: false, message: `${error instanceof Error ? error.message : "Could not download the backup."} Cancel this reset to keep your progress and reduce the size of your save before trying again.` });
+                            }
                         }}
                         className="min-h-11 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3.5 py-2 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     >
@@ -657,7 +715,9 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                 mode={confirmResetMode}
                 returnFocusRef={lastResetTriggerRef}
                 onDownloadBackup={() => {
-                    downloadProgressBackupJson(exportProgressPackJson(), "tenno-hub-pre-reset-backup");
+                    const json = exportProgressPackJson();
+                    assertTextWithinImportLimit(json, "Progress Pack backup");
+                    downloadProgressBackupJson(json, "tenno-hub-pre-reset-backup");
                 }}
                 onCancel={() => setConfirmResetMode(null)}
                 onConfirm={() => {

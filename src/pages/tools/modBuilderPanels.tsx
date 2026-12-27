@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from "react";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { WorkspacePanel } from "../../components/workspace/WorkspaceChrome";
 import { type WeaponCategory, type WeaponEntry, getWeaponCatalog, getWeaponDisplayName } from "../../domain/catalog/weaponCatalog";
@@ -47,36 +47,203 @@ import {
     isThermomagneticShellsBurstContextSupported,
     isVulcanBlitzBurstContextSupported,
 } from "../../domain/catalog/modEffectUtils";
-export function PolarityPicker({ value, onChange }: { value: string; onChange: (p: string) => void }) {
+import { SHARED_BUILD_V1_SCOPE, SHARED_BUILD_V2_SCOPE } from "./modBuilderShare";
+
+const ACTION_FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-accent-primary)]";
+const ACTION_BUTTON = `min-h-11 rounded-lg px-2.5 text-xs transition-colors hover:bg-[color:var(--wf-hover)] ${ACTION_FOCUS}`;
+const INPUT_STYLE = `min-h-11 w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-2.5 text-xs text-[color:var(--wf-text)] ${ACTION_FOCUS}`;
+const PICKER_PANEL = "wf-popover absolute top-full z-50 mt-1 rounded-xl border shadow-xl";
+
+function useDisclosure() {
     const [open, setOpen] = useState(false);
-    const ref = useRef<HTMLDivElement>(null);
+    const panelId = useId();
+    const rootRef = useRef<HTMLDivElement>(null);
+    const triggerRef = useRef<HTMLButtonElement>(null);
     useEffect(() => {
         if (!open) return;
-        const h = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
-        document.addEventListener("mousedown", h);
-        return () => document.removeEventListener("mousedown", h);
+        const closeOnOutsidePointer = (event: PointerEvent) => {
+            if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+        };
+        document.addEventListener("pointerdown", closeOnOutsidePointer);
+        return () => document.removeEventListener("pointerdown", closeOnOutsidePointer);
     }, [open]);
+    function closeAndRestoreFocus() {
+        triggerRef.current?.focus();
+        setOpen(false);
+    }
+    return {
+        open,
+        panelId,
+        closeAndRestoreFocus,
+        trigger: {
+            ref: triggerRef,
+            "aria-expanded": open,
+            "aria-controls": open ? panelId : undefined,
+            onClick: () => setOpen((previous) => !previous),
+        },
+        root: {
+            ref: rootRef,
+            onBlur: (event: FocusEvent<HTMLDivElement>) => {
+                if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+            },
+            onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
+                if (!open || event.key !== "Escape") return;
+                event.preventDefault();
+                event.stopPropagation();
+                closeAndRestoreFocus();
+            },
+        },
+    };
+}
+
+export function PolarityPicker({ value, slotName, onChange }: { value: string; slotName: string; onChange: (p: string) => void }) {
+    const picker = useDisclosure();
     return (
-        <div className="relative" ref={ref}>
-            <button onClick={() => setOpen(v => !v)}
-                className="flex items-center justify-center w-6 h-6 rounded border border-[color:var(--wf-border-strong)] hover:border-[color:var(--wf-border-strong)] transition-colors"
-                title="Change slot polarity">
-                {value ? <PolarityIcon polarity={value} className="w-3.5 h-3.5" /> : <span className="text-[color:var(--wf-text-disabled)] text-xs">○</span>}
+        <div className="relative" {...picker.root}>
+            <button type="button" {...picker.trigger}
+                className={`${ACTION_BUTTON} flex min-w-11 items-center justify-center border border-[color:var(--wf-border-strong)]`}
+                aria-label={`Change ${slotName} polarity`}
+                title={`Current polarity: ${POLARITY_OPTS.find((option) => option.key === value)?.label ?? value}`}>
+                {value ? <PolarityIcon polarity={value} className="w-3.5 h-3.5" /> : <span aria-hidden="true" className="text-[color:var(--wf-text-disabled)]">○</span>}
             </button>
-            {open && (
-                <div className="absolute z-50 top-full left-0 mt-1 w-32 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] shadow-xl">
-                    {POLARITY_OPTS.map(o => (
-                        <button key={o.key} onClick={() => { onChange(o.key); setOpen(false); }}
-                            className={["w-full flex items-center gap-2 px-2.5 py-1.5 text-xs transition-colors",
-                                o.key === value ? "bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text-strong)]" : "text-[color:var(--wf-text)] hover:bg-[color:var(--wf-surface-strong)]"].join(" ")}>
-                            <span className="w-5 flex items-center justify-center">
-                                {o.key ? <PolarityIcon polarity={o.key} className="w-3.5 h-3.5" /> : <span className="text-[color:var(--wf-text-disabled)]">○</span>}
+            {picker.open && (
+                <div id={picker.panelId} className={`${PICKER_PANEL} left-0 w-32 p-1`}>
+                    {POLARITY_OPTS.map(option => (
+                        <button type="button" key={option.key} aria-pressed={option.key === value}
+                            onClick={() => { onChange(option.key); picker.closeAndRestoreFocus(); }}
+                            className={`${ACTION_BUTTON} flex w-full items-center gap-2 ${option.key === value ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]" : ""}`}>
+                            <span aria-hidden="true" className="flex w-5 justify-center">
+                                {option.key ? <PolarityIcon polarity={option.key} className="w-3.5 h-3.5" /> : "○"}
                             </span>
-                            <span>{o.label}</span>
+                            {option.label}
                         </button>
                     ))}
                 </div>
             )}
+        </div>
+    );
+}
+
+function SlotRankPicker({ name, rank, maxRank, onChange }: { name: string; rank: number; maxRank: number; onChange: (rank: number) => void }) {
+    const picker = useDisclosure();
+    const sliderRef = useRef<HTMLInputElement>(null);
+    useEffect(() => {
+        if (picker.open) sliderRef.current?.focus();
+    }, [picker.open]);
+    return (
+        <div className="relative" {...picker.root}>
+            <button type="button" {...picker.trigger} aria-label={`Change rank for ${name}`}
+                className={`${ACTION_BUTTON} border border-[color:var(--wf-border-strong)] font-mono text-[color:var(--wf-text)]`}>
+                Rank {rank}/{maxRank}
+            </button>
+            {picker.open && (
+                <div id={picker.panelId} className={`${PICKER_PANEL} left-0 w-40 px-3`}>
+                    <input ref={sliderRef} aria-label={`${name} rank`} type="range" min={0} max={maxRank} value={rank}
+                        onChange={(event) => onChange(event.currentTarget.valueAsNumber)}
+                        className={`block min-h-11 w-full cursor-pointer accent-blue-500 ${ACTION_FOCUS}`} />
+                </div>
+            )}
+        </div>
+    );
+}
+
+export function OptimizerProgress({ phase }: { phase: string }) {
+    const [startedAt] = useState(Date.now);
+    const [elapsedSeconds, setElapsedSeconds] = useState(0);
+    useEffect(() => {
+        const timer = setInterval(() => setElapsedSeconds((Date.now() - startedAt) / 1000), 500);
+        return () => clearInterval(timer);
+    }, [startedAt]);
+    return (
+        <div className="mt-2 text-right text-[11px] text-[color:var(--wf-text-muted)]">
+            <span role="status">{phase}</span>
+            {elapsedSeconds >= 1 && <span aria-hidden="true"> ({elapsedSeconds.toFixed(1)}s)</span>}
+        </div>
+    );
+}
+
+export function BuildShareDisclosure({ canCopyLink, customRivenSlotted, canExport, copyingImage, imageCopied, jsonCopied, feedback, onCopyLink, onImport, onShareImage, onCopyJson }: {
+    canCopyLink: boolean;
+    customRivenSlotted: boolean;
+    canExport: boolean;
+    copyingImage: boolean;
+    imageCopied: boolean;
+    jsonCopied: boolean;
+    feedback: string | null;
+    onCopyLink: () => void;
+    onImport: (code: string) => Promise<boolean>;
+    onShareImage: () => void;
+    onCopyJson: () => void;
+}) {
+    const disclosure = useDisclosure();
+    const [importOpen, setImportOpen] = useState(false);
+    const [code, setCode] = useState("");
+    const inputRef = useRef<HTMLInputElement>(null);
+    const importId = useId();
+    useEffect(() => {
+        if (disclosure.open && importOpen) inputRef.current?.focus();
+    }, [disclosure.open, importOpen]);
+    const actionClass = `${ACTION_BUTTON} w-full text-left text-[color:var(--wf-text)] disabled:opacity-40`;
+    return (
+        <div className="relative" {...disclosure.root}>
+            <button type="button" {...disclosure.trigger} className={`${ACTION_BUTTON} rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)]`}
+                onClick={() => { setImportOpen(false); disclosure.trigger.onClick(); }}>
+                Share / Export <span aria-hidden="true">{disclosure.open ? "▴" : "▾"}</span>
+            </button>
+            {disclosure.open && (
+                <div id={disclosure.panelId} className="wf-popover z-50 mt-1 w-72 max-w-[calc(100vw-3rem)] rounded-xl border p-2 shadow-xl sm:absolute sm:right-0 sm:top-full">
+                    <p className="px-2.5 py-1 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{SHARED_BUILD_V2_SCOPE}</p>
+                    {customRivenSlotted && <p className="px-2.5 py-1 text-xs text-amber-300">Remove the custom Riven to copy a share link.</p>}
+                    <button type="button" onClick={onCopyLink} disabled={!canCopyLink || customRivenSlotted} className={actionClass}>Copy Share Link</button>
+                    <button type="button" onClick={() => setImportOpen((previous) => !previous)} aria-expanded={importOpen}
+                        aria-controls={importOpen ? importId : undefined} className={actionClass}>Import Code</button>
+                    {importOpen && (
+                        <form id={importId} className="space-y-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2"
+                            onSubmit={(event) => {
+                                event.preventDefault();
+                                void onImport(code).then((loaded) => {
+                                    if (!loaded) return;
+                                    setCode("");
+                                    setImportOpen(false);
+                                    disclosure.closeAndRestoreFocus();
+                                });
+                            }}>
+                            <label className="block text-xs text-[color:var(--wf-text)]" htmlFor={`${importId}-input`}>Paste share link or code</label>
+                            <input id={`${importId}-input`} ref={inputRef} value={code} onChange={(event) => setCode(event.currentTarget.value)} className={INPUT_STYLE} />
+                            <button type="submit" disabled={!code.trim()} className={`${actionClass} border border-[color:var(--wf-accent-primary)]`}>Load Build</button>
+                        </form>
+                    )}
+                    {feedback && <p role="status" className="px-2.5 py-1 text-xs text-[color:var(--wf-text)]">{feedback}</p>}
+                    <button type="button" onClick={onShareImage} disabled={!canExport || copyingImage} className={actionClass}>
+                        {copyingImage ? "Generating Image…" : imageCopied ? "Shared Build Image" : "Share Build Image"}
+                    </button>
+                    <button type="button" onClick={onCopyJson} disabled={!canExport} className={actionClass}>
+                        {jsonCopied ? "Copied Build JSON" : "Copy Build JSON"}
+                    </button>
+                </div>
+            )}
+        </div>
+    );
+}
+
+export function SharedBuildNotice({ version, weaponName, hasMissingSelections, onDismiss, onSaveCopy }: {
+    version: 1 | 2;
+    weaponName: string;
+    hasMissingSelections: boolean;
+    onDismiss: () => void;
+    onSaveCopy: () => void;
+}) {
+    return (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm text-[color:var(--wf-text)]">
+            <div role="status" className="max-w-2xl">
+                <p>Viewing shared build ({weaponName})</p>
+                <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{version === 1 ? SHARED_BUILD_V1_SCOPE : SHARED_BUILD_V2_SCOPE}</p>
+                {hasMissingSelections && <p className="mt-1 text-xs text-amber-300">Some shared selections are not available in this catalog and were not loaded.</p>}
+            </div>
+            <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={onDismiss} className={`${ACTION_BUTTON} border border-[color:var(--wf-border-subtle)]`}>Dismiss</button>
+                <button type="button" onClick={onSaveCopy} className={`${ACTION_BUTTON} border border-[color:var(--wf-accent-primary)] text-[color:var(--wf-accent-text)]`}>Save Copy to My Builds</button>
+            </div>
         </div>
     );
 }
@@ -232,24 +399,16 @@ function getModThumbProps(
 export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, selectedAttackTrigger, selectedAttackIsAreaDamage, targetFaction, targetHasOverguard, targetHasShields, selectedAttackUsesSlamDamageBonus, selectedWeaponId, selectedWeaponName, selectedAttackHeadshotRate, deadlyManeuversShotsRemaining, criticalPrecisionHeadshotProjectiles, unseenDreadInvisibilityActive, criticalMutationPriorKills, necrophagicVigorHealthDrained, battacorAltFireChargeCount, sentientBarrageNextDischargeReady, strainInfectionCystsAtImpact, selectedSwipeTargetCount, selectedVulcanBlitzEnemyCount, selectedVulcanBlitzAverageDistanceMeters, selectedAcidShellsEnemyCount, selectedAcidShellsAverageDistanceMeters, selectedThermomagneticShellsEnemyCount, selectedThermomagneticShellsAverageDistanceMeters, selectedCombustionBeamEnemyCount, selectedCombustionBeamAverageDistanceMeters, selectedTargetIsSteelPath, selectedTennokaiBlockedHitsBetweenHeavy, selectedGoal, mod, rank, slotPolarity, compatMods, usedGroups,
     ownedUniqueNames, onlyOwned, isExilusSlot, excluded, onChange, onRankChange, onPolarityChange, onToggleExclude, effDrain, compactEmpty, locked,
     draggable, isDragOver, onDragStartSlot, onDragEndSlot, onDragOverSlot, onDropSlot }: SlotProps) {
-    const [open, setOpen] = useState(false);
+    const picker = useDisclosure();
     const [query, setQuery] = useState("");
-    const [showDetails, setShowDetails] = useState(false);
-    const [sliderActive, setSliderActive] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
-    const panelRef = useRef<HTMLDivElement>(null);
-    useEffect(() => { if (open) setTimeout(() => inputRef.current?.focus(), 50); }, [open]);
     useEffect(() => {
-        if (!open) return;
-        const h = (e: MouseEvent) => {
-            if (panelRef.current && !panelRef.current.contains(e.target as Node)) { setOpen(false); setQuery(""); }
-        };
-        document.addEventListener("mousedown", h);
-        return () => document.removeEventListener("mousedown", h);
-    }, [open]);
+        if (picker.open) inputRef.current?.focus();
+    }, [picker.open]);
 
     const filtered = useMemo(() => {
-        const q = query.toLowerCase();
+        if (!picker.open) return [];
+        const q = query.toLowerCase().trim();
         return sortBuilderModsForDisplay(compatMods.filter(m => {
             if (isExilusSlot && !m.isExilus) return false;
             if (usedGroups.has(m.incompatibilityGroup) && m.incompatibilityGroup !== mod?.incompatibilityGroup) return false;
@@ -257,7 +416,9 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
             if (q && !getBuilderDisplayModName(m).toLowerCase().includes(q) && !m.statsLabel.toLowerCase().includes(q)) return false;
             return true;
         }));
-    }, [compatMods, usedGroups, mod, query, onlyOwned, ownedUniqueNames, isExilusSlot]);
+    }, [picker.open, compatMods, usedGroups, mod, query, onlyOwned, ownedUniqueNames, isExilusSlot]);
+    const slotName = label ?? `Slot ${index + 1}`;
+    const modName = mod ? getBuilderDisplayModName(mod) : "";
     const currentStatsLabel = mod ? (mod.statsTextByRank[rank] ?? mod.statsLabel) : "";
     const scoringEffectContext = { headIsWeakPoint, selectedAttackName, selectedAttackTrigger, selectedAttackIsAreaDamage, targetFaction, targetHasOverguard, targetHasShields, selectedAttackUsesSlamDamageBonus, selectedWeaponName, selectedWeaponHasBeamCompatibility: compatMods.some((candidate) => candidate.name === "Combustion Beam"), selectedAttackHeadshotRate, deadlyManeuversShotsRemaining, criticalPrecisionHeadshotProjectiles, unseenDreadInvisibilityActive, criticalMutationPriorKills, necrophagicVigorHealthDrained, battacorAltFireChargeCount, sentientBarrageNextDischargeReady, strainInfectionCystsAtImpact, selectedSwipeTargetCount, selectedVulcanBlitzEnemyCount, selectedVulcanBlitzAverageDistanceMeters, selectedAcidShellsEnemyCount, selectedAcidShellsAverageDistanceMeters, selectedThermomagneticShellsEnemyCount, selectedThermomagneticShellsAverageDistanceMeters, selectedCombustionBeamEnemyCount, selectedCombustionBeamAverageDistanceMeters, selectedTargetIsSteelPath, selectedTennokaiBlockedHitsBetweenHeavy, selectedGoal };
     const currentUnmodeledDamageLines = mod ? getUnmodeledDamageEffectLines(mod, rank, scoringEffectContext) : [];
@@ -270,243 +431,136 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
         isThermomagneticShellsBurstContextSupported(mod.effectsByRank?.[rank] ?? mod.effect, scoringEffectContext);
     const currentGroupEstimateActive = currentVulcanBlitzEstimateActive || currentAcidShellsEstimateActive || currentThermomagneticShellsEstimateActive;
 
-    const polMatch    = !!(mod?.polarity && slotPolarity && (slotPolarity === mod.polarity || slotPolarity === "omni"));
-    const polMismatch = !!(mod && slotPolarity && slotPolarity !== "omni" && slotPolarity !== mod.polarity && slotPolarity !== "");
+    const polMatch = Boolean(mod?.polarity && slotPolarity && (slotPolarity === mod.polarity || slotPolarity === "omni"));
+    const polMismatch = Boolean(mod && slotPolarity && slotPolarity !== "omni" && slotPolarity !== mod.polarity);
+    const summary = mod ? (
+        <>
+            <CatalogThumb {...getModThumbProps(mod, selectedWeaponId, selectedWeaponName)} size="sm" className="mt-0.5 shrink-0" />
+            <span className="min-w-0 flex-1">
+                <span className="block text-[9px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">{slotName}</span>
+                <span className="line-clamp-2 text-xs font-semibold leading-tight text-[color:var(--wf-text-strong)]">{modName}</span>
+                <span className="line-clamp-2 text-[10px] leading-tight text-[color:var(--wf-text-muted)]">{currentStatsLabel}</span>
+                {mod.compatBucket === "Riven" && <span className="text-[9px] text-yellow-400">Riven</span>}
+                {mod.effect.targetFaction && <span className="text-[9px] text-orange-400">{mod.effect.targetFaction}</span>}
+            </span>
+            <span aria-label={effDrain < 0 ? `Grants ${-effDrain} capacity` : `Uses ${effDrain} capacity`}
+                className={`rounded px-1 font-mono text-[9px] font-bold ${effDrain < 0 || polMatch ? "text-green-400 bg-green-950/30" : polMismatch ? "text-amber-400 bg-amber-950/30" : "text-[color:var(--wf-text-muted)] bg-[color:var(--wf-surface-soft)]"}`}>
+                {effDrain < 0 ? `+${-effDrain}` : effDrain}
+            </span>
+        </>
+    ) : (
+        <span className="m-auto text-center text-xs text-[color:var(--wf-text-dim)]">
+            <span className="block text-[9px] uppercase tracking-wide">{slotName}</span>
+            <span>+ {label ? `Add ${label}` : "Add Mod"}</span>
+        </span>
+    );
+    const summaryClass = `flex min-w-0 flex-1 items-start gap-1.5 rounded-xl p-2.5 text-left ${compactEmpty ? "min-h-[84px]" : "min-h-[112px]"}`;
 
     return (
-        <div className={["relative min-w-0", compactEmpty ? "" : "h-full"].join(" ")} ref={panelRef}>
-            <div className={[(compactEmpty && !mod ? "overflow-hidden " : "") + (compactEmpty ? "" : "h-full ") + "rounded-xl border transition-colors",
+        <div className="relative min-w-0" {...picker.root}>
+            <div className={["h-full rounded-xl border transition-colors",
                 isDragOver ? "border-sky-400/80 bg-sky-950/20" :
-                mod
-                    ? polMismatch ? "border-amber-700/40 bg-[color:var(--wf-surface-1)]"
-                                  : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)]"
-                    : isExilusSlot ? "border-dashed border-[color:var(--wf-border-strong)]/50 bg-[color:var(--wf-surface-input)] hover:border-[color:var(--wf-border-strong)]"
-                                   : "border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] hover:border-[color:var(--wf-border-strong)]"].join(" ")}
-                draggable={draggable && !!mod && !sliderActive}
-                onDragStart={(e) => {
-                    if (!draggable || !mod || sliderActive) {
-                        e.preventDefault();
-                        return;
-                    }
-                    e.dataTransfer.effectAllowed = "move";
-                    e.dataTransfer.setData("text/plain", `${label ?? "slot"}-${index}`);
-                    onDragStartSlot?.();
-                }}
-                onDragEnd={() => onDragEndSlot?.()}
-                onDragOver={(e) => {
+                polMismatch ? "border-amber-700/40 bg-[color:var(--wf-surface-1)]" :
+                mod ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)]" :
+                    "border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)]"].join(" ")}
+                onDragOver={(event) => {
                     if (!onDragOverSlot) return;
-                    e.preventDefault();
-                    e.dataTransfer.dropEffect = "move";
+                    event.preventDefault();
+                    event.dataTransfer.dropEffect = "move";
                     onDragOverSlot();
                 }}
-                onDrop={(e) => {
+                onDrop={(event) => {
                     if (!onDropSlot) return;
-                    e.preventDefault();
+                    event.preventDefault();
                     onDropSlot();
                 }}>
-
-                <div className={["p-2.5 sm:p-3 flex items-start gap-1.5 sm:gap-2 select-none", locked ? "cursor-default" : "cursor-pointer", mod ? "min-h-[112px]" : compactEmpty ? "min-h-[84px]" : "min-h-[112px]"].join(" ")}
-                    onClick={() => { if (locked) return; setOpen(x => !x); setQuery(""); }}>
-                    {mod ? (
-                        <>
-                            <CatalogThumb
-                                {...getModThumbProps(mod, selectedWeaponId, selectedWeaponName)}
-                                size="sm"
-                                className="mt-0.5"
-                            />
-                            <div
-                                className="relative flex-1 min-w-0"
-                                onMouseEnter={() => setShowDetails(true)}
-                                onMouseLeave={() => setShowDetails(false)}
-                            >
-                                <div className="flex min-w-0 items-center gap-1">
-                                    {label && <span className="shrink-0 text-[8px] uppercase tracking-wide text-[color:var(--wf-text-disabled)]">{label}</span>}
-                                    <span
-                                        className="min-w-0 flex-1 text-xs font-semibold leading-tight text-[color:var(--wf-text-strong)]"
-                                        style={{
-                                            display: "-webkit-box",
-                                            WebkitLineClamp: 2,
-                                            WebkitBoxOrient: "vertical",
-                                            overflow: "hidden",
-                                        }}
-                                    >
-                                        {getBuilderDisplayModName(mod)}
-                                    </span>
-                                    {mod.compatBucket === "Riven" && <span className="text-[9px] px-1 rounded border border-yellow-700/50 bg-yellow-950/30 text-yellow-400">RIVEN</span>}
-                                    {mod.effect.targetFaction && <span className="text-[9px] px-1 rounded border border-orange-700/50 bg-orange-950/30 text-orange-400">{mod.effect.targetFaction}</span>}
-                                </div>
-                                <div
-                                    className="mt-1 text-[10px] leading-tight text-[color:var(--wf-text-muted)]"
-                                    style={{
-                                        display: "-webkit-box",
-                                        WebkitLineClamp: 2,
-                                        WebkitBoxOrient: "vertical",
-                                        overflow: "hidden",
-                                    }}
-                                >
+                <div className="flex items-start">
+                    {locked ? <div className={summaryClass}>{summary}<span className="text-[9px] uppercase">Fixed</span></div> : (
+                        <button type="button" {...picker.trigger}
+                            aria-label={mod ? `Change mod in ${slotName}: ${modName}` : label ? `Add ${label} mod` : `Add mod to ${slotName}`}
+                            className={`${summaryClass} group relative hover:bg-[color:var(--wf-hover)] ${ACTION_FOCUS}`}
+                            onClick={() => { setQuery(""); picker.trigger.onClick(); }}
+                            draggable={draggable && Boolean(mod)}
+                            onDragStart={draggable && mod ? (event) => {
+                                event.dataTransfer.effectAllowed = "move";
+                                event.dataTransfer.setData("text/plain", slotName);
+                                onDragStartSlot?.();
+                            } : undefined}
+                            onDragEnd={onDragEndSlot}>
+                            {summary}
+                            {mod && currentStatsLabel && !picker.open && (
+                                <span aria-hidden="true" className="wf-popover pointer-events-none absolute left-0 top-full z-[60] hidden w-56 rounded-lg border p-2 text-[11px] text-[color:var(--wf-text)] group-hover:block group-focus-visible:block">
                                     {currentStatsLabel}
-                                    {rank < mod.fusionLimit && <span className="text-[color:var(--wf-text-disabled)] ml-1">@{rank}/{mod.fusionLimit}</span>}
-                                </div>
-                                {currentUnmodeledDamageLines.length > 0 && (
-                                    <div className="mt-1 flex flex-wrap items-center gap-x-1 text-[9px] leading-tight text-amber-300"
-                                        title={currentUnmodeledDamageLines.join(" · ")}>
-                                        <span>{currentGroupEstimateActive ? "Modeled group estimate" : getUnmodeledDamageEffectBadgeLabel(mod, "slot", scoringEffectContext)}</span>
-                                        {currentUnmodeledDamageSourceUrl && (
-                                            <a href={currentUnmodeledDamageSourceUrl} target="_blank" rel="noreferrer"
-                                                onClick={(event) => event.stopPropagation()}
-                                                aria-label={`Open ${getBuilderDisplayModName(mod)} source on WARFRAME Wiki`}
-                                                className="underline decoration-amber-700 underline-offset-2 hover:text-amber-200">
-                                                Wiki source
-                                            </a>
-                                        )}
-                                    </div>
-                                )}
-                                {showDetails && (
-                                    <div className="wf-popover pointer-events-none absolute left-0 top-full z-[70] mt-2 w-64 rounded-lg border px-3 py-2">
-                                        <div className="text-xs font-semibold leading-tight text-[color:var(--wf-text-strong)]">{getBuilderDisplayModName(mod)}</div>
-                                        <div className="mt-1 text-[11px] leading-relaxed text-[color:var(--wf-text)]">{currentStatsLabel}</div>
-                                        {currentUnmodeledDamageLines.length > 0 && <div className="mt-1 text-[10px] leading-relaxed text-amber-300">{currentGroupEstimateActive ? "Modeled estimate: " : "Not included: "}{currentUnmodeledDamageLines.join(" · ")}</div>}
-                                        {!mod.hasDamageEffect && !mod.isBuiltIn && currentUnmodeledDamageLines.length === 0 && <div className="mt-1 text-[10px] leading-relaxed text-amber-300">No parsed damage effect; automatic optimization excludes this mod.</div>}
-                                    </div>
-                                )}
-                            </div>
-                            <div className="flex flex-col items-end gap-1 shrink-0">
-                                {!locked && (
-                                    <button className="text-[color:var(--wf-text-disabled)] hover:text-[color:var(--wf-text)] text-xs"
-                                        onClick={e => { e.stopPropagation(); onChange(index, null); }}>✕</button>
-                                )}
-                                {locked && <span className="text-[9px] uppercase tracking-wide text-[color:var(--wf-text-disabled)]">Fixed</span>}
-                                <span className={["text-[9px] font-mono font-bold px-1 py-0.5 rounded",
-                                    effDrain < 0 ? "text-green-300 bg-green-950/40" :
-                                    polMatch    ? "text-green-400 bg-green-950/30" :
-                                    polMismatch ? "text-amber-400 bg-amber-950/30" : "text-[color:var(--wf-text-muted)] bg-[color:var(--wf-surface-soft)]"].join(" ")}>
-                                    {effDrain < 0 ? `+${Math.abs(effDrain)}` : effDrain}
                                 </span>
-                            </div>
-                        </>
-                    ) : (
-                        <div className={["flex items-center gap-1.5 text-[color:var(--wf-text-disabled)] text-xs w-full justify-center text-center",
-                            compactEmpty ? "py-2" : label ? "py-6" : "py-3"].join(" ")}>
-                            <span>+</span><span>{label ? `Add ${label}` : "Add Mod"}</span>
-                        </div>
+                            )}
+                        </button>
+                    )}
+                    {mod && !locked && (
+                        <button type="button" aria-label={`Clear ${slotName}: ${modName}`} title={`Remove ${modName}`}
+                            className={`${ACTION_BUTTON} min-w-11 text-[color:var(--wf-text-muted)]`}
+                            onClick={() => { onChange(index, null); picker.closeAndRestoreFocus(); }}>✕</button>
                     )}
                 </div>
-
-                {/* Rank slider */}
-                {mod && mod.fusionLimit > 0 && (
-                    <div
-                        className="grid grid-cols-[34px_minmax(0,1fr)_46px] items-center gap-2 px-3 pb-2 pt-1"
-                        onClick={e => e.stopPropagation()}
-                    >
-                        <span className="text-[9px] text-[color:var(--wf-text-disabled)]">Rank</span>
-                        <div className="min-w-0 px-2">
-                            <input
-                                aria-label={`Slot ${index + 1} ${mod.name} rank`}
-                                type="range"
-                                min={0}
-                                max={mod.fusionLimit}
-                                value={rank}
-                                onPointerDown={() => setSliderActive(true)}
-                                onMouseDown={() => setSliderActive(true)}
-                                onPointerUp={() => setSliderActive(false)}
-                                onMouseUp={() => setSliderActive(false)}
-                                onTouchEnd={() => setSliderActive(false)}
-                                onBlur={() => setSliderActive(false)}
-                                onDragStart={e => e.preventDefault()}
-                                onChange={e => onRankChange(index, +e.target.value)}
-                                className="block w-full min-w-0 h-1.5 cursor-pointer appearance-none rounded-full bg-[color:var(--wf-surface-strong)] accent-blue-500 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-2.5 [&::-webkit-slider-thumb]:w-2.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-blue-300 [&::-webkit-slider-thumb]:bg-[color:var(--wf-text-strong)] [&::-moz-range-thumb]:h-2.5 [&::-moz-range-thumb]:w-2.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-blue-300 [&::-moz-range-thumb]:bg-[color:var(--wf-text-strong)]"
-                            />
-                        </div>
-                        <span className="text-[9px] font-mono text-[color:var(--wf-text-muted)] text-right">{rank}/{mod.fusionLimit}</span>
-                    </div>
+                {mod && currentUnmodeledDamageLines.length > 0 && (
+                    <p className="px-2.5 pb-2 text-[10px] text-amber-300" title={currentUnmodeledDamageLines.join(" · ")}>
+                        {currentGroupEstimateActive ? "Modeled group estimate" : getUnmodeledDamageEffectBadgeLabel(mod, "slot", scoringEffectContext)}
+                        {currentUnmodeledDamageSourceUrl && (
+                            <a href={currentUnmodeledDamageSourceUrl} target="_blank" rel="noreferrer"
+                                aria-label={`Open ${modName} source on WARFRAME Wiki`} className={`ml-1 underline underline-offset-2 ${ACTION_FOCUS}`}>
+                                Wiki source
+                            </a>
+                        )}
+                    </p>
                 )}
-
-                {/* Slot polarity */}
-                {(!compactEmpty || mod || Boolean(slotPolarity)) && (
-                <div className="flex items-center gap-1.5 px-3 pb-2.5 border-t border-[color:var(--wf-border-subtle)] pt-1.5"
-                    onClick={e => e.stopPropagation()}>
-                    <span className="text-[9px] text-[color:var(--wf-text-disabled)] uppercase tracking-wide">Slot</span>
-                    <PolarityPicker value={slotPolarity} onChange={p => onPolarityChange(index, p)} />
-                    {mod?.polarity && (
-                        <div className="ml-auto flex items-center gap-1">
-                            <span className="text-[9px] text-[color:var(--wf-text-disabled)]">mod</span>
-                            <PolarityIcon polarity={mod.polarity} className="w-3 h-3" />
-                        </div>
+                {mod && !mod.hasDamageEffect && !mod.isBuiltIn && currentUnmodeledDamageLines.length === 0 && (
+                    <p className="px-2.5 pb-2 text-[10px] text-amber-300">No parsed damage effect; automatic optimization excludes this mod.</p>
+                )}
+                <div className="flex flex-wrap items-center gap-1 border-t border-[color:var(--wf-border-subtle)] p-2">
+                    <PolarityPicker slotName={slotName} value={slotPolarity} onChange={(polarity) => onPolarityChange(index, polarity)} />
+                    {mod && mod.fusionLimit > 0 && (
+                        <SlotRankPicker name={`${slotName}: ${modName}`} rank={rank} maxRank={mod.fusionLimit}
+                            onChange={(nextRank) => onRankChange(index, nextRank)} />
                     )}
                 </div>
-                )}
             </div>
 
-            {/* Mod picker dropdown */}
-            {open && !locked && (
-                <div className="absolute z-50 mt-1 w-80 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] shadow-xl">
-                    <div className="p-2 border-b border-[color:var(--wf-border-subtle)]">
-                        <input ref={inputRef} type="text" placeholder="Search mods…" value={query}
-                            onChange={e => setQuery(e.target.value)}
-                            className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-disabled)] focus:outline-none focus:border-[color:var(--wf-border-strong)]" />
+            {picker.open && !locked && (
+                <div id={picker.panelId} className={`${PICKER_PANEL} w-72 max-w-[calc(100vw-4rem)] ${isExilusSlot || index % 2 === 1 ? "right-0" : "left-0"}`}>
+                    <div className="border-b border-[color:var(--wf-border-subtle)] p-2">
+                        <input ref={inputRef} type="search" aria-label={`Search mods for ${slotName}`} placeholder="Search mods…"
+                            value={query} onChange={(event) => setQuery(event.currentTarget.value)} className={INPUT_STYLE} />
                     </div>
-                    <div className="max-h-80 overflow-y-auto divide-y divide-[color:var(--wf-border-subtle)]/50">
-                        {mod && (
-                            <button className="w-full px-3 py-2 text-left text-xs text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-surface-soft)]"
-                                onClick={() => { onChange(index, null); setOpen(false); setQuery(""); }}>
-                                Clear slot
-                            </button>
-                        )}
-                        {filtered.length === 0 && <div className="px-3 py-4 text-xs text-[color:var(--wf-text-dim)] text-center">No matching mods</div>}
-                        {filtered.map(m => {
-                            const eff      = effectiveDrain(m, slotPolarity);
-                            const match    = !!(m.polarity && slotPolarity && (slotPolarity === m.polarity || slotPolarity === "omni"));
-                            const mismatch = !!(slotPolarity && slotPolarity !== "omni" && slotPolarity !== m.polarity && slotPolarity !== "");
-                            const owned    = ownedUniqueNames.size === 0 || ownedUniqueNames.has(m.uniqueName);
-                            const unmodeledDamageLines = getUnmodeledDamageEffectLines(m, m.fusionLimit, scoringEffectContext);
+                    <div className="max-h-80 divide-y divide-[color:var(--wf-border-subtle)] overflow-y-auto">
+                        {filtered.length === 0 && <p className="p-3 text-center text-xs text-[color:var(--wf-text-dim)]">No matching mods</p>}
+                        {filtered.map((candidate) => {
+                            const name = getBuilderDisplayModName(candidate);
+                            const drain = effectiveDrain(candidate, slotPolarity);
+                            const owned = ownedUniqueNames.size === 0 || ownedUniqueNames.has(candidate.uniqueName);
+                            const isExcluded = excluded.has(candidate.uniqueName);
+                            const unmodeled = getUnmodeledDamageEffectLines(candidate, candidate.fusionLimit, scoringEffectContext);
                             return (
-                                <button key={m.uniqueName}
-                                    className={["w-full px-3 py-2 text-left hover:bg-[color:var(--wf-surface-soft)] transition-colors",
-                                        m.uniqueName === mod?.uniqueName ? "bg-[color:var(--wf-surface-soft)]" : "",
-                                        !owned ? "opacity-50" : ""].join(" ")}
-                                    onClick={() => { onChange(index, m); setOpen(false); setQuery(""); }}>
-                                    <div className="flex items-center gap-1.5">
-                                        <CatalogThumb
-                                            {...getModThumbProps(m, selectedWeaponId, selectedWeaponName)}
-                                            size="xs"
-                                        />
-                                        <span className="shrink-0 w-4">
-                                            {m.polarity ? <PolarityIcon polarity={m.polarity} className="w-3.5 h-3.5" /> : <span className="text-[color:var(--wf-text-disabled)] text-xs">○</span>}
+                                <div key={candidate.uniqueName} className="flex items-start gap-1 p-1">
+                                    <button type="button" aria-label={`Equip ${name} in ${slotName}`}
+                                        className={`${ACTION_BUTTON} flex min-w-0 flex-1 items-start gap-1.5 py-2 text-left ${candidate.uniqueName === mod?.uniqueName ? "bg-[color:var(--wf-surface-soft)]" : ""}`}
+                                        onClick={() => { onChange(index, candidate); picker.closeAndRestoreFocus(); }}>
+                                        <CatalogThumb {...getModThumbProps(candidate, selectedWeaponId, selectedWeaponName)} size="xs" />
+                                        <span className="min-w-0 flex-1">
+                                            <span className="block font-medium text-[color:var(--wf-text)]">{name}{!owned && " (unowned)"}</span>
+                                            <span className="block text-[10px] text-[color:var(--wf-text-dim)]">{candidate.statsLabel || "—"}</span>
+                                            {unmodeled.length > 0 && <span className="text-[10px] text-amber-300" title={unmodeled.join(" · ")}>{getUnmodeledDamageEffectBadgeLabel(candidate, "picker", scoringEffectContext)}</span>}
+                                            {!candidate.hasDamageEffect && !candidate.isBuiltIn && unmodeled.length === 0 && <span className="text-[10px] text-amber-300">Effect not modeled</span>}
                                         </span>
-                                        <span className="text-xs font-medium text-[color:var(--wf-text)] flex-1 truncate">{getBuilderDisplayModName(m)}</span>
-                                        {!owned && <span className="text-[9px] text-[color:var(--wf-text-disabled)] shrink-0">(unowned)</span>}
-                                        {m.effect.targetFaction && <span className="text-[9px] px-1 rounded border border-orange-700/50 bg-orange-950/30 text-orange-400 shrink-0">{m.effect.targetFaction}</span>}
-                                        <span
-                                            role="button"
-                                            tabIndex={0}
-                                            onClick={(e) => { e.stopPropagation(); onToggleExclude(m.uniqueName); }}
-                                            onKeyDown={(e) => {
-                                                if (e.key === "Enter" || e.key === " ") {
-                                                    e.preventDefault();
-                                                    e.stopPropagation();
-                                                    onToggleExclude(m.uniqueName);
-                                                }
-                                            }}
-                                            className={["text-[9px] px-1.5 py-0.5 rounded border shrink-0 transition-colors",
-                                                excluded.has(m.uniqueName)
-                                                    ? "border-red-700/60 bg-red-950/30 text-red-300"
-                                                    : "border-[color:var(--wf-border-strong)] text-[color:var(--wf-text-dim)] hover:border-red-700/60 hover:text-red-300"].join(" ")}
-                                            title={excluded.has(m.uniqueName) ? "Remove from exclusions" : "Exclude from optimizer"}
-                                        >
-                                            {excluded.has(m.uniqueName) ? "Excluded" : "Exclude"}
+                                        <span className="flex shrink-0 flex-col items-center gap-1 font-mono text-[10px] text-[color:var(--wf-text-muted)]">
+                                            {candidate.polarity && <PolarityIcon polarity={candidate.polarity} className="h-3 w-3" />}
+                                            {drain < 0 ? `+${-drain}` : drain}
                                         </span>
-                                        <span className={["text-[9px] font-mono font-bold shrink-0 px-1 rounded",
-                                            match ? "text-green-400 bg-green-950/30" : mismatch ? "text-amber-400 bg-amber-950/30" : "text-[color:var(--wf-text-dim)]"].join(" ")}>
-                                            {eff < 0 ? `+${Math.abs(eff)}` : eff}
-                                        </span>
-                                    </div>
-                                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5 pl-5">
-                                        {m.statsLabel || "—"}
-                                        <span className="text-[color:var(--wf-text-disabled)] ml-1">{m.rarity}</span>
-                                        {unmodeledDamageLines.length > 0 && <span className="ml-1 text-amber-400" title={unmodeledDamageLines.join(" · ")}>{getUnmodeledDamageEffectBadgeLabel(m, "picker", scoringEffectContext)}</span>}
-                                        {!m.hasDamageEffect && !m.isBuiltIn && unmodeledDamageLines.length === 0 && <span className="ml-1 text-amber-500">Effect not modeled</span>}
-                                    </div>
-                                </button>
+                                    </button>
+                                    <button type="button" aria-pressed={isExcluded} aria-label={`Exclude ${name} from optimizer`}
+                                        className={`${ACTION_BUTTON} shrink-0 border border-[color:var(--wf-border-strong)] ${isExcluded ? "border-red-700 bg-red-950/30 text-red-300" : "text-[color:var(--wf-text-muted)]"}`}
+                                        onClick={() => onToggleExclude(candidate.uniqueName)}>
+                                        {isExcluded ? "Excluded" : "Exclude"}
+                                    </button>
+                                </div>
                             );
                         })}
                     </div>
@@ -527,25 +581,18 @@ export function ArcaneSlot({ label, headIsWeakPoint, arcane, rank, onChange, onR
     onRankChange: (r: number) => void;
     availableArcanes: ArcaneEntry[];
 }) {
-    const [open, setOpen] = useState(false);
+    const picker = useDisclosure();
     const [query, setQuery] = useState("");
-    const [showDetails, setShowDetails] = useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
-    const panelRef = useRef<HTMLDivElement>(null);
-    useEffect(() => { if (open) setTimeout(() => inputRef.current?.focus(), 50); }, [open]);
     useEffect(() => {
-        if (!open) return;
-        const h = (e: MouseEvent) => {
-            if (panelRef.current && !panelRef.current.contains(e.target as Node)) { setOpen(false); setQuery(""); }
-        };
-        document.addEventListener("mousedown", h);
-        return () => document.removeEventListener("mousedown", h);
-    }, [open]);
+        if (picker.open) inputRef.current?.focus();
+    }, [picker.open]);
 
     const filtered = useMemo(() => {
-        const q = query.toLowerCase();
-        return availableArcanes.filter(a => !q || a.name.toLowerCase().includes(q));
-    }, [availableArcanes, query]);
+        if (!picker.open) return [];
+        const q = query.toLowerCase().trim();
+        return q ? availableArcanes.filter((entry) => entry.name.toLowerCase().includes(q)) : availableArcanes;
+    }, [picker.open, availableArcanes, query]);
 
     // Current stats at rank
     const statAtRank = arcane ? normalizeArcaneDisplayText(arcane.statsByRank[rank] ?? arcane.statsLabel) : null;
@@ -554,80 +601,33 @@ export function ArcaneSlot({ label, headIsWeakPoint, arcane, rank, onChange, onR
         : [];
 
     return (
-        <div className="relative" ref={panelRef}>
-            <div className={["rounded-xl border transition-colors",
-                arcane ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)]"
-                       : "border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] hover:border-[color:var(--wf-border-strong)]"].join(" ")}>
-                <div className="p-2.5 sm:p-3 flex items-start gap-2 min-h-[84px] cursor-pointer select-none"
-                    onClick={() => { setOpen(x => !x); setQuery(""); }}>
-                    {arcane ? (
-                        <>
-                            <CatalogThumb
-                                catalogId={`items:${arcane.uniqueName}`}
-                                entityKind="arcane"
-                                name={arcane.name}
-                                size="sm"
-                                className="mt-0.5"
-                            />
-                            <div
-                                className="relative flex-1 min-w-0"
-                                onMouseEnter={() => setShowDetails(true)}
-                                onMouseLeave={() => setShowDetails(false)}
-                            >
-                                <div className="flex items-center gap-1">
-                                    <span className="text-[8px] uppercase tracking-wide text-violet-400/60">{label}</span>
-                                    <span className="text-xs font-semibold text-[color:var(--wf-text-strong)] truncate">{arcane.name}</span>
-                                    <span className="text-[9px] px-1 rounded border border-violet-700/50 bg-violet-950/30 text-violet-400 shrink-0">{arcane.rarity}</span>
-                                </div>
-                                <div
-                                    className="mt-0.5 text-[10px] leading-tight text-[color:var(--wf-text-muted)]"
-                                    style={{
-                                        display: "-webkit-box",
-                                        WebkitLineClamp: 2,
-                                        WebkitBoxOrient: "vertical",
-                                        overflow: "hidden",
-                                    }}
-                                >
-                                    {statAtRank}
-                                    {rank < arcane.maxRank && <span className="text-[color:var(--wf-text-disabled)] ml-1">@{rank}/{arcane.maxRank}</span>}
-                                </div>
-                                {showDetails && (
-                                    <div className="wf-popover pointer-events-none absolute left-0 top-full z-[70] mt-2 w-64 rounded-lg border px-3 py-2">
-                                        <div className="text-xs font-semibold leading-tight text-[color:var(--wf-text-strong)]">{arcane.name}</div>
-                                        <div className="mt-1 text-[11px] leading-relaxed text-[color:var(--wf-text)]">{statAtRank}</div>
-                                    </div>
-                                )}
-                            </div>
-                            <button className="text-[color:var(--wf-text-disabled)] hover:text-[color:var(--wf-text)] text-xs shrink-0"
-                                onClick={e => { e.stopPropagation(); onChange(null); }}>✕</button>
-                        </>
-                    ) : (
-                        <div className="flex items-center gap-1.5 text-[color:var(--wf-text-disabled)] text-xs w-full">
-                            <span className="text-[8px] uppercase tracking-wide text-violet-400/40 mr-1">{label}</span>
-                            <span>+</span><span>Add Arcane</span>
-                        </div>
+        <div className="relative" {...picker.root}>
+            <div className={`rounded-xl border border-[color:var(--wf-border-strong)] ${arcane ? "bg-[color:var(--wf-surface-1)]" : "border-dashed bg-[color:var(--wf-surface-input)]"}`}>
+                <div className="flex items-start">
+                    <button type="button" {...picker.trigger} aria-label={arcane ? `Change Arcane: ${arcane.name}` : "Add Arcane"}
+                        className={`${ACTION_BUTTON} group relative flex min-h-[84px] min-w-0 flex-1 items-start gap-2 py-2.5 text-left`}
+                        onClick={() => { setQuery(""); picker.trigger.onClick(); }}>
+                        {arcane ? (
+                            <>
+                                <CatalogThumb catalogId={`items:${arcane.uniqueName}`} entityKind="arcane" name={arcane.name} size="sm" className="shrink-0" />
+                                <span className="min-w-0 flex-1">
+                                    <span className="block text-[9px] uppercase tracking-wide text-violet-300">{label}</span>
+                                    <span className="block text-xs font-semibold text-[color:var(--wf-text-strong)]">{arcane.name}</span>
+                                    <span className="line-clamp-2 text-[10px] text-[color:var(--wf-text-muted)]">{statAtRank}</span>
+                                </span>
+                                {!picker.open && <span aria-hidden="true" className="wf-popover pointer-events-none absolute left-0 top-full z-[60] hidden w-56 rounded-lg border p-2 text-[11px] text-[color:var(--wf-text)] group-hover:block group-focus-visible:block">{statAtRank}</span>}
+                            </>
+                        ) : <span className="m-auto text-[color:var(--wf-text-dim)]">+ Add Arcane</span>}
+                    </button>
+                    {arcane && (
+                        <button type="button" aria-label={`Remove Arcane: ${arcane.name}`} title={`Remove ${arcane.name}`}
+                            className={`${ACTION_BUTTON} min-w-11 text-[color:var(--wf-text-muted)]`}
+                            onClick={() => { onChange(null); onRankChange(0); picker.closeAndRestoreFocus(); }}>✕</button>
                     )}
                 </div>
-
-                {/* Rank slider */}
-                {arcane && (
-                    <div
-                        className="grid grid-cols-[34px_minmax(0,1fr)_46px] items-center gap-2 px-3 pb-2 pt-1 border-t border-[color:var(--wf-border-subtle)]"
-                        onClick={e => e.stopPropagation()}
-                    >
-                        <span className="text-[9px] text-[color:var(--wf-text-disabled)]">Rank</span>
-                        <div className="min-w-0 px-2">
-                            <input
-                                aria-label={`${arcane.name} rank`}
-                                type="range"
-                                min={0}
-                                max={arcane.maxRank}
-                                value={rank}
-                                onChange={e => onRankChange(+e.target.value)}
-                                className="block w-full min-w-0 h-1.5 cursor-pointer appearance-none rounded-full bg-[color:var(--wf-surface-strong)] accent-violet-500 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-2.5 [&::-webkit-slider-thumb]:w-2.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-violet-300 [&::-webkit-slider-thumb]:bg-[color:var(--wf-text-strong)] [&::-moz-range-thumb]:h-2.5 [&::-moz-range-thumb]:w-2.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-violet-300 [&::-moz-range-thumb]:bg-[color:var(--wf-text-strong)]"
-                            />
-                        </div>
-                        <span className="text-[9px] font-mono text-[color:var(--wf-text-muted)] text-right">{rank}/{arcane.maxRank}</span>
+                {arcane && arcane.maxRank > 0 && (
+                    <div className="border-t border-[color:var(--wf-border-subtle)] p-2">
+                        <SlotRankPicker name={`Arcane: ${arcane.name}`} rank={rank} maxRank={arcane.maxRank} onChange={onRankChange} />
                     </div>
                 )}
             </div>
@@ -638,37 +638,26 @@ export function ArcaneSlot({ label, headIsWeakPoint, arcane, rank, onChange, onR
                 </p>
             )}
 
-            {open && (
-                <div className="absolute z-50 mt-1 w-80 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] shadow-xl">
-                    <div className="p-2 border-b border-[color:var(--wf-border-subtle)]">
-                        <input ref={inputRef} type="text" placeholder="Search arcanes…" value={query}
-                            onChange={e => setQuery(e.target.value)}
-                            className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-disabled)] focus:outline-none focus:border-[color:var(--wf-border-strong)]" />
+            {picker.open && (
+                <div id={picker.panelId} className={`${PICKER_PANEL} right-0 w-72 max-w-[calc(100vw-4rem)]`}>
+                    <div className="border-b border-[color:var(--wf-border-subtle)] p-2">
+                        <input ref={inputRef} type="search" aria-label="Search arcanes" placeholder="Search arcanes…"
+                            value={query} onChange={(event) => setQuery(event.currentTarget.value)} className={INPUT_STYLE} />
                     </div>
-                    <div className="max-h-80 overflow-y-auto divide-y divide-[color:var(--wf-border-subtle)]/50">
-                        {arcane && <button className="w-full px-3 py-2 text-left text-xs text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-surface-soft)]"
-                            onClick={() => { onChange(null); setOpen(false); }}>Clear slot</button>}
-                        {filtered.length === 0 && <div className="px-3 py-4 text-xs text-[color:var(--wf-text-dim)] text-center">No arcanes found</div>}
-                        {filtered.map(a => (
-                            <button key={a.uniqueName}
-                                className={["w-full px-3 py-2 text-left hover:bg-[color:var(--wf-surface-soft)] transition-colors",
-                                    a.name === arcane?.name ? "bg-[color:var(--wf-surface-soft)]" : ""].join(" ")}
-                                onClick={() => { onChange(a); onRankChange(a.maxRank); setOpen(false); setQuery(""); }}>
-                                <div className="flex items-center gap-2">
-                                    <CatalogThumb
-                                        catalogId={`items:${a.uniqueName}`}
-                                        entityKind="arcane"
-                                        name={a.name}
-                                        size="xs"
-                                    />
-                                    <span className="text-xs font-medium text-[color:var(--wf-text)] flex-1 truncate">{a.name}</span>
-                                    <span className="text-[9px] px-1 rounded border border-violet-700/50 bg-violet-950/30 text-violet-400 shrink-0">{a.rarity}</span>
-                                </div>
-                                <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5 truncate">{a.statsLabel}</div>
-                                {getUnmodeledScoringEffectLines(a.optimizerEffectByRank[a.maxRank] ?? a.permanentEffectByRank[a.maxRank], { headIsWeakPoint }).length > 0 && (
-                                    <div className="text-[9px] text-amber-300 mt-0.5">
-                                        Not all effects are included in scoring; Auto Optimize skips this Arcane for unsupported effects.
-                                    </div>
+                    <div className="max-h-80 divide-y divide-[color:var(--wf-border-subtle)] overflow-y-auto">
+                        {filtered.length === 0 && <p className="p-3 text-center text-xs text-[color:var(--wf-text-dim)]">No arcanes found</p>}
+                        {filtered.map((entry) => (
+                            <button type="button" key={entry.uniqueName} aria-label={`Equip ${entry.name}`}
+                                className={`${ACTION_BUTTON} w-full py-2 text-left ${entry.uniqueName === arcane?.uniqueName ? "bg-[color:var(--wf-surface-soft)]" : ""}`}
+                                onClick={() => { onChange(entry); onRankChange(entry.maxRank); picker.closeAndRestoreFocus(); }}>
+                                <span className="flex items-center gap-2">
+                                    <CatalogThumb catalogId={`items:${entry.uniqueName}`} entityKind="arcane" name={entry.name} size="xs" />
+                                    <span className="min-w-0 flex-1 font-medium text-[color:var(--wf-text)]">{entry.name}</span>
+                                    <span className="shrink-0 text-[9px] text-violet-300">{entry.rarity}</span>
+                                </span>
+                                <span className="block text-[10px] text-[color:var(--wf-text-dim)]">{entry.statsLabel}</span>
+                                {getUnmodeledScoringEffectLines(entry.optimizerEffectByRank[entry.maxRank] ?? entry.permanentEffectByRank[entry.maxRank], { headIsWeakPoint }).length > 0 && (
+                                    <span className="block text-[9px] text-amber-300">Not all effects are included in scoring; Auto Optimize skips this Arcane for unsupported effects.</span>
                                 )}
                             </button>
                         ))}
@@ -697,7 +686,7 @@ export function WeaponSelector({ selected, onSelect }: { selected: WeaponEntry |
     }, [open]);
     useEffect(() => {
         if (!open) return;
-        const handleKeyDown = (event: KeyboardEvent) => {
+        const handleKeyDown = (event: globalThis.KeyboardEvent) => {
             if (event.key !== "Escape") return;
             event.preventDefault();
             setOpen(false);
@@ -886,8 +875,9 @@ export function ExclusionList({ weapon, allMods, excluded, onToggle }: {
                             .filter((mod): mod is ModEntry => !!mod)
                             .filter(mod => !query || getBuilderDisplayModName(mod).toLowerCase().includes(query.toLowerCase()))
                             .map(mod => (
-                            <button key={mod.uniqueName} onClick={() => onToggle(mod.uniqueName)}
-                                className="inline-flex items-center gap-1.5 rounded-full py-0.5 pl-1 pr-2.5 text-[10px] border border-red-700/60 bg-red-950/30 text-red-300 hover:bg-red-900/40 transition-colors">
+                                <button type="button" key={mod.uniqueName} onClick={() => onToggle(mod.uniqueName)}
+                                    aria-label={`Include ${getBuilderDisplayModName(mod)} in optimizer`}
+                                    className={`${ACTION_BUTTON} inline-flex items-center gap-1.5 border border-red-700/60 bg-red-950/30 text-red-300`}>
                                 <CatalogThumb {...getModThumbProps(mod, weaponCatalogId, weapon?.name)} size="xs" />
                                 <span>✕ {getBuilderDisplayModName(mod)}</span>
                             </button>
@@ -1251,7 +1241,8 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
                                             {comparing.has(b.id) ? "Selected" : "Compare"}
                                         </button>
                                         <button onClick={() => onLoad(b)} className="text-[10px] px-2 py-1 rounded border border-[color:var(--wf-border-strong)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] transition-colors">Load</button>
-                                        <button onClick={() => deleteBuild(b.id)} className="text-[10px] text-[color:var(--wf-text-disabled)] hover:text-red-400 transition-colors px-1">✕</button>
+                                        <button type="button" aria-label={`Delete saved build ${b.name}`} onClick={() => deleteBuild(b.id)}
+                                            className={`${ACTION_BUTTON} min-w-11 text-[color:var(--wf-text-muted)] hover:text-red-400`}>✕</button>
                                     </div>
                                 </div>
                                 {(savedMods.length > 0 || savedArcane) && (
@@ -1307,7 +1298,8 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
                                     <div className="text-[10px] text-[color:var(--wf-text-dim)]">{b.weaponName} · {b.slotModUniqueNames.filter(Boolean).length} mods</div>
                                 </div>
                             </div>
-                            <button onClick={() => deleteBuild(b.id)} className="text-[10px] text-[color:var(--wf-text-disabled)] hover:text-red-400 transition-colors px-1 shrink-0">✕</button>
+                            <button type="button" aria-label={`Delete saved build ${b.name}`} onClick={() => deleteBuild(b.id)}
+                                className={`${ACTION_BUTTON} min-w-11 shrink-0 text-[color:var(--wf-text-muted)] hover:text-red-400`}>✕</button>
                         </div>
                     ))}
                 </div>

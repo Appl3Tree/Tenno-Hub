@@ -1,7 +1,7 @@
 import { type BuildMathSection, type BuildMathBreakdown, type BuildExportPayload, type MeleeDpsInputState, type OptimizeMode, fmt, averageDamageLabel, actionRateLabel } from "./modBuilderExport";
 import { getWeaponDisplayName, usesMeleeDamageModel, type WeaponEntry } from "../../domain/catalog/weaponCatalog";
-import { getTargetProfileAssumptions, type OptimizeGoal, type TargetProfileOverride } from "../../domain/logic/buildOptimizer";
-import { calculateBuild, calculateBuildForExpectedEncounter, calculateMeleeAverageDps, DEFAULT_CONDITIONAL_STATE, estimateConditionalStackFactor, estimateConditionalUptime, estimateNonCriticalNoStatusHitGroupProbability, withoutBurstOnlyConditionalAssumptions, type ConditionalState } from "../../domain/logic/damageCalc";
+import { getTargetProfileAssumptions, type OptimizeGoal, type TargetProfileAssumptions, type TargetProfileOverride } from "../../domain/logic/buildOptimizer";
+import { calculateBuild, calculateBuildForExpectedEncounter, calculateMeleeAverageDps, DEFAULT_CONDITIONAL_STATE, estimateConditionalStackFactor, estimateConditionalUptime, estimateNonCriticalNoStatusHitGroupProbability, withoutBurstOnlyConditionalAssumptions, type ConditionalState, type ModdedWeaponStats } from "../../domain/logic/damageCalc";
 import {
     simulateExpectedWeaponEncounter,
     type ExpectedWeaponEncounterInput,
@@ -28,89 +28,206 @@ import {
 } from "./modBuilderHelpers";
 import { WIKI_MELEE_STANCE_SOURCE_URL, WIKI_MELEE_STANCE_VERIFIED_AT } from "../../domain/catalog/meleeStanceCombos";
 
-let encounterSimWorker: Worker | null = null;
-let encounterSimSeq = 0;
 const ENCOUNTER_SIM_TIMEOUT_MS = 15_000;
-const encounterSimPending = new Map<
-    number,
-    {
-        resolve: (res: ExpectedWeaponEncounterResult) => void;
-        reject: (err: unknown) => void;
-        timer: ReturnType<typeof setTimeout>;
+
+class EncounterSimCancelledError extends Error {
+    constructor(reason: "disposed" | "superseded") {
+        super(`Encounter simulation ${reason}.`);
+        this.name = "EncounterSimCancelledError";
     }
->();
+}
+
+export function isEncounterSimCancelledError(error: unknown): boolean {
+    return error instanceof EncounterSimCancelledError;
+}
+
+type EncounterPriority = "preview" | "analysis";
+
+type EncounterJob = {
+    input: ExpectedWeaponEncounterInput;
+    priority: EncounterPriority;
+    deadlineAtMs?: number;
+    createDeadlineError?: () => Error;
+    queueTimer?: ReturnType<typeof setTimeout>;
+    resolve: (result: ExpectedWeaponEncounterResult) => void;
+    reject: (error: unknown) => void;
+};
+
+let encounterSimWorker: Worker | undefined;
+let encounterSimSeq = 0;
+let activeEncounter: (EncounterJob & { id: number; timer: ReturnType<typeof setTimeout> }) | undefined;
+let queuedEncounter: EncounterJob | undefined;
+
+function terminateEncounterWorker(): void {
+    const worker = encounterSimWorker;
+    if (!worker) return;
+    encounterSimWorker = undefined;
+    worker.onmessage = null;
+    worker.onerror = null;
+    worker.onmessageerror = null;
+    worker.terminate();
+}
+
+function takeActiveEncounter() {
+    const job = activeEncounter;
+    activeEncounter = undefined;
+    if (job) clearTimeout(job.timer);
+    return job;
+}
+
+function takeQueuedEncounter(): EncounterJob | undefined {
+    const job = queuedEncounter;
+    queuedEncounter = undefined;
+    if (job?.queueTimer !== undefined) clearTimeout(job.queueTimer);
+    return job;
+}
 
 export function disposeEncounterSimWorker(): void {
-    if (encounterSimWorker) {
-        encounterSimWorker.terminate();
-        encounterSimWorker = null;
-    }
-    for (const [, pending] of encounterSimPending) {
-        clearTimeout(pending.timer);
-        pending.reject(new Error("Encounter simulation worker disposed."));
-    }
-    encounterSimPending.clear();
+    const error = new EncounterSimCancelledError("disposed");
+    terminateEncounterWorker();
+    takeActiveEncounter()?.reject(error);
+    takeQueuedEncounter()?.reject(error);
 }
 
-export function simulateExpectedWeaponEncounterAsync(
-    input: ExpectedWeaponEncounterInput,
-): Promise<ExpectedWeaponEncounterResult> {
-    if (typeof Worker === "undefined") {
-        return Promise.resolve(simulateExpectedWeaponEncounter(input));
-    }
-    try {
-        if (!encounterSimWorker) {
-            const w = new Worker(
-                new URL("../../workers/buildOptimizer.worker.ts", import.meta.url),
-                { type: "module" },
-            );
-            w.onmessage = (event: MessageEvent<OptimizeResponse>) => {
-                const entry = encounterSimPending.get(event.data.id);
-                if (!entry) return;
-                clearTimeout(entry.timer);
-                encounterSimPending.delete(event.data.id);
-                if (event.data.error) {
-                    entry.reject(new Error(event.data.error));
-                } else if (event.data.encounterResult) {
-                    entry.resolve(event.data.encounterResult);
-                } else {
-                    entry.reject(new Error("Missing encounterResult from worker"));
-                }
-            };
-            w.onerror = (err) => {
-                for (const [, pending] of encounterSimPending) {
-                    clearTimeout(pending.timer);
-                    pending.reject(err);
-                }
-                encounterSimPending.clear();
-                encounterSimWorker = null;
-            };
-            encounterSimWorker = w;
+function resetFailedEncounter(error: unknown): void {
+    terminateEncounterWorker();
+    takeActiveEncounter()?.reject(error);
+    dispatchEncounter();
+}
+
+function createEncounterWorker(): Worker {
+    const worker = new Worker(
+        new URL("../../workers/buildOptimizer.worker.ts", import.meta.url),
+        { type: "module" },
+    );
+    worker.onmessage = (event: MessageEvent<OptimizeResponse>) => {
+        if (worker !== encounterSimWorker || activeEncounter?.id !== event.data.id) return;
+        const job = takeActiveEncounter()!;
+        if (event.data.error) job.reject(new Error(event.data.error));
+        else if (event.data.encounterResult) job.resolve(event.data.encounterResult);
+        else job.reject(new Error("The encounter worker returned no result."));
+        dispatchEncounter();
+    };
+    worker.onerror = (event) => resetFailedEncounter(new Error(event.message || "The encounter worker failed."));
+    worker.onmessageerror = () => resetFailedEncounter(new Error("The encounter worker returned an unreadable result."));
+    return worker;
+}
+
+function dispatchEncounter(): void {
+    while (!activeEncounter && queuedEncounter) {
+        const job = takeQueuedEncounter()!;
+        const remainingDeadlineMs = job.deadlineAtMs === undefined ? undefined : job.deadlineAtMs - Date.now();
+        if (remainingDeadlineMs !== undefined && remainingDeadlineMs <= 0) {
+            job.reject(job.createDeadlineError?.() ?? new Error("Encounter simulation timed out."));
+            continue;
         }
         const id = ++encounterSimSeq;
-        const cloneableInput: ExpectedWeaponEncounterInput = {
-            ...input,
-            statusImmuneTypes: input.statusImmuneTypes ? [...input.statusImmuneTypes] : undefined,
-        };
-        return new Promise<ExpectedWeaponEncounterResult>((resolve, reject) => {
+        try {
+            const worker = encounterSimWorker ??= createEncounterWorker();
+            const budgetMs = remainingDeadlineMs === undefined
+                ? ENCOUNTER_SIM_TIMEOUT_MS
+                : Math.min(ENCOUNTER_SIM_TIMEOUT_MS, remainingDeadlineMs);
+            const timeoutError = () =>
+                remainingDeadlineMs !== undefined && remainingDeadlineMs <= ENCOUNTER_SIM_TIMEOUT_MS
+                    ? (job.createDeadlineError?.() ?? new Error("Encounter simulation timed out."))
+                    : new Error("Encounter simulation timed out.");
             const timer = setTimeout(() => {
-                encounterSimPending.delete(id);
-                reject(new Error("Encounter simulation worker timed out."));
-            }, ENCOUNTER_SIM_TIMEOUT_MS);
-            encounterSimPending.set(id, { resolve, reject, timer });
-            const msg: SimulateEncounterRequest = {
+                if (activeEncounter?.id === id) resetFailedEncounter(timeoutError());
+            }, budgetMs);
+            activeEncounter = { ...job, id, timer };
+            const { statusImmuneTypes } = job.input;
+            const request: SimulateEncounterRequest = {
                 id,
                 kind: "simulateEncounter",
-                encounterInput: cloneableInput,
+                encounterInput: statusImmuneTypes && !Array.isArray(statusImmuneTypes) && !(statusImmuneTypes instanceof Set)
+                    ? { ...job.input, statusImmuneTypes: [...statusImmuneTypes] }
+                    : job.input,
             };
-            encounterSimWorker!.postMessage(msg);
-        }).catch(() => simulateExpectedWeaponEncounter(input));
-    } catch {
-        return Promise.resolve(simulateExpectedWeaponEncounter(input));
+            worker.postMessage(request);
+        } catch (error) {
+            terminateEncounterWorker();
+            takeActiveEncounter();
+            job.reject(error);
+        }
+        return;
     }
 }
+export function simulateExpectedWeaponEncounterAsync(
+    input: ExpectedWeaponEncounterInput,
+    priority: EncounterPriority = "preview",
+    deadlineOptions?: { deadlineAtMs?: number; createDeadlineError?: () => Error },
+): Promise<ExpectedWeaponEncounterResult> {
+    if (typeof Worker === "undefined") {
+        return Promise.reject(new Error("Encounter simulation requires a Web Worker."));
+    }
+    const deadlineAtMs = deadlineOptions?.deadlineAtMs;
+    const createDeadlineError = deadlineOptions?.createDeadlineError;
+    if (deadlineAtMs !== undefined && Date.now() >= deadlineAtMs) {
+        return Promise.reject(createDeadlineError?.() ?? new Error("Encounter simulation timed out."));
+    }
+    // Post-optimization analysis must not evict the user's current preview.
+    if (priority === "analysis" && queuedEncounter?.priority === "preview") {
+        return Promise.reject(new EncounterSimCancelledError("superseded"));
+    }
+    return new Promise((resolve, reject) => {
+        takeQueuedEncounter()?.reject(new EncounterSimCancelledError("superseded"));
+        const job: EncounterJob = { input, priority, deadlineAtMs, createDeadlineError, resolve, reject };
+        if (deadlineAtMs !== undefined) {
+            job.queueTimer = setTimeout(() => {
+                if (queuedEncounter === job) {
+                    queuedEncounter = undefined;
+                    job.reject(createDeadlineError?.() ?? new Error("Encounter simulation timed out."));
+                }
+            }, Math.max(0, deadlineAtMs - Date.now()));
+        }
+        queuedEncounter = job;
+        dispatchEncounter();
+    });
+}
+
+/** Value key for an encounter, independent of catalog size and object identity. */
+export function buildCompactEncounterKey(input: {
+    weaponId: string;
+    attackIndex: number;
+    slots: readonly (ModEntry | null)[];
+    ranks: readonly number[];
+    arcane: Pick<ArcaneEntry, "uniqueName"> | null;
+    arcaneRank: number;
+    targetFaction: string;
+    target?: TargetProfileOverride;
+    statusImmuneTypes: readonly StatusDamageType[];
+    conditional: ConditionalState;
+    configuration: readonly (string | number | boolean | undefined)[];
+}): string {
+    return JSON.stringify([
+        input.weaponId,
+        input.attackIndex,
+        input.slots.map((mod, index) => {
+            if (!mod) return null;
+            const rank = input.ranks[index] ?? mod.fusionLimit;
+            if (!mod.uniqueName.startsWith("__riven_inventory_")) return [mod.uniqueName, rank];
+            // An edited custom Riven retains its inventory ID. Include only its
+            // nonempty selected-rank effect, not its display text or rank table.
+            const effect = mod.effectsByRank[rank] ?? mod.effect;
+            return [mod.uniqueName, rank, Object.fromEntries(Object.entries(effect).filter(([, value]) =>
+                value && (typeof value !== "object" || Object.keys(value).length > 0)))];
+        }),
+        input.arcane ? [input.arcane.uniqueName, input.arcaneRank] : null,
+        input.targetFaction,
+        input.target,
+        input.statusImmuneTypes,
+        input.conditional,
+        input.configuration,
+    ], (_key, value: unknown) => {
+        if (value instanceof Set) return [...value];
+        if (value && typeof value === "object" && !Array.isArray(value)) {
+            return Object.fromEntries(Object.entries(value).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
+        }
+        return value;
+    });
+}
 export type BuilderTargetEncounterOptions = {
-    targetAssumptions: ReturnType<typeof getTargetProfileAssumptions>;
+    targetAssumptions: TargetProfileAssumptions;
     targetFaction: string;
     targetProfileOverride?: TargetProfileOverride | null;
     statusImmuneTypes: Iterable<StatusDamageType>;
@@ -119,9 +236,9 @@ export type BuilderTargetEncounterOptions = {
     conditionalState: ConditionalState;
 };
 
-function buildBuilderTargetEncounterInput(
+export function buildBuilderTargetEncounterInput(
     weapon: WeaponEntry,
-    stats: ReturnType<typeof calculateBuild>["modded"],
+    stats: ModdedWeaponStats,
     options: BuilderTargetEncounterOptions,
 ): ExpectedWeaponEncounterInput {
     const {
@@ -241,14 +358,6 @@ export function simulateBuilderTargetEncounter(
     return simulateExpectedWeaponEncounter(buildBuilderTargetEncounterInput(weapon, stats, options));
 }
 
-export function simulateBuilderTargetEncounterAsync(
-    weapon: WeaponEntry,
-    stats: ReturnType<typeof calculateBuild>["modded"],
-    options: BuilderTargetEncounterOptions,
-): Promise<ExpectedWeaponEncounterResult> {
-    return simulateExpectedWeaponEncounterAsync(buildBuilderTargetEncounterInput(weapon, stats, options));
-}
-
 export function estimateGalvanizedPerStatusKillRate(
     weapon: WeaponEntry,
     effects: (ModEffect | null)[],
@@ -325,6 +434,8 @@ export async function estimateGalvanizedPerStatusKillRateAsync(
     externalStatusTypes: readonly ExternalStatusType[],
     statusImmuneTypes?: Iterable<StatusDamageType>,
     isCancelled?: () => boolean,
+    priority: EncounterPriority = "preview",
+    deadlineOptions?: { deadlineAtMs?: number; createDeadlineError?: () => Error },
 ): Promise<number | undefined> {
     const hasGalvanizedPerStatusKillEffect = effects.some((effect) =>
         effect?.conditionalEffects?.some((conditional) =>
@@ -345,13 +456,41 @@ export async function estimateGalvanizedPerStatusKillRateAsync(
     ) return 0;
     const effectiveStatusImmunities = statusImmuneTypes ?? targetAssumptions.statusImmuneTypes;
     const finiteConditionalState = withoutBurstOnlyConditionalAssumptions(conditionalState) ?? conditionalState;
+    const deadlineAtMs = deadlineOptions?.deadlineAtMs;
+    const makeDeadlineError = () => deadlineOptions?.createDeadlineError?.() ?? new Error("Encounter simulation timed out.");
     const yieldFrame = () =>
-        new Promise<void>((resolve) => {
-            if (typeof requestAnimationFrame === "function") {
-                requestAnimationFrame(() => setTimeout(resolve, 0));
-            } else {
-                setTimeout(resolve, 0);
+        new Promise<void>((resolve, reject) => {
+            if (deadlineAtMs !== undefined && Date.now() >= deadlineAtMs) {
+                reject(makeDeadlineError());
+                return;
             }
+            if (typeof requestAnimationFrame !== "function") {
+                setTimeout(() => {
+                    if (deadlineAtMs !== undefined && Date.now() >= deadlineAtMs) reject(makeDeadlineError());
+                    else resolve();
+                }, 0);
+                return;
+            }
+            if (deadlineAtMs === undefined) {
+                requestAnimationFrame(() => setTimeout(resolve, 0));
+                return;
+            }
+            let settleTimer: ReturnType<typeof setTimeout> | undefined;
+            const frame = requestAnimationFrame(() => {
+                settleTimer = setTimeout(() => {
+                    clearTimeout(deadlineTimer);
+                    if (Date.now() >= deadlineAtMs) reject(makeDeadlineError());
+                    else resolve();
+                }, 0);
+            });
+            const deadlineTimer = setTimeout(() => {
+                if (settleTimer === undefined) {
+                    if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(frame);
+                } else {
+                    clearTimeout(settleTimer);
+                }
+                reject(makeDeadlineError());
+            }, Math.max(0, deadlineAtMs - Date.now()));
         });
     const simulateAtKillRateAsync = (killRate: number) => {
         const metrics = calculateBuildForExpectedEncounter(weapon, effects, targetFaction, {
@@ -363,7 +502,7 @@ export async function estimateGalvanizedPerStatusKillRateAsync(
             targetStatusState: "initial",
             expectedKillRatePerSecond: killRate,
         });
-        return simulateBuilderTargetEncounterAsync(weapon, metrics.modded, {
+        return simulateExpectedWeaponEncounterAsync(buildBuilderTargetEncounterInput(weapon, metrics.modded, {
             targetAssumptions,
             targetFaction,
             targetProfileOverride,
@@ -371,7 +510,7 @@ export async function estimateGalvanizedPerStatusKillRateAsync(
             externalStatusTypeCount,
             externalStatusTypes,
             conditionalState: finiteConditionalState,
-        });
+        }), priority, deadlineOptions);
     };
 
     await yieldFrame();

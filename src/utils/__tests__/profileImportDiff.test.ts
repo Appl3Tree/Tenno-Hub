@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { computeProfileImportDiff, formatSyncAge } from "../profileImportDiff";
+import { computeProfileImportDiff, createImportReceipt, formatSyncAge } from "../profileImportDiff";
+import { makeDefaultState } from "../../store/progressPack";
 
 type DiffState = Parameters<typeof computeProfileImportDiff>[0];
 const state = (overrides: Record<string, unknown> = {}): DiffState => ({
@@ -15,6 +16,39 @@ describe("computeProfileImportDiff", () => {
         const before = state({ inventory: { credits: 100, platinum: 20, counts: { "items:a": 1, "mods:m": 1 }, arcaneRankCounts: {} }, mastery: { mastered: { "items:a": true }, xpByItem: {}, overLevelMastered: {} } });
         const after = state({ player: { masteryRank: 11 }, inventory: { credits: 250, platinum: 12, counts: { "items:a": 1, "items:b": 1, "mods:m": 1, "mods:n": 1 }, arcaneRankCounts: { "/Arcane": { "5": 1 } } }, mastery: { mastered: { "items:a": true, "items:b": true }, xpByItem: {}, overLevelMastered: {} } });
         expect(computeProfileImportDiff(before, after)).toMatchObject({ masteryRankBefore: 10, masteryRankAfter: 11, newlyMasteredCount: 1, newOwnedItemsCount: 1, newModsCount: 1, newArcanesCount: 1, creditsDelta: 150, platinumDelta: -8 });
+    });
+
+    it("counts ownership only once for arcanes stored as both flat counts and ranked copies", () => {
+        const before = state({ inventory: { credits: 100, platinum: 20, counts: { "items:a": 1, "mods:m": 1, "mods:/OldArcane": 1 } } });
+        const after = state({ inventory: {
+            credits: 100, platinum: 20,
+            counts: { "items:a": 2, "mods:m": 3, "mods:/OldArcane": 1, "mods:/NewArcane": 4 },
+            arcaneRankCounts: { "/NewArcane": { "0": 3, "5": 1 }, "/OldArcane": { "5": 1 } },
+            arcaneRanks: { "/NewArcane": { "5": 1 } },
+        } });
+        expect(computeProfileImportDiff(before, after)).toMatchObject({ newOwnedItemsCount: 0, newModsCount: 0, newArcanesCount: 1 });
+    });
+
+    it("reports removals and other progress instead of false new ownership or timestamps", () => {
+        const before = makeDefaultState();
+        const after = {
+            ...before,
+            player: { ...before.player, masteryRank: 11 },
+            inventory: { ...before.inventory, counts: { "items:a": 3 } },
+            missions: { ...before.missions, nodeCompleted: { "node:fixture": true } },
+        };
+        expect(createImportReceipt("Progress Pack (replace)", after, before)).toEqual({
+            source: "Progress Pack (replace)",
+            changes: ["Mastery Rank 11 → —", "Inventory", "Missions & Star Chart"],
+        });
+        const existing = { ...after, accountObservations: { source: "warframe-profile" as const, importedAt: "2026-01-01T00:00:00.000Z", dailyAllowances: { DailyFocus: 100 } } };
+        const replay = structuredClone(existing);
+        replay.meta.updatedAtIso = "2026-01-02T00:00:00.000Z";
+        replay.accountObservations.importedAt = replay.meta.updatedAtIso;
+        replay.inventory.customRivens = [];
+        replay.inventory.alecaFrameUnresolvedRecords = [];
+        replay.inventory.quantitySources = {};
+        expect(createImportReceipt("Profile Viewing Data JSON", existing, replay).changes).toEqual([]);
     });
 
     it("formats calm freshness labels", () => {

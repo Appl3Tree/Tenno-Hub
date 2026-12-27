@@ -103,7 +103,6 @@ function RelicRewards({ data, catalogId, onNavigate, marketIndex, view, defaultV
         [data.rewards, marketIndex, refinement, rewardLookup],
     );
     const [nowMs] = useState(() => Date.now());
-    const hasObservedPlat = Boolean(expectedPlat && expectedPlat.expectedPlat > 0);
     const { isStale, snapshotLabel } = getObservedMarketQuoteFreshness(marketIndex, nowMs);
     const heldWhileNotFarmable = (data.rawAvailabilityStatus === "vaulted" || data.rawAvailabilityStatus === "retired")
         && data.stockRecorded
@@ -165,7 +164,7 @@ function RelicRewards({ data, catalogId, onNavigate, marketIndex, view, defaultV
                         const price = !isForma && marketIndex
                             ? lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName })
                             : null;
-                        const validQuote = price && price.avgPrice !== null && price.avgPrice > 0 ? price : null;
+                        const quotedPlat = price?.avgPrice;
                         return (
                             <tr key={`${rarity}:${index}`}>
                                 <th scope="row" className="py-1.5 text-left font-normal">
@@ -180,12 +179,12 @@ function RelicRewards({ data, catalogId, onNavigate, marketIndex, view, defaultV
                                                 <span>{rarity}</span>
                                                 {parent && parent.catalogId !== reward.catalogId && <DossierCrossLink detailRef={parent.ref} onNavigate={onNavigate}>{parent.name}</DossierCrossLink>}
                                                 {!isForma && marketIndex ? (
-                                                    validQuote ? (
+                                                    price && quotedPlat != null && quotedPlat >= 0 ? (
                                                         <span
                                                             className="tabular-nums text-[color:var(--wf-accent-text)]"
-                                                            title={formatMarketPriceTooltip(validQuote, marketIndex.generatedAtIso)}
+                                                            title={formatMarketPriceTooltip(price, marketIndex.generatedAtIso)}
                                                         >
-                                                            Observed quote ~{formatPlatPrice(validQuote.avgPrice!)}{isStale ? " (stale)" : ""}
+                                                            Observed quote ~{formatPlatPrice(quotedPlat)}{isStale ? " (stale)" : ""}
                                                         </span>
                                                     ) : (
                                                         <span>No recent quote</span>
@@ -208,7 +207,7 @@ function RelicRewards({ data, catalogId, onNavigate, marketIndex, view, defaultV
                     Primary value ({refinement}{data.isRefinable ? ` · ${traceCost} Void Traces` : ""}): ~{data.expectedDucatsByRefinement[refinement].toFixed(1)} Ducats / relic
                 </span>
                 <span>
-                    {hasObservedPlat && expectedPlat ? (
+                    {expectedPlat ? (
                         <>
                             {isStale ? "Stale observed quote" : "Observed quote"} (warframe.market): ~{formatPlatPrice(expectedPlat.expectedPlat)}/relic
                             {" "}({expectedPlat.pricedSlots}/{expectedPlat.tradableSlots} tradable drops{snapshotLabel ? ` · ${snapshotLabel}` : ""})

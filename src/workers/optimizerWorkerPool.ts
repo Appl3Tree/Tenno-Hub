@@ -22,9 +22,12 @@ export class OptimizerTimeoutError extends Error {
 
 type TimerHandle = ReturnType<typeof globalThis.setTimeout>;
 
+type PoolRunOptions = OptimizerRunOptions & { deadlineAtMs?: number };
+
 type Job = {
     request: OptimizeRequest;
     timeoutMs: number;
+    deadlineAtMs?: number;
     timer?: TimerHandle;
     resolve: (result: OptimizeResult) => void;
     reject: (reason: Error) => void;
@@ -78,11 +81,18 @@ export class OptimizerWorkerPool {
         return this.closed !== null;
     }
 
-    run(task: OptimizerTask, options?: OptimizerRunOptions | number): Promise<OptimizeResult> {
+    run(task: OptimizerTask, options?: PoolRunOptions | number): Promise<OptimizeResult> {
         if (this.closed) return Promise.reject(this.closed);
         const timeoutMs = normalizeTimeoutMs(options);
+        const deadlineAtMs = typeof options === "object" ? options.deadlineAtMs : undefined;
+        const remainingMs = deadlineAtMs === undefined ? timeoutMs : deadlineAtMs - Date.now();
+        if (remainingMs <= 0) return Promise.reject(new OptimizerTimeoutError(timeoutMs));
         return new Promise((resolve, reject) => {
-            this.queue.push({ request: { ...task, id: ++this.nextId }, timeoutMs, resolve, reject });
+            const job: Job = { request: { ...task, id: ++this.nextId }, timeoutMs, deadlineAtMs, resolve, reject };
+            this.queue.push(job);
+            if (deadlineAtMs !== undefined) {
+                job.timer = setTimeout(() => this.handleTimeout(job), remainingMs);
+            }
             this.dispatch();
         });
     }
@@ -100,6 +110,10 @@ export class OptimizerWorkerPool {
         worker.onmessage = (event: MessageEvent<OptimizeResponse>) => {
             const job = slot.job;
             if (!job || event.data.id !== job.request.id) return;
+            if (job.deadlineAtMs !== undefined && Date.now() >= job.deadlineAtMs) {
+                this.handleTimeout(job);
+                return;
+            }
             clearJobTimer(job);
             slot.job = undefined;
             if (event.data.error) job.reject(new Error(event.data.error));
@@ -114,13 +128,18 @@ export class OptimizerWorkerPool {
         return slot;
     }
 
-    private handleSlotTimeout(slot: WorkerSlot, job: Job): void {
-        if (this.closed || slot.job !== job) return;
+    private handleTimeout(job: Job): void {
+        if (this.closed) return;
+        const workerIndex = this.workers.findIndex((slot) => slot.job === job);
+        if (workerIndex >= 0) {
+            const [slot] = this.workers.splice(workerIndex, 1);
+            detachAndTerminateWorker(slot.worker);
+        } else {
+            const queueIndex = this.queue.indexOf(job);
+            if (queueIndex < 0) return;
+            this.queue.splice(queueIndex, 1);
+        }
         clearJobTimer(job);
-        slot.job = undefined;
-        const index = this.workers.indexOf(slot);
-        if (index >= 0) this.workers.splice(index, 1);
-        detachAndTerminateWorker(slot.worker);
         job.reject(new OptimizerTimeoutError(job.timeoutMs));
         this.dispatch();
     }
@@ -128,15 +147,25 @@ export class OptimizerWorkerPool {
     private dispatch(): void {
         if (this.closed) return;
         while (this.queue.length) {
+            const job = this.queue[0];
+            if (job.deadlineAtMs !== undefined && Date.now() >= job.deadlineAtMs) {
+                this.queue.shift();
+                clearJobTimer(job);
+                job.reject(new OptimizerTimeoutError(job.timeoutMs));
+                continue;
+            }
             let slot = this.workers.find((entry) => !entry.job);
             if (!slot && this.workers.length < Math.max(1, this.limit)) {
                 slot = this.spawnSlot() ?? undefined;
                 if (!slot) return;
             }
             if (!slot) return;
-            const job = this.queue.shift()!;
+            this.queue.shift();
             slot.job = job;
-            job.timer = setTimeout(() => this.handleSlotTimeout(slot, job), job.timeoutMs);
+            if (job.deadlineAtMs === undefined) {
+                job.deadlineAtMs = Date.now() + job.timeoutMs;
+                job.timer = setTimeout(() => this.handleTimeout(job), job.timeoutMs);
+            }
             try {
                 slot.worker.postMessage(job.request);
             } catch (error) {

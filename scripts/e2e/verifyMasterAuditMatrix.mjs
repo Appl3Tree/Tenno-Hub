@@ -7,6 +7,7 @@ import { extname, resolve, sep } from 'node:path';
 import { chromium, firefox, webkit } from 'playwright';
 import { verifyWave2 } from './masterAuditWave2.mjs';
 import { verifyWave3 } from './masterAuditWave3.mjs';
+import { verifyWave4 } from './masterAuditWave4.mjs';
 
 const routes = Object.entries({ dashboard: 'dashboard', world_state: 'world-state', goals: 'goals', mastery: 'mastery', prereqs: 'prereqs', syndicates: 'syndicates', intrinsics: 'intrinsics', challenges: 'challenges', account_profile: 'account-profile', handbook: 'handbook', codex: 'codex', inventory: 'inventory', mods: 'mods', arcanes: 'arcanes', starchart: 'star-chart', requirements: 'farming', relic_planner: 'relic-planner', build_planner: 'build-planner', portau_solver: 'portau-solver', komi_solver: 'komi-solver', imports: 'imports', settings: 'settings', diagnostics: 'diagnostics' });
 const braton = '/Lotus/Weapons/Tenno/Rifle/BratonPrime';
@@ -32,8 +33,8 @@ const browserType = { chromium, firefox, webkit }[engine];
 if (!browserType) throw new Error(`Unknown browser engine ${engine}`);
 const kinds = options.get('probe') === '320' ? [[320, 800]] : dims;
 const selected = options.has('routes') ? new Set(options.get('routes').split(',')) : null;
-const selectedCases = selected ? cases.filter(([key]) => selected.has(key)) : cases;
-if (!selectedCases.length) throw new Error('No matching route cases.');
+const selectedCases = options.has('interactions-only') ? [] : selected ? cases.filter(([key]) => selected.has(key)) : cases;
+if (!selectedCases.length && !['wave2', 'wave3', 'wave4'].some(wave => options.has(wave))) throw new Error('No matching route or interaction cases.');
 const dist = resolve(options.get('dist') || 'dist');
 const index = await readFile(resolve(dist, 'index.html'));
 const fixture = JSON.parse(await readFile(resolve('src/lib/__tests__/fixtures/world-state-2026-11-11.json'), 'utf8'));
@@ -72,9 +73,13 @@ let browser;
 try {
     browser = await browserType.launch({ headless: true, ...(options.has('executable') ? { executablePath: options.get('executable') } : {}) });
     receipt.browser = browser.version();
-    await Promise.all(['beginner', 'veteran'].flatMap(profile => ['dark', 'light'].map(theme => verify(browser, profile, theme))));
-    if (options.has('wave2')) receipt.interactions = await verifyWave2(browser, { base, fixture, instant, veteran });
-    if (options.has('wave3')) receipt.interactions = [...(receipt.interactions ?? []), ...(await verifyWave3(browser, { base, fixture, instant, veteran }))];
+    if (selectedCases.length > 0) {
+        await Promise.all(['beginner', 'veteran'].flatMap(profile => ['dark', 'light'].map(theme => verify(browser, profile, theme))));
+    }
+    const args = { base, fixture, instant, veteran };
+    if (options.has('wave2')) receipt.interactions = await verifyWave2(browser, args);
+    if (options.has('wave3')) receipt.interactions = [...(receipt.interactions ?? []), ...(await verifyWave3(browser, args))];
+    if (options.has('wave4')) receipt.interactions = [...(receipt.interactions ?? []), ...(await verifyWave4(browser, args, options.get('case')))];
 } finally {
     await browser?.close();
     server.closeAllConnections();
@@ -154,7 +159,7 @@ async function verify(browser, profile, theme) {
                         const controls = Array.from(element.querySelectorAll('a[href], button, input, select, textarea, [role="button"]')).filter(node => node.getClientRects().length);
                         return { bodyOverflow: root.scrollWidth - root.clientWidth, surfaceOverflow: element.scrollWidth - element.clientWidth, duplicateIds: ids.length - new Set(ids).size, controls: controls.length, theme: root.classList.contains('theme-light') ? 'light' : 'dark' };
                     });
-                    const tabletBound = !options.has('wave1') || width !== 768 || !['inventory', 'mods', 'arcanes'].includes(route) || metrics.controls < 500;
+                    const tabletBound = !(options.has('wave1') || options.has('wave4')) || width !== 768 || !['inventory', 'mods', 'arcanes'].includes(route) || metrics.controls < 500;
                     const elapsedMs = Math.round(performance.now() - started);
                     receipt.cells.push({ ...contextInfo, ...metrics, expectedTheme: theme, tabletBound, elapsedMs, issues, ok: metrics.theme === theme && metrics.bodyOverflow <= 1 && metrics.surfaceOverflow <= 1 && metrics.duplicateIds === 0 && tabletBound && issues.length === 0 });
                 } catch (error) {

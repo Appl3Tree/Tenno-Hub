@@ -29,7 +29,7 @@ import type { StatusDamageType } from "../../domain/logic/damageRuleset";
 import { getSteelPathEnemyLevel } from "../../domain/logic/enemyScaling";
 import { getSentientIncisionDamageType } from "../../domain/logic/sentientIncision";
 import { calculateStaticDischargeCycle, type StaticDischargeStartingOrder } from "../../domain/logic/staticDischargeCycle";
-import { calculateDirectDamageToInitialPools, simulateDirectAttackSequence, type DirectTargetDamageInput, type ExpectedWeaponEncounterInput, type ExpectedWeaponEncounterResult } from "../../domain/logic/targetDamage";
+import { calculateDirectDamageToInitialPools, simulateDirectAttackSequence, type DirectTargetDamageInput, type ExpectedWeaponEncounterResult } from "../../domain/logic/targetDamage";
 import { calculateTennokaiAttackTimeline, findSupportedTennokaiAttackPair } from "../../domain/logic/tennokaiTimeline";
 import type { ExternalStatusType } from "../../domain/logic/uniqueStatusRules";
 import { calculateVileDischargeTimeline } from "../../domain/logic/vileDischargeTimeline";
@@ -38,11 +38,16 @@ import {
     applyWeaponConfig,
     getBuilderDisplayModName,
     getTargetHitLocationProfile,
+    INCARNON_TIER_ORDER,
     SLOT_COUNT,
+    type BuildCfg,
 } from "./modBuilderHelpers";
 import {
+    buildBuilderTargetEncounterInput,
+    buildCompactEncounterKey,
     buildDamageTypeSourceDescriptions,
     estimateGalvanizedPerStatusKillRateAsync,
+    isEncounterSimCancelledError,
     simulateExpectedWeaponEncounterAsync,
 } from "./modBuilderMath";
 
@@ -50,6 +55,8 @@ export interface UseModBuilderCalculationsParams {
     weapon: WeaponEntry | null;
     activeWeaponState: ReturnType<typeof applyWeaponConfig> | null;
     activeCalcWeapon: WeaponEntry | null;
+    selectedAttackIdx: number;
+    buildCfg: BuildCfg;
     slots: (ModEntry | null)[];
     ranks: number[];
     slotPols: string[];
@@ -81,7 +88,6 @@ export interface UseModBuilderCalculationsParams {
     externalStatusTypeCount: number;
     externalStatusTypes: ExternalStatusType[];
     targetStatusImmunities: StatusDamageType[];
-    targetStartsWithHeat: boolean;
     staticDischargeStartingOrder: StaticDischargeStartingOrder;
     staticDischargeFirstAnimationSeconds: number;
     tennokaiRegularHitsBetweenHeavy: number;
@@ -113,6 +119,8 @@ export function useModBuilderCalculations(params: UseModBuilderCalculationsParam
         weapon,
         activeWeaponState,
         activeCalcWeapon,
+        selectedAttackIdx,
+        buildCfg,
         slots,
         ranks,
         slotPols,
@@ -144,7 +152,6 @@ export function useModBuilderCalculations(params: UseModBuilderCalculationsParam
         externalStatusTypeCount,
         externalStatusTypes,
         targetStatusImmunities,
-        targetStartsWithHeat,
         staticDischargeStartingOrder,
         staticDischargeFirstAnimationSeconds,
         tennokaiRegularHitsBetweenHeavy,
@@ -378,10 +385,18 @@ export function useModBuilderCalculations(params: UseModBuilderCalculationsParam
     );
     const [deferredKillRateEntry, setDeferredKillRateEntry] = useState<{
         token: NonNullable<typeof killRateInputToken>;
-        value: number | undefined;
+        value?: number;
+        error?: string;
     } | null>(null);
+    const needsGalvanizedKillRate = Boolean(
+        killRateInputToken && killRateInputToken.weapon.selectedAttackIsAreaDamage !== true &&
+        killRateInputToken.conditionalState.mode === "realistic" &&
+        killRateInputToken.effects.some((effect) => effect?.conditionalEffects?.some(
+            (conditional) => conditional.trigger === "onKill" && (conditional.stats.directDamagePerStatusBonus ?? 0) > 0,
+        )),
+    );
     useEffect(() => {
-        if (!killRateInputToken) return;
+        if (!killRateInputToken || !needsGalvanizedKillRate) return;
         let cancelled = false;
         const currentToken = killRateInputToken;
         void estimateGalvanizedPerStatusKillRateAsync(
@@ -398,24 +413,16 @@ export function useModBuilderCalculations(params: UseModBuilderCalculationsParam
             if (!cancelled) {
                 setDeferredKillRateEntry({ token: currentToken, value });
             }
+        }, (error: unknown) => {
+            if (!cancelled && !isEncounterSimCancelledError(error)) {
+                setDeferredKillRateEntry({ token: currentToken, error: error instanceof Error ? error.message : String(error) });
+            }
         });
         return () => {
             cancelled = true;
         };
-    }, [killRateInputToken]);
-    const hasPendingGalvanizedKillRate = Boolean(
-        killRateInputToken &&
-            deferredKillRateEntry?.token !== killRateInputToken &&
-            killRateInputToken.weapon.selectedAttackIsAreaDamage !== true &&
-            killRateInputToken.conditionalState.mode === "realistic" &&
-            killRateInputToken.effects.some((effect) =>
-                effect?.conditionalEffects?.some(
-                    (conditional) =>
-                        conditional.trigger === "onKill" &&
-                        (conditional.stats.directDamagePerStatusBonus ?? 0) > 0,
-                ) === true,
-            ),
-    );
+    }, [killRateInputToken, needsGalvanizedKillRate]);
+    const hasPendingGalvanizedKillRate = needsGalvanizedKillRate && deferredKillRateEntry?.token !== killRateInputToken;
     const expectedKillRatePerSecond =
         killRateInputToken && deferredKillRateEntry?.token === killRateInputToken
             ? deferredKillRateEntry.value
@@ -813,135 +820,68 @@ export function useModBuilderCalculations(params: UseModBuilderCalculationsParam
             ...stats.burstTiming,
         });
     }, [finiteTargetAttackInput, activeMetrics, finiteMetrics, activeCalcWeapon, targetProfileOverride, activeFiniteAttackModelLimitationBlocksScoring]);
-    const activeTargetEncounterInput = useMemo<ExpectedWeaponEncounterInput | null>(() => {
+    const killRateError = deferredKillRateEntry?.token === killRateInputToken ? deferredKillRateEntry?.error : undefined;
+    const activeTargetEncounterInput = useMemo(() => {
         if (
-            !encounterTargetMetrics ||
-            activeFiniteAttackModelLimitationBlocksScoring ||
-            activeCalcWeapon?.selectedAttackAutoSpoolTimingLimitation
+            !activeCalcWeapon || !encounterTargetMetrics || hasPendingGalvanizedKillRate || killRateError ||
+            activeFiniteAttackModelLimitationBlocksScoring || activeCalcWeapon.selectedAttackAutoSpoolTimingLimitation
         ) return null;
-        const stats = encounterTargetMetrics.modded;
-        return {
-            damageByType: stats.damageBreakdownBeforePerStatus,
-            rawDamageByType: stats.rawDamageBreakdownBeforePerStatus,
-            baseDamageTotal: stats.baseDamageTotal,
-            health: activeTargetAssumptions.health,
-            shields: activeTargetAssumptions.shields,
-            overguard: activeTargetAssumptions.overguard,
-            maxShields: activeTargetAssumptions.shields,
-            maxOverguard: activeTargetAssumptions.overguard,
-            armor: activeTargetAssumptions.armor,
-            baseArmorValue: targetProfileOverride?.armorBaseValue ?? activeTargetAssumptions.armor,
-            armorLevelMultiplier: targetProfileOverride?.armorLevelMultiplier ?? 1,
-            shatteringImpactBaseArmorPerHit: stats.shatteringImpactBaseArmorPerHit,
-            faction: factionOn ? faction : "",
-            factionDamageBonus: stats.factionDamageBonus,
-            toxinBypassesShields: activeTargetAssumptions.toxinBypassesShields,
-            enemyShieldGateHitMode: targetProfileOverride?.enemyShieldGateHitMode,
-            damageRampRule: activeCalcWeapon?.selectedAttackDamageRamp,
-            critChance: stats.critChance,
-            critMultiplier: stats.critMultiplier,
-            critTierEnhancementChance: stats.vigilanteCritTierEnhancementChance,
-            nonCriticalHitDamageProcs: stats.nonCriticalHitDamageProcs,
-            expectedProjectiles: stats.multishot,
-            expectedDamageMultiplier: stats.damageWeightedMultishot,
-            singleProjectileDamageBonus: stats.singleProjectileDamageBonus,
-            initialAttackDelaySeconds: stats.initialAttackDelaySeconds,
-            attackIntervalSeconds: 1 / Math.max(0.0001, stats.fireRate),
-            autoSpoolCadenceRule: activeCalcWeapon?.selectedAttackAutoSpoolCadence,
-            autoSpoolShotSequenceRule: activeCalcWeapon?.selectedAttackAutoSpoolShotSequence,
-            shotsPerMagazine: stats.finiteShotsPerMag,
-            attackCountLimit: !stats.ammoGateSatisfied
-                ? 0
-                : activeCalcWeapon?.selectedAttackIsIncarnon && activeCalcWeapon.selectedAttackIncarnonAmmoCapacity !== undefined
-                    ? stats.finiteShotsPerMag
-                    : undefined,
-            infiniteAmmoActive: stats.infiniteAmmoActive,
-            firstShotMagazineDamageBonus: stats.firstShotMagazineDamageBonus,
-            lastShotMagazineDamageBonus: stats.lastShotMagazineDamageBonus,
-            reloadDurationSeconds: activeCalcWeapon?.weaponType.trim().toLowerCase() === "bow" ? 0 : stats.reloadTimeWithoutDirectHitBuff,
-            directHitReloadSpeedRule: stats.directHitReloadSpeedRule,
-            ...stats.burstTiming,
-            statusDurationMultiplier: stats.statusDurationMultiplier,
-            ...(stats.nightwatchNapalm ? {
-                nightwatchNapalm: {
-                    directDamagePerProjectilePerTick: stats.nightwatchNapalm.directDamagePerProjectilePerTick,
-                    heatProcChancePerTick: stats.nightwatchNapalm.heatProcChancePerTick,
-                    heatStatusDurationSeconds: stats.nightwatchNapalm.heatStatusDurationSeconds,
-                    heatDotDamagePerProcPerTick: stats.nightwatchNapalm.heatDotDamagePerProcPerTick,
-                    heatDotAccumulatorDamagePerTick: stats.nightwatchNapalm.heatDotAccumulatorDamagePerTick,
-                    heatDotDamagePerProcPerTickWhenExternallyInherited:
-                        stats.nightwatchNapalm.heatDotDamagePerProcPerTickWhenExternallyInherited,
-                    heatDotAccumulatorDamagePerTickWhenExternallyInherited:
-                        stats.nightwatchNapalm.heatDotAccumulatorDamagePerTickWhenExternallyInherited,
-                },
-            } : {}),
-            attachedAttackDamageSequence: stats.attachedAttackDamageSequence,
-            targetStatusDamageVulnerabilityBonus: stats.targetStatusDamageVulnerabilityBonus,
-            initialHeatStatusPresenceProbability: targetStartsWithHeat ? 1 : 0,
-            dotDamagePerAttackByType: stats.dotDamagePerShotByType,
-            dotDamagePerApplicationByType: Object.fromEntries(
-                Object.entries(stats.dotDamagePerShotByType).flatMap(([rawType, damagePerAttack]) => {
-                    const type = rawType as StatusDamageType;
-                    const applications = stats.averageProcsPerShot * (stats.procChanceByType[type] ?? 0);
-                    return applications > 0 ? [[type, damagePerAttack / applications]] : [];
-                }),
-            ) as Partial<Record<StatusDamageType, number>>,
-            heatDotTickDamagePerProc: stats.dotTickDamagePerProcBeforeConditionOverloadByType.heat,
-            heatDotAccumulatorDamagePerTick: stats.dotTickAccumulatorDamageByType.heat,
-            heatDotTickDamagePerProcWhenExternallyInherited:
-                stats.heatDotTickDamagePerProcWhenExternallyInherited,
-            heatDotAccumulatorDamagePerTickWhenExternallyInherited:
-                stats.heatDotAccumulatorDamagePerTickWhenExternallyInherited,
-            dotSeedDamagePerApplicationByType: stats.dotDamagePerApplicationSeedByType,
-            dotAccumulatorDamagePerApplicationByType: stats.dotDamagePerApplicationAccumulatorByType,
-            statusProcWeightsByType: stats.damageBreakdownBeforePerStatus,
-            statusRollsPerAttack: stats.multishot * stats.statusChance,
-            forcedStatusApplicationsPerAttackByType: stats.unfilteredExtraProcsPerShot as Partial<Record<StatusDamageType, number>>,
-            guaranteedForcedStatusApplicationsPerAttackByType: stats.guaranteedForcedProcsPerShot,
+        return buildBuilderTargetEncounterInput(activeCalcWeapon, encounterTargetMetrics.modded, {
+            targetAssumptions: activeTargetAssumptions,
+            targetFaction: factionOn ? faction : "",
+            targetProfileOverride,
             statusImmuneTypes: targetStatusImmunities,
-            statusStackCaps: targetProfileOverride?.statusStackCaps,
-            blastStackHitDamagePerProc: stats.blastStackHitDamagePerProcBeforeConditionOverload,
-            nearbyBlastEnemyCount: targetProfileOverride?.nearbyBlastEnemyCount,
-            nearbyElectricGasEnemyCount: targetProfileOverride?.nearbyEnemyCount,
-            nearbyGasOuterEnemyCount: targetProfileOverride?.nearbyGasOuterEnemyCount,
-            magneticBreakElectricSourceMultiplier: stats.magneticBreakElectricSourceMultiplier,
-            directDamagePerStatusBonus: stats.directDamagePerStatusBonus,
-            conditionOverloadDamagePerStatusBonus: stats.conditionOverloadApplies
-                ? stats.conditionOverloadDamagePerStatusBonus
-                : 0,
-            externalConditionOverloadStatusTypeCount: externalStatusTypeCount,
+            externalStatusTypeCount,
             externalStatusTypes,
-            uniqueStatusProcsPerAttack: activeCalcWeapon?.uniqueStatusProcs,
-            intrinsicDamagePerStatusBonus: stats.intrinsicDamagePerStatusBonus,
-            intrinsicDamagePerStatusMode: stats.intrinsicDamagePerStatusMode,
-            totalDamageBonus: stats.totalDamageBonus,
-            timedConditionalDamageStacks: stats.timedConditionalDamageStacks,
-        };
-    }, [encounterTargetMetrics, activeCalcWeapon, factionOn, faction, activeTargetAssumptions, targetStatusImmunities, targetProfileOverride, externalStatusTypeCount, externalStatusTypes, targetStartsWithHeat, activeFiniteAttackModelLimitationBlocksScoring]);
-
-    const [deferredEncounterEntry, setDeferredEncounterEntry] = useState<{
-        input: ExpectedWeaponEncounterInput;
-        result: ExpectedWeaponEncounterResult;
-    } | null>(null);
+            conditionalState: finitePelletEstimateConditionalState,
+        });
+    }, [activeCalcWeapon, encounterTargetMetrics, hasPendingGalvanizedKillRate, killRateError,
+        activeFiniteAttackModelLimitationBlocksScoring, activeTargetAssumptions, factionOn, faction,
+        targetProfileOverride, targetStatusImmunities, externalStatusTypeCount, externalStatusTypes, finitePelletEstimateConditionalState]);
+    const encounterKey = useMemo(() => weapon && activeTargetEncounterInput ? buildCompactEncounterKey({
+        weaponId: weapon.uniqueName,
+        attackIndex: selectedAttackIdx,
+        slots: allSlotsForCap,
+        ranks: allRanksForCap,
+        arcane: includeArcaneStats ? arcane1 : null,
+        arcaneRank: arcane1Rank,
+        targetFaction: factionOn ? faction : "",
+        target: targetProfileOverride,
+        statusImmuneTypes: targetStatusImmunities,
+        conditional: finitePelletEstimateConditionalState,
+        configuration: [
+            buildCfg.weaponRank, buildCfg.valenceElement, buildCfg.valenceBonusPct, buildCfg.incarnonUnlockedTier,
+            ...INCARNON_TIER_ORDER.map((tier) => buildCfg.incarnonSelectedOptionsByTier[tier]),
+            warframeArmor, arcaneEnergyContext.warframeMaxEnergy, arcaneEnergyContext.warframeEnergyPercent,
+            expectedKillRatePerSecond,
+        ],
+    }) : null, [weapon, activeTargetEncounterInput, selectedAttackIdx, allSlotsForCap, allRanksForCap,
+        includeArcaneStats, arcane1, arcane1Rank, factionOn, faction, targetProfileOverride, targetStatusImmunities,
+        finitePelletEstimateConditionalState, buildCfg, warframeArmor, arcaneEnergyContext, expectedKillRatePerSecond]);
+    const [encounterResult, setEncounterResult] = useState<{ key: string; result: ExpectedWeaponEncounterResult } | null>(null);
+    const [encounterFailure, setEncounterFailure] = useState<{ key: string; error: string } | null>(null);
+    const cachedEncounterKey = encounterResult?.key;
 
     useEffect(() => {
-        if (!activeTargetEncounterInput || hasPendingGalvanizedKillRate) return;
+        if (!activeTargetEncounterInput || !encounterKey || encounterKey === cachedEncounterKey) return;
         let cancelled = false;
-        const input = activeTargetEncounterInput;
-        void simulateExpectedWeaponEncounterAsync(input).then((result) => {
+        void simulateExpectedWeaponEncounterAsync(activeTargetEncounterInput).then((result) => {
             if (!cancelled) {
-                setDeferredEncounterEntry({ input, result });
+                setEncounterResult({ key: encounterKey, result });
+                setEncounterFailure(null);
+            }
+        }, (error: unknown) => {
+            if (!cancelled && !isEncounterSimCancelledError(error)) {
+                setEncounterFailure({ key: encounterKey, error: error instanceof Error ? error.message : String(error) });
             }
         });
         return () => {
             cancelled = true;
         };
-    }, [activeTargetEncounterInput, hasPendingGalvanizedKillRate]);
+    }, [activeTargetEncounterInput, encounterKey, cachedEncounterKey]);
 
-    const activeTargetEncounter =
-        activeTargetEncounterInput && deferredEncounterEntry?.input === activeTargetEncounterInput
-            ? deferredEncounterEntry.result
-            : null;
+    const activeTargetEncounter = encounterResult?.key === encounterKey ? encounterResult.result : null;
+    const encounterError = killRateError ?? (encounterFailure?.key === encounterKey ? encounterFailure.error : undefined);
     const activeAttackEventLabel = activeCalcWeapon && isBurstTriggerType(activeCalcWeapon.trigger) ? "rounds" : "attacks";
     const selectedAttackOutOfRange = activeMetrics?.modded.attackDamageFalloff?.isOutOfRangeMiss === true;
     const activeEncounterStatusSummary = activeTargetEncounter
@@ -1042,6 +982,7 @@ export function useModBuilderCalculations(params: UseModBuilderCalculationsParam
         activeTargetAttackDamage,
         activeTargetAttackSequence,
         activeTargetEncounter,
+        encounterError,
         activeAttackEventLabel,
         selectedAttackOutOfRange,
         activeEncounterStatusSummary,

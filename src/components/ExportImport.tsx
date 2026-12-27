@@ -1,5 +1,5 @@
 // ===== FILE: src/components/ExportImport.tsx =====
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { useTrackerStore } from "../store/store";
 import { ProgressPackSchemaV2 } from "../store/progressPack";
 import {
@@ -30,6 +30,8 @@ import {
 } from "../store/scopedStorageCore";
 import { WorkspaceConfirmModal, WorkspacePanel } from "./workspace/WorkspaceChrome";
 import { InfoHint } from "../ui/components/InfoHint";
+import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
+import { createImportReceipt, type ImportReceiptHandler } from "../utils/profileImportDiff";
 
 function downloadText(filename: string, text: string, mimeType = "application/json;charset=utf-8"): void {
     const blob = new Blob([text], { type: mimeType });
@@ -81,9 +83,24 @@ interface ScopedUiOperation {
     storageEpoch: number;
 }
 
+function applyProgressPack(
+    action: (json: string) => { ok: boolean; error?: string },
+    json: string,
+    source: string,
+    onImportResult?: ImportReceiptHandler,
+) {
+    const before = useTrackerStore.getState().state;
+    const result = action(json);
+    if (result.ok) onImportResult?.(createImportReceipt(source, before, useTrackerStore.getState().state));
+    return result;
+}
+
 // ── Google Drive section ──────────────────────────────────────────────────────
 
-function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
+function GoogleDriveSection({ exportJson, onImportResult }: {
+    exportJson: () => string;
+    onImportResult?: ImportReceiptHandler;
+}) {
     const restoreProgressPackJson = useTrackerStore((s) => s.restoreProgressPackJson);
 
     const configured = isConfigured();
@@ -216,8 +233,9 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
             if (!isOperationCurrent(op)) return;
             assertTextWithinImportLimit(json, "Google Drive backup", MAX_IMPORT_BYTES);
             if (!isOperationCurrent(op)) return;
-            const res = restoreProgressPackJson(json);
-            if (!isOperationCurrent(op)) return;
+            const res = applyProgressPack(restoreProgressPackJson, json, "Google Drive backup (restore)", onImportResult);
+            // A confirmed restore may itself change the account ID and invalidate the active preview.
+            if (op.scope !== getStorageScope()) return;
             setConnected(isConnected());
             setPreviouslyConnectedFlag(wasConnected(op.scope));
             setDriveStatus({
@@ -352,7 +370,10 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                         <button
                                             type="button"
                                             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:text-[color:var(--wf-danger)] disabled:opacity-50"
-                                            onClick={() => setDriveConfirm("forget")}
+                                            onClick={(event) => {
+                                                event.currentTarget.focus();
+                                                setDriveConfirm("forget");
+                                            }}
                                             disabled={busy}
                                         >
                                             Forget this browser
@@ -390,7 +411,11 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                 <button
                                     type="button"
                                     className="inline-flex items-center gap-2 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-sm text-[color:var(--wf-text-strong)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:opacity-50"
-                                    onClick={() => setDriveConfirm("restore")}
+                                    onClick={(event) => {
+                                        event.currentTarget.focus();
+                                        onImportResult?.(null);
+                                        setDriveConfirm("restore");
+                                    }}
                                     disabled={busy}
                                 >
                                     <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polyline points="8 16 12 12 16 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
@@ -424,7 +449,10 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                 <button
                                     type="button"
                                     className="text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-text-strong)] disabled:opacity-50"
-                                    onClick={() => setDriveConfirm("forget")}
+                                    onClick={(event) => {
+                                        event.currentTarget.focus();
+                                        setDriveConfirm("forget");
+                                    }}
                                     disabled={busy}
                                 >
                                     Forget this browser
@@ -432,7 +460,10 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                 <button
                                     type="button"
                                     className="text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-danger)] disabled:opacity-50"
-                                    onClick={() => setDriveConfirm("disconnect")}
+                                    onClick={(event) => {
+                                        event.currentTarget.focus();
+                                        setDriveConfirm("disconnect");
+                                    }}
                                     disabled={busy}
                                 >
                                     {busyAction === "disconnect" ? "Disconnecting…" : "Disconnect"}
@@ -489,7 +520,9 @@ interface PendingFileRestore {
     storageEpoch: number;
 }
 
-export default function ExportImport() {
+type PackFilePicker = ScopedUiOperation & { mode: "merge" | "replace" };
+
+export default function ExportImport({ onImportResult }: { onImportResult?: ImportReceiptHandler } = {}) {
     const exportProgressPackJson = useTrackerStore((s) => s.exportProgressPackJson);
     const importProgressPackJson = useTrackerStore((s) => s.importProgressPackJson);
     const restoreProgressPackJson = useTrackerStore((s) => s.restoreProgressPackJson);
@@ -498,20 +531,25 @@ export default function ExportImport() {
     const [text, setText] = useState("");
     const [status, setStatus] = useState<{ msg: string; ok: boolean } | null>(null);
     const [pendingRestore, setPendingRestore] = useState<PendingFileRestore | null>(null);
-    const fileModeRef = useRef<"merge" | "replace">("merge");
+    const filePickerRef = useRef<PackFilePicker | null>(null);
     const packOpEpochRef = useRef(0);
     const fileRef = useRef<HTMLInputElement | null>(null);
     const replaceButtonRef = useRef<HTMLButtonElement | null>(null);
     const replaceCancelRef = useRef<HTMLButtonElement | null>(null);
+    const replaceDialogRef = useRef<HTMLDivElement | null>(null);
 
-    useEffect(() => {
-        if (pendingRestore) replaceCancelRef.current?.focus();
-    }, [pendingRestore]);
+    useAccessibleDialog({
+        isOpen: pendingRestore !== null,
+        onClose: () => setPendingRestore(null),
+        dialogRef: replaceDialogRef,
+        initialFocusRef: replaceCancelRef,
+        returnFocusRef: replaceButtonRef,
+    });
 
     useEffect(() => {
         const unsubScope = subscribeStorageScope(() => {
             packOpEpochRef.current += 1;
-            fileModeRef.current = "merge";
+            filePickerRef.current = null;
             if (fileRef.current) {
                 fileRef.current.value = "";
             }
@@ -520,15 +558,40 @@ export default function ExportImport() {
             setStatus(null);
             setPendingRestore(null);
         });
+        const input = fileRef.current;
+        const clearCanceledPicker = () => { filePickerRef.current = null; };
+        input?.addEventListener("cancel", clearCanceledPicker);
         return () => {
+            input?.removeEventListener("cancel", clearCanceledPicker);
             packOpEpochRef.current += 1;
             unsubScope();
         };
     }, []);
 
-    function openFilePicker(mode: "merge" | "replace") {
-        fileModeRef.current = mode;
-        fileRef.current?.click();
+    function openFilePicker(mode: PackFilePicker["mode"]) {
+        const input = fileRef.current;
+        if (!input) return;
+        onImportResult?.(null);
+        filePickerRef.current = { mode, opId: ++packOpEpochRef.current, scope: getStorageScope(), storageEpoch: getStorageScopeEpoch() };
+        input.click();
+    }
+
+    async function handleFileSelection(event: ChangeEvent<HTMLInputElement>) {
+        const input = event.currentTarget;
+        const file = input.files?.[0];
+        const picker = filePickerRef.current;
+        filePickerRef.current = null;
+        input.value = "";
+        if (!file || !picker) return;
+        const isCurrent = () => packOpEpochRef.current === picker.opId &&
+            getStorageScope() === picker.scope && getStorageScopeEpoch() === picker.storageEpoch;
+        if (!isCurrent()) return;
+        try {
+            const raw = await readBackupFileWithinLimit(file);
+            if (isCurrent()) handleImportFile(raw, picker);
+        } catch (error: unknown) {
+            if (isCurrent()) setStatus({ msg: errorMessage(error, "Could not read the Progress Pack file."), ok: false });
+        }
     }
 
     function handleTextChange(nextValue: string) {
@@ -541,6 +604,7 @@ export default function ExportImport() {
     }
 
     function handleImportText() {
+        onImportResult?.(null);
         if (!text.trim()) {
             setStatus({ msg: "Nothing to import — paste your progress pack first.", ok: false });
             return;
@@ -551,23 +615,15 @@ export default function ExportImport() {
             setStatus({ msg: errorMessage(error, "Progress Pack exceeds the 25 MiB size limit."), ok: false });
             return;
         }
-        const res = importProgressPackJson(text);
+        mergePack(text);
+    }
+
+    function mergePack(raw: string) {
+        const res = applyProgressPack(importProgressPackJson, raw, "Progress Pack (merge)", onImportResult);
         setStatus({ msg: res.ok ? "Progress Pack merged successfully." : (res.error ?? "Merge failed."), ok: res.ok });
     }
 
-    function handleImportFile(
-        raw: string,
-        mode: "merge" | "replace",
-        scope: string | null,
-        storageEpoch: number,
-    ) {
-        try {
-            assertTextWithinImportLimit(raw, "Backup file", MAX_IMPORT_BYTES);
-        } catch (error: unknown) {
-            setStatus({ msg: errorMessage(error, "Backup file exceeds the 25 MiB size limit."), ok: false });
-            return;
-        }
-
+    function handleImportFile(raw: string, { mode, scope, storageEpoch }: PackFilePicker) {
         if (mode === "replace") {
             let parsed: unknown;
             try {
@@ -581,19 +637,12 @@ export default function ExportImport() {
                 setStatus({ msg: "Incompatible or outdated backup file.", ok: false });
                 return;
             }
-            if (getStorageScope() !== scope || getStorageScopeEpoch() !== storageEpoch) {
-                return;
-            }
             setPendingRestore({ raw, scope, storageEpoch });
             setStatus(null);
             return;
         }
 
-        if (getStorageScope() !== scope || getStorageScopeEpoch() !== storageEpoch) {
-            return;
-        }
-        const res = importProgressPackJson(raw);
-        setStatus({ msg: res.ok ? "Progress Pack merged successfully." : (res.error ?? "Merge failed."), ok: res.ok });
+        mergePack(raw);
     }
 
     function confirmReplaceFromFile() {
@@ -612,7 +661,7 @@ export default function ExportImport() {
             setStatus({ msg: errorMessage(error, "Backup file exceeds the 25 MiB size limit."), ok: false });
             return;
         }
-        const res = restoreProgressPackJson(pendingRestore.raw);
+        const res = applyProgressPack(restoreProgressPackJson, pendingRestore.raw, "Progress Pack (replace)", onImportResult);
         setStatus({
             msg: res.ok
                 ? (pendingRestore.scope
@@ -634,8 +683,9 @@ export default function ExportImport() {
                     Merge another pack into the active profile, or replace active progress from a verified backup file.
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-2 [&>button]:min-h-11 [&>button]:focus-visible:outline-2 [&>button]:focus-visible:outline-offset-2 [&>button]:focus-visible:outline-[color:var(--wf-focus-ring)]">
                     <button
+                        type="button"
                         className="rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-primary)] px-4 py-2 text-white text-sm font-semibold hover:opacity-90 transition-opacity"
                         onClick={() => {
                             const json = exportProgressPackJson();
@@ -670,101 +720,55 @@ export default function ExportImport() {
                         accept="application/json,.json"
                         aria-label="Select Progress Pack file"
                         className="hidden"
-                        onChange={async (e) => {
-                            const file = e.target.files?.[0];
-                            if (!file) return;
-                            const mode = fileModeRef.current;
-                            fileModeRef.current = "merge";
-                            const opId = ++packOpEpochRef.current;
-                            const startScope = getStorageScope();
-                            const startStorageEpoch = getStorageScopeEpoch();
-                            try {
-                                const raw = await readBackupFileWithinLimit(file);
-                                if (
-                                    packOpEpochRef.current !== opId ||
-                                    getStorageScope() !== startScope ||
-                                    getStorageScopeEpoch() !== startStorageEpoch
-                                ) {
-                                    return;
-                                }
-                                handleImportFile(raw, mode, startScope, startStorageEpoch);
-                            } catch (error: unknown) {
-                                if (
-                                    packOpEpochRef.current === opId &&
-                                    getStorageScope() === startScope &&
-                                    getStorageScopeEpoch() === startStorageEpoch
-                                ) {
-                                    setStatus({
-                                        msg: errorMessage(error, "Backup file exceeds the 25 MiB size limit."),
-                                        ok: false,
-                                    });
-                                }
-                            } finally {
-                                e.target.value = "";
-                            }
-                        }}
+                        onChange={(event) => { void handleFileSelection(event); }}
                     />
                 </div>
 
                 {pendingRestore ? (
-                    <div role="alertdialog" aria-modal="true" aria-labelledby="progress-pack-replace-title"
-                        aria-describedby="progress-pack-replace-description"
-                        onKeyDown={(event) => {
-                            if (event.key === "Escape") {
-                                event.preventDefault();
-                                setPendingRestore(null);
-                                replaceButtonRef.current?.focus();
-                                return;
-                            }
-                            if (event.key === "Tab") {
-                                const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not([disabled])"));
-                                const first = buttons[0];
-                                const last = buttons[buttons.length - 1];
-                                if (event.shiftKey && document.activeElement === first) {
-                                    event.preventDefault();
-                                    last?.focus();
-                                } else if (!event.shiftKey && document.activeElement === last) {
-                                    event.preventDefault();
-                                    first?.focus();
-                                }
-                            }
-                        }}
-                        className="mt-4 rounded-xl border border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] p-4">
-                        <h3 id="progress-pack-replace-title" className="font-semibold text-[color:var(--wf-warning)]">
-                            Replace active profile progress?
-                        </h3>
-                        <p id="progress-pack-replace-description" className="mt-1 text-sm text-[color:var(--wf-text)]">
-                            {activeScopeUid
-                                ? "Source: selected backup file. Destination: this browser and your signed-in Firebase Cloud Sync profile. Replacing overwrites your active progress and queues a Firebase Cloud Sync upload. Download a backup first if you need to keep the current state."
-                                : "Source: selected backup file. Destination: this browser's local guest profile. Replacing overwrites your active local progress in this browser. Download a backup first if you need to keep the current state."}
-                        </p>
-                        <div className="mt-3 flex flex-wrap gap-2">
-                            <button ref={replaceCancelRef} type="button" className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
-                                onClick={() => {
-                                    setPendingRestore(null);
-                                    replaceButtonRef.current?.focus();
-                                }}>
-                                Cancel
-                            </button>
-                            <button type="button" className="rounded-lg bg-[color:var(--wf-warning)] px-4 py-2 text-sm font-semibold text-[#05080d] hover:opacity-90"
-                                onClick={() => {
-                                    confirmReplaceFromFile();
-                                    replaceButtonRef.current?.focus();
-                                }}>
-                                Replace progress
-                            </button>
+                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+                        <div className="wf-modal-backdrop absolute inset-0 backdrop-blur-sm" aria-hidden="true" onClick={() => setPendingRestore(null)} />
+                        <div
+                            ref={replaceDialogRef}
+                            role="alertdialog"
+                            aria-modal="true"
+                            aria-labelledby="progress-pack-replace-title"
+                            aria-describedby="progress-pack-replace-description"
+                            tabIndex={-1}
+                            className="wf-dialog relative w-full max-w-lg rounded-2xl border border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-surface-dialog)] p-5 shadow-[var(--wf-shadow-overlay)]"
+                        >
+                            <h3 id="progress-pack-replace-title" className="font-semibold text-[color:var(--wf-warning)]">
+                                Replace active profile progress?
+                            </h3>
+                            <p id="progress-pack-replace-description" className="mt-1 text-sm text-[color:var(--wf-text)]">
+                                {activeScopeUid
+                                    ? "Source: selected backup file. Destination: this browser and your signed-in Firebase Cloud Sync profile. Replacing overwrites your active progress and queues a Firebase Cloud Sync upload. Download a backup first if you need to keep the current state."
+                                    : "Source: selected backup file. Destination: this browser's local guest profile. Replacing overwrites your active local progress in this browser. Download a backup first if you need to keep the current state."}
+                            </p>
+                            <div className="mt-3 flex flex-wrap gap-2 [&>button]:min-h-11 [&>button]:focus-visible:outline-2 [&>button]:focus-visible:outline-offset-2 [&>button]:focus-visible:outline-[color:var(--wf-focus-ring)]">
+                                <button ref={replaceCancelRef} type="button" className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                                    onClick={() => setPendingRestore(null)}>
+                                    Cancel
+                                </button>
+                                <button type="button" className="rounded-lg bg-[color:var(--wf-warning)] px-4 py-2 text-sm font-semibold text-[#05080d] hover:opacity-90"
+                                    onClick={confirmReplaceFromFile}>
+                                    Replace progress
+                                </button>
+                            </div>
                         </div>
                     </div>
                 ) : null}
 
-                <textarea
-                    className="mt-4 w-full min-h-[180px] rounded-xl bg-[color:var(--wf-surface-input)] border border-[color:var(--wf-border-input)] px-3 py-2 text-[color:var(--wf-text-strong)] font-mono text-xs resize-y focus:outline-none focus:border-[color:var(--wf-accent-border)]"
-                    value={text}
-                    onChange={(e) => handleTextChange(e.target.value)}
-                    placeholder="Paste a Progress Pack here to merge, or use 'Copy to Text Area' to export…"
-                />
+                <label className="mt-4 block text-sm text-[color:var(--wf-text-muted)]">
+                    Progress Pack JSON
+                    <textarea
+                        className="mt-1.5 w-full min-h-[180px] rounded-xl bg-[color:var(--wf-surface-input)] border border-[color:var(--wf-border-input)] px-3 py-2 text-[color:var(--wf-text-strong)] font-mono text-xs resize-y focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+                        value={text}
+                        onChange={(e) => handleTextChange(e.target.value)}
+                        placeholder="Paste a Progress Pack here to merge, or use 'Copy to Text Area' to export…"
+                    />
+                </label>
 
-                <div className="mt-3 flex flex-wrap items-center gap-2">
+                <div className="mt-3 flex flex-wrap items-center gap-2 [&>button]:min-h-11 [&>button]:focus-visible:outline-2 [&>button]:focus-visible:outline-offset-2 [&>button]:focus-visible:outline-[color:var(--wf-focus-ring)]">
                     <button
                         className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-[color:var(--wf-text-strong)] text-sm hover:bg-[color:var(--wf-hover)] transition-colors"
                         onClick={handleImportText}
@@ -788,7 +792,7 @@ export default function ExportImport() {
             </div>
 
             {/* Google Drive */}
-            <GoogleDriveSection exportJson={exportProgressPackJson} />
+            <GoogleDriveSection exportJson={exportProgressPackJson} onImportResult={onImportResult} />
 
             {/* Help */}
             <div className="flex items-center gap-2 text-sm text-[color:var(--wf-text-muted)]">

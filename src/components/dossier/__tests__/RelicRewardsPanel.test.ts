@@ -205,6 +205,16 @@ describe("RelicRewardsPanel WF-010 exact availability, odds, ownership, and quot
         expect(fresh("section").text()).toContain(`Snapshot ${freshDate.slice(0, 10)}`);
         expect(fresh("tbody tr").last().text()).toContain("Observed quote ~80p");
 
+        const zero = loadHtml(renderToStaticMarkup(createElement(RelicRewardsPanel, {
+            catalogId: "Axi A24",
+            userState: null,
+            onNavigate,
+            marketIndex: buildAxiA24MarketIndex(freshDate, 0),
+            defaultView: { refinement: "Radiant", share: "solo" },
+        })));
+        expect(zero("section").text()).toContain("Observed quote (warframe.market): ~0p/relic (1/");
+        expect(zero("tbody tr").last().text()).toContain("Observed quote ~0p");
+
         const staleDate = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
         const stale = loadHtml(renderToStaticMarkup(createElement(RelicRewardsPanel, {
             catalogId: "Axi A24",

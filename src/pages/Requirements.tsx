@@ -1,9 +1,8 @@
 // ===== FILE: src/pages/Requirements.tsx =====
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { InvasionRewardStatusPills } from "../components/worldState/InvasionRewardDisplay";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
-import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
 import { setPendingStarChartNodeId, sourceIdToStarChartNodeId } from "../store/starChartNav";
@@ -11,13 +10,18 @@ import { formatSourceDisplayLabel } from "../utils/sourceLabels";
 import {
     buildRequirementsSnapshot,
     buildFarmingSnapshot,
+    type CurrencyRequirementLine,
+    type FarmingItemLine,
+    type RequirementsResult,
     type RequirementViewMode,
     isUsefulUnverifiedFarmingSource,
 } from "../domain/logic/requirementEngine";
-import type { CurrencyRequirementLine } from "../domain/logic/requirementEngine";
 import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
 import { createCatalogSourceAccessEvaluator } from "../domain/logic/sharedRequirementCatalog";
-import { useWorldStateData } from "../lib/useWorldStateData";
+import { useBelowLgViewport } from "../lib/useIsMobileViewport";
+import { useWorldStateData, useWorldStateNow } from "../lib/useWorldStateData";
+import type { WorldStateData } from "../lib/worldStateCache";
+import { hasOpenAccessibleDialogs } from "../ui/hooks/useAccessibleDialog";
 import {
     WorkspaceAction,
     WorkspaceCommandBar,
@@ -47,7 +51,7 @@ import { isGoalActive, normalizeSharedCatalogGoals } from "../domain/logic/goalL
 import type { AcquisitionRoute } from "../domain/items/normalizedFarmingData";
 import { expectedEligibleRolls } from "../domain/items/expectedAcquisitionRolls";
 import type { CatalogId } from "../domain/catalog/loadFullCatalog";
-import type { FarmRightNowMatch } from "../domain/logic/farmRightNow";
+import type { buildFarmRightNowMatches, FarmRightNowInput, FarmRightNowMatch } from "../domain/logic/farmRightNow";
 import {
     FARMING_METHOD_FAMILY_LABELS,
     getFarmingMethodFamily,
@@ -70,6 +74,8 @@ function PillButton(props: { label: string; active: boolean; onClick: () => void
     return <WorkspacePillButton label={props.label} active={props.active} onClick={props.onClick} className="min-h-10" />;
 }
 
+const FOCUS_CLASS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--wf-focus-ring)]";
+const FARMING_METHOD_FAMILIES = Object.keys(FARMING_METHOD_FAMILY_LABELS) as FarmingMethodFamily[];
 const FARMING_SOURCE_FILTER_STORAGE_KEY = "tnh.requirements.hiddenSourceFilters";
 const FARMING_SOURCE_FILTER_GRANULARITY_STORAGE_KEY = "tnh.requirements.sourceFilterGranularity";
 const EMPTY_LIST: never[] = [];
@@ -301,49 +307,42 @@ function TargetedRoutePill(props: {
             {!source.progressionLocked ? <JumpArrowIcon /> : null}
         </span>
     );
-    if (nodeId) return <button type="button" className={className} title={lockSummary || "Open in Star Chart"} onClick={() => props.onStarChart(nodeId)}>{content}</button>;
-    if (navigationTarget) return <button type="button" className={className} title={lockSummary || `Open ${navigationTarget === "relic_planner" ? "Relic Planner" : navigationTarget === "prereqs" ? "Prerequisites" : "Syndicates"}`} onClick={() => props.onPage(navigationTarget)}>{content}</button>;
+    const buttonClassName = `${className} min-h-11 sm:min-h-6 ${FOCUS_CLASS}`;
+    if (nodeId) return <button type="button" className={buttonClassName} title={lockSummary || "Open in Star Chart"} onClick={() => props.onStarChart(nodeId)}>{content}</button>;
+    if (navigationTarget) return <button type="button" className={buttonClassName} title={lockSummary || `Open ${navigationTarget === "relic_planner" ? "Relic Planner" : navigationTarget === "prereqs" ? "Prerequisites" : "Syndicates"}`} onClick={() => props.onPage(navigationTarget)}>{content}</button>;
     return <span className={className} title={lockSummary || undefined}>{content}</span>;
+}
+
+function collectBestRouteChances(chances: Map<string, number>, routes: readonly AcquisitionRoute[], allowedSources?: ReadonlySet<string>) {
+    for (const { sourceId, chance } of routes) {
+        if (chance.kind === "unknown" || (allowedSources && !allowedSources.has(sourceId))) continue;
+        const previous = chances.get(sourceId);
+        if (previous === undefined || chance.value > previous) chances.set(sourceId, chance.value);
+    }
+}
+
+function bestVisibleChance(sources: readonly { bestChance: number | null }[]): number | null {
+    let best: number | null = null;
+    for (const { bestChance } of sources) {
+        if (bestChance !== null && (best === null || bestChance > best)) best = bestChance;
+    }
+    return best;
 }
 
 function TargetedMethodFamily(props: {
     family: FarmingMethodFamily;
-    catalogId: string;
-    sources: readonly { sourceId: string; sourceLabel: string; progressionLocked?: boolean; missingPrereqs?: string[]; availability?: string }[];
+    sources: readonly FarmingItemLine["sources"][number][];
+    chanceBySource: ReadonlyMap<string, number> | null;
     onStarChart: (nodeId: string) => void;
     onPage: (page: "relic_planner" | "prereqs" | "syndicates") => void;
 }) {
     const [expanded, setExpanded] = useState(false);
-    const [chanceBySource, setChanceBySource] = useState<Map<string, number> | null>(null);
-    const uniqueSources = useMemo(() => Array.from(new Map(props.sources.map((source) => [String(source.sourceId), source])).values()), [props.sources]);
-
-    useEffect(() => {
-        let cancelled = false;
-        if (uniqueSources.length === 0) return;
-        const timerId = window.setTimeout(() => {
-            void getAcquisitionRoutesByCatalogId(props.catalogId as CatalogId).then((routes) => {
-                if (cancelled) return;
-                const ids = new Set(uniqueSources.map((source) => String(source.sourceId)));
-                const map = new Map<string, number>();
-                for (const route of routes) {
-                    if (!ids.has(route.sourceId)) continue;
-                    const chance = route.chance.kind === "known" || route.chance.kind === "conditional" ? route.chance.value : -1;
-                    if (chance < 0) continue;
-                    const prev = map.get(route.sourceId);
-                    if (prev === undefined || chance > prev) map.set(route.sourceId, chance);
-                }
-                setChanceBySource(map);
-            }).catch(() => { if (!cancelled) setChanceBySource(null); });
-        }, 300);
-        return () => {
-            cancelled = true;
-            window.clearTimeout(timerId);
-        };
-    }, [props.catalogId, uniqueSources]);
-
+    const sourcesId = useId();
+    const { sources, chanceBySource } = props;
     const orderedSources = useMemo(() => {
-        return [...uniqueSources]
-            .map((source) => ({ ...source, bestChance: chanceBySource?.get(String(source.sourceId)) ?? null }))
+        const uniqueSources = new Map<string, FarmingItemLine["sources"][number]>();
+        for (const source of sources) uniqueSources.set(source.sourceId, source);
+        return Array.from(uniqueSources.values(), (source) => ({ ...source, bestChance: chanceBySource?.get(source.sourceId) ?? null }))
             .sort((a, b) => {
                 const lockedDiff = Number(Boolean(a.progressionLocked)) - Number(Boolean(b.progressionLocked));
                 if (lockedDiff !== 0) return lockedDiff;
@@ -351,13 +350,9 @@ function TargetedMethodFamily(props: {
                 if (chanceDiff !== 0) return chanceDiff;
                 return a.sourceLabel.localeCompare(b.sourceLabel);
             });
-    }, [uniqueSources, chanceBySource]);
+    }, [sources, chanceBySource]);
 
-    const bestChance = useMemo(() => {
-        if (!chanceBySource || chanceBySource.size === 0) return null;
-        return Math.max(...chanceBySource.values());
-    }, [chanceBySource]);
-
+    const bestChance = bestVisibleChance(orderedSources);
     const visible = expanded ? orderedSources : orderedSources.slice(0, 3);
 
     return (
@@ -371,7 +366,7 @@ function TargetedMethodFamily(props: {
                     {props.family === "relic" && (
                         <button
                             type="button"
-                            className="text-[11px] font-medium text-[color:var(--wf-accent-text)] underline"
+                            className={`min-h-11 rounded text-[11px] font-medium text-[color:var(--wf-accent-text)] underline ${FOCUS_CLASS}`}
                             onClick={() => props.onPage("relic_planner")}
                         >
                             Open Relic Planner
@@ -380,7 +375,9 @@ function TargetedMethodFamily(props: {
                     {orderedSources.length > 3 && (
                         <button
                             type="button"
-                            className="text-[11px] font-medium text-[color:var(--wf-accent-text)] underline"
+                            aria-expanded={expanded}
+                            aria-controls={sourcesId}
+                            className={`min-h-11 rounded text-[11px] font-medium text-[color:var(--wf-accent-text)] underline ${FOCUS_CLASS}`}
                             onClick={() => setExpanded((value) => !value)}
                         >
                             {expanded ? "Show top 3" : `Show all ${orderedSources.length} ${props.family === "relic" ? "relics" : "routes"}`}
@@ -388,8 +385,86 @@ function TargetedMethodFamily(props: {
                     )}
                 </div>
             </div>
-            <div className="mt-1.5 flex flex-wrap gap-1">{visible.map((source) => <TargetedRoutePill key={String(source.sourceId)} source={source} onStarChart={props.onStarChart} onPage={props.onPage} />)}</div>
+            <div id={sourcesId} className="mt-1.5 flex flex-wrap gap-1">{visible.map((source) => <TargetedRoutePill key={source.sourceId} source={source} onStarChart={props.onStarChart} onPage={props.onPage} />)}</div>
         </section>
+    );
+}
+
+function RouteDisclosure({ label, children }: { label: string; children: ReactNode }) {
+    const [expanded, setExpanded] = useState(false);
+    const routesId = useId();
+    return (
+        <div className="mt-2">
+            <button
+                type="button"
+                aria-expanded={expanded}
+                aria-controls={routesId}
+                className={`min-h-11 rounded text-left text-xs font-medium text-[color:var(--wf-accent-text)] underline underline-offset-2 ${FOCUS_CLASS}`}
+                onClick={() => setExpanded((open) => !open)}
+            >
+                {expanded ? "Hide" : "Show"} {label}
+            </button>
+            <div id={routesId} hidden={!expanded} className="mt-2 space-y-2">
+                {expanded ? children : null}
+            </div>
+        </div>
+    );
+}
+
+function TargetedRoutes({ catalogId, sources, onStarChart, onPage }: {
+    catalogId: CatalogId;
+    sources: FarmingItemLine["sources"];
+    onStarChart: (nodeId: string) => void;
+    onPage: (page: "relic_planner" | "prereqs" | "syndicates") => void;
+}) {
+    const [chanceBySource, setChanceBySource] = useState<Map<string, number> | null>(null);
+    useEffect(() => {
+        let cancelled = false;
+        void getAcquisitionRoutesByCatalogId(catalogId).then((routes) => {
+            if (cancelled) return;
+            const chances = new Map<string, number>();
+            collectBestRouteChances(chances, routes);
+            setChanceBySource(chances);
+        }).catch(() => { if (!cancelled) setChanceBySource(null); });
+        return () => { cancelled = true; };
+    }, [catalogId]);
+
+    const sourcesByFamily = useMemo(() => {
+        const groups = new Map<FarmingMethodFamily, FarmingItemLine["sources"]>();
+        for (const source of sources) {
+            const family = getFarmingMethodFamily(source.sourceId, source.sourceLabel);
+            const group = groups.get(family);
+            if (group) group.push(source);
+            else groups.set(family, [source]);
+        }
+        return groups;
+    }, [sources]);
+    const sourceIds = useMemo(() => sources.map((source) => source.sourceId), [sources]);
+
+    return (
+        <>
+            {FARMING_METHOD_FAMILIES.map((family) => {
+                const familySources = sourcesByFamily.get(family);
+                return familySources ? (
+                    <TargetedMethodFamily
+                        key={family}
+                        family={family}
+                        sources={familySources}
+                        chanceBySource={chanceBySource}
+                        onStarChart={onStarChart}
+                        onPage={onPage}
+                    />
+                ) : null;
+            })}
+            {sources.some((source) => source.progressionLocked) && (
+                <span className="text-[10px] text-amber-300/80">
+                    {Array.from(new Set(sources.flatMap((source) => source.missingPrereqs ?? [])))
+                        .map((id) => PREREQUISITE_LABEL_BY_ID.get(id) ?? id)
+                        .join(" · ") || "Progression gate not met"}
+                </span>
+            )}
+            <ItemAcquisitionMethods catalogId={catalogId} sourceIds={sourceIds} />
+        </>
     );
 }
 
@@ -400,30 +475,21 @@ function RelicOverlapSummary(props: {
 }) {
     const [expanded, setExpanded] = useState(false);
     const [chanceBySource, setChanceBySource] = useState<Map<string, number> | null>(null);
+    const routesId = useId();
     const { items, sources } = props.summary;
 
     useEffect(() => {
+        if (!expanded) return;
         let cancelled = false;
-        const timerId = window.setTimeout(() => {
-            void Promise.all(items.slice(0, 6).map((item) => getAcquisitionRoutesByCatalogId(item.key as CatalogId))).then((allRoutes) => {
-                if (cancelled) return;
-                const ids = new Set(sources.map((source) => source.sourceId));
-                const map = new Map<string, number>();
-                for (const route of allRoutes.flat()) {
-                    if (!ids.has(route.sourceId)) continue;
-                    const chance = route.chance.kind === "known" || route.chance.kind === "conditional" ? route.chance.value : -1;
-                    if (chance < 0) continue;
-                    const prev = map.get(route.sourceId);
-                    if (prev === undefined || chance > prev) map.set(route.sourceId, chance);
-                }
-                setChanceBySource(map);
-            }).catch(() => { if (!cancelled) setChanceBySource(null); });
-        }, 300);
-        return () => {
-            cancelled = true;
-            window.clearTimeout(timerId);
-        };
-    }, [items, sources]);
+        void Promise.all(items.slice(0, 6).map((item) => getAcquisitionRoutesByCatalogId(item.key as CatalogId))).then((allRoutes) => {
+            if (cancelled) return;
+            const ids = new Set(sources.map((source) => source.sourceId));
+            const chances = new Map<string, number>();
+            for (const routes of allRoutes) collectBestRouteChances(chances, routes, ids);
+            setChanceBySource(chances);
+        }).catch(() => { if (!cancelled) setChanceBySource(null); });
+        return () => { cancelled = true; };
+    }, [expanded, items, sources]);
 
     const orderedSources = useMemo(() => {
         return [...sources]
@@ -437,10 +503,7 @@ function RelicOverlapSummary(props: {
             });
     }, [sources, chanceBySource]);
 
-    const bestChance = useMemo(() => {
-        if (!chanceBySource || chanceBySource.size === 0) return null;
-        return Math.max(...chanceBySource.values());
-    }, [chanceBySource]);
+    const bestChance = bestVisibleChance(orderedSources);
 
     return (
         <div className="rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] p-3">
@@ -453,11 +516,13 @@ function RelicOverlapSummary(props: {
                         Advances {items.map((item) => `${item.name} (${item.remaining.toLocaleString()} left)`).join(", ")}
                         {bestChance !== null ? ` · best ${(bestChance * 100).toLocaleString(undefined, { maximumFractionDigits: 2 })}% drop chance` : ""}
                     </div>
-                    <div className="mt-1.5 flex flex-wrap gap-1">
-                        {orderedSources.slice(0, 3).map((source) => (
-                            <TargetedRoutePill key={source.sourceId} source={source} onStarChart={props.onStarChart} onPage={props.onPage} />
-                        ))}
-                    </div>
+                    {!expanded && (
+                        <div className="mt-1.5 flex flex-wrap gap-1">
+                            {orderedSources.slice(0, 3).map((source) => (
+                                <TargetedRoutePill key={source.sourceId} source={source} onStarChart={props.onStarChart} onPage={props.onPage} />
+                            ))}
+                        </div>
+                    )}
                 </div>
                 <button
                     type="button"
@@ -467,29 +532,26 @@ function RelicOverlapSummary(props: {
                     Open Relic Planner
                 </button>
             </div>
-            {orderedSources.length > 3 && (
-                <button
-                    type="button"
-                    aria-expanded={expanded}
-                    className="mt-2 text-[11px] font-medium text-[color:var(--wf-accent-text)] underline"
-                    onClick={() => setExpanded((value) => !value)}
-                >
-                    {expanded ? "Hide relic list" : `Show all ${orderedSources.length} relics`}
-                </button>
-            )}
-            {expanded && (
-                <div className="mt-2 flex flex-wrap gap-1">
-                    {orderedSources.map((source) => (
-                        <TargetedRoutePill key={source.sourceId} source={source} onStarChart={props.onStarChart} onPage={props.onPage} />
-                    ))}
-                </div>
-            )}
+            <button
+                type="button"
+                aria-expanded={expanded}
+                aria-controls={routesId}
+                className={`mt-1 min-h-11 rounded text-[11px] font-medium text-[color:var(--wf-accent-text)] underline ${FOCUS_CLASS}`}
+                onClick={() => setExpanded((value) => !value)}
+            >
+                {expanded ? "Hide relic list" : orderedSources.length > 3 ? `Show all ${orderedSources.length} relics` : "Show relic drop chances"}
+            </button>
+            <div id={routesId} hidden={!expanded}>
+                {expanded && (
+                    <div className="mt-2 flex flex-wrap gap-1">
+                        {orderedSources.map((source) => (
+                            <TargetedRoutePill key={source.sourceId} source={source} onStarChart={props.onStarChart} onPage={props.onPage} />
+                        ))}
+                    </div>
+                )}
+            </div>
         </div>
     );
-}
-function SourceRouteDetails(props: { catalogId: string; sourceIds: string[] }) {
-    return <ItemAcquisitionMethods key={props.catalogId + props.sourceIds.join("|")}
-        catalogId={props.catalogId} sourceIds={props.sourceIds} defaultExpanded={false} />;
 }
 
 function OverlapRouteDetails(props: {
@@ -730,20 +792,59 @@ function getFarmRightNowMediaProps(match: FarmRightNowMatch): { catalogId?: stri
 }
 
 function FarmRightNowPanel(props: {
-    matches: ReadonlyArray<FarmRightNowMatch>;
-    worldStateLoaded: boolean;
+    worldState: WorldStateData | null;
+    itemLines: RequirementsResult["itemLines"];
+    targeted: FarmingItemLine[];
+    inventory: FarmRightNowInput["inventory"];
+    mastery: FarmRightNowInput["mastery"];
     onWorldState: () => void;
     onStarChart: (nodeId: string) => void;
 }) {
+    const { worldState, itemLines, targeted, inventory, mastery } = props;
     const [expanded, setExpanded] = useState(false);
+    const [matcher, setMatcher] = useState<typeof buildFarmRightNowMatches | null>(null);
+    const worldStateLoaded = Boolean(worldState);
+    const now = useWorldStateNow(30_000);
+    useEffect(() => {
+        if (!worldState || matcher) return;
+        let cancelled = false;
+        const timerId = window.setTimeout(() => {
+            void import("../domain/logic/farmRightNow").then((mod) => {
+                if (!cancelled) setMatcher(() => mod.buildFarmRightNowMatches);
+            }).catch(() => undefined);
+        }, 250);
+        return () => {
+            cancelled = true;
+            window.clearTimeout(timerId);
+        };
+    }, [worldState, matcher]);
 
-    if (props.matches.length === 0) {
+    const matchTargets = useMemo(() => {
+        if (!matcher) return null;
+        const farmableItemLines = itemLines.filter((line) => !isAdversaryHuntOnlyCatalogId(String(line.key)));
+        return {
+            goalItems: farmableItemLines.filter((line) => line.remaining > 0)
+                .map((line) => ({ name: line.name, catalogId: String(line.key), remaining: line.remaining })),
+            requiredSources: [
+                ...farmableItemLines.flatMap((line) => line.sources.map((source) => ({ sourceId: source.id, sourceLabel: source.label }))),
+                ...targeted.flatMap((line) => line.sources),
+            ],
+        };
+    }, [matcher, itemLines, targeted]);
+    const matches = useMemo(
+        () => matcher && worldState && matchTargets
+            ? matcher({ snapshot: worldState, ...matchTargets, inventory, mastery, now, maxResults: 8 })
+            : EMPTY_LIST,
+        [matcher, worldState, matchTargets, inventory, mastery, now],
+    );
+
+    if (matches.length === 0) {
         return (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-4 py-2.5 text-xs text-[color:var(--wf-text-muted)]">
                 <span>
                     <span className="font-semibold text-[color:var(--wf-text-strong)]">Farm Right Now</span>
                     <span className="mx-1.5 text-[color:var(--wf-text-dim)]">·</span>
-                    {props.worldStateLoaded
+                    {worldStateLoaded
                         ? "No active World State matches for your current goals right now."
                         : "World State feed offline or loading — live fissure and invasion matches appear when synced."}
                 </span>
@@ -759,8 +860,8 @@ function FarmRightNowPanel(props: {
         );
     }
 
-    const visibleMatches = expanded ? props.matches : props.matches.slice(0, 3);
-    const hasMore = props.matches.length > 3;
+    const visibleMatches = expanded ? matches : matches.slice(0, 3);
+    const hasMore = matches.length > 3;
 
     return (
         <WorkspacePanel className="border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-1)] px-4 py-3 sm:px-5" aria-labelledby="farm-right-now-title">
@@ -771,7 +872,7 @@ function FarmRightNowPanel(props: {
                         <h2 id="farm-right-now-title" className="mt-0.5 text-base font-semibold text-[color:var(--wf-text-strong)]">
                             Farm Right Now
                             <span className="ml-2 text-xs font-normal tabular-nums text-[color:var(--wf-text-muted)]">
-                                {props.matches.length} active
+                                {matches.length} active
                             </span>
                         </h2>
                     </div>
@@ -779,7 +880,7 @@ function FarmRightNowPanel(props: {
                 <div className="flex items-center gap-2">
                     {hasMore && (
                         <WorkspaceAction onClick={() => setExpanded((value) => !value)}>
-                            {expanded ? "Show top 3" : `Show all (${props.matches.length})`}
+                            {expanded ? "Show top 3" : `Show all (${matches.length})`}
                         </WorkspaceAction>
                     )}
                     <WorkspaceAction onClick={props.onWorldState}>Open World State</WorkspaceAction>
@@ -962,13 +1063,13 @@ function PlannerSummaryRail(props: PlannerSummaryRailProps) {
     );
 
     if (props.variant === "desktop") {
-        return content;
+        return <aside aria-label="Planner summary" className="sticky top-3 max-h-[calc(100dvh-110px)] min-w-0 overflow-y-auto">{content}</aside>;
     }
 
     return (
-        <div className="sticky top-2 z-20 lg:hidden">
+        <div className="sticky top-2 z-20">
             <details className="group rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-overlay)] backdrop-blur">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-[color:var(--wf-text-strong)] [&::-webkit-details-marker]:hidden">
+                <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-sm font-semibold text-[color:var(--wf-text-strong)] [&::-webkit-details-marker]:hidden ${FOCUS_CLASS}`}>
                     <span>Planner summary</span>
                     <span className="text-xs font-normal text-[color:var(--wf-text-muted)]">
                         {props.craftableNow.length} craft · {props.pending.length} foundry · {props.hidden.length} hidden
@@ -983,6 +1084,7 @@ function PlannerSummaryRail(props: PlannerSummaryRailProps) {
 export default function Requirements() {
     const setActivePage = useTrackerStore((s) => s.setActivePage);
     const { accessibilityMode, spoilerProtection } = useFarmingPlannerPreferences();
+    const isBelowLg = useBelowLgViewport();
 
     const { syndicates, goals, completedPrereqs, inventory, mastery, masteryRank, nodeCompletedMap, railjackIntrinsics } = useTrackerStore(
         useShallow((s) => ({
@@ -1012,6 +1114,7 @@ export default function Requirements() {
 
     const [mode, setMode] = useState<RequirementViewMode>("overlap");
     const [query, setQuery] = useState("");
+    const deferredQuery = normalize(useDeferredValue(query));
     const [showHidden, setShowHidden] = useState(false);
     const worldState = useWorldStateData();
     const evaluateSourceAccess = useMemo(
@@ -1024,12 +1127,40 @@ export default function Requirements() {
     );
     const [storedHiddenSourceFilters, setHiddenSourceFilters] = useState<Set<string>>(() => loadHiddenSourceFilters());
     const [sourceMenuOpen, setSourceMenuOpen] = useState(false);
+    const sourceMenuId = useId();
+    const sourceMenuPanelRef = useRef<HTMLDivElement>(null);
+    const sourceMenuTriggerRef = useRef<HTMLButtonElement>(null);
     const [sourceFilterGranularity, setSourceFilterGranularity] = useState<SourceFilterGranularity>(() => loadSourceFilterGranularity());
     const [targetFamily, setTargetFamily] = useState<FarmingRouteFamily>("all");
     const [expandedOverlapItems, setExpandedOverlapItems] = useState<Set<string>>(new Set());
     // "farming" = default farming view (platinum excluded from overlap/targeted display)
     // "platinum" = platinum cost summary view
     const [platView, setPlatView] = useState<"farming" | "platinum">("farming");
+
+    useEffect(() => {
+        if (!sourceMenuOpen) return;
+        const focusTrigger = () => sourceMenuTriggerRef.current?.focus({ preventScroll: true });
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== "Escape" || event.defaultPrevented || hasOpenAccessibleDialogs()) return;
+            event.preventDefault();
+            setSourceMenuOpen(false);
+            focusTrigger();
+        };
+        const onClick = (event: MouseEvent) => {
+            const panel = sourceMenuPanelRef.current;
+            const { target } = event;
+            if (!panel || !(target instanceof Node) || panel.contains(target) || sourceMenuTriggerRef.current?.contains(target)) return;
+            setSourceMenuOpen(false);
+            // Keep focus on another control if the user deliberately clicked it.
+            if (document.activeElement === document.body || panel.contains(document.activeElement)) focusTrigger();
+        };
+        document.addEventListener("keydown", onKeyDown);
+        document.addEventListener("click", onClick);
+        return () => {
+            document.removeEventListener("keydown", onKeyDown);
+            document.removeEventListener("click", onClick);
+        };
+    }, [sourceMenuOpen]);
 
     useEffect(() => {
         if (typeof window === "undefined") return;
@@ -1065,51 +1196,7 @@ export default function Requirements() {
         });
     }, [requirements, effectiveCompletedPrereqs, completedPrereqs, accessibilityMode, spoilerProtection]);
 
-    const [hydratedFarmRightNowMatches, setHydratedFarmRightNowMatches] = useState<FarmRightNowMatch[]>([]);
-    useEffect(() => {
-        if (!worldState) return;
-        let cancelled = false;
-        const timerId = window.setTimeout(() => {
-            void import("../domain/logic/farmRightNow")
-                .then((mod) => {
-                    if (cancelled) return;
-                    const farmableItemLines = requirements.itemLines.filter(
-                        (line) => !isAdversaryHuntOnlyCatalogId(String(line.key)),
-                    );
-                    const goalItems = farmableItemLines
-                        .filter((line) => line.remaining > 0)
-                        .map((line) => ({ name: line.name, catalogId: String(line.key), remaining: line.remaining }));
-                    const requiredSources = [
-                        ...farmableItemLines.flatMap((line) => line.sources.map((source) => ({
-                            sourceId: source.id,
-                            sourceLabel: source.label,
-                        }))),
-                        ...farming.targeted.flatMap((line) => (line.sources ?? []).map((source) => ({
-                            sourceId: String(source.sourceId),
-                            sourceLabel: source.sourceLabel,
-                        }))),
-                    ];
-                    setHydratedFarmRightNowMatches(
-                        mod.buildFarmRightNowMatches({
-                            snapshot: worldState,
-                            goalItems,
-                            requiredSources,
-                            inventory,
-                            mastery,
-                            maxResults: 8,
-                        }),
-                    );
-                })
-                .catch(() => {
-                    if (!cancelled) setHydratedFarmRightNowMatches([]);
-                });
-        }, 250);
-        return () => {
-            cancelled = true;
-            window.clearTimeout(timerId);
-        };
-    }, [worldState, requirements.itemLines, farming.targeted, inventory, mastery]);
-    const farmRightNowMatches = worldState ? hydratedFarmRightNowMatches : [];
+    const playerHiddenItems = useMemo(() => farming.hidden.filter((item) => item.reason !== "internal-record"), [farming.hidden]);
 
     const sourceOptions = useMemo(() => {
         const seen = new Map<string, SourceFilterOption>();
@@ -1186,7 +1273,7 @@ export default function Requirements() {
 
     const unverifiedGroups = useMemo(() => {
         const groups = new Map<string, { label: string; goalIds: Set<string>; items: Map<string, { name: string; remaining: number }> }>();
-        const q = normalize(query);
+        const q = deferredQuery;
         for (const item of farming.hidden) {
             if (item.reason !== "unknown-acquisition" || !canShowFarmingCatalogItem(String(item.key), completedPrereqs, spoilerProtection)) continue;
             for (const source of item.unverifiedSources ?? []) {
@@ -1202,7 +1289,7 @@ export default function Requirements() {
         }
         return [...groups.entries()].sort((a, b) => b[1].goalIds.size - a[1].goalIds.size
             || b[1].items.size - a[1].items.size || a[1].label.localeCompare(b[1].label));
-    }, [farming.hidden, completedPrereqs, spoilerProtection, hiddenSourceFilters, query]);
+    }, [farming.hidden, completedPrereqs, spoilerProtection, hiddenSourceFilters, deferredQuery]);
 
     // Build a lookup map from requirements so targeted cards can show have/totalNeed.
     const reqLineByKey = useMemo(() => {
@@ -1254,7 +1341,7 @@ export default function Requirements() {
     }, [activePlanGoals, inventory, completedPrereqs, spoilerProtection]);
 
     const filteredTargeted = useMemo(() => {
-        const q = normalize(query);
+        const q = deferredQuery;
         if (!q) return sourceFilteredTargeted;
 
         return sourceFilteredTargeted.filter((l) => {
@@ -1265,7 +1352,7 @@ export default function Requirements() {
                 (s) => normalize(s.sourceLabel).includes(q) || normalize(String(s.sourceId)).includes(q)
             );
         });
-    }, [sourceFilteredTargeted, query]);
+    }, [sourceFilteredTargeted, deferredQuery]);
 
     const visibleTargeted = useMemo(() => {
         if (targetFamily === "all") return filteredTargeted;
@@ -1286,7 +1373,7 @@ export default function Requirements() {
     }, [sourceFilteredTargeted]);
 
     const filteredOverlap = useMemo(() => {
-        const q = normalize(query);
+        const q = deferredQuery;
         if (!q) return sourceFilteredOverlap;
 
         return sourceFilteredOverlap.filter((g) => {
@@ -1295,20 +1382,19 @@ export default function Requirements() {
 
             return (g.items ?? []).some((it) => normalize(it.name).includes(q) || normalize(String(it.key)).includes(q));
         });
-    }, [sourceFilteredOverlap, query]);
+    }, [sourceFilteredOverlap, deferredQuery]);
 
     const filteredHidden = useMemo(() => {
         if (!showHidden) return [];
-        const playerHidden = farming.hidden.filter((h) => h.reason !== "internal-record");
-        const q = normalize(query);
-        if (!q) return playerHidden;
+        const q = deferredQuery;
+        if (!q) return playerHiddenItems;
 
-        return playerHidden.filter((h) => {
+        return playerHiddenItems.filter((h) => {
             if (normalize(h.name).includes(q)) return true;
             if (normalize(String(h.key)).includes(q)) return true;
             return normalize(h.reason).includes(q);
         });
-    }, [farming.hidden, query, showHidden]);
+    }, [playerHiddenItems, deferredQuery, showHidden]);
 
     const relicOverlapSummaries = useMemo(
         () => groupRelicOverlapByExactItemSet(filteredTargeted),
@@ -1325,6 +1411,19 @@ export default function Requirements() {
         [unverifiedGroups],
     );
     const platinumLine = requirements.currencyLines.find((cl) => cl.key === "platinum");
+    const plannerSummary = (
+        <PlannerSummaryRail
+            variant={isBelowLg ? "mobile" : "desktop"}
+            craftableNow={farming.craftableNow}
+            pending={farming.pending}
+            currencyLines={requirements.currencyLines}
+            counts={inventory.counts ?? EMPTY_NUMBER_MAP}
+            hidden={playerHiddenItems}
+            evaluateAccess={evaluateSourceAccess}
+            platView={platView}
+            onPlatViewChange={setPlatView}
+        />
+    );
 
     return (
         <div className="mx-auto w-full max-w-[1760px] min-w-0 space-y-6">
@@ -1352,29 +1451,22 @@ export default function Requirements() {
                 }
             />
 
-            <PlannerSummaryRail
-                variant="mobile"
-                craftableNow={farming.craftableNow}
-                pending={farming.pending}
-                currencyLines={requirements.currencyLines}
-                counts={inventory.counts ?? {}}
-                hidden={farming.hidden.filter((item) => item.reason !== "internal-record")}
-                evaluateAccess={evaluateSourceAccess}
-                platView={platView}
-                onPlatViewChange={setPlatView}
-            />
+            {isBelowLg ? plannerSummary : null}
 
             <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
                 <div className="min-w-0 space-y-4">
                     <FarmRightNowPanel
-                matches={farmRightNowMatches}
-                worldStateLoaded={Boolean(worldState)}
-                onWorldState={() => setActivePage("world_state")}
-                onStarChart={(nodeId) => {
-                    setPendingStarChartNodeId(nodeId);
-                    setActivePage("starchart");
-                }}
-            />
+                        worldState={worldState}
+                        itemLines={requirements.itemLines}
+                        targeted={farming.targeted}
+                        inventory={inventory}
+                        mastery={mastery}
+                        onWorldState={() => setActivePage("world_state")}
+                        onStarChart={(nodeId) => {
+                            setPendingStarChartNodeId(nodeId);
+                            setActivePage("starchart");
+                        }}
+                    />
 
             {activePlanGoals.length === 0 ? (
                 <WorkspacePanel className="border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] px-4 py-4 sm:px-5" aria-labelledby="requirements-empty-title">
@@ -1421,33 +1513,40 @@ export default function Requirements() {
                         >
                             Open Inventory
                         </WorkspaceAction>
-                        <div className="relative">
-                            <WorkspaceAction
-                                className="min-h-10 rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-strong)]"
+                        <div className="relative max-sm:w-full">
+                            <button
+                                ref={sourceMenuTriggerRef}
+                                type="button"
+                                aria-expanded={sourceMenuOpen}
+                                aria-controls={sourceMenuId}
+                                className={`min-h-11 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-strong)] ${FOCUS_CLASS}`}
                                 onClick={() => setSourceMenuOpen((open) => !open)}
                             >
                                 {hiddenSourceFilters.size > 0
                                     ? `Customize Sources (${hiddenSourceFilters.size} hidden)`
                                     : "Customize Sources"}
-                            </WorkspaceAction>
-                            {sourceMenuOpen && (
-                                <div className="wf-popover absolute left-0 sm:left-auto sm:right-0 top-[calc(100%+0.5rem)] z-20 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border p-3 backdrop-blur">
+                            </button>
+                            <div ref={sourceMenuPanelRef} id={sourceMenuId} role="group" aria-label="Source Filters" hidden={!sourceMenuOpen} className="wf-popover absolute left-0 top-[calc(100%+0.5rem)] z-20 w-72 max-w-full rounded-2xl border p-3 backdrop-blur sm:left-auto sm:right-0 sm:max-w-[calc(100vw-2rem)]">
+                                {sourceMenuOpen && <>
                                     <div className="flex items-center justify-between gap-3">
                                         <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">
                                             Source Filters
                                         </div>
                                         <button
-                                            className="text-xs text-[color:var(--wf-text)] underline hover:text-[color:var(--wf-text-strong)] disabled:no-underline disabled:opacity-40"
+                                            type="button"
+                                            className={`min-h-11 rounded px-1 text-xs text-[color:var(--wf-text)] underline hover:text-[color:var(--wf-text-strong)] disabled:no-underline disabled:opacity-40 ${FOCUS_CLASS}`}
                                             disabled={hiddenSourceFilters.size === 0}
                                             onClick={() => setHiddenSourceFilters(new Set())}
                                         >
                                             Show all
                                         </button>
                                     </div>
-                                    <div className="mt-3 flex gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-1">
+                                    <div role="group" aria-label="Filter sources by" className="mt-3 flex gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-1">
                                         <button
+                                            type="button"
+                                            aria-pressed={sourceFilterGranularity === "category"}
                                             className={[
-                                                "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+                                                `min-h-11 flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${FOCUS_CLASS}`,
                                                 sourceFilterGranularity === "category"
                                                     ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                                                     : "text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)]",
@@ -1457,8 +1556,10 @@ export default function Requirements() {
                                             Categories
                                         </button>
                                         <button
+                                            type="button"
+                                            aria-pressed={sourceFilterGranularity === "source"}
                                             className={[
-                                                "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+                                                `min-h-11 flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${FOCUS_CLASS}`,
                                                 sourceFilterGranularity === "source"
                                                     ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                                                     : "text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)]",
@@ -1475,14 +1576,16 @@ export default function Requirements() {
                                             sourceOptions.map((option) => {
                                                 const visible = !hiddenSourceFilters.has(option.key);
                                                 return (
-                                                    <label key={option.key} className="flex items-start gap-2 text-sm text-[color:var(--wf-text)]">
+                                                    <label key={option.key} className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-[color:var(--wf-text)]">
                                                         <input
                                                             type="checkbox"
                                                             checked={visible}
+                                                            className={`accent-[color:var(--wf-accent-primary)] ${FOCUS_CLASS}`}
                                                             onChange={(e) => {
+                                                                const checked = e.currentTarget.checked;
                                                                 setHiddenSourceFilters((current) => {
                                                                     const next = new Set(current);
-                                                                    if (e.target.checked) next.delete(option.key);
+                                                                    if (checked) next.delete(option.key);
                                                                     else next.add(option.key);
                                                                     return next;
                                                                 });
@@ -1497,8 +1600,8 @@ export default function Requirements() {
                                             })
                                         )}
                                     </div>
-                                </div>
-                            )}
+                                </>}
+                            </div>
                         </div>
                     </WorkspaceFilterGroup>
                 </WorkspaceFilterBar>
@@ -1528,7 +1631,7 @@ export default function Requirements() {
 
                 <WorkspaceFilterGroup className="mt-3">
                     <PillButton
-                        label={showHidden ? "Hide hidden items" : `Show hidden items (${farming.hidden.filter((item) => item.reason !== "internal-record").length})`}
+                        label={showHidden ? "Hide hidden items" : `Show hidden items (${playerHiddenItems.length})`}
                         active={showHidden}
                         onClick={() => setShowHidden(v => !v)}
                     />
@@ -1674,7 +1777,7 @@ export default function Requirements() {
                 >
                     {visibleTargeted.length === 0 ? (
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
-                            {query ? "No items match the search." : targetFamily !== "all" ? "No items have sources in this group." : "No actionable items. Add goals or syndicate rank-ups to get started."}
+                            {deferredQuery ? "No items match the search." : targetFamily !== "all" ? "No items have sources in this group." : "No actionable items. Add goals or syndicate rank-ups to get started."}
                         </div>
                     ) : (
                         <div className="space-y-2">
@@ -1739,37 +1842,17 @@ export default function Requirements() {
                                                     </div>
                                                 )}
 
-                                                {/* Sources grouped by method family so relic-heavy goals stay scannable. */}
-                                                <div className="mt-2 space-y-2">
-                                                    {(Object.keys(FARMING_METHOD_FAMILY_LABELS) as FarmingMethodFamily[]).map((family) => {
-                                                        const familySources = l.sources.filter((source) => getFarmingMethodFamily(String(source.sourceId), source.sourceLabel) === family);
-                                                        if (familySources.length === 0) return null;
-                                                        return (
-                                                            <TargetedMethodFamily
-                                                                key={family}
-                                                                family={family}
-                                                                catalogId={catalogId}
-                                                                sources={familySources}
-                                                                onStarChart={(nodeId) => {
-                                                                    setPendingStarChartNodeId(nodeId);
-                                                                    setActivePage("starchart");
-                                                                }}
-                                                                onPage={setActivePage}
-                                                            />
-                                                        );
-                                                    })}
-                                                    {l.sources.some((source) => source.progressionLocked) && (
-                                                        <span className="text-[10px] text-amber-300/80">
-                                                            {Array.from(new Set(l.sources.flatMap((source) => source.missingPrereqs ?? [])))
-                                                                .map((id) => PREREQUISITE_LABEL_BY_ID.get(id) ?? id)
-                                                                .join(" · ") || "Progression gate not met"}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                                <SourceRouteDetails
-                                                    catalogId={catalogId}
-                                                    sourceIds={l.sources.map((source) => String(source.sourceId))}
-                                                />
+                                                <RouteDisclosure label={`farming sources for ${l.name}`}>
+                                                    <TargetedRoutes
+                                                        catalogId={l.key}
+                                                        sources={l.sources}
+                                                        onStarChart={(nodeId) => {
+                                                            setPendingStarChartNodeId(nodeId);
+                                                            setActivePage("starchart");
+                                                        }}
+                                                        onPage={setActivePage}
+                                                    />
+                                                </RouteDisclosure>
                                                 {(() => {
                                                     const seen = new Map<string, WantedSideGoal>();
                                                     for (const source of l.sources ?? []) {
@@ -1838,7 +1921,7 @@ export default function Requirements() {
                     </div>
                     {filteredOverlap.length === 0 && relicOverlapSummaries.length === 0 ? (
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
-                            {query ? "No sources match the search." : "No known direct farming routes yet. Try Targeted Farming to review relic, vendor, and quest routes, or inspect the unknown and locked requirements."}
+                            {deferredQuery ? "No sources match the search." : "No known direct farming routes yet. Try Targeted Farming to review relic, vendor, and quest routes, or inspect the unknown and locked requirements."}
                         </div>
                     ) : (
                         <div className="space-y-2">
@@ -2100,7 +2183,9 @@ export default function Requirements() {
                                         {[...group.items].map(([id, item]) => (
                                             <div key={id} className="mt-1 text-xs text-[color:var(--wf-text)]">
                                                 {item.name} · need {item.remaining.toLocaleString()}
-                                                <SourceRouteDetails catalogId={id} sourceIds={[sourceId]} />
+                                                <RouteDisclosure label={`acquisition methods for ${item.name}`}>
+                                                    <ItemAcquisitionMethods catalogId={id} sourceIds={[sourceId]} />
+                                                </RouteDisclosure>
                                             </div>
                                         ))}
                                     </div>
@@ -2116,19 +2201,7 @@ export default function Requirements() {
                 </Section>
             )}
                 </div>
-                <aside className="hidden min-w-0 lg:block lg:sticky lg:top-3 lg:max-h-[calc(100dvh-110px)] lg:overflow-y-auto lg:space-y-4">
-                    <PlannerSummaryRail
-                        variant="desktop"
-                        craftableNow={farming.craftableNow}
-                        pending={farming.pending}
-                        currencyLines={requirements.currencyLines}
-                        counts={inventory.counts ?? {}}
-                        hidden={farming.hidden.filter((item) => item.reason !== "internal-record")}
-                        evaluateAccess={evaluateSourceAccess}
-                        platView={platView}
-                        onPlatViewChange={setPlatView}
-                    />
-                </aside>
+                {isBelowLg ? null : plannerSummary}
             </div>
         </div>
     );

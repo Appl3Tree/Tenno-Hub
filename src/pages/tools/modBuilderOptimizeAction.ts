@@ -50,7 +50,7 @@ import {
     type BuildCfg,
     type ValenceElement,
 } from "./modBuilderHelpers";
-import { buildMathBreakdown, estimateGalvanizedPerStatusKillRateAsync } from "./modBuilderMath";
+import { buildMathBreakdown, estimateGalvanizedPerStatusKillRateAsync, isEncounterSimCancelledError } from "./modBuilderMath";
 
 export interface ImportedEquipmentFeaturesLike {
     hasCatalyst?: boolean;
@@ -404,31 +404,27 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
         return;
     }
     const runGeneration = ++optimizeRunGeneration;
-    const startedAt = Date.now();
-    let activePhaseLabel = "Preparing optimizer…";
+    const deadlineAtMs = Date.now() + timeoutMs;
     const isRunStale = () => optimizerCancelledRef.current || optimizeRunGeneration !== runGeneration;
-    const updateProgress = (phaseLabel?: string) => {
-        if (isRunStale()) return;
-        if (phaseLabel !== undefined) activePhaseLabel = phaseLabel;
-        const elapsedSeconds = (Date.now() - startedAt) / 1000;
-        setOptimizerProgress(
-            elapsedSeconds >= 1
-                ? `${activePhaseLabel} (${elapsedSeconds.toFixed(1)}s)`
-                : activePhaseLabel,
-        );
+    const checkDeadline = () => {
+        if (Date.now() >= deadlineAtMs) throw new OptimizerTimeoutError(timeoutMs);
+    };
+    const updateProgress = (phaseLabel: string) => {
+        if (!isRunStale()) setOptimizerProgress(phaseLabel);
     };
 
     optimizerCancelledRef.current = false;
     optimizerApplyingRef.current = false;
     optimizerInputSignatureRef.current = optimizerInputSignature;
     setOptimizerNotice(null);
-    setOptimizerProgress(activePhaseLabel);
+    setOptimizerProgress("Preparing optimizer…");
     setOptimizing(true);
-    const progressTimer = setInterval(() => updateProgress(), 500);
     let activePool: OptimizerWorkerPool | null = null;
+    let buildApplied = false;
     try {
         await new Promise((resolve) => setTimeout(resolve, 0));
         if (isRunStale()) return;
+        checkDeadline();
         const pool = getOrCreateSharedOptimizerPool();
         activePool = pool;
         optimizerPoolRef.current = pool;
@@ -446,7 +442,8 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                 slotCount,
                 options,
             };
-            return optimizerResultCacheRef.current!.run(task, () => pool.run(task, { timeoutMs }));
+            checkDeadline();
+            return optimizerResultCacheRef.current!.run(task, () => pool.run(task, { timeoutMs, deadlineAtMs }));
         };
         const fillMode = optimizeMode === "fill";
         const optimizeArcaneForRun = optArcane && (!fillMode || !arcane1);
@@ -530,16 +527,30 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
 
         let postWorkerScoreQueue: Promise<void> = Promise.resolve();
         const yieldBetweenScores = (): Promise<void> => {
-            const next = postWorkerScoreQueue.then(
-                () =>
-                    new Promise<void>((resolve) => {
-                        if (typeof requestAnimationFrame === "function") {
-                            requestAnimationFrame(() => setTimeout(resolve, 0));
-                        } else {
-                            setTimeout(resolve, 0);
-                        }
-                    }),
-            );
+            const next = postWorkerScoreQueue.then(() => {
+                if (isRunStale()) throw new Error("Optimization cancelled.");
+                checkDeadline();
+                return new Promise<void>((resolve, reject) => {
+                    if (typeof requestAnimationFrame !== "function") {
+                        setTimeout(resolve, 0);
+                        return;
+                    }
+                    // A hidden tab may not deliver a frame. The worker has already
+                    // replied, so the pool no longer has a timer for this wait.
+                    let scoreTimer: ReturnType<typeof setTimeout> | undefined;
+                    const frame = requestAnimationFrame(() => {
+                        scoreTimer = setTimeout(() => {
+                            clearTimeout(deadlineTimer);
+                            resolve();
+                        }, 0);
+                    });
+                    const deadlineTimer = setTimeout(() => {
+                        if (scoreTimer === undefined) cancelAnimationFrame(frame);
+                        else clearTimeout(scoreTimer);
+                        reject(new OptimizerTimeoutError(timeoutMs));
+                    }, deadlineAtMs - Date.now());
+                });
+            });
             postWorkerScoreQueue = next.catch(() => {});
             return next;
         };
@@ -637,6 +648,8 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                 : undefined;
 
             await yieldBetweenScores();
+            if (isRunStale()) throw new Error("Optimization cancelled.");
+            checkDeadline();
             const computedScore = scoreOptimizerResult(
                 weaponForOpt,
                 attackIdxForObjective,
@@ -684,6 +697,7 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
             return run;
         }));
         if (isRunStale() || optimizerPoolRef.current !== pool) return;
+        checkDeadline();
 
         const isBetterRun = (
             run: Awaited<ReturnType<typeof runOptimizeForConfig>>,
@@ -726,6 +740,7 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                         await new Promise((resolve) => setTimeout(resolve, 0));
                         if (isRunStale()) return;
                     }
+                    checkDeadline();
                     if (configSignature(baselineRun.valenceElement, incarnonCandidate) === configSignature(
                         baselineRun.valenceElement,
                         { unlockedTier: getHighestSelectedIncarnonTier(baselineRun.incarnonSelectedOptionsByTier), selectedOptionsByTier: baselineRun.incarnonSelectedOptionsByTier },
@@ -788,6 +803,7 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
         }
         await new Promise<void>((resolve) => setTimeout(resolve, 0));
         if (isRunStale()) return;
+        checkDeadline();
 
         captureBeforeApply?.();
         optimizerApplyingRef.current = true;
@@ -843,6 +859,7 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
             : [...appliedResult.slotRanks]) as number[];
         setSlots(nextSlots);
         setRanks(nextRanks);
+        buildApplied = true;
 
         // Apply polarity changes from forma optimizer
         if (allowForma) {
@@ -906,6 +923,7 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
         const isPostApplyStale = () =>
             isRunStale() || optimizerInputSignatureRef.current !== settledPostApplySignature;
         if (isPostApplyStale()) return;
+        checkDeadline();
 
         updateProgress("Computing build analysis…");
         const optimizedWeaponState = applyWeaponConfig(weapon, selectedAttackIdx, {
@@ -977,14 +995,18 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                         candidatesEvaluated: appliedResult.encounterCandidatesEvaluated ?? 0,
                     }
                     : undefined,
+                deadlineAtMs,
+                createDeadlineError: () => new OptimizerTimeoutError(timeoutMs),
             },
             isPostApplyStale,
         );
         if (isPostApplyStale() || !computedReasoning) return;
+        checkDeadline();
         setReasoning(computedReasoning);
         setReasoningContextAtOptimization(currentReasoningContextKey);
         await new Promise<void>((resolve) => setTimeout(resolve, 0));
         if (isPostApplyStale()) return;
+        checkDeadline();
 
         const mathWeapon = makeSelectedAttackWeapon(weaponForOpt, selectedAttackIdx);
         const reasoningKillRate = await estimateGalvanizedPerStatusKillRateAsync(
@@ -997,10 +1019,14 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
             externalStatusTypes,
             targetStatusImmunities,
             isPostApplyStale,
+            "analysis",
+            { deadlineAtMs, createDeadlineError: () => new OptimizerTimeoutError(timeoutMs) },
         );
         if (isPostApplyStale()) return;
+        checkDeadline();
         await new Promise<void>((resolve) => setTimeout(resolve, 0));
         if (isPostApplyStale()) return;
+        checkDeadline();
         setReasoningMath(buildMathBreakdown(
             mathWeapon,
             mathEffects,
@@ -1012,17 +1038,23 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
         ));
         setOptimizerProgress(null);
     } catch (error) {
-        if (!isRunStale()) {
+        if (!isRunStale() && !isEncounterSimCancelledError(error)) {
             if (error instanceof OptimizerTimeoutError) {
                 activePool?.resetOnCancel(error);
+                if (buildApplied) {
+                    const seconds = timeoutMs >= 1000
+                        ? `${Number((timeoutMs / 1000).toFixed(timeoutMs % 1000 === 0 ? 0 : 1))}s`
+                        : `${timeoutMs}ms`;
+                    setOptimizerNotice(`Build applied, but post-apply analysis timed out after ${seconds}.`);
+                    return;
+                }
             }
             setOptimizerNotice(error instanceof Error ? error.message : String(error));
-            setOptimizerProgress(null);
         }
     } finally {
-        clearInterval(progressTimer);
-        optimizerApplyingRef.current = false;
         if (optimizeRunGeneration === runGeneration) {
+            optimizerApplyingRef.current = false;
+            setOptimizerProgress(null);
             if (optimizerPoolRef.current === activePool) {
                 optimizerPoolRef.current = null;
             }

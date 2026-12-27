@@ -44,10 +44,7 @@ import { getTargetProfileAssumptions, type OptimizeGoal, type BuildReasoning, ty
 import { normalizeElectricGasNeighborCounts, STANDARD_ENEMY_ARMOR_CAP, STATUS_DAMAGE_TYPES, type StatusDamageType } from "../../domain/logic/damageRuleset";
 import { EXIMUS_BASE_OVERGUARD, applyEximusHealthBaseAdjustment, applyEximusShieldBaseAdjustment, applySteelPathStatMultiplier, enemyStatLevelMultiplier, getSteelPathEnemyLevel, scaleEnemyOverguard, scaleEnemyStat, type EnemyScalingFaction } from "../../domain/logic/enemyScaling";
 import { buildCustomRivenEntry, customRivenSupportsWeapon, type CustomRivenRecord } from "../../domain/rivens";
-import {
-    countPolarityChanges,
-    type CapacityConfig,
-} from "../../domain/logic/capacityCalc";
+import { countPolarityChanges, maxWeaponRank, type CapacityConfig } from "../../domain/logic/capacityCalc";
 import { useTrackerStore } from "../../store/store";
 import { getPendingModBuilderTarget } from "../../store/starChartNav";
 import { getHighestOwnedArcaneRankWithFallback, hasOwnedArcane } from "../../domain/logic/arcaneInventory";
@@ -57,6 +54,7 @@ import type { SavedBuild, SavedBuildPlannerConfig, SavedBuildTargetConfig } from
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { WorkspaceAction, WorkspaceSegmented, WorkspaceSegmentedButton } from "../../components/workspace/WorkspaceChrome";
 import { InfoHint } from "../../ui/components/InfoHint";
+import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
 import { getMissingModsGoalEntries } from "./modBuilderMissingModsGoal";
 import { OptimizerResultCache, OptimizerWorkerPool } from "../../workers/optimizerWorkerPool";
 import {
@@ -64,7 +62,7 @@ import {
     EMPTY_COUNTS, EMPTY_MOD_RANKS, EMPTY_MOD_RANK_COUNTS, EMPTY_MOD_UNKNOWN_RANK_COUNTS,
     EMPTY_ARCANE_RANKS, EMPTY_CUSTOM_RIVENS, EMPTY_SAVED_BUILDS,
     applyWeaponConfig, getSelectedIncarnonTierCount,
-    getHighestSelectedIncarnonTier, maxOptimizerFormaForWeapon,
+    getHighestSelectedIncarnonTier, INCARNON_TIER_ORDER, maxOptimizerFormaForWeapon, VALENCE_ELEMENTS,
     type BuildCfg, type DragSlotKind, type DragSlotRef, type ValenceElement,
 } from "./modBuilderHelpers";
 import {
@@ -77,6 +75,7 @@ import { buildExportPayload, disposeEncounterSimWorker } from "./modBuilderMath"
 import {
     GoalChip, WeaponSelector, ExclusionList,
     SavedBuildsPanel, OwnedModsPanel, OwnedArcanesPanel,
+    BuildShareDisclosure, OptimizerProgress, SharedBuildNotice,
 } from "./modBuilderPanels";
 import {
     ModBuilderAdvancedAnalysisSection,
@@ -97,7 +96,7 @@ import { ModBuilderWeaponConfigPanel } from "./modBuilderWeaponConfigPanel";
 import { ModBuilderTargetPanel } from "./modBuilderTargetPanel";
 import { ModBuilderSlotsSection } from "./modBuilderSlotsSection";
 import { buildRouteHash } from "../../app/routeHash";
-import { decodeSharedBuild, encodeSharedBuild, parseSharedBuildFromHash, type SharedBuildPayloadV1 } from "./modBuilderShare";
+import { buildSharedBuildUrl, decodeSharedBuild, parseSharedBuildFromHash, type SharedBuildPayload, type SharedBuildPayloadV2 } from "./modBuilderShare";
 const EMPTY_ARCANE_RANK_COUNTS: Record<string, Record<string, number>> = {};
 const EMPTY_ARCANE_UNKNOWN_RANK_COUNTS: Record<string, number> = {};
 const EMPTY_GOALS: never[] = [];
@@ -606,34 +605,9 @@ export function ModBuilderController() {
     const [sharingBuildImage, setSharingBuildImage] = useState(false);
     const [shareFeedback, setShareFeedback] = useState<string | null>(null);
     const [missingAddedNotice, setMissingAddedNotice] = useState<number | null>(null);
-    const [showImportCode, setShowImportCode] = useState(false);
-    const [showShareMenu, setShowShareMenu] = useState(false);
-    const shareMenuRef = useRef<HTMLDivElement | null>(null);
-    useEffect(() => {
-        if (!showShareMenu) return;
-        const onPointerDown = (event: PointerEvent) => {
-            if (!shareMenuRef.current?.contains(event.target as Node)) {
-                setShowShareMenu(false);
-                setShowImportCode(false);
-            }
-        };
-        const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") {
-                setShowShareMenu(false);
-                setShowImportCode(false);
-            }
-        };
-        document.addEventListener("pointerdown", onPointerDown);
-        document.addEventListener("keydown", onKeyDown);
-        return () => {
-            document.removeEventListener("pointerdown", onPointerDown);
-            document.removeEventListener("keydown", onKeyDown);
-        };
-    }, [showShareMenu]);
-    const [importCode, setImportCode] = useState("");
-    const [sharedBuild, setSharedBuild] = useState<SharedBuildPayloadV1 | null>(null);
-    const [pendingSharedBuild, setPendingSharedBuild] = useState<SharedBuildPayloadV1 | null>(null);
-    const [sharedBuildDismissed, setSharedBuildDismissed] = useState(false);
+    const [sharedBuildVersion, setSharedBuildVersion] = useState<SharedBuildPayload["v"] | null>(null);
+    const [sharedBuildHasMissingSelections, setSharedBuildHasMissingSelections] = useState(false);
+    const [pendingSharedBuild, setPendingSharedBuild] = useState<SharedBuildPayload | null>(null);
     const [compareOpen, setCompareOpen] = useState(false);
     const [selectedCompareBuildBId, setSelectedCompareBuildBId] = useState("");
     const [previousOptimizationSnapshot, setPreviousOptimizationSnapshot] = useState<ModBuilderBuildSnapshot | null>(null);
@@ -644,7 +618,7 @@ export function ModBuilderController() {
     const [incarnonPickerTier, setIncarnonPickerTier] = useState<IncarnonTier | null>(null);
     const incarnonDialogRef = useRef<HTMLDivElement | null>(null);
     const mathDialogRef = useRef<HTMLDivElement | null>(null);
-    const savedPlannerConfig = useMemo<SavedBuildPlannerConfig>(() => {
+    const savedPlannerConfig = useMemo(() => {
         const gasNeighborCounts = normalizeElectricGasNeighborCounts(nearbyEnemyCount, nearbyGasOuterEnemyCount);
         const target: SavedBuildTargetConfig = {
             enabled: factionOn,
@@ -994,6 +968,11 @@ export function ModBuilderController() {
     function handleSelectWeapon(w: WeaponEntry) {
         setWeapon(w);
         resetBuildForWeapon(w, { resetConfig: true });
+        setPendingSharedBuild(null);
+        if (sharedBuildVersion !== null) {
+            setSharedBuildVersion(null);
+            clearSharedBuildQuery();
+        }
     }
 
     const matchedEquippedObservation = useMemo(() => {
@@ -1080,62 +1059,16 @@ export function ModBuilderController() {
         () => incarnonPickerTier ? incarnonRecord?.tiers.find((tier) => tier.tier === incarnonPickerTier) ?? null : null,
         [incarnonPickerTier, incarnonRecord],
     );
-    useEffect(() => {
-        if (!activeIncarnonTier && !showMathWindow) return;
-
-        const dialog = showMathWindow ? mathDialogRef.current : incarnonDialogRef.current;
-        if (!dialog) return;
-
-        const previouslyFocused = document.activeElement instanceof HTMLElement
-            ? document.activeElement
-            : null;
-        const previousOverflow = document.documentElement.style.overflow;
-        document.documentElement.style.overflow = "hidden";
-        dialog.focus();
-
-        function onKeyDown(event: KeyboardEvent) {
-            const activeModal = Array.from(document.querySelectorAll<HTMLElement>('[aria-modal="true"]')).at(-1);
-            if (activeModal !== dialog) return;
-
-            if (event.key === "Escape") {
-                event.preventDefault();
-                event.stopPropagation();
-                if (showMathWindow) setShowMathWindow(false);
-                else setIncarnonPickerTier(null);
-                return;
-            }
-            if (event.key !== "Tab") return;
-
-            const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(
-                'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-            ));
-            if (focusable.length === 0) {
-                event.preventDefault();
-                dialog.focus();
-                return;
-            }
-
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-            if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
-                event.preventDefault();
-                last?.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-                event.preventDefault();
-                first?.focus();
-            } else if (!dialog.contains(document.activeElement)) {
-                event.preventDefault();
-                first?.focus();
-            }
-        }
-
-        window.addEventListener("keydown", onKeyDown);
-        return () => {
-            window.removeEventListener("keydown", onKeyDown);
-            document.documentElement.style.overflow = previousOverflow;
-            if (previouslyFocused?.isConnected) previouslyFocused.focus();
-        };
-    }, [activeIncarnonTier, showMathWindow]);
+    useAccessibleDialog({
+        isOpen: Boolean(activeIncarnonTier),
+        dialogRef: incarnonDialogRef,
+        onClose: () => setIncarnonPickerTier(null),
+    });
+    useAccessibleDialog({
+        isOpen: showMathWindow,
+        dialogRef: mathDialogRef,
+        onClose: () => setShowMathWindow(false),
+    });
     useEffect(() => {
         if (!incarnonPickerTier) return;
         if (!incarnonRecord?.tiers.some((tier) => tier.tier === incarnonPickerTier)) {
@@ -1257,6 +1190,11 @@ export function ModBuilderController() {
         return s;
     }, [slots, stanceMod, exilusMod]);
     const maxOptimizerForma = useMemo(() => maxOptimizerFormaForWeapon(weapon), [weapon]);
+    // Catalog candidates are determined by the weapon. Only custom Rivens can
+    // change without a weapon change, and their effects need not be serialized per slider event.
+    const rivenCandidateSignature = useMemo(() => JSON.stringify(compatMods
+        .filter((mod) => mod.uniqueName.startsWith("__riven_inventory_"))
+        .map((mod) => [mod.uniqueName, mod.effect])), [compatMods]);
     const optimizerInputSignature = useMemo(() => JSON.stringify({
         weapon: weapon?.uniqueName,
         attack: selectedAttackIdx,
@@ -1282,14 +1220,14 @@ export function ModBuilderController() {
         ownedArcanes: onlyOwned ? [...ownedArcaneUniqueNames].sort() : [],
         ownedArcaneRanks: onlyOwned ? ownedArcaneMaxRankByUniqueName : {},
         excluded: [...excluded].sort(),
-        candidates: compatMods.map((mod) => [mod.uniqueName, mod.effect]),
+        rivenCandidates: rivenCandidateSignature,
     }), [
         weapon, selectedAttackIdx, goal, conditionalState, factionOn, faction, targetProfileOverride, buildCfg,
         slots, ranks, slotPols, stanceMod, stanceRank, stancePol, hasExilus, exilusMod, exilusRank, exilusPol,
         arcane1, arcane1Rank, includeArcaneStats, optimizeMode, allowNonMax, onlyOwned, allowCatalyst,
         warframeArmor, warframeMaxEnergy, warframeEnergyPercent,
         allowForma, maxFormaAllowed, optExilus, optArcane, ownedSet, ownedModMaxRankByUniqueName, ownedModRankCountsByUniqueName,
-        ownedArcaneUniqueNames, ownedArcaneMaxRankByUniqueName, excluded, compatMods,
+        ownedArcaneUniqueNames, ownedArcaneMaxRankByUniqueName, excluded, rivenCandidateSignature,
     ]);
     const optimizerInputSignatureRef = useRef(optimizerInputSignature);
     useEffect(() => {
@@ -1436,63 +1374,70 @@ export function ModBuilderController() {
         setTimeout(() => setCopiedExport(false), 2000);
     }
 
-    function currentSharedPayload(): SharedBuildPayloadV1 | null {
-        if (!weapon) return null;
-        return {
-            v: 1, w: weapon.uniqueName, a: selectedAttackIdx, c: buildCfg.hasCatalyst, e: hasExilus,
+    const customRivenSlotted = slots.some((mod) => mod?.uniqueName.startsWith("__riven_inventory_"));
+    async function handleCopyShareLink() {
+        if (!weapon || customRivenSlotted) return;
+        const payload: SharedBuildPayloadV2 = {
+            v: 2,
+            w: weapon.uniqueName,
+            a: selectedAttackIdx,
+            wr: buildCfg.weaponRank,
+            mr: buildCfg.masteryRank,
+            c: buildCfg.hasCatalyst,
+            e: hasExilus,
             ve: weapon.isProgenitorWeapon ? buildCfg.valenceElement : undefined,
             vb: weapon.isProgenitorWeapon ? buildCfg.valenceBonusPct : undefined,
-            inc: Object.keys(buildCfg.incarnonSelectedOptionsByTier).length > 0
-                ? Object.fromEntries(Object.entries(buildCfg.incarnonSelectedOptionsByTier).map(([tier, option]) => [String(tier), option]))
-                : undefined,
-            sp: [...slotPols],
+            inc: buildCfg.incarnonSelectedOptionsByTier,
+            it: buildCfg.incarnonUnlockedTier,
+            sp: slotPols,
+            stp: stancePol,
+            exp: exilusPol,
             ms: slots.map((mod, index) => mod ? [mod.uniqueName, ranks[index] ?? mod.fusionLimit] : null),
             st: stanceMod ? [stanceMod.uniqueName, stanceRank] : null,
-            ex: exilusMod ? [exilusMod.uniqueName, exilusRank] : null,
+            ex: hasExilus && exilusMod ? [exilusMod.uniqueName, exilusRank] : null,
             ar: arcane1 ? [arcane1.uniqueName, arcane1Rank] : null,
-            f: factionOn ? faction : undefined, el: enemyCurrentLevel, spMode: isSteelPath, obj: goal,
+            arcaneStats: includeArcaneStats,
+            obj: goal,
+            target: savedPlannerConfig.target,
+            // Encoding projects this snapshot onto the public conditional fields.
+            cond: savedPlannerConfig,
         };
-    }
-
-    async function handleCopyShareLink() {
-        const payload = currentSharedPayload();
-        if (!payload) return;
+        setShareFeedback(null);
         try {
-            const code = await encodeSharedBuild(payload);
-            const href = `${window.location.origin}${window.location.pathname}${window.location.search}${buildRouteHash("build_planner", { b: code })}`;
-            await navigator.clipboard.writeText(href);
+            await navigator.clipboard.writeText(await buildSharedBuildUrl(payload));
             setShareFeedback("Link copied");
         } catch {
-            setShareFeedback("Unable to copy link");
+            setShareFeedback("Unable to copy share link.");
         }
-        setTimeout(() => setShareFeedback(null), 2200);
     }
 
-    async function handleImportCode() {
-        const raw = importCode.trim();
-        if (!raw) return;
+    async function handleImportCode(input: string): Promise<boolean> {
+        const raw = input.trim();
+        if (!raw) return false;
         const code = parseSharedBuildFromHash(raw.includes("#") ? raw.slice(raw.indexOf("#")) : raw) ?? raw;
         const payload = await decodeSharedBuild(code);
-        if (!payload) { setShareFeedback("Invalid share code"); return; }
+        if (!payload) { setShareFeedback("Invalid share code."); return false; }
         const nextWeapon = getWeaponCatalog().find((entry) => entry.uniqueName === payload.w);
-        if (!nextWeapon) { setShareFeedback("Shared weapon is unavailable"); return; }
-        setSharedBuild(payload); setSharedBuildDismissed(false); setPendingSharedBuild(payload);
-        setWeapon(nextWeapon); resetBuildForWeapon(nextWeapon, { resetConfig: true });
-        setShowImportCode(false); setImportCode("");
+        if (!nextWeapon) { setShareFeedback("Shared weapon is unavailable."); return false; }
+        setShareFeedback(null);
+        setWeapon(nextWeapon);
+        resetBuildForWeapon(nextWeapon, { resetConfig: true });
+        setPendingSharedBuild(payload);
+        return true;
     }
 
     useEffect(() => {
+        let active = true;
         const hydrateFromSharedHash = (): boolean => {
             const code = parseSharedBuildFromHash(window.location.hash);
             if (!code) return false;
             void decodeSharedBuild(code).then((payload) => {
-                if (!payload) return;
+                if (!active || !payload || parseSharedBuildFromHash(window.location.hash) !== code) return;
                 const nextWeapon = getWeaponCatalog().find((entry) => entry.uniqueName === payload.w);
                 if (!nextWeapon) return;
-                queueMicrotask(() => {
-                    setSharedBuild(payload); setPendingSharedBuild(payload);
-                    setWeapon(nextWeapon); resetBuildForWeapon(nextWeapon, { resetConfig: true });
-                });
+                setWeapon(nextWeapon);
+                resetBuildForWeapon(nextWeapon, { resetConfig: true });
+                setPendingSharedBuild(payload);
             });
             return true;
         };
@@ -1500,7 +1445,10 @@ export function ModBuilderController() {
             hydrateFromSharedHash();
         };
         window.addEventListener("hashchange", onHashChange);
-        const cleanup = () => window.removeEventListener("hashchange", onHashChange);
+        const cleanup = () => {
+            active = false;
+            window.removeEventListener("hashchange", onHashChange);
+        };
         if (hydrateFromSharedHash()) {
             return cleanup;
         }
@@ -1547,33 +1495,6 @@ export function ModBuilderController() {
         });
         return cleanup;
     }, []);
-
-    useEffect(() => {
-        if (!pendingSharedBuild || !weapon || pendingSharedBuild.w !== weapon.uniqueName) return;
-        const payload = pendingSharedBuild;
-        queueMicrotask(() => {
-            setSlots(payload.ms.map((slot) => slot ? compatMods.find((mod) => mod.uniqueName === slot[0]) ?? null : null).concat(Array(SLOT_COUNT).fill(null)).slice(0, SLOT_COUNT));
-            setRanks(payload.ms.map((slot) => slot?.[1] ?? 0).concat(Array(SLOT_COUNT).fill(0)).slice(0, SLOT_COUNT));
-            setSlotPols((payload.sp ?? []).concat(Array(SLOT_COUNT).fill("")).slice(0, SLOT_COUNT));
-            setBuildCfg((current) => ({ ...current, hasCatalyst: payload.c, valenceElement: payload.ve as ValenceElement | undefined ?? current.valenceElement, valenceBonusPct: payload.vb ?? current.valenceBonusPct, incarnonSelectedOptionsByTier: Object.fromEntries(Object.entries(payload.inc ?? {}).map(([tier, option]) => [Number(tier), option])), incarnonUnlockedTier: Object.keys(payload.inc ?? {}).reduce((highest, tier) => Math.max(highest, Number(tier)), 0) }));
-            if (payload.st !== undefined) {
-                const slot = payload.st;
-                const stance = slot ? stanceMods.find(mod => mod.uniqueName === slot[0]) ?? null : null;
-                setStanceMod(stance);
-                setStanceRank(slot && stance ? Math.min(slot[1], stance.fusionLimit) : 0);
-            }
-            setHasExilus(payload.e);
-            const exilus = payload.ex ? compatMods.find((mod) => mod.uniqueName === payload.ex?.[0]) ?? null : null;
-            setExilusMod(exilus); setExilusRank(exilus ? payload.ex?.[1] ?? exilus.fusionLimit : 0);
-            const arcane = payload.ar ? weaponArcanes.find((entry) => entry.uniqueName === payload.ar?.[0]) ?? null : null;
-            setArcane1(arcane); setArcane1Rank(arcane ? payload.ar?.[1] ?? 0 : 0);
-            if (payload.f) { setFactionOn(true); setFaction(payload.f); }
-            if (Number.isInteger(payload.el)) setEnemyCurrentLevel(Math.max(1, Math.min(9999, payload.el ?? 30)));
-            setIsSteelPath(payload.spMode === true);
-            if (["burst", "scaling", "timeToKill", "windowDps", "meleeDps", "tennokaiDps", "vileDischargeDps"].includes(payload.obj ?? "")) setGoal(payload.obj as OptimizeGoal);
-            setPendingSharedBuild(null);
-        });
-    }, [pendingSharedBuild, weapon, compatMods, stanceMods, weaponArcanes]);
 
     function clearSharedBuildQuery() {
         window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}${buildRouteHash("build_planner")}`);
@@ -1748,14 +1669,8 @@ export function ModBuilderController() {
         const targetMod = getSlotMod(target);
         return canPlaceModInSlot(sourceMod, target.kind) && canPlaceModInSlot(targetMod, source.kind);
     }
-    function handleDropSwap(target: DragSlotRef) {
-        if (!draggedSlot || !canSwapSlots(draggedSlot, target)) {
-            setDragOverSlot(null);
-            setDraggedSlot(null);
-            return;
-        }
-
-        const source = draggedSlot;
+    function swapSlots(source: DragSlotRef, target: DragSlotRef) {
+        if (!canSwapSlots(source, target)) return;
         const sourceMod = getSlotMod(source);
         const targetMod = getSlotMod(target);
         const sourceRank = getSlotRank(source);
@@ -1800,14 +1715,14 @@ export function ModBuilderController() {
             });
             setExilusMod(targetMod);
             setExilusRank(targetMod ? targetRank : 0);
-        } else {
-            setExilusMod(targetMod);
-            setExilusRank(targetMod ? targetRank : 0);
         }
 
         setReasoning(null);
         setReasoningMath(null);
         setShowMathWindow(false);
+    }
+    function handleDropSwap(target: DragSlotRef) {
+        if (draggedSlot) swapSlots(draggedSlot, target);
         setDragOverSlot(null);
         setDraggedSlot(null);
     }
@@ -1874,6 +1789,7 @@ export function ModBuilderController() {
         activeTargetAttackDamage,
         activeTargetAttackSequence,
         activeTargetEncounter,
+        encounterError,
         activeAttackEventLabel,
         selectedAttackOutOfRange,
         activeEncounterStatusSummary,
@@ -1884,6 +1800,8 @@ export function ModBuilderController() {
         weapon,
         activeWeaponState,
         activeCalcWeapon,
+        selectedAttackIdx,
+        buildCfg,
         slots,
         ranks,
         slotPols,
@@ -1915,7 +1833,6 @@ export function ModBuilderController() {
         externalStatusTypeCount,
         externalStatusTypes,
         targetStatusImmunities,
-        targetStartsWithHeat,
         staticDischargeStartingOrder,
         staticDischargeFirstAnimationSeconds,
         tennokaiRegularHitsBetweenHeavy,
@@ -2135,39 +2052,24 @@ export function ModBuilderController() {
             const a = weaponArcanes.find(a => a.uniqueName === build.arcane1UniqueName) ?? null;
             setArcane1(a); setArcane1Rank(build.arcane1Rank ?? 0);
         }
-        const plannerConfig = build.plannerConfig;
-        // Older or imported builds without planner settings must not inherit a
-        // stale external status assumption from the previously loaded build.
-        setExternalStatusTypeCount(0);
-        setExternalVigilanteSetModCount(0);
-        setExternalGladiatorSetModCount(0);
-        setExternalNiraSetModCount(0);
-        setStrainInfectionCystsAtImpact(0);
-        setDreadfulKillshotCurrentHealth(0);
-        setNecrophagicVigorHealthDrained(0);
-        setFluxOverdriveOscillatingStatusChancePercent(0);
-        setBattacorAltFireChargeCount(0);
-        setSentientBarrageNextDischargeReady(false);
-        setOverpressuredRoundsSpreadMinimumDegrees(undefined);
-        setOverpressuredRoundsSpreadMaximumDegrees(undefined);
-        setExternalStatusTypes([]);
-        setExternalStatusTypesOpen(false);
-        setTargetStartsWithHeat(false);
-        setExternalHeatElementalDamageBonusPercentInput("0");
-        setExternalHeatFactionDamageBonusPercentInput("0");
-        setPlayerSlidingAtImpact(false);
-        setWarframeArmorInput(readWarframeArmor(build.plannerConfig?.warframeArmor)?.toString() ?? "");
-        setWarframeMaxEnergyInput(parseWarframeMaxEnergyInput(build.plannerConfig?.warframeMaxEnergy?.toString() ?? "")?.toString() ?? "");
-        setWarframeEnergyPercentInput(parseWarframeEnergyPercentInput(build.plannerConfig?.warframeEnergyPercent?.toString() ?? "")?.toString() ?? "");
-        if (plannerConfig) {
-            if (plannerConfig.goal === "burst" || plannerConfig.goal === "scaling" || plannerConfig.goal === "timeToKill" || plannerConfig.goal === "windowDps" || plannerConfig.goal === "meleeDps" || plannerConfig.goal === "tennokaiDps" || plannerConfig.goal === "vileDischargeDps") setGoal(plannerConfig.goal);
+        setIncludeArcaneStats(true);
+        applyPlannerScenario(build.plannerConfig ?? {}, weapon);
+        setTab("build");
+    }
+
+    const applyPlannerScenario = useCallback((
+        plannerConfig: Omit<SavedBuildPlannerConfig, "target"> & { target?: Partial<SavedBuildTargetConfig> },
+        weapon: WeaponEntry,
+    ) => {
+            setWarframeArmorInput(readWarframeArmor(plannerConfig.warframeArmor)?.toString() ?? "");
+            setWarframeMaxEnergyInput(parseWarframeMaxEnergyInput(plannerConfig.warframeMaxEnergy?.toString() ?? "")?.toString() ?? "");
+            setWarframeEnergyPercentInput(parseWarframeEnergyPercentInput(plannerConfig.warframeEnergyPercent?.toString() ?? "")?.toString() ?? "");
+            setGoal(GOAL_OPTIONS.find((option) => option.key === plannerConfig.goal)?.key ?? "burst");
             const conditionalModes: ConditionalState["mode"][] = ["initial", "realistic", "fullyStacked", "custom"];
-            if (plannerConfig.conditionalMode && conditionalModes.includes(plannerConfig.conditionalMode)) {
-                setConditionalMode(plannerConfig.conditionalMode);
-            }
-            if (Number.isFinite(plannerConfig.externalConditionalStacks)) {
-                setExternalConditionalStacks(Math.max(0, Math.min(20, plannerConfig.externalConditionalStacks ?? 1)));
-            }
+            setConditionalMode(plannerConfig.conditionalMode && conditionalModes.includes(plannerConfig.conditionalMode) ? plannerConfig.conditionalMode : "realistic");
+            setExternalConditionalStacks(Number.isFinite(plannerConfig.externalConditionalStacks)
+                ? Math.max(0, Math.min(20, plannerConfig.externalConditionalStacks ?? 1))
+                : 1);
             setExternalStatusTypeCount(Number.isFinite(plannerConfig.externalStatusTypeCount)
                 ? Math.max(0, Math.min(16, Math.floor(plannerConfig.externalStatusTypeCount ?? 0)))
                 : 0);
@@ -2208,7 +2110,9 @@ export function ModBuilderController() {
             setExternalHeatFactionDamageBonusPercentInput(
                 readExternalHeatBonusPercent(plannerConfig.externalHeatFactionDamageBonusPercent).toString(),
             );
-            setPlayerSlidingAtImpact(plannerConfig.playerSlidingAtImpact === true && supportsKineticKiller);
+            setPlayerSlidingAtImpact(plannerConfig.playerSlidingAtImpact === true && Boolean(getIncarnonRecordForWeapon(weapon)?.tiers.some((tier) =>
+                tier.options.some((option) => option.id === "tier-4-kinetic-killer"),
+            )));
             setMeleeComboMultiplier(Number.isFinite(plannerConfig.meleeComboMultiplier)
                 ? clampMeleeComboMultiplier(weapon, plannerConfig.meleeComboMultiplier ?? 1)
                 : 1);
@@ -2266,16 +2170,14 @@ export function ModBuilderController() {
             setBossBlastStackCap(target?.bossBlastStackCap ?? false);
             setPunctureVipStackCap(target?.punctureVipStackCap ?? false);
             setIsSteelPath(target?.isSteelPath ?? false);
-            if (target?.baseStats) {
-                const safeStat = (value: number, fallback: number) =>
-                    Number.isFinite(value) ? Math.max(0, Math.min(1_000_000_000, value)) : fallback;
-                setCustomTargetStats({
-                    health: safeStat(target.baseStats.health, 25000),
-                    shields: safeStat(target.baseStats.shields, 0),
-                    overguard: safeStat(target.baseStats.overguard, 0),
-                    armor: safeStat(target.baseStats.armor, 2700),
-                });
-            }
+            const safeStat = (value: number | undefined, fallback: number) =>
+                value !== undefined && Number.isFinite(value) ? Math.max(0, Math.min(1_000_000_000, value)) : fallback;
+            setCustomTargetStats({
+                health: safeStat(target?.baseStats?.health, 25000),
+                shields: safeStat(target?.baseStats?.shields, 0),
+                overguard: safeStat(target?.baseStats?.overguard, 0),
+                armor: safeStat(target?.baseStats?.armor, 2700),
+            });
             setScaleCustomTargetByLevel(target?.scaleByLevel ?? false);
             const scalingFactions: EnemyScalingFaction[] = [
                 "grineer", "corpus", "infested", "corrupted", "murmur", "sentient", "anarchs", "unaffiliated", "techrot",
@@ -2344,39 +2246,96 @@ export function ModBuilderController() {
                 setOptArcane(options.optimizeArcane ?? false);
                 setExcluded(new Set((options.excludedModUniqueNames ?? []).filter((name) => typeof name === "string")));
             }
-        } else {
-            // Old saved builds have no target snapshot. Do not accidentally apply
-            // whichever experimental target happened to be selected at load time.
-            setFactionOn(false);
-            setSelectedEnemyProfileId("");
-            setHeadshotRatePercent(0);
-            setUseCustomTargetStats(false);
-            setIsEximus(false);
-            setBossBlastStackCap(false);
-            setNearbyEnemyCount(0);
-            setNearbyGasOuterEnemyCount(0);
-            setNearbyBlastEnemyCount(0);
-            setNearbySwipeTargetCount(0);
-            setNearbyAcidShellsEnemyCount(0);
-            setNearbyAcidShellsAverageDistanceMeters(5);
-            setNearbyCombustionBeamEnemyCount(0);
-            setNearbyCombustionBeamAverageDistanceMeters(9);
-            setTargetStatusImmunities([]);
-        }
-        setTab("build");
-    }
+    }, []);
+
+    useEffect(() => {
+        if (!pendingSharedBuild || !weapon || pendingSharedBuild.w !== weapon.uniqueName) return;
+        const payload = pendingSharedBuild;
+        let cancelled = false;
+        queueMicrotask(() => {
+            if (cancelled) return;
+            const nextSlots = Array.from({ length: SLOT_COUNT }, (_, index) => {
+                const selection = payload.ms[index];
+                return selection ? compatMods.find((mod) => mod.uniqueName === selection[0]) ?? null : null;
+            });
+            const sharedStance = payload.st;
+            const stance = stanceMods.find((mod) => mod.isBuiltIn) ??
+                (sharedStance ? stanceMods.find((mod) => mod.uniqueName === sharedStance[0]) ?? null : null);
+            const sharedExilus = payload.ex;
+            const exilus = payload.e && sharedExilus
+                ? compatMods.find((mod) => mod.isExilus && mod.uniqueName === sharedExilus[0]) ?? null
+                : null;
+            const sharedArcane = payload.ar;
+            const arcane = sharedArcane ? weaponArcanes.find((entry) => entry.uniqueName === sharedArcane[0]) ?? null : null;
+            const incarnonSelections: BuildCfg["incarnonSelectedOptionsByTier"] = {};
+            const incarnon = getIncarnonRecordForWeapon(weapon);
+            for (const tier of INCARNON_TIER_ORDER) {
+                const selection = payload.inc?.[tier];
+                if (selection && incarnon?.tiers.find((entry) => entry.tier === tier)?.options.some((option) => option.id === selection)) {
+                    incarnonSelections[tier] = selection;
+                }
+            }
+            const valenceElement = VALENCE_ELEMENTS.find((entry) => entry.key === payload.ve)?.key;
+            setSlots(nextSlots);
+            setRanks(nextSlots.map((mod, index) => mod ? Math.min(payload.ms[index]?.[1] ?? 0, mod.fusionLimit) : 0));
+            setSlotPols(Array.from({ length: SLOT_COUNT }, (_, index) => payload.sp ? payload.sp[index] ?? "" : weapon.polarities[index] ?? ""));
+            setBuildCfg((current) => ({
+                ...current,
+                weaponRank: payload.v === 2 ? Math.min(payload.wr, maxWeaponRank(weapon.canOverLevel)) : 30,
+                masteryRank: payload.v === 2 ? payload.mr : masteryRank,
+                hasCatalyst: payload.c,
+                valenceElement: valenceElement ?? "heat",
+                valenceBonusPct: payload.vb ?? 0.25,
+                incarnonSelectedOptionsByTier: incarnonSelections,
+                incarnonUnlockedTier: (payload.v === 2 ? payload.it : undefined) ?? getHighestSelectedIncarnonTier(incarnonSelections),
+            }));
+            setStanceMod(stance);
+            setStanceRank(stance ? Math.min(sharedStance?.[1] ?? stance.fusionLimit, stance.fusionLimit) : 0);
+            setStancePol(payload.v === 2 ? payload.stp : weapon.stancePolarity ?? "");
+            setHasExilus(payload.e);
+            setExilusMod(exilus);
+            setExilusRank(exilus ? Math.min(sharedExilus?.[1] ?? 0, exilus.fusionLimit) : 0);
+            setExilusPol(payload.v === 2 ? payload.exp : "");
+            setArcane1(arcane);
+            setArcane1Rank(arcane ? Math.min(sharedArcane?.[1] ?? 0, arcane.maxRank) : 0);
+            setIncludeArcaneStats(payload.v === 2 ? payload.arcaneStats : true);
+            const objective = GOAL_OPTIONS.find((entry) => entry.key === payload.obj)?.key ?? "burst";
+            applyPlannerScenario(payload.v === 2 ? {
+                ...payload.cond,
+                goal: objective,
+                attackIndex: payload.a,
+                target: payload.target,
+            } : {
+                goal: objective,
+                attackIndex: payload.a,
+                target: { enabled: Boolean(payload.f), faction: payload.f, currentLevel: payload.el, isSteelPath: payload.spMode },
+            }, weapon);
+            setSharedBuildHasMissingSelections(
+                payload.ms.some((selection, index) => Boolean(selection && !nextSlots[index])) ||
+                Boolean((sharedStance && sharedStance[0] !== stance?.uniqueName) || (payload.e && sharedExilus && !exilus) || (sharedArcane && !arcane)) ||
+                Object.keys(payload.inc ?? {}).length !== Object.keys(incarnonSelections).length ||
+                Boolean(payload.v === 2 && payload.target.enemyProfileId && !getEnemyProfile(payload.target.enemyProfileId)),
+            );
+            setPendingSharedBuild(null);
+            setSharedBuildVersion(payload.v);
+            setTab("build");
+            setStudioTab("slots");
+        });
+        return () => { cancelled = true; };
+    }, [pendingSharedBuild, weapon, compatMods, stanceMods, weaponArcanes, applyPlannerScenario, masteryRank]);
 
     return (
         <div className="min-w-0 max-w-full space-y-3 overflow-x-clip">
-            {sharedBuild && !sharedBuildDismissed && weapon && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm text-[color:var(--wf-text)]">
-                    <span>Viewing shared build ({getWeaponDisplayName(weapon)})</span>
-                    <span className="flex flex-wrap gap-2">
-                        <button type="button" onClick={() => { setSharedBuildDismissed(true); clearSharedBuildQuery(); }} className="rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-xs hover:bg-[color:var(--wf-hover)]">Dismiss</button>
-                        <button type="button" onClick={() => { saveSharedBuildCopy(); setSharedBuildDismissed(true); clearSharedBuildQuery(); }} className="rounded-lg border border-[color:var(--wf-accent-primary)] px-3 py-1.5 text-xs text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)]">Save Copy to My Builds</button>
-                    </span>
-                </div>
+            {sharedBuildVersion !== null && weapon && (
+                <SharedBuildNotice
+                    version={sharedBuildVersion}
+                    weaponName={getWeaponDisplayName(weapon)}
+                    hasMissingSelections={sharedBuildHasMissingSelections}
+                    onDismiss={() => { setSharedBuildVersion(null); clearSharedBuildQuery(); }}
+                    onSaveCopy={() => { saveSharedBuildCopy(); setSharedBuildVersion(null); clearSharedBuildQuery(); }}
+                />
             )}
+            {encounterError && <p role="status" className="px-2 text-xs text-amber-300">{encounterError}</p>}
             <div className="sticky top-0 z-20 grid min-w-0 grid-cols-2 gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2 backdrop-blur sm:grid-cols-4">
                 <div className="flex min-w-0 items-center gap-2 rounded-xl bg-[color:var(--wf-surface-soft)] px-2.5 py-2">
                     {weapon ? (
@@ -2713,40 +2672,19 @@ export function ModBuilderController() {
                                                     </button>
                                                 </>
                                             )}
-                                            <div ref={shareMenuRef} className="relative">
-                                                <button
-                                                    type="button"
-                                                    aria-haspopup="menu"
-                                                    aria-expanded={showShareMenu}
-                                                    onClick={() => setShowShareMenu((open) => !open)}
-                                                    className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-[11px] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                                                >
-                                                    Share / Export {showShareMenu ? "▴" : "▾"}
-                                                </button>
-                                                {showShareMenu && (
-                                                    <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2 shadow-[var(--wf-shadow-panel)]">
-                                                        <button type="button" role="menuitem" onClick={() => void handleCopyShareLink()} disabled={!weapon} className="w-full rounded-lg px-3 py-2 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40">
-                                                            {shareFeedback === "Link copied" ? "Link copied" : "Copy Share Link"}
-                                                        </button>
-                                                        <button type="button" role="menuitem" onClick={() => setShowImportCode((open) => !open)} className="w-full rounded-lg px-3 py-2 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]">Import Code</button>
-                                                        {showImportCode && (
-                                                            <div className="mt-1 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
-                                                                <input value={importCode} onChange={(event) => setImportCode(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void handleImportCode(); }} placeholder="Paste share link or code" className="w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-2.5 py-2 text-xs text-[color:var(--wf-text)]" />
-                                                                {shareFeedback && shareFeedback !== "Link copied" && <div className="mt-1.5 text-[11px] text-rose-400">{shareFeedback}</div>}
-                                                                <button type="button" onClick={() => void handleImportCode()} className="mt-2 w-full rounded-lg border border-[color:var(--wf-accent-primary)] px-2.5 py-2 text-xs text-[color:var(--wf-accent-text)]">Load Build</button>
-                                                            </div>
-                                                        )}
-                                                        <button type="button" role="menuitem" onClick={handleShareBuildImage} disabled={!currentBuildExport || sharingBuildImage} className="w-full rounded-lg px-3 py-2 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40">
-                                                            {sharingBuildImage ? "Generating Image…" : sharedBuildImage ? "Shared Build Image" : "Share Build Image"}
-                                                        </button>
-                                                        <div className="my-1 border-t border-[color:var(--wf-border-subtle)]" />
-                                                        <div className="px-3 py-1 text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Advanced</div>
-                                                        <button type="button" role="menuitem" onClick={handleCopyBuildExport} disabled={!currentBuildExport} className="w-full rounded-lg px-3 py-2 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40">
-                                                            {copiedExport ? "Copied Build JSON" : "Copy Build JSON"}
-                                                        </button>
-                                                    </div>
-                                                )}
-                                            </div>
+                                            <BuildShareDisclosure
+                                                canCopyLink={Boolean(weapon)}
+                                                customRivenSlotted={customRivenSlotted}
+                                                canExport={Boolean(currentBuildExportWithScoreContext)}
+                                                copyingImage={sharingBuildImage}
+                                                imageCopied={sharedBuildImage}
+                                                jsonCopied={copiedExport}
+                                                feedback={shareFeedback}
+                                                onCopyLink={() => void handleCopyShareLink()}
+                                                onImport={handleImportCode}
+                                                onShareImage={handleShareBuildImage}
+                                                onCopyJson={() => void handleCopyBuildExport()}
+                                            />
                                             <button
                                                 onClick={() => weapon && resetBuildForWeapon(weapon)}
                                                 disabled={!weapon}
@@ -2756,13 +2694,9 @@ export function ModBuilderController() {
                                             </button>
                                         </div>
                                     </div>
-                                    {(optimizerProgress || optimizerNotice) && (
-                                        <div className="mt-2 text-right text-[11px]" role={optimizerNotice ? "alert" : "status"}>
-                                            {optimizerNotice
-                                                ? <span className="text-amber-300">{optimizerNotice}</span>
-                                                : <span className="text-[color:var(--wf-text-muted)]">{optimizerProgress}</span>}
-                                        </div>
-                                    )}
+                                    {optimizerNotice ? (
+                                        <div className="mt-2 text-right text-[11px] text-amber-300" role="alert">{optimizerNotice}</div>
+                                    ) : optimizerProgress && <OptimizerProgress phase={optimizerProgress} />}
                                     {weapon && (
                                         <div className="mt-2 flex items-center justify-end gap-1 text-[10px] text-amber-300">
                                             <span>Set Mods</span>
@@ -3103,6 +3037,7 @@ export function ModBuilderController() {
                                         setDragOverSlot={setDragOverSlot}
                                         canSwapSlots={canSwapSlots}
                                         handleDropSwap={handleDropSwap}
+                                        onSwapSlots={swapSlots}
                                         arcane1={arcane1}
                                         arcane1Rank={arcane1Rank}
                                         setArcane1={setArcane1}

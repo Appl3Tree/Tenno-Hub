@@ -1,10 +1,15 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { loadHtml } from "../../../test/htmlQuery";
+import { SharedBuildNotice } from "../modBuilderPanels";
 import {
     buildSharedBuildUrl,
     decodeSharedBuild,
     encodeSharedBuild,
     parseSharedBuildFromHash,
     type SharedBuildPayloadV1,
+    type SharedBuildPayloadV2,
 } from "../modBuilderShare";
 
 const payload: SharedBuildPayloadV1 = {
@@ -27,8 +32,33 @@ const payload: SharedBuildPayloadV1 = {
     obj: "timeToKill",
 };
 
-beforeEach(() => {
+const v2: SharedBuildPayloadV2 = {
+    v: 2, w: payload.w, a: 3, wr: 26, mr: 29, c: true, e: true, ve: "electricity", vb: 0.6,
+    it: 4, inc: { "2": "some-evolution", "3": "other-evolution" },
+    sp: ["madurai", "", "naramon"], stp: "unairu", exp: "vazarin",
+    ms: [["/Mods/Pressure Point", 3], null, ["/Mods/Fever Strike", 5]],
+    st: ["/Mods/Crimson Dervish", 2], ex: ["/Mods/Dispatch Overdrive", 4], ar: ["/Arcane/Melee Exposure", 3],
+    arcaneStats: false, obj: "windowDps",
+    target: {
+        enabled: true, faction: "Corpus", enemyProfileId: "corpus-crewman", headshotRatePercent: 35,
+        baseStats: { health: 2_000, shields: 300, overguard: 175, armor: 240 }, useCustomStats: true,
+        scaleByLevel: true, scalingFaction: "corpus", baseLevel: 4, currentLevel: 100, isSteelPath: true,
+        toxinBypassesShields: false, enemyShieldGateHitMode: "weakspot", statusImmunities: ["impact", "tau"],
+    },
+    cond: {
+        conditionalMode: "custom", externalConditionalStacks: 3, externalStatusTypes: ["puncture", "tau"],
+        targetStartsWithHeat: true, externalHeatElementalDamageBonusPercent: 60, meleeComboMultiplier: 3,
+        targetDistanceMeters: 12, warframeArmor: 1400, warframeMaxEnergy: 400, warframeEnergyPercent: 93,
+    },
+};
+
+function rawCode(payload: unknown, version: 1 | 2): string {
+    return `u${version}.${Buffer.from(JSON.stringify(payload), "utf8").toString("base64url")}`;
+}
+
+afterEach(() => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
 });
 
 describe("mod builder share codec", () => {
@@ -58,6 +88,48 @@ describe("mod builder share codec", () => {
         await expect(decodeSharedBuild(parseSharedBuildFromHash(url.hash)!)).resolves.toEqual(payload);
     });
 
+    it("renders an explicit incomplete-scope notice after decoding a legacy code", async () => {
+        const decoded = await decodeSharedBuild(rawCode(payload, 1));
+        expect(decoded).toEqual(payload);
+        const $ = loadHtml(renderToStaticMarkup(createElement(SharedBuildNotice, {
+            version: decoded!.v, weaponName: "Braton Prime", hasMissingSelections: false,
+            onDismiss: vi.fn(), onSaveCopy: vi.fn(),
+        })));
+        const notice = $("[role=status]").text();
+        expect(notice).toContain("Legacy V1 link");
+        expect(notice).toContain("weapon rank");
+        expect(notice).toContain("custom target pools");
+        expect(notice).toContain("conditional settings were not shared");
+    });
+
+    it("restores a V2 public build and scoring scenario, excluding account data at encoding time", async () => {
+        await expect(decodeSharedBuild(await encodeSharedBuild(v2))).resolves.toEqual(v2);
+        vi.stubGlobal("CompressionStream", undefined);
+        vi.stubGlobal("DecompressionStream", undefined);
+        const source = {
+            ...v2, accountId: "private-account", inventory: { modRanks: { privateMod: 4 } }, savedBuilds: ["private history"],
+            target: { ...v2.target, accountId: "nested-account" },
+            cond: { ...v2.cond, optimizerOptions: { ownedModNames: ["private owned mod"] } },
+        };
+        const code = await encodeSharedBuild(source);
+        expect(code.startsWith("u2.")).toBe(true);
+        expect(JSON.parse(Buffer.from(code.slice(3), "base64url").toString("utf8"))).toEqual(v2);
+        await expect(decodeSharedBuild(code)).resolves.toEqual(v2);
+        await expect(encodeSharedBuild({ ...v2, ms: [["__riven_inventory_private", 8]] })).rejects.toThrow();
+    });
+
+    it("rejects oversized or out-of-range V2 fields before applying the build", async () => {
+        const invalid = [
+            { ...v2, wr: 41 }, { ...v2, exp: "x".repeat(257) },
+            { ...v2, target: { ...v2.target, currentLevel: 10_000 } },
+            { ...v2, target: { ...v2.target, baseStats: { ...v2.target.baseStats, health: 1e20 } } },
+            { ...v2, cond: { ...v2.cond, externalStatusTypes: Array(33).fill("tau") } },
+        ];
+        for (const bad of invalid) await expect(decodeSharedBuild(rawCode(bad, 2))).resolves.toBeNull();
+        await expect(decodeSharedBuild(rawCode(v2, 1))).resolves.toBeNull();
+        await expect(decodeSharedBuild(`u2.${"A".repeat(8_190)}`)).resolves.toBeNull();
+    });
+
     it("supports omitted optional fields", async () => {
         const minimal: SharedBuildPayloadV1 = { v: 1, w: "weapon", a: 0, c: false, e: true, ms: [null] };
         await expect(decodeSharedBuild(await encodeSharedBuild(minimal))).resolves.toEqual(minimal);
@@ -78,7 +150,7 @@ describe("mod builder share codec", () => {
         await expect(decodeSharedBuild("x1.aGVsbG8")).resolves.toBeNull();
         await expect(decodeSharedBuild("u1.%%%invalid%%%")).resolves.toBeNull();
         const encoded = await encodeSharedBuild(payload);
-        const corrupted = `${encoded.slice(0, -1)}${encoded.endsWith("a") ? "b" : "a"}`;
+        const corrupted = `${encoded.slice(0, 3)}${encoded.slice(3, 6)}`;
         await expect(decodeSharedBuild(corrupted)).resolves.toBeNull();
         await expect(decodeSharedBuild(`u1.${"A".repeat(8_200)}`)).resolves.toBeNull();
         expect(parseSharedBuildFromHash("#/dashboard?b=ignored")).toBe("ignored");
@@ -114,24 +186,16 @@ describe("mod builder share codec", () => {
             .replace(/\+/g, "-")
             .replace(/\//g, "_")
             .replace(/=+$/g, "");
-        const bombCode = `z1.${base64Url}`;
-        expect(bombCode.length).toBeLessThan(8_192);
-
         const cancelSpy = vi.spyOn(ReadableStreamDefaultReader.prototype, "cancel");
-        await expect(decodeSharedBuild(bombCode)).resolves.toBeNull();
-        expect(cancelSpy).toHaveBeenCalled();
+        for (const version of [1, 2]) {
+            const bombCode = `z${version}.${base64Url}`;
+            expect(bombCode.length).toBeLessThan(8_192);
+            await expect(decodeSharedBuild(bombCode)).resolves.toBeNull();
+        }
+        expect(cancelSpy).toHaveBeenCalledTimes(2);
     });
 
     it("rejects out-of-range ranks, vb extremes, and oversized arrays or strings", async () => {
-        const encodeRawUnchecked = (obj: unknown): string => {
-            const base64 = Buffer.from(JSON.stringify(obj), "utf8")
-                .toString("base64")
-                .replace(/\+/g, "-")
-                .replace(/\//g, "_")
-                .replace(/=+$/g, "");
-            return `u1.${base64}`;
-        };
-
         const longStr = "x".repeat(257);
         const invalidPayloads: unknown[] = [
             { ...payload, ms: [["/Mods/Serration", 21]] },
@@ -163,7 +227,7 @@ describe("mod builder share codec", () => {
         ];
 
         for (const bad of invalidPayloads) {
-            await expect(decodeSharedBuild(encodeRawUnchecked(bad))).resolves.toBeNull();
+            await expect(decodeSharedBuild(rawCode(bad, 1))).resolves.toBeNull();
         }
     });
 });

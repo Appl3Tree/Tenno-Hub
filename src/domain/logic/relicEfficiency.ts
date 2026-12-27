@@ -138,7 +138,7 @@ export function expectedPlatPerRelic(
         if (/forma\s+blueprint/i.test(reward.itemName ?? "")) continue;
         tradableSlots += 1;
         const price = lookup(reward)?.avgPrice;
-        if (typeof price === "number" && Number.isFinite(price) && price > 0) {
+        if (typeof price === "number" && Number.isFinite(price) && price >= 0) {
             total += definition.rates[reward.rarity] * price;
             pricedSlots += 1;
         }

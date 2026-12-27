@@ -124,6 +124,8 @@ export interface BuildExplanationOptions {
         refined: boolean;
         candidatesEvaluated: number;
     };
+    deadlineAtMs?: number;
+    createDeadlineError?: () => Error;
 }
 
 function goalLabel(goal: OptimizeGoal): string {
@@ -365,13 +367,41 @@ export async function explainBuildAsync(
     const slotCount = chosenMods.length;
     const fullSlots: (ModEntry | null)[] = [...chosenMods];
     const fullRanks: (number | undefined)[] = chosenMods.map((mod, index) => chosenRanks[index] ?? mod.fusionLimit);
+    const { deadlineAtMs, createDeadlineError } = explanationOptions;
+    const makeDeadlineError = () => createDeadlineError?.() ?? new Error("Build explanation timed out.");
     const yieldFrame = () =>
-        new Promise<void>((resolve) => {
-            if (typeof requestAnimationFrame === "function") {
-                requestAnimationFrame(() => setTimeout(resolve, 0));
-            } else {
-                setTimeout(resolve, 0);
+        new Promise<void>((resolve, reject) => {
+            if (deadlineAtMs !== undefined && Date.now() >= deadlineAtMs) {
+                reject(makeDeadlineError());
+                return;
             }
+            if (typeof requestAnimationFrame !== "function") {
+                setTimeout(() => {
+                    if (deadlineAtMs !== undefined && Date.now() >= deadlineAtMs) reject(makeDeadlineError());
+                    else resolve();
+                }, 0);
+                return;
+            }
+            if (deadlineAtMs === undefined) {
+                requestAnimationFrame(() => setTimeout(resolve, 0));
+                return;
+            }
+            let settleTimer: ReturnType<typeof setTimeout> | undefined;
+            const frame = requestAnimationFrame(() => {
+                settleTimer = setTimeout(() => {
+                    clearTimeout(deadlineTimer);
+                    if (Date.now() >= deadlineAtMs) reject(makeDeadlineError());
+                    else resolve();
+                }, 0);
+            });
+            const deadlineTimer = setTimeout(() => {
+                if (settleTimer === undefined) {
+                    if (typeof cancelAnimationFrame === "function") cancelAnimationFrame(frame);
+                } else {
+                    clearTimeout(settleTimer);
+                }
+                reject(makeDeadlineError());
+            }, Math.max(0, deadlineAtMs - Date.now()));
         });
     const scoreSlotsForExplanation = (
         mods: (ModEntry | null)[],

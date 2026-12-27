@@ -20,6 +20,8 @@ export interface PortauSolverInput {
     youScore: number;
     houseScore: number;
     tradesUsedThisTurn: number;
+    /** Cards known to have been discarded earlier in the tracked match. */
+    discardedCards?: PortauCard[];
 }
 
 export type PortauAction =
@@ -58,7 +60,7 @@ type MutableState = {
     hands: Record<PortauSide, HandCard[]>;
     scores: Record<PortauSide, number>;
 };
-type Move = Extract<PortauAction, { type: "play" | "steal" }>;
+export type PortauPlacement = Extract<PortauAction, { type: "play" | "steal" }>;
 
 function rankIndex(card: PortauCard): number {
     return card === PORTAU_JOKER ? JOKER_INDEX : PORTAU_RANKS.indexOf(card as PortauRank);
@@ -70,7 +72,7 @@ function otherSide(side: PortauSide): PortauSide {
 
 /** Scores a card against the nearest occupied slot on each side of the full A–K row. */
 export function scorePortauSlot(board: Array<PortauBoardCell | null>, slot: number): number {
-    if (board[slot]) return 0;
+    if (!Number.isInteger(slot) || slot < 0 || slot >= board.length || board[slot]) return 0;
 
     let left = slot - 1;
     while (left >= 0 && !board[left]) left -= 1;
@@ -82,17 +84,36 @@ export function scorePortauSlot(board: Array<PortauBoardCell | null>, slot: numb
     return slot - left === right - slot ? 7 : 4;
 }
 
+export function getPortauPlacement(board: Array<PortauBoardCell | null>, card: PortauCard, slot: number): PortauPlacement | null {
+    if (!Number.isInteger(slot) || slot < 0 || slot >= board.length) return null;
+    const cell = board[slot];
+    if (card === PORTAU_JOKER) return cell ? null : { type: "play", card, slot, points: scorePortauSlot(board, slot) };
+    if (rankIndex(card) !== slot) return null;
+    if (!cell) return { type: "play", card, slot, points: scorePortauSlot(board, slot) };
+    return cell.kind === "joker" ? { type: "steal", card, slot, points: 0 } : null;
+}
+
+export function hasPortauPlayableCard(board: Array<PortauBoardCell | null>, hand: Array<PortauCard | "">): boolean {
+    return hand.some((card) => {
+        if (card === "") return false;
+        if (card === PORTAU_JOKER) return board.includes(null);
+        const cell = board[rankIndex(card)];
+        return cell === null || cell?.kind === "joker";
+    });
+}
+
 export function getPortauDeckAvailability(
     board: Array<PortauBoardCell | null>,
     youHand: Array<PortauCard | "">,
     houseHand: Array<PortauCard | "">,
+    discardedCards: PortauCard[] = [],
 ): PortauDeckAvailability {
     const counts = Array<number>(CARD_TYPES).fill(4);
     board.forEach((cell, slot) => {
         if (cell) counts[cell.kind === "joker" ? JOKER_INDEX : slot] -= 1;
     });
-    for (const card of [...youHand, ...houseHand]) {
-        if (card) counts[rankIndex(card)] -= 1;
+    for (const hand of [youHand, houseHand, discardedCards]) {
+        for (const card of hand) if (card) counts[rankIndex(card)] -= 1;
     }
     const overages = counts
         .map((count, index) => ({ card: PORTAU_CARDS[index], copies: Math.max(0, -count) }))
@@ -106,10 +127,6 @@ export function getPortauDeckAvailability(
     };
 }
 
-function readDeckCounts(input: PortauSolverInput): number[] {
-    return getPortauDeckAvailability(input.board, input.youHand, input.houseHand).rawCounts;
-}
-
 export function validatePortauInput(input: PortauSolverInput): string[] {
     const errors: string[] = [];
     if (input.board.length !== PORTAU_RANKS.length) errors.push("The board must have 13 slots from Ace through King.");
@@ -119,7 +136,9 @@ export function validatePortauInput(input: PortauSolverInput): string[] {
     if (!Number.isInteger(input.tradesUsedThisTurn) || input.tradesUsedThisTurn < 0 || input.tradesUsedThisTurn > PORTAU_TRADES_PER_TURN) {
         errors.push("Trades used this turn must be from 0 to 4.");
     }
-    if (![input.youScore, input.houseScore].every(Number.isInteger)) errors.push("Scores must be whole numbers.");
+    if (![input.youScore, input.houseScore].every((score) => Number.isSafeInteger(score) && score >= 0)) {
+        errors.push("Scores must be finite, non-negative whole numbers.");
+    }
 
     const openingCards = input.board.filter((cell) => cell?.owner === "opening").length;
     if (openingCards > 1) errors.push("Only one card can be the random opening card.");
@@ -138,10 +157,6 @@ function initialMutableState(input: PortauSolverInput): MutableState {
         },
         scores: { you: input.youScore, house: input.houseScore },
     };
-}
-
-function initialDeck(input: PortauSolverInput): number[] {
-    return readDeckCounts(input).map((count) => Math.max(0, count));
 }
 
 function totalCards(deck: number[]): number {
@@ -163,26 +178,22 @@ function drawCard(deck: number[], random: () => number): PortauCard | null {
     return null;
 }
 
-function legalMoves(board: Array<PortauBoardCell | null>, hand: HandCard[]): Move[] {
-    const moves: Move[] = [];
-    const seen = new Set<PortauCard>();
+function legalMoves(board: Array<PortauBoardCell | null>, hand: HandCard[]): PortauPlacement[] {
+    const moves: PortauPlacement[] = [];
+    let seen = 0;
     for (const { card } of hand) {
-        if (seen.has(card)) continue;
-        seen.add(card);
-
+        const index = rankIndex(card);
+        const bit = 1 << index;
+        if (seen & bit) continue;
+        seen |= bit;
         if (card === PORTAU_JOKER) {
             for (let slot = 0; slot < board.length; slot += 1) {
-                if (!board[slot]) moves.push({ type: "play", card, slot, points: scorePortauSlot(board, slot) });
+                const move = getPortauPlacement(board, card, slot);
+                if (move) moves.push(move);
             }
-            continue;
-        }
-
-        const slot = rankIndex(card);
-        const cell = board[slot];
-        if (!cell) {
-            moves.push({ type: "play", card, slot, points: scorePortauSlot(board, slot) });
-        } else if (cell.kind === "joker") {
-            moves.push({ type: "steal", card, slot, points: 0 });
+        } else {
+            const move = getPortauPlacement(board, card, index);
+            if (move) moves.push(move);
         }
     }
     return moves;
@@ -198,35 +209,23 @@ function cardPlacementScore(board: Array<PortauBoardCell | null>, card: PortauCa
     }
     const slot = rankIndex(card);
     if (!board[slot]) return scorePortauSlot(board, slot);
-    if (board[slot]?.kind === "joker") return 0;
     return 0;
-}
-
-function bestScoreForCards(board: Array<PortauBoardCell | null>, cards: HandCard[]): number {
-    let best = 0;
-    for (const { card } of cards) best = Math.max(best, cardPlacementScore(board, card));
-    return best;
 }
 
 function expectedBestScoreAfterTrade(
     board: Array<PortauBoardCell | null>,
     hand: HandCard[],
     deck: number[],
+    total: number,
     discardIndex: number,
 ): number {
-    const discarded = hand[discardIndex];
-    if (!discarded) return 0;
-
-    const counts = [...deck];
-    counts[rankIndex(discarded.card)] += 1;
-    const total = totalCards(counts);
-    if (total <= 0) return 0;
-
-    const remainingHand = hand.filter((_, index) => index !== discardIndex);
-    const existingBest = bestScoreForCards(board, remainingHand);
+    let existingBest = 0;
+    for (let index = 0; index < hand.length; index += 1) {
+        if (index !== discardIndex) existingBest = Math.max(existingBest, cardPlacementScore(board, hand[index].card));
+    }
     let expected = 0;
-    for (let cardIndex = 0; cardIndex < counts.length; cardIndex += 1) {
-        const count = counts[cardIndex];
+    for (let cardIndex = 0; cardIndex < deck.length; cardIndex += 1) {
+        const count = deck[cardIndex];
         if (count <= 0) continue;
         const drawnCard = PORTAU_CARDS[cardIndex];
         const resultingBest = Math.max(existingBest, cardPlacementScore(board, drawnCard));
@@ -244,12 +243,14 @@ function chooseTradeIndex(
     score: number,
 ): number {
     if (score <= 0 || tradesUsed >= PORTAU_TRADES_PER_TURN) return -1;
+    const total = totalCards(deck);
+    if (total === 0) return -1;
 
     let selected = -1;
     let bestNet = currentBestScore;
     for (let index = 0; index < hand.length; index += 1) {
         if (!hand[index]?.tradeable) continue;
-        const netExpectedScore = expectedBestScoreAfterTrade(board, hand, deck, index) - 1;
+        const netExpectedScore = expectedBestScoreAfterTrade(board, hand, deck, total, index) - 1;
         if (netExpectedScore > bestNet + 0.05) {
             bestNet = netExpectedScore;
             selected = index;
@@ -266,13 +267,12 @@ function performTrade(
     hand: HandCard[],
     index: number,
 ): void {
-    if (state.scores[side] <= 0) return;
-    const [discarded] = hand.splice(index, 1);
-    if (!discarded) return;
-    deck[rankIndex(discarded.card)] += 1;
-    state.scores[side] -= 1;
     const drawn = drawCard(deck, random);
-    if (drawn) hand.push({ card: drawn, tradeable: false });
+    if (drawn) {
+        hand.splice(index, 1);
+        hand.push({ card: drawn, tradeable: false });
+        state.scores[side] -= 1;
+    }
 }
 
 function performFullHandTrade(
@@ -280,8 +280,7 @@ function performFullHandTrade(
     deck: number[],
     random: () => number,
 ): void {
-    for (const entry of hand) deck[rankIndex(entry.card)] += 1;
-    hand.splice(0, hand.length);
+    hand.length = 0;
     for (let index = 0; index < PORTAU_HAND_SIZE; index += 1) {
         const drawn = drawCard(deck, random);
         if (!drawn) break;
@@ -290,7 +289,7 @@ function performFullHandTrade(
 }
 
 function movePriority(
-    move: Move,
+    move: PortauPlacement,
     board: Array<PortauBoardCell | null>,
     opponentHand: HandCard[],
 ): number {
@@ -304,15 +303,22 @@ function movePriority(
 }
 
 function chooseMove(
-    moves: Move[],
+    moves: PortauPlacement[],
     board: Array<PortauBoardCell | null>,
     opponentHand: HandCard[],
-): Move {
-    return [...moves].sort((left, right) =>
-        movePriority(right, board, opponentHand) - movePriority(left, board, opponentHand) ||
-        right.points - left.points ||
-        left.slot - right.slot
-    )[0];
+): PortauPlacement {
+    let best = moves[0];
+    let bestPriority = movePriority(best, board, opponentHand);
+    for (let index = 1; index < moves.length; index += 1) {
+        const move = moves[index];
+        const priority = movePriority(move, board, opponentHand);
+        if (priority > bestPriority || (priority === bestPriority &&
+            (move.points > best.points || (move.points === best.points && move.slot < best.slot)))) {
+            best = move;
+            bestPriority = priority;
+        }
+    }
+    return best;
 }
 
 function executeMove(
@@ -321,7 +327,7 @@ function executeMove(
     deck: number[],
     random: () => number,
     hand: HandCard[],
-    move: Move,
+    move: PortauPlacement,
 ): void {
     const cardIndex = hand.findIndex(({ card }) => card === move.card);
     if (cardIndex < 0) return;
@@ -348,8 +354,8 @@ function policyTurn(
     initialTradesUsed = 0,
     suppliedHand?: HandCard[],
 ): void {
-    const rawHand = state.hands[side].map(({ card }) => card);
-    const hand = suppliedHand ?? rawHand.map((card) => ({ card, tradeable: true }));
+    const hand = suppliedHand ?? state.hands[side];
+    if (!suppliedHand) for (const card of hand) card.tradeable = true;
     let tradesUsed = initialTradesUsed;
 
     for (let actionCount = 0; actionCount < 10; actionCount += 1) {
@@ -368,8 +374,8 @@ function policyTurn(
             return;
         }
 
-        // With no playable card, the free whole-hand trade replaces the current hand and ends the turn.
-        performFullHandTrade(hand, deck, random);
+        // With no playable card, exchange the hand and end the turn if the local deck can replace it.
+        if (hand.length === PORTAU_HAND_SIZE && totalCards(deck) >= PORTAU_HAND_SIZE) performFullHandTrade(hand, deck, random);
         state.hands[side] = hand;
         return;
     }
@@ -399,15 +405,13 @@ function applyRootAction(
         return "house";
     }
 
-    const moves = legalMoves(state.board, hand);
-    const selected = moves.find((move) => move.type === action.type && move.card === action.card && move.slot === action.slot);
-    if (selected) executeMove(state, "you", deck, random, hand, selected);
+    executeMove(state, "you", deck, random, hand, action);
     return "house";
 }
 
-function simulateOneGame(input: PortauSolverInput, action: PortauAction, seed: number): { you: number; house: number } {
+function simulateOneGame(input: PortauSolverInput, action: PortauAction, availableDeck: number[], seed: number): { you: number; house: number } {
     const state = initialMutableState(input);
-    const deck = initialDeck(input);
+    const deck = availableDeck.slice();
     const random = seededRandom(seed);
     let sideToMove = applyRootAction(state, action, input, deck, random);
     let turns = 0;
@@ -442,14 +446,14 @@ function hashInput(input: PortauSolverInput): number {
     return hash >>> 0;
 }
 
-function rootActions(input: PortauSolverInput): PortauAction[] {
+function rootActions(input: PortauSolverInput, availableCount: number): PortauAction[] {
     const state = initialMutableState(input);
     const hand = state.hands.you;
     const moves = legalMoves(state.board, hand);
     const actions: PortauAction[] = [...moves];
     const remainingTrades = PORTAU_TRADES_PER_TURN - input.tradesUsedThisTurn;
 
-    if (remainingTrades > 0 && input.youScore > 0) {
+    if (remainingTrades > 0 && input.youScore > 0 && availableCount > 0) {
         const uniqueTradeableCards = new Set<PortauCard>();
         for (const entry of hand) {
             if (entry.tradeable) uniqueTradeableCards.add(entry.card);
@@ -457,7 +461,7 @@ function rootActions(input: PortauSolverInput): PortauAction[] {
         for (const card of uniqueTradeableCards) actions.push({ type: "trade", card, points: -1 });
     }
 
-    if (moves.length === 0) actions.push({ type: "tradeAll", points: 0 });
+    if (moves.length === 0 && availableCount >= PORTAU_HAND_SIZE) actions.push({ type: "tradeAll", points: 0 });
     return actions;
 }
 
@@ -468,9 +472,10 @@ export function analyzePortauMoves(
     const errors = validatePortauInput(input);
     if (errors.length > 0) throw new Error(errors.join(" "));
 
-    const actions = rootActions(input);
+    const deck = getPortauDeckAvailability(input.board, input.youHand, input.houseHand, input.discardedCards);
+    const actions = rootActions(input, deck.totalAvailable);
     if (actions.length === 0) return [];
-    const samples = Math.max(60, Math.min(500, Math.floor(requestedSamples)));
+    const samples = Number.isFinite(requestedSamples) ? Math.max(60, Math.min(500, Math.floor(requestedSamples))) : DEFAULT_SIMULATIONS;
     const baseSeed = hashInput(input);
 
     const results = actions.map((action) => {
@@ -482,7 +487,7 @@ export function analyzePortauMoves(
 
         for (let sample = 0; sample < samples; sample += 1) {
             // Every candidate sees the same sequence of seeded draws for a fairer comparison.
-            const outcome = simulateOneGame(input, action, baseSeed + Math.imul(sample + 1, 0x9e3779b1));
+            const outcome = simulateOneGame(input, action, deck.availableCounts, baseSeed + Math.imul(sample + 1, 0x9e3779b1));
             const margin = outcome.you - outcome.house;
             if (margin > 0) wins += 1;
             else if (margin === 0) ties += 1;

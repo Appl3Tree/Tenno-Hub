@@ -464,41 +464,23 @@ function isExpertPath(path: string): boolean {
   return /\/expert\//i.test(path) || /Expert$/i.test(path);
 }
 
-const TRAINING_VARIANT_TIERS = new Map<string, "flawed" | "expert">();
+const STANDARD_VARIANT = 1;
+const FLAWED_VARIANT = 2;
+const EXPERT_VARIANT = 4;
+const TRAINING_VARIANT_FAMILIES = new Map<string, number>();
 for (const item of ALL_RAW as AllModEntry[]) {
   if (item.category !== "Mods" || !item.name || !item.uniqueName) continue;
-  const normalizedPath = normalizeBrowseModPath(item.uniqueName);
-  const key = `${item.name}||${normalizedPath}`;
-  const current = TRAINING_VARIANT_TIERS.get(key);
-  if (current) continue;
-
-  const family = (ALL_RAW as AllModEntry[]).filter((candidate) =>
-    candidate.category === "Mods" &&
-    candidate.name === item.name &&
-    candidate.uniqueName &&
-    normalizeBrowseModPath(candidate.uniqueName) === normalizedPath,
-  );
-  const hasStandard = family.some((candidate) => {
-    const path = candidate.uniqueName ?? "";
-    return !isBeginnerPath(path) && !isExpertPath(path);
-  });
-  if (!hasStandard) continue;
-  if (family.some((candidate) => isBeginnerPath(candidate.uniqueName ?? ""))) {
-    TRAINING_VARIANT_TIERS.set(`${item.name}||${normalizedPath}||flawed`, "flawed");
-  }
-  if (family.some((candidate) => isExpertPath(candidate.uniqueName ?? ""))) {
-    TRAINING_VARIANT_TIERS.set(`${item.name}||${normalizedPath}||expert`, "expert");
-  }
+  const key = `${item.name}||${normalizeBrowseModPath(item.uniqueName)}`;
+  const variants = (isBeginnerPath(item.uniqueName) ? FLAWED_VARIANT : 0) |
+    (isExpertPath(item.uniqueName) ? EXPERT_VARIANT : 0);
+  TRAINING_VARIANT_FAMILIES.set(key, (TRAINING_VARIANT_FAMILIES.get(key) ?? 0) | (variants || STANDARD_VARIANT));
 }
 
 function getModVariantTier(entry: ModEntry): "flawed" | "standard" | "expert" {
-  const normalizedPath = normalizeBrowseModPath(entry.path);
-  if (isBeginnerPath(entry.path) && TRAINING_VARIANT_TIERS.has(`${entry.name}||${normalizedPath}||flawed`)) {
-    return "flawed";
-  }
-  if (isExpertPath(entry.path) && TRAINING_VARIANT_TIERS.has(`${entry.name}||${normalizedPath}||expert`)) {
-    return "expert";
-  }
+  const family = TRAINING_VARIANT_FAMILIES.get(`${entry.name}||${normalizeBrowseModPath(entry.path)}`) ?? 0;
+  if (!(family & STANDARD_VARIANT)) return "standard";
+  if ((family & FLAWED_VARIANT) && isBeginnerPath(entry.path)) return "flawed";
+  if ((family & EXPERT_VARIANT) && isExpertPath(entry.path)) return "expert";
   return "standard";
 }
 
