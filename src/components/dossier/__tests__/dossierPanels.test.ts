@@ -11,6 +11,7 @@ import { FULL_CATALOG } from "../../../domain/catalog/loadFullCatalog";
 import { useWorldStateData } from "../../../lib/useWorldStateData";
 import type * as WorldStateHooks from "../../../lib/useWorldStateData";
 import type { WorldStateData } from "../../../lib/worldStateCache";
+import { applyDossierMarkArcaneOwned, applyDossierOwnedDelta } from "../../../domain/dossier/dossierInventoryActions";
 import SearchDetail from "../../../pages/SearchDetail";
 import { useTrackerStore, type TrackerStore } from "../../../store/store";
 import type * as TrackerStoreModule from "../../../store/store";
@@ -144,6 +145,75 @@ describe("Dossier parity", () => {
         expectOwnedStock(FORMA, "5");
         useTrackerStore.getState().setCount(FORMA, 4);
         expectOwnedStock(FORMA, "4");
+    });
+
+    it("computes +/- stock and Arcane Mark Owned from live hydrated store inventory without clobbering migrated saves", () => {
+        // Simulate migrated legacy save with alias item stock, ranked mod, and ranked Arcane
+        useTrackerStore.setState({
+            state: {
+                ...defaultProfile,
+                inventory: {
+                    ...defaultProfile.inventory,
+                    counts: {
+                        [FORMA_STORE_ALIAS]: 5,
+                        [`mods:${VIGILANTE_ARMAMENTS}`]: 1,
+                    },
+                    quantitySources: { [FORMA_STORE_ALIAS]: "profile" },
+                    modRankCounts: { [VIGILANTE_ARMAMENTS]: { "3": 1 } },
+                    arcaneRankCounts: { [ARCANE_ENERGIZE]: { "5": 1 } },
+                },
+            },
+        });
+
+        // Queued +1 from cold snapshot must increment migrated 5 -> 6 (never overwrite with 1)
+        applyDossierOwnedDelta(useTrackerStore.getState(), {
+            kind: "item", id: FORMA.slice("items:".length), countKey: FORMA, maxRank: 0, delta: 1,
+        });
+        expect(useTrackerStore.getState().state.inventory.counts[FORMA]).toBe(6);
+
+        // Queued -1 decrements live 6 -> 5
+        applyDossierOwnedDelta(useTrackerStore.getState(), {
+            kind: "item", id: FORMA.slice("items:".length), countKey: FORMA, maxRank: 0, delta: -1,
+        });
+        expect(useTrackerStore.getState().state.inventory.counts[FORMA]).toBe(5);
+
+        // Queued mod +1 increments live count 1 -> 2 while keeping live rank 3 instead of resetting to max rank
+        applyDossierOwnedDelta(useTrackerStore.getState(), {
+            kind: "mod", id: VIGILANTE_ARMAMENTS, countKey: `mods:${VIGILANTE_ARMAMENTS}`, maxRank: 5, delta: 1,
+        });
+        expect(useTrackerStore.getState().state.inventory.counts[`mods:${VIGILANTE_ARMAMENTS}`]).toBe(2);
+        expect(useTrackerStore.getState().state.inventory.modRanks?.[VIGILANTE_ARMAMENTS]).toBe(3);
+
+        // Queued Mark Owned on an already-owned Arcane must be a no-op (never replace {5:1} with {0:1})
+        applyDossierMarkArcaneOwned(useTrackerStore.getState(), ARCANE_ENERGIZE);
+        expect(useTrackerStore.getState().state.inventory.arcaneRankCounts?.[ARCANE_ENERGIZE]).toEqual({ "5": 1 });
+
+        // Queued Mark Owned when only unknown-rank Arcane copies exist must also be a no-op
+        useTrackerStore.setState({
+            state: {
+                ...useTrackerStore.getState().state,
+                inventory: {
+                    ...useTrackerStore.getState().state.inventory,
+                    arcaneUnknownRankCounts: { [PRIMARY_MERCILESS]: 2 },
+                },
+            },
+        });
+        applyDossierMarkArcaneOwned(useTrackerStore.getState(), PRIMARY_MERCILESS);
+        expect(useTrackerStore.getState().state.inventory.arcaneRankCounts?.[PRIMARY_MERCILESS]).toBeUndefined();
+        expect(useTrackerStore.getState().state.inventory.arcaneUnknownRankCounts?.[PRIMARY_MERCILESS]).toBe(2);
+
+        // Genuinely unowned Arcane still marks {0:1}
+        useTrackerStore.setState({
+            state: {
+                ...useTrackerStore.getState().state,
+                inventory: {
+                    ...useTrackerStore.getState().state.inventory,
+                    arcaneUnknownRankCounts: {},
+                },
+            },
+        });
+        applyDossierMarkArcaneOwned(useTrackerStore.getState(), PRIMARY_MERCILESS);
+        expect(useTrackerStore.getState().state.inventory.arcaneRankCounts?.[PRIMARY_MERCILESS]).toEqual({ "0": 1 });
     });
 
     it("omits the empty Used In tab and links for a direct Kuva Bramma blueprint wrapper dossier", () => {

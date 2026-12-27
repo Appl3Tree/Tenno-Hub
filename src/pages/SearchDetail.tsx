@@ -20,10 +20,13 @@ import { getDossierDisplayName } from "../domain/dossier/dossierIdentity";
 import { getSpoilerSafeEntityCopy } from "../domain/logic/spoilerVisibility";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { getRecordedOwnedStock } from "../domain/catalog/catalogIdentity";
+import {
+    applyDossierMarkArcaneOwned,
+    applyDossierOwnedDelta,
+    hasNoOwnedArcane,
+} from "../domain/dossier/dossierInventoryActions";
 import { isAcquisitionCurrencyId } from "../domain/items/acquisitionCurrencies";
 import { isTimedBoosterEffectId } from "../domain/items/timedBoosterEffects";
-import { getHighestOwnedArcaneRankWithFallback } from "../domain/logic/arcaneInventory";
-import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import {
     buildSearchDetailHash,
     buildSearchDetailHref,
@@ -96,10 +99,6 @@ const ResourcePlanningPanel = lazy(() =>
     import("../components/dossier/ResourcePlanningPanel").then((mod) => ({ default: mod.ResourcePlanningPanel })),
 );
 
-const EMPTY_MOD_RANKS: Record<string, number> = {};
-const EMPTY_MOD_RANK_COUNTS: Record<string, Record<string, number>> = {};
-const EMPTY_MOD_UNKNOWN_RANK_COUNTS: Record<string, number> = {};
-const EMPTY_ARCANE_RANKS: Record<string, Record<string, number>> = {};
 const EMPTY_MASTERY: Record<string, boolean> = {};
 const EMPTY_GOALS: never[] = [];
 
@@ -137,20 +136,7 @@ function DossierItemActions({ detailRef, summary, eligibility, isAppliedEffect, 
     const canEditCount = !isAppliedEffect && eligibility?.canOwn && countKey;
     const recordedOwnedCount = canEditCount ? getRecordedOwnedStock(canEditCount, inventory) : null;
     const ownedCount = recordedOwnedCount ?? 0;
-    const modRankInventory = canEditCount && kind === "mod" ? getModRankInventorySnapshot(
-        id, ownedCount, maxRank, (inventory.modRanks ?? EMPTY_MOD_RANKS)[id],
-        inventory.modRankCounts ?? EMPTY_MOD_RANK_COUNTS, inventory.modUnknownRankCounts ?? EMPTY_MOD_UNKNOWN_RANK_COUNTS,
-    ) : null;
-    const ownedRank = modRankInventory?.highestOwnedRank ?? 0;
-    let canMarkArcaneOwned = false;
-    if (kind === "arcane" && !isAppliedEffect && eligibility?.canOwn) {
-        const exactRanks = (inventory.arcaneRankCounts ?? EMPTY_ARCANE_RANKS)[id] ?? EMPTY_MOD_RANKS;
-        const unknownCount = Math.max(0, Math.floor(Number(inventory.arcaneUnknownRankCounts?.[id] ?? 0) || 0));
-        const recordedCount = inventory.counts[`mods:${id}`] ?? inventory.counts[id];
-        const ranks = Object.keys(exactRanks).length > 0 || unknownCount > 0 || recordedCount === 0
-            ? exactRanks : (inventory.arcaneRanks ?? EMPTY_ARCANE_RANKS)[id] ?? EMPTY_MOD_RANKS;
-        canMarkArcaneOwned = unknownCount === 0 && getHighestOwnedArcaneRankWithFallback(ranks, Number(recordedCount ?? 0)) === null;
-    }
+    const canMarkArcaneOwned = kind === "arcane" && !isAppliedEffect && Boolean(eligibility?.canOwn) && hasNoOwnedArcane(inventory, id);
     const isMastered = catalogId ? Boolean(isOverLevel ? overLevelMastered[catalogId] || mastered[catalogId] : mastered[catalogId]) : false;
     const existingGoal = catalogId ? goals.find(goal => goal && goal.catalogId === catalogId) : undefined;
     const isTradable = eligibility?.tradability.tradable ?? false;
@@ -173,36 +159,52 @@ function DossierItemActions({ detailRef, summary, eligibility, isAppliedEffect, 
             copyTimerRef.current = window.setTimeout(() => setCopiedLink(false), 1800);
         }).catch(() => undefined);
     }
-    function setOwnedCount(count: number, rank: number) {
-        if (kind === "mod") dispatchTrackerAction(store => store.setModCount(id, count, rank));
-        else if (countKey) dispatchTrackerAction(store => store.setCount(countKey, count));
+    function adjustOwnedCount(delta: -1 | 1) {
+        if (!countKey) return;
+        dispatchTrackerAction(store => applyDossierOwnedDelta(store, { kind, id, countKey, maxRank, delta }));
     }
 
     return <div className="flex flex-wrap items-center gap-1.5 pt-2 sm:pt-0">
-        {canMarkArcaneOwned && <button type="button" onClick={() => dispatchTrackerAction(store => store.setArcaneRankInventory(id, { "0": 1 }, 0))}
+        {canMarkArcaneOwned && <button type="button" onClick={() => dispatchTrackerAction(store => applyDossierMarkArcaneOwned(store, id))}
             className={`inline-flex min-h-11 items-center rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] transition hover:brightness-105 sm:min-h-9 ${FOCUS_RING}`}>
             Mark Owned
         </button>}
         {canEditCount && <div className="inline-flex items-center overflow-hidden rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-xs font-medium text-[color:var(--wf-text-strong)] tabular-nums">
             <button type="button" disabled={ownedCount <= 0} aria-label="Decrease owned count"
-                onClick={() => setOwnedCount(ownedCount - 1, ownedRank)}
+                onClick={() => adjustOwnedCount(-1)}
                 className="inline-flex min-h-11 min-w-11 items-center justify-center border-r border-[color:var(--wf-border-subtle)] transition hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)] disabled:opacity-35 sm:min-h-9 sm:min-w-8">−</button>
             <span className="px-2.5 whitespace-nowrap">
                 {recordedOwnedCount === null ? "Stock unrecorded" : `Owned ${ownedCount.toLocaleString()}`}
             </span>
             <button type="button" aria-label="Increase owned count"
-                onClick={() => setOwnedCount(ownedCount + 1, ownedCount > 0 ? ownedRank : maxRank)}
+                onClick={() => adjustOwnedCount(1)}
                 className="inline-flex min-h-11 min-w-11 items-center justify-center border-l border-[color:var(--wf-border-subtle)] transition hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-9 sm:min-w-8">+</button>
         </div>}
         {eligibility?.canOwn && isMasterable && catalogId && <button type="button" aria-pressed={isMastered}
-            onClick={() => dispatchTrackerAction(store => isOverLevel ? store.setOverLevelMastered(catalogId, !isMastered) : store.setMastered(catalogId, !isMastered))}
+            onClick={() => {
+                const targetMastered = !isMastered;
+                dispatchTrackerAction(store => {
+                    if (isOverLevel) store.setOverLevelMastered(catalogId, targetMastered);
+                    else store.setMastered(catalogId, targetMastered);
+                });
+            }}
             className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-xs font-semibold transition sm:min-h-9 ${FOCUS_RING} ${isMastered
                 ? "border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
                 : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"}`}>
             {isMastered ? "Mastered" : "Mark Mastered"}
         </button>}
         {catalogId && !isAppliedEffect && (eligibility?.canPinGoal || existingGoal) && <button type="button" aria-pressed={Boolean(existingGoal)}
-            onClick={() => dispatchTrackerAction(store => existingGoal ? store.removeGoal(existingGoal.id) : store.addGoalCatalog(catalogId, 1, kind))}
+            onClick={() => {
+                const wantPinned = !existingGoal;
+                dispatchTrackerAction(store => {
+                    const liveGoal = (store.state.goals ?? EMPTY_GOALS).find(goal => goal && goal.catalogId === catalogId);
+                    if (wantPinned) {
+                        if (!liveGoal) store.addGoalCatalog(catalogId, 1, kind);
+                    } else if (liveGoal) {
+                        store.removeGoal(liveGoal.id);
+                    }
+                });
+            }}
             className={`inline-flex min-h-11 items-center rounded-lg border px-3 text-xs font-semibold transition sm:min-h-9 ${FOCUS_RING} ${existingGoal
                 ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
                 : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"}`}>
