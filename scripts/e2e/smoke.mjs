@@ -2426,7 +2426,6 @@ async function run() {
           await vorunaRowInspect.waitFor({ state: "visible", timeout: 10_000 });
           await vorunaRowInspect.click();
           await dossier.waitFor({ state: "visible", timeout: 10_000 });
-          await dossier.locator("header details > summary", { hasText: /^Item actions$/ }).click();
           await dossier.getByRole("button", { name: /Increase owned count/i }).click();
           await dossier.getByRole("button", { name: /Decrease owned count/i }).click();
           await cPage.getByRole("button", { name: /Close catalog inspector/i }).click();
@@ -2436,7 +2435,6 @@ async function run() {
           await follieInspect.waitFor({ state: "visible", timeout: 10_000 });
           await follieInspect.click();
           await dossier.waitFor({ state: "visible", timeout: 10_000 });
-          await dossier.locator("header details > summary", { hasText: /^Item actions$/ }).click();
           await dossier.getByRole("button", { name: /Increase owned count/i }).click();
           await cPage.getByRole("button", { name: /Close catalog inspector/i }).click();
           await dossier.waitFor({ state: "detached", timeout: 5_000 });

@@ -582,6 +582,7 @@ async function verifyKeyboardAndBack(env, result) {
     assert.equal(await searchInput.inputValue(), "Blunderbuss");
     await launcher.press("Enter");
     const standard = await exactDossier(page, STANDARD);
+    await visible(standard.getByRole("tab", { name: "Overview & Stats", exact: true, selected: true }));
     await closeControl(standard).and(page.locator(":focus")).waitFor({ state: "visible" });
     for (const key of ["Tab", "Shift+Tab"]) {
         await page.keyboard.press(key);
@@ -727,13 +728,10 @@ async function verifyPopulatedDossier(env, result) {
     await visible(launcher);
     await assertMigratedSave();
 
-    const actions = (dialog) => dialog.getByText("Item actions", { exact: true });
     const decrease = (dialog) => dialog.getByRole("button", { name: "Decrease owned count", exact: true });
     async function checkStock(dialog, quantity) {
-        await activate(actions(dialog), env.vp);
-        await text(dialog, `Owned ${quantity}`);
+        await text(dialog.locator("header"), `Owned ${quantity}`);
         assert.equal(await decrease(dialog).isDisabled(), quantity === 0);
-        await activate(actions(dialog), env.vp);
         const usedIn = await useTab(dialog, /^Used In(?:\s+[\d,]+)?$/, env.vp);
         await text(usedIn.locator('dl[aria-label="Demand Rollup"] dd').first(), String(quantity));
         const overview = await useTab(dialog, /^Overview & Stats$/, env.vp);
@@ -744,10 +742,7 @@ async function verifyPopulatedDossier(env, result) {
 
     const forma = await goToDossier(env, FORMA);
     await checkStock(forma, 5);
-    await activate(actions(forma), env.vp);
     await activate(decrease(forma), env.vp);
-    await text(forma, "Owned 4");
-    await activate(actions(forma), env.vp);
     await checkStock(forma, 4);
     await checkStock(await goToDossier(env, RESOURCE), 0);
 
@@ -789,15 +784,18 @@ const FIXTURES = [
 async function verifyInventoryParity(env, result) {
     const { page } = env;
     const main = page.getByRole("main");
-    const inventoryHash = "#/inventory?q=Orokin%20Cell";
-    await openPage(env, inventoryHash);
+    const query = "Orokin Cell";
+    await openPage(env, "#/inventory");
     await visible(main.getByRole("heading", { name: "Inventory", exact: true }));
     const search = main.getByRole("searchbox", { name: "Search inventory items", exact: true })
         .or(main.getByRole("textbox", { name: "Search inventory items", exact: true }));
-    await search.fill("Orokin Cell");
+    await search.fill(query);
+    await page.waitForURL(url => url.hash.startsWith("#/inventory?")
+        && new URLSearchParams(url.hash.slice("#/inventory?".length)).get("q") === query);
+    const inventoryHash = new URL(page.url()).hash;
     const rowTrigger = env.vp.mobile
-        ? main.getByText("Orokin Cell", { exact: true }).first()
-        : main.getByRole("button", { name: "Orokin Cell", exact: true }).first();
+        ? main.getByText(query, { exact: true }).first()
+        : main.getByRole("button", { name: query, exact: true }).first();
     await visible(rowTrigger);
     await activate(rowTrigger, env.vp);
     const cellDossier = await exactDossier(page, RESOURCE);
@@ -818,7 +816,7 @@ async function verifyInventoryParity(env, result) {
     await page.keyboard.press("Escape");
     await page.getByRole("dialog").waitFor({ state: "hidden" });
     assert.equal(new URL(page.url()).hash, inventoryHash, "Closing the dossier lost the exact Inventory URL");
-    assert.equal(await search.inputValue(), "Orokin Cell", "Closing the dossier lost the Inventory search");
+    assert.equal(await search.inputValue(), query, "Closing the dossier lost the Inventory search");
     result.inventoryParity = { resourceOpened: true, crossLinked: true, returnedToInventory: true };
 }
 
@@ -1188,6 +1186,7 @@ async function recordCase(report, fields, run) {
 async function runFixture(env, item, verify, result, report, shotsDir) {
     const problemIndex = env.problems.length;
     const dialog = await goToDossier(env, item);
+    await visible(dialog.getByRole("tab", { name: "Overview & Stats", exact: true, selected: true }));
     if (!item.archive) await getHowToGetPanel(dialog);
     result.touch = [];
     const initial = await layout(env, dialog);

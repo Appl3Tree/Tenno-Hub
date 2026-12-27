@@ -334,7 +334,6 @@ async function verifySellSafety(s, edge) {
 
 async function pinGoal(s, c) {
     const dialog = await openDossier(s, c.output);
-    await act(s, dialog.locator("summary").filter({ hasText: /^Item actions$/ }));
     await act(s, button(dialog, "Pin goal"));
     await visible(button(dialog, "Remove pinned goal").and(dialog.locator('[aria-pressed="true"]')));
 }
