@@ -8,9 +8,9 @@
     "scope": "Implement Waves 0 through 5 in dedicated local checkout O:/master-audit-w01 (off origin/main 23e82def). No deployment, production writes, or optional roadmap features (OPT-001..OPT-004) approved."
   },
   "buildArtifact": {
-    "indexHtmlSha256": "828b6eb89386f1eb2759200799a8bdcfaed3198724a98ab3f8e7a2321722468a",
+    "indexHtmlSha256": "8dc848a91f98281f80bf9dcd3df36dad686304001162095f2e9022496a301772",
     "distBytesMiB": 265.99,
-    "entryPreloadGzipBytes": 113728,
+    "entryPreloadGzipBytes": 113716,
     "lockfileSha256": "2af1383f1e671747e8401bf08f3eb5cb9915d0c2acee5828d1406103bb8a4426",
     "npmAuditProductionVulns": 0,
     "npmAuditAllVulns": 9,
@@ -1426,7 +1426,7 @@
       "dependsOn": [
         "SEC-005"
       ],
-      "verificationReceipt": "SEC-007A: googleDrive.ts isolates OAuth token/epoch/appProperties (opaque hashed thScope, no plain UID) per Hub scope, fixes PATCH parents omission, adds Forget vs Disconnect, and ExportImport.tsx clears UI/async restores on scope switch (22/22 Drive/ExportImport tests pass, 0 ESLint errors). SEC-007B: firestore.rules + firebaseRuntime.ts upgrade to format 2 revision-bound chunks with format 1 read compatibility, strict ProgressPackSchemaV2 codec validation, and idempotent recoverable account deletion (6/6 cloud suites, 45/45 tests pass). Infra Hold: Deploy firestore.rules before new client; real firebase-tools emulator locally requires JDK 25+ (machine has JDK 21) so run test:firebase-emulators on JDK 25+ / CI before production release."
+      "verificationReceipt": "SEC-007A: googleDrive.ts isolates OAuth token/epoch/appProperties (opaque hashed thScope, no plain UID) per Hub scope, fixes PATCH parents omission, adds Forget vs Disconnect, and ExportImport.tsx clears UI/async restores on scope switch (22/22 Drive/ExportImport tests pass, 0 ESLint errors). SEC-007B: firestore.rules + firebaseRuntime.ts upgrade to format 2 revision-bound chunks with format 1 read compatibility, strict ProgressPackSchemaV2 codec validation, and idempotent recoverable account deletion (6/6 cloud suites, 45/45 tests pass). Local Firebase Emulator VERIFIED: npx -y firebase-tools@13.35.1 emulators:exec --project demo-tenno-hub --only auth,firestore \"node scripts/testFirestoreRulesEmulator.mjs\" (cloud-firestore-emulator-v1.19.8.jar, Auth 127.0.0.1:9099 + Firestore 127.0.0.1:8080) passed with exit code 0. Remaining Infra Hold: deploy hardened firestore.rules to production Firebase project before shipping new client."
     },
     {
       "id": "SEC-008",

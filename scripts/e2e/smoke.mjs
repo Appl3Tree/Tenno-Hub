@@ -1250,6 +1250,10 @@ async function run() {
         );
 
         if (!detailUrl) {
+          const spoilerReveal = codexDialog.locator('[data-spoiler-veil="true"] button', { hasText: /Reveal/i }).first();
+          if ((await spoilerReveal.count()) > 0 && await spoilerReveal.isVisible().catch(() => false)) {
+            await spoilerReveal.click();
+          }
           const overviewTab = codexDialog.getByRole("tab", { name: /^Overview & Stats$/i });
           await overviewTab.waitFor({ state: "visible", timeout: 5_000 }).catch(() => {});
           if ((await overviewTab.count()) > 0 && (await overviewTab.getAttribute("aria-selected")) !== "true") {
@@ -2063,7 +2067,7 @@ async function run() {
         const boltorSafeRow = qaPage.locator('main [data-collection-scrollport] div.grid.items-center').filter({ has: qaPage.getByRole("button", { name: "Boltor", exact: true }) }).first();
         await boltorSafeRow.waitFor({ state: "visible", timeout: 5_000 });
         const boltorSafeText = (await boltorSafeRow.textContent()) ?? "";
-        if (!boltorSafeText.includes("PROTECTED") || /\bSAFE\b/.test(boltorSafeText)) {
+        if (!/protected/i.test(boltorSafeText) || /\bsafe\b/i.test(boltorSafeText)) {
           throw new Error(`Expected Boltor in Safe to Sell to be PROTECTED and never SAFE, got: "${boltorSafeText.slice(0, 200)}"`);
         }
         accessResults.boltorSafeToSellProtected = true;
@@ -2329,6 +2333,17 @@ async function run() {
             codexRequests.push(req.url());
           }
         });
+        const waitForCodexState = async (label, check, timeout = 10_000) => {
+          try {
+            await cPage.waitForFunction(check, undefined, { timeout });
+          } catch (error) {
+            const state = await cPage.evaluate(() => ({
+              hash: window.location.hash,
+              text: (document.querySelector("main")?.innerText ?? "").slice(0, 900),
+            }));
+            throw new Error(`${label}: ${error.message}; ${JSON.stringify(state)}`);
+          }
+        };
 
         try {
           // 1. Dashboard & default Inventory do NOT eagerly fetch Codex index
@@ -2346,11 +2361,8 @@ async function run() {
           await seeAllBtn.waitFor({ state: "visible", timeout: 10_000 });
           await seeAllBtn.click();
 
-          await cPage.waitForFunction(
-            () => window.location.hash.startsWith("#/codex") && window.location.hash.includes("Voruna"),
-            undefined,
-            { timeout: 10_000 },
-          );
+          await waitForCodexState("Palette query handoff",
+            () => window.location.hash.startsWith("#/codex") && window.location.hash.includes("Voruna"));
           await assertPageHealthy(cPage, /^Codex$/i);
 
           // Verify no duplicate full search box in Topbar on #/codex
@@ -2361,11 +2373,8 @@ async function run() {
 
           // Clear search text and verify full default browse (18k+ with spoiler protection, 20k+ total)
           await cPage.locator('button[aria-label="Clear search query"]').click();
-          await cPage.waitForFunction(
-            () => /(?:1[89]|20),\d{3}\s+collectibles/i.test(document.querySelector("main")?.innerText ?? ""),
-            undefined,
-            { timeout: 10_000 },
-          );
+          await waitForCodexState("Default collectible browse",
+            () => /(?:1[89]|20),\d{3}\s+collectibles/i.test(document.querySelector("main")?.innerText ?? ""));
 
           // 3. Select Added in -> Update 42 (The Shadowgrapher)
           await cPage.locator("button", { hasText: /Added in:/i }).first().click();
@@ -2375,24 +2384,17 @@ async function run() {
           await relSearch.fill("The Shadowgrapher");
           await relDialog.getByRole("option", { name: /Update 42/i }).first().click();
 
-          await cPage.waitForFunction(
-            () => window.location.hash.includes("update=42") && /Update 42 · all 42\.x/i.test(document.querySelector("main")?.innerText ?? ""),
-            undefined,
-            { timeout: 10_000 },
-          );
+          await waitForCodexState("Update 42 release filter",
+            () => window.location.hash.includes("update=42") && /Update 42 · all 42\.x/i.test(document.querySelector("main")?.innerText ?? ""));
 
           // Multi-category filter: Warframes + Resources proves undated-upstream Atramentum appears alongside Follie
           const catGroup = cPage.locator('[role="group"][aria-label="Filter current Codex results by collectible category"]');
           await catGroup.getByRole("button", { name: /^(?:\+ |− )?Warframes,/i }).click();
           await catGroup.getByRole("button", { name: /^(?:\+ |− )?Resources & Fish,/i }).click();
-          await cPage.waitForFunction(
-            () => {
-              const t = document.querySelector("main")?.innerText ?? "";
-              return /Follie/i.test(t) && /Atramentum/i.test(t) && /Voruna Prime/i.test(t) && !/Styanax Prime/i.test(t);
-            },
-            undefined,
-            { timeout: 10_000 },
-          );
+          await waitForCodexState("Update 42 multi-category results", () => {
+            const t = document.querySelector("main")?.innerText ?? "";
+            return /Follie/i.test(t) && /Atramentum/i.test(t) && /Voruna Prime/i.test(t) && !/Styanax Prime/i.test(t);
+          });
 
           // Inspect Voruna Prime Dossier -> verify Release & Update History + Browse Update 42
           const vorunaInspect = cPage.locator('[data-codex-cid="items:/Lotus/Powersuits/Werewolf/VorunaPrime"]').first();
@@ -2404,14 +2406,10 @@ async function run() {
           if ((await vorunaOverviewTab.getAttribute("aria-selected")) !== "true") {
             await vorunaOverviewTab.click();
           }
-          await cPage.waitForFunction(
-            () => {
-              const d = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]')?.innerText ?? "";
-              return /Release & Update History/i.test(d) && /42\.0\.6/i.test(d) && /Browse Update 42 in Codex/i.test(d);
-            },
-            undefined,
-            { timeout: 10_000 },
-          );
+          await waitForCodexState("Voruna Prime dossier release provenance", () => {
+            const d = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]')?.innerText ?? "";
+            return /Release & Update History/i.test(d) && /42\.0\.6/i.test(d) && /Browse Update 42 in Codex/i.test(d);
+          });
           await cPage.getByRole("button", { name: /Close catalog inspector/i }).click();
           await dossier.waitFor({ state: "detached", timeout: 5_000 });
           // Exact filters survive Dossier round-trip
@@ -2442,11 +2440,8 @@ async function run() {
           await dossier.getByRole("button", { name: /Increase owned count/i }).click();
           await cPage.getByRole("button", { name: /Close catalog inspector/i }).click();
           await dossier.waitFor({ state: "detached", timeout: 5_000 });
-          await cPage.waitForFunction(
-            () => /1 Owned/i.test(document.querySelector("main")?.innerText ?? "") && /1 Confirmed Missing/i.test(document.querySelector("main")?.innerText ?? ""),
-            undefined,
-            { timeout: 10_000 },
-          );
+          await waitForCodexState("Owned and confirmed-missing result counts",
+            () => /1 Owned/i.test(document.querySelector("main")?.innerText ?? "") && /1 Confirmed Missing/i.test(document.querySelector("main")?.innerText ?? ""));
 
           const previewMissingBtn = cPage.getByRole("button", { name: /Preview Goals for All Matching Missing/i });
           await previewMissingBtn.click();
@@ -2471,7 +2466,7 @@ async function run() {
 
           // 4b. Deep-scroll Codex checkbox click (regression guard for blank-screen focus-scroll teleport), Shift+Click range, and Escape clear
           await cPage.goto(`${baseUrl}#/codex?view=list&cat=blueprints`, { waitUntil: "domcontentloaded" });
-          await cPage.waitForFunction(() => document.querySelectorAll("article label").length >= 4, undefined, { timeout: 10_000 });
+          await waitForCodexState("Deep-scroll list selection controls", () => document.querySelectorAll("article label").length >= 4);
           await cPage.evaluate(() => {
             const scroller = document.querySelector('[aria-label="Codex collectibles results"]');
             if (scroller) scroller.scrollTop = Math.floor(scroller.scrollHeight * 0.85);
@@ -2554,11 +2549,8 @@ async function run() {
           await relSelect.selectOption("after");
           const dateInput = cPage.locator('input[aria-label="Release date"]');
           await dateInput.fill("2099-01-01");
-          await cPage.waitForFunction(
-            () => /No inventory items match|0 items/i.test(document.querySelector("main")?.innerText ?? ""),
-            undefined,
-            { timeout: 10_000 },
-          );
+          await waitForCodexState("Specialist future-date exclusion",
+            () => /No inventory items match|0 items|0 of [\d,]+ catalog items match/i.test(document.querySelector("main")?.innerText ?? ""));
 
           return {
             dashboardZeroCodexFetch: true,

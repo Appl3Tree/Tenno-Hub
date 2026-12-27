@@ -215,6 +215,20 @@ describe("Star Chart browse URLs", () => {
         expect(document.querySelector('[aria-label="Close Star Chart inspector"]')).toBeNull();
     });
 
+    it("preserves a bare #/star-chart URL on mount when no query parameters require redaction", async () => {
+        await goToHash("#/star-chart");
+        await act(async () => root.render(createElement(StarChart)));
+        expect(window.location.hash).toBe("#/star-chart");
+    });
+
+    it("shows all realms when switching from a specific Map realm into List view", async () => {
+        await goToHash("#/star-chart?realm=proxima&view=map");
+        await act(async () => root.render(createElement(StarChart)));
+        await click("List");
+        expect(window.location.hash).toBe("#/star-chart?view=list");
+        expect(container.textContent).toContain("Earth");
+    });
+
     it("publishes a one-shot Farming destination and accepts later activity and planet inspections", async () => {
         setPendingStarChartNodeId(VESPER);
         await act(async () => root.render(createElement(StarChart)));

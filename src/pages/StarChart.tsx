@@ -352,7 +352,9 @@ export default function StarChart() {
         const incoming = parseStarChartHash(window.location.hash, defaultView);
         if (!incoming) return;
         const next = sanitizeBrowse(incoming);
-        writeBrowseHash(next, canSeeDarkRefractory, "replace");
+        if (next !== incoming || window.location.hash.includes("?")) {
+            writeBrowseHash(next, canSeeDarkRefractory, "replace");
+        }
         const changed = buildStarChartHash(next) !== buildStarChartHash(safeBrowse);
         if (changed || incoming.inspection) setLocalSecretOpen(false);
         if (changed) {
@@ -365,7 +367,11 @@ export default function StarChart() {
     });
     const redactBrowseHash = useEffectEvent(() => {
         const incoming = parseStarChartHash(window.location.hash, defaultView);
-        if (incoming) writeBrowseHash(sanitizeBrowse(incoming), canSeeDarkRefractory, "replace");
+        if (!incoming) return;
+        const sanitized = sanitizeBrowse(incoming);
+        // Preserve bare #/star-chart when no query parameters need normalization or redaction.
+        if (sanitized === incoming && !window.location.hash.includes("?")) return;
+        writeBrowseHash(sanitized, canSeeDarkRefractory, "replace");
     });
     useEffect(() => { redactBrowseHash(); }, [sanitizeBrowse]);
 
@@ -375,7 +381,9 @@ export default function StarChart() {
     }
     function changeView(next: StarChartView) {
         if (view === next) return;
-        const patch = { view: next, inspection: null };
+        const patch: Partial<StarChartBrowseState> = next === "list"
+            ? { view: next, realm: null, inspection: null }
+            : { view: next, inspection: null };
         resetCamera({ ...safeBrowse, ...patch });
         updateBrowse(patch);
     }
