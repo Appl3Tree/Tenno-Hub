@@ -42,13 +42,17 @@ export default function GuidedTrackPanel({
     const fromPage: PageKey = variant === "handbook" ? "handbook" : "dashboard";
 
     const beginnerProgress = useMemo(
-        () => buildBeginnerTrackProgress(completedPrereqs, spoilerProtection, fromPage),
-        [completedPrereqs, fromPage, spoilerProtection],
+        () => (isOpen || trackState.mode === "beginner"
+            ? buildBeginnerTrackProgress(completedPrereqs, spoilerProtection, fromPage)
+            : null),
+        [completedPrereqs, fromPage, isOpen, spoilerProtection, trackState.mode],
     );
 
     const returningDiff = useMemo(
-        () => buildReturningPlayerDiff(trackState.returningEraId, completedPrereqs, spoilerProtection, fromPage),
-        [completedPrereqs, fromPage, spoilerProtection, trackState.returningEraId],
+        () => (isOpen || trackState.mode === "returning"
+            ? buildReturningPlayerDiff(trackState.returningEraId, completedPrereqs, spoilerProtection, fromPage)
+            : null),
+        [completedPrereqs, fromPage, isOpen, spoilerProtection, trackState.mode, trackState.returningEraId],
     );
 
     const activeFocusGoal = useMemo(
@@ -64,11 +68,13 @@ export default function GuidedTrackPanel({
         setTrackState(resetGuidedTrackState());
     }
 
-    const summaryLine = trackState.mode === "beginner"
+    const summaryLine = trackState.mode === "beginner" && beginnerProgress
         ? beginnerProgress.nextStep
             ? `Beginner Track · ${beginnerProgress.completedCount}/${beginnerProgress.totalCount} milestones · Next: ${beginnerProgress.nextStep.displayTitle}`
             : `Beginner Track · All ${beginnerProgress.totalCount} milestones complete`
-        : `Returning Tenno · Since ${returningDiff.eraDisplayLabel} · ${returningDiff.remainingCount} of ${returningDiff.milestones.length} additions remaining`;
+        : returningDiff
+            ? `Returning Tenno · Since ${returningDiff.eraDisplayLabel} · ${returningDiff.remainingCount} of ${returningDiff.milestones.length} additions remaining`
+            : "Returning Tenno";
 
     const isHandbook = variant === "handbook";
 
@@ -221,7 +227,7 @@ export default function GuidedTrackPanel({
                         </div>
                     </div>
 
-                    {trackState.mode === "beginner" ? (
+                    {trackState.mode === "beginner" && beginnerProgress ? (
                         <div className="space-y-3">
                             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                                 <span className="font-semibold text-[color:var(--wf-text-strong)]">
@@ -309,7 +315,7 @@ export default function GuidedTrackPanel({
                                 ))}
                             </ol>
                         </div>
-                    ) : (
+                    ) : returningDiff ? (
                         <div className="space-y-3">
                             <div className="flex flex-wrap items-end justify-between gap-2">
                                 <div className="min-w-0 flex-1 space-y-1">
@@ -400,7 +406,7 @@ export default function GuidedTrackPanel({
                                 ))}
                             </div>
                         </div>
-                    )}
+                    ) : null}
 
                     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] pt-3">
                         <p className="text-xs text-[color:var(--wf-text-muted)]">
