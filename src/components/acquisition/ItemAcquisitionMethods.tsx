@@ -13,6 +13,7 @@ import { AcquisitionCraftingMethods as StaticAcquisitionCraftingMethods } from "
 import { AcquisitionPurchaseCard, AcquisitionRouteList, type RelicMissionStatus } from "./AcquisitionRouteList";
 import { useAcquisitionPlayerProgress } from "./useAcquisitionPlayerProgress";
 import { useCetusDaylight } from "./useCetusDaylight";
+import { useLiveVaultTrader } from "./useLiveVaultTrader";
 import {
     ACQUISITION_METHOD_NAMES,
     buildRelicOpeningSummary,
@@ -196,6 +197,17 @@ export function AcquisitionWorkbench({ routes, blueprintRouteIds, recipes = EMPT
         [availabilityPolicy, routes],
     );
     const cetusDaylight = useCetusDaylight(needsCetusDaylight);
+    const hasRelicOpenings = useMemo(
+        () => routes.some(route => getRelicOpeningCollapseKey(route) !== null),
+        [routes],
+    );
+    const liveVaultTrader = useLiveVaultTrader(hasRelicOpenings && progress.vaultTrader === undefined);
+    const effectiveProgress = useMemo<RoutePlayerProgress>(
+        () => (!hasRelicOpenings || progress.vaultTrader !== undefined)
+            ? progress
+            : { ...progress, vaultTrader: liveVaultTrader },
+        [hasRelicOpenings, progress, liveVaultTrader],
+    );
     const availableRoutes = useMemo(() => {
         if (availabilityPolicy === "all" && !excludeVaulted && !accessibleOnly) return routes;
         let relicSummaryByKey: Map<string, RelicOpeningSummary> | null = null;
@@ -211,7 +223,7 @@ export function AcquisitionWorkbench({ routes, blueprintRouteIds, recipes = EMPT
             if (grouped.size > 0) {
                 relicSummaryByKey = new Map();
                 for (const [key, familyRoutes] of grouped) {
-                    relicSummaryByKey.set(key, buildRelicOpeningSummary(familyRoutes, progress, sortMode));
+                    relicSummaryByKey.set(key, buildRelicOpeningSummary(familyRoutes, effectiveProgress, sortMode));
                 }
             }
         }
@@ -223,20 +235,20 @@ export function AcquisitionWorkbench({ routes, blueprintRouteIds, recipes = EMPT
             if (excludeVaulted) {
                 if (familySummary) {
                     const excluded = !familySummary.isFarmableNow
-                        && isRouteExcludedWhenHidingVaulted(route, progress)
+                        && isRouteExcludedWhenHidingVaulted(route, effectiveProgress)
                         && familySummary.totalOwned < 1;
                     if (excluded) return false;
-                } else if (isRouteExcludedWhenHidingVaulted(route, progress)) {
+                } else if (isRouteExcludedWhenHidingVaulted(route, effectiveProgress)) {
                     return false;
                 }
             }
             if (!accessibleOnly) return true;
             const { status } = familySummary
-                ? evaluateRelicOpeningAccess(familySummary, progress)
-                : evaluateRoutePlayerAccess(route, progress);
+                ? evaluateRelicOpeningAccess(familySummary, effectiveProgress)
+                : evaluateRoutePlayerAccess(route, effectiveProgress);
             return status === "accessible" || status === "no-prerequisites";
         });
-    }, [routes, availabilityPolicy, excludeVaulted, accessibleOnly, missionAvailable, progress, cetusDaylight, sortMode]);
+    }, [routes, availabilityPolicy, excludeVaulted, accessibleOnly, missionAvailable, effectiveProgress, cetusDaylight, sortMode]);
     const leadRouteId = useMemo(() => {
         if (sortMode !== "recommended") return undefined;
         const candidates = missionAvailable ? availableRoutes : availableRoutes.filter(route => route.sourceKind !== "mission");
@@ -281,7 +293,7 @@ export function AcquisitionWorkbench({ routes, blueprintRouteIds, recipes = EMPT
         onShowAllChange={(value) => updateFilters({ showAllRoutes: value })}
         leadRouteId={leadRouteId}
         blueprintRouteIds={blueprintRouteIds}
-        playerProgress={progress}
+        playerProgress={effectiveProgress}
         toolbar={{
             totalRoutes: collapsedTotalRoutes,
             toggle: <button ref={filterToggleRef} type="button" aria-expanded={filtersOpen} aria-controls={filterId}

@@ -3,8 +3,8 @@ import type { RelicAvailabilityLabel } from "../../domain/catalog/relicAvailabil
 import { VOID_SURPLUS_SOURCE } from "../../domain/items/voidSurplus";
 import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
 import { useIsMobileViewport } from "../../lib/useIsMobileViewport";
-import type { VaultTrader } from "../../lib/worldStateCache";
 import { useAcquisitionPlayerProgress } from "./useAcquisitionPlayerProgress";
+import { useLiveVaultTrader } from "./useLiveVaultTrader";
 import {
     ACQUISITION_METHOD_NAMES,
     acquisitionRouteGroup,
@@ -138,28 +138,6 @@ function matchesRouteQuery(item: PreparedRoute, needle: string): boolean {
     }
     return item.searchText.includes(needle) || (isAcquisitionPurchase(route)
         && (item.purchaseCondition ??= getRouteAction(item).condition.toLowerCase()).includes(needle));
-}
-
-function useLiveVaultTrader(enabled: boolean): VaultTrader | null {
-    const [vaultTrader, setVaultTrader] = useState<VaultTrader | null>(null);
-    useEffect(() => {
-        if (!enabled || typeof window === "undefined") return;
-        let cancelled = false;
-        let unsubscribe: (() => void) | undefined;
-        void import("../../lib/worldStateCache").then((mod) => {
-            if (cancelled) return;
-            const sync = () => {
-                if (!cancelled) setVaultTrader(mod.getWorldStateSnapshot().data?.vaultTrader ?? null);
-            };
-            unsubscribe = mod.subscribeWorldState(sync);
-            sync();
-        }).catch(() => undefined);
-        return () => {
-            cancelled = true;
-            unsubscribe?.();
-        };
-    }, [enabled]);
-    return vaultTrader;
 }
 
 export function AcquisitionRouteList(props: AcquisitionRouteListProps) {
