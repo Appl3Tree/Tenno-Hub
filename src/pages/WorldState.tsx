@@ -2,7 +2,6 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { InvasionRewardList } from "../components/worldState/InvasionRewardDisplay";
 import { resolveCatalogMediaEntry, useCatalogMediaManifestReady } from "../domain/catalog/catalogMedia";
-import { InfoHint } from "../ui/components/InfoHint";
 import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
 import { useTrackerStore } from "../store/store";
 import { calendarEventCompletionKey } from "../domain/logic/calendarCompletionKey";
@@ -18,6 +17,7 @@ import {
     getCurrentOrNextVoidTrader,
     getCurrentWorldEvents,
     getInvasionCompletionPercent,
+    getWorldStateFeedStatus,
     isWorldStateEntryActive,
     processInvasions,
     sortieCompletionKey,
@@ -287,13 +287,6 @@ const LiveCountdown = memo(function LiveCountdown({ expiry, className }: { expir
     return <span className={className}>{msToHms(deadline - now)}</span>;
 });
 
-function formatAge(timestamp: string | number, now: number): string {
-    const ageMs = Math.max(0, now - new Date(timestamp).getTime());
-    const minutes = Math.floor(ageMs / 60_000);
-    if (minutes < 1) return "just now";
-    if (minutes < 60) return `${minutes}m ago`;
-    return `${Math.floor(minutes / 60)}h ago`;
-}
 function OpportunityBadges({ badge }: { badge: WorldStateOpportunityIndex["byFissureId"][string] | undefined }) {
     if (!badge) return null;
     return (
@@ -322,7 +315,7 @@ function WorldStateCompletionButton({ done, label, onToggle, compact = false }: 
             aria-label={`${action}: ${label}`}
             title={`${action}: ${label}`}
             className={[
-                "shrink-0 rounded border transition-colors",
+                "inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center rounded border transition-colors",
                 compact ? "px-1 py-0.5 text-[10px]" : "px-1.5 py-1 text-xs",
                 done
                     ? "border-[color:var(--wf-border-subtle)]/60 text-[color:var(--wf-text-disabled)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text)]"
@@ -2682,11 +2675,12 @@ function ActivitiesTab({ data, activitySummary, opportunityIndex, matchesOnly }:
                                             {ev.expiry && (
                                                 <LiveCountdown expiry={ev.expiry} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
                                             )}
-                                            {completionKey && <button
-                                                onClick={() => toggleEventInstanceDone(completionKey)}
-                                                className={["text-[9px] transition-colors px-0.5", done ? "text-[color:var(--wf-text-disabled)] hover:text-[color:var(--wf-text-muted)]" : "text-[color:var(--wf-text-disabled)] hover:text-green-400"].join(" ")}
-                                                title={done ? "Remove personal completion" : "Mark personally completed"}
-                                            >{done ? "✕" : "✓"}</button>}
+                                            {completionKey && <WorldStateCompletionButton
+                                                done={false}
+                                                label={title}
+                                                onToggle={() => toggleEventInstanceDone(completionKey)}
+                                                compact
+                                            />}
                                         </div>
                                     </div>
 
@@ -2998,8 +2992,8 @@ function ActivitiesTab({ data, activitySummary, opportunityIndex, matchesOnly }:
 
             {data.officialFallback ? (
                 <SavedCommunityActivities data={data} />
-            ) : !hasNightwave && !hasEvents && !hasInvasions && !hasAcolytes && (
-                <div className="py-8 text-center text-sm text-[color:var(--wf-text-dim)]">No active events, invasions, or Nightwave acts.</div>
+            ) : currentAlerts.length === 0 && !hasNightwave && !hasEvents && !hasInvasions && !hasAcolytes && (
+                <div className="py-8 text-center text-sm text-[color:var(--wf-text-dim)]">No activities in this snapshot match the current view.</div>
             )}
         </div>
     );
@@ -3533,10 +3527,11 @@ export default function WorldState() {
         + Object.keys(opportunityIndex.byInvasionId).length
         + Object.keys(opportunityIndex.byBaroItem).length
         + Object.keys(opportunityIndex.byActivityId).length;
-    const loadState = !data ? (isLoading ? "loading" : "error") : "ok";
+    const feedStatus = getWorldStateFeedStatus(data, error, now);
     const refresh = () => { void fetchWorldState(true).catch(() => {}); };
 
     const isBelowLg = useBelowLgViewport();
+    const hasFissureCoverage = Boolean(data && (data.officialFallback?.hasFissures || data.officialFallback?.hasVoidStorms || (data.apiTimestamp && !data.feed?.missingCommunityFields.includes("fissures"))));
     const activeFissures = data?.fissures.filter((f) => isWorldStateEntryActive(f, now) && !f.isHard).length ?? 0;
     const activeSteelFissures = data?.fissures.filter((f) => isWorldStateEntryActive(f, now) && f.isHard).length ?? 0;
     const visibleActivitySummary = useVisibleWorldActivitySummary(data, now);
@@ -3555,17 +3550,10 @@ export default function WorldState() {
                 description="Active fissures, cycles, traders, and events."
                 actions={
                     <>
-                        {fetchedAt && (
-                            <span className="inline-flex items-center gap-1.5 text-[11px] text-[color:var(--wf-text-dim)]">
-                                Updated {formatAge(fetchedAt, now)}
-                                <InfoHint label="About this update">
-                                    World state refreshes from the community feed. Timers and event data may come from separate updates.
-                                </InfoHint>
-                            </span>
-                        )}
                         <WorkspaceAction
                             onClick={refresh}
-                            className="inline-flex items-center gap-1.5 text-xs disabled:opacity-40"
+                            disabled={isLoading || isRefreshing}
+                            className="inline-flex min-h-9 items-center gap-1.5 text-xs"
                         >
                             <svg
                                 className={["h-3.5 w-3.5", isLoading || isRefreshing ? "animate-spin" : ""].join(" ")}
@@ -3585,37 +3573,17 @@ export default function WorldState() {
                     <>
                         <WorkspaceStat
                             label="Intel status"
-                            value={
-                                data?.officialFallback
-                                    ? "Partial live data"
-                                    : error
-                                        ? "Live data temporarily unavailable"
-                                        : loadState === "ok"
-                                            ? "Live"
-                                            : loadState === "loading"
-                                                ? "Syncing"
-                                                : "Live data temporarily unavailable"
-                            }
-                            hint={
-                                data?.officialFallback
-                                    ? (data.apiTimestamp
-                                        ? "Live official alerts & fissures; other sections from last saved update."
-                                        : "Live official alerts & fissures while community feed is down.")
-                                    : error
-                                        ? "Showing last saved update."
-                                        : data?.buildLabel
-                                            ? `Warframe ${data.buildLabel}; shared five-minute refresh.`
-                                            : "Shared five-minute refresh cadence."
-                            }
+                            value={feedStatus.label}
+                            hint={feedStatus.detail}
                         />
                         <WorkspaceStat
                             label="Active fissures"
-                            value={`${activeFissures} Normal · ${activeSteelFissures} SP`}
-                            hint="Normal and Steel Path fissures currently available for relic cracking."
+                            value={hasFissureCoverage ? `${activeFissures} Normal · ${activeSteelFissures} SP` : "Unavailable"}
+                            hint="Normal and Steel Path fissures in this snapshot."
                         />
                         <WorkspaceStat
                             label="Activities"
-                            value={activeActivities}
+                            value={data ? activeActivities : "Unavailable"}
                             hint={
                                 visibleActivitySummary.doneTotal > 0
                                     ? `${visibleActivitySummary.doneTotal} completed · Remaining alerts, events, Nightwave acts, and invasions.`
@@ -3624,15 +3592,14 @@ export default function WorldState() {
                         />
                         <WorkspaceStat
                             label="Trader stock"
-                            value={traderInventory}
-                            hint="Void Trader inventory lines if Baro is currently present."
+                            value={data?.apiTimestamp ? traderInventory : "Unavailable"}
+                            hint="Void Trader inventory in this snapshot."
                         />
                     </>
                 }
             />
 
-            {/* Loading (first load) */}
-            {loadState === "loading" && !data && (
+            {feedStatus.kind === "loading" && (
                 <div className="flex items-center justify-center gap-2 py-16 text-sm text-[color:var(--wf-text-dim)]">
                     <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 .49-4" />
@@ -3641,27 +3608,20 @@ export default function WorldState() {
                 </div>
             )}
 
-            {/* Error */}
-            {loadState === "error" && (
-                <div className="rounded-xl border border-rose-800/50 bg-rose-950/20 p-4 text-xs text-rose-300 space-y-2">
-                    <div className="font-semibold">Failed to load world state</div>
-                    <p className="text-rose-400/80">{error}</p>
-                    <p className="text-rose-500">Live data temporarily unavailable.</p>
-                    <button
-                        onClick={refresh}
-                        className="rounded-lg border border-rose-700/50 px-3 py-1.5 text-[11px] text-rose-300 hover:bg-rose-950/40 transition-colors"
-                    >
-                        Try again
-                    </button>
-                </div>
-            )}
-
-            {error && data && (
-                <div className="rounded-lg border border-amber-800/40 bg-amber-950/15 px-3 py-2 text-xs text-amber-200">
-                    {data.officialFallback
-                        ? error
-                        : `Showing last saved update · ${fetchedAt ? formatAge(fetchedAt, now) : "time unavailable"}. ${error}`}
-                </div>
+            {(data || error) && (
+                <details className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 text-xs text-[color:var(--wf-text-muted)]">
+                    <summary className="min-h-6 cursor-pointer rounded py-1 font-semibold text-[color:var(--wf-text-strong)] focus-visible:outline-[color:var(--wf-focus-ring)]">
+                        Feed details
+                    </summary>
+                    <dl className="space-y-1 py-2">
+                        <div><dt className="inline font-semibold">WFCD source time: </dt><dd className="inline">{data?.apiTimestamp || "Unavailable"}</dd></div>
+                        <div><dt className="inline font-semibold">Alerts source time: </dt><dd className="inline">{data?.alertsApiTimestamp || "Unavailable"}</dd></div>
+                        {data?.officialFallback && <div><dt className="inline font-semibold">DE source time: </dt><dd className="inline">{data.officialFallback.timestamp}</dd></div>}
+                        {fetchedAt !== null && <div><dt className="inline font-semibold">Last snapshot received: </dt><dd className="inline">{new Date(fetchedAt).toISOString()}</dd></div>}
+                        {data?.buildLabel && <div><dt className="inline font-semibold">Warframe build: </dt><dd className="inline">{data.buildLabel}</dd></div>}
+                    </dl>
+                    {error && <p className="pb-2 text-[color:var(--wf-warning)]">{error}</p>}
+                </details>
             )}
 
             {/* Content */}

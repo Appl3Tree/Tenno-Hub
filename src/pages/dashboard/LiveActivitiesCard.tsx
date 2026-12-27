@@ -24,6 +24,7 @@ import {
     getArchimedeaMeta,
     getDescendiaRotationToken,
     getInvasionCompletionPercent,
+    getWorldStateFeedStatus,
     isWorldStateEntryActive,
     sortieCompletionKey,
 } from "../../lib/worldStateCache";
@@ -144,6 +145,7 @@ export default function LiveActivitiesCard({ data, initialTab }: { data: Dashboa
     });
     const { worldData, now, doneWorldStateActivityInstances } = data;
     const invasionMarketPrices = useInvasionMarketPrices();
+    const feedStatus = getWorldStateFeedStatus(worldData, data.worldError, Math.max(now, data.worldFetchedAt ?? now));
 
     const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
     const storeToggleInvasionDone = useTrackerStore((s) => s.toggleInvasionDone);
@@ -455,6 +457,22 @@ export default function LiveActivitiesCard({ data, initialTab }: { data: Dashboa
                     </button>
                 </div>
 
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
+                    <div role="status" className="min-w-0 flex-1 text-xs">
+                        <p className="font-semibold text-[color:var(--wf-text-strong)]">{feedStatus.label}</p>
+                        <p className="mt-0.5 text-[color:var(--wf-text-muted)]">{feedStatus.detail}</p>
+                    </div>
+                    {(feedStatus.kind === "degraded" || feedStatus.kind === "official" || feedStatus.kind === "stale") && (
+                        <WorkspaceAction
+                            onClick={data.refreshWorldState}
+                            disabled={data.worldLoading || data.worldRefreshing}
+                            className="min-h-9 px-3 py-1.5 text-xs"
+                        >
+                            {data.worldRefreshing || data.worldLoading ? "Refreshing…" : "Refresh World State"}
+                        </WorkspaceAction>
+                    )}
+                </div>
+
                 {worldData ? (
                     <div
                         role="tablist"
@@ -488,37 +506,7 @@ export default function LiveActivitiesCard({ data, initialTab }: { data: Dashboa
                     </div>
                 ) : null}
 
-                {worldData && data.worldError ? (
-                    <div className="rounded-lg border border-[color:var(--wf-warning)] bg-[color:var(--wf-warning-soft)] px-3 py-2 text-xs text-[color:var(--wf-warning)]">
-                        {worldData.officialFallback ? data.worldError : "Using last saved World State — refresh failed."}
-                    </div>
-                ) : null}
-
-                {!worldData ? (
-                    <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4">
-                        <p className="text-xs leading-relaxed text-[color:var(--wf-text-muted)]">
-                            {data.worldLoading
-                                ? "Connecting to the Origin System world state feed…"
-                                : "World State feed is currently offline. Refresh to pull Sortie, Archon Hunt, Arbitration, and Circuit rotations."}
-                        </p>
-                        <div className="mt-3 flex flex-wrap gap-2">
-                            <WorkspaceAction
-                                variant="primary"
-                                onClick={data.refreshWorldState}
-                                disabled={data.worldLoading || data.worldRefreshing}
-                                className="min-h-[40px] px-3 py-1.5 text-xs"
-                            >
-                                {data.worldRefreshing ? "Refreshing…" : "Refresh World State"}
-                            </WorkspaceAction>
-                            <WorkspaceAction
-                                onClick={() => data.navigateTo("world_state")}
-                                className="min-h-[40px] px-3 py-1.5 text-xs"
-                            >
-                                Open World State
-                            </WorkspaceAction>
-                        </div>
-                    </div>
-                ) : activeTab === "rotations" ? (
+                {!worldData ? null : activeTab === "rotations" ? (
                     hasAnyRow ? (
                         <div className="divide-y divide-[color:var(--wf-border-subtle)] overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
                             {/* Sortie */}
@@ -1124,7 +1112,7 @@ export default function LiveActivitiesCard({ data, initialTab }: { data: Dashboa
                         </div>
                     ) : (
                         <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-4 text-xs text-[color:var(--wf-text-muted)]">
-                            No active rotation intel right now. Open World State for fissures, bounties, and events.
+                            No active rotations in this snapshot. Open World State for fissures, bounties, and events.
                         </div>
                     )
                 ) : activeTab === "alerts" ? (
@@ -1133,7 +1121,7 @@ export default function LiveActivitiesCard({ data, initialTab }: { data: Dashboa
                             <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-5 text-center text-xs text-[color:var(--wf-text-muted)]">
                                 {doneAlertRows.length > 0
                                     ? "All active Alerts and Events completed."
-                                    : "No active Alerts or World Events right now."}
+                                    : "No active Alerts or World Events in this snapshot."}
                             </div>
                         ) : (
                             <>
@@ -1284,7 +1272,7 @@ export default function LiveActivitiesCard({ data, initialTab }: { data: Dashboa
                                     ? "All active Invasions completed."
                                     : isColdOfficialFallback
                                       ? "Invasions are unavailable while the community feed is down."
-                                      : "No active Invasions right now."}
+                                      : "No active Invasions in this snapshot."}
                             </div>
                         ) : (
                             pendingInvasions.map(({ inv, highlightTag, pct }) => {
@@ -1366,7 +1354,7 @@ export default function LiveActivitiesCard({ data, initialTab }: { data: Dashboa
                                     ? "All active Nightwave acts completed."
                                     : isColdOfficialFallback
                                       ? "Nightwave is unavailable while the community feed is down."
-                                      : "No active Nightwave acts right now."}
+                                      : "No active Nightwave acts in this snapshot."}
                             </div>
                         ) : (
                             pendingNightwave.map((act) => {

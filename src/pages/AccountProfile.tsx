@@ -10,6 +10,7 @@ import {
 } from "../domain/account/equippedObservations";
 import {
     formatAccountStatisticName,
+    formatConfigurationIndex,
     formatDeathMarkLabel,
     formatEquipmentPathName,
     formatFocusLensDetails,
@@ -29,7 +30,9 @@ import {
     WorkspaceStat,
 } from "../components/workspace/WorkspaceChrome";
 import { getDailyAllowanceProgress } from "../domain/account/dailyAllowances";
-import { spendableStandingRange } from "../domain/account/standingReconciliation";
+import { spendableStandingRange, validSyndicateRank } from "../domain/account/standingReconciliation";
+import { formatMasteryRankLabel } from "../domain/logic/masteryEngine";
+import { resolveProfileSyndicate } from "../domain/syndicates/accountRegistry";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { PR } from "../domain/ids/prereqIds";
 import { SY, getSyndicateDisplayName } from "../domain/ids/syndicateIds";
@@ -409,7 +412,7 @@ export default function AccountProfile() {
                     <>
                         <WorkspaceStat
                             label="Mastery Rank"
-                            value={rank !== null ? `MR ${rank}` : "—"}
+                            value={rank !== null ? formatMasteryRankLabel(rank) : "—"}
                             hint={[displayName || "Imported Tenno", honoriaTitle ? `Honoria: ${honoriaTitle}` : ""].filter(Boolean).join(" · ")}
                         />
                         <WorkspaceStat
@@ -699,6 +702,8 @@ export default function AccountProfile() {
                                                         nightwave.active?.tag === a.tag ? world?.nightwave?.season : undefined,
                                                     )
                                                     : formatAccountStatisticName(a.tag, "progress");
+                                            const definition = a.syndicateId ? resolveProfileSyndicate(a.syndicateId) : undefined;
+                                            const rankless = definition?.model === "rankless";
                                             const range = a.syndicateId && a.rank !== undefined
                                                 ? spendableStandingRange(a.syndicateId, a.rank)
                                                 : undefined;
@@ -706,10 +711,14 @@ export default function AccountProfile() {
                                                 ? normalizeProfileStanding(a.syndicateId, a.rank, a.rawStanding)
                                                 : undefined;
                                             const isNegative = (a.rank ?? 0) < 0 || (standing !== undefined && standing < 0);
-                                            const span = range ? Math.abs(range.max - range.min) : 0;
-                                            const pct = range && standing !== undefined && span > 0
-                                                ? Math.min(100, Math.max(0, Math.round((Math.abs(standing) / span) * 100)))
+                                            const pct = range && standing !== undefined && range.max > range.min
+                                                ? Math.round((standing - range.min) / (range.max - range.min) * 100)
                                                 : null;
+                                            const nextRank = !rankless && definition && a.rank !== undefined && a.rank < definition.maxRank
+                                                ? a.rank + 1 : undefined;
+                                            const rankLabel = rankless ? "Rankless" : a.rank === undefined ? "Rank not recorded"
+                                                : definition && !validSyndicateRank(definition.id, a.rank) ? `Reported rank ${a.rank} (unverified)`
+                                                : `Imported rank ${a.rank}`;
 
                                             return (
                                                 <div
@@ -728,26 +737,22 @@ export default function AccountProfile() {
                                                                     : "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]",
                                                             ].join(" ")}
                                                         >
-                                                            {a.rank === undefined ? "Rank ?" : `Rank ${a.rank}`}
+                                                            {rankLabel}
                                                         </span>
                                                     </div>
 
                                                     {pct !== null && standing !== undefined && range ? (
                                                         <div className="mt-2.5 space-y-1.5">
                                                             <div className="flex items-baseline justify-between gap-2 text-xs tabular-nums">
-                                                                <span className="font-mono font-medium text-[color:var(--wf-text-strong)]">
-                                                                    {standing.toLocaleString()}
-                                                                </span>
-                                                                <span className="text-[color:var(--wf-text-dim)]">
-                                                                    {(isNegative ? range.min : range.max).toLocaleString()} cap
-                                                                </span>
+                                                                <span className="text-[color:var(--wf-text-muted)]">Imported standing balance</span>
+                                                                <span className="font-mono font-medium text-[color:var(--wf-text-strong)]">{standing.toLocaleString()}</span>
                                                             </div>
                                                             <div
                                                                 role="progressbar"
-                                                                aria-label={`${title} standing`}
-                                                                aria-valuenow={Math.abs(standing)}
-                                                                aria-valuemin={0}
-                                                                aria-valuemax={span}
+                                                                aria-label={`${title} balance within its range`}
+                                                                aria-valuenow={standing}
+                                                                aria-valuemin={range.min}
+                                                                aria-valuemax={range.max}
                                                                 className="h-2 w-full overflow-hidden rounded-full bg-[color:var(--wf-surface-strong)]"
                                                             >
                                                                 <div
@@ -760,11 +765,17 @@ export default function AccountProfile() {
                                                                     style={{ width: `${pct}%` }}
                                                                 />
                                                             </div>
+                                                            <div className="text-xs text-[color:var(--wf-text-muted)]">
+                                                                {(range.max - standing).toLocaleString()} {nextRank !== undefined ? `standing remaining to Rank ${nextRank}` : "room in cap"}
+                                                            </div>
+                                                            {a.rawStanding !== undefined && a.rawStanding !== standing && (
+                                                                <div className="text-xs text-[color:var(--wf-text-dim)]">Converted from imported coordinate {a.rawStanding.toLocaleString()}.</div>
+                                                            )}
                                                         </div>
                                                     ) : (
                                                         <div className="mt-2 text-xs text-[color:var(--wf-text-muted)]">
-                                                            {a.kind === "unknown" ? "Unresolved" : label(a.kind)}
-                                                            {a.rawStanding !== undefined ? ` · Coordinate ${a.rawStanding.toLocaleString()}` : ""}
+                                                            {a.kind === "nightwave" ? "Nightwave balance unavailable here" : "Standing balance unknown"}
+                                                            {a.rawStanding !== undefined ? ` · Imported coordinate ${a.rawStanding.toLocaleString()}` : ""}
                                                         </div>
                                                     )}
                                                 </div>
@@ -979,11 +990,9 @@ export default function AccountProfile() {
                                                             <span className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--wf-accent-text)]">
                                                                 {row.slot === "heavy" ? "Heavy Weapon" : row.slot}
                                                             </span>
-                                                            {row.configurationIndex !== undefined && (
-                                                                <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--wf-text-muted)]">
-                                                                    Config {["A", "B", "C"][row.configurationIndex]}
-                                                                </span>
-                                                            )}
+                                                            <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--wf-text-muted)]">
+                                                                {formatConfigurationIndex(row.configurationIndex)}
+                                                            </span>
                                                         </div>
                                                         <div className="mt-1.5 flex items-center gap-2.5">
                                                             <CatalogThumb

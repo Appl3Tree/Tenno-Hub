@@ -538,6 +538,51 @@ describe("current Warframe progression gates", () => {
         expect(locked.unlocked).toBe(false);
         expect(unlocked.unlocked).toBe(true);
     });
+
+    it("enforces U39.0.0 Arbitration unlock parity via the Pluto → Eris Focus Lens task independently of full Star Chart completion", () => {
+        // (a) Pluto → Eris Junction / Focus Lens task complete with unrelated Star Chart nodes incomplete → Arbitrations unlocked
+        const partialNodes = { "node:junction_pluto_sedna": true };
+        const derivedWithJunction = deriveCompletedMap(
+            { [PR.SYSTEM_RANK30_WARFRAME]: true },
+            [],
+            0,
+            partialNodes,
+        );
+        expect(derivedWithJunction[PR.SYSTEM_ERIS_FOCUS_LENS]).toBe(true);
+        const unlockedWithPartialChart = computeUnlockGraphSnapshot(
+            derivedWithJunction,
+            undefined,
+            { nodeCompletedMap: partialNodes },
+        ).byId[PR.ACTIVITY_ARBITRATIONS];
+        expect(unlockedWithPartialChart.unlocked).toBe(true);
+
+        // (b) All unrelated Star Chart nodes complete without the Pluto → Eris Junction or Focus Lens task → Arbitrations locked
+        const unrelatedNodes = Object.fromEntries(
+            STAR_CHART_NODES
+                .filter((node) => node.nodeType !== "hub" && node.id !== "node:junction_pluto_sedna")
+                .map((node) => [node.id, true]),
+        );
+        const derivedWithoutFocusLens = deriveCompletedMap(
+            { [PR.SYSTEM_RANK30_WARFRAME]: true },
+            [],
+            5,
+            unrelatedNodes,
+        );
+        expect(derivedWithoutFocusLens[PR.SYSTEM_ERIS_FOCUS_LENS]).not.toBe(true);
+        const lockedWithoutFocusLens = computeUnlockGraphSnapshot(
+            derivedWithoutFocusLens,
+            undefined,
+            { masteryRank: 5, nodeCompletedMap: unrelatedNodes },
+        ).byId[PR.ACTIVITY_ARBITRATIONS];
+        expect(lockedWithoutFocusLens.unlocked).toBe(false);
+        expect(lockedWithoutFocusLens.missing).toContain(PR.SYSTEM_ERIS_FOCUS_LENS);
+
+        // (c) Unknown evidence (no recorded completion or node data) stays conservative → Arbitrations locked
+        const unknownEvidence = computeUnlockGraphSnapshot({}).byId[PR.ACTIVITY_ARBITRATIONS];
+        expect(unknownEvidence.unlocked).toBe(false);
+        expect(unknownEvidence.missing).toContain(PR.SYSTEM_ERIS_FOCUS_LENS);
+        expect(unknownEvidence.missing).toContain(PR.SYSTEM_RANK30_WARFRAME);
+    });
 });
 
 describe("milestone rule evaluation", () => {

@@ -4,7 +4,7 @@
 // The checklist remains local for ordinary reset tasks; World State-backed task
 // completions are shared with the profile store so the World State page stays in sync.
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTrackerStore } from "../store/store";
 import type { SyndicateId } from "../domain/ids/syndicateIds";
 import {
@@ -49,9 +49,11 @@ import {
     getEligibleTasks,
     getNextResets,
     getRotationNextReset,
+    isCalendarTaskEventCurrent,
     isTemporalArchimedeaAutoBlocked,
     loadState,
     saveState,
+    startResetTrackerClock,
     syncResets,
     togglePrimaryDailyTaskWithAllowance,
     urgTier,
@@ -190,28 +192,13 @@ export default function WarframeResetTracker() {
         })));
     }, [wsData, now, rc, setWorldStateActivityInstanceDone]);
 
-    const lastResetKeysRef = useRef("");
-    useEffect(() => {
-        const tick = () => {
-            const n = new Date();
-            setNow(n);
-            setRc((p) => syncResets(p, n));
-
-            // Re-fetch world state whenever a tracked reset boundary is crossed
-            const keys = getCurrentKeys(n);
-            const keysStr = `${keys.primary_daily}|${keys.eight_hour}|${keys.secondary_daily}|${keys.weekly_monday}`;
-            if (lastResetKeysRef.current && lastResetKeysRef.current !== keysStr) {
-                void fetchWorldState(true).catch(() => {});
-            }
-            lastResetKeysRef.current = keysStr;
-        };
-        tick();
-        const id = setInterval(() => {
-            if (typeof document !== "undefined" && document.activeElement?.tagName === "INPUT") return;
-            tick();
-        }, 60_000);
-        return () => clearInterval(id);
-    }, []);
+    useEffect(() => startResetTrackerClock(
+        (time) => {
+            setNow(time);
+            setRc((prev) => syncResets(prev, time));
+        },
+        () => { void fetchWorldState(true).catch(() => {}); },
+    ), []);
 
     const nextResets = useMemo(() => getNextResets(now), [now]);
     const baro = useMemo(() => getBaroStatus(now, wsData), [now, wsData]);
@@ -379,8 +366,8 @@ export default function WarframeResetTracker() {
         [calendarAnchor, calendarScale]
     );
     const calendarEvents = useMemo(
-        () => buildCalendarTaskEvents(visibleTasks, calendarWindow.start, calendarWindow.end, wsData, now),
-        [visibleTasks, calendarWindow, wsData, now]
+        () => layoutMode === "calendar" ? buildCalendarTaskEvents(visibleTasks, calendarWindow.start, calendarWindow.end, wsData, now) : [],
+        [layoutMode, visibleTasks, calendarWindow, wsData, now]
     );
     const selectedCalendarEvent = useMemo(
         () => selectedCalendarEventId ? (calendarEvents.find((event) => event.id === selectedCalendarEventId) ?? null) : null,
@@ -964,7 +951,6 @@ export default function WarframeResetTracker() {
                                 onOpenDetails={setSelectedCalendarEventId}
                                 now={now}
                                 taskStateById={calendarTaskStateById}
-                                worldState={wsData}
                             />
                         </div>
                     </div>
@@ -980,7 +966,9 @@ export default function WarframeResetTracker() {
                 now={now}
                 inlineHints={wsInlineHints}
                 expandableHints={wsExpandableHints}
-                taskState={selectedCalendarEvent ? calendarTaskStateById[selectedCalendarEvent.task.id] ?? null : null}
+                taskState={selectedCalendarEvent && isCalendarTaskEventCurrent(selectedCalendarEvent, now)
+                    ? calendarTaskStateById[selectedCalendarEvent.task.id] ?? "pending"
+                    : null}
                 onToggleTask={toggleCalendarTask}
             />
 

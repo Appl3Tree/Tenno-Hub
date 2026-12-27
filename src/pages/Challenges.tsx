@@ -1,10 +1,9 @@
 // src/pages/Challenges.tsx
-import { useMemo, useState } from "react";
-import { InfoHint } from "../ui/components/InfoHint";
+import { useMemo, useRef, useState } from "react";
 import CHALLENGES_RAW from "../data/_generated/challenges-lean.auto.json";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { useTrackerStore } from "../store/store";
-import { isChallengeProgressComplete as isChallengeComplete } from "../domain/account/challengeIdentity";
+import { isChallengeProgressComplete as isChallengeComplete, localizeChallengeText, publishedChallengeThreshold } from "../domain/account/challengeIdentity";
 import {
     WorkspaceAction,
     WorkspaceCommandBar,
@@ -19,13 +18,21 @@ import {
     WorkspaceStat,
 } from "../components/workspace/WorkspaceChrome";
 
-interface ChallengeEntry {
+interface ChallengeSourceEntry {
     uniqueName: string;
     name?: string;
     description?: string;
-    icon?: string;
     requiredCount?: number;
     hidden?: boolean;
+}
+
+interface ChallengeRow {
+    uniqueName: string;
+    name: string;
+    description: string;
+    requiredCount?: number;
+    category: Exclude<ChallengeCategory, "All">;
+    searchText: string;
 }
 
 type ChallengeCategory =
@@ -51,9 +58,7 @@ const CHALLENGE_CATEGORIES: ChallengeCategory[] = [
 
 type ChallengeSortMode = "default" | "almost-complete" | "name-asc";
 
-function classifyChallengeCategory(entry: ChallengeEntry): Exclude<ChallengeCategory, "All"> {
-    const text = `${entry.uniqueName} ${loc(entry.name)} ${loc(entry.description)}`.toLowerCase();
-
+function classifyChallengeCategory(text: string): Exclude<ChallengeCategory, "All"> {
     if (/(railjack|proxima|dry dock|crewship|command rank|kuva lich|sisters of parvos|tenet weapon|sortie|nightmare|void fissure|void exterminate|dark sector|invasion|focus skill tree|lua)/.test(text)) {
         return "Railjack & Endgame";
     }
@@ -75,33 +80,25 @@ function classifyChallengeCategory(entry: ChallengeEntry): Exclude<ChallengeCate
     return "General";
 }
 
-function loc(value: string | undefined): string {
-    if (!value) return "";
-    return value
-        .replace(/\|OPEN_COLOR\|.*?\|CLOSE_COLOR\|/g, "")
-        .replace(/\|COUNT\|/g, "#")
-        .replace(/\r?\n/g, " ")
-        .trim();
+const ALL_CHALLENGES: ChallengeRow[] = [];
+for (const entry of Object.values(CHALLENGES_RAW as Record<string, ChallengeSourceEntry>)) {
+    if (entry.hidden || !entry.uniqueName) continue;
+    const requiredCount = publishedChallengeThreshold(entry.requiredCount);
+    const name = localizeChallengeText(entry.name, requiredCount);
+    if (!name || name.startsWith("/Lotus/")) continue;
+    const description = localizeChallengeText(entry.description, requiredCount);
+    const searchText = `${name} ${description}`.toLowerCase();
+    ALL_CHALLENGES.push({
+        uniqueName: entry.uniqueName, name, description, requiredCount, searchText,
+        category: classifyChallengeCategory(`${entry.uniqueName.toLowerCase()} ${searchText}`),
+    });
 }
-
-// Filter: skip hidden, skip entries whose name resolves to empty or raw Lotus path
-const ALL_CHALLENGES: ChallengeEntry[] = Object.values(
-    CHALLENGES_RAW as Record<string, ChallengeEntry>
-).filter(c => {
-    if (c.hidden || !c.uniqueName) return false;
-    const name = loc(c.name);
-    return name !== "" && !name.startsWith("/Lotus/");
-});
 
 const EMPTY_PROGRESS: Record<string, number> = {};
 const EMPTY_COMPLETED: Record<string, boolean> = {};
 const CHALLENGES_PAGE_SIZE = 48;
 
 type FilterMode = "all" | "completed" | "incomplete";
-
-const CHALLENGE_CATEGORY_BY_ID = new Map<string, Exclude<ChallengeCategory, "All">>(
-    ALL_CHALLENGES.map((c) => [c.uniqueName, classifyChallengeCategory(c)])
-);
 
 export default function Challenges() {
     const setActivePage = useTrackerStore((s) => s.setActivePage);
@@ -112,8 +109,10 @@ export default function Challenges() {
     const [category, setCategory] = useState<ChallengeCategory>("All");
     const [sortMode, setSortMode] = useState<ChallengeSortMode>("default");
     const [visibleLimit, setVisibleLimit] = useState(CHALLENGES_PAGE_SIZE);
+    const searchInput = useRef<HTMLInputElement>(null);
 
     const hasImportedData = Object.keys(challengeProgress).length > 0 || Object.keys(challengeCompleted).length > 0;
+    const statusFilter = hasImportedData ? filter : "all";
 
     const completedCount = useMemo(() =>
         ALL_CHALLENGES.filter(c => isChallengeComplete(c, challengeProgress, challengeCompleted)).length,
@@ -123,40 +122,33 @@ export default function Challenges() {
     const filtered = useMemo(() => {
         const q = search.trim().toLowerCase();
         const matches = ALL_CHALLENGES.filter(c => {
-            if (category !== "All" && CHALLENGE_CATEGORY_BY_ID.get(c.uniqueName) !== category) {
-                return false;
-            }
-            const name = loc(c.name).toLowerCase();
-            const desc = loc(c.description).toLowerCase();
-            if (q && !name.includes(q) && !desc.includes(q)) return false;
-            const done = isChallengeComplete(c, challengeProgress, challengeCompleted);
-            if (filter === "completed") return done;
-            if (filter === "incomplete") return !done;
-            return true;
+            if (category !== "All" && c.category !== category) return false;
+            if (q && !c.searchText.includes(q)) return false;
+            return statusFilter === "all" || isChallengeComplete(c, challengeProgress, challengeCompleted) === (statusFilter === "completed");
         });
 
         if (sortMode === "name-asc") {
-            return [...matches].sort((a, b) => loc(a.name).localeCompare(loc(b.name)));
+            return matches.sort((a, b) => a.name.localeCompare(b.name));
         }
 
         if (sortMode === "almost-complete") {
-            return [...matches].sort((a, b) => {
+            return matches.sort((a, b) => {
                 const aDone = isChallengeComplete(a, challengeProgress, challengeCompleted);
                 const bDone = isChallengeComplete(b, challengeProgress, challengeCompleted);
                 if (aDone !== bDone) return aDone ? 1 : -1;
-                const aReq = a.requiredCount && a.requiredCount > 0 ? a.requiredCount : 0;
-                const bReq = b.requiredCount && b.requiredCount > 0 ? b.requiredCount : 0;
-                const aPct = aReq > 0 ? Math.min(1, (challengeProgress[a.uniqueName] ?? 0) / aReq) : -1;
-                const bPct = bReq > 0 ? Math.min(1, (challengeProgress[b.uniqueName] ?? 0) / bReq) : -1;
-                if (aPct !== bPct) return bPct - aPct;
-                return loc(a.name).localeCompare(loc(b.name));
+                const aProgress = challengeProgress[a.uniqueName];
+                const bProgress = challengeProgress[b.uniqueName];
+                const aPct = a.requiredCount !== undefined && aProgress !== undefined ? Math.min(1, aProgress / a.requiredCount) : -1;
+                const bPct = b.requiredCount !== undefined && bProgress !== undefined ? Math.min(1, bProgress / b.requiredCount) : -1;
+                return bPct - aPct || a.name.localeCompare(b.name);
             });
         }
 
         return matches;
-    }, [search, filter, category, sortMode, challengeProgress, challengeCompleted]);
+    }, [search, statusFilter, category, sortMode, challengeProgress, challengeCompleted]);
 
     const completionPct = ALL_CHALLENGES.length > 0 ? Math.round((completedCount / ALL_CHALLENGES.length) * 100) : 0;
+    const visibleCount = Math.min(visibleLimit, filtered.length);
 
     return (
         <div className="space-y-4">
@@ -164,7 +156,7 @@ export default function Challenges() {
                 eyebrow="Progression Workspace"
                 title="Challenges"
                 titleId="challenges-page-title"
-                description="Track Warframe account achievements, category milestones, and challenges closest to completion."
+                description="Review Warframe account challenges. Imported progress is historical and does not verify current or cross-platform achievement availability."
                 actions={
                     <WorkspaceAction variant="primary" onClick={() => setActivePage("imports")}>
                         Open Import
@@ -180,12 +172,12 @@ export default function Challenges() {
                         <WorkspaceStat
                             label="Completed"
                             value={completedCount.toLocaleString()}
-                            hint="Challenges completed on your imported profile."
+                            hint="Completion reported by or calculated from the imported profile."
                         />
                         <WorkspaceStat
                             label="Remaining"
                             value={(ALL_CHALLENGES.length - completedCount).toLocaleString()}
-                            hint="Challenges not yet completed."
+                            hint="Challenges without recorded or calculable completion."
                         />
                         <WorkspaceStat
                             label="Completion"
@@ -240,10 +232,14 @@ export default function Challenges() {
                 <WorkspaceFilterBar>
                     <WorkspaceFilterGroup className="w-full sm:w-auto">
                         <input
+                            ref={searchInput}
                             aria-label="Search challenges"
                             className="w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none sm:w-64"
                             value={search}
-                            onChange={e => setSearch(e.target.value)}
+                            onChange={e => {
+                                setSearch(e.target.value);
+                                setVisibleLimit(CHALLENGES_PAGE_SIZE);
+                            }}
                             placeholder="Search challenges…"
                         />
                         {hasImportedData && (
@@ -252,7 +248,11 @@ export default function Challenges() {
                                     <WorkspaceSegmentedButton
                                         key={f}
                                         active={filter === f}
-                                        onClick={() => setFilter(f)}
+                                        onClick={() => {
+                                            if (filter === f) return;
+                                            setFilter(f);
+                                            setVisibleLimit(CHALLENGES_PAGE_SIZE);
+                                        }}
                                     >
                                         {f === "all" ? "All" : f === "completed" ? "Completed" : "Incomplete"}
                                     </WorkspaceSegmentedButton>
@@ -264,14 +264,17 @@ export default function Challenges() {
                         <select
                             aria-label="Sort challenges"
                             value={sortMode}
-                            onChange={e => setSortMode(e.target.value as ChallengeSortMode)}
+                            onChange={e => {
+                                setSortMode(e.target.value as ChallengeSortMode);
+                                setVisibleLimit(CHALLENGES_PAGE_SIZE);
+                            }}
                             className="rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus:outline-none"
                         >
                             <option value="default">Sort: Default</option>
                             <option value="almost-complete">Sort: Almost Complete</option>
                             <option value="name-asc">Sort: Name A→Z</option>
                         </select>
-                        <span className="text-xs text-[color:var(--wf-text-dim)] tabular-nums">{filtered.length} shown</span>
+                        <span role="status" className="text-xs text-[color:var(--wf-text-dim)] tabular-nums">{visibleCount} of {filtered.length} shown</span>
                     </WorkspaceFilterGroup>
                 </WorkspaceFilterBar>
 
@@ -281,7 +284,11 @@ export default function Challenges() {
                             key={cat}
                             label={cat}
                             active={category === cat}
-                            onClick={() => setCategory(cat)}
+                            onClick={() => {
+                                if (category === cat) return;
+                                setCategory(cat);
+                                setVisibleLimit(CHALLENGES_PAGE_SIZE);
+                            }}
                         />
                     ))}
                 </div>
@@ -297,21 +304,20 @@ export default function Challenges() {
                         setSearch("");
                         setFilter("all");
                         setCategory("All");
+                        setVisibleLimit(CHALLENGES_PAGE_SIZE);
+                        searchInput.current?.focus();
                     }}
                 />
             ) : (
                 <div className="space-y-4">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {filtered.slice(0, visibleLimit).map(c => {
-                        const name = loc(c.name);
-                        const desc = loc(c.description);
+                    {filtered.slice(0, visibleCount).map(c => {
+                        const { name, description, requiredCount } = c;
                         const progress = challengeProgress[c.uniqueName];
                         const done = isChallengeComplete(c, challengeProgress, challengeCompleted);
-                        const hasRequired = c.requiredCount !== undefined && c.requiredCount > 0;
-                        const cat = CHALLENGE_CATEGORY_BY_ID.get(c.uniqueName) ?? "General";
-                        const pct = hasRequired && progress !== undefined
-                            ? Math.min(100, Math.max(0, Math.round((progress / c.requiredCount!) * 100)))
-                            : null;
+                        const pct = requiredCount !== undefined && progress !== undefined
+                            ? Math.min(100, Math.max(0, Math.round((progress / requiredCount) * 100)))
+                            : undefined;
 
                         return (
                             <article
@@ -354,48 +360,41 @@ export default function Challenges() {
                                             )}
                                         </div>
                                         <div className="mt-1 inline-flex rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
-                                            {cat}
+                                            {c.category}
                                         </div>
                                     </div>
                                 </div>
 
-                                {desc && (
+                                {description && (
                                     <p className="mt-2.5 text-xs leading-relaxed text-[color:var(--wf-text-muted)] line-clamp-3">
-                                        {desc}
+                                        {description}
                                     </p>
                                 )}
 
-                                {/* Progress bar / counter */}
-                                {hasImportedData && (
-                                    <div className="mt-auto pt-3">
-                                        {done ? (
-                                            <div className="text-[11px] font-medium text-[color:var(--wf-success)]">
-                                                Completed
+                                <div className="mt-auto space-y-1 pt-3 text-[11px] text-[color:var(--wf-text-muted)]">
+                                    {done && (
+                                        <div className="font-medium text-[color:var(--wf-success)]">
+                                            Completed · {challengeCompleted[c.uniqueName] === true ? "Reported in profile import" : "Calculated from imported progress"}
+                                        </div>
+                                    )}
+                                    {requiredCount === undefined ? (
+                                        <div>Numeric progress threshold not published by provider</div>
+                                    ) : !done && progress !== undefined && pct !== undefined ? (
+                                        <>
+                                            <div className="flex items-center justify-between tabular-nums">
+                                                <span className="font-mono text-[color:var(--wf-text-strong)]">
+                                                    {progress.toLocaleString()} / {requiredCount.toLocaleString()}
+                                                </span>
+                                                <span>{pct}%</span>
                                             </div>
-                                        ) : hasRequired && progress !== undefined ? (
-                                            <div className="space-y-1">
-                                                <div className="flex items-center justify-between text-[11px] tabular-nums">
-                                                    <span className="font-mono text-[color:var(--wf-text-strong)]">
-                                                        {progress.toLocaleString()} / {c.requiredCount!.toLocaleString()}
-                                                    </span>
-                                                    <span className="text-[color:var(--wf-text-dim)]">{pct ?? 0}%</span>
-                                                </div>
-                                                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[color:var(--wf-surface-strong)]">
-                                                    <div
-                                                        className="h-full rounded-full bg-[color:var(--wf-accent-primary)] transition-all"
-                                                        style={{ width: `${pct ?? 0}%` }}
-                                                    />
-                                                </div>
+                                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[color:var(--wf-surface-strong)]">
+                                                <div className="h-full rounded-full bg-[color:var(--wf-accent-primary)] transition-all" style={{ width: `${pct}%` }} />
                                             </div>
-                                        ) : (
-                                            <div className="flex items-center">
-                                                <InfoHint label="Numeric progress not provided by profile import">
-                                                    Numeric progress not provided by profile import
-                                                </InfoHint>
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
+                                        </>
+                                    ) : (
+                                        <div>Progress threshold: {requiredCount.toLocaleString()}{!done && hasImportedData ? " · Progress not recorded" : ""}</div>
+                                    )}
+                                </div>
                             </article>
                         );
                     })}
@@ -407,7 +406,7 @@ export default function Challenges() {
                             onClick={() => setVisibleLimit((n) => n + CHALLENGES_PAGE_SIZE)}
                             className="min-h-10 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
                         >
-                            Show more challenges ({Math.min(visibleLimit, filtered.length)} of {filtered.length} shown)
+                            Show more challenges ({visibleCount} of {filtered.length} shown)
                         </button>
                     </div>
                 ) : null}

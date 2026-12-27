@@ -7,33 +7,30 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
-import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
-import { buildRequirementsSnapshot, type ItemRequirementLine, type SyndicateScopeMode } from "../domain/logic/requirementEngine";
+import { getCanonicalCatalogId } from "../domain/catalog/catalogIdentity";
+import { buildRequirementsSnapshot, type SyndicateScopeMode } from "../domain/logic/requirementEngine";
+import { buildGoalLeafPlan, includeSyndicateSacrifices, normalizeSharedCatalogGoals } from "../domain/logic/goalLeafPlan";
 import type { UserGoalV1 } from "../domain/models/userState";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
 import { isRecordGoalEligible } from "../domain/catalog/acquisitionEligibility";
-import { EMPTY_OBJ, EMPTY_ARR, type GoalRow, type GoalsTab, safeInt } from "./goals/goalsUtils";
+import { CARD_STYLE, EMPTY_OBJ, EMPTY_ARR, type GoalsTab, safeInt } from "./goals/goalsUtils";
 import { GoalCard } from "./goals/GoalCard";
 import { WorkspaceAction, WorkspaceCommandBar, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
 import { getGoalCatalogKindForCatalogId, getOwnedCountForCatalogId } from "../domain/goals/catalogGoals";
-import { buildCatalogSharedRequirementPlan, type SharedCatalogGoal } from "../domain/logic/sharedRequirementCatalog";
+import { buildCatalogSharedRequirementPlan } from "../domain/logic/sharedRequirementCatalog";
 import type { RequirementPlanNode } from "../domain/logic/sharedRequirementEngine";
 import { canShowFarmingCatalogItem } from "../domain/logic/farmingPlannerAccess";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
-import { useIsMobileViewport } from "../lib/useIsMobileViewport";
 
 const EMPTY_NUMBER_MAP: Record<string, number> = {};
 const EMPTY_GOALS: UserGoalV1[] = [];
-
-function Section(props: { title: string; subtitle?: string; children: ReactNode }) {
-    return <WorkspaceSection title={props.title} subtitle={props.subtitle}>{props.children}</WorkspaceSection>;
-}
+const EMPTY_INVENTORY = {};
 
 function PillButton(props: { label: string; active: boolean; onClick: () => void }) {
     return <WorkspacePillButton label={props.label} active={props.active} onClick={props.onClick} className="min-h-10" />;
@@ -137,7 +134,7 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
                             <button
                                 type="button"
                                 onClick={() => openSearchDetailFromWorkspace(detailRef)}
-                                className="text-left text-sm font-semibold break-words text-[color:var(--wf-accent-text)] hover:underline"
+                                className="min-h-6 min-w-6 text-left text-sm font-semibold break-words text-[color:var(--wf-accent-text)] hover:underline"
                             >
                                 {name}
                             </button>
@@ -205,7 +202,6 @@ type RemovedGoalUndoState = {
 
 export default function Goals() {
     const worldState = useWorldStateData();
-    const isMobileViewport = useIsMobileViewport();
     const { accessibilityMode, spoilerProtection } = useFarmingPlannerPreferences();
     const setActivePage = useTrackerStore((s) => s.setActivePage);
     const addGoalCatalog = useTrackerStore((s) => s.addGoalCatalog);
@@ -229,21 +225,46 @@ export default function Goals() {
         () => deriveCompletedMap(completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts),
         [completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts],
     );
-    const visiblePlanGoals = useMemo<SharedCatalogGoal[]>(() => (goals ?? [])
-        .filter((goal) => goal && ["item", "mod", "arcane"].includes(goal.type)
-            && canShowFarmingCatalogItem(String(goal.catalogId), completedPrereqs, spoilerProtection))
-        .map((goal) => ({ id: String(goal.id), type: goal.type, catalogId: String(goal.catalogId),
-            qty: goal.qty, isActive: goal.isActive !== false,
-            ...("priority" in goal && typeof goal.priority === "number" ? { priority: goal.priority } : {}) })),
-    [goals, completedPrereqs, spoilerProtection]);
+    const [reqScope, setReqScope] = useState<SyndicateScopeMode>("nextOnly");
+    const rankScopeLabel = reqScope === "allRemaining" ? "All remaining ranks" : "Next rank only";
+    const visiblePlanGoals = useMemo(
+        () => normalizeSharedCatalogGoals(goals, completedPrereqs, spoilerProtection),
+        [goals, completedPrereqs, spoilerProtection],
+    );
+    const canShowPlanItem = useCallback((catalogId: string) => canShowFarmingCatalogItem(catalogId, completedPrereqs, spoilerProtection),
+        [completedPrereqs, spoilerProtection]);
+    // Keep gross sacrifices, even ones covered in isolation: the same stock can be needed by a recipe.
+    const requirementsOnly = useMemo(() => buildRequirementsSnapshot({
+        syndicates,
+        goals: EMPTY_GOALS,
+        completedPrereqs: EMPTY_OBJ,
+        inventory: EMPTY_INVENTORY,
+        syndicateScope: reqScope,
+    }), [syndicates, reqScope]);
+    const sacrificeLines = useMemo(() => requirementsOnly.itemLines.filter((line) => {
+        const canonical = getCanonicalCatalogId(line.key);
+        return canShowPlanItem(line.key) && (line.key === canonical || canShowPlanItem(canonical));
+    }), [requirementsOnly.itemLines, canShowPlanItem]);
+    const { goals: sharedPlanGoals, syndicateLabelsByGoalId } = useMemo(
+        () => includeSyndicateSacrifices(visiblePlanGoals, sacrificeLines),
+        [visiblePlanGoals, sacrificeLines],
+    );
     const planContext = useMemo(() => ({ inventory, completedPrereqs: effectiveCompletedPrereqs,
         explicitCompletedPrereqs: completedPrereqs, accessibilityMode, spoilerProtection,
         syndicates: Object.fromEntries(syndicates.map((syndicate) => [syndicate.id, syndicate])),
         vaultTrader: worldState?.vaultTrader }),
     [inventory, effectiveCompletedPrereqs, completedPrereqs, accessibilityMode, spoilerProtection, syndicates, worldState?.vaultTrader]);
-    const goalRoots = useMemo(() => visiblePlanGoals.length === 0 ? new Map<string, RequirementPlanNode>() : new Map(
-        buildCatalogSharedRequirementPlan({ ...planContext, goals: visiblePlanGoals })
-            .goals.map((goal) => [goal.goalId, goal.root])), [planContext, visiblePlanGoals]);
+    const sharedPlan = useMemo(() => buildCatalogSharedRequirementPlan({ ...planContext, goals: sharedPlanGoals }),
+        [planContext, sharedPlanGoals]);
+    const goalRoots = useMemo(() => {
+        const roots = new Map<string, RequirementPlanNode>();
+        for (const { goalId, root } of sharedPlan.goals) {
+            if (!syndicateLabelsByGoalId.has(goalId)) roots.set(goalId, root);
+        }
+        return roots;
+    }, [sharedPlan, syndicateLabelsByGoalId]);
+    const leafPlan = useMemo(() => buildGoalLeafPlan({ plan: sharedPlan, inventory, syndicateLabelsByGoalId, canShowItem: canShowPlanItem }),
+        [sharedPlan, inventory, syndicateLabelsByGoalId, canShowPlanItem]);
     const previewInactiveGoal = useCallback((goalId: string) => {
         const goal = visiblePlanGoals.find((entry) => entry.id === goalId);
         return goal ? buildCatalogSharedRequirementPlan({ ...planContext, goals: [{ ...goal, isActive: true }] }).goals[0]?.root : undefined;
@@ -321,61 +342,40 @@ export default function Goals() {
         setRemovedGoalUndo(null);
     }, [removedGoalUndo]);
 
-    // Requirements Goals scope toggle
-    const [reqScope, setReqScope] = useState<SyndicateScopeMode>("nextOnly");
-
     // Personal goals filter / sort state
     const [search, setSearch] = useState("");
     const [filterStatus, setFilterStatus] = useState<"all" | "active" | "inactive">("all");
     const [filterDone, setFilterDone] = useState<"all" | "remaining" | "done">("all");
     const [sortBy, setSortBy] = useState<"default" | "activeFirst" | "nameAZ" | "nameZA" | "mostRemaining" | "leastRemaining" | "mostProgress" | "leastProgress">("default");
 
-    // Requirements-only snapshot — only computed when the tab needs it
-    const needsRequirements = tab === "requirements" || tab === "total";
-    const requirementsOnly = useMemo(() => {
-        if (!needsRequirements) return { itemLines: [] as ItemRequirementLine[] };
-        return buildRequirementsSnapshot({
-            syndicates,
-            goals: [],
-            completedPrereqs: effectiveCompletedPrereqs,
-            explicitCompletedPrereqs: completedPrereqs,
-            inventory,
-            accessibilityMode,
-            spoilerProtection,
-            vaultTrader: worldState?.vaultTrader,
-            syndicateScope: reqScope
-        });
-    }, [needsRequirements, syndicates, effectiveCompletedPrereqs, completedPrereqs, inventory, reqScope, accessibilityMode, spoilerProtection, worldState?.vaultTrader]);
-
-    // Sorted + filtered goal IDs — GoalCard fetches its own data from the store
-    const { sortedGoalIds, goalNamesById, totalGoalCount } = useMemo(() => {
-        if (!Array.isArray(goals)) {
-            return { sortedGoalIds: [] as string[], goalNamesById: new Map<string, string>(), totalGoalCount: 0 };
+    const { personalRows, goalNamesById, activeGoalCount, completedGoalCount } = useMemo(() => {
+        const goalNamesById = new Map<string, string>();
+        let activeGoalCount = 0;
+        let completedGoalCount = 0;
+        const personalRows = [];
+        for (const goal of visiblePlanGoals) {
+            const cid = goal.catalogId as CatalogId;
+            const name = FULL_CATALOG.recordsById[cid]?.displayName ?? "Unknown item";
+            const qty = Math.max(1, safeInt(goal.qty, 1));
+            const have = goalRoots.get(goal.id)?.owned ?? getOwnedCountForCatalogId(cid, inventory);
+            const remaining = Math.max(0, qty - have);
+            if (goal.isActive) activeGoalCount += 1;
+            if (remaining === 0) completedGoalCount += 1;
+            goalNamesById.set(goal.id, name);
+            personalRows.push({ id: goal.id, orderIndex: personalRows.length, explicitPriority: goal.priority ?? 0, isActive: goal.isActive, remaining, have, qty, name });
         }
+        return { personalRows, goalNamesById, activeGoalCount, completedGoalCount };
+    }, [visiblePlanGoals, goalRoots, inventory]);
+    const totalGoalCount = personalRows.length;
 
-        const raw = goals
-            .filter((g) => g && (g.type === "item" || g.type === "mod" || g.type === "arcane"))
-            .filter((g) => canShowFarmingCatalogItem(String(g.catalogId), completedPrereqs, spoilerProtection))
-            .map((g, orderIndex) => {
-                const cid = String(g.catalogId) as CatalogId;
-                const name = FULL_CATALOG.recordsById[cid]?.displayName ?? "Unknown item";
-                const qty = Math.max(1, safeInt(g.qty ?? 1, 1));
-                const have = getOwnedCountForCatalogId(cid, inventory);
-                const remaining = Math.max(0, qty - have);
-                const explicitPriority = "priority" in g && typeof g.priority === "number"
-                    ? g.priority
-                    : 0;
-                return { id: String(g.id), orderIndex, explicitPriority, isActive: g.isActive !== false, remaining, have, qty, name };
-            });
-
-        const totalGoalCount = raw.length;
-        const namesById = new Map<string, string>(raw.map((entry) => [entry.id, entry.name]));
-
+    // Only the personal cards respond to the search, filters, and sort.
+    const sortedGoalIds = useMemo(() => {
         const searchLower = search.trim().toLowerCase();
-        let filtered = raw;
-        if (searchLower) filtered = filtered.filter((x) => x.name.toLowerCase().includes(searchLower));
-        if (filterStatus !== "all") filtered = filtered.filter((x) => x.isActive === (filterStatus === "active"));
-        if (filterDone !== "all") filtered = filtered.filter((x) => filterDone === "done" ? x.remaining === 0 : x.remaining > 0);
+        const filtered = personalRows.filter((row) =>
+            (!searchLower || row.name.toLowerCase().includes(searchLower))
+            && (filterStatus === "all" || row.isActive === (filterStatus === "active"))
+            && (filterDone === "all" || (row.remaining === 0) === (filterDone === "done")),
+        );
 
         filtered.sort((a, b) => {
             switch (sortBy) {
@@ -402,8 +402,8 @@ export default function Goals() {
             }
         });
 
-        return { sortedGoalIds: filtered.map((x) => x.id), goalNamesById: namesById, totalGoalCount };
-    }, [goals, inventory, search, filterStatus, filterDone, sortBy, completedPrereqs, spoilerProtection]);
+        return filtered.map((row) => row.id);
+    }, [personalRows, search, filterStatus, filterDone, sortBy]);
 
     const moveGoalPriority = useCallback((goalId: string, direction: -1 | 1) => {
         if (sortBy !== "default") return;
@@ -439,76 +439,14 @@ export default function Goals() {
     }, [goalPickerMatches, goalPickerSearch, goalPickerShowAll]);
 
     const requirementsLines = useMemo(() => {
-        const base = requirementsOnly.itemLines.slice();
-        base.sort((a, b) => {
-            if (a.remaining !== b.remaining) return b.remaining - a.remaining;
-            return a.name.localeCompare(b.name);
-        });
-        return base;
-    }, [requirementsOnly.itemLines]);
-
-    // Total / compiled goals
-    const totalLines = useMemo<GoalRow[]>(() => {
-        const map: Record<string, { catalogId: CatalogId; name: string; personalNeed: number; requirementsNeed: number }> = {};
-
-        for (const g of visiblePlanGoals) {
-            if (!g || g.isActive === false) continue;
-            const cid = String(g.catalogId) as CatalogId;
-            const qty = Math.max(1, safeInt(g.qty ?? 1, 1));
-
-            const rec = FULL_CATALOG.recordsById[cid];
-            const name = rec?.displayName ?? "Unknown item";
-
-            if (!map[cid]) {
-                map[cid] = { catalogId: cid, name, personalNeed: 0, requirementsNeed: 0 };
-            }
-            map[cid].personalNeed += qty;
+        if (tab !== "requirements") return [];
+        const missing = [];
+        for (const line of sacrificeLines) {
+            const have = getOwnedCountForCatalogId(line.key, inventory);
+            if (have < line.totalNeed) missing.push({ ...line, have, remaining: line.totalNeed - have });
         }
-
-        for (const l of requirementsOnly.itemLines ?? []) {
-            const cid = l.key;
-            if (!canShowFarmingCatalogItem(String(cid), completedPrereqs, spoilerProtection)) continue;
-            if (!map[cid]) {
-                map[cid] = { catalogId: cid, name: l.name, personalNeed: 0, requirementsNeed: 0 };
-            }
-            map[cid].requirementsNeed += safeInt(l.totalNeed ?? 0, 0);
-        }
-
-        const out: GoalRow[] = Object.values(map).map((x) => {
-            const have = getOwnedCountForCatalogId(x.catalogId, inventory);
-            const totalNeed = x.personalNeed + x.requirementsNeed;
-            const remaining = Math.max(0, totalNeed - have);
-
-            return {
-                catalogId: x.catalogId,
-                name: x.name,
-                personalNeed: x.personalNeed,
-                requirementsNeed: x.requirementsNeed,
-                totalNeed,
-                have,
-                remaining
-            };
-        });
-
-        const filtered = out.filter((r) => r.totalNeed > 0);
-
-        filtered.sort((a, b) => {
-            if (a.remaining !== b.remaining) return b.remaining - a.remaining;
-            return a.name.localeCompare(b.name);
-        });
-
-        return filtered;
-    }, [visiblePlanGoals, requirementsOnly.itemLines, inventory, completedPrereqs, spoilerProtection]);
-
-    const activeGoalCount = goals.filter((goal) => goal && goal.isActive !== false).length;
-    const completedGoalCount = (goals ?? []).filter((goal) => {
-        if (!goal) return false;
-        const cid = String(goal.catalogId) as CatalogId;
-        const qty = Math.max(1, safeInt(goal.qty ?? 1, 1));
-        const have = getOwnedCountForCatalogId(cid, inventory);
-        return have >= qty;
-    }).length;
-    const totalRemaining = totalLines.reduce((sum, line) => sum + line.remaining, 0);
+        return missing.sort((a, b) => b.remaining - a.remaining || a.name.localeCompare(b.name));
+    }, [tab, sacrificeLines, inventory]);
 
     return (
         <div className="mx-auto flex w-full max-w-[1760px] min-w-0 flex-col gap-3">
@@ -516,7 +454,7 @@ export default function Goals() {
             <WorkspaceHero
                 eyebrow="Progression Workspace"
                 title="Goals"
-                description="Track personal objectives and the inventory pressure behind every progression goal."
+                description="Track personal targets, syndicate sacrifices, and the Foundry materials they share."
                 actions={
                     <>
                         <WorkspaceAction onClick={() => setActivePage("inventory")}>
@@ -529,10 +467,10 @@ export default function Goals() {
                 }
                 stats={
                     <>
-                        <WorkspaceStat label="Tracked goals" value={totalGoalCount.toLocaleString()} hint="Stored personal targets" />
-                        <WorkspaceStat label="Active" value={activeGoalCount.toLocaleString()} hint="Included in farming plan" />
-                        <WorkspaceStat label="Completed" value={completedGoalCount.toLocaleString()} hint="Satisfied by inventory" />
-                        <WorkspaceStat label="Remaining" value={totalRemaining.toLocaleString()} hint="Personal + requirements units" />
+                        <WorkspaceStat label="Tracked goals" value={totalGoalCount.toLocaleString()} hint="Visible personal targets" />
+                        <WorkspaceStat label="Active" value={activeGoalCount.toLocaleString()} hint="Active personal targets" />
+                        <WorkspaceStat label="Completed" value={completedGoalCount.toLocaleString()} hint="Personal targets satisfied by inventory" />
+                        <WorkspaceStat label="Remaining" value={leafPlan.totalRemaining.toLocaleString()} hint="Missing Foundry leaf units" />
                     </>
                 }
             />
@@ -591,7 +529,7 @@ export default function Goals() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setGoalPickerShowAll((prev) => !prev)}
-                                                                className="rounded px-1.5 py-0.5 font-medium text-[color:var(--wf-accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                                className="min-h-6 rounded px-1.5 py-0.5 font-medium text-[color:var(--wf-accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                                             >
                                                                 {goalPickerShowAll
                                                                     ? `Show first ${GOAL_PICKER_PREVIEW_LIMIT}`
@@ -630,7 +568,7 @@ export default function Goals() {
                                     <WorkspaceSegmented>
                                         <WorkspaceSegmentedButton className="min-h-10" active={tab === "personal"} onClick={() => setTab("personal")}>Personal</WorkspaceSegmentedButton>
                                         <WorkspaceSegmentedButton className="min-h-10" active={tab === "requirements"} onClick={() => setTab("requirements")}>Requirements</WorkspaceSegmentedButton>
-                                        <WorkspaceSegmentedButton className="min-h-10" active={tab === "total"} onClick={() => setTab("total")}>Combined</WorkspaceSegmentedButton>
+                                        <WorkspaceSegmentedButton className="min-h-10" active={tab === "combined"} onClick={() => setTab("combined")}>Combined</WorkspaceSegmentedButton>
                                     </WorkspaceSegmented>
                                 </div>
                             </div>
@@ -666,7 +604,7 @@ export default function Goals() {
             ) : null}
 
             {tab === "personal" && (
-                <Section
+                <WorkspaceSection
                     title="Personal Goals"
                     subtitle={
                         search.trim() || filterStatus !== "all" || filterDone !== "all"
@@ -743,7 +681,8 @@ export default function Goals() {
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
                             No goals match the current filters.{" "}
                             <button
-                                className="underline text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)]"
+                                type="button"
+                                className="min-h-6 underline text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)]"
                                 onClick={() => { setSearch(""); setFilterStatus("all"); setFilterDone("all"); }}
                             >
                                 Clear filters
@@ -794,13 +733,13 @@ export default function Goals() {
                             })}
                         </div>
                     )}
-                </Section>
+                </WorkspaceSection>
             )}
 
             {tab === "requirements" && (
-                <Section
+                <WorkspaceSection
                     title="Syndicate sacrifices"
-                    subtitle={`${requirementsLines.length.toLocaleString()} item${requirementsLines.length !== 1 ? "s" : ""} needed · ${reqScope === "allRemaining" ? "All remaining ranks" : "Next rank only"}`}
+                    subtitle={`${requirementsLines.length.toLocaleString()} item${requirementsLines.length !== 1 ? "s" : ""} needed · ${rankScopeLabel}`}
                 >
                     {/* Scope toggle */}
                     <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -846,116 +785,54 @@ export default function Goals() {
                             })}
                         </div>
                     )}
-                </Section>
+                </WorkspaceSection>
             )}
 
-            {tab === "total" && (
-                    <Section                     title="Combined shopping list" subtitle="Personal and requirements combined by item.">
-                    {totalLines.length === 0 ? (
+            {tab === "combined" && (
+                <WorkspaceSection
+                    title="Combined Foundry materials"
+                    subtitle={`Missing materials, blueprints, and parts for active personal goals and syndicate sacrifices. Shared inventory · ${rankScopeLabel}`}
+                    actions={<WorkspaceAction className="min-h-10" variant="primary" onClick={() => setActivePage("requirements")}>View Farming routes</WorkspaceAction>}
+                >
+                    {leafPlan.lines.length === 0 ? (
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
-                            No goals to compile yet.
+                            No leaf items are missing for the active goals and selected syndicate ranks.
                         </div>
                     ) : (
-                        isMobileViewport ? (
-                            <div className="space-y-2">
-                                {totalLines.map((r) => {
-                                    const detailRef = getSearchDetailRefForCatalogId(r.catalogId);
-                                    return detailRef ? (
-                                        <button
-                                            key={String(r.catalogId)}
-                                            type="button"
-                                            onClick={() => openSearchDetailFromWorkspace(detailRef)}
-                                            className="flex min-h-11 w-full min-w-0 items-start gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-left transition-colors hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                        >
-                                            <CatalogThumb catalogId={String(r.catalogId)} name={r.name} size="md" className="mt-0.5" />
-                                            <div className="min-w-0 flex-1">
-                                                <div className="flex items-center justify-between gap-2">
-                                                    <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-accent-text)]">{r.name}</span>
-                                                    <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-warning)]">
-                                                        {r.remaining.toLocaleString()} left
-                                                    </span>
-                                                </div>
-                                                <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                                                    <span>Personal {r.personalNeed.toLocaleString()}</span>
-                                                    <span>Req {r.requirementsNeed.toLocaleString()}</span>
-                                                    <span>Have {r.have.toLocaleString()} / {r.totalNeed.toLocaleString()}</span>
-                                                </div>
+                        <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
+                            {leafPlan.lines.map((line) => {
+                                const detailRef = getSearchDetailRefForCatalogId(line.catalogId);
+                                return (
+                                    <li key={line.catalogId} style={CARD_STYLE} className="min-w-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
+                                        <div className="flex flex-wrap items-center justify-between gap-2">
+                                            <div className="flex min-w-0 items-center gap-2">
+                                                <CatalogThumb catalogId={line.catalogId} name={line.name} size="sm" />
+                                                {detailRef ? (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => openSearchDetailFromWorkspace(detailRef)}
+                                                        className="min-h-10 min-w-6 break-words rounded-md text-left text-sm font-semibold text-[color:var(--wf-accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                    >
+                                                        {line.name}
+                                                    </button>
+                                                ) : (
+                                                    <span className="break-words text-sm font-semibold text-[color:var(--wf-text-strong)]">{line.name}</span>
+                                                )}
                                             </div>
-                                        </button>
-                                    ) : (
-                                        <div
-                                            key={String(r.catalogId)}
-                                            className="flex w-full min-w-0 items-start gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"
-                                        >
-                                            <CatalogThumb catalogId={String(r.catalogId)} name={r.name} size="md" className="mt-0.5" />
-                                            <div className="min-w-0 flex-1">
-                                                <div className="flex items-center justify-between gap-2">
-                                                    <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{r.name}</span>
-                                                    <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-warning)]">
-                                                        {r.remaining.toLocaleString()} left
-                                                    </span>
-                                                </div>
-                                                <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                                                    <span>Personal {r.personalNeed.toLocaleString()}</span>
-                                                    <span>Req {r.requirementsNeed.toLocaleString()}</span>
-                                                    <span>Have {r.have.toLocaleString()} / {r.totalNeed.toLocaleString()}</span>
-                                                </div>
-                                            </div>
+                                            <strong className="font-mono text-xs tabular-nums text-[color:var(--wf-warning)]">{line.remaining.toLocaleString()} missing</strong>
                                         </div>
-                                    );
-                                })}
-                            </div>
-                        ) : (
-                            <div className="max-h-[70vh] overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30">
-                                <table className="w-full text-sm">
-                                    <thead className="sticky top-0 bg-[color:var(--wf-surface-input)]/90">
-                                        <tr className="border-b border-[color:var(--wf-border-subtle)]">
-                                            <th scope="col" className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Item</th>
-                                            <th scope="col" className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Personal</th>
-                                            <th scope="col" className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Requirements</th>
-                                            <th scope="col" className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Total</th>
-                                            <th scope="col" className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Have</th>
-                                            <th scope="col" className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Remaining</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {totalLines.map((r) => {
-                                            const detailRef = getSearchDetailRefForCatalogId(r.catalogId);
-                                            return (
-                                                <tr
-                                                    key={String(r.catalogId)}
-                                                    className="border-b border-[color:var(--wf-border-subtle)]/70 transition-colors hover:bg-[color:var(--wf-hover)]"
-                                                >
-                                                    <td className="px-3 py-2">
-                                                        <div className="flex min-w-0 items-center gap-2">
-                                                            <CatalogThumb catalogId={String(r.catalogId)} name={r.name} size="sm" />
-                                                            {detailRef ? (
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => openSearchDetailFromWorkspace(detailRef)}
-                                                                    className="min-h-10 rounded-md px-1 text-left font-semibold text-[color:var(--wf-accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                                                >
-                                                                    {r.name}
-                                                                </button>
-                                                            ) : (
-                                                                <span className="font-semibold text-[color:var(--wf-text-strong)]">{r.name}</span>
-                                                            )}
-                                                        </div>
-                                                    </td>
-                                                    <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.personalNeed.toLocaleString()}</td>
-                                                    <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.requirementsNeed.toLocaleString()}</td>
-                                                    <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text-strong)] font-semibold">{r.totalNeed.toLocaleString()}</td>
-                                                    <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.have.toLocaleString()}</td>
-                                                    <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text-strong)] font-semibold">{r.remaining.toLocaleString()}</td>
-                                                </tr>
-                                            );
-                                        })}
-                                    </tbody>
-                                </table>
-                            </div>
-                        )
+                                        <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
+                                            <span>Have {line.have.toLocaleString()} of {line.totalNeed.toLocaleString()}</span>
+                                            {line.personalLeafNeed > 0 && <span>Personal {line.personalLeafNeed.toLocaleString()}</span>}
+                                            {line.syndicateNeed > 0 && <span>Sacrifices {line.syndicateNeed.toLocaleString()}</span>}
+                                        </div>
+                                        <p className="mt-1 break-words text-xs text-[color:var(--wf-text-muted)]">Used by: {line.usedBy.join(" · ")}</p>
+                                    </li>
+                                );
+                            })}
+                        </ul>
                     )}
-                </Section>
+                </WorkspaceSection>
             )}
             </div>
         </div>

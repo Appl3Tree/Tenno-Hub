@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import { buildRouteHash, parseRouteHash } from "../app/routeHash";
 import ExportImport from "../components/ExportImport";
 import { useTrackerStore } from "../store/store";
 import { computeProfileImportDiff, formatSyncAge, type ProfileImportDiff } from "../utils/profileImportDiff";
@@ -58,8 +59,8 @@ const SOURCE_CARDS: Array<{
     {
         id: "warframestat",
         label: "WarframeStatus API",
-        badge: "Quick Sync",
-        summary: "Fetch public mastery, star chart nodes, syndicates, and stats by Account ID.",
+        badge: "Quick Import",
+        summary: "Import public mastery, star chart nodes, syndicates, and stats by Account ID.",
     },
     {
         id: "profile-json",
@@ -76,8 +77,8 @@ const SOURCE_CARDS: Array<{
     {
         id: "backup",
         label: "Tenno-Hub Backup",
-        badge: "JSON & Drive",
-        summary: "Export, merge, or restore Progress Packs locally or via Google Drive.",
+        badge: "Local & Drive",
+        summary: "Import or export local Progress Packs, or connect Google Drive for manual file backup.",
     },
 ];
 
@@ -122,8 +123,21 @@ function summarizeParsedPreview(
     };
 }
 
+function isFromDashboardHash(): boolean {
+    if (typeof window === "undefined") return false;
+    return parseRouteHash(window.location.hash)?.params.get("from") === "dashboard";
+}
+
 export default function Imports() {
     const accountState = useTrackerStore((state) => state.state);
+    const [fromDashboard, setFromDashboard] = useState<boolean>(isFromDashboardHash);
+
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        const onHashChange = () => setFromDashboard(isFromDashboardHash());
+        window.addEventListener("hashchange", onHashChange);
+        return () => window.removeEventListener("hashchange", onHashChange);
+    }, []);
     const storedAccountId = useTrackerStore((state) => state.state.player.accountId ?? "");
     const storedPlatform = useTrackerStore((state) => state.state.player.platform ?? "PC");
     const setPlatform = useTrackerStore((state) => state.setPlatform);
@@ -169,8 +183,9 @@ export default function Imports() {
     const previewGeneration = useRef(0);
 
     useEffect(() => {
+        const generationRef = previewGeneration;
         const unsubscribe = subscribeStorageScope(() => {
-            previewGeneration.current++;
+            generationRef.current++;
             setPendingJsonPreview(null);
             setFetchedApiProfile(null);
             setAccountIdOverride(null);
@@ -183,7 +198,7 @@ export default function Imports() {
             setApiBusy(false);
         });
         return () => {
-            previewGeneration.current++;
+            generationRef.current++;
             unsubscribe();
         };
     }, []);
@@ -376,21 +391,31 @@ export default function Imports() {
             <WorkspaceHero
                 eyebrow="System Workspace"
                 title="Imports & Backups"
-                description="Choose an import source, preview before-and-after progression diffs, and optionally download a backup before applying changes."
+                description="Import local profile data, AlecaFrame snapshots, or Progress Pack backups into browser storage without signing in. Optional cloud sync account sign-in is available separately in the top bar."
+                actions={
+                    fromDashboard ? (
+                        <a
+                            href={buildRouteHash("dashboard")}
+                            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                        >
+                            ← Back to Dashboard
+                        </a>
+                    ) : undefined
+                }
                 stats={
                     <>
                         <WorkspaceStat
                             label="Storage"
                             value={getStorageScope() ? "Local + Cloud Sync" : "Local-first"}
                             hint={getStorageScope()
-                                ? "Accepted imports update this browser and automatically upload to your signed-in Firebase Cloud Sync profile."
-                                : "Your progress stays in this browser unless you sign in to Cloud Sync or export a backup."}
+                                ? "Accepted imports update this browser and sync to your signed-in Tenno-Hub account."
+                                : "No sign-in is needed to import locally. Sign in only if you want to use Cloud Sync."}
                         />
                         <WorkspaceStat label="Backups" value="Reversible backups" hint="Download a backup before replacing or merging data." />
                         <WorkspaceStat
-                            label="Last Profile Sync"
-                            value={importedAt ? formatSyncAge(importedAt) : "Not synced"}
-                            hint={importedAt ? new Date(importedAt).toLocaleString() : "No snapshot imported yet"}
+                            label="Last Profile Import"
+                            value={importedAt ? formatSyncAge(importedAt) : "Not imported"}
+                            hint={importedAt ? new Date(importedAt).toLocaleString() : "No profile imported yet"}
                         />
                     </>
                 }
@@ -402,8 +427,8 @@ export default function Imports() {
                     className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm text-[color:var(--wf-accent-text)] tabular-nums"
                 >
                     <span>
-                        Applied diff: +{importDiff.newlyMasteredCount} mastered · +{importDiff.newModsCount} mods · +{importDiff.newOwnedItemsCount} items
-                        {importDiff.newArcanesCount ? ` · +${importDiff.newArcanesCount} arcanes` : ""}
+                        Applied import diff: +{importDiff.newlyMasteredCount} mastered (XP claimed) · +{importDiff.newModsCount} owned mods · +{importDiff.newOwnedItemsCount} owned items
+                        {importDiff.newArcanesCount ? ` · +${importDiff.newArcanesCount} owned arcanes` : ""}
                     </span>
                     <button type="button" className="text-xs underline underline-offset-2" onClick={() => setImportDiff(null)}>
                         Dismiss
@@ -473,7 +498,7 @@ export default function Imports() {
             <div role="tabpanel" aria-label={SOURCE_CARDS.find((s) => s.id === activeSource)?.label}>
                 {activeSource === "warframestat" && (
                     <WorkspaceSection
-                        title="WarframeStatus API Sync"
+                        title="WarframeStatus API Import"
                         subtitle="Step 1: Confirm your Account ID. Step 2: Fetch & review before/after changes. Step 3: Apply."
                     >
                         <div className="space-y-4">
@@ -552,9 +577,9 @@ export default function Imports() {
 
                                     <div className="grid gap-2 sm:grid-cols-3">
                                         <WorkspaceStat
-                                            label="Mastery Diff"
+                                            label="Mastered Diff"
                                             value={`+${fetchedApiProfile.summary.newlyMastered.toLocaleString()}`}
-                                            hint={`${fetchedApiProfile.summary.totalMasteredInSnapshot.toLocaleString()} total in snapshot`}
+                                            hint={`${fetchedApiProfile.summary.totalMasteredInSnapshot.toLocaleString()} total mastered (XP claimed) in snapshot`}
                                         />
                                         <WorkspaceStat
                                             label="Star Chart Nodes"
@@ -655,7 +680,7 @@ export default function Imports() {
                                     </a>
                                 ) : (
                                     <span className="text-xs text-[color:var(--wf-text-dim)]">
-                                        Sign in to warframe.com to copy your user_id, then enter it above — or upload/paste a file directly below.
+                                        Sign in to warframe.com only to copy your Warframe user_id for import (no Tenno-Hub sign-in needed), or upload/paste a file directly below.
                                     </span>
                                 )}
                                 <WorkspaceAction onClick={() => jsonFileRef.current?.click()} disabled={jsonBusy}>
@@ -764,14 +789,14 @@ export default function Imports() {
 
                                     <div className="grid gap-2 sm:grid-cols-3">
                                         <WorkspaceStat
-                                            label="Mastery Diff"
+                                            label="Mastered Diff"
                                             value={`+${pendingJsonPreview.summary.newlyMastered.toLocaleString()}`}
-                                            hint={`${pendingJsonPreview.summary.totalMasteredInSnapshot.toLocaleString()} total mastered`}
+                                            hint={`${pendingJsonPreview.summary.totalMasteredInSnapshot.toLocaleString()} total mastered (XP claimed)`}
                                         />
                                         <WorkspaceStat
-                                            label="New Mods"
+                                            label="Newly Owned Mods"
                                             value={`+${pendingJsonPreview.summary.newMods.toLocaleString()}`}
-                                            hint="Unowned mods detected"
+                                            hint="Owned mods added to inventory"
                                         />
                                         <WorkspaceStat
                                             label="Star Chart Nodes"

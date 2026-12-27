@@ -94,6 +94,17 @@ describe("store guards for non-ownable catalog records", () => {
         expect(goals).toMatchObject([{ catalogId: weaponId, qty: 2 }]);
     });
 
+    it("pauses old goals without an active flag on the first toggle", async () => {
+        const saved = { ...legacyGoal, catalogId: standardKey, isActive: undefined } as unknown as UserGoalV1;
+        const store = await loadLegacySave({ credits: 0, platinum: 0, counts: {} }, [saved]);
+        expect(store.state.goals[0]?.isActive).toBeUndefined();
+
+        store.toggleGoalActive(saved.id);
+        expect(useTrackerStore.getState().state.goals[0]?.isActive).toBe(false);
+        store.toggleGoalActive(saved.id);
+        expect(useTrackerStore.getState().state.goals[0]?.isActive).toBe(true);
+    });
+
     it("keeps eligible bulk goals and lets owners record a retired precept", () => {
         const store = useTrackerStore.getState();
         store.addBulkCatalogGoals([

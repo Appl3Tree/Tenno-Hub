@@ -1,3 +1,4 @@
+import { buildRouteHash } from "../../app/routeHash";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { WorkspaceAction, WorkspacePanel } from "../../components/workspace/WorkspaceChrome";
 import type { DashboardData } from "./useDashboardData";
@@ -5,7 +6,7 @@ import type { DashboardData } from "./useDashboardData";
 function MasteryRing({ data }: { data: DashboardData }) {
     const radius = 37;
     const circumference = 2 * Math.PI * radius;
-    const progress = Math.max(0, Math.min(100, data.progressPercent));
+    const progress = data.isSampleMasteryPreview ? 0 : Math.max(0, Math.min(100, data.progressPercent));
     const dash = (circumference * progress) / 100;
 
     return (
@@ -14,7 +15,7 @@ function MasteryRing({ data }: { data: DashboardData }) {
                 className="absolute inset-0 h-full w-full -rotate-90"
                 viewBox="0 0 96 96"
                 role="img"
-                aria-label={`${progress}% mastery progress`}
+                aria-label={data.isSampleMasteryPreview ? "Mastery rank; equipment XP estimate not loaded" : `${progress}% tracked mastery progress`}
             >
                 <circle cx="48" cy="48" r={radius} fill="none" stroke="var(--wf-progress-track)" strokeWidth="5" />
                 <circle
@@ -28,13 +29,8 @@ function MasteryRing({ data }: { data: DashboardData }) {
                     strokeDasharray={`${dash} ${circumference - dash}`}
                 />
             </svg>
-            <div className="text-center">
-                <div className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
-                    MR
-                </div>
-                <div className="text-xl font-bold tabular-nums text-[color:var(--wf-text-strong)]">
-                    {data.effectiveMr}
-                </div>
+            <div className="text-center text-sm font-bold tabular-nums text-[color:var(--wf-text-strong)]">
+                {data.masteryRankLabel}
             </div>
         </div>
     );
@@ -43,6 +39,7 @@ function MasteryRing({ data }: { data: DashboardData }) {
 export default function MissionFocus({ data }: { data: DashboardData }) {
     const actionableStep = data.actionableSteps[0];
     const fallbackStep = actionableStep ?? data.progressionSteps[0];
+    const nextUnlockHref = buildRouteHash("prereqs", { focus: fallbackStep?.prereqId, from: "dashboard" });
     const headline = data.isNewPlayer
         ? "Ready the Orbiter for your first unlocks"
         : fallbackStep
@@ -154,13 +151,12 @@ export default function MissionFocus({ data }: { data: DashboardData }) {
                             <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
                                 Next Unlock
                             </span>
-                            <button
-                                type="button"
-                                onClick={() => data.navigateTo("prereqs")}
-                                className="inline-flex min-h-[26px] shrink-0 items-center whitespace-nowrap text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                            <a
+                                href={nextUnlockHref}
+                                className="inline-flex min-h-[26px] shrink-0 items-center whitespace-nowrap text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:underline focus-visible:outline-[color:var(--wf-focus-ring)]"
                             >
-                                Plan →
-                            </button>
+                                Unlock details →
+                            </a>
                         </div>
                         <div className="flex flex-wrap items-center justify-between gap-1.5">
                             <div className="min-w-0">

@@ -8,7 +8,7 @@ import type {
     SyndicateRankUpRequirement,
     SyndicateVendorEntry,
 } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
-import { spendableStandingRange } from "../../domain/account/standingReconciliation";
+import { standingNeededBetweenRanks } from "../../domain/account/standingReconciliation";
 import {
     computePlatPer10kStanding,
     formatMarketPriceTooltip,
@@ -86,7 +86,7 @@ export type SyndicateDetailsModalProps = {
     initialVendorId?: string;
     playerRank?: number;
     playerStanding?: number;
-    standingKnown?: boolean;
+    rankMatchesImport?: boolean;
     masteryRank?: number | null;
     pledgedIds?: string[];
     onSetPledged?: (id: string, value: boolean) => void;
@@ -236,7 +236,7 @@ function RankUpTransitionsList(props: {
     checklist: ChecklistMap;
     onToggleChecklist: (key: string) => void;
     onSetChecklistMany: (keys: string[], value: boolean) => void;
-    playerRank: number;
+    playerRank?: number;
     inventory: Inventory;
 }) {
     const [showCompleted, setShowCompleted] = useState(false);
@@ -262,8 +262,9 @@ function RankUpTransitionsList(props: {
         );
     }
 
-    const pendingRanks = transitionRanks.filter((toRank) => toRank > props.playerRank);
-    const completedRanks = transitionRanks.filter((toRank) => toRank <= props.playerRank);
+    const { playerRank } = props;
+    const pendingRanks = playerRank === undefined ? transitionRanks : transitionRanks.filter((toRank) => toRank > playerRank);
+    const completedRanks = playerRank === undefined ? [] : transitionRanks.filter((toRank) => toRank <= playerRank);
     const visibleRanks = showCompleted ? transitionRanks : pendingRanks;
 
     return (
@@ -283,12 +284,12 @@ function RankUpTransitionsList(props: {
 
             {visibleRanks.length === 0 && pendingRanks.length === 0 ? (
                 <div className="rounded-2xl border border-[color:var(--wf-success)]/35 bg-[color:var(--wf-success-soft)] p-4 text-sm text-[color:var(--wf-success)]">
-                    All rank-up transitions completed for your current rank ({props.playerRank}).
+                    No further rank-up transitions for the tracked rank ({playerRank}).
                 </div>
             ) : null}
 
             {visibleRanks.map((toRank) => {
-                const completed = toRank <= props.playerRank;
+                const completed = playerRank !== undefined && toRank <= playerRank;
                 const to = byRank.get(toRank);
                 if (!to) return null;
 
@@ -622,7 +623,7 @@ function OfferingRow(props: {
                                 ].join(" ")}
                             >
                                 Rank <span className="font-mono">{props.rankGate.rank}</span>
-                                {isRankLocked ? " · Locked" : ""}
+                                {isRankLocked ? " · Locked" : props.playerRank === undefined ? " · Your rank unknown" : ""}
                             </span>
                         ) : props.rankGate.kind === "none" ? (
                             <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
@@ -862,7 +863,7 @@ function SyndicateDetailsDialog(props: SyndicateDetailsModalProps) {
         initialVendorId,
         playerRank,
         playerStanding,
-        standingKnown,
+        rankMatchesImport,
         masteryRank: propMasteryRank,
         pledgedIds,
         onSetPledged,
@@ -1009,7 +1010,7 @@ function SyndicateDetailsDialog(props: SyndicateDetailsModalProps) {
 
             if (ownedFilter === "owned" && !isOwned) return false;
             if (ownedFilter === "unowned" && info?.status !== "missing") return false;
-            if (ownedFilter === "unknown" && info?.status !== "unknown" && gate?.kind !== "unknown") return false;
+            if (ownedFilter === "unknown" && info?.status !== "unknown" && gate?.kind !== "unknown" && !(gate?.kind === "rank" && playerRank === undefined)) return false;
             if (ownedFilter === "repeatable" && !info?.repeatable) return false;
             if (ownedFilter === "goal" && !isGoal) return false;
             if (ownedFilter === "available") {
@@ -1086,66 +1087,23 @@ function SyndicateDetailsDialog(props: SyndicateDetailsModalProps) {
         [filteredOfferings, ownership],
     );
 
-    const { rankUpSum, rankUpIsComplete, standingToMaxEstimate } = useMemo(() => {
-        const currentRank = playerRank ?? 0;
-        const maxAchievable = canon?.maxRank ?? 5;
+    const maxAchievable = canon?.maxRank ?? 5;
+    const showStandingEstimate = canon && (canon.model === "standing" || canon.model === "event-standing") && hasRanksForSyndicate(canon)
+        && (playerRank === undefined || playerRank < maxAchievable);
+    const standingToMaxEstimate = showStandingEstimate && playerRank !== undefined
+        ? standingNeededBetweenRanks(canon.id, playerRank, playerStanding, maxAchievable) : undefined;
 
-        let standingRemaining = 0;
-        if (canon && canon.model === "standing" && hasRanksForSyndicate(canon) && currentRank < maxAchievable) {
-            const curRange = spendableStandingRange(canon.id, currentRank);
-            const curStanding =
-                standingKnown !== false && typeof playerStanding === "number"
-                    ? playerStanding
-                    : currentRank < 0
-                      ? (curRange?.min ?? 0)
-                      : 0;
-            if (curRange) standingRemaining += Math.max(0, curRange.max - curStanding);
-            for (let r = currentRank + 1; r < maxAchievable; r++) {
-                const rng = spendableStandingRange(canon.id, r);
-                if (rng) standingRemaining += Math.max(0, rng.max - (r === 0 ? 0 : rng.min));
-            }
-        }
-
-        if (!rankUps.length) {
-            return {
-                rankUpSum: sumCosts([]),
-                rankUpIsComplete: false,
-                standingToMaxEstimate: standingRemaining,
-            };
-        }
-
+    const { rankUpSum, rankUpIsComplete } = useMemo(() => {
+        if (playerRank === undefined) return { rankUpSum: undefined, rankUpIsComplete: false };
         const { byRank, transitionRanks } = extractTransitionRanks(rankUps);
-        if (transitionRanks.length === 0) {
-            return {
-                rankUpSum: sumCosts([]),
-                rankUpIsComplete: false,
-                standingToMaxEstimate: standingRemaining,
-            };
-        }
-
-        const topRank = transitionRanks[transitionRanks.length - 1];
-        const pendingRanks = transitionRanks.filter((toRank) => toRank > currentRank);
-        if (pendingRanks.length === 0) {
-            return {
-                rankUpSum: sumCosts([]),
-                rankUpIsComplete: currentRank >= topRank,
-                standingToMaxEstimate: standingRemaining,
-            };
-        }
-
+        const pendingRanks = transitionRanks.filter((toRank) => toRank > playerRank);
         const sum = pendingRanks.reduce((acc, toRank) => {
-            const to = byRank.get(toRank);
-            const costs = Array.isArray(to?.costs) ? to.costs : [];
+            const costs = byRank.get(toRank)?.costs ?? [];
             const unchecked = costs.filter((c) => !rankChecklist[checklistKeyForCost(toRank, c)]);
             return mergeCostSums(acc, sumCosts(unchecked));
         }, sumCosts([]));
-
-        return {
-            rankUpSum: sum,
-            rankUpIsComplete: currentRank >= topRank,
-            standingToMaxEstimate: standingRemaining,
-        };
-    }, [canon, playerRank, playerStanding, standingKnown, rankChecklist, rankUps]);
+        return { rankUpSum: sum, rankUpIsComplete: transitionRanks.length > 0 && pendingRanks.length === 0 };
+    }, [playerRank, rankChecklist, rankUps]);
 
     function adjustCatalogOfferingCount(catalogId: string, collectionRank: number | undefined, nextQty: number) {
         const safeQty = Math.max(0, Math.floor(nextQty));
@@ -1163,7 +1121,7 @@ function SyndicateDetailsDialog(props: SyndicateDetailsModalProps) {
     }
 
     const estimatedDaysToMax =
-        dailyCapInfo.cap > 0 && standingToMaxEstimate > 0
+        dailyCapInfo.cap > 0 && standingToMaxEstimate !== undefined
             ? Math.ceil(standingToMaxEstimate / dailyCapInfo.cap)
             : 0;
 
@@ -1208,6 +1166,12 @@ function SyndicateDetailsDialog(props: SyndicateDetailsModalProps) {
                                             ? "Ownership follows your inventory; unmatched vendor wares can be tracked manually."
                                             : "No catalog data available for this syndicate yet.")}
                                 </p>
+                                {canon && hasRanksForSyndicate(canon) && (
+                                    <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                                        {playerRank === undefined ? "Your rank is not recorded. Rank-gated eligibility is unknown."
+                                            : `Rank ${playerRank} · ${rankMatchesImport ? "Matches imported rank" : "Tracked rank (unverified)"}`}
+                                    </p>
+                                )}
                             </div>
                         </div>
 
@@ -1406,7 +1370,7 @@ function SyndicateDetailsDialog(props: SyndicateDetailsModalProps) {
                                                             return next;
                                                         })
                                                     }
-                                                    playerRank={playerRank ?? 0}
+                                                    playerRank={playerRank}
                                                     inventory={inventory}
                                                 />
                                             ) : !entry.rankInfo ? (
@@ -1614,32 +1578,30 @@ function SyndicateDetailsDialog(props: SyndicateDetailsModalProps) {
                                         </>
                                     ) : (
                                         <>
-                                            {standingToMaxEstimate > 0 ? (
+                                            {showStandingEstimate && (
                                                 <div className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 text-xs text-[color:var(--wf-text)]">
                                                     <div className="font-semibold text-[color:var(--wf-text-strong)]">
-                                                        Standing to Max Rank ({canon?.maxRank ?? 5})
+                                                        Estimated standing remaining to Rank {maxAchievable}
                                                     </div>
                                                     <div className="mt-1 text-[color:var(--wf-text-muted)]">
-                                                        <span className="font-mono text-[color:var(--wf-text-strong)]">
-                                                            {standingToMaxEstimate.toLocaleString()}
-                                                        </span>{" "}
-                                                        Standing (~{estimatedDaysToMax}{" "}
-                                                        {estimatedDaysToMax === 1 ? "day" : "days"} at{" "}
-                                                        {dailyCapInfo.cap.toLocaleString()}/day cap)
+                                                        {standingToMaxEstimate === undefined ? "Unknown until rank and balance are recorded."
+                                                            : `${standingToMaxEstimate.toLocaleString()} standing${estimatedDaysToMax > 0 ? ` (~${estimatedDaysToMax}d at ${dailyCapInfo.cap.toLocaleString()}/day cap)` : ""}`}
                                                     </div>
                                                 </div>
-                                            ) : null}
+                                            )}
 
                                             <div className="mt-3">
                                                 <div className="mb-2 text-xs font-medium text-[color:var(--wf-text-muted)]">
-                                                    {`Unchecked Sacrifice Rollup (Rank ${playerRank ?? 0} → Max)`}
+                                                    {playerRank === undefined ? "Unchecked sacrifices" : `Unchecked Sacrifice Rollup (Rank ${playerRank} → Max)`}
                                                 </div>
                                                 {rankUpIsComplete ? (
                                                     <div className="rounded-xl border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-success)]">
-                                                        All rank-ups complete ✓
+                                                        No sacrifices remaining for the tracked rank.
                                                     </div>
-                                                ) : (
+                                                ) : rankUpSum ? (
                                                     renderCostSummaryBlocks(rankUpSum)
+                                                ) : (
+                                                    <p className="text-xs text-[color:var(--wf-text-muted)]">Record your rank to calculate remaining sacrifices.</p>
                                                 )}
                                             </div>
 

@@ -1238,6 +1238,11 @@ export type WorldStateData = {
     apiTimestamp: string;
     alertsApiTimestamp: string;
     officialFallback?: WorldStateOfficialFallbackInfo;
+    feed?: {
+        alertsSource: "community" | "official";
+        missingCommunityFields: string[];
+        recovered: boolean;
+    };
     buildLabel: string;
     alerts: WorldStateAlert[];
     cetusCycle:           WsCycle | null;
@@ -1536,9 +1541,64 @@ function getWorldStateStaleWarning(data: WorldStateData | null, now = Date.now()
     return null;
 }
 
+type WorldStateFeedStatus = {
+    kind: "loading" | "live" | "degraded" | "official" | "stale" | "recovered";
+    label: string;
+    detail: string;
+};
+
+/** Classify source coverage and freshness, independent of when the browser downloaded it. */
+export function getWorldStateFeedStatus(data: WorldStateData | null, error: string | null, now: number): WorldStateFeedStatus {
+    if (!data) return error
+        ? { kind: "degraded", label: "WFCD degraded", detail: "No World State snapshot is available. Try refreshing." }
+        : { kind: "loading", label: "Connecting to World State", detail: "Waiting for the first snapshot." };
+
+    const communityAge = now - Date.parse(data.apiTimestamp);
+    const communityCurrent = communityAge >= -WORLD_STATE_CLOCK_SKEW_MS && communityAge <= WORLD_STATE_MAX_AGE_MS;
+    const fallback = data.officialFallback;
+    const alertsOfficial = fallback?.hasAlerts || data.feed?.alertsSource === "official"
+        || Boolean(!data.feed && data.alertsApiTimestamp && data.alertsApiTimestamp !== data.apiTimestamp);
+    const missing = data.feed?.missingCommunityFields;
+    const missingLabels = missing?.filter(field => !(field === "alerts" && alertsOfficial)
+        && !(field === "fissures" && fallback?.hasFissures)).join(", ");
+    const partial = missingLabels && data.apiTimestamp ? ` Missing from WFCD: ${missingLabels}.` : "";
+    if (fallback || alertsOfficial) {
+        const officialAge = now - Date.parse(fallback?.timestamp ?? data.alertsApiTimestamp);
+        if (officialAge >= -OFFICIAL_ALERT_CLOCK_SKEW_MS && officialAge <= OFFICIAL_ALERT_MAX_AGE_MS) {
+            const sections = fallback ? formatOfficialFallbackSections(fallback) : "alerts";
+            const rest = !data.apiTimestamp ? "Other activity categories have no dated community snapshot."
+                : fallback ? "Other categories show saved WFCD data where available."
+                    : "Other categories use the current WFCD snapshot.";
+            return { kind: "official", label: "DE official fallback", detail: `Official ${sections} are current. ${rest}${partial}` };
+        }
+        return { kind: "stale", label: "Stale World State", detail: `The official snapshot is out of date. Showing saved data where available.${partial}` };
+    }
+    if (!communityCurrent) return {
+        kind: "stale", label: "Stale World State", detail: `The saved WFCD snapshot is out of date or has no valid source time.${partial}`,
+    };
+    if (error || partial) return {
+        kind: "degraded",
+        label: "WFCD degraded",
+        detail: error ? `Showing the last saved WFCD snapshot.${partial}` : `The WFCD snapshot has partial coverage.${partial}`,
+    };
+    return data.feed?.recovered
+        ? { kind: "recovered", label: "WFCD recovered", detail: "The community feed is current again." }
+        : { kind: "live", label: "WFCD live", detail: "The community feed is current." };
+}
+
+function missingCommunityFields(raw: RawWorldStateJson): string[] {
+    const missing: string[] = [];
+    if (!Array.isArray(raw.alerts)) missing.push("alerts");
+    if (!Array.isArray(raw.events)) missing.push("events");
+    if (!Array.isArray(raw.invasions)) missing.push("invasions");
+    if (!Array.isArray(raw.fissures)) missing.push("fissures");
+    if (raw.nightwave !== null && !Array.isArray(raw.nightwave?.activeChallenges)) missing.push("Nightwave");
+    return missing;
+}
+
 function getCacheTtl(data: WorldStateData | null, now = Date.now()): number {
     if (!data) return CACHE_TTL;
-    if (data.officialFallback || getWorldStateStaleWarning(data, now) !== null) {
+    if (data.officialFallback || data.feed?.missingCommunityFields.length || getWorldStateStaleWarning(data, now) !== null) {
         return STALE_SOURCE_RETRY_MS;
     }
     return CACHE_TTL;
@@ -1674,6 +1734,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
     if (_inflight && !force) return _inflight.promise;
     if (force) _inflight?.controller.abort();
 
+    const previousFeedKind = getWorldStateFeedStatus(_cache?.data ?? null, _snapshot.error, now).kind;
     const requestId = ++_requestId;
     const controller = new AbortController();
     publishSnapshot({
@@ -1681,7 +1742,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
         fetchedAt: _cache?.fetchedAt ?? null,
         isLoading: !_cache,
         isRefreshing: !!_cache,
-        error: getWorldStateStaleWarning(_cache?.data ?? null, now),
+        error: _snapshot.error ?? getWorldStateStaleWarning(_cache?.data ?? null, now),
     });
 
     let succeeded = false;
@@ -1816,7 +1877,8 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                 }))
                 : [];
             let alerts = defaultAlerts;
-            let alertsApiTimestamp = apiTimestamp;
+            let alertsApiTimestamp = Array.isArray(j.alerts) ? apiTimestamp : "";
+            let alertsSource: "community" | "official" = "community";
             let fissures = defaultFissures;
             let officialFallback: WorldStateOfficialFallbackInfo | undefined;
             const hasMoonfleshEvent = Array.isArray(j.events) && j.events.some((event) =>
@@ -1839,6 +1901,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     if (official.alerts !== null) {
                         alerts = official.alerts;
                         alertsApiTimestamp = official.timestamp;
+                        alertsSource = "official";
                     }
                     if (!Number.isFinite(apiTimestampMs) || official.timestampMs > apiTimestampMs) {
                         fissures = mergeOfficialFissures(defaultFissures, official);
@@ -1887,6 +1950,11 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
             const data: WorldStateData = {
                 apiTimestamp,
                 alertsApiTimestamp,
+                feed: {
+                    alertsSource,
+                    missingCommunityFields: missingCommunityFields(j),
+                    recovered: previousFeedKind === "degraded" || previousFeedKind === "official" || previousFeedKind === "stale",
+                },
                 officialFallback,
                 buildLabel: typeof j.buildLabel === "string" ? j.buildLabel : "",
                 alerts,
@@ -2377,7 +2445,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
             }
 
             const staleWarning = getWorldStateStaleWarning(data, fetchedAt);
-            if (staleWarning) nextRefreshDelay = STALE_SOURCE_RETRY_MS;
+            nextRefreshDelay = getCacheTtl(data, fetchedAt);
 
             _cache = { data, fetchedAt };
             persistWorldStateCache(_cache);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
     formatAccountStatisticName,
+    formatConfigurationIndex,
     formatDeathMarkLabel,
     formatEquipmentPathName,
     formatMissionStatisticName,
@@ -11,6 +12,15 @@ import {
 } from "../accountProfileFormatters";
 
 describe("accountProfileFormatters", () => {
+    it("uses A–F for recorded slots and does not guess the slot when the index is missing", () => {
+        expect(formatConfigurationIndex(undefined)).toBe("Config unrecorded");
+        expect(formatConfigurationIndex(null)).toBe("Config unrecorded");
+        expect([0, 1, 2, 3, 4, 5].map(formatConfigurationIndex)).toEqual([
+            "Config A", "Config B", "Config C", "Config D", "Config E", "Config F",
+        ]);
+        expect(formatConfigurationIndex(8)).toBe("Config #9");
+    });
+
     it("formats Boss Death Marks to clean Warframe boss names", () => {
         expect(formatDeathMarkLabel("/Lotus/Language/Bosses/BossAladV")).toBe("Alad V");
         expect(formatDeathMarkLabel("/Lotus/Language/Bosses/BossTheJackal")).toBe("The Jackal");

@@ -76,12 +76,13 @@ describe("account profile integration", () => {
         const observations = mergeAccountObservations(undefined, parsed.accountObservations!);
         expect(observations.focusSchool).toBe("AP_POWER");
         expect(observations.equipped?.[0].configurationIndex).toBe(2);
-        expect(observations.equipped?.[1].configurationIndex).toBeUndefined();
+        expect(observations.equipped?.[1].configurationIndex).toBe(9);
         const state = makeDefaultState();
         state.accountObservations = observations;
         const restored = ProgressPackSchemaV2.parse(JSON.parse(JSON.stringify(state))).accountObservations;
         expect(restored?.focusSchool).toBe("AP_POWER");
         expect(restored?.equipped?.[0].configurationIndex).toBe(2);
+        expect(restored?.equipped?.[1].configurationIndex).toBe(9);
         expect(mergeAccountObservations(observations, readProfileObservations(
             { LoadOutPreset: { FocusSchool: "UNKNOWN" } }, undefined, "warframe-profile"
         )).focusSchool).toBe("AP_POWER");

@@ -1,5 +1,12 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
-import { spendableStandingRange } from "../../domain/account/standingReconciliation";
+import { Suspense, lazy, useEffect, useId, useMemo, useState } from "react";
+import {
+    formatStandingBalanceSource,
+    getTrackedStanding,
+    manualSyndicateRankPatch,
+    parseStandingInput,
+    spendableStandingRange,
+    standingNeededBetweenRanks,
+} from "../../domain/account/standingReconciliation";
 import { getSyndicateVendorEntry } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
 import { PR } from "../../domain/ids/prereqIds";
 import { SY } from "../../domain/ids/syndicateIds";
@@ -21,8 +28,6 @@ import {
     formatRange,
     hasRanksForSyndicate,
     nightcapRankFromMushrooms,
-    parseIntSafeSigned,
-    standingRangeForSyndicate,
 } from "./syndicateGridHelpers";
 
 const EMPTY_SYNDICATES: SyndicateState[] = [];
@@ -45,39 +50,6 @@ function groupLabel(canon: CanonicalSyndicate): Exclude<GroupFilter, "All"> {
     if (canon.tab === "chrysalith" || canon.tab === "1999") return "Hubs & Vendors";
     if (canon.tab === "tau") return "Tau Syndicates";
     return "Misc";
-}
-
-function progressPercent(canon: CanonicalSyndicate, rank: number, standing: number): number {
-    const range = standingRangeForSyndicate(canon, rank);
-    if (!range || range.max <= range.min) return canon.model === "no-standing" ? 0 : 100;
-    return Math.round(clamp(((standing - range.min) / (range.max - range.min)) * 100, 0, 100));
-}
-
-function standingNeededBetweenRanks(
-    syndicateId: string,
-    fromRank: number,
-    currentStanding: number | undefined,
-    toRank: number,
-): number {
-    if (fromRank >= toRank) return 0;
-    let total = 0;
-    const currentRange = spendableStandingRange(syndicateId, fromRank);
-    const effectiveStanding =
-        typeof currentStanding === "number"
-            ? currentStanding
-            : fromRank < 0
-              ? (currentRange?.min ?? 0)
-              : 0;
-    if (currentRange) {
-        total += Math.max(0, currentRange.max - effectiveStanding);
-    }
-    for (let r = fromRank + 1; r < toRank; r++) {
-        const rng = spendableStandingRange(syndicateId, r);
-        if (!rng) continue;
-        const start = r === 0 ? 0 : rng.min;
-        total += Math.max(0, rng.max - start);
-    }
-    return Math.max(0, total);
 }
 
 function RelationshipSummaryPills(props: { canon: CanonicalSyndicate }) {
@@ -124,34 +96,49 @@ function RelationshipSummaryPills(props: { canon: CanonicalSyndicate }) {
 function SyndicateCard(props: {
     canon: CanonicalSyndicate;
     state: SyndicateState | undefined;
+    importedRank: number | undefined;
     selected: boolean;
     dailyCap: number;
     onOpenTab: (tab: ModalTab) => void;
     onPledge: (value: boolean) => void;
     onUpdate: (patch: Partial<SyndicateState>) => void;
 }) {
-    const { canon, state, selected, dailyCap, onOpenTab, onPledge, onUpdate } = props;
+    const { canon, state, importedRank, selected, dailyCap, onOpenTab, onPledge, onUpdate } = props;
+    const minRank = canon.isFaction ? -2 : 0;
     const maxRank = canon.maxRank ?? 5;
-    const rank = canon.isFaction
-        ? clamp(state?.rank ?? 0, -2, 5)
-        : clamp(state?.rank ?? 0, 0, maxRank);
-    const standingKnown = state === undefined || state.standingKnown !== false;
-    const standingValue = typeof state?.standing === "number" ? state.standing : 0;
-    const range = standingRangeForSyndicate(canon, rank);
-    const percent = progressPercent(canon, rank, standingValue);
+    const rank = clamp(state?.rank ?? 0, minRank, maxRank);
+    const hasRanks = hasRanksForSyndicate(canon);
+    const isStandingModel = canon.model === "standing" || canon.model === "event-standing";
+    const range = spendableStandingRange(canon.id, rank);
+    const standing = getTrackedStanding(state);
+    const remaining = range && standing !== undefined ? range.max - standing : undefined;
+    const progress = range && standing !== undefined && range.max > range.min
+        ? (standing - range.min) / (range.max - range.min) * 100 : undefined;
     const pledged = Boolean(state?.pledged);
+    const standingInputHelp = useId();
+    const [standingDraft, setStandingDraft] = useState<string | null>(null);
+    const parsedDraft = standingDraft === null ? undefined : parseStandingInput(standingDraft, range ?? null);
+    const invalidDraft = Boolean(standingDraft?.trim()) && parsedDraft === undefined;
 
-    const standingForEstimate = standingKnown && typeof state?.standing === "number" ? state.standing : undefined;
-    const standingToMax =
-        canon.model === "standing" && hasRanksForSyndicate(canon) && rank < maxRank
-            ? standingNeededBetweenRanks(canon.id, rank, standingForEstimate, maxRank)
-            : 0;
-    const daysToMax = dailyCap > 0 && standingToMax > 0 ? Math.ceil(standingToMax / dailyCap) : 0;
-    const standingToNeutral =
-        canon.isFaction && rank < 0
-            ? standingNeededBetweenRanks(canon.id, rank, standingForEstimate, 0)
-            : 0;
-    const daysToNeutral = dailyCap > 0 && standingToNeutral > 0 ? Math.ceil(standingToNeutral / dailyCap) : 0;
+    const standingToMax = isStandingModel && hasRanks && rank < maxRank
+        ? standingNeededBetweenRanks(canon.id, rank, standing, maxRank) : undefined;
+    const standingToNeutral = canon.isFaction && rank < 0
+        ? standingNeededBetweenRanks(canon.id, rank, standing, 0) : undefined;
+
+    function updateRank(nextRank: number) {
+        setStandingDraft(null);
+        onUpdate(manualSyndicateRankPatch(canon.id, state, nextRank));
+    }
+
+    function commitStanding() {
+        if (standingDraft === null || invalidDraft) return;
+        if (parsedDraft !== standing) {
+            onUpdate(parsedDraft === undefined
+                ? { standingKnown: false }
+                : { standing: parsedDraft, standingSource: "manual" });
+        }
+        setStandingDraft(null);
+    }
 
     return (
         <article
@@ -201,34 +188,32 @@ function SyndicateCard(props: {
 
                 <RelationshipSummaryPills canon={canon} />
 
-                {hasRanksForSyndicate(canon) ? (
+                {hasRanks ? (
                     <div className="mt-3 flex items-center justify-between gap-2">
                         <span className="text-xs text-[color:var(--wf-text-muted)]">
-                            Rank <span className="font-mono font-semibold text-[color:var(--wf-text-strong)]">{rank}</span>
-                            {range ? ` · ${formatRange(range.min, range.max)}` : ""}
+                            {state ? (
+                                <>
+                                    Rank <span className="font-mono font-semibold text-[color:var(--wf-text-strong)]">{rank}</span>
+                                    {rank === importedRank ? " · Matches imported rank" : " · Tracked rank (unverified)"}
+                                </>
+                            ) : "Rank not recorded"}
                         </span>
                         <span className="flex items-center gap-1.5">
                             <button
                                 type="button"
                                 aria-label={`Decrease ${canon.name} rank`}
-                                className="min-h-11 min-w-11 sm:min-h-10 sm:min-w-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-sm font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                onClick={() =>
-                                    onUpdate({
-                                        rank: canon.isFaction ? clamp(rank - 1, -2, 5) : clamp(rank - 1, 0, maxRank),
-                                    })
-                                }
+                                className="min-h-11 min-w-11 sm:min-h-10 sm:min-w-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-sm font-semibold text-[color:var(--wf-text)] enabled:hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] disabled:opacity-50"
+                                disabled={rank === minRank}
+                                onClick={() => updateRank(rank - 1)}
                             >
                                 −
                             </button>
                             <button
                                 type="button"
                                 aria-label={`Increase ${canon.name} rank`}
-                                className="min-h-11 min-w-11 sm:min-h-10 sm:min-w-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-sm font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                onClick={() =>
-                                    onUpdate({
-                                        rank: canon.isFaction ? clamp(rank + 1, -2, 5) : clamp(rank + 1, 0, maxRank),
-                                    })
-                                }
+                                className="min-h-11 min-w-11 sm:min-h-10 sm:min-w-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-sm font-semibold text-[color:var(--wf-text)] enabled:hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] disabled:opacity-50"
+                                disabled={rank === maxRank}
+                                onClick={() => updateRank(rank + 1)}
                             >
                                 +
                             </button>
@@ -236,77 +221,67 @@ function SyndicateCard(props: {
                     </div>
                 ) : null}
 
-                {canon.model === "standing" || canon.model === "event-standing" || canon.id === SY.NIGHTCAP ? (
+                {range ? (
                     <div className="mt-3">
                         <div className="mb-1 flex flex-wrap justify-between gap-1 text-[11px] text-[color:var(--wf-text-muted)]">
-                            <span>{canon.id === SY.NIGHTCAP ? "Mushrooms analyzed" : "Standing"}</span>
-                            <span>
-                                {!standingKnown
-                                    ? `Unset for Rank ${rank}${range ? ` (max ${range.max.toLocaleString()})` : ""}`
-                                    : range
-                                      ? `${standingValue.toLocaleString()} / ${range.max.toLocaleString()} (${percent}%)`
-                                      : `${percent}%`}
-                            </span>
+                            <span>{canon.id === SY.NIGHTCAP ? "Mushrooms analyzed" : "Standing balance"}</span>
+                            <span className="tabular-nums">{standing?.toLocaleString() ?? "Unknown"}</span>
                         </div>
-                        <div className="h-2 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]">
+                        {progress !== undefined && standing !== undefined && (
                             <div
-                                className="h-full rounded-full bg-[color:var(--wf-progress-fill)]"
-                                style={{ width: `${standingKnown ? percent : 0}%` }}
-                            />
-                        </div>
+                                role="progressbar"
+                                aria-label={`${canon.name} balance within its range`}
+                                aria-valuenow={standing}
+                                aria-valuemin={range.min}
+                                aria-valuemax={range.max}
+                                className="h-2 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]"
+                            >
+                                <div className="h-full rounded-full bg-[color:var(--wf-progress-fill)]" style={{ width: `${progress}%` }} />
+                            </div>
+                        )}
+                        {standing !== undefined ? (
+                            <p className="mt-1 text-[11px] text-[color:var(--wf-text-muted)]">{formatStandingBalanceSource(state?.standingSource)}</p>
+                        ) : state?.rawStanding !== undefined ? (
+                            <p className="mt-1 text-[11px] text-[color:var(--wf-text-muted)]">Imported coordinate {state.rawStanding.toLocaleString()} is not a confirmed balance for this rank.</p>
+                        ) : null}
                         <input
-                            aria-label={`${canon.name} standing`}
+                            aria-label={`${canon.name} ${canon.id === SY.NIGHTCAP ? "mushrooms analyzed" : "standing"}`}
+                            aria-describedby={standingInputHelp}
+                            aria-invalid={invalidDraft || undefined}
                             className="mt-2 min-h-10 w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2.5 text-xs text-[color:var(--wf-text-strong)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                            type="number"
-                            min={range?.min}
-                            max={range?.max}
-                            value={standingKnown ? standingValue : ""}
-                            placeholder={!standingKnown ? `Enter Rank ${rank} standing…` : undefined}
-                            onChange={(event) => {
-                                const raw = event.target.value.trim();
-                                if (raw === "") {
-                                    onUpdate({ standing: undefined, standingKnown: false });
-                                    return;
-                                }
-                                const parsed = parseIntSafeSigned(raw);
-                                const bounded = range ? clamp(parsed, range.min, range.max) : parsed;
-                                onUpdate({
-                                    standing: bounded,
-                                    standingKnown: true,
-                                    standingSource: "manual",
-                                });
+                            type="text"
+                            inputMode={range.min < 0 ? "text" : "numeric"}
+                            value={standingDraft ?? standing ?? ""}
+                            placeholder="Not recorded"
+                            onChange={(event) => setStandingDraft(event.target.value)}
+                            onBlur={commitStanding}
+                            onKeyDown={(event) => {
+                                if (event.key === "Enter") event.currentTarget.blur();
+                                if (event.key === "Escape") setStandingDraft(null);
                             }}
                         />
+                        <p id={standingInputHelp} className={`mt-1 text-[11px] ${invalidDraft ? "text-[color:var(--wf-danger)]" : "text-[color:var(--wf-text-dim)]"}`}>
+                            {invalidDraft ? "Enter a whole number from " : "Allowed balance: "}{formatRange(range.min, range.max)}.
+                        </p>
                     </div>
                 ) : null}
 
                 <div className="mt-2.5 text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
-                    {canon.isFaction && rank < 0 ? (
-                        <span className="font-medium text-[color:var(--wf-warning)]">
-                            Negative rank: {standingToNeutral.toLocaleString()} standing (~{daysToNeutral}d at cap) +
-                            sacrifice to Neutral · {standingToMax.toLocaleString()} (~{daysToMax}d) to Rank {maxRank}
-                        </span>
-                    ) : canon.model === "standing" && hasRanksForSyndicate(canon) ? (
+                    {isStandingModel && hasRanks ? (
                         rank < maxRank ? (
-                            <span>
-                                To Rank {maxRank}:{" "}
-                                <span className="font-mono text-[color:var(--wf-text)]">
-                                    {standingToMax.toLocaleString()}
-                                </span>{" "}
-                                standing (~{daysToMax} {daysToMax === 1 ? "day" : "days"} at{" "}
-                                {dailyCap.toLocaleString()}/d)
-                            </span>
+                            <>
+                                <div>{remaining === undefined ? "Standing to next rank unknown" : `${remaining.toLocaleString()} standing remaining to Rank ${rank + 1}`}</div>
+                                {standingToNeutral !== undefined && <div className="text-[color:var(--wf-warning)]">{standingToNeutral.toLocaleString()} standing plus sacrifices to return to Neutral.</div>}
+                                {standingToMax !== undefined && rank + 1 < maxRank && (
+                                    <div>Est. to Rank {maxRank}: {standingToMax.toLocaleString()} standing{dailyCap > 0 ? ` (~${Math.ceil(standingToMax / dailyCap)}d at cap)` : ""}</div>
+                                )}
+                            </>
                         ) : (
-                            <span className="font-medium text-[color:var(--wf-success)]">
-                                Max Rank ({maxRank}) reached
-                                {range && standingKnown
-                                    ? ` · ${(range.max - standingValue).toLocaleString()} room in cap`
-                                    : ""}
-                            </span>
+                            <span>Max rank{remaining !== undefined ? ` · ${remaining.toLocaleString()} room in cap` : ""}</span>
                         )
                     ) : canon.id === SY.CEPHALON_SIMARIS ? (
                         <span>
-                            Rankless · 125,000 standing capacity · {dailyCap.toLocaleString()}/day cap
+                            Rankless · {range?.max.toLocaleString()} standing capacity · {dailyCap.toLocaleString()}/day cap
                         </span>
                     ) : canon.id === SY.NIGHTCAP ? (
                         <span>Rank up via Deepmines mushrooms (16 total for Rank 5 · no daily cap)</span>
@@ -380,6 +355,13 @@ export default function SyndicatesGrid() {
     const masteredItems = useTrackerStore((store) => store.state.mastery?.mastered ?? EMPTY_BOOL_MAP);
     const accountObservations = useTrackerStore((store) => store.state.accountObservations);
     const affiliations = accountObservations?.affiliations;
+    const importedRanks = useMemo(() => {
+        const ranks = new Map<string, number>();
+        for (const affiliation of affiliations ?? []) {
+            if (affiliation.syndicateId && affiliation.rank !== undefined) ranks.set(affiliation.syndicateId, affiliation.rank);
+        }
+        return ranks;
+    }, [affiliations]);
     const upsertSyndicate = useTrackerStore((store) => store.upsertSyndicate);
     const { spoilerProtection } = useFarmingPlannerPreferences();
 
@@ -574,6 +556,7 @@ export default function SyndicatesGrid() {
                                     key={canon.id}
                                     canon={canon}
                                     state={effectiveState(canon.id)}
+                                    importedRank={importedRanks.get(canon.id)}
                                     selected={selectedId === canon.id}
                                     dailyCap={dailyCapInfo.cap}
                                     onOpenTab={(tab) => {
@@ -582,11 +565,9 @@ export default function SyndicatesGrid() {
                                     }}
                                     onPledge={(value) => setPledged(canon.id, value)}
                                     onUpdate={(patch) => {
-                                        const next = { ...patch };
-                                        if (canon.id === SY.NIGHTCAP && typeof patch.standing === "number") {
-                                            next.rank = nightcapRankFromMushrooms(patch.standing);
-                                        }
-                                        upsertSyndicate({ id: canon.id, name: canon.name, ...next });
+                                        const rank = canon.id === SY.NIGHTCAP && patch.rank === undefined && patch.standing !== undefined
+                                            ? nightcapRankFromMushrooms(patch.standing) : patch.rank;
+                                        upsertSyndicate({ id: canon.id, name: canon.name, ...patch, rank });
                                     }}
                                 />
                             ))}
@@ -604,9 +585,9 @@ export default function SyndicatesGrid() {
                         entry={getSyndicateVendorEntry(selectedCanon.id)}
                         canon={selectedCanon}
                         initialTab={initialModalTab}
-                        playerRank={selectedState?.rank ?? 0}
-                        playerStanding={selectedState?.standing}
-                        standingKnown={selectedState ? selectedState.standingKnown !== false : true}
+                        playerRank={selectedState?.rank}
+                        playerStanding={getTrackedStanding(selectedState)}
+                        rankMatchesImport={selectedState !== undefined && selectedState.rank === importedRanks.get(selectedCanon.id)}
                         masteryRank={masteryRank}
                         pledgedIds={pledgedIds}
                         onSetPledged={setPledged}

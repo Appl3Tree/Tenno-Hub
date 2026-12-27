@@ -40,6 +40,49 @@ export function parseStandingInput(raw: string, range: { min: number; max: numbe
     return range && Number.isSafeInteger(value) && value >= range.min && value <= range.max ? value : undefined;
 }
 
+export function getTrackedStanding(state: SyndicateState | undefined): number | undefined {
+    return state && state.standingKnown !== false && validSpendableStanding(state.id, state.rank, state.standing)
+        ? state.standing : undefined;
+}
+
+export function formatStandingBalanceSource(source: SyndicateState["standingSource"]): string {
+    switch (source) {
+        case "profile-coordinate": return "Verified imported balance · converted from profile coordinate";
+        case "wiki-coordinate": return "Imported balance · wiki-based conversion";
+        case "rankless-wiki": return "Imported rankless balance";
+        case "manual": return "Manual balance · unverified";
+        default: return "Tracked balance · source unverified";
+    }
+}
+
+/** A deliberate rank edit carries a known balance forward as a manual value, not new import evidence. */
+export function manualSyndicateRankPatch(id: string, previous: SyndicateState | undefined, rank: number): Partial<SyndicateState> {
+    if (!validSyndicateRank(id, rank) || rank === previous?.rank) return {};
+    const range = spendableStandingRange(id, rank);
+    const standing = getTrackedStanding(previous);
+    return {
+        rank,
+        rawStanding: previous?.rawStanding,
+        ...(range && standing !== undefined
+            ? { standing: Math.min(range.max, Math.max(range.min, standing)), standingSource: "manual" }
+            : { standingKnown: false }),
+    };
+}
+
+/** Future rank estimates need an actual starting balance, including at negative ranks. */
+export function standingNeededBetweenRanks(id: string, fromRank: number, currentStanding: number | undefined, toRank: number): number | undefined {
+    if (fromRank >= toRank) return 0;
+    const currentRange = spendableStandingRange(id, fromRank);
+    if (!currentRange || currentStanding === undefined) return undefined;
+    let remaining = currentRange.max - currentStanding;
+    for (let rank = fromRank + 1; rank < toRank; rank++) {
+        const range = spendableStandingRange(id, rank);
+        if (!range) return undefined;
+        remaining += range.max - (rank === 0 ? 0 : range.min);
+    }
+    return remaining;
+}
+
 /** Apply rank and balance together. A rank-only change cannot establish a new balance. */
 export function reconcileSyndicatePatch(previous: SyndicateState | undefined, patch: Partial<SyndicateState>): Partial<SyndicateState> {
     const id = patch.id ?? previous?.id;
@@ -51,7 +94,7 @@ export function reconcileSyndicatePatch(previous: SyndicateState | undefined, pa
     if (changed && patch.rawStanding === undefined) result.rawStanding = undefined;
     if (valid) {
         result.standingKnown = true;
-        if (changed && patch.standingSource === undefined) result.standingSource = undefined;
+        result.standingSource = patch.standingSource;
     } else if (changed || hasBalance || patch.standingKnown === false ||
         (patch.standingKnown === true && !validSpendableStanding(id ?? "", rank, previous?.standing))) {
         if (typeof previous?.standing === "number" && previous.standingKnown !== false) {

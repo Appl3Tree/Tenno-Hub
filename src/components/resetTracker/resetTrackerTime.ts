@@ -42,6 +42,23 @@ export function eightHourResetKey(now: Date): string {
     return eightHourResetStart(now).toISOString();
 }
 
+export function startResetTrackerClock(onTick: (now: Date) => void, onWorldStateReset: () => void): () => void {
+    // Daily, Sortie and Monday boundaries already fall on the eight-hour UTC grid.
+    let lastWindow = Math.floor(Date.now() / WINDOW_MS.eight_hour);
+    const tick = () => {
+        const now = new Date();
+        const window = Math.floor(now.getTime() / WINDOW_MS.eight_hour);
+        onTick(now);
+        if (window > lastWindow) {
+            lastWindow = window;
+            onWorldStateReset();
+        }
+    };
+    tick();
+    const timer = setInterval(tick, 60_000);
+    return () => clearInterval(timer);
+}
+
 // Four-day vendor rotation anchors.
 // Ergo Glast: March 21, 2025 00:00 UTC. Verified: Dec 3 2015 + 849×4 days = March 21 2025.
 // Eleanor Nightingale: resets 24 hours AFTER Ergo Glast (wiki: same 4-day cadence, +1 day offset).
@@ -610,6 +627,11 @@ export type CalendarTaskEvent = {
     task: TaskDef;
     bucketLabel: string;
 };
+
+export function isCalendarTaskEventCurrent(event: CalendarTaskEvent, now: Date): boolean {
+    const time = now.getTime();
+    return event.startAt.getTime() <= time && time < event.endAt.getTime();
+}
 
 export function startOfUtcDay(date: Date): Date {
     return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));

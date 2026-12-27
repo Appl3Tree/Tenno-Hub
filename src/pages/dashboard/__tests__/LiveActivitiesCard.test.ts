@@ -196,7 +196,7 @@ describe("LiveActivitiesCard", () => {
         expect(nwHtml).not.toContain("Already finished");
     });
 
-    it("surfaces Partial live status in LiveOriginStrip and officialFallback warning in LiveActivitiesCard", () => {
+    it("surfaces DE official fallback status in LiveOriginStrip and LiveActivitiesCard", () => {
         const now = Date.parse("2026-12-25T16:30:00.000Z");
         const fallbackWarning = "Community feed unavailable (World state API returned 404). Showing live official alerts and fissures; invasions, cycles, traders, and Nightwave are unavailable until the community feed recovers.";
         const data = {
@@ -237,11 +237,12 @@ describe("LiveActivitiesCard", () => {
         } as unknown as DashboardData;
 
         const cardHtml = renderToStaticMarkup(createElement(LiveActivitiesCard, { data, initialTab: "invasions" }));
-        expect(cardHtml).toContain(fallbackWarning);
+        expect(cardHtml).toContain("DE official fallback");
+        expect(cardHtml).toContain("Official alerts and fissures &amp; Void Storms are current.");
         expect(cardHtml).toContain("Invasions are unavailable while the community feed is down.");
 
         const stripHtml = renderToStaticMarkup(createElement(LiveOriginStrip, { data }));
-        expect(stripHtml).toContain("Partial live");
+        expect(stripHtml).toContain("DE official fallback");
     });
 
     it("excludes a single pending alert from Dashboard counts and rows when Alert missions is hidden", () => {
@@ -304,7 +305,7 @@ describe("LiveActivitiesCard", () => {
         } as unknown as DashboardData;
 
         const cardHtml = renderToStaticMarkup(createElement(LiveActivitiesCard, { data, initialTab: "alerts" }));
-        expect(cardHtml).toContain("No active Alerts or World Events right now.");
+        expect(cardHtml).toContain("No active Alerts or World Events in this snapshot.");
         expect(cardHtml).not.toContain("Gift of the Lotus");
         expect(cardHtml).not.toContain("Forma Umbra");
 

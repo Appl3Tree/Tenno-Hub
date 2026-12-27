@@ -5,6 +5,7 @@ import { getPrimeAvailabilityStatus } from "../catalog/primeAvailability";
 import { getWfcdRequirementRecipes } from "./sharedRequirementCatalog";
 import { STAR_CHART_NODES } from "../catalog/starChart/nodes";
 import {
+    computeIntrinsicsMasteryXp,
     computeMasteryResult,
     formatMasteryRankLabel,
     MASTERY_XP_BY_CATEGORY,
@@ -14,7 +15,7 @@ import type { RequirementRecipe } from "./sharedRequirementEngine";
 
 export const MASTERY_PLANNER_CATEGORIES = [
     "Warframes", "Primary", "Secondary", "Melee", "Companions", "Archwing",
-    "Arch-Gun", "Arch-Melee", "Necramechs", "Vehicles",
+    "Arch-Gun", "Arch-Melee", "Necramechs", "Vehicles", "Amps",
 ] as const;
 export type MasteryPlannerCategory = (typeof MASTERY_PLANNER_CATEGORIES)[number];
 
@@ -64,7 +65,9 @@ export type MasteryPlannerItem = {
     masteryReq: number;
     ownedCount: number;
     mastered: boolean;
-    isOverleveled: boolean;
+    maxRank: 30 | 40;
+    usesOverLevelMastery: boolean;
+    requiresGilding: boolean;
     isVaulted: boolean;
     isUnobtainable: boolean;
     recipe?: MasteryPlannerRecipe;
@@ -91,7 +94,7 @@ export type MasteryPlannerSummary = {
 };
 
 type RecordData = Record<string, unknown>;
-const CATEGORY_SET = new Set<string>(MASTERY_PLANNER_CATEGORIES);
+const MASTERY_BY_NODE_ID = new Map(STAR_CHART_NODES.map((node) => [node.id, node.masteryExp ?? 0] as const));
 
 function asRecord(value: unknown): RecordData | null {
     return value && typeof value === "object" && !Array.isArray(value) ? value as RecordData : null;
@@ -114,24 +117,32 @@ function countFor(id: string, counts: Record<string, number>): number {
 function itemName(id: string): string {
     return FULL_CATALOG.recordsById[id as CatalogId]?.displayName ?? id.split("/").at(-1) ?? id;
 }
-function categoryFor(record: CatalogRecordBase): MasteryPlannerCategory | null {
+function modularCategoryFor(type: string): MasteryPlannerCategory | undefined {
+    if (type === "Zaw Component") return "Melee";
+    if (type === "Kitgun Component") return "Secondary";
+    if (type === "K-Drive Component") return "Vehicles";
+    if (type === "Amp") return "Amps";
+}
+
+function categoryFor(record: CatalogRecordBase, type: string): MasteryPlannerCategory | null {
     if (/^\/Lotus\/Types\/Keys\//i.test(record.path)) return null;
-    const values = [...record.categories, text(rawValue(record, "category")), text(rawValue(record, "productCategory")), record.path].join(" ").toLowerCase();
+    const productCategory = text(rawValue(record, "productCategory"));
+    if (productCategory === "OperatorAmps") return "Amps";
+    const values = `${record.categories.join(" ")} ${type} ${text(rawValue(record, "category"))} ${productCategory} ${record.path}`.toLowerCase();
     if (/(?:blueprint|component|recipe|weaponparts|warframerecipes)/i.test(values)) return null;
     if (values.includes("arch-gun") || values.includes("archgun")) return "Arch-Gun";
     if (values.includes("arch-melee") || values.includes("archmelee")) return "Arch-Melee";
     if (values.includes("necramech")) return "Necramechs";
     if (values.includes("k-drive") || values.includes("kdrive")) return "Vehicles";
-    if (values.includes("warframe") || values.includes("powersuit")) return "Warframes";
     if (values.includes("archwing")) return "Archwing";
     if (values.includes("companion") || values.includes("sentinel") || values.includes("pet-") || values.includes("pets/") || values.includes("kubrow") || values.includes("kavat") || values.includes("hound") || values.includes("moa")) return "Companions";
+    if (values.includes("warframe") || values.includes("powersuit")) return "Warframes";
     if (values.includes("primary")) return "Primary";
     if (values.includes("secondary")) return "Secondary";
     if (values.includes("melee")) return "Melee";
     return null;
 }
-function xpFor(category: MasteryPlannerCategory, overleveled: boolean): number {
-    if (overleveled) return MASTERY_XP_BY_CATEGORY.overleveledWeapon;
+function estimatedCategoryXp(category: MasteryPlannerCategory): number {
     if (category === "Warframes") return MASTERY_XP_BY_CATEGORY.warframe;
     if (category === "Companions") return MASTERY_XP_BY_CATEGORY.companion;
     if (category === "Archwing") return MASTERY_XP_BY_CATEGORY.archwing;
@@ -139,15 +150,7 @@ function xpFor(category: MasteryPlannerCategory, overleveled: boolean): number {
     if (category === "Vehicles") return MASTERY_XP_BY_CATEGORY.kdrive;
     return MASTERY_XP_BY_CATEGORY.weapon;
 }
-function isOverleveled(record: CatalogRecordBase): boolean {
-    return isOverLevelWeapon(record.path);
-}
 function masteryKeyPresent(map: Record<string, boolean>, id: string, path: string): boolean { return map[id] === true || map[path] === true; }
-function recordIsMasterable(record: CatalogRecordBase): boolean {
-    const raw = rawValue(record, "masterable");
-    if (raw === false || raw === 0) return false;
-    return raw === true || raw === 1 || categoryFor(record) !== null;
-}
 function masteryRequirement(record: CatalogRecordBase): number {
     const value = Number(rawValue(record, "masteryReq") ?? 0);
     return Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
@@ -167,7 +170,7 @@ function buildRecipe(recipe: RequirementRecipe | undefined, counts: Record<strin
     return { id: recipe.id, blueprintOwned, ingredientsOwned, missing };
 }
 function sortItems(items: MasteryPlannerItem[]): MasteryPlannerItem[] {
-    return [...items].sort((a, b) => b.xp - a.xp || a.masteryReq - b.masteryReq || a.name.localeCompare(b.name));
+    return items.sort((a, b) => b.xp - a.xp || a.masteryReq - b.masteryReq || a.name.localeCompare(b.name));
 }
 function applyFilters(items: MasteryPlannerItem[], filters: MasteryPlannerFilters, rank: number): MasteryPlannerItem[] {
     const query = filters.search?.trim().toLowerCase() ?? "";
@@ -179,96 +182,92 @@ function applyFilters(items: MasteryPlannerItem[], filters: MasteryPlannerFilter
     );
 }
 
+export type MasteryOverrideCounts = { unowned: number; mrLocked: number };
+
+export function countMasteryOverrides(items: readonly Pick<MasteryPlannerItem, "ownedCount" | "masteryReq">[], effectiveMr: number): MasteryOverrideCounts {
+    let unowned = 0;
+    let mrLocked = 0;
+    for (const item of items) {
+        if (item.ownedCount <= 0) unowned++;
+        if (item.masteryReq > effectiveMr) mrLocked++;
+    }
+    return { unowned, mrLocked };
+}
+
+// Legacy junction keys remain valid inputs and retain their 1,000 XP award.
+function starChartXp(completed: Record<string, boolean> | undefined, junctions: Record<string, boolean> | undefined): number {
+    let total = 0;
+    if (completed) {
+        for (const [id, complete] of Object.entries(completed)) {
+            if (complete) total += MASTERY_BY_NODE_ID.get(id) ?? (id.includes("junction") ? 1_000 : 0);
+        }
+    }
+    if (junctions) {
+        for (const [id, complete] of Object.entries(junctions)) {
+            if (complete && !completed?.[id]) total += MASTERY_BY_NODE_ID.get(id) ?? 1_000;
+        }
+    }
+    return total;
+}
+
 export function computeMasteryPlannerSummary(state: MasteryPlannerState, filters: MasteryPlannerFilters = {}): MasteryPlannerSummary {
     const counts = state.inventory?.counts ?? {};
     const mastered = state.mastery?.mastered ?? {};
     const overLevelMastered = state.mastery?.overLevelMastered ?? {};
     const xpByItem = state.mastery?.xpByItem ?? {};
-    const reportRank = typeof state.player?.masteryRank === "number" && Number.isFinite(state.player.masteryRank) ? Math.max(0, Math.floor(state.player.masteryRank)) : null;
     const rows: MasteryPlannerItem[] = [];
     const categoryRows = new Map<MasteryPlannerCategory, MasteryPlannerItem[]>();
+    const equipmentMpByItem: Record<string, number> = {};
+    let equipmentMp = 0;
     for (const id of FULL_CATALOG.displayableInventoryItemIds) {
         const record = FULL_CATALOG.recordsById[id];
-        if (!record || !recordIsMasterable(record)) continue;
-        const category = categoryFor(record);
-        if (!category || !CATEGORY_SET.has(category)) continue;
+        if (!record) continue;
         const path = record.path;
-        const overleveled = isOverleveled(record);
-        const isMastered = masteryKeyPresent(mastered, String(id), path) || masteryKeyPresent(overLevelMastered, String(id), path);
-        const xp = xpFor(category, overleveled);
+        const type = text(rawValue(record, "type"));
+        const scale = getEquipmentMasteryScale(path);
+        // The scale identifies mastery-bearing modular parts, not their other components.
+        const modularCategory = scale ? modularCategoryFor(type) : undefined;
+        const masterable = rawValue(record, "masterable");
+        if (!modularCategory && (masterable === false || masterable === 0)) continue;
+        const category = modularCategory ?? categoryFor(record, type);
+        if (!category) continue;
+        // Necramechs can reach R40 but use the standard mastery flag.
+        const maxRank = scale?.maxRank ?? 30;
+        const usesOverLevelMastery = maxRank === 40 && isOverLevelWeapon(path);
+        const isMastered = masteryKeyPresent(mastered, id, path) || (usesOverLevelMastery && masteryKeyPresent(overLevelMastered, id, path));
+        const xp = scale ? scale.masteryPointsPerRank * scale.maxRank : estimatedCategoryXp(category);
+        const requiresGilding = Boolean(modularCategory && modularCategory !== "Vehicles") || (category === "Companions" && (
+            record.categories.includes("pet-moa") || record.categories.includes("pet-hound") || /\b(?:Vulpaphyla|Predasite)\b/i.test(record.displayName)
+        ));
         const row: MasteryPlannerItem = {
-            catalogId: String(id), name: record.displayName, category, xp, masteryReq: masteryRequirement(record), ownedCount: countFor(String(id), counts),
-            mastered: isMastered, isOverleveled: overleveled, isVaulted: getPrimeAvailabilityStatus(String(id)) === "vaulted", isUnobtainable: false,
-            recipe: buildRecipe(recipeFor(String(id)), counts),
+            catalogId: id, name: record.displayName, category, xp, masteryReq: masteryRequirement(record), ownedCount: countFor(id, counts),
+            mastered: isMastered, maxRank, usesOverLevelMastery, requiresGilding, isVaulted: getPrimeAvailabilityStatus(id) === "vaulted", isUnobtainable: false,
+            recipe: buildRecipe(recipeFor(id), counts),
         };
         rows.push(row);
         const bucket = categoryRows.get(category) ?? [];
         bucket.push(row);
         categoryRows.set(category, bucket);
-    }
-    // Compute Equipment Mastery Points:
-    // - Mastered items earn their exact category Mastery Points.
-    // - Unmastered items with partial affinity in xpByItem earn floor(sqrt(xp / base)) * mpPerRank.
-    const equipmentMpByItem: Record<string, number> = {};
-    for (const row of rows) {
-        if (row.mastered) {
-            equipmentMpByItem[row.catalogId] = row.xp;
-            continue;
-        }
-        const path = row.catalogId.startsWith("items:") ? row.catalogId.slice("items:".length) : row.catalogId;
-        const rawAffinity = xpByItem[row.catalogId] ?? xpByItem[path] ?? 0;
-        if (rawAffinity > 0) {
-            const scale = getEquipmentMasteryScale(path);
-            if (!scale) continue;
-            const earnedRank = Math.min(scale.maxRank, Math.floor(Math.sqrt(rawAffinity / scale.affinityBase)));
-            if (earnedRank > 0) {
-                equipmentMpByItem[row.catalogId] = earnedRank * scale.masteryPointsPerRank;
-            }
+
+        const rawAffinity = xpByItem[id] ?? xpByItem[path] ?? 0;
+        const earnedXp = isMastered ? xp : scale && rawAffinity > 0
+            ? Math.min(scale.maxRank, Math.floor(Math.sqrt(rawAffinity / scale.affinityBase))) * scale.masteryPointsPerRank
+            : 0;
+        if (earnedXp > 0) {
+            equipmentMpByItem[id] = earnedXp;
+            equipmentMp += earnedXp;
         }
     }
-    const equipmentMp = Object.values(equipmentMpByItem).reduce((sum, v) => sum + v, 0);
 
-    // Star Chart Normal & Steel Path use exact DE masteryExp values. Legacy
-    // junction keys remain valid profile inputs and retain their 1,000 XP award.
-    const masteryByNodeId = new Map(STAR_CHART_NODES.map((node) => [node.id, node.masteryExp ?? 0] as const));
-    const exactStarChartXp = (completed: Record<string, boolean>, junctions: Record<string, boolean> = {}): number => {
-        let total = 0;
-        for (const [id, complete] of Object.entries(completed)) {
-            if (!complete) continue;
-            total += masteryByNodeId.get(id) ?? (id.includes("junction") ? 1_000 : 0);
-        }
-        for (const [id, complete] of Object.entries(junctions)) {
-            if (complete) total += masteryByNodeId.get(id) ?? 1_000;
-        }
-        return total;
-    };
-    const normalCompleted = state.starChart?.completedNodes ?? state.missions?.nodeCompleted ?? {};
-    const starChartNormal = exactStarChartXp(normalCompleted, state.starChart?.junctions);
-    const steelPathCompleted = state.starChart?.steelPathCompletedNodes ?? state.missions?.steelPathNodeCompleted ?? {};
-    const starChartSteelPath = exactStarChartXp(steelPathCompleted, state.starChart?.steelPathJunctions);
-
-    // Railjack Intrinsics (1,500 MP/rank) & Duviri Intrinsics (1,500 MP/rank)
-    const profileIntrinsics = state.accountSnapshot?.intrinsics ?? {};
-    const railjackIntrinsicsByKey = state.intrinsics?.railjack ?? profileIntrinsics;
-    const duviriIntrinsicsByKey = state.intrinsics?.duviri ?? profileIntrinsics;
-    const railjackSkills = [["LPS_PILOTING", "STYPE_PILOTING", "piloting"], ["LPS_GUNNERY", "STYPE_GUNNERY", "gunnery"], ["LPS_ENGINEERING", "STYPE_ENGINEERING", "engineering"], ["LPS_TACTICAL", "STYPE_TACTICAL", "tactical"], ["LPS_COMMAND", "STYPE_COMMAND", "command"]];
-    const duviriSkills = [["LPS_DRIFT_RIDING", "STYPE_DUVIRI_DRIFT_RIDING", "riding"], ["LPS_DRIFT_COMBAT", "STYPE_DUVIRI_DRIFT_COMBAT", "combat"], ["LPS_DRIFT_OPPORTUNITY", "STYPE_DUVIRI_DRIFT_OPPORTUNITY", "opportunity"], ["LPS_DRIFT_ENDURANCE", "STYPE_DUVIRI_DRIFT_ENDURANCE", "endurance"]];
-    const intrinsicTotal = (values: Record<string, number>, skills: string[][]): number => skills.reduce((sum, aliases) => {
-        const rank = aliases.map(key => values[key]).find(value => typeof value === "number");
-        return sum + (rank === undefined ? 0 : Math.max(0, Math.floor(rank)));
-    }, 0);
-    const railjackIntrinsics = intrinsicTotal(railjackIntrinsicsByKey, railjackSkills) * 1_500;
-    const duviriIntrinsics = intrinsicTotal(duviriIntrinsicsByKey, duviriSkills) * 1_500;
-
+    const profileIntrinsics = state.accountSnapshot?.intrinsics;
     const mastery = computeMasteryResult({
         xpByItem: equipmentMpByItem,
-        masteryRank: reportRank,
+        masteryRank: state.player?.masteryRank ?? null,
         breakdown: {
             equipment: equipmentMp,
-            starChartNormal,
-            starChartSteelPath,
-            railjackIntrinsics,
-            duviriIntrinsics,
+            starChartNormal: starChartXp(state.starChart?.completedNodes ?? state.missions?.nodeCompleted, state.starChart?.junctions),
+            starChartSteelPath: starChartXp(state.starChart?.steelPathCompletedNodes ?? state.missions?.steelPathNodeCompleted, state.starChart?.steelPathJunctions),
+            ...computeIntrinsicsMasteryXp(state.intrinsics?.railjack ?? profileIntrinsics, state.intrinsics?.duviri ?? profileIntrinsics),
         },
     });
     const categorySummaries = MASTERY_PLANNER_CATEGORIES.map((category) => {

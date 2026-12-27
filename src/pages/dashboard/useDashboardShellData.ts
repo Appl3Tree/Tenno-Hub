@@ -11,7 +11,7 @@ import {
     syncResets,
 } from "../../components/resetTracker/resetTrackerTime";
 import { getDailyAllowanceProgress } from "../../domain/account/dailyAllowances";
-import { computeMasteryResult, formatMasteryRankLabel } from "../../domain/logic/masteryEngine";
+import { computeIntrinsicsMasteryXp, computeMasteryResult, formatMasteryRankLabel } from "../../domain/logic/masteryEngine";
 import type { MasteryPlannerSummary } from "../../domain/logic/masteryPlanner";
 import type { ProgressionStep } from "../../domain/logic/plannerEngine";
 import { deriveCompletedMap, isAutoTrackedPrereq } from "../../domain/logic/syndicatePrereqs";
@@ -154,7 +154,7 @@ export function useDashboardShellData(): DashboardData {
             nodeCompleted: s.state.missions?.nodeCompleted ?? EMPTY_NODES,
             inventoryCounts: s.state.inventory?.counts ?? EMPTY_COUNTS,
             railjackIntrinsics: s.state.intrinsics?.railjack ?? EMPTY_INTRINSICS,
-            xpByItem: s.state.mastery?.xpByItem ?? EMPTY_XP_BY_ITEM,
+            duviriIntrinsics: s.state.intrinsics?.duviri ?? EMPTY_INTRINSICS,
             masteredMap: s.state.mastery?.mastered ?? EMPTY_COMPLETED,
             accountObservations: s.state.accountObservations,
             doneWorldStateActivityInstances:
@@ -172,10 +172,17 @@ export function useDashboardShellData(): DashboardData {
     const mastery = useMemo(
         () =>
             computeMasteryResult({
-                xpByItem: storeSlice.xpByItem,
+                // Imported item XP is affinity. The hydrated planner converts it using per-item rank data.
+                xpByItem: EMPTY_XP_BY_ITEM,
                 masteryRank: storeSlice.masteryRank,
+                breakdown: {
+                    equipment: 0,
+                    starChartNormal: 0,
+                    starChartSteelPath: 0,
+                    ...computeIntrinsicsMasteryXp(storeSlice.railjackIntrinsics, storeSlice.duviriIntrinsics),
+                },
             }),
-        [storeSlice.masteryRank, storeSlice.xpByItem],
+        [storeSlice.masteryRank, storeSlice.railjackIntrinsics, storeSlice.duviriIntrinsics],
     );
 
     const effectiveMr = mastery.effectiveMr;

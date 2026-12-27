@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { buildRouteHash, parseRouteHash } from "../app/routeHash";
 import {
     PREREQ_REGISTRY,
     describePrereqCondition,
@@ -206,6 +207,14 @@ const VISIBLE_PREREQ_IDS: Readonly<Record<string, true>> = Object.fromEntries(
     VISIBLE_PREREQUISITES.map((d) => [d.id, true as const]),
 );
 
+function readPrerequisitesRoute() {
+    const route = typeof window === "undefined" ? null : parseRouteHash(window.location.hash);
+    const params = route?.page === "prereqs" ? route.params : null;
+    const focus = params?.get("focus");
+    const target = focus ? VISIBLE_PREREQUISITES.find((def) => def.id === focus) ?? null : null;
+    return { target, unknownTarget: Boolean(focus && !target), fromDashboard: params?.get("from") === "dashboard" };
+}
+
 const SPOILER_ERA_BY_ID: Partial<Record<PrereqId, string>> = {
     [PR.SECOND_DREAM]: "Arc 2 Story Quest",
     [PR.WAR_WITHIN]: "Arc 2 Story Quest",
@@ -365,7 +374,9 @@ export default function Prerequisites() {
     const accountObservations = useTrackerStore((s) => s.state.accountObservations);
     const { spoilerProtection } = useFarmingPlannerPreferences();
 
-    const [scope, setScope] = useState<PrereqScope>("quests_key");
+    const [route, setRoute] = useState(readPrerequisitesRoute);
+    const [requestedFocus, setRequestedFocus] = useState(() => route.target ? { id: route.target.id } : null);
+    const [scope, setScope] = useState<PrereqScope>(() => route.target && !QUESTS_AND_KEY_CATEGORIES[route.target.category] ? "all_gates" : "quests_key");
     const [search, setSearch] = useState("");
     const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
     const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
@@ -573,24 +584,40 @@ export default function Prerequisites() {
         return result;
     }, []);
 
-    function jumpToPrereqRow(targetId: string) {
+    const jumpToPrereqRow = useCallback((targetId: string) => {
+        if (!Object.hasOwn(VISIBLE_PREREQ_IDS, targetId)) return;
         const targetDef = index[targetId];
-        if (!targetDef || !VISIBLE_PREREQ_IDS[targetId]) return;
         const targetInQuestsKey = Boolean(QUESTS_AND_KEY_CATEGORIES[targetDef.category]);
-        if (scope !== "all_gates" && !targetInQuestsKey) {
-            setScope("all_gates");
-        } else if (scope === "ready_now" && !isReadyNowDef.has(targetId)) {
-            setScope(targetInQuestsKey ? "quests_key" : "all_gates");
-        }
-        if (statusFilter !== "all") setStatusFilter("all");
-        if (search) setSearch("");
-        setCollapsed((prev) => ({ ...prev, [targetDef.category]: false }));
-        window.requestAnimationFrame(() => {
-            const el = document.getElementById(`prereq-row-${targetId}`);
-            el?.scrollIntoView({ behavior: "smooth", block: "center" });
-            el?.focus({ preventScroll: true });
+        setScope((current) => {
+            if (current === "all_gates") return current;
+            if (!targetInQuestsKey) return "all_gates";
+            return current === "ready_now" && !isReadyNowDef.has(targetId) ? "quests_key" : current;
         });
-    }
+        setStatusFilter("all");
+        setSearch("");
+        setCollapsed((prev) => prev[targetDef.category] ? { ...prev, [targetDef.category]: false } : prev);
+        setRequestedFocus({ id: targetDef.id });
+    }, [index, isReadyNowDef]);
+
+    useEffect(() => {
+        const applyRoute = () => {
+            const nextRoute = readPrerequisitesRoute();
+            setRoute(nextRoute);
+            if (nextRoute.target) jumpToPrereqRow(nextRoute.target.id);
+        };
+        window.addEventListener("hashchange", applyRoute);
+        return () => window.removeEventListener("hashchange", applyRoute);
+    }, [jumpToPrereqRow]);
+
+    useEffect(() => {
+        if (!requestedFocus) return;
+        const frame = window.requestAnimationFrame(() => {
+            const row = document.getElementById(`prereq-row-${requestedFocus.id}`);
+            row?.scrollIntoView({ block: "center" });
+            row?.focus({ preventScroll: true });
+        });
+        return () => window.cancelAnimationFrame(frame);
+    }, [requestedFocus]);
 
     function buildBlockerPills(
         d: PrereqDef,
@@ -704,6 +731,11 @@ export default function Prerequisites() {
                 description="Follow Warframe's story quests, Orbiter segments, and content gates in order—with automatic sync from Star Chart, Syndicates, Mastery, and Inventory."
                 actions={
                     <>
+                        {route.fromDashboard && (
+                            <a href={buildRouteHash("dashboard")} className="inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)]">
+                                Back to Dashboard
+                            </a>
+                        )}
                         <WorkspaceAction
                             className="min-h-10 focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             onClick={() => setActivePage("syndicates")}
@@ -743,6 +775,12 @@ export default function Prerequisites() {
                     </>
                 }
             />
+
+            {route.unknownTarget && (
+                <p className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-sm text-[color:var(--wf-text-muted)]">
+                    That unlock is not in this checklist. Use the filters below to find the prerequisite, or return to the Dashboard for an updated recommendation.
+                </p>
+            )}
 
             <WorkspaceSection
                 title="Progression Checklist"

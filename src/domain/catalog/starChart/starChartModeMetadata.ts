@@ -769,7 +769,7 @@ export const STAR_CHART_ACTIVITIES: readonly StarChartActivity[] = [
         sourceIds: ["data:transient/arbitrations", "data:enemymod/arbitration-shield-drone", "data:vendor/arbitrations/galatea"],
         access: [{ label: "Navigation Arbitration entry", prereqIds: [PR.ACTIVITY_ARBITRATIONS], note: RANK_30_FRAME }],
         gameplay: "Defeat protective Arbitration Shield Drones and survive the endless mission. A downed squadmate requires the Arbitration-specific revival process.",
-        rewards: "Rotation rewards and Vitus Essence for Arbitration Honors. The Focus Lens task of the Eris Junction is the progression gate; a full Steel Path clear is not required.",
+        rewards: "Rotation rewards and Vitus Essence for Arbitration Honors. The Pluto → Eris Junction task (\"Equip a Focus Lens\") is the progression gate; a full Star Chart clear (Steel Path's unlock rule) is not required.",
         checkInGame: "Read the Arbitration listing in Navigation for its mission, equipment boosts and remaining time.", evidence: [patchEvidence("39-0-0"), wikiEvidence("Arbitrations"), DROP_TABLE_EVIDENCE],
     },
     {

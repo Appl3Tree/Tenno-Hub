@@ -1353,10 +1353,10 @@ export const useTrackerStore = create<TrackerStore>()(
             toggleGoalActive: (goalId) => {
                 set((s) => {
                     const g = s.state.goals.find((x) => x.id === goalId);
-                    if (!g || (!g.isActive && !isRecordGoalEligible(g.catalogId))) return;
+                    if (!g || (g.isActive === false && !isRecordGoalEligible(g.catalogId))) return;
                     ensureUiExpansion(s.state);
                     ensureResetChecklistState(s.state);
-                    g.isActive = !g.isActive;
+                    g.isActive = g.isActive === false;
                     g.updatedAtIso = nowIso();
                     s.state.meta.updatedAtIso = nowIso();
                 });

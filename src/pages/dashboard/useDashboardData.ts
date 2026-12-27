@@ -7,7 +7,6 @@ import { getCanonicalCatalogId } from "../../domain/catalog/catalogIdentity";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
 import { buildLiveOpportunities, type LiveOpportunity } from "../../domain/logic/liveOpportunities";
-import { formatMasteryRankLabel } from "../../domain/logic/masteryEngine";
 import { computeMasteryPlannerSummary, type MasteryPlannerItem, type MasteryPlannerSummary } from "../../domain/logic/masteryPlanner";
 import { buildProgressionPlan, type ProgressionStep } from "../../domain/logic/plannerEngine";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
@@ -221,9 +220,11 @@ export function useDashboardData(): DashboardData {
             syndicates: s.state.syndicates ?? EMPTY_SYNDICATES,
             completedPrereqs: s.state.prereqs?.completed ?? EMPTY_COMPLETED,
             nodeCompleted: s.state.missions?.nodeCompleted ?? EMPTY_NODES,
+            steelPathNodeCompleted: s.state.missions?.steelPathNodeCompleted ?? EMPTY_NODES,
             inventory: s.state.inventory,
             inventoryCounts: s.state.inventory?.counts ?? EMPTY_COUNTS,
             railjackIntrinsics: s.state.intrinsics?.railjack ?? EMPTY_INTRINSICS,
+            duviriIntrinsics: s.state.intrinsics?.duviri ?? EMPTY_INTRINSICS,
             mastery: s.state.mastery,
             accountObservations: s.state.accountObservations,
             doneWorldStateActivityInstances:
@@ -247,9 +248,10 @@ export function useDashboardData(): DashboardData {
                 player: { masteryRank: storeSlice.masteryRank },
                 mastery: storeSlice.mastery,
                 inventory: storeSlice.inventory,
-                goals: storeSlice.goals,
+                missions: { nodeCompleted: storeSlice.nodeCompleted, steelPathNodeCompleted: storeSlice.steelPathNodeCompleted },
+                intrinsics: { railjack: storeSlice.railjackIntrinsics, duviri: storeSlice.duviriIntrinsics },
             }),
-        [storeSlice.goals, storeSlice.inventory, storeSlice.mastery, storeSlice.masteryRank],
+        [storeSlice.inventory, storeSlice.mastery, storeSlice.masteryRank, storeSlice.nodeCompleted, storeSlice.steelPathNodeCompleted, storeSlice.railjackIntrinsics, storeSlice.duviriIntrinsics],
     );
 
     const activeGoals = useMemo<DashboardGoalSummary[]>(() => {
@@ -577,7 +579,7 @@ export function useDashboardData(): DashboardData {
     const masteryRankLabel =
         storeSlice.masteryRank == null && masterySummary.mastery.totalXp === 0
             ? "Unranked"
-            : formatMasteryRankLabel(effectiveMr);
+            : masterySummary.masteryRankLabel;
     const progressPercent = Math.round(masterySummary.mastery.progressFraction * 100);
     const xpRemainingToNextRank = masterySummary.mastery.xpRemainingToNextRank;
     const isMaxRank = masterySummary.mastery.isMaxRank;

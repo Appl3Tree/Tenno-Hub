@@ -4,6 +4,14 @@ import { Fragment, useMemo, useState } from "react";
 import { QUEST_GUIDE_ENTRIES, QUEST_GUIDE_GROUPS, type QuestClassification } from "../../catalog/quests/questCatalog";
 import { describePrereqCondition, PREREQ_REGISTRY } from "../../catalog/prereqs/prereqRegistry";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
+import {
+    DUVIRI_INTRINSICS_MAX_RANKS,
+    DUVIRI_INTRINSICS_MAX_XP,
+    INTRINSICS_XP_PER_RANK,
+    RAILJACK_INTRINSICS_MAX_RANKS,
+    RAILJACK_INTRINSICS_MAX_XP,
+    TOTAL_INTRINSICS_MAX_XP,
+} from "../../domain/logic/intrinsicsMasteryConstants";
 import { getSyndicateDisplayName } from "../../domain/ids/syndicateIds";
 import { useTrackerStore } from "../../store/store";
 import SpoilerVeil, { SpoilerBadge } from "./SpoilerVeil";
@@ -954,7 +962,7 @@ export const HANDBOOK_ARTICLES: readonly HandbookArticle[] = [
         trackId: "story-unlocks",
         title: "Star Chart, Steel Path & Arbitrations",
         eyebrow: "Story & Unlocks",
-        summary: "How Star Chart completion unlocks Arbitrations and Steel Path, the commonly missed hidden nodes, and Arbitration rotation rules.",
+        summary: "How the Pluto → Eris Junction Focus Lens task unlocks Arbitrations, how Star Chart completion unlocks Steel Path, commonly missed hidden nodes, and Arbitration rotation rules.",
         readTimeMinutes: 5,
         lastUpdated: "2026-12",
         keywords: ["steel path", "arbitrations", "teshin", "star chart", "lua", "kuva fortress", "tyana pass", "vitus essence", "steel essence"],
@@ -1004,7 +1012,7 @@ export const HANDBOOK_ARTICLES: readonly HandbookArticle[] = [
 
                 <SectionHeading id="sp-arbitrations">Arbitrations vs Steel Path</SectionHeading>
                 <P>
-                    <B>Arbitrations</B> unlock earlier along Junction progression (via the Eris Junction path) and are your primary source of <B>Vitus Essence</B> (Galvanized Mods) and high-volume Endo. Unlike normal endless missions, Arbitrations use an <B>AABB → endless C</B> rotation cadence, Defense rotates every 5 waves, Excavation every 2 excavators, and you <B>cannot self-revive</B> (squadmates must pick up 5 Resurgence Tokens from Arbitration Shield Drones).
+                    Since Update 39, <B>Arbitrations</B> unlock earlier than Steel Path by completing the <B>Pluto → Eris Junction</B> task (<B>&quot;Equip a Focus Lens&quot;</B>) rather than clearing every Star Chart node—the full Eris Junction is not required, though entering a mission still requires a Rank 30 Warframe (or MR30 Forma bypass). Arbitrations are your primary source of <B>Vitus Essence</B> (Galvanized Mods) and high-volume Endo. Unlike normal endless missions, Arbitrations use an <B>AABB → endless C</B> rotation cadence, Defense rotates every 5 waves, Excavation every 2 excavators, and you <B>cannot self-revive</B> (squadmates must pick up 5 Resurgence Tokens from Arbitration Shield Drones).
                 </P>
 
                 <SectionHeading id="sp-rewards">Key Steel Path &amp; Arbitration Rewards</SectionHeading>
@@ -1402,7 +1410,12 @@ export const HANDBOOK_ARTICLES: readonly HandbookArticle[] = [
                         ["Companions (Beasts / Sentinels / MOAs / Hounds)", "200", "6,000", "Sentinels also come with a 3,000 MR weapon (9,000 total)"],
                         ["Necramechs (Voidrig / Bonewidow)", "200", "8,000 (at R40)", "Overlevels to Rank 40 (+2,000 extra MR)"],
                         ["Kuva / Tenet / Coda Weapons & Paracesis", "100", "4,000 (at R40)", "Overlevels to Rank 40 (+1,000 extra MR)"],
-                        ["Railjack & Duviri Intrinsics", "1,500 / rank", "75,000 / tree", "Up to 150,000 MR total across both trees"],
+                        [
+                            "Railjack & Duviri Intrinsics",
+                            `${INTRINSICS_XP_PER_RANK.toLocaleString("en-US")} / rank`,
+                            `${RAILJACK_INTRINSICS_MAX_XP.toLocaleString("en-US")} + ${DUVIRI_INTRINSICS_MAX_XP.toLocaleString("en-US")}`,
+                            `Railjack (5 disciplines, ${RAILJACK_INTRINSICS_MAX_RANKS} ranks = ${RAILJACK_INTRINSICS_MAX_XP.toLocaleString("en-US")} XP) + Duviri (4 disciplines, ${DUVIRI_INTRINSICS_MAX_RANKS} ranks = ${DUVIRI_INTRINSICS_MAX_XP.toLocaleString("en-US")} XP) = ${TOTAL_INTRINSICS_MAX_XP.toLocaleString("en-US")} XP total`,
+                        ],
                         ["Star Chart Nodes & Junctions", "Varies / 1,000", "~28,000", "Steel Path nodes also grant MR once per node"],
                     ]}
                 />

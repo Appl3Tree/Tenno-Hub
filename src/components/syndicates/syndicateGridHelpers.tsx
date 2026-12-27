@@ -6,7 +6,6 @@ import { SY } from "../../domain/ids/syndicateIds";
 import type { SyndicateVendorEntry } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
 import { CANONICAL_SYNDICATES, type CanonicalSyndicate, type Relationship } from "./syndicateData";
 import { getStandingCapPerDay } from "../../domain/logic/syndicateEngine";
-import { spendableStandingRange } from "../../domain/account/standingReconciliation";
 
 export function pillClass(active: boolean): string {
     return [
@@ -15,14 +14,6 @@ export function pillClass(active: boolean): string {
             ? "bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text-strong)] border-[color:var(--wf-border-strong)]"
             : "bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)]"
     ].join(" ");
-}
-
-export function parseIntSafeSigned(v: string): number {
-    const s = String(v ?? "").trim();
-    if (s === "" || s === "-") return 0;
-    const n = Number(s);
-    if (!Number.isFinite(n)) return 0;
-    return Math.floor(n);
 }
 
 export function clamp(n: number, min: number, max: number): number {
@@ -37,13 +28,6 @@ export function formatRange(min: number, max: number): string {
 export function hasRanksForSyndicate(canon: CanonicalSyndicate): boolean {
     if (canon.id === SY.CEPHALON_SIMARIS) return false;
     return true;
-}
-
-export function standingRangeForSyndicate(
-    canon: CanonicalSyndicate,
-    rank: number
-): { min: number; max: number } | null {
-    return spendableStandingRange(canon.id, rank) ?? null;
 }
 
 export function computeDailyStandingCap(mr: number | null): { cap: number; isEstimated: boolean } {
@@ -202,26 +186,6 @@ export function formatNet(net: number): string {
     const pct = Math.round(net * 100);
     if (pct > 0) return `+${pct}%`;
     return `${pct}%`;
-}
-
-// ===== Estimate standing to reach max rank =====
-
-export function estimateStandingToMaxRank(rank: number, standing: number, maxRank = 5): number {
-    if (rank >= maxRank) return 0;
-
-    let total = 0;
-
-    // Standing remaining within the current rank (to reach its max)
-    const currentRange = spendableStandingRange(SY.STEEL_MERIDIAN, rank) ?? { min: 0, max: 0 };
-    total += currentRange.max - standing;
-
-    // Full bands for each subsequent rank up to (but not including) maxRank
-    for (let r = rank + 1; r < maxRank; r++) {
-        const rng = spendableStandingRange(SY.STEEL_MERIDIAN, r) ?? { min: 0, max: 0 };
-        total += rng.max - rng.min;
-    }
-
-    return Math.max(0, total);
 }
 
 // ===== Nightcap: rank derived from cumulative mushrooms analyzed =====

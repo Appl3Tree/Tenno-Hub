@@ -9,6 +9,7 @@ import { getAllRelics, scoreRelicsForItems, type RelicEntry, type RelicReward } 
 import type { RelicAvailabilityStatus } from "../domain/catalog/relicAvailability";
 import { getReconciledRelicAvailabilityStatus } from "../domain/logic/acquisitionAvailability";
 import { buildRelicGoalItemIds } from "../domain/logic/relicGoalExpansion";
+import { isGoalActive, normalizeSharedCatalogGoals } from "../domain/logic/goalLeafPlan";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { getOwnedRelicCount, getRelicInventoryIds } from "../domain/items/relicInventory";
 import {
@@ -35,6 +36,7 @@ import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavi
 import { useVaultTraderData } from "../lib/useVaultTraderData";
 import { getPendingRelicSearch } from "../store/starChartNav";
 import { useWorldStateData } from "../lib/useWorldStateData";
+import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { isWorldStateEntryActive, type Fissure, type VaultTrader } from "../lib/worldStateCache";
 import { RelicAcquisitionMethods } from "../components/acquisition/RelicAcquisitionMethods";
 import { InfoHint } from "../ui/components/InfoHint";
@@ -593,6 +595,7 @@ export default function RelicPlanner() {
         () => (reward) => lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName }),
         [marketIndex],
     );
+    const { spoilerProtection } = useFarmingPlannerPreferences();
     const [now, setNow] = useState(() => Date.now());
     useEffect(() => {
         const timer = window.setInterval(() => setNow(Date.now()), 30_000);
@@ -617,13 +620,17 @@ export default function RelicPlanner() {
         [completedPrereqs, inventory.counts, masteryRank, nodeCompleted, railjackIntrinsics, syndicates],
     );
 
+    const activePlanGoals = useMemo(
+        () => normalizeSharedCatalogGoals(goals, completedPrereqs, spoilerProtection).filter(isGoalActive),
+        [goals, completedPrereqs, spoilerProtection],
+    );
     const goalItemIds = useMemo(
         () => buildRelicGoalItemIds({
-            goals: goals.filter((goal) => goal.isActive !== false && (goal.type === "item" || goal.type === "mod" || goal.type === "arcane")),
+            goals: activePlanGoals,
             inventory,
             completedPrereqs: effectiveCompletedPrereqs,
         }),
-        [effectiveCompletedPrereqs, goals, inventory],
+        [effectiveCompletedPrereqs, activePlanGoals, inventory],
     );
 
     const allRelics = useMemo(() => getSortedAllRelics(), []);
@@ -724,7 +731,7 @@ export default function RelicPlanner() {
             .sort((a, b) => a.tierNum - b.tierNum || Date.parse(a.expiry) - Date.parse(b.expiry));
     }, [allRelics, era, filteredRelics, goalKeys, now, worldState]);
 
-    const activeGoalsCount = goals.filter((goal) => goal.isActive !== false).length;
+    const activeGoalsCount = activePlanGoals.length;
     const ownedTotal = [...ownedByKey.values()].reduce((sum, value) => sum + value, 0);
     const hiddenVaultedGoalCount = goalOnly
         ? [...goalKeys].filter((key) => {

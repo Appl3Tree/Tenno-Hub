@@ -333,6 +333,14 @@ export function formatTitleTypeLabel(titleType: string): string {
     return splitCamelAndReplace(leaf);
 }
 
+const CONFIG_SLOTS = ["A", "B", "C", "D", "E", "F"] as const;
+
+export function formatConfigurationIndex(index: number | null | undefined): string {
+    if (index == null) return "Config unrecorded";
+    const slot = CONFIG_SLOTS[index];
+    return slot ? `Config ${slot}` : `Config #${index + 1}`;
+}
+
 /** Strip Warframe's Private-Use-Area platform glyph characters from platform names. */
 export function formatPlatformName(name: string): string {
     const cleaned = name.replace(/[\uE000-\uF8FF]/g, "").trim();

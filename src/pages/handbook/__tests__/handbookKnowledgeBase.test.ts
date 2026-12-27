@@ -377,4 +377,31 @@ describe("Tenno's Handbook knowledge base", () => {
             Object.assign(g, prev);
         }
     });
+
+    it("documents sourced Intrinsics Mastery XP totals (75,000 Railjack + 60,000 Duviri = 135,000 XP)", () => {
+        const masteryArticle = HANDBOOK_ARTICLES.find((article) => article.id === "mastery-forma");
+        expect(masteryArticle).toBeDefined();
+        const html = renderToStaticMarkup(createElement("div", null, masteryArticle!.render({})));
+        expect(html).toContain("1,500 / rank");
+        expect(html).toContain("75,000 + 60,000");
+        expect(html).toContain("135,000 XP total");
+        expect(html).not.toContain("150,000 MR");
+        expect(html).not.toContain("75,000 / tree");
+    });
+
+    it("keeps Arbitration and Steel Path unlock guidance aligned with Update 39 across Handbook surfaces", () => {
+        const starChartArticle = HANDBOOK_ARTICLES.find((article) => article.id === "star-chart-steel-path");
+        expect(starChartArticle).toBeDefined();
+        expect(starChartArticle!.summary).toContain("Pluto → Eris Junction");
+        expect(starChartArticle!.summary).not.toContain("Star Chart completion unlocks Arbitrations");
+
+        const html = renderToStaticMarkup(createElement("div", null, starChartArticle!.render({})));
+        expect(html).toContain("Pluto → Eris Junction");
+        expect(html).toContain("Equip a Focus Lens");
+
+        const faq = HANDBOOK_FAQS.find((entry) => entry.id === "faq-arbitrations-vs-steel-path");
+        expect(faq).toBeDefined();
+        expect(faq!.answer).toContain("Pluto → Eris Junction");
+        expect(faq!.answer).toContain("Equip a Focus Lens");
+    });
 });

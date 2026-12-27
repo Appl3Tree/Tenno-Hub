@@ -1,6 +1,14 @@
 // src/domain/logic/masteryEngine.ts
 // 10.1-10.2 Mastery Rank Planner
 
+import {
+    DUVIRI_INTRINSICS_MAX_XP,
+    INTRINSICS_MAX_RANK_PER_DISCIPLINE,
+    INTRINSICS_XP_PER_RANK,
+    RAILJACK_INTRINSICS_MAX_XP,
+    TOTAL_INTRINSICS_MAX_XP,
+} from "./intrinsicsMasteryConstants";
+
 /** Maximum tracked MR rank (MR 30 plus five Legendary Ranks). */
 export const MAX_MR = 35;
 
@@ -10,10 +18,7 @@ export const MAX_MR = 35;
  * Source: Warframe wiki / in-game data.
  */
 export const MR_XP_THRESHOLDS: Record<number, number> = Object.fromEntries(
-    Array.from({ length: MAX_MR + 1 }, (_, rank) => [
-        rank,
-        rank <= 30 ? 2_500 * rank * rank : 2_250_000 + (rank - 30) * 147_500,
-    ])
+    Array.from({ length: MAX_MR + 1 }, (_, rank) => [rank, xpForRank(rank)])
 );
 
 /**
@@ -55,6 +60,43 @@ export type MasteryBreakdown = {
     railjackIntrinsics: number;
     duviriIntrinsics: number;
 };
+
+const RAILJACK_DISCIPLINES = [
+    ["LPS_PILOTING", "STYPE_PILOTING", "piloting"],
+    ["LPS_GUNNERY", "STYPE_GUNNERY", "gunnery"],
+    ["LPS_ENGINEERING", "STYPE_ENGINEERING", "engineering"],
+    ["LPS_TACTICAL", "STYPE_TACTICAL", "tactical"],
+    ["LPS_COMMAND", "STYPE_COMMAND", "command"],
+] as const;
+const DUVIRI_DISCIPLINES = [
+    ["LPS_DRIFT_RIDING", "STYPE_DUVIRI_DRIFT_RIDING", "riding"],
+    ["LPS_DRIFT_COMBAT", "STYPE_DUVIRI_DRIFT_COMBAT", "combat"],
+    ["LPS_DRIFT_OPPORTUNITY", "STYPE_DUVIRI_DRIFT_OPPORTUNITY", "opportunity"],
+    ["LPS_DRIFT_ENDURANCE", "STYPE_DUVIRI_DRIFT_ENDURANCE", "endurance"],
+] as const;
+
+type IntrinsicRanks = Readonly<Record<string, number>>;
+
+function intrinsicXp(values: IntrinsicRanks | undefined, disciplines: readonly (readonly string[])[], maxXp: number): number {
+    if (!values) return 0;
+    let totalRanks = 0;
+    for (const aliases of disciplines) {
+        for (const key of aliases) {
+            const rank = values[key];
+            if (!Number.isFinite(rank)) continue;
+            totalRanks += Math.min(INTRINSICS_MAX_RANK_PER_DISCIPLINE, Math.max(0, Math.floor(rank)));
+            break;
+        }
+    }
+    return Math.min(maxXp, totalRanks * INTRINSICS_XP_PER_RANK);
+}
+
+export function computeIntrinsicsMasteryXp(railjack: IntrinsicRanks | undefined, duviri: IntrinsicRanks | undefined): Pick<MasteryBreakdown, "railjackIntrinsics" | "duviriIntrinsics"> {
+    return {
+        railjackIntrinsics: intrinsicXp(railjack, RAILJACK_DISCIPLINES, RAILJACK_INTRINSICS_MAX_XP),
+        duviriIntrinsics: intrinsicXp(duviri, DUVIRI_DISCIPLINES, DUVIRI_INTRINSICS_MAX_XP),
+    };
+}
 
 export type MasteryResult = {
     /** Total mastery XP earned (sum of xpByItem values + star chart + intrinsics). */
@@ -100,7 +142,7 @@ export function computeMasteryResult(args: {
     }, 0);
 
     const extraXp = breakdown
-        ? breakdown.starChartNormal + breakdown.starChartSteelPath + breakdown.railjackIntrinsics + breakdown.duviriIntrinsics
+        ? breakdown.starChartNormal + breakdown.starChartSteelPath + Math.min(TOTAL_INTRINSICS_MAX_XP, breakdown.railjackIntrinsics + breakdown.duviriIntrinsics)
         : 0;
     const totalXp = equipmentXp + extraXp;
 

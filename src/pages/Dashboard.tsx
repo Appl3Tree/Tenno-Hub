@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { isConstrainedNetworkConnection } from "../app/pagePreload";
+import { buildRouteHash } from "../app/routeHash";
 import DashboardOnboardingCard from "../components/DashboardOnboardingCard";
 import CommandDeck from "./dashboard/CommandDeck";
 import LiveActivitiesCard from "./dashboard/LiveActivitiesCard";
@@ -63,6 +64,9 @@ export default function Dashboard() {
     }, [shellData.activeGoalCount, shellData.hasImportedProfile, shouldHydrateCatalog]);
 
     const activeData = hydratedData ?? shellData;
+    const nextUnlock = activeData.actionableSteps[0] ?? activeData.progressionSteps[0];
+    const unlockHref = buildRouteHash("prereqs", { focus: nextUnlock?.prereqId, from: "dashboard" });
+    const showOnboarding = activeData.isNewPlayer && !activeData.hasImportedProfile;
 
     return (
         <div className="mx-auto max-w-[1720px] space-y-4 pb-6">
@@ -73,7 +77,16 @@ export default function Dashboard() {
             ) : null}
             <LiveOriginStrip data={activeData} />
             <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-                <MissionFocus data={activeData} />
+                <div className="min-w-0 space-y-2">
+                    <MissionFocus data={activeData} />
+                    {showOnboarding ? <DashboardOnboardingCard nextUnlockHref={unlockHref} /> : (
+                        <div className="flex flex-wrap gap-1 px-2 text-xs font-semibold text-[color:var(--wf-accent-text)]">
+                            <a href={buildRouteHash("imports", { from: "dashboard" })} className="inline-flex min-h-8 items-center rounded-lg px-2 hover:bg-[color:var(--wf-hover)] hover:underline">
+                                Review profile import
+                            </a>
+                        </div>
+                    )}
+                </div>
                 <LiveActivitiesCard data={activeData} />
             </div>
             <div data-dashboard-hydrated="true" className="contents">
@@ -81,7 +94,6 @@ export default function Dashboard() {
                     data={activeData}
                     onRequestCatalogEnrichment={requestCatalogEnrichment}
                 />
-                {activeData.isNewPlayer ? <DashboardOnboardingCard /> : null}
             </div>
         </div>
     );

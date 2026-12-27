@@ -212,6 +212,149 @@ describe("shared World State service", () => {
         expect(service.getWorldStateSnapshot().error).toContain("503");
     });
 
+    it("distinguishes WFCD live, 404, official fallback, stale snapshots, and recovery", async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(NOW);
+        const community = { ...fixture, timestamp: new Date(NOW).toISOString() };
+        const recoveredAt = NOW + 16 * 60_000;
+        vi.stubGlobal("fetch", vi.fn()
+            .mockResolvedValueOnce(response(community))
+            .mockResolvedValueOnce(response({}, 404))
+            .mockResolvedValueOnce(response({}, 503))
+            .mockResolvedValueOnce(response({}, 404))
+            .mockResolvedValueOnce(response({ Time: NOW / 1000, Alerts: [] }))
+            .mockResolvedValueOnce(response(community))
+            .mockResolvedValueOnce(response({}, 503))
+            .mockResolvedValueOnce(response({ ...community, timestamp: new Date(recoveredAt).toISOString() })));
+        const service = await freshService();
+        const status = () => {
+            const { data, error } = service.getWorldStateSnapshot();
+            return service.getWorldStateFeedStatus(data, error, Date.now());
+        };
+
+        await service.fetchWorldState();
+        expect(status()).toMatchObject({ kind: "live", label: "WFCD live" });
+
+        await expect(service.fetchWorldState(true)).rejects.toThrow("404");
+        expect(status()).toMatchObject({ kind: "degraded", label: "WFCD degraded", detail: expect.stringContaining("last saved") });
+
+        const fallback = await service.fetchWorldState(true);
+        // Both feeds can supply the exact same timestamp: source provenance, not timestamp equality, identifies fallback.
+        expect(fallback.alertsApiTimestamp).toBe(fallback.apiTimestamp);
+        expect(status()).toMatchObject({ kind: "official", label: "DE official fallback", detail: expect.stringContaining("Official alerts are current") });
+
+        vi.setSystemTime(recoveredAt);
+        expect(status().kind).toBe("stale");
+        await service.fetchWorldState(true);
+        expect(service.getWorldStateSnapshot().fetchedAt).toBe(recoveredAt);
+        expect(status()).toMatchObject({ kind: "stale", label: "Stale World State" });
+
+        await service.fetchWorldState(true);
+        expect(status()).toMatchObject({ kind: "recovered", label: "WFCD recovered" });
+        expect(service.getWorldStateSnapshot().error).toBeNull();
+    });
+
+    it("labels an official-only first load without claiming community coverage", async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(NOW);
+        vi.stubGlobal("fetch", vi.fn()
+            .mockResolvedValueOnce(response({}, 404))
+            .mockResolvedValueOnce(response({ Time: NOW / 1000, Alerts: [] })));
+        const service = await freshService();
+        const data = await service.fetchWorldState();
+
+        expect(data.apiTimestamp).toBe("");
+        expect(data.alertsApiTimestamp).toBe(new Date(NOW).toISOString());
+        expect(service.getWorldStateFeedStatus(data, service.getWorldStateSnapshot().error, NOW)).toMatchObject({
+            kind: "official",
+            detail: expect.stringContaining("no dated community snapshot"),
+        });
+    });
+
+    it("retains profile completions across omissions and fallback and separates a new occurrence", async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(NOW);
+        vi.stubGlobal("localStorage", { getItem: () => null, setItem: vi.fn(), removeItem: vi.fn() });
+        const rawAlert = fixture.alerts.find((alert) => alert.id === "alert-current")!;
+        const rawEvent = fixture.events.find((event) => event.id === "thermia")!;
+        const invasionId = "invasion-retained";
+        const community = {
+            ...fixture,
+            timestamp: new Date(NOW).toISOString(),
+            invasions: [{ id: invasionId, node: "E Prime (Earth)", count: 3, requiredRuns: 20 }],
+        };
+        const nextStart = rawAlert.expiry;
+        const nextExpiry = new Date(Date.parse(nextStart) + 60 * 60_000).toISOString();
+        vi.stubGlobal("fetch", vi.fn()
+            .mockResolvedValueOnce(response(community))
+            .mockResolvedValueOnce(response({ ...community, alerts: undefined, events: [], invasions: [], nightwave: null }))
+            .mockResolvedValueOnce(response({}, 404))
+            .mockResolvedValueOnce(response({
+                Time: NOW / 1000,
+                Alerts: [{ _id: { $oid: rawAlert.id }, Activation: Date.parse(rawAlert.activation), Expiry: Date.parse(rawAlert.expiry) }],
+            }))
+            .mockResolvedValueOnce(response(community))
+            .mockResolvedValueOnce(response({
+                ...community,
+                timestamp: nextStart,
+                alerts: [{ ...rawAlert, activation: nextStart, expiry: nextExpiry }],
+                events: [{ ...rawEvent, activation: nextStart, expiry: nextExpiry }],
+            })));
+        const service = await freshService();
+        // Load a fresh profile store against the isolated storage and the same cache module as the bell.
+        const { useTrackerStore } = await import("../../store/store");
+        const { buildLiveBellSummary } = await import("../../app/layout/liveBellSummary");
+        const profile = useTrackerStore.getState();
+        const visible = service.getCurrentWorldActivitySummary(await service.fetchWorldState(), NOW);
+        const alertKey = service.alertCompletionKey(visible.alerts[0])!;
+        const eventKey = service.eventCompletionKey(visible.events[0])!;
+        const nightwaveId = visible.nightwave[0].id;
+        profile.setWorldStateActivityInstanceDone(alertKey, true);
+        profile.toggleEventInstanceDone(eventKey);
+        profile.toggleInvasionDone(invasionId);
+        profile.toggleNightwaveChallengeDone(nightwaveId);
+        const recorded = useTrackerStore.getState().state.worldState;
+
+        const partial = await service.fetchWorldState(true);
+        expect(service.getCurrentWorldActivitySummary(partial, NOW).total).toBe(0);
+        expect(service.getWorldStateFeedStatus(partial, null, NOW)).toMatchObject({
+            kind: "degraded", detail: expect.stringContaining("Missing from WFCD: alerts"),
+        });
+        expect(useTrackerStore.getState().state.worldState).toBe(recorded);
+
+        const official = await service.fetchWorldState(true);
+        expect(service.alertCompletionKey(official.alerts[0])).toBe(alertKey);
+        expect(useTrackerStore.getState().state.worldState?.doneWorldStateActivityInstances).toContain(alertKey);
+
+        const recovered = service.getCurrentWorldActivitySummary(await service.fetchWorldState(true), NOW);
+        const completion = useTrackerStore.getState().state.worldState!;
+        const bell = buildLiveBellSummary({
+            ...recovered,
+            now: NOW,
+            doneAlerts: new Set(completion.doneWorldStateActivityInstances),
+            doneEvents: new Set(completion.doneEventInstances),
+            doneInvasions: new Set(completion.doneInvasions),
+            doneNightwave: new Set(completion.doneNightwaveChallenges),
+        });
+        expect(bell.activeItems).toEqual(expect.arrayContaining([
+            expect.objectContaining({ completionKey: alertKey, isDone: true }),
+            expect.objectContaining({ completionKey: eventKey, isDone: true }),
+            expect.objectContaining({ id: nightwaveId, isDone: true }),
+        ]));
+        expect(bell.allInvasions).toContainEqual(expect.objectContaining({ invasionId, isDone: true }));
+
+        profile.setWorldStateActivityInstanceDone(service.alertCompletionKey(recovered.alerts[0])!, false);
+        expect(useTrackerStore.getState().state.worldState?.doneWorldStateActivityInstances).not.toContain(alertKey);
+        profile.setWorldStateActivityInstanceDone(alertKey, true);
+        vi.setSystemTime(Date.parse(nextStart));
+        const next = service.getCurrentWorldActivitySummary(await service.fetchWorldState(true));
+        const doneAlerts = useTrackerStore.getState().state.worldState?.doneWorldStateActivityInstances;
+        expect(doneAlerts).not.toContain(service.alertCompletionKey(next.alerts[0]));
+        expect(profile.isEventInstanceDone(service.eventCompletionKey(next.events[0])!)).toBe(false);
+        expect(doneAlerts).toContain(alertKey);
+        expect(profile.isEventInstanceDone(eventKey)).toBe(true);
+    });
+
     it("tolerates partial responses and rejects malformed timestamp strings", async () => {
         vi.useFakeTimers();
         vi.setSystemTime(NOW);

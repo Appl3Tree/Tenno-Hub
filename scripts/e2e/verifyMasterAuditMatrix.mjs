@@ -5,6 +5,7 @@ import { readFile, stat, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { chromium, firefox, webkit } from 'playwright';
+import { verifyWave2 } from './masterAuditWave2.mjs';
 
 const routes = Object.entries({ dashboard: 'dashboard', world_state: 'world-state', goals: 'goals', mastery: 'mastery', prereqs: 'prereqs', syndicates: 'syndicates', intrinsics: 'intrinsics', challenges: 'challenges', account_profile: 'account-profile', handbook: 'handbook', codex: 'codex', inventory: 'inventory', mods: 'mods', arcanes: 'arcanes', starchart: 'star-chart', requirements: 'farming', relic_planner: 'relic-planner', build_planner: 'build-planner', portau_solver: 'portau-solver', komi_solver: 'komi-solver', imports: 'imports', settings: 'settings', diagnostics: 'diagnostics' });
 const braton = '/Lotus/Weapons/Tenno/Rifle/BratonPrime';
@@ -71,6 +72,7 @@ try {
     browser = await browserType.launch({ headless: true, ...(options.has('executable') ? { executablePath: options.get('executable') } : {}) });
     receipt.browser = browser.version();
     await Promise.all(['beginner', 'veteran'].flatMap(profile => ['dark', 'light'].map(theme => verify(browser, profile, theme))));
+    if (options.has('wave2')) receipt.interactions = await verifyWave2(browser, { base, fixture, instant, veteran });
 } finally {
     await browser?.close();
     server.closeAllConnections();
@@ -82,7 +84,10 @@ try {
     await writeFile(output, JSON.stringify({ ...receipt, expected, passed }, null, 2) + '\n');
     console.log(`Browser matrix: ${passed}/${expected} passed; ${receipt.cells.length} exercised. Receipt: ${output}`);
     for (const cell of receipt.cells.filter(entry => !entry.ok).slice(0, 16)) console.error(`${cell.profile}/${cell.theme} ${cell.width}x${cell.height} ${cell.route}: ${cell.error ?? JSON.stringify(cell)} `);
-    if (passed !== expected) process.exitCode = 1;
+    const failures = receipt.interactions?.filter(({ ok }) => !ok) ?? [];
+    if (receipt.interactions) console.log(`Wave 2 interactions: ${receipt.interactions.length - failures.length}/${receipt.interactions.length} passed.`);
+    for (const { id, error } of failures) console.error(`${id}: ${error}`);
+    if (passed !== expected || failures.length) process.exitCode = 1;
 }
 
 async function verify(browser, profile, theme) {

@@ -15,6 +15,20 @@ export function resolveChallengeIdentity(name: string): string | undefined {
     return matches?.size === 1 ? [...matches][0] : undefined;
 }
 
+const COUNT_TOKEN = /\|\s*COUNT\s*\||<\s*COUNT\s*>|&lt;\s*COUNT\s*&gt;|\{\s*(?:\d+|COUNT)(?:\s*:[^}]+)?\s*\}|%(?:\d+\$)?\d*[diu]|\bN\s*\/\s*A\b/gi;
+
+export function publishedChallengeThreshold(value: unknown): number | undefined {
+    return typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : undefined;
+}
+
+export function localizeChallengeText(text: string | undefined, threshold: number | undefined): string {
+    return (text ?? "")
+        .replace(/\|(?:OPEN|CLOSE)_COLOR\|/gi, "")
+        .replace(COUNT_TOKEN, () => threshold?.toLocaleString() ?? "(threshold not published)")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
 export function isChallengeProgressComplete(
     challenge: { uniqueName: string; requiredCount?: number },
     progress: Record<string, number>,
@@ -24,7 +38,6 @@ export function isChallengeProgressComplete(
     if (completed[challenge.uniqueName] === false) return false;
     const value = progress[challenge.uniqueName];
     if (value === undefined) return false;
-    if (challenge.requiredCount === undefined) return false;
-    if (challenge.requiredCount > 0) return value >= challenge.requiredCount;
-    return value > 0;
+    const threshold = publishedChallengeThreshold(challenge.requiredCount);
+    return threshold !== undefined && value >= threshold;
 }

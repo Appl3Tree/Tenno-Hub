@@ -11,7 +11,7 @@ import { FULL_CATALOG } from "./loadFullCatalog";
 
 const OVERLEVEL_NAME_PREFIXES = ["Kuva ", "Tenet ", "Coda ", "Dual Coda ", "Dual Tenet ", "Dual Kuva "];
 const OVERLEVEL_EXACT_NAMES = new Set(["Paracesis"]);
-const OVERLEVEL_WEAPON_CATEGORIES = new Set(["primary", "secondary", "melee"]);
+const OVERLEVEL_WEAPON_CATEGORIES = { primary: true, secondary: true, melee: true, "arch-gun": true } as const;
 
 function buildOverLevelWeaponPaths(): Set<string> {
     const paths = new Set<string>();
@@ -19,8 +19,7 @@ function buildOverLevelWeaponPaths(): Set<string> {
     for (const id of FULL_CATALOG.displayableInventoryItemIds) {
         const rec = FULL_CATALOG.recordsById[id];
         if (!rec) continue;
-        const cats = (rec.categories ?? []).map((cat) => String(cat).toLowerCase());
-        if (!cats.some((cat) => OVERLEVEL_WEAPON_CATEGORIES.has(cat))) continue;
+        if (!rec.categories.some((cat) => Object.hasOwn(OVERLEVEL_WEAPON_CATEGORIES, cat.toLowerCase()))) continue;
 
         const name = String(rec.displayName ?? "");
         if (!name || name.endsWith(" Blueprint")) continue;

@@ -16,10 +16,7 @@ import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreference
 import { useEffectivePlayerProgress } from "../../lib/useEffectivePlayerProgress";
 import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
-import {
-    getCurrentOrNextVoidTrader,
-    isWorldStateEntryActive,
-} from "../../lib/worldStateCache";
+import { fetchWorldState, getCurrentOrNextVoidTrader, getWorldStateFeedStatus, isWorldStateEntryActive } from "../../lib/worldStateCache";
 import { useInvasionMarketPrices } from "../../lib/warframeMarket";
 import { setPendingWorldStateTarget, type WorldStateTabId } from "../../lib/worldStateNavigation";
 import { useTrackerStore } from "../../store/store";
@@ -144,9 +141,10 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
     const [rightOffsetPx, setRightOffsetPx] = useState(0);
 
     const snapshot = useWorldStateSnapshot();
-    const { data, isLoading, isRefreshing, error, fetchedAt } = snapshot;
+    const { data, isLoading, isRefreshing, error } = snapshot;
     const loading = isLoading || isRefreshing;
     const now = useWorldStateNow(open ? 1000 : 30_000);
+    const feedStatus = open ? getWorldStateFeedStatus(data, error, now) : null;
     const bellRef = useRef<HTMLDivElement>(null);
     const bellButtonRef = useRef<HTMLButtonElement>(null);
     const { spoilerProtection } = useFarmingPlannerPreferences();
@@ -333,8 +331,8 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                 meta: item.node,
                 undoAriaLabel: `Mark ${item.kind} not done: ${item.node}`,
                 onUndo: () => {
-                    if (item.kind === "alert" && item.completionKey) {
-                        setWorldStateActivityInstanceDone(item.completionKey, false);
+                    if (item.kind === "alert") {
+                        if (item.completionKey) setWorldStateActivityInstanceDone(item.completionKey, false);
                     } else {
                         toggleInvasionDone(item.invasionId);
                     }
@@ -508,11 +506,22 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                             <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
                                 Live events &amp; urgent alerts
                             </div>
-                            <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-dim)]">
-                                {fetchedAt
-                                    ? `Updated ${new Date(fetchedAt).toLocaleTimeString()}`
-                                    : "Connecting..."}
-                            </div>
+                            {feedStatus && (
+                                <div role="status" className="mt-1 text-[11px] text-[color:var(--wf-text-muted)]">
+                                    <p className="font-semibold text-[color:var(--wf-text-strong)]">{feedStatus.label}</p>
+                                    <p>{feedStatus.detail}</p>
+                                </div>
+                            )}
+                            {(feedStatus?.kind === "degraded" || feedStatus?.kind === "official" || feedStatus?.kind === "stale") && (
+                                <button
+                                    type="button"
+                                    onClick={() => { void fetchWorldState(true).catch(() => {}); }}
+                                    disabled={loading}
+                                    className="mt-1 min-h-6 min-w-6 rounded px-1.5 text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50"
+                                >
+                                    {loading ? "Refreshing…" : "Refresh World State"}
+                                </button>
+                            )}
                         </div>
                         <div className="flex items-center gap-2">
                             {loading && (
@@ -538,8 +547,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                         </div>
                     </div>
 
-                    {/* 4-Tab Bar */}
-                    <div
+                    {data && <div
                         role="tablist"
                         aria-label="Live alert categories"
                         className="grid shrink-0 grid-cols-2 gap-1 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-1.5 sm:grid-cols-4"
@@ -566,21 +574,9 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                 </button>
                             );
                         })}
-                    </div>
+                    </div>}
 
-                    {/* Body */}
-                    <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-3">
-                        {error && (
-                            <div className="rounded-lg border border-[color:var(--wf-warning)] bg-[color:var(--wf-warning-soft)] px-3 py-2 text-xs text-[color:var(--wf-warning)]">
-                                {data?.officialFallback ? error : "Using last saved World State — refresh failed."}
-                            </div>
-                        )}
-                        {!data && !loading && (
-                            <div className="px-2 py-6 text-center text-xs text-[color:var(--wf-text-muted)]">
-                                No world state available.
-                            </div>
-                        )}
-
+                    {data && <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-3">
                         {activeTab === "urgent" && (
                             <div className="space-y-2.5">
                                 {pendingUrgentRewards.length > 0 && (
@@ -658,14 +654,17 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                         </div>
                                                         <button
                                                             type="button"
-                                                            onClick={() =>
-                                                                item.kind === "alert" && item.completionKey
-                                                                    ? setWorldStateActivityInstanceDone(item.completionKey, true)
-                                                                    : toggleInvasionDone(item.invasionId)
-                                                            }
+                                                            disabled={item.kind === "alert" && !item.completionKey}
+                                                            onClick={() => {
+                                                                if (item.kind === "alert") {
+                                                                    if (item.completionKey) setWorldStateActivityInstanceDone(item.completionKey, true);
+                                                                } else {
+                                                                    toggleInvasionDone(item.invasionId);
+                                                                }
+                                                            }}
                                                             aria-pressed={false}
                                                             aria-label={`Mark ${item.kind} done: ${item.node}`}
-                                                            className="min-h-[36px] shrink-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:text-[color:var(--wf-text-strong)]"
+                                                            className="min-h-[36px] shrink-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:text-[color:var(--wf-text-strong)] disabled:opacity-40"
                                                         >
                                                             Done
                                                         </button>
@@ -826,8 +825,8 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                 {urgentPendingCount === 0 && (
                                     <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-5 text-center text-xs text-[color:var(--wf-text-muted)]">
                                         {doneUrgentRows.length > 0
-                                            ? "All urgent items completed."
-                                            : "No urgent rare rewards, unowned weapon parts, limited events, or goal matches right now."}
+                                            ? "All visible urgent items completed."
+                                            : "No urgent rare rewards, unowned weapon parts, limited events, or goal matches in this snapshot."}
                                     </div>
                                 )}
 
@@ -844,8 +843,8 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                 {pendingAlertsAndEvents.length === 0 ? (
                                     <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-5 text-center text-xs text-[color:var(--wf-text-muted)]">
                                         {doneAlertRows.length > 0
-                                            ? "All active Alerts and Events completed."
-                                            : "No active Alerts or World Events right now."}
+                                            ? "All visible Alerts and Events completed."
+                                            : "No active Alerts or World Events in this snapshot."}
                                     </div>
                                 ) : (
                                     pendingAlertsAndEvents.map((item) => {
@@ -933,8 +932,8 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                 {pendingInvasions.length === 0 ? (
                                     <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-5 text-center text-xs text-[color:var(--wf-text-muted)]">
                                         {doneInvasionRows.length > 0
-                                            ? "All active Invasions completed."
-                                            : "No active Invasions right now."}
+                                            ? "All visible Invasions completed."
+                                            : "No active Invasions in this snapshot."}
                                     </div>
                                 ) : (
                                     pendingInvasions.map((inv) => (
@@ -1024,8 +1023,8 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                 {pendingNightwave.length === 0 ? (
                                     <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-5 text-center text-xs text-[color:var(--wf-text-muted)]">
                                         {doneNightwaveRows.length > 0
-                                            ? "All active Nightwave acts completed."
-                                            : "No active Nightwave acts right now."}
+                                            ? "All visible Nightwave acts completed."
+                                            : "No active Nightwave acts in this snapshot."}
                                     </div>
                                 ) : (
                                     pendingNightwave.map((act) => (
@@ -1079,7 +1078,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                 />
                             </div>
                         )}
-                    </div>
+                    </div>}
 
                     {/* Footer */}
                     <div className="flex shrink-0 items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">

@@ -104,7 +104,7 @@ export function readEquippedObservations(preset: unknown, inventory: unknown): E
             polarized: nonnegative(entry.Polarized),
             slotPolarities: readSlotPolarities(entry.Polarity),
             focusLens: lotusPath(entry.FocusLens),
-            ...(index !== undefined && index <= 2 ? { configurationIndex: index } : {}),
+            ...(index !== undefined ? { configurationIndex: index } : {}),
             ...(features !== undefined ? { features } : {}),
             ...(infestationDate !== undefined ? { infestationDate } : {}),
             ...(skillTree !== undefined ? { skillTree } : {}),
@@ -134,7 +134,7 @@ export function readEquippedHeavyObservation(preset: unknown, inventory: unknown
         polarized: nonnegative(entry.Polarized),
         slotPolarities: readSlotPolarities(entry.Polarity),
         focusLens: lotusPath(entry.FocusLens),
-        ...(index !== undefined && index <= 2 ? { configurationIndex: index } : {}),
+        ...(index !== undefined ? { configurationIndex: index } : {}),
         ...(features !== undefined ? { features } : {}),
         ...(skillTree !== undefined ? { skillTree } : {}),
     };

@@ -43,6 +43,7 @@ import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "../domain/logic/farmingPlannerAccess";
 import { getVisibleFarmingGoalLabelsById } from "../domain/logic/farmingGoalLabels";
 import { isAdversaryHuntOnlyCatalogId } from "../domain/catalog/adversaryBlueprintWrappers";
+import { isGoalActive, normalizeSharedCatalogGoals } from "../domain/logic/goalLeafPlan";
 import type { AcquisitionRoute } from "../domain/items/normalizedFarmingData";
 import { expectedEligibleRolls } from "../domain/items/expectedAcquisitionRolls";
 import type { CatalogId } from "../domain/catalog/loadFullCatalog";
@@ -1000,9 +1001,13 @@ export default function Requirements() {
         [completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventory.counts],
     );
 
-    const visibleGoalLabelsById = useMemo(
-        () => getVisibleFarmingGoalLabelsById(goals, completedPrereqs, spoilerProtection),
+    const activePlanGoals = useMemo(
+        () => normalizeSharedCatalogGoals(goals, completedPrereqs, spoilerProtection).filter(isGoalActive),
         [goals, completedPrereqs, spoilerProtection],
+    );
+    const visibleGoalLabelsById = useMemo(
+        () => getVisibleFarmingGoalLabelsById(activePlanGoals, completedPrereqs, spoilerProtection),
+        [activePlanGoals, completedPrereqs, spoilerProtection],
     );
 
     const [mode, setMode] = useState<RequirementViewMode>("overlap");
@@ -1037,7 +1042,7 @@ export default function Requirements() {
     const requirements = useMemo(() => {
         return buildRequirementsSnapshot({
             syndicates,
-            goals,
+            goals: activePlanGoals,
             completedPrereqs: effectiveCompletedPrereqs,
             inventory,
             accessibilityMode,
@@ -1048,7 +1053,7 @@ export default function Requirements() {
             // plan their full farming runs, not just the immediate next rank.
             syndicateScope: "allRemaining"
         });
-    }, [syndicates, goals, effectiveCompletedPrereqs, completedPrereqs, inventory, accessibilityMode, spoilerProtection, worldState?.vaultTrader]);
+    }, [syndicates, activePlanGoals, effectiveCompletedPrereqs, completedPrereqs, inventory, accessibilityMode, spoilerProtection, worldState?.vaultTrader]);
 
     const farming = useMemo(() => {
         return buildFarmingSnapshot({
@@ -1211,8 +1216,7 @@ export default function Requirements() {
     const wantedSideGoalsBySource = useMemo(() => {
         const map = new Map<string, WantedSideGoal[]>();
 
-        for (const goal of goals ?? []) {
-            if (!goal || goal.isActive === false) continue;
+        for (const goal of activePlanGoals) {
             const goalKind = getGoalCatalogKind(goal);
             if (goalKind === "item") continue;
 
@@ -1224,7 +1228,6 @@ export default function Requirements() {
             const cid = String(goal.catalogId);
             const name = FULL_CATALOG.recordsById[cid as keyof typeof FULL_CATALOG.recordsById]?.displayName ?? cid;
             const acquisition = getAcquisitionByCatalogId(cid as never);
-            if (!canShowFarmingCatalogItem(cid, completedPrereqs, spoilerProtection)) continue;
             for (const sourceId of acquisition?.sources ?? []) {
                 const sourceLabel = SOURCE_INDEX[sourceId as keyof typeof SOURCE_INDEX]?.label ?? String(sourceId);
                 if (!canShowFarmingSource(String(sourceId), sourceLabel, completedPrereqs, spoilerProtection)) continue;
@@ -1248,7 +1251,7 @@ export default function Requirements() {
         }
 
         return map;
-    }, [goals, inventory, completedPrereqs, spoilerProtection]);
+    }, [activePlanGoals, inventory, completedPrereqs, spoilerProtection]);
 
     const filteredTargeted = useMemo(() => {
         const q = normalize(query);
@@ -1312,8 +1315,6 @@ export default function Requirements() {
         [filteredTargeted],
     );
 
-    const activeGoals = goals.filter((goal) => goal.isActive).length;
-
     const singleOverlapTails = useMemo(
         () => partitionSingleItemOverlapTails(filteredOverlap),
         [filteredOverlap],
@@ -1340,7 +1341,7 @@ export default function Requirements() {
                 }
                 stats={
                     <>
-                        <MiniStat label="Active goals" value={activeGoals.toLocaleString()} />
+                        <MiniStat label="Active goals" value={activePlanGoals.length.toLocaleString()} />
                         <MiniStat
                             label="Plat gap"
                             value={platinumLine && (platinumLine.remaining ?? platinumLine.totalNeed) > 0
@@ -1375,7 +1376,7 @@ export default function Requirements() {
                 }}
             />
 
-            {activeGoals === 0 ? (
+            {activePlanGoals.length === 0 ? (
                 <WorkspacePanel className="border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] px-4 py-4 sm:px-5" aria-labelledby="requirements-empty-title">
                     <div className="min-w-0">
                         <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Start with a target</div>

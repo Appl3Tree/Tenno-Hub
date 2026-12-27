@@ -3,7 +3,7 @@ import { SY } from "../../ids/syndicateIds";
 import { PROFILE_SYNDICATES } from "../../syndicates/accountRegistry";
 import { normalizeProfileStanding, readProfileObservations, mergeAccountObservations, syndicatesFromObservations } from "../profileObservations";
 import { makeDefaultState, ProgressPackSchemaV2 } from "../../../store/progressPack";
-import { readEquippedObservations, readSlotPolarities } from "../equippedObservations";
+import { readEquippedHeavyObservation, readEquippedObservations, readSlotPolarities } from "../equippedObservations";
 
 describe("standing coordinate boundaries", () => {
     const intervals = [
@@ -55,6 +55,26 @@ describe("standing coordinate boundaries", () => {
         state.accountObservations = { source: "warframe-profile", importedAt: "2026-12-16T00:00:00Z", equipped };
         expect(ProgressPackSchemaV2.parse(JSON.parse(JSON.stringify(state))).accountObservations?.equipped?.[0].slotPolarities)
             .toEqual([{ slot: 0, polarity: "madurai" }]);
+    });
+    it("retains purchased and unknown configuration indices through profile parsing and backup restore", () => {
+        const suit = { ItemId: { $oid: "suit" }, ItemType: "/Lotus/Powersuits/Mag/Mag" };
+        const weapon = { ItemId: { $oid: "weapon" }, ItemType: "/Lotus/Weapons/Test" };
+        const heavy = { ItemId: { $oid: "heavy" }, ItemType: "/Lotus/Weapons/HeavyTest" };
+        const preset = { s: { ItemId: suit.ItemId, mod: 5 }, l: { ItemId: weapon.ItemId, mod: null }, h: { ItemId: heavy.ItemId, mod: 101 } };
+        const inventory = { Suits: [suit], LongGuns: [weapon], SpaceGuns: [heavy] };
+        const state = makeDefaultState();
+        state.accountObservations = {
+            source: "warframe-profile",
+            importedAt: "2026-12-16T00:00:00Z",
+            equipped: readEquippedObservations(preset, inventory),
+            heavyEquipped: readEquippedHeavyObservation(preset, inventory),
+        };
+        const restored = ProgressPackSchemaV2.parse(JSON.parse(JSON.stringify(state))).accountObservations;
+        expect(restored?.equipped).toEqual([
+            { slot: "suit", itemType: suit.ItemType, configurationIndex: 5 },
+            { slot: "primary", itemType: weapon.ItemType },
+        ]);
+        expect(restored?.heavyEquipped).toEqual({ slot: "heavy", itemType: heavy.ItemType, configurationIndex: 101 });
     });
     it("retains reported metadata and provenance through reconciliation and a pack", () => {
         const first = mergeAccountObservations(undefined, readProfileObservations({ GuildId: { $oid: "synthetic-guild" }, PlatformNames: ["PC"],

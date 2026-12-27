@@ -7,6 +7,7 @@ import { getOfferingOwnership } from "../../syndicates/offeringOwnership";
 import { getSyndicatePurchaseDetails } from "../../syndicates/vendorAcquisition";
 import { buildRequirementsSnapshot } from "../../logic/requirementEngine";
 import { deriveCompletedMap } from "../../logic/syndicatePrereqs";
+import { getTrackedStanding, manualSyndicateRankPatch, standingNeededBetweenRanks } from "../standingReconciliation";
 
 const path = "/Lotus/Powersuits/Volt/ShockAugmentCard";
 const id = `mods:${path}`;
@@ -21,6 +22,54 @@ afterEach(() => {
 });
 
 describe("account data across features", () => {
+    it.each([
+        [5, 340_000, 1, 22_000],
+        [-2, -71_000, -1, -22_000],
+        [-1, -25_000, 0, -5_000],
+        [0, -5_000, -2, -5_000],
+        [0, 4_000, -1, 0],
+    ])("clamps an imported balance when editing rank %i (coordinate %i) to rank %i", async (rank, rawStanding, nextRank, expected) => {
+        useTrackerStore.setState({ state: makeDefaultState() });
+        const id = SY.STEEL_MERIDIAN;
+        expect((await useTrackerStore.getState().importProfileViewingDataJson(JSON.stringify({
+            Affiliations: [{ Tag: "SteelMeridianSyndicate", Title: rank, Standing: rawStanding }],
+        }))).ok).toBe(true);
+        const prior = useTrackerStore.getState().state.syndicates.find(row => row.id === id);
+        useTrackerStore.getState().upsertSyndicate({ id, ...manualSyndicateRankPatch(id, prior, nextRank) });
+        expect(useTrackerStore.getState().state.syndicates.find(row => row.id === id)).toMatchObject({
+            rank: nextRank, standing: expected, standingKnown: true, standingSource: "manual", rawStanding,
+        });
+    });
+
+    it("preserves an unresolved imported coordinate without inventing progress after a rank edit", async () => {
+        useTrackerStore.setState({ state: makeDefaultState() });
+        const id = SY.STEEL_MERIDIAN;
+        expect((await useTrackerStore.getState().importProfileViewingDataJson(JSON.stringify({
+            Affiliations: [{ Tag: "SteelMeridianSyndicate", Title: -2, Standing: -72_000 }],
+        }))).ok).toBe(true);
+        const prior = useTrackerStore.getState().state.syndicates.find(row => row.id === id);
+        useTrackerStore.getState().upsertSyndicate({ id, ...manualSyndicateRankPatch(id, prior, -1) });
+        const edited = useTrackerStore.getState().state.syndicates.find(row => row.id === id);
+        expect(edited).toMatchObject({ rank: -1, rawStanding: -72_000, standingKnown: false });
+        expect(getTrackedStanding(edited)).toBeUndefined();
+        expect(standingNeededBetweenRanks(id, -1, getTrackedStanding(edited), 0)).toBeUndefined();
+        expect(standingNeededBetweenRanks(id, -1, -7_000, 0)).toBe(7_000);
+        expect(standingNeededBetweenRanks(id, 0, 0, 1)).toBe(5_000);
+    });
+
+    it("retains the rankless imported balance without applying a rank transition", async () => {
+        useTrackerStore.setState({ state: makeDefaultState() });
+        const id = SY.CEPHALON_SIMARIS;
+        expect((await useTrackerStore.getState().importProfileViewingDataJson(JSON.stringify({
+            Affiliations: [{ Tag: "LibrarySyndicate", Title: 0, Standing: 125_000 }],
+        }))).ok).toBe(true);
+        const prior = useTrackerStore.getState().state.syndicates.find(row => row.id === id);
+        useTrackerStore.getState().upsertSyndicate({ id, ...manualSyndicateRankPatch(id, prior, 1) });
+        expect(useTrackerStore.getState().state.syndicates.find(row => row.id === id)).toMatchObject({
+            rank: 0, standing: 125_000, standingSource: "rankless-wiki",
+        });
+    });
+
     it("normalizes valid coordinates and preserves prior balances when input is inconsistent", async () => {
         const state = makeDefaultState();
         state.syndicates = [{ id: SY.STEEL_MERIDIAN, name: "Steel Meridian", rank: 5,

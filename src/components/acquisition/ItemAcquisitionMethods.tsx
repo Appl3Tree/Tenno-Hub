@@ -309,26 +309,32 @@ const AvailabilityFilterControls = memo(function AvailabilityFilterControls({ av
     updateFilters: (patch: Partial<AcquisitionFilterState>) => void;
 }) {
     return <>
-        <fieldset className="flex flex-wrap gap-x-4">
-            <legend className="sr-only">Availability and progression</legend>
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[color:var(--wf-text)] sm:min-h-[32px]">
-                <input type="checkbox" checked={availabilityPolicy === "farmable_now"} className="accent-[color:var(--wf-accent-primary)]"
-                    onChange={event => updateFilters({ availabilityPolicy: event.target.checked ? "farmable_now" : "all" })} />
-                Farmable now
-            </label>
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[color:var(--wf-text)] sm:min-h-[32px]">
-                <input type="checkbox" checked={excludeVaulted} className="accent-[color:var(--wf-accent-primary)]"
-                    onChange={event => updateFilters({ excludeVaulted: event.target.checked })} />
-                Exclude vaulted
-            </label>
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[color:var(--wf-text)] sm:min-h-[32px]">
-                <input type="checkbox" checked={accessibleOnly} className="accent-[color:var(--wf-accent-primary)]"
-                    onChange={event => updateFilters({ accessibleOnly: event.target.checked })} />
-                Accessible to me
-            </label>
+        <fieldset className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <legend className="sr-only">Route availability and access</legend>
+            <div role="group" aria-label="Route availability" className="flex flex-wrap items-center gap-x-3">
+                <span className="text-[11px] font-semibold text-[color:var(--wf-text-muted)]">Route availability:</span>
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[color:var(--wf-text)] sm:min-h-[32px]">
+                    <input type="checkbox" checked={availabilityPolicy === "farmable_now"} className="accent-[color:var(--wf-accent-primary)]"
+                        onChange={event => updateFilters({ availabilityPolicy: event.target.checked ? "farmable_now" : "all" })} />
+                    Farmable now
+                </label>
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[color:var(--wf-text)] sm:min-h-[32px]">
+                    <input type="checkbox" checked={excludeVaulted} className="accent-[color:var(--wf-accent-primary)]"
+                        onChange={event => updateFilters({ excludeVaulted: event.target.checked })} />
+                    Exclude vaulted
+                </label>
+            </div>
+            <div role="group" aria-label="Access" className="flex flex-wrap items-center gap-x-3">
+                <span className="text-[11px] font-semibold text-[color:var(--wf-text-muted)]">Access:</span>
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-[color:var(--wf-text)] sm:min-h-[32px]">
+                    <input type="checkbox" checked={accessibleOnly} className="accent-[color:var(--wf-accent-primary)]"
+                        onChange={event => updateFilters({ accessibleOnly: event.target.checked })} />
+                    Accessible to me
+                </label>
+            </div>
         </fieldset>
         {accessibleOnly && !hasAccountData && <p className="text-[color:var(--wf-text-muted)]">
-            Without recorded progress, only routes with confirmed absence of requirements match.
+            Without recorded progress, access cannot be verified—only routes with no prerequisites match.
         </p>}
     </>;
 });

@@ -8,10 +8,10 @@
     "scope": "Implement Waves 0 and 1 in a dedicated local checkout. No deployment, production writes, or optional features approved."
   },
   "buildArtifact": {
-    "indexHtmlSha256": "0d1571c31f7da3e311cc699d79150281bb99213871bb4723fabfb0d3b4b7fee3",
-    "distBytesMiB": 265.89,
-    "entryPreloadGzipBytes": 204426,
-    "lockfileSha256": "51f51e7941ae45a984748c0498e57eacec157867b13544bdede2def32e5e4967",
+    "indexHtmlSha256": "a4556d3e58b0171b090c16cc31c0f24bad2c0b6f2d1172b787f616ddc2602b20",
+    "distBytesMiB": 265.93,
+    "entryPreloadGzipBytes": 113766,
+    "lockfileSha256": "2af1383f1e671747e8401bf08f3eb5cb9915d0c2acee5828d1406103bb8a4426",
     "npmAuditProductionVulns": 0,
     "npmAuditAllVulns": 9,
     "entryPreloadGzipBytesPostWave1": 113459,
@@ -39,18 +39,18 @@
       "wave_5": 12
     },
     "byEvidenceStatus": {
-      "confirmed-static": 38,
-      "needs-proof": 27,
+      "confirmed-static": 15,
+      "verified": 36,
+      "needs-proof": 13,
       "blocked": 3,
       "deferred": 1,
-      "observed-live": 2,
-      "measured": 1,
+      "measured": 4,
       "historical": 2,
       "proposal": 4
     },
     "byState": {
-      "open": 42,
-      "verified": 21,
+      "open": 29,
+      "verified": 34,
       "blocked": 3,
       "deferred": 1,
       "in-progress": 2,
@@ -186,8 +186,8 @@
       "persona": "developer",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "command",
       "title": "Run reset clock while editing",
@@ -197,15 +197,16 @@
       ],
       "summary": "A globally focused input can suppress minute tick and reset synchronization, even when the input is unrelated.",
       "acceptance": "Keep the value/selection/focus while crossing daily or weekly boundary. Mark prior occurrence separate, next reset exactly once, applicable request only once.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Replaced focus-paused reset timer with startResetTrackerClock() in resetTrackerTime.ts/WarframeResetTracker.tsx so daily/Monday/monthly rollovers fire even while editing an input, coalescing World State refresh to once per rollover without stealing focus or selection. Verified via resetTrackerRollover.test.ts (3/3) and Playwright wave2 interaction 'DEV-007/QA-006 keyboard calendar and rollover while editing' (selection [true,'braton',0,1], 1 refresh) in docs/master-audit/inventory/wave2-browser-receipt.json."
     },
     {
       "id": "DEV-008",
       "persona": "developer",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "progression",
       "title": "Reconcile Goals totals and selection scope",
@@ -216,15 +217,16 @@
       ],
       "summary": "Test whether any tab-driven derived data changes the all-goals header and whether current/legacy active semantics differ between planners; do not generalize from outer checkout.",
       "acceptance": "Use same goal identity and active contract, verified by personal/requirements/combined tab switch and legacy inactive/absent state. Shared resources, costs and recipe markers reconciled once.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Normalized legacy goal isActive flags via isGoalActive() and normalizeSharedCatalogGoals() across Goals, Requirements, and Relics so active/completed/remaining counts agree across Personal/Requirements/Combined tabs and route handoffs; Goals hero stats stay stable across tab switches. Verified via goalLeafPlan.test.ts (7/7), requirementEngine.test.ts, and Playwright wave2 interaction 'DEV-008/WF-012 shared Foundry stock and stable totals' in docs/master-audit/inventory/wave2-browser-receipt.json."
     },
     {
       "id": "DEV-009",
       "persona": "developer",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "progression-state",
       "title": "Standing ranks and amounts",
@@ -235,15 +237,16 @@
       ],
       "summary": "Manual rank edits and imported balance coordinates need a shared representation, especially negative and rankless standing; do not normalize unknown coordinates.",
       "acceptance": "Rank up/down with old amount beyond new bounds; clear verified labels and specify transformed vs remaining balances; app progress and offers never treat unknown as zero or gated rank as verified.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Centralized syndicate standing reconciliation in standingReconciliation.ts (spendableStandingRange, negative ranks -2/-1 and positive bands, explicit unknown standing when unrecorded rather than 0, and manual-edit vs imported-observation provenance) used across SyndicatesGrid, SyndicateDetailsModal, and AccountProfile; removed unused estimateStandingToMaxRank helper. Verified via standingBoundaries.test.ts, accountIntegration.test.ts, crossFeatureAccount.test.ts, and 576/576 Playwright matrix in docs/master-audit/inventory/wave2-browser-receipt.json."
     },
     {
       "id": "DEV-010",
       "persona": "developer",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "progression",
       "title": "Consistent Mastery and Config presentation",
@@ -256,15 +259,16 @@
       "acceptance": "Test missing, supported, and unknown config indices with helpful label; retain imports safely. MR0, MR30 and LR cases produce correct names/XP; vaulted or parent mastery is not stock.",
       "dependsOn": [
         "WF-003"
-      ]
+      ],
+      "verificationReceipt": "Standardized Mastery Rank and loadout Config A\u2013F presentation across AccountProfile, Dashboard, and Mastery via accountProfileFormatters.ts and equippedObservations.ts (explicit 'Configuration not recorded' vs Config A\u2013F, cold-path Dashboard mastery ring guarded against raw affinity inflation until hydrated). Verified via accountProfileFormatters.test.ts, masteryPlanner.test.ts, and 576/576 Playwright matrix in docs/master-audit/inventory/wave2-browser-receipt.json."
     },
     {
       "id": "DEV-011",
       "persona": "developer",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "progression",
       "title": "Challenge localization and paging",
@@ -274,7 +278,8 @@
       ],
       "summary": "Audit stale count placeholders and page sizes on filter change; achievement provider thresholds can be unknown.",
       "acceptance": "Cell copy doesn't show unresolved placeholders as numbers. Serve known value or disclosed absence; search after paging and category/status toggles reset view size/focus; historical certainty is named.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Resolved challenge localization and canonical identity matching in challengeIdentity.ts and Challenges.tsx with stable pagination/filter state across imported and manual progress. Verified via challengeIdentity.test.ts, accountIntegration.test.ts, and 576/576 Playwright matrix in docs/master-audit/inventory/wave2-browser-receipt.json."
     },
     {
       "id": "DEV-012",
@@ -338,8 +343,8 @@
       "persona": "developer",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "command",
       "title": "World State display and completion parity",
@@ -351,7 +356,8 @@
       ],
       "summary": "Fallback and cross-surface activity sync already exist. Exact snapshot freshness/partial fields and list presence of a source must not reset user completion.",
       "acceptance": "WFCD good, 404/degraded, DE fallback, stale and recovered states show distinct coverage/freshness; done/undo/rollover for each current occurrence agrees on all 3 surfaces.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Unified World State feed status (WFCD live, WFCD degraded, DE official fallback, Stale World State, WFCD recovered) via getWorldStateFeedStatus() across WorldState, NotificationBell, LiveActivitiesCard, and LiveOriginStrip with per-occurrence completion parity and undo across all surfaces. Verified via worldStateCache.test.ts, worldStateOfficialOverlay.test.ts, LiveActivitiesCard.test.ts (4/4), liveBellSummary.test.ts, and Playwright wave2 interaction 'DEV-015 feed status and occurrence completion across surfaces' in docs/master-audit/inventory/wave2-browser-receipt.json."
     },
     {
       "id": "DEV-016",
@@ -521,8 +527,8 @@
       "persona": "designer",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "copy-policy",
       "title": "Consistent Warframe and data terminology",
@@ -533,15 +539,16 @@
       ],
       "summary": "Terms such as R0 vs unknown rank, owned vs mastered, route availability vs access, and import versus sign-in need consistent literal and dynamic wording.",
       "acceptance": "Glossary and exact substitutions; no status given only in tooltip/literal color. Sample catalog/Arcanes/Relics/UI errors both themes/zero and unknown; all same concept labels match.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Aligned Warframe and data provenance terminology across Dashboard, World State, AccountProfile, Syndicates, Mastery, Challenges, Imports, and Handbook (consistent feed-status labels, tracked-estimate disclaimers, manual vs imported labels). Verified via LiveActivitiesCard.test.ts, handbookKnowledgeBase.test.ts (9/9), accountProfileFormatters.test.ts, and 576/576 Playwright matrix in docs/master-audit/inventory/wave2-browser-receipt.json."
     },
     {
       "id": "UX-007",
       "persona": "designer",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "progression-design",
       "title": "Beginner first action and expert details",
@@ -554,7 +561,8 @@
       "acceptance": "Guest can reach next unlock and opt-in import; context links use safe copy/return. Veteran can access exact evidence and failure recovery without a mandatory walkthrough.",
       "dependsOn": [
         "DEV-006"
-      ]
+      ],
+      "verificationReceipt": "Streamlined beginner Dashboard onboarding in Dashboard.tsx, MissionFocus.tsx, and DashboardOnboardingCard.tsx with a single clear next-unlock deep link (#/prereqs?focus=...&from=dashboard), optional local-only profile import link (#/imports?from=dashboard) with Back to Dashboard round-trip, and progressive expert details. Verified via Playwright wave2 interaction 'UX-007 guest next unlock and optional local import' in docs/master-audit/inventory/wave2-browser-receipt.json."
     },
     {
       "id": "UX-008",
@@ -623,8 +631,8 @@
       "persona": "warframe-veteran",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "player-guidance",
       "title": "Correct Intrinsics Mastery XP",
@@ -635,15 +643,16 @@
       ],
       "summary": "Five Railjack and four Duviri disciplines are 50 and 40 ranks, not two 50-rank pools.",
       "acceptance": "At 1,500 XP/rank show 75,000 Railway and 60,000 Duviri / 135,000 total, confirm Handbook and progression math share sourced authority.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Corrected Intrinsics Mastery XP constants in intrinsicsMasteryConstants.ts, masteryEngine.ts, and handbookDeepGuides.tsx to sourced 1,500 XP/rank across 5 Railjack disciplines (75,000 XP) + 4 Duviri disciplines (60,000 XP) = 135,000 XP total. Verified via masteryPlanner.test.ts and handbookKnowledgeBase.test.ts (9/9)."
     },
     {
       "id": "WF-004",
       "persona": "warframe-veteran",
       "tier": "must-fix",
       "priority": "P2",
-      "evidenceStatus": "needs-proof",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "progression-rules",
       "title": "Arbitration and Steel Path guidance parity",
@@ -654,7 +663,8 @@
       ],
       "summary": "Official current Arbitration path is the Equip a Focus Lens Pluto\u2192Eris Junction task, not complete-all-nodes. Check all React views and guides, don't change already-correct gate logic.",
       "acceptance": "Eligible task complete and unrelated nodes incomplete, all unrelated nodes done without task, unknown evidence; exact prerequisite and scope agree across consumer surfaces.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Aligned Arbitration (Pluto -> Eris Junction + Equip a Focus Lens) and Steel Path unlock guidance with Update 39 across Handbook deep guides, FAQs, Star Chart mode metadata, and prerequisite expansion. Verified via handbookKnowledgeBase.test.ts (9/9) and prerequisiteExpansion.test.ts."
     },
     {
       "id": "WF-005",
@@ -682,8 +692,8 @@
       "persona": "warframe-veteran",
       "tier": "must-fix",
       "priority": "P1",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "progression",
       "title": "Mastery \"exact progression\" copy & unrestricted manual override",
@@ -693,15 +703,16 @@
       ],
       "summary": "Mastery claims \"exact progression view\" despite approximate category XP and LR5 cap, and All Unmastered allows silent one-click Mark Mastered on unowned/MR-locked gear without distinguishing R30 vs R40 or manual overrides.",
       "acceptance": "Rename copy to \"tracked progression estimate\" with provenance; gate or explicitly confirm manual overrides on unowned/MR-locked items; add R30 vs R40 display and modular gilding hints.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Replaced 'exact progression' Mastery claims with tracked-estimate wording, exposed R30 vs R40 (5 Forma, 4,000 XP) labels for over-level weapons, and gated manual mastery overrides (single and batch) behind accessible WorkspaceConfirmModal (alertdialog) reporting unowned and MR-locked counts with Escape cancellation. Verified via masteryPlanner.test.ts and Playwright wave2 interaction 'WF-011 mastery override and Rank 40' in docs/master-audit/inventory/wave2-browser-receipt.json."
     },
     {
       "id": "WF-012",
       "persona": "warframe-veteran",
       "tier": "must-fix",
       "priority": "P1",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "progression",
       "title": "Goals Combined list vs Foundry leaf material plan",
@@ -711,7 +722,8 @@
       ],
       "summary": "Combined tab aggregates only personal target quantities + syndicate sacrifice rows, not deduplicated Foundry leaf component deficits, despite shopping-list framing.",
       "acceptance": "Choose and enforce one contract: either flatten active shared-plan leaves into deduplicated net material deficits or rename to \"Target & Syndicate List\" and link cleanly to Farming.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Implemented true deduplicated Foundry leaf-material plan for Goals Combined tab via goalLeafPlan.ts and sharedRequirementEngine.ts, subtracting shared inventory stock across personal goals and syndicate rank sacrifices with used-by attribution and direct Farming routes handoff (approved Option A). Verified via goalLeafPlan.test.ts (7/7), sharedRequirementEngine.test.ts, and Playwright wave2 interaction 'DEV-008/WF-012 shared Foundry stock and stable totals' in docs/master-audit/inventory/wave2-browser-receipt.json."
     },
     {
       "id": "WF-013",
@@ -1145,8 +1157,8 @@
       "persona": "qa-a11y",
       "tier": "high-value-polish",
       "priority": "P2",
-      "evidenceStatus": "confirmed-static",
-      "state": "open",
+      "evidenceStatus": "verified",
+      "state": "verified",
       "wave": 2,
       "owner": "command-accessibility",
       "title": "Calendar timeline independent actions",
@@ -1156,7 +1168,8 @@
       ],
       "summary": "Timeline toggles contain their own Details button; other clickable rows may not be keyboard-reachable.",
       "acceptance": "Each action independent normal buttons/name; open via Enter and touch; Tab and focus target actual row/checkbox instead of vague boundaries.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Separated Reset Tracker calendar row completion toggles from independent 'View details' buttons in resetTrackerCalendar.tsx with accessible modal focus restoration on Escape and non-interactive past-occurrence toggles. Verified via resetTrackerRollover.test.ts (3/3) and Playwright wave2 interaction 'DEV-007/QA-006 keyboard calendar and rollover while editing' in docs/master-audit/inventory/wave2-browser-receipt.json."
     },
     {
       "id": "QA-007",

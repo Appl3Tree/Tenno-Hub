@@ -22,7 +22,7 @@ import { canRevealStarChartLocation, canRevealStarChartRealm } from "./starChart
 import { chartGroups, chartGroupsByKey, chartGroupsByNode, chartNodes, chartPlanets, resolveStarChartLiveLocation } from "./starChart/starChartLocations";
 import { MANUAL_POS, mapScalePos, isInMainMap, buildTabSpecRaw, type ViewBox } from "./starChart/starChartMapData";
 import { buildSourceToItemsIndex } from "./starChart/starChartUtils";
-import { StarChartModal, StarChartModalStyles } from "./starChart/StarChartModal";
+import { StarChartModal } from "./starChart/StarChartModal";
 import StarChartMap from "./starChart/StarChartMap";
 import { StarChartInspector } from "./starChart/StarChartInspector";
 import { getActivityOwnableRewardIds } from "./starChart/starChartRewardLoot";
@@ -520,7 +520,6 @@ export default function StarChart() {
 
     return (
         <div className="min-w-0 space-y-3">
-            <StarChartModalStyles />
             <WorkspaceSection title="Star Chart" subtitle="Find missions, check access, and plan your drops.">
                 {modal ? <WorkspaceAction className="min-h-11" onClick={() => setModal(true)}>Open Map</WorkspaceAction> : <div className="min-w-0 space-y-3">{controls}{body}</div>}
             </WorkspaceSection>
