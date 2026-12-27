@@ -18,6 +18,7 @@ import {
     describeAcquisitionPrerequisite,
     describeItemBalanceRequirement,
     evaluateRoutePlayerAccess,
+    filterRelicFarmingRoutes,
     formatEvidenceAuthorityLabel,
     isCetusDaylightFarmableRoute,
     isRouteExcludedWhenHidingVaulted,
@@ -27,6 +28,8 @@ import {
 } from "../acquisitionPresentation";
 import { ItemAcquisitionMethodsBody } from "../ItemAcquisitionMethods";
 import { loadItemAcquisitionMethodsData } from "../itemAcquisitionMethodsLoader";
+import { loadDossierRoutes } from "../../dossier/dossierPrebuiltProjection";
+import { getActiveAcquisitionManifest } from "../../../domain/items/acquisitionAssetManifest";
 
 const STANDARD = "mods:/Lotus/Upgrades/Mods/Shotgun/WeaponCritChanceMod";
 const FLAWED = "mods:/Lotus/Upgrades/Mods/Shotgun/Beginner/WeaponCritChanceModBeginner";
@@ -964,5 +967,219 @@ describe("ItemAcquisitionMethods blueprint and vendor resolution", () => {
         expect(card.find("a[href^='#search-detail']").text()).toBe("Blunderbuss");
         expect($("select, input, button, details, [role=tab]")).toHaveLength(0);
         expect(card.text()).not.toContain("Iron Wake");
+    });
+
+    it("collapses per-relic refinements in How to Get, defaults Uncommon drops to Flawless, shows Owned + Vaulted/Active badges, and sorts Active then Owned Vaulted then Unowned Vaulted", async () => {
+        stubBucketFetch();
+        const reaperBlade = "items:/Lotus/Types/Recipes/Weapons/WeaponParts/PrimeScytheBlade";
+        const data = await loadItemAcquisitionMethodsData(reaperBlade);
+        expect(data.routes.length).toBe(16);
+
+        // Blank profile: Stock unrecorded, 4 collapsed rows (not 16), Flawless (17%) recommended, Evergreen Axi F6 ranked #1 ahead of Vaulted relics.
+        const blank = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, ...data, catalogId: reaperBlade,
+        })));
+        expect(blank("[aria-live=polite]").text()).toBe("4 routes");
+        expect(blank("h4").text()).toContain("Relic openings · 4");
+        const blankSummaries = blank("details > summary").map((_, node) => blank(node).text()).get();
+        expect(blankSummaries).toHaveLength(4);
+        expect(blankSummaries[0]).toContain("Open Relic: Axi F6");
+        expect(blankSummaries[0]).toContain("Recommended: Flawless (50 traces)");
+        expect(blankSummaries[0]).toContain("Evergreen (Perita)");
+        expect(blankSummaries[0]).toContain("Stock unrecorded");
+        expect(blankSummaries[0]).toContain("17% · of reward table");
+        for (const vaultedRow of blankSummaries.slice(1)) {
+            expect(vaultedRow).toContain("Vaulted");
+            expect(vaultedRow).toContain("Stock unrecorded");
+            expect(vaultedRow).toContain("Recommended: Flawless (50 traces)");
+        }
+
+        // Sparse profile without full inventory snapshot: recorded Meso F2 shows Owned 3, unrecorded Axi F6 stays Stock unrecorded.
+        const mesoIds = getRelicInventoryIds("data:relic/meso/f2");
+        const mesoIntact = mesoIds.find(id => id.endsWith("Bronze"))!;
+        const mesoFlawless = mesoIds.find(id => id.endsWith("Gold"))!;
+        const sparseProgress = {
+            hasAccountData: true,
+            completedPrereqs: {},
+            masteryRank: 15,
+            inventoryCounts: { [mesoIntact]: 2, [mesoFlawless]: 1 },
+        };
+        const sparse = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, ...data, catalogId: reaperBlade, playerProgress: sparseProgress,
+        })));
+        const sparseSummaries = sparse("details > summary").map((_, node) => sparse(node).text()).get();
+        expect(sparseSummaries[0]).toContain("Open Relic: Axi F6");
+        expect(sparseSummaries[0]).toContain("Stock unrecorded");
+        expect(sparseSummaries[1]).toContain("Open Relic: Meso F2");
+        expect(sparseSummaries[1]).toContain("Owned 3");
+        // Void Fissure is not completed in sparseProgress, so real progression gate stays honest.
+        expect(sparse("details").eq(1).text()).toContain("Requirements unverified");
+        expect(sparse("details").eq(1).text()).toContain("Requires Void Fissure");
+
+        // Full snapshot + Void Fissure unlocked + Intact-only Meso F2 stock: Axi F6 shows Owned 0, Meso F2 shows Requirements met across refinements.
+        const stockedProgress = {
+            hasAccountData: true,
+            completedPrereqs: { [PR.ACTIVITY_VOID_FISSURES]: true },
+            masteryRank: 15,
+            hasInventorySnapshot: true,
+            inventoryCounts: { [mesoIntact]: 2 },
+        };
+        const stocked = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, ...data, catalogId: reaperBlade, playerProgress: stockedProgress,
+        })));
+        const stockedSummaries = stocked("details > summary").map((_, node) => stocked(node).text()).get();
+        expect(stockedSummaries[0]).toContain("Open Relic: Axi F6");
+        expect(stockedSummaries[0]).toContain("Evergreen (Perita)");
+        expect(stockedSummaries[0]).toContain("Owned 0");
+        expect(stockedSummaries[1]).toContain("Open Relic: Meso F2");
+        expect(stockedSummaries[1]).toContain("Vaulted");
+        expect(stockedSummaries[1]).toContain("Owned 2");
+        expect(stockedSummaries[2]).toContain("Open Relic: Lith M8");
+        expect(stockedSummaries[2]).toContain("Owned 0");
+        expect(stockedSummaries[3]).toContain("Open Relic: Neo E1");
+        expect(stockedSummaries[3]).toContain("Owned 0");
+
+        // Expanded Meso F2 row lists all 4 refinement odds with Flawless marked Recommended, Intact ×2 owned, and is NOT falsely Locked.
+        const axiDetails = stocked("details").eq(0).text();
+        expect(axiDetails).toContain("Locked");
+        const mesoDetails = stocked("details").eq(1).text();
+        expect(mesoDetails).toContain("Refinement odds · Uncommon slot");
+        expect(mesoDetails).toContain("Intact");
+        expect(mesoDetails).toContain("11% · of reward table");
+        expect(mesoDetails).toContain("×2");
+        expect(mesoDetails).toContain("FlawlessRecommended50 traces");
+        expect(mesoDetails).toContain("Radiant");
+        expect(mesoDetails).toContain("20% · of reward table");
+        expect(mesoDetails).toContain("Consumes 1 × Relic: Meso F2 per opening (+ 50 Void Traces from Intact for Flawless)");
+        expect(mesoDetails).not.toContain("Locked");
+        expect(mesoDetails).toContain("Requirements unverified");
+
+        // Exclude vaulted keeps Active Axi F6 and Intact-owned Meso F2 with its Flawless recommendation and 4-tier breakdown intact.
+        const keptVaulted = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, ...data, catalogId: reaperBlade, playerProgress: stockedProgress,
+            initialFilterState: { excludeVaulted: true },
+        })));
+        expect(keptVaulted("[aria-live=polite]").text()).toBe("2 of 4 routes");
+        const keptSummaries = keptVaulted("details > summary").map((_, node) => keptVaulted(node).text()).get();
+        expect(keptSummaries[0]).toContain("Open Relic: Axi F6");
+        expect(keptSummaries[1]).toContain("Open Relic: Meso F2");
+        expect(keptSummaries[1]).toContain("Recommended: Flawless (50 traces)");
+        expect(keptVaulted("details").eq(1).text()).toContain("Refinement odds · Uncommon slot");
+
+        // When prerequisites are fully known and satisfied, Intact-owned stock marks the collapsed Flawless row Requirements met and passes Accessible to me.
+        const knownPrereqRoutes = data.routes.map(route => ({
+            ...route,
+            prerequisitesDisposition: "known" as const,
+            prerequisites: [{ kind: "other" as const, id: PR.ACTIVITY_VOID_FISSURES }],
+        }));
+        const accessibleVaulted = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, ...data, routes: knownPrereqRoutes, catalogId: reaperBlade, playerProgress: stockedProgress,
+            initialFilterState: { excludeVaulted: true, accessibleOnly: true },
+        })));
+        expect(accessibleVaulted("[aria-live=polite]").text()).toBe("1 of 4 routes");
+        expect(accessibleVaulted("details > summary").text()).toContain("Open Relic: Meso F2");
+        expect(accessibleVaulted("details > summary").text()).toContain("Recommended: Flawless (50 traces)");
+        expect(accessibleVaulted("details").text()).toContain("Requirements met · 2 owned across refinements");
+
+        // Live Prime Resurgence rotates Lith M8 into the farmable bucket ahead of owned Vaulted Meso F2 and keeps it visible when excluding vaulted.
+        const now = Date.now();
+        const resurgenceProgress = {
+            ...stockedProgress,
+            vaultTrader: {
+                active: true,
+                observedAt: new Date(now).toISOString(),
+                activation: new Date(now - 60_000).toISOString(),
+                expiry: new Date(now + 3_600_000).toISOString(),
+                inventory: [{ item: "Lith M8 Relic" }],
+            },
+        };
+        const resurgence = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, ...data, catalogId: reaperBlade, playerProgress: resurgenceProgress,
+            initialFilterState: { excludeVaulted: true },
+        })));
+        const resurgenceSummaries = resurgence("details > summary").map((_, node) => resurgence(node).text()).get();
+        expect(resurgenceSummaries).toHaveLength(3);
+        expect(resurgenceSummaries[0]).toContain("Open Relic: Axi F6");
+        expect(resurgenceSummaries[1]).toContain("Open Relic: Lith M8");
+        expect(resurgenceSummaries[1]).toContain("Prime Resurgence");
+        expect(resurgenceSummaries[2]).toContain("Open Relic: Meso F2");
+        expect(resurgenceSummaries[2]).toContain("Owned 2");
+
+        // Highest-chance sort mode surfaces Radiant (20%) while keeping 4 collapsed rows.
+        const chanceSorted = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, ...data, catalogId: reaperBlade, initialFilterState: { sortMode: "chance_desc" },
+        })));
+        const chanceSummaries = chanceSorted("details > summary").map((_, node) => chanceSorted(node).text()).get();
+        expect(chanceSummaries).toHaveLength(4);
+        expect(chanceSummaries[0]).toContain("Radiant (100 traces) · Best odds");
+        expect(chanceSummaries[0]).toContain("20% · of reward table");
+
+        // Source-name sort mode sorts strictly alphabetically even when Meso F2 is owned.
+        const nameSorted = load(renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false, ...data, catalogId: reaperBlade, playerProgress: stockedProgress,
+            initialFilterState: { sortMode: "source_asc" },
+        })));
+        const nameOrder = nameSorted("details > summary").map((_, node) => nameSorted(node).text()).get();
+        expect(nameOrder[0]).toContain("Open Relic: Axi F6");
+        expect(nameOrder[1]).toContain("Open Relic: Lith M8");
+        expect(nameOrder[2]).toContain("Open Relic: Meso F2");
+        expect(nameOrder[3]).toContain("Open Relic: Neo E1");
+    });
+
+    it("recommends Intact on Common relics and Flawless on Uncommon relics for the same item", async () => {
+        stubBucketFetch();
+        const bratonBp = "items:/Lotus/Types/Recipes/Weapons/BratonPrimeBlueprint";
+        const data = await loadItemAcquisitionMethodsData(bratonBp);
+        const $ = load(renderToStaticMarkup(createElement(AcquisitionRouteList, { routes: data.routes, showAll: true })));
+        const summaries = $("details > summary").map((_, node) => $(node).text()).get();
+        const neoT3 = summaries.find(text => text.includes("Open Relic: Neo T3"));
+        const lithB11 = summaries.find(text => text.includes("Open Relic: Lith B11"));
+        expect(neoT3).toContain("Recommended: Intact (0 traces)");
+        expect(neoT3).toContain("25.33% · of reward table");
+        expect(lithB11).toContain("Recommended: Flawless (50 traces)");
+        expect(lithB11).toContain("17% · of reward table");
+    });
+
+    it("strips circular Void Relic Refinement routes from refined relic dossiers and shows real Intact farming routes instead", async () => {
+        stubBucketFetch();
+        const axiF6Radiant = "items:/Lotus/Types/Game/Projections/T4VoidProjectionFrostPrimeAPlatinum";
+        const data = await loadItemAcquisitionMethodsData(axiF6Radiant);
+        expect(data.error).toBe(false);
+        expect(data.routes.length).toBeGreaterThan(0);
+        expect(data.routes.every(route => route.sourceId !== "data:relic-refinement")).toBe(true);
+        expect(data.refinedRelicNote).toMatchObject({
+            baseRelicName: "Axi F6 Intact",
+            targetRelicName: "Axi F6 Radiant",
+            traceCost: 100,
+        });
+        const html = renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, { loading: false, ...data, catalogId: axiF6Radiant }));
+        expect(html).not.toContain("Void Relic Refinement");
+        expect(html).toContain("Axi F6 Radiant");
+        expect(html).toContain("does not drop directly");
+        expect(html).toContain("100 Void Traces from Intact");
+        expect(html).toContain("Perita");
+
+        // Vaulted refined relic shows no circular refinement routes and surfaces its Vaulted disposition.
+        const lithM8Radiant = "items:/Lotus/Types/Game/Projections/T1VoidProjectionFrostMagVaultAPlatinum";
+        const vaultedData = await loadItemAcquisitionMethodsData(lithM8Radiant);
+        expect(vaultedData.routes).toEqual([]);
+        expect(vaultedData.refinedRelicNote?.baseRelicName).toBe("Lith M8 Intact");
+        const vaultedHtml = renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, { loading: false, ...vaultedData, catalogId: lithM8Radiant }));
+        expect(vaultedHtml).not.toContain("Void Relic Refinement");
+        expect(vaultedHtml).toContain("Lith M8 Radiant");
+        expect(vaultedHtml).toContain("does not drop directly");
+
+        // RelicAcquisitionMethods ("Where to farm" in Relic Planner) strips all 6 circular refinement routes for both active and vaulted relics.
+        const manifest = getActiveAcquisitionManifest();
+        const axiF6AllRoutes = (await Promise.all(getRelicInventoryIds("data:relic/axi/f6").map(id => loadDossierRoutes(id, manifest)))).flat();
+        expect(axiF6AllRoutes.some(route => route.sourceId === "data:relic-refinement")).toBe(true);
+        const axiF6FarmRoutes = filterRelicFarmingRoutes(axiF6AllRoutes);
+        expect(axiF6FarmRoutes.length).toBeGreaterThan(0);
+        expect(axiF6FarmRoutes.every(route => route.sourceId !== "data:relic-refinement")).toBe(true);
+        expect(axiF6FarmRoutes.some(route => route.sourceKind === "mission" || route.sourceKind === "vendor")).toBe(true);
+
+        const lithM8AllRoutes = (await Promise.all(getRelicInventoryIds("data:relic/lith/m8").map(id => loadDossierRoutes(id, manifest)))).flat();
+        expect(lithM8AllRoutes.some(route => route.sourceId === "data:relic-refinement")).toBe(true);
+        expect(filterRelicFarmingRoutes(lithM8AllRoutes)).toEqual([]);
     });
 });

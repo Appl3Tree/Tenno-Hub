@@ -1,12 +1,16 @@
 import { lazy, memo, Suspense, useEffect, useMemo, useState, type MouseEventHandler, type PointerEventHandler, type ReactNode } from "react";
+import type { RelicAvailabilityLabel } from "../../domain/catalog/relicAvailability";
 import { VOID_SURPLUS_SOURCE } from "../../domain/items/voidSurplus";
 import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
 import { useIsMobileViewport } from "../../lib/useIsMobileViewport";
+import type { VaultTrader } from "../../lib/worldStateCache";
 import { useAcquisitionPlayerProgress } from "./useAcquisitionPlayerProgress";
 import {
     ACQUISITION_METHOD_NAMES,
     acquisitionRouteGroup,
+    buildRelicOpeningSummary,
     compareRecommendedAcquisitionRoutes,
+    compareRelicOpeningSummaries,
     describeAcquisitionAction,
     describeAcquisitionCost,
     describeAcquisitionDirection,
@@ -14,8 +18,10 @@ import {
     describeAcquisitionPrerequisite,
     describeAcquisitionRouteTitle,
     describeAcquisitionSource,
+    evaluateRelicOpeningAccess,
     evaluateRoutePlayerAccess,
     getAcquisitionSortRate,
+    getRelicOpeningCollapseKey,
     isAcquisitionPurchase,
     isItemBalancePrerequisite,
     selectPlayerFacingEvidenceLinks,
@@ -24,6 +30,7 @@ import {
     type AcquisitionMethodFilter,
     type AcquisitionRouteGroup,
     type AcquisitionSortMode,
+    type RelicOpeningSummary,
     type RoutePlayerAccess,
     type RoutePlayerProgress,
 } from "./acquisitionPresentation";
@@ -50,6 +57,7 @@ export type RelicMissionStatus = "available" | "unavailable" | "unknown";
 
 type AcquisitionRouteListProps = {
     routes: readonly AcquisitionRoute[];
+    allRelicRoutes?: readonly AcquisitionRoute[];
     query?: string;
     methodFilter?: AcquisitionMethodFilter;
     sortMode?: AcquisitionSortMode;
@@ -77,6 +85,7 @@ type PreparedRoute = {
     group: AcquisitionRouteGroup;
     isBlueprint: boolean;
     blueprintMeta?: string;
+    relicSummary?: RelicOpeningSummary;
 };
 
 type GroupedRoutes = {
@@ -115,15 +124,42 @@ function getRouteAction(item: PreparedRoute): AcquisitionAction {
 }
 
 function matchesRouteQuery(item: PreparedRoute, needle: string): boolean {
-    const { route, source, blueprintMeta } = item;
+    const { route, source, blueprintMeta, relicSummary } = item;
     if (item.searchText === undefined) {
         const { action, destination } = getRouteDirection(item);
         let text = `${action} ${destination} ${source} ${ACQUISITION_METHOD_NAMES[route.sourceKind]} ${route.rewardAlias.value} ${blueprintMeta ?? ""}`;
+        if (relicSummary) {
+            text += ` ${relicSummary.availabilityLabel ?? ""} ${relicSummary.rarity ?? ""} ${relicSummary.recommendation?.tier ?? ""}`;
+            if (relicSummary.stockRecorded && relicSummary.totalOwned > 0) text += " owned";
+            for (const tier of relicSummary.tiers) text += ` ${tier.tier} ${tier.condition}`;
+        }
         for (const gate of route.prerequisites) text += ` ${describeAcquisitionGate(gate)}`;
         item.searchText = `${text} ${route.chance.kind === "conditional" ? route.chance.condition : ""}`.toLowerCase();
     }
     return item.searchText.includes(needle) || (isAcquisitionPurchase(route)
         && (item.purchaseCondition ??= getRouteAction(item).condition.toLowerCase()).includes(needle));
+}
+
+function useLiveVaultTrader(enabled: boolean): VaultTrader | null {
+    const [vaultTrader, setVaultTrader] = useState<VaultTrader | null>(null);
+    useEffect(() => {
+        if (!enabled || typeof window === "undefined") return;
+        let cancelled = false;
+        let unsubscribe: (() => void) | undefined;
+        void import("../../lib/worldStateCache").then((mod) => {
+            if (cancelled) return;
+            const sync = () => {
+                if (!cancelled) setVaultTrader(mod.getWorldStateSnapshot().data?.vaultTrader ?? null);
+            };
+            unsubscribe = mod.subscribeWorldState(sync);
+            sync();
+        }).catch(() => undefined);
+        return () => {
+            cancelled = true;
+            unsubscribe?.();
+        };
+    }, [enabled]);
+    return vaultTrader;
 }
 
 export function AcquisitionRouteList(props: AcquisitionRouteListProps) {
@@ -138,7 +174,7 @@ function AcquisitionRouteListWithStore(props: AcquisitionRouteListProps) {
     return <AcquisitionRouteListInner {...props} progress={progress} />;
 }
 
-function AcquisitionRouteListInner({ routes, query = "", methodFilter = "all", sortMode = "recommended", relicMissionStatus,
+function AcquisitionRouteListInner({ routes, allRelicRoutes, query = "", methodFilter = "all", sortMode = "recommended", relicMissionStatus,
     onResetFilters, onResetFiltersPointerDown, showAll, onShowAllChange, leadRouteId, blueprintRouteIds, progress, toolbar, children }: AcquisitionRouteListProps & { progress: RoutePlayerProgress }) {
     const [uncontrolledShowAll, setUncontrolledShowAll] = useState(false);
     const isMobileViewport = useIsMobileViewport();
@@ -149,33 +185,98 @@ function AcquisitionRouteListInner({ routes, query = "", methodFilter = "all", s
         if (onShowAllChange) onShowAllChange(next);
         else setUncontrolledShowAll(next);
     };
+    const hasRelicOpenings = useMemo(
+        () => routes.some(route => getRelicOpeningCollapseKey(route) !== null),
+        [routes],
+    );
+    const liveVaultTrader = useLiveVaultTrader(hasRelicOpenings && progress.vaultTrader === undefined);
+    const effectiveVaultTrader = progress.vaultTrader ?? liveVaultTrader;
+    const relicInventoryIdsByKey = useMemo(() => {
+        if (!hasRelicOpenings) return null;
+        const sourceRoutes = allRelicRoutes ?? routes;
+        const map = new Map<string, Set<string>>();
+        for (const route of sourceRoutes) {
+            const key = getRelicOpeningCollapseKey(route);
+            if (!key) continue;
+            let ids = map.get(key);
+            if (!ids) {
+                ids = new Set<string>();
+                map.set(key, ids);
+            }
+            if (route.context.baseRelicId) ids.add(route.context.baseRelicId);
+            for (const input of route.inputs) ids.add(input.itemId);
+        }
+        return map;
+    }, [hasRelicOpenings, allRelicRoutes, routes]);
     const prepared = useMemo<PreparedRoute[]>(() => {
-        const canCache = !relicMissionStatus;
+        const canCache = !relicMissionStatus && !hasRelicOpenings;
         if (canCache) {
             const cached = preparedDefaultRoutesCache.get(routes);
             if (cached && cached.blueprintRouteIds === blueprintRouteIds) return cached.prepared;
         }
-        const built = routes.map(route => {
+        const built: PreparedRoute[] = [];
+        const relicGroups = new Map<string, { routes: AcquisitionRoute[]; isBlueprint: boolean; blueprintMeta?: string }>();
+        for (const route of routes) {
             const isBlueprint = Boolean(blueprintRouteIds?.has(route.id));
             const blueprintMeta = isBlueprint ? describeAcquisitionPrerequisite(route.rewardItemId) : undefined;
+            const collapseKey = getRelicOpeningCollapseKey(route);
+            if (collapseKey) {
+                const existing = relicGroups.get(collapseKey);
+                if (existing) {
+                    existing.routes.push(route);
+                } else {
+                    relicGroups.set(collapseKey, { routes: [route], isBlueprint, blueprintMeta });
+                }
+                continue;
+            }
             const source = describeAcquisitionRouteTitle(route);
             const group: AcquisitionRouteGroup = route.sourceKind === "mission" && relicMissionStatus && relicMissionStatus !== "available"
                 ? relicMissionStatus === "unavailable" ? "historical" : "unverified"
                 : acquisitionRouteGroup(route);
-            return { route, source, rate: getAcquisitionSortRate(route), group, isBlueprint, blueprintMeta };
-        });
+            built.push({ route, source, rate: getAcquisitionSortRate(route), group, isBlueprint, blueprintMeta });
+        }
+        for (const [collapseKey, grouped] of relicGroups) {
+            const relicSummary = buildRelicOpeningSummary(
+                grouped.routes,
+                progress,
+                sortMode,
+                relicInventoryIdsByKey?.get(collapseKey),
+                effectiveVaultTrader,
+            );
+            const source = describeAcquisitionRouteTitle(relicSummary.primaryRoute);
+            built.push({
+                route: relicSummary.primaryRoute,
+                source,
+                rate: relicSummary.primaryRate,
+                group: "owned",
+                isBlueprint: grouped.isBlueprint,
+                blueprintMeta: grouped.blueprintMeta,
+                relicSummary,
+            });
+        }
         if (canCache) preparedDefaultRoutesCache.set(routes, { blueprintRouteIds, prepared: built });
         return built;
-    }, [routes, blueprintRouteIds, relicMissionStatus]);
+    }, [routes, blueprintRouteIds, relicMissionStatus, hasRelicOpenings, progress, sortMode, relicInventoryIdsByKey, effectiveVaultTrader]);
     const ordered = useMemo<GroupedRoutes>(() => {
-        const canCache = sortMode === "recommended" && !relicMissionStatus;
+        const canCache = sortMode === "recommended" && !relicMissionStatus && !hasRelicOpenings;
         if (canCache) {
             const cached = orderedDefaultRoutesCache.get(routes);
             if (cached && cached.blueprintRouteIds === blueprintRouteIds && cached.leadRouteId === leadRouteId) return cached.grouped;
         }
-        const sorted = [...prepared].sort((a, b) => (sortMode === "recommended" ? compareRecommendedAcquisitionRoutes(a.route, b.route, a.rate, b.rate)
-            : sortMode === "chance_desc" ? b.rate - a.rate : 0)
-            || ROUTE_COLLATOR.compare(a.source, b.source) || ROUTE_COLLATOR.compare(a.route.id, b.route.id));
+        const sorted = [...prepared].sort((a, b) => {
+            if (a.relicSummary && b.relicSummary) {
+                const byRelic = compareRelicOpeningSummaries(a.relicSummary, b.relicSummary, sortMode);
+                if (byRelic) return byRelic;
+            } else {
+                const byRoute = sortMode === "recommended"
+                    ? compareRecommendedAcquisitionRoutes(a.route, b.route, a.rate, b.rate)
+                    : sortMode === "chance_desc"
+                        ? b.rate - a.rate
+                        : 0;
+                if (byRoute) return byRoute;
+            }
+            return ROUTE_COLLATOR.compare(a.source, b.source) || ROUTE_COLLATOR.compare(a.route.id, b.route.id);
+        });
         const direct: Record<AcquisitionRouteGroup, PreparedRoute[]> = {
             current: [], owned: [], limited: [], platform: [], unverified: [], historical: [],
         };
@@ -191,7 +292,7 @@ function AcquisitionRouteListInner({ routes, query = "", methodFilter = "all", s
         const grouped: GroupedRoutes = { lead, direct, blueprint, market, total: sorted.length };
         if (canCache) orderedDefaultRoutesCache.set(routes, { blueprintRouteIds, leadRouteId, grouped });
         return grouped;
-    }, [prepared, routes, sortMode, leadRouteId, blueprintRouteIds, relicMissionStatus]);
+    }, [prepared, routes, sortMode, leadRouteId, blueprintRouteIds, relicMissionStatus, hasRelicOpenings]);
     const filtered = useMemo<GroupedRoutes>(() => {
         const needle = query.trim().toLowerCase();
         if (!needle && methodFilter === "all") return ordered;
@@ -356,11 +457,54 @@ function Chevron() {
     return CHEVRON_EL;
 }
 
-function ActionLabel({ action, meta, lead }: { action: AcquisitionAction; meta?: string; lead?: boolean }) {
+const RELIC_BADGE_TONE: Record<RelicAvailabilityLabel, string> = {
+    Active: "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]",
+    "Evergreen (Perita)": "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]",
+    "Prime Resurgence": "border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]",
+    "Available via Palladino": "border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]",
+    Baro: "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]",
+    Vaulted: "border-[color:var(--wf-warning)]/35 bg-[color:var(--wf-warning-soft)]/70 text-[color:var(--wf-warning)]",
+    Retired: "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] text-[color:var(--wf-text-muted)]",
+    "Availability unverified": "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] text-[color:var(--wf-text-muted)]",
+};
+
+function describeRelicSummarySubtitle(relicSummary: RelicOpeningSummary): string {
+    const { primaryTier, recommendation, tiers } = relicSummary;
+    const tracePart = primaryTier.traces !== null ? ` (${primaryTier.traces.toLocaleString()} traces)` : "";
+    if (tiers.length > 1 && recommendation && primaryTier.isRecommended) {
+        return `Recommended: ${primaryTier.tier}${tracePart}`;
+    }
+    if (tiers.length > 1) {
+        return `${primaryTier.tier}${tracePart} · Best odds`;
+    }
+    return primaryTier.tier === "Unrefinable" ? "Unrefinable" : `${primaryTier.tier}${tracePart}`;
+}
+
+function RelicStatusPills({ summary }: { summary: RelicOpeningSummary }) {
+    const ownedTone = summary.stockRecorded && summary.totalOwned > 0
+        ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
+        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]/80 text-[color:var(--wf-text-muted)]";
+    return <span className="mt-1 flex flex-wrap items-center gap-1.5">
+        {summary.availabilityLabel && (
+            <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold leading-none ${RELIC_BADGE_TONE[summary.availabilityLabel]}`}>
+                {summary.availabilityLabel}
+            </span>
+        )}
+        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold leading-none tabular-nums ${ownedTone}`}>
+            {summary.stockRecorded ? `Owned ${summary.totalOwned.toLocaleString()}` : "Stock unrecorded"}
+        </span>
+    </span>;
+}
+
+function ActionLabel({ action, meta, lead, relicSummary }: {
+    action: AcquisitionAction; meta?: string; lead?: boolean; relicSummary?: RelicOpeningSummary;
+}) {
+    const subtitle = relicSummary ? describeRelicSummarySubtitle(relicSummary) : action.destination;
     return <span className="min-w-0 flex-1 leading-tight">
         {lead && <span className="mb-1 inline-block rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[color:var(--wf-accent-text)]">Lead route</span>}
         <span className="block break-words font-semibold text-[color:var(--wf-text-strong)]">{action.action}</span>
-        {action.destination && <span className="block break-words text-[11px] text-[color:var(--wf-text-muted)]">{action.destination}</span>}
+        {subtitle && <span className="block break-words text-[11px] text-[color:var(--wf-text-muted)]">{subtitle}</span>}
+        {relicSummary && <RelicStatusPills summary={relicSummary} />}
         {meta && <span className="block text-[11px] text-[color:var(--wf-text-muted)] [overflow-wrap:anywhere]">{meta}</span>}
     </span>;
 }
@@ -376,21 +520,27 @@ const RouteRow = memo(function RouteRow({ item, progress, group, lead = false, h
     const [opened, setOpened] = useState(typeof window === "undefined");
     // The summary and evidence are unchanged when a query simply hides this row.
     const contents = useMemo(() => {
-        const { route, blueprintMeta } = item;
+        const { route, blueprintMeta, relicSummary } = item;
         const action = getRouteAction(item);
-        const access = opened || progress.hasAccountData || progress.inventoryCounts ? evaluateRoutePlayerAccess(route, progress) : undefined;
+        const access = opened || progress.hasAccountData || progress.inventoryCounts
+            ? (relicSummary ? evaluateRelicOpeningAccess(relicSummary, progress) : evaluateRoutePlayerAccess(route, progress))
+            : undefined;
         const gate = lead ? route.prerequisites[0] : undefined;
-        const requirement = access?.status === "locked" ? `Locked · ${access.missingLabels[0]}`
-            : gate ? `Requires ${describeAcquisitionGate(gate)}` : undefined;
+        const relicLockedGate = relicSummary && access?.status === "locked" && relicSummary.totalOwned > 0
+            ? access.missingLabels[0] : undefined;
+        const requirement = relicSummary
+            ? (relicLockedGate ? `Locked · ${relicLockedGate}` : gate ? `Requires ${describeAcquisitionGate(gate)}` : undefined)
+            : access?.status === "locked" ? `Locked · ${access.missingLabels[0]}`
+                : gate ? `Requires ${describeAcquisitionGate(gate)}` : undefined;
         const meta = blueprintMeta && requirement ? `${blueprintMeta} · ${requirement}` : blueprintMeta ?? requirement;
         return <>
-            <summary className={lead ? `${ROW_TRIGGER} py-2.5` : ROW_TRIGGER} onClick={opened ? undefined : () => setOpened(true)}>
+            <summary className={lead || relicSummary ? `${ROW_TRIGGER} py-2` : ROW_TRIGGER} onClick={opened ? undefined : () => setOpened(true)}>
                 {methodIconEl(route.sourceKind)}
-                <ActionLabel action={action} meta={meta} lead={lead} />
+                <ActionLabel action={action} meta={meta} lead={lead} relicSummary={relicSummary} />
                 <RouteMetric condition={action.condition} />
                 {CHEVRON_EL}
             </summary>
-            {opened && access && <RouteDetails route={route} action={action} access={access} group={group} />}
+            {opened && access && <RouteDetails route={route} action={action} access={access} group={group} relicSummary={relicSummary} />}
         </>;
     }, [item, progress, group, lead, opened]);
     return <details
@@ -470,8 +620,8 @@ function SalvageRegionalLocations({ route }: { route: AcquisitionRoute }) {
     </details>;
 }
 
-function RouteDetails({ route, action, access, group = acquisitionRouteGroup(route) }: {
-    route: AcquisitionRoute; action: AcquisitionAction; access: RoutePlayerAccess; group?: AcquisitionRouteGroup;
+function RouteDetails({ route, action, access, group = acquisitionRouteGroup(route), relicSummary }: {
+    route: AcquisitionRoute; action: AcquisitionAction; access: RoutePlayerAccess; group?: AcquisitionRouteGroup; relicSummary?: RelicOpeningSummary;
 }) {
     const purchase = isAcquisitionPurchase(route);
     const basis = purchase ? "per purchase" : "per completion";
@@ -491,11 +641,61 @@ function RouteDetails({ route, action, access, group = acquisitionRouteGroup(rou
         {group !== "current" && group !== "owned" && <p>{GROUP_HEADINGS[group]}</p>}
         {route.tradeEligibility === "untradable" && <p>Untradeable.</p>}
         {route.tradeEligibility === "part-or-bp-only" && <p>Only the blueprint or parts are tradeable.</p>}
+        {relicSummary && relicSummary.tiers.length > 1 && (
+            <div className="space-y-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]/70 p-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-semibold text-[color:var(--wf-text-strong)]">
+                        Refinement odds{relicSummary.rarity ? ` · ${relicSummary.rarity} slot` : ""}
+                    </p>
+                    {relicSummary.availabilityLabel && (
+                        <span className="text-[11px] text-[color:var(--wf-text-muted)]">{relicSummary.availabilityLabel}</span>
+                    )}
+                </div>
+                {relicSummary.recommendation && (
+                    <p className="text-[11px] text-[color:var(--wf-text-muted)]">{relicSummary.recommendation.reason}</p>
+                )}
+                <ul aria-label="Refinement odds" className="divide-y divide-[color:var(--wf-border-subtle)]/70 text-[11px]">
+                    {relicSummary.tiers.map((tierRow) => (
+                        <li key={tierRow.tier} className="flex flex-wrap items-center justify-between gap-2 py-1">
+                            <span className="flex flex-wrap items-center gap-1.5 font-medium text-[color:var(--wf-text-strong)]">
+                                <span>{tierRow.tier}</span>
+                                {tierRow.isRecommended && (
+                                    <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[color:var(--wf-accent-text)]">
+                                        Recommended
+                                    </span>
+                                )}
+                                {tierRow.traces !== null && (
+                                    <span className="font-normal tabular-nums text-[color:var(--wf-text-muted)]">
+                                        {tierRow.traces.toLocaleString()} traces
+                                    </span>
+                                )}
+                            </span>
+                            <span className="flex items-center gap-2.5 tabular-nums">
+                                {relicSummary.stockRecorded && (
+                                    <span className={tierRow.owned > 0 ? "font-semibold text-[color:var(--wf-accent-text)]" : "text-[color:var(--wf-text-muted)]"}>
+                                        ×{tierRow.owned.toLocaleString()}
+                                    </span>
+                                )}
+                                <span className="font-semibold text-[color:var(--wf-text-strong)]">{tierRow.condition}</span>
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        )}
         {group === "owned" && <p>Open an owned relic in a matching Void Fissure and collect Reactant.</p>}
-        {route.refinementCostFromIntact != null && <p className="tabular-nums">{route.refinementCostFromIntact.toLocaleString()} Void Traces from Intact</p>}
+        {!relicSummary && route.refinementCostFromIntact != null && <p className="tabular-nums">{route.refinementCostFromIntact.toLocaleString()} Void Traces from Intact</p>}
         {route.rewardDurationSeconds !== undefined && <p className="tabular-nums">Applied effect · {route.rewardDurationSeconds % 3600 === 0
             ? `${(route.rewardDurationSeconds / 3600).toLocaleString()} hours` : `${route.rewardDurationSeconds.toLocaleString()} seconds`}</p>}
-        {route.inputs.map(input => <p key={input.itemId} className="break-words tabular-nums">
+        {relicSummary && relicSummary.tiers.length > 1 ? (
+            <p className="break-words tabular-nums">
+                <span className="font-medium text-[color:var(--wf-text)]">Consumes </span>
+                1 × {describeAcquisitionSource(relicSummary.sourceId)} per opening
+                {relicSummary.primaryTier.traces && relicSummary.primaryTier.traces > 0
+                    ? ` (+ ${relicSummary.primaryTier.traces.toLocaleString()} Void Traces from Intact for ${relicSummary.primaryTier.tier})`
+                    : ""}
+            </p>
+        ) : route.inputs.map(input => <p key={input.itemId} className="break-words tabular-nums">
             <span className="font-medium text-[color:var(--wf-text)]">Consumes </span>
             {input.count.toLocaleString()} × {describeAcquisitionPrerequisite(input.itemId)} {basis}
         </p>)}
@@ -505,7 +705,11 @@ function RouteDetails({ route, action, access, group = acquisitionRouteGroup(rou
         </p>)}
         {access.status !== "no-prerequisites" && <div className="border-t border-[color:var(--wf-border-subtle)] pt-1.5">
             <p className="font-semibold text-[color:var(--wf-text-strong)]">
-                {access.status === "accessible" ? "Requirements met" : access.status === "locked" ? "Locked" : "Requirements unverified"}
+                {access.status === "accessible"
+                    ? (relicSummary
+                        ? `Requirements met · ${relicSummary.totalOwned.toLocaleString()} owned across refinements`
+                        : "Requirements met")
+                    : access.status === "locked" ? "Locked" : "Requirements unverified"}
             </p>
             <ul>{route.prerequisites.map((gate, index) => {
                 const balance = isItemBalancePrerequisite(gate);

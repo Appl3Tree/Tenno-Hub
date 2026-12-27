@@ -125,7 +125,7 @@ const index = unpackProjectedDossierAssets({ length: ${count}, async at(bucket) 
     return shard[bucket % ${DOSSIER_CHECKSUM_SHARD_SIZE}];
 } }, ${JSON.stringify(DOSSIER_PROJECTION_ASSET_DIR)});
 export const { classifyDossierRouteAvailability, getAcquisitionSourceDisplayLabel, getAcquisitionProgressionLabel, getAcquisitionItemDisplayName,
-    getAcquisitionItemDetailRef, getLoadedDossierSummary, isDossierVaultedRelic, loadDossierSummary, loadDossierRoutes,
+    getAcquisitionItemDetailRef, getLoadedDossierSummary, isDossierVaultedRelic, getDossierRelicAvailabilityLabel, loadDossierSummary, loadDossierRoutes,
     loadDossierRecipes, loadDossierDisposition } = createProjectedDossierAssets(index, ${projectionManifest.schemaVersion}, ${JSON.stringify(projectionManifest.acquisitionManifestVersion)}, ${JSON.stringify(projection.progressionLabels)});`;
         },
         generateBundle() {

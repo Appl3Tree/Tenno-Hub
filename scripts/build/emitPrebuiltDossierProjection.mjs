@@ -11,6 +11,7 @@ import {
     getAcquisitionItemDisplayName,
     getAcquisitionProgressionLabel,
     getAcquisitionSourceDisplayLabel,
+    getDossierRelicAvailabilityLabel,
     isDossierVaultedRelic,
 } from "../../src/components/dossier/dossierPrebuiltProjection.ts";
 import { deriveAcquisitionSourceLabel, dossierBucketForPath } from "../../src/components/dossier/projectedDossierAssets.ts";
@@ -38,7 +39,7 @@ function itemRef(id) {
 }
 
 const buckets = Array.from({ length: DOSSIER_PROJECTION_BUCKET_COUNT }, (_, bucket) => ({
-    schemaVersion: DOSSIER_PROJECTION_SCHEMA, bucket, summaries: {}, acquisition: {}, itemRefs: {}, sourceLabels: {}, routeAvailability: {}, vaultedRelicIds: new Set(),
+    schemaVersion: DOSSIER_PROJECTION_SCHEMA, bucket, summaries: {}, acquisition: {}, itemRefs: {}, sourceLabels: {}, routeAvailability: {}, vaultedRelicIds: new Set(), relicAvailability: {},
 }));
 const progressionLabels = {};
 
@@ -82,6 +83,8 @@ function includeRouteLabels(bucket, route) {
     addSourceLabel(bucket, route.context.nodeId);
     const relicId = route.context.baseRelicId ?? route.rewardItemId;
     if (isDossierVaultedRelic(relicId)) bucket.vaultedRelicIds.add(relicId);
+    const relicLabel = getDossierRelicAvailabilityLabel(relicId);
+    if (relicLabel) bucket.relicAvailability[relicId] = relicLabel;
     for (const input of route.inputs) addItemRef(bucket, input.itemId);
     for (const cost of route.costs) addItemRef(bucket, cost.currencyId);
     for (const gate of route.prerequisites) includeGate(bucket, gate);

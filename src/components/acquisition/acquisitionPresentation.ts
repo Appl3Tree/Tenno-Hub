@@ -1,16 +1,28 @@
+import type { RelicAvailabilityLabel } from "../../domain/catalog/relicAvailability";
 import { FACTION_INITIATIONS, FACTION_SIGIL_RANKS } from "../../domain/catalog/syndicates/factionAugmentRanks";
 import { getAcquisitionCurrencyDisplayName } from "../../domain/items/acquisitionCurrencies";
+import { LITH_G12_PAIRS } from "../../domain/items/lithG12Identity";
 import type { ItemAcquisitionDisposition } from "../../domain/items/itemAcquisitionDispositions";
 import type { AcquisitionAvailability } from "../../domain/items/routeAvailabilityClassification";
 import { CETUS_DAYLIGHT_WINDOW, getThumperResourceFaction } from "../../domain/items/thumperResourceAccess";
 import type { AcquisitionRoute, CraftingPrerequisite, SourceEvidence } from "../../domain/items/normalizedFarmingData";
+import {
+    recommendRefinement,
+    REFINEMENT_DEFINITIONS,
+    type RefinementRecommendation,
+    type RefinementTier,
+    type RelicRarity,
+} from "../../domain/logic/relicEfficiency";
 import type { RequirementRecipe } from "../../domain/logic/sharedRequirementEngine";
 import { JUDGEMENT_POINTS_ITEM_ID, parseItemBalanceGateId, resolveItemBalanceGate } from "../../domain/logic/itemBalanceGate";
+import type { VaultTrader } from "../../lib/worldStateCache";
+import { isFreshTimedWorldStateEntry } from "../../lib/worldStateFreshness";
 import {
     classifyDossierRouteAvailability,
     getAcquisitionItemDisplayName,
     getAcquisitionProgressionLabel,
     getAcquisitionSourceDisplayLabel,
+    getDossierRelicAvailabilityLabel,
     isDossierVaultedRelic,
 } from "../dossier/dossierPrebuiltProjection";
 import { dedupeAcquisitionRoutes } from "./groupAcquisitionRoutes";
@@ -529,6 +541,9 @@ export type RoutePlayerProgress = {
     completedPrereqs: Readonly<Record<string, boolean>>;
     masteryRank: number | null;
     inventoryCounts?: Readonly<Record<string, number>>;
+    hasInventorySnapshot?: boolean;
+    quantitySources?: Readonly<Record<string, unknown>>;
+    vaultTrader?: VaultTrader | null;
 };
 
 function masteryMinimum(gate: CraftingPrerequisite): number | undefined {
@@ -808,4 +823,301 @@ export function summarizeAcquisitionRoutes(
         reconciledCountLabel,
         actionSummary,
     };
+}
+
+export const RELIC_REFINEMENT_SOURCE_ID = "data:relic-refinement";
+
+/** Remove circular Void Relic Refinement routes from player-facing relic farming tables. */
+export function filterRelicFarmingRoutes(routes: readonly AcquisitionRoute[]): AcquisitionRoute[] {
+    return [
+        ...new Map(
+            routes
+                .filter(route => route.sourceId !== RELIC_REFINEMENT_SOURCE_ID)
+                .map(route => [route.id, route]),
+        ).values(),
+    ];
+}
+
+const RELIC_SOURCE_KEY_RE = /^data:relic\/(lith|meso|neo|axi|vanguard)\/([a-z0-9]+)$/i;
+const VARZIA_RELIC_NAME_RE = /\b(Lith|Meso|Neo|Axi|Vanguard)\s+([A-Za-z0-9]+)\s+Relic\b/i;
+
+const REFINEMENT_BY_CONTEXT: Readonly<Record<string, RefinementTier>> = {
+    intact: "Intact",
+    exceptional: "Exceptional",
+    flawless: "Flawless",
+    radiant: "Radiant",
+};
+const REFINEMENT_ORDER: Readonly<Record<RefinementTier | "Unrefinable", number>> = {
+    Intact: 0,
+    Exceptional: 1,
+    Flawless: 2,
+    Radiant: 3,
+    Unrefinable: 4,
+};
+const REFINEMENT_TRACES: Readonly<Record<RefinementTier, number>> = {
+    Intact: 0,
+    Exceptional: 25,
+    Flawless: 50,
+    Radiant: 100,
+};
+const RELIC_RARITIES: readonly RelicRarity[] = ["Common", "Uncommon", "Rare"];
+
+export type RelicRefinementTierRow = {
+    tier: RefinementTier | "Unrefinable";
+    route: AcquisitionRoute;
+    rate: number;
+    condition: string;
+    traces: number | null;
+    itemId: string | undefined;
+    owned: number;
+    isRecommended: boolean;
+};
+
+export type RelicOpeningSummary = {
+    sourceId: string;
+    baseRelicId: string;
+    primaryRoute: AcquisitionRoute;
+    primaryTier: RelicRefinementTierRow;
+    primaryRate: number;
+    rarity: RelicRarity | null;
+    recommendation: RefinementRecommendation | null;
+    availabilityLabel: RelicAvailabilityLabel | undefined;
+    isFarmableNow: boolean;
+    stockRecorded: boolean;
+    totalOwned: number;
+    tiers: readonly RelicRefinementTierRow[];
+};
+
+export function getRelicOpeningCollapseKey(route: AcquisitionRoute): string | null {
+    if (route.sourceKind !== "relic" || !route.context.baseRelicId) return null;
+    return `${route.sourceId}|${route.context.baseRelicId}|${route.rewardItemId}`;
+}
+
+export function countCollapsedAcquisitionRoutes(routes: readonly AcquisitionRoute[]): number {
+    const seenRelics = new Set<string>();
+    let total = 0;
+    for (const route of routes) {
+        const key = getRelicOpeningCollapseKey(route);
+        if (key) {
+            if (seenRelics.has(key)) continue;
+            seenRelics.add(key);
+        }
+        total += 1;
+    }
+    return total;
+}
+
+export function isFarmableRelicAvailabilityLabel(label: RelicAvailabilityLabel | undefined): boolean {
+    return label === "Active"
+        || label === "Evergreen (Perita)"
+        || label === "Available via Palladino"
+        || label === "Prime Resurgence"
+        || label === "Baro";
+}
+
+function isRelicInLivePrimeResurgence(sourceId: string, vaultTrader: VaultTrader | null | undefined): boolean {
+    if (!isFreshTimedWorldStateEntry(vaultTrader)) return false;
+    const match = RELIC_SOURCE_KEY_RE.exec(sourceId);
+    if (!match) return false;
+    const targetKey = `${match[1]!.toLowerCase()} ${match[2]!.toLowerCase()}`;
+    return (vaultTrader?.inventory ?? []).some((item) => {
+        const offerMatch = VARZIA_RELIC_NAME_RE.exec(item.item ?? item.uniqueName ?? "");
+        return Boolean(offerMatch && `${offerMatch[1]!.toLowerCase()} ${offerMatch[2]!.toLowerCase()}` === targetKey);
+    });
+}
+
+export function resolveRelicOpeningAvailabilityLabel(
+    route: AcquisitionRoute,
+    vaultTrader?: VaultTrader | null,
+): RelicAvailabilityLabel | undefined {
+    if (route.sourceKind !== "relic") return undefined;
+    if (isRelicInLivePrimeResurgence(route.sourceId, vaultTrader)) return "Prime Resurgence";
+    const relicId = route.context.baseRelicId ?? route.rewardItemId;
+    return relicId ? getDossierRelicAvailabilityLabel(relicId) : undefined;
+}
+
+export function inferRelicRouteRarity(routes: readonly AcquisitionRoute[]): RelicRarity | null {
+    const samples: Array<{ tier: RefinementTier; value: number }> = [];
+    for (const route of routes) {
+        const tier = route.context.refinement ? REFINEMENT_BY_CONTEXT[route.context.refinement] : undefined;
+        if (!tier || route.chance.kind !== "known") continue;
+        samples.push({ tier, value: route.chance.value });
+    }
+    if (samples.length === 0) return null;
+    let bestRarity: RelicRarity | null = null;
+    let bestError = Infinity;
+    for (const rarity of RELIC_RARITIES) {
+        let error = 0;
+        for (const sample of samples) {
+            const def = REFINEMENT_DEFINITIONS.find(entry => entry.tier === sample.tier);
+            if (!def) continue;
+            error += Math.abs(sample.value - def.rates[rarity]);
+        }
+        const meanError = error / samples.length;
+        if (meanError < bestError) {
+            bestError = meanError;
+            bestRarity = rarity;
+        }
+    }
+    return bestError <= 0.02 ? bestRarity : null;
+}
+
+function expandRelicInventoryIds(itemId: string | undefined): readonly string[] {
+    if (!itemId) return [];
+    const pair = LITH_G12_PAIRS.find(entry => entry.primary === itemId || entry.alternate === itemId);
+    return pair ? [pair.primary, pair.alternate] : [itemId];
+}
+
+function readRelicInventoryIdStock(
+    progress: RoutePlayerProgress,
+    itemId: string | undefined,
+): { recorded: boolean; owned: number } {
+    const ids = expandRelicInventoryIds(itemId);
+    if (ids.length === 0) return { recorded: false, owned: 0 };
+    const counts = progress.inventoryCounts;
+    const sources = progress.quantitySources;
+    let recorded = progress.hasInventorySnapshot === true;
+    let owned = 0;
+    for (const id of ids) {
+        if (counts && Object.hasOwn(counts, id)) {
+            recorded = true;
+            owned += Math.max(0, Math.floor(Number(counts[id] ?? 0) || 0));
+        } else if (sources && Object.hasOwn(sources, id)) {
+            recorded = true;
+        }
+    }
+    return { recorded, owned };
+}
+
+export function buildRelicOpeningSummary(
+    routes: readonly AcquisitionRoute[],
+    progress: RoutePlayerProgress,
+    sortMode: AcquisitionSortMode,
+    extraInventoryIds?: ReadonlySet<string>,
+    vaultTrader?: VaultTrader | null,
+): RelicOpeningSummary {
+    const rarity = inferRelicRouteRarity(routes);
+    const recommendation = rarity ? recommendRefinement(rarity) : null;
+    const tiers: RelicRefinementTierRow[] = routes.map((route) => {
+        const tier: RefinementTier | "Unrefinable" = route.context.refinement && REFINEMENT_BY_CONTEXT[route.context.refinement]
+            ? REFINEMENT_BY_CONTEXT[route.context.refinement]!
+            : "Unrefinable";
+        const rate = getAcquisitionSortRate(route);
+        const condition = describeAcquisitionAction(route).condition;
+        const itemId = route.inputs[0]?.itemId;
+        const traces = tier === "Unrefinable" ? null : (route.refinementCostFromIntact ?? REFINEMENT_TRACES[tier]);
+        const stock = readRelicInventoryIdStock(progress, itemId);
+        return {
+            tier,
+            route,
+            rate,
+            condition,
+            traces,
+            itemId,
+            owned: stock.owned,
+            isRecommended: Boolean(recommendation && tier === recommendation.tier),
+        };
+    }).sort((a, b) => REFINEMENT_ORDER[a.tier] - REFINEMENT_ORDER[b.tier] || b.rate - a.rate);
+
+    const countedIds = new Set<string>();
+    let totalOwned = 0;
+    let stockRecorded = progress.hasInventorySnapshot === true;
+    const addOwnedId = (rawId: string | undefined) => {
+        for (const id of expandRelicInventoryIds(rawId)) {
+            if (countedIds.has(id)) continue;
+            countedIds.add(id);
+            const counts = progress.inventoryCounts;
+            const sources = progress.quantitySources;
+            if (counts && Object.hasOwn(counts, id)) {
+                stockRecorded = true;
+                totalOwned += Math.max(0, Math.floor(Number(counts[id] ?? 0) || 0));
+            } else if (sources && Object.hasOwn(sources, id)) {
+                stockRecorded = true;
+            }
+        }
+    };
+    for (const tier of tiers) addOwnedId(tier.itemId);
+    addOwnedId(routes[0]!.context.baseRelicId);
+    if (extraInventoryIds) {
+        for (const id of extraInventoryIds) addOwnedId(id);
+    }
+
+    const highestRateTier = tiers.reduce((best, candidate) => {
+        if (candidate.rate !== best.rate) return candidate.rate > best.rate ? candidate : best;
+        return (candidate.traces ?? Infinity) < (best.traces ?? Infinity) ? candidate : best;
+    }, tiers[0]!);
+    const recommendedTier = recommendation ? tiers.find(entry => entry.tier === recommendation.tier) : undefined;
+    const primaryTier = sortMode === "chance_desc" ? highestRateTier : (recommendedTier ?? highestRateTier);
+
+    const effectiveVaultTrader = progress.vaultTrader ?? vaultTrader ?? null;
+    const availabilityLabel = resolveRelicOpeningAvailabilityLabel(primaryTier.route, effectiveVaultTrader);
+    return {
+        sourceId: primaryTier.route.sourceId,
+        baseRelicId: primaryTier.route.context.baseRelicId ?? "",
+        primaryRoute: primaryTier.route,
+        primaryTier,
+        primaryRate: primaryTier.rate,
+        rarity,
+        recommendation,
+        availabilityLabel,
+        isFarmableNow: isFarmableRelicAvailabilityLabel(availabilityLabel),
+        stockRecorded,
+        totalOwned,
+        tiers,
+    };
+}
+
+/** Evaluate access for a collapsed relic opening across any owned refinement copy plus route prerequisites. */
+export function evaluateRelicOpeningAccess(
+    summary: RelicOpeningSummary,
+    progress: RoutePlayerProgress,
+): RoutePlayerAccess {
+    const route = summary.primaryRoute;
+    const unknownRequirements = route.prerequisitesDisposition === "unknown" || route.prerequisitesDisposition === "partially-known";
+    const missing = new Set<string>();
+    let locked = false;
+    if (summary.totalOwned < 1) {
+        missing.add(describeAcquisitionSource(summary.sourceId));
+        if (summary.stockRecorded) locked = true;
+    }
+    for (const gate of route.prerequisites) {
+        let completed: boolean | undefined;
+        if (progress.hasAccountData) {
+            completed = progress.completedPrereqs[gate.id];
+            const mastery = masteryMinimum(gate);
+            const balanceGate = resolveItemBalanceGate(gate) ?? parseItemBalanceGateId(gate.id);
+            if (mastery !== undefined && progress.masteryRank !== null) {
+                completed = progress.masteryRank >= mastery;
+            } else if (balanceGate) {
+                const balance = progress.inventoryCounts?.[balanceGate.itemId]
+                    ?? (balanceGate.itemId === JUDGEMENT_POINTS_ITEM_ID ? progress.inventoryCounts?.["currency:judgement-points"] : undefined);
+                if (balanceGate.minimum === 0 || balance !== undefined) completed = (balance ?? 0) >= balanceGate.minimum;
+            }
+        }
+        if (completed !== true) missing.add(describeAcquisitionGate(gate));
+        if (completed === false) locked = true;
+    }
+    const unverified = unknownRequirements || missing.size > 0;
+    return { status: locked ? "locked" : unverified ? "requirements-unverified" : "accessible", missingLabels: [...missing] };
+}
+
+function relicPriorityBucket(summary: RelicOpeningSummary): number {
+    if (summary.isFarmableNow) return 0;
+    if (summary.totalOwned > 0) return 1;
+    return 2;
+}
+
+/** Rank relic openings: Active/Rotational first, then Owned Vaulted, then unowned Vaulted (tie-broken by drop %). */
+export function compareRelicOpeningSummaries(
+    a: RelicOpeningSummary,
+    b: RelicOpeningSummary,
+    sortMode: AcquisitionSortMode,
+): number {
+    if (sortMode === "source_asc") return 0;
+    if (sortMode === "chance_desc") return b.primaryRate - a.primaryRate;
+    const byBucket = relicPriorityBucket(a) - relicPriorityBucket(b);
+    if (byBucket) return byBucket;
+    const byRate = b.primaryRate - a.primaryRate;
+    if (byRate) return byRate;
+    return b.totalOwned - a.totalOwned;
 }

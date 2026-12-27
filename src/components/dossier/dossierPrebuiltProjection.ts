@@ -6,7 +6,8 @@ import { loadEntityDetail } from "../../domain/catalog/entityDetailsLoader";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { isOverLevelWeapon } from "../../domain/catalog/overLevelWeapons";
 import { getPrimeAvailabilityStatus, isItemPrime } from "../../domain/catalog/primeAvailability";
-import { getRelicAvailabilityStatus } from "../../domain/catalog/relicAvailability";
+import { formatRelicAvailabilityLabel, getRelicAvailabilityStatus, type RelicAvailabilityLabel } from "../../domain/catalog/relicAvailability";
+import { getReconciledRelicAvailabilityStatus } from "../../domain/logic/acquisitionAvailability";
 import { getWeaponCatalog, type WeaponEntry } from "../../domain/catalog/weaponCatalog";
 import type { ReadableAcquisitionManifest } from "../../domain/items/acquisitionAssetManifest";
 import {
@@ -111,6 +112,12 @@ export function getAcquisitionProgressionLabel(id: string): string | undefined {
 export function isDossierVaultedRelic(id: string): boolean {
     const key = getRelicKeyForInventoryId(id);
     return key !== undefined && getRelicAvailabilityStatus(key, false) === "vaulted";
+}
+
+export function getDossierRelicAvailabilityLabel(id: string): RelicAvailabilityLabel | undefined {
+    const key = getRelicKeyForInventoryId(id);
+    if (!key) return undefined;
+    return formatRelicAvailabilityLabel(getReconciledRelicAvailabilityStatus(key, null), key);
 }
 
 export function getAcquisitionItemDisplayName(id: string): string | undefined {

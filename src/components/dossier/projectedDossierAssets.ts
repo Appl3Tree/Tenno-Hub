@@ -1,4 +1,5 @@
 import { evaluateCatalogRecordEligibility, formatPlayerAuthoritativeDisposition } from "../../domain/catalog/acquisitionEligibility";
+import type { RelicAvailabilityLabel } from "../../domain/catalog/relicAvailability";
 import {
     fetchVerifiedAcquisitionAssetJson, getActiveAcquisitionManifest, resolveAcquisitionAssetUrl,
     type AcquisitionAssetReaderDescriptor, type ReadableAcquisitionManifest,
@@ -28,6 +29,7 @@ type DossierProjectionBucket = {
     sourceLabels: Record<string, string>;
     routeAvailability?: Record<string, AcquisitionAvailability>;
     vaultedRelicIds: string[];
+    relicAvailability?: Record<string, RelicAvailabilityLabel>;
 };
 
 export function dossierBucketForPath(id: string, bucketCount: number): number {
@@ -139,6 +141,7 @@ export function createProjectedDossierAssets(
     const knownSourceLabels: Record<string, string> = Object.create(null);
     const verifiedRouteAvailability = new WeakMap<AcquisitionRoute, AcquisitionAvailability>();
     const vaultedRelicIds = new Set<string>();
+    const knownRelicAvailability: Record<string, RelicAvailabilityLabel> = Object.create(null);
 
     function loadBucket(bucket: number, version = getActiveAcquisitionManifest().manifestVersion): Promise<DossierProjectionBucket> {
         if (version !== manifestVersion) return Promise.reject(new Error("Dossier metadata does not match this build's acquisition manifest."));
@@ -158,6 +161,7 @@ export function createProjectedDossierAssets(
                 for (const id in raw.itemRefs) knownItemRefs.set(id, raw.itemRefs[id]!);
                 Object.assign(knownSourceLabels, raw.sourceLabels);
                 for (const id of raw.vaultedRelicIds) vaultedRelicIds.add(id);
+                if (raw.relicAvailability) Object.assign(knownRelicAvailability, raw.relicAvailability);
                 loaded.set(bucket, raw);
                 return raw;
             }).finally(() => pending.delete(bucket));
@@ -194,6 +198,8 @@ export function createProjectedDossierAssets(
             return known ? { kind: ITEM_REF_KINDS[known[1]], id: known[2] ?? id.slice(id.indexOf(":") + 1) } : null;
         },
         isDossierVaultedRelic: (id: string) => vaultedRelicIds.has(id),
+        getDossierRelicAvailabilityLabel: (id: string): RelicAvailabilityLabel | undefined =>
+            knownRelicAvailability[id] ?? (vaultedRelicIds.has(id) ? "Vaulted" : undefined),
         getLoadedDossierSummary(ref: SearchDetailRef): DossierSummaryEntry | null | undefined {
             if (getActiveAcquisitionManifest().manifestVersion !== manifestVersion) return undefined;
             const doc = loaded.get(dossierBucketForPath(ref.id, bucketCount));

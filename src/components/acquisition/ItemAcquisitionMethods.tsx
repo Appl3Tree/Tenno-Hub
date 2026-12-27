@@ -15,8 +15,12 @@ import { useAcquisitionPlayerProgress } from "./useAcquisitionPlayerProgress";
 import { useCetusDaylight } from "./useCetusDaylight";
 import {
     ACQUISITION_METHOD_NAMES,
+    buildRelicOpeningSummary,
+    countCollapsedAcquisitionRoutes,
+    evaluateRelicOpeningAccess,
     evaluateRoutePlayerAccess,
     formatEvidenceAuthorityLabel,
+    getRelicOpeningCollapseKey,
     isAcquisitionPurchase,
     isAuthoritativeAcquisitionEvidenceUrl,
     isCetusDaylightFarmableRoute,
@@ -25,6 +29,7 @@ import {
     selectLeadAcquisitionRouteId,
     type AcquisitionMethodFilter,
     type AcquisitionSortMode,
+    type RelicOpeningSummary,
     type RoutePlayerProgress,
 } from "./acquisitionPresentation";
 import { dedupeAcquisitionRoutes } from "./groupAcquisitionRoutes";
@@ -32,6 +37,7 @@ import {
     getCachedItemAcquisitionMethodsData,
     loadItemAcquisitionMethodsData,
     type ItemAcquisitionMethodsData,
+    type RefinedRelicAcquisitionNote,
 } from "./itemAcquisitionMethodsLoader";
 
 const LINK_CLASS = "inline-flex min-h-11 touch-manipulation items-center font-medium text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:text-[color:var(--wf-text-strong)] sm:min-h-[32px]";
@@ -192,15 +198,45 @@ export function AcquisitionWorkbench({ routes, blueprintRouteIds, recipes = EMPT
     const cetusDaylight = useCetusDaylight(needsCetusDaylight);
     const availableRoutes = useMemo(() => {
         if (availabilityPolicy === "all" && !excludeVaulted && !accessibleOnly) return routes;
+        let relicSummaryByKey: Map<string, RelicOpeningSummary> | null = null;
+        if (excludeVaulted || accessibleOnly) {
+            const grouped = new Map<string, AcquisitionRoute[]>();
+            for (const route of routes) {
+                const key = getRelicOpeningCollapseKey(route);
+                if (!key) continue;
+                const list = grouped.get(key);
+                if (list) list.push(route);
+                else grouped.set(key, [route]);
+            }
+            if (grouped.size > 0) {
+                relicSummaryByKey = new Map();
+                for (const [key, familyRoutes] of grouped) {
+                    relicSummaryByKey.set(key, buildRelicOpeningSummary(familyRoutes, progress, sortMode));
+                }
+            }
+        }
         return routes.filter(route => {
             if (availabilityPolicy === "farmable_now" &&
                 ((!missionAvailable && route.sourceKind === "mission") || !isRouteFarmableNow(route, cetusDaylight))) return false;
-            if (excludeVaulted && isRouteExcludedWhenHidingVaulted(route, progress)) return false;
+            const collapseKey = relicSummaryByKey ? getRelicOpeningCollapseKey(route) : null;
+            const familySummary = collapseKey ? relicSummaryByKey?.get(collapseKey) : undefined;
+            if (excludeVaulted) {
+                if (familySummary) {
+                    const excluded = !familySummary.isFarmableNow
+                        && isRouteExcludedWhenHidingVaulted(route, progress)
+                        && familySummary.totalOwned < 1;
+                    if (excluded) return false;
+                } else if (isRouteExcludedWhenHidingVaulted(route, progress)) {
+                    return false;
+                }
+            }
             if (!accessibleOnly) return true;
-            const { status } = evaluateRoutePlayerAccess(route, progress);
+            const { status } = familySummary
+                ? evaluateRelicOpeningAccess(familySummary, progress)
+                : evaluateRoutePlayerAccess(route, progress);
             return status === "accessible" || status === "no-prerequisites";
         });
-    }, [routes, availabilityPolicy, excludeVaulted, accessibleOnly, missionAvailable, progress, cetusDaylight]);
+    }, [routes, availabilityPolicy, excludeVaulted, accessibleOnly, missionAvailable, progress, cetusDaylight, sortMode]);
     const leadRouteId = useMemo(() => {
         if (sortMode !== "recommended") return undefined;
         const candidates = missionAvailable ? availableRoutes : availableRoutes.filter(route => route.sourceKind !== "mission");
@@ -222,8 +258,11 @@ export function AcquisitionWorkbench({ routes, blueprintRouteIds, recipes = EMPT
         onFilterStateChange?.(next);
     }, [onFilterStateChange]);
 
+    const collapsedTotalRoutes = useMemo(() => countCollapsedAcquisitionRoutes(routes), [routes]);
+
     return <AcquisitionRouteList
         routes={availableRoutes}
+        allRelicRoutes={routes}
         query={query}
         methodFilter={methodFilter}
         sortMode={sortMode}
@@ -244,7 +283,7 @@ export function AcquisitionWorkbench({ routes, blueprintRouteIds, recipes = EMPT
         blueprintRouteIds={blueprintRouteIds}
         playerProgress={progress}
         toolbar={{
-            totalRoutes: routes.length,
+            totalRoutes: collapsedTotalRoutes,
             toggle: <button ref={filterToggleRef} type="button" aria-expanded={filtersOpen} aria-controls={filterId}
                 className={`inline-flex min-h-11 shrink-0 items-center px-2 font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] sm:min-h-[32px] ${filtersActive ? "underline underline-offset-2" : ""}`}
                 onClick={() => updateFilters({ filtersOpen: !filtersOpen })}>
@@ -350,6 +389,7 @@ type BodyProps = DossierFilterProps & DispositionNavigationProps & {
     blueprintRoutes: readonly AcquisitionRoute[];
     recipes: readonly RequirementRecipe[];
     adversaryWrapper?: AdversaryBlueprintWrapperInfo | null;
+    refinedRelicNote?: RefinedRelicAcquisitionNote | null;
     disposition?: ItemAcquisitionDisposition | null;
     catalogId?: string;
     sourceScoped?: boolean;
@@ -357,7 +397,7 @@ type BodyProps = DossierFilterProps & DispositionNavigationProps & {
 };
 
 export function ItemAcquisitionMethodsBody({ loading, error, partialError, failedBlueprintIds, errorMessage, onRetry, routes, blueprintRoutes,
-    recipes, adversaryWrapper, disposition, catalogId, sourceScoped, initialFilterState, onFilterStateChange, playableVariants, onNavigate, playerProgress }: BodyProps) {
+    recipes, adversaryWrapper, refinedRelicNote, disposition, catalogId, sourceScoped, initialFilterState, onFilterStateChange, playableVariants, onNavigate, playerProgress }: BodyProps) {
     const eligibility = useMemo(() => catalogId ? evaluateCatalogRecordEligibility(catalogId) : null, [catalogId]);
     const resolved = useMemo(
         () => resolveAcquisitionRoutes(routes, blueprintRoutes),
@@ -378,6 +418,15 @@ export function ItemAcquisitionMethodsBody({ loading, error, partialError, faile
                 Internal Foundry delivery record for {adversaryWrapper.weaponName} (built weapon — not a standalone Blueprint reward)
             </p>
             <p className="break-words">{adversaryWrapper.rationale} <a href={adversaryWrapper.wikiUrl} target="_blank" rel="noreferrer" className={LINK_CLASS}>Warframe Wiki</a></p>
+        </div>}
+        {refinedRelicNote && <div className="mb-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/70 px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">
+            <p className="break-words">
+                <span className="font-semibold text-[color:var(--wf-text-strong)]">{refinedRelicNote.targetRelicName}</span> does not drop directly.
+                {" "}Farm <span className="font-medium text-[color:var(--wf-text)]">{refinedRelicNote.baseRelicName}</span>
+                {refinedRelicNote.traceCost !== null
+                    ? `, then refine at the Void Relic Segment (${refinedRelicNote.traceCost.toLocaleString()} Void Traces from Intact).`
+                    : ", then refine at the Void Relic Segment."}
+            </p>
         </div>}
         {loading && <p role="status" className="text-xs text-[color:var(--wf-text-muted)]">Loading acquisition methods…</p>}
         {(error || partialFailure) && <div role="alert" className="flex flex-wrap items-start gap-2 border border-[color:var(--wf-border-subtle)] px-3 py-2 text-xs">
@@ -504,6 +553,7 @@ function ItemAcquisitionMethodsContent({ catalogId, sourceIds, defaultExpanded =
                 blueprintRoutes={data?.blueprintRoutes ?? EMPTY_METHODS.blueprintRoutes}
                 recipes={data?.recipes ?? EMPTY_METHODS.recipes}
                 adversaryWrapper={adversaryWrapper}
+                refinedRelicNote={data?.refinedRelicNote}
                 disposition={data?.disposition}
                 catalogId={catalogId}
                 sourceScoped={sourceIds !== undefined}

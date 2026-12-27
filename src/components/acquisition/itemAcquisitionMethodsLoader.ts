@@ -16,18 +16,38 @@ import type { RequirementRecipe } from "../../domain/logic/sharedRequirementEngi
 import { parseSearchDetailHash } from "../../domain/search/searchDetailHash";
 import { canonicalizeVendorSourceId } from "../../domain/syndicates/vendorSourceCanonical";
 import { loadDossierDisposition, loadDossierRecipes, loadDossierRoutes, loadDossierSummary } from "../dossier/dossierPrebuiltProjection";
+import { RELIC_REFINEMENT_SOURCE_ID } from "./acquisitionPresentation";
+
+export type RefinedRelicAcquisitionNote = {
+    baseRelicId: string;
+    baseRelicName: string;
+    targetRelicName: string;
+    traceCost: number | null;
+};
 
 export type ItemAcquisitionMethodsData = {
     routes: readonly AcquisitionRoute[];
     blueprintRoutes: readonly AcquisitionRoute[];
     recipes: readonly RequirementRecipe[];
     adversaryWrapper?: AdversaryBlueprintWrapperInfo | null;
+    refinedRelicNote?: RefinedRelicAcquisitionNote | null;
     disposition?: ItemAcquisitionDisposition | null;
     error: boolean;
     partialError: boolean;
     failedBlueprintIds: string[];
     errorMessage?: string;
 };
+
+function extractRefinedRelicNote(refinementRows: readonly AcquisitionRoute[]): RefinedRelicAcquisitionNote | null {
+    const intactRow = refinementRows.find(row => row.inputs.some(input => /Bronze$/i.test(input.itemId)))
+        ?? refinementRows[0];
+    const baseRelicId = intactRow?.inputs[0]?.itemId;
+    if (!intactRow || !baseRelicId) return null;
+    const targetRelicName = intactRow.rewardAlias.value.trim();
+    const baseRelicName = targetRelicName.replace(/\s+(Exceptional|Flawless|Radiant)$/i, " Intact");
+    const traceCost = intactRow.costs.find(cost => cost.amount !== null)?.amount ?? null;
+    return { baseRelicId, baseRelicName, targetRelicName, traceCost };
+}
 
 type VersionedMethodsData = ItemAcquisitionMethodsData & { requestVersion: string };
 
@@ -139,8 +159,26 @@ async function loadMethods(
     ]);
     const recipes = recipeResult.status === "fulfilled" ? recipeResult.value : [];
     let error = routeResult.status === "rejected" || recipeResult.status === "rejected";
-    const rows = routeResult.status === "fulfilled" ? routeResult.value
+    const rawRows = routeResult.status === "fulfilled" ? routeResult.value
         : routeResult.reason instanceof EndoRewardLoadError ? routeResult.reason.routes : [];
+    const allowRefinement = Boolean(filter?.has(RELIC_REFINEMENT_SOURCE_ID));
+    const refinementRows = allowRefinement ? [] : rawRows.filter(row => row.sourceId === RELIC_REFINEMENT_SOURCE_ID);
+    let rows = allowRefinement ? rawRows : rawRows.filter(row => row.sourceId !== RELIC_REFINEMENT_SOURCE_ID);
+    let refinedRelicNote: RefinedRelicAcquisitionNote | null = null;
+    let dispositionLookupId = routeRequestId;
+    if (!allowRefinement && rows.length === 0 && refinementRows.length > 0) {
+        const note = extractRefinedRelicNote(refinementRows);
+        if (note) {
+            refinedRelicNote = note;
+            dispositionLookupId = note.baseRelicId;
+            try {
+                const baseRows = await loadDossierRoutes(note.baseRelicId, manifest);
+                rows = baseRows.filter(row => row.sourceId !== RELIC_REFINEMENT_SOURCE_ID);
+            } catch {
+                error = true;
+            }
+        }
+    }
     const routes = filter ? rows.filter(row => filter.has(row.sourceId)) : rows;
 
     const blueprintRoutes: AcquisitionRoute[] = [];
@@ -179,7 +217,7 @@ async function loadMethods(
     // A source-scoped dossier cannot establish that an item has no global acquisition methods.
     if (!filter && !error && !partialError && rows.length === 0 && recipes.length === 0) {
         try {
-            disposition = await loadDossierDisposition(routeRequestId, manifest);
+            disposition = await loadDossierDisposition(dispositionLookupId, manifest);
         } catch (reason) {
             error = true;
             errorMessage = reason instanceof Error ? reason.message : "Failed to load acquisition disposition.";
@@ -191,6 +229,7 @@ async function loadMethods(
         blueprintRoutes,
         recipes,
         adversaryWrapper,
+        ...(refinedRelicNote ? { refinedRelicNote } : {}),
         disposition,
         error,
         partialError,

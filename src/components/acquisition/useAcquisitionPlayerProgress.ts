@@ -18,6 +18,8 @@ export type AccountProgressPresence = {
     steelPathNodes?: Record<string, boolean>;
     railjackIntrinsics?: Record<string, number>;
     counts: Record<string, number>;
+    hasInventorySnapshot?: boolean;
+    quantitySources?: Readonly<Record<string, unknown>>;
 };
 
 export function hasRecordedAccountProgress(profile: AccountProgressPresence | null | undefined): boolean {
@@ -31,7 +33,9 @@ export function hasRecordedAccountProgress(profile: AccountProgressPresence | nu
         (profile.nodes && Object.keys(profile.nodes).length) ||
         (profile.steelPathNodes && Object.keys(profile.steelPathNodes).length) ||
         (profile.railjackIntrinsics && Object.keys(profile.railjackIntrinsics).length) ||
-        Object.keys(profile.counts).length,
+        profile.hasInventorySnapshot ||
+        Object.keys(profile.counts).length ||
+        (profile.quantitySources && Object.keys(profile.quantitySources).length),
     );
 }
 
@@ -89,16 +93,28 @@ export function useAcquisitionPlayerProgress(override?: RoutePlayerProgress): Ro
         steelPathNodes: state.missions.steelPathNodeCompleted,
         railjackIntrinsics: state.intrinsics?.railjack,
         counts: state.inventory.counts,
+        hasInventorySnapshot: "hasInventorySnapshot" in state.inventory && state.inventory.hasInventorySnapshot === true,
+        quantitySources: state.inventory.quantitySources,
     }), true);
     const deriveReady = useSyncExternalStore(subscribeDeriveReady, getDeriveReadySnapshot, getDeriveReadySnapshot);
     const progress = useMemo((): RoutePlayerProgress => {
         if (override) return override;
         if (!profile || !hasRecordedAccountProgress(profile)) return NO_PROGRESS;
-        const { masteryRank, prereqs, syndicates, nodes, steelPathNodes, railjackIntrinsics, counts, observations } = profile;
+        const {
+            masteryRank, prereqs, syndicates, nodes, steelPathNodes, railjackIntrinsics,
+            counts, observations, hasInventorySnapshot, quantitySources,
+        } = profile;
         const completedPrereqs = deriveReady && cachedDeriveCompletedMap
             ? cachedDeriveCompletedMap(prereqs, syndicates, masteryRank, nodes, railjackIntrinsics, counts, observations, steelPathNodes)
             : prereqs;
-        return { hasAccountData: true, masteryRank, completedPrereqs, inventoryCounts: counts };
+        return {
+            hasAccountData: true,
+            masteryRank,
+            completedPrereqs,
+            inventoryCounts: counts,
+            ...(hasInventorySnapshot ? { hasInventorySnapshot: true } : {}),
+            ...(quantitySources ? { quantitySources } : {}),
+        };
     }, [override, profile, deriveReady]);
 
     const needsDerivation = !override && progress.hasAccountData && !deriveReady;

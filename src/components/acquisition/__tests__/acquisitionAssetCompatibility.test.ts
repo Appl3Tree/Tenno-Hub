@@ -492,7 +492,9 @@ describe("acquisition asset compatibility", () => {
         const current = fixture("availability-projection", [route(STANDARD, "current"), route(STANDARD, "retired")]);
         setActiveAcquisitionManifestForTesting(current.manifest);
         const bucket = dossierBucketForPath(STANDARD, DOSSIER_PROJECTION_BUCKET_COUNT);
-        const json = JSON.stringify({ schemaVersion: DOSSIER_PROJECTION_SCHEMA, bucket, summaries: {}, itemRefs: {}, sourceLabels: {}, vaultedRelicIds: [],
+        const json = JSON.stringify({ schemaVersion: DOSSIER_PROJECTION_SCHEMA, bucket, summaries: {}, itemRefs: {}, sourceLabels: {},
+            vaultedRelicIds: ["items:/Lotus/Types/Game/Projections/LegacyVaultedBronze"],
+            relicAvailability: { "items:/Lotus/Types/Game/Projections/T4VoidProjectionFrostPrimeABronze": "Evergreen (Perita)" },
             routeAvailability: { retired: "retired" },
             acquisition: { [STANDARD]: { routeCatalogId: STANDARD, hasBucketRoutes: true } },
         });
@@ -509,6 +511,9 @@ describe("acquisition asset compatibility", () => {
             ["current", "permanent"], ["retired", "retired"],
         ]);
         expect(projected.classifyDossierRouteAvailability(route(STANDARD, "current"))).toBe("unknown");
+        expect(projected.getDossierRelicAvailabilityLabel("items:/Lotus/Types/Game/Projections/T4VoidProjectionFrostPrimeABronze")).toBe("Evergreen (Perita)");
+        expect(projected.getDossierRelicAvailabilityLabel("items:/Lotus/Types/Game/Projections/LegacyVaultedBronze")).toBe("Vaulted");
+        expect(projected.getDossierRelicAvailabilityLabel("items:/Lotus/Types/Items/MiscItems/Forma")).toBeUndefined();
     });
 
     it("consumes an early bootstrap fetch once, verifies its digest, and reloads cleanly on mismatch", async () => {

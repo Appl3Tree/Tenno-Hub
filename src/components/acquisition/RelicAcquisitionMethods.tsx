@@ -4,6 +4,7 @@ import type { RelicAvailabilityStatus } from "../../domain/catalog/relicAvailabi
 import { getRelicInventoryIds } from "../../domain/items/relicInventory";
 import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
 import { loadDossierRoutes } from "../dossier/dossierPrebuiltProjection";
+import { filterRelicFarmingRoutes } from "./acquisitionPresentation";
 import { AcquisitionWorkbench } from "./ItemAcquisitionMethods";
 
 const statusText: Record<RelicAvailabilityStatus, string> = {
@@ -27,17 +28,17 @@ function RelicAcquisitionMethodsContent({ relicKey, availability }: RelicAcquisi
     const [routes, setRoutes] = useState<readonly AcquisitionRoute[] | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(false);
-    const [tier, name] = relicKey.toLowerCase().split(/\s+/);
     async function toggle() {
         setExpanded(!expanded);
         if (expanded || (routes && !error) || loading) return;
         setLoading(true);
         setError(false);
         try {
+            const [tier, name] = relicKey.toLowerCase().split(/\s+/);
             const ids = tier && name ? getRelicInventoryIds(`data:relic/${tier}/${name}`) : [];
             const manifest = getActiveAcquisitionManifest();
             const lists = await Promise.all(ids.map(id => loadDossierRoutes(id, manifest)));
-            setRoutes([...new Map(lists.flat().map(route => [route.id, route])).values()]);
+            setRoutes(filterRelicFarmingRoutes(lists.flat()));
         } catch {
             setError(true);
         } finally {
@@ -53,7 +54,13 @@ function RelicAcquisitionMethodsContent({ relicKey, availability }: RelicAcquisi
         {expanded && <>
             {loading && <p className="text-xs">Loading acquisition methods…</p>}
             {error && <p role="alert" className="text-xs">Methods could not be loaded. Close and reopen to retry.</p>}
-            {routes?.length === 0 && <p className="text-xs">No structured acquisition methods are recorded.</p>}
+            {routes?.length === 0 && (
+                <p className="text-xs text-[color:var(--wf-text-muted)]">
+                    {availability === "vaulted" || availability === "retired"
+                        ? "No active mission or vendor farming methods — owned copies can still be opened and refined."
+                        : "No structured acquisition methods are recorded."}
+                </p>
+            )}
             {routes && routes.length > 0 && <AcquisitionWorkbench routes={routes} relicMissionStatus={missionStatus} />}
         </>}
     </div>;
