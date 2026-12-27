@@ -5,7 +5,7 @@
   "implementationDecisions": {
     "SEC-004": "Retire the World State proxy. Cut over the client to public/official feeds first; keep the Worker available for one release window and prove zero traffic before decommissioning.",
     "WF-012": "Goals Combined will show the true deduplicated net Foundry leaf-material plan. Implementation stays in Wave 2.",
-    "scope": "Implemented Waves 0 through 5 plus user-approved optional roadmap items OPT-001 through OPT-004 on main (off 17d37415). GitHub Pages publishing workflows (deploy.yml, refresh-warframe-data.yml) remain disabled_manually until hardened firestore.rules (format 2) are deployed to Firebase project tenno-hub."
+    "scope": "Waves 0–5 and approved OPT-001–OPT-004 landed on main. The Firestore format 2 cutover was verified before Pages publishing resumed; see productionRelease."
   },
   "buildArtifact": {
     "indexHtmlSha256": "8458ec8aa3f1e4dd7ee59a2b7d4c545004f0152c3099779c7f023ce69cab3bc8",
@@ -16,6 +16,30 @@
     "npmAuditAllVulns": 0,
     "entryPreloadGzipBytesPostWave1": 113459,
     "distBytesMiBPostWave1": 265.92
+  },
+  "productionRelease": {
+    "commit": "6ff1dce59bd0e1416ba085d9940e12bb224136ff",
+    "pagesRunId": 52068680867,
+    "pagesRunNumber": 1115,
+    "pagesConclusion": "success",
+    "hostedCheckUtc": "2026-12-27T06:35:13.317Z",
+    "hostedBuildId": "6ff1dce",
+    "hostedIndexHtmlSha256": "1579ef0daf74783e4d95671c821929594384e83feb6f97e97b0564201149f2b7",
+    "hostedAcquisitionManifestSha256": "7e214d9e6585eb0f442f7c2ebb3d07d49734d4f1ac320fc405892f0f10dd8551",
+    "hostedDossierProjectionSha256": "cff936a3a91266816a6f4458bf0ba4d74981df92dc081ed94eca23b12cf7a637",
+    "firestoreProject": "tenno-hub",
+    "firestoreRuleset": "projects/tenno-hub/rulesets/fe96437e-c71b-4ede-b1cd-d977f6bedb7c",
+    "firestoreRulesNormalizedSha256": "26c081cc8d1f0e26d51ebb4d494ffd81605f60ab98228bed1d69f43a8fe953b0",
+    "firestoreRulesAndIndexesDeployedBeforePages": true,
+    "scheduledDataRefreshState": "active",
+    "browserE2ERunId": 52068680750,
+    "browserE2EConclusion": "success",
+    "accountIntegrationRunId": 52068680748,
+    "accountIntegrationConclusion": "success",
+    "farmingPlannerRunId": 52068680791,
+    "farmingPlannerConclusion": "failure",
+    "farmingPlannerFailure": "Regeneration differs from the approved checked-in artifacts. The route payload is unchanged, but the curated source fingerprint and derived route-access / inventory projections drift. The regenerated files were not published: an independent Pass B attempt failed the pinned evidence gates.",
+    "smokeScope": "Hosted guest Dashboard opened Guided Track and switched to Returning Tenno without showing protected era labels. No authenticated production cloud writes; QA-010 remains on its staging gate."
   },
   "counts": {
     "total": 78,
@@ -45,11 +69,11 @@
       "deferred": 1
     },
     "byState": {
-      "verified": 67,
+      "verified": 68,
       "in-progress": 1,
       "blocked": 3,
       "deferred": 1,
-      "verified-client-infra-hold": 6
+      "verified-client-infra-hold": 5
     }
   },
   "items": [
@@ -1408,7 +1432,7 @@
       "tier": "must-fix",
       "priority": "P1",
       "evidenceStatus": "verified",
-      "state": "verified-client-infra-hold",
+      "state": "verified",
       "wave": 0,
       "owner": "account-privacy",
       "title": "Isolate Google Drive OAuth/file refs across Firebase user switches & harden Firestore snapshot integrity/erasure",
@@ -1424,7 +1448,7 @@
       "dependsOn": [
         "SEC-005"
       ],
-      "verificationReceipt": "SEC-007A: googleDrive.ts isolates OAuth token/epoch/appProperties (opaque hashed thScope, no plain UID) per Hub scope, fixes PATCH parents omission, adds Forget vs Disconnect, and ExportImport.tsx clears UI/async restores on scope switch (22/22 Drive/ExportImport tests pass, 0 ESLint errors). SEC-007B: firestore.rules + firebaseRuntime.ts upgrade to format 2 revision-bound chunks with format 1 read compatibility, strict ProgressPackSchemaV2 codec validation, and idempotent recoverable account deletion (6/6 cloud suites, 45/45 tests pass). Local & CI Firebase Emulator VERIFIED: firebase-tools@13 Auth+Firestore emulator E2E passed locally (demo-tenno-hub, exit 0) and on GitHub Actions run 52058721447 (job firebase-emulators, success). Read-only production check on Firebase project tenno-hub confirmed live ruleset projects/tenno-hub/rulesets/574b2524-e3d4-45b8-b1ce-abf8a1e1589a (SHA-256 861e24a4…) still enforces format==1 while local hardened firestore.rules is SHA-256 26c081cc… (format==2). Pages run #1113 (52058721362) was canceled before artifact upload and both deploy.yml and refresh-warframe-data.yml are disabled_manually (live site remains on 17d3741) until hardened firestore.rules are deployed to tenno-hub."
+      "verificationReceipt": "Drive scope isolation and restore guards passed 22/22 Drive/ExportImport tests. Format 2 revision-bound chunks, legacy reads, strict ProgressPack validation, and account erasure passed 45/45 cloud tests and the Auth/Firestore emulator locally and in Account integration run 52068680748. Pages run #1113 (52058721362) was canceled before artifact upload while production enforced format 1. The authorized rules and indexes deploy succeeded; the active ruleset was read back and matched the release commit before Pages resumed. Run #1115 (52068680867) published 6ff1dce and the active ruleset still matched after publication. See productionRelease for the exact fingerprints. Authenticated two-device cloud and Drive testing remains QA-010."
     },
     {
       "id": "SEC-008",
@@ -1466,7 +1490,7 @@
       "summary": "Deploy jobs and untrusted source processing have different privileges. Current references are not uniformly immutable; digest gates important for data/media.",
       "acceptance": "Inventory each action/permission and external provenance; immutable reviewed pins; deploy-only write; access/logging least privilege and no executable filter bypass. Verify rollback with archived immutable asset hashes.",
       "dependsOn": [],
-      "verificationReceipt": "deploy.yml, e2e-smoke.yml, refresh-warframe-data.yml split read-only build/fetch jobs (contents:read) from write deploy/publish jobs with immutable SHA-pinned actions and safe bundle/archive handoff; updateExternalRawData.ts restricts GH_TOKEN strictly to HTTPS api.github.com discovery. workflowSecurityAndTokenScoping.test.ts + YAML parse pass. Infra Hold: validate split workflows on PR preview before branch-protection cutover."
+      "verificationReceipt": "The pinned workflows split read-only build/fetch jobs from deploy/publish jobs; updateExternalRawData.ts restricts GH_TOKEN to HTTPS api.github.com discovery. workflowSecurityAndTokenScoping.test.ts and YAML parsing pass. Split Pages deployment 52068680867 and Browser E2E 52068680750 succeeded on GitHub. Scheduled data refresh is enabled again, but its split publish path and rollback have not been verified by this release."
     },
     {
       "id": "DOC-001",
