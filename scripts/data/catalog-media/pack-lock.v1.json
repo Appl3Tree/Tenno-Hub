@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "repository": "Appl3Tree/Tenno-Hub",
   "releaseTag": "catalog-media-pack-v1",
-  "packFileName": "catalog-media-v1-012fab825b76c517.tar.gz",
-  "downloadUrl": "https://github.com/Appl3Tree/Tenno-Hub/releases/download/catalog-media-pack-v1/catalog-media-v1-012fab825b76c517.tar.gz",
-  "packSha256": "d933aab0eb45625acb7693c63bea06a243c714577ba3654d9b05230e968683cc",
-  "packBytes": 169817201,
-  "fileCount": 19000,
-  "uncompressedBytes": 169363372,
-  "merkleSha256": "012fab825b76c51705bd6621f956d6fc0d81a77f874648720495bf717282f84a",
-  "manifestSha256": "4f7fce584634138f07f9a6987efd6e1ba550d34cf342db4f9b303f4a70192286"
+  "packFileName": "catalog-media-v1-9e36ce298baf53ea.tar.gz",
+  "downloadUrl": "https://github.com/Appl3Tree/Tenno-Hub/releases/download/catalog-media-pack-v1/catalog-media-v1-9e36ce298baf53ea.tar.gz",
+  "packSha256": "e96e7ebfe7758f6e2d3ca133fe950c884e6e4ea8c9fefc24984be7383a3b33b4",
+  "packBytes": 169491450,
+  "fileCount": 18958,
+  "uncompressedBytes": 169038830,
+  "merkleSha256": "9e36ce298baf53ead4d529476bbeb6df3aaae30cbfac831eb515cd8076b62236",
+  "manifestSha256": "eb3040fc8d0f7ebe52f182bd9cbbd6b31205faed072ef7c325c3d4e9abf7ea12"
 }

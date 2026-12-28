@@ -4587,32 +4587,6 @@
       }
     ]
   },
-  "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitB": {
-    "outputCatalogId": "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitB",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitA",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitBBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitB": {
-    "outputCatalogId": "items:/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitB",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitA",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitBBlueprint",
-        "count": 1
-      }
-    ]
-  },
   "items:/Lotus/Types/Game/FishBait/NightLegendaryFishBaitItem": {
     "outputCatalogId": "items:/Lotus/Types/Game/FishBait/NightLegendaryFishBaitItem",
     "components": [
@@ -5956,27 +5930,6 @@
       }
     ]
   },
-  "items:/Lotus/Types/Items/MiscItems/UmbraEchoes": {
-    "outputCatalogId": "items:/Lotus/Types/Items/MiscItems/UmbraEchoes",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/MemoryCryptoFragment",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Components/UmbraEchoesBlueprint",
-        "count": 1
-      }
-    ]
-  },
   "items:/Lotus/Types/Items/MiscItems/UtilityUnlocker": {
     "outputCatalogId": "items:/Lotus/Types/Items/MiscItems/UtilityUnlocker",
     "components": [
@@ -6711,19 +6664,6 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Tellurium",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Types/Items/ShipDecos/EliteAlertShipDeco": {
-    "outputCatalogId": "items:/Lotus/Types/Items/ShipDecos/EliteAlertShipDeco",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Elitium",
-        "count": 25
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Components/EliteAlertShipDecoBlueprint",
         "count": 1
       }
     ]
@@ -19962,31 +19902,6 @@
       }
     ]
   },
-  "items:/Lotus/Types/Restoratives/CatbrowVampireDisinfect": {
-    "outputCatalogId": "items:/Lotus/Types/Restoratives/CatbrowVampireDisinfect",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/EidolonFruitItem",
-        "count": 15
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
-        "count": 15
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/BothUncommonFishBPartItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightRareFishAPartItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/CatbrowVampireDisinfectBlueprint",
-        "count": 1
-      }
-    ]
-  },
   "items:/Lotus/Types/Restoratives/Cipher": {
     "outputCatalogId": "items:/Lotus/Types/Restoratives/Cipher",
     "components": [
@@ -20413,94 +20328,6 @@
       }
     ]
   },
-  "items:/Lotus/Types/Restoratives/Consumable/MiningLaser": {
-    "outputCatalogId": "items:/Lotus/Types/Restoratives/Consumable/MiningLaser",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Types/Restoratives/Consumable/MiningLaserB": {
-    "outputCatalogId": "items:/Lotus/Types/Restoratives/Consumable/MiningLaserB",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonGemACutAItem",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonGemBCutAItem",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Types/Restoratives/Consumable/MiningLaserC": {
-    "outputCatalogId": "items:/Lotus/Types/Restoratives/Consumable/MiningLaserC",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonOreAAlloyAItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserCBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Types/Restoratives/Consumable/MiningLaserSolaris": {
-    "outputCatalogId": "items:/Lotus/Types/Restoratives/Consumable/MiningLaserSolaris",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Solaris/SolarisCommonOreAAlloyItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/MiningLaserSolarisBlueprint",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/MiningLaserC",
-        "count": 1
-      }
-    ]
-  },
   "items:/Lotus/Types/Restoratives/Consumable/MoaBall": {
     "outputCatalogId": "items:/Lotus/Types/Restoratives/Consumable/MoaBall",
     "components": [
@@ -20668,56 +20495,6 @@
       }
     ]
   },
-  "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearB": {
-    "outputCatalogId": "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearB",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
-        "count": 35
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
-        "count": 55
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearBBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearC": {
-    "outputCatalogId": "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearC",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
-        "count": 35
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
-        "count": 55
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearCBlueprint",
-        "count": 1
-      }
-    ]
-  },
   "items:/Lotus/Types/Restoratives/Consumable/RollerBall": {
     "outputCatalogId": "items:/Lotus/Types/Restoratives/Consumable/RollerBall",
     "components": [
@@ -20781,77 +20558,6 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/Components/SilverSpectreBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpear": {
-    "outputCatalogId": "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpear",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
-        "count": 10
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
-        "count": 10
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 1200
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearB": {
-    "outputCatalogId": "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearB",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
-        "count": 35
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
-        "count": 55
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearC": {
-    "outputCatalogId": "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearC",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
-        "count": 55
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
-        "count": 70
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreBAlloyBItem",
-        "count": 100
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonOreAAlloyAItem",
-        "count": 80
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearCBlueprint",
         "count": 1
       }
     ]
@@ -23242,31 +22948,6 @@
       }
     ]
   },
-  "items:/Lotus/Upgrades/Skins/Brysko/BryskoAltHelmet": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Brysko/BryskoAltHelmet",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 600
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
-        "count": 300
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Tellurium",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Helmets/BryskoAltHelmetBlueprint",
-        "count": 1
-      }
-    ]
-  },
   "items:/Lotus/Upgrades/Skins/Camo/DesertAtteraxSkin": {
     "outputCatalogId": "items:/Lotus/Upgrades/Skins/Camo/DesertAtteraxSkin",
     "components": [
@@ -23288,31 +22969,6 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/Weapons/Skins/DesertAtteraxSkinBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/Camo/DesertDirigaSkin": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Camo/DesertDirigaSkin",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 350
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
-        "count": 100
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 775
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/Skins/DesertDirigaSkinBlueprint",
         "count": 1
       }
     ]
@@ -23692,81 +23348,6 @@
       }
     ]
   },
-  "items:/Lotus/Upgrades/Skins/Dazzle/DetronDazzleCamo": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Dazzle/DetronDazzleCamo",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 350
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/ShockCamoDetronBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/Dazzle/PentaDazzleCamo": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Dazzle/PentaDazzleCamo",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 350
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/ShockCamoPentaBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/Dazzle/ProvaDazzleCamo": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Dazzle/ProvaDazzleCamo",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 350
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/ShockCamoProvaBlueprint",
-        "count": 1
-      }
-    ]
-  },
   "items:/Lotus/Upgrades/Skins/Dazzle/ShockExergisSkin": {
     "outputCatalogId": "items:/Lotus/Upgrades/Skins/Dazzle/ShockExergisSkin",
     "components": [
@@ -24067,31 +23648,6 @@
       }
     ]
   },
-  "items:/Lotus/Upgrades/Skins/Duelist/DuelistAltHelmet": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Duelist/DuelistAltHelmet",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 600
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
-        "count": 300
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Tellurium",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Helmets/DuelistAltHelmetBlueprint",
-        "count": 1
-      }
-    ]
-  },
   "items:/Lotus/Upgrades/Skins/Effects/AvatarBloodA": {
     "outputCatalogId": "items:/Lotus/Upgrades/Skins/Effects/AvatarBloodA",
     "components": [
@@ -24147,27 +23703,6 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/WarframeSkins/AvatarBatBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/Effects/FootstepsEidolon": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Effects/FootstepsEidolon",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/SentientShards/SentientShardBrilliantItem",
-        "count": 10
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/EidolonGemACutAItem",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsComponent",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WarframeSkins/FootstepsEidolonBlueprint",
         "count": 1
       }
     ]
@@ -24306,23 +23841,6 @@
       }
     ]
   },
-  "items:/Lotus/Upgrades/Skins/Ember/EmberAlternateSkin": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Ember/EmberAlternateSkin",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WarframeSkins/EmberImmortalBlueprint",
-        "count": 1
-      }
-    ]
-  },
   "items:/Lotus/Upgrades/Skins/Ember/EmberHelmetAlt": {
     "outputCatalogId": "items:/Lotus/Upgrades/Skins/Ember/EmberHelmetAlt",
     "components": [
@@ -24419,23 +23937,6 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/Helmets/StatlessEmberAltHelmetBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/Excalibur/ExcaliburAlternateSkin": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Excalibur/ExcaliburAlternateSkin",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WarframeSkins/ExcaliburImmortalBlueprint",
         "count": 1
       }
     ]
@@ -24611,23 +24112,6 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/Helmets/FairyAltHelmetBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/Frost/FrostAlternateSkin": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Frost/FrostAlternateSkin",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WarframeSkins/FrostImmortalBlueprint",
         "count": 1
       }
     ]
@@ -24828,81 +24312,6 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/Helmets/GlassAltHelmetBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/GrineerForest/GrineerForestDualVastos": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/GrineerForest/GrineerForestDualVastos",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 350
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/ForestCamoAkVastoBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/GrineerForest/GrineerForestScindo": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/GrineerForest/GrineerForestScindo",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 350
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/ForestCamoScindoBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/GrineerForest/GrineerForestSoma": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/GrineerForest/GrineerForestSoma",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 350
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/ForestCamoSomaBlueprint",
         "count": 1
       }
     ]
@@ -25745,81 +25154,6 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/Helmets/LimboAristeasHelmetBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/MeleeDangles/ChainTridentMeleeDangle": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/MeleeDangles/ChainTridentMeleeDangle",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 350
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/WeaponAttachments/PazzaSugatraBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/MeleeDangles/CordsMeleeDangle": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/MeleeDangles/CordsMeleeDangle",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 350
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/WeaponAttachments/TantuSugatraBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/MeleeDangles/PolearmFriendlyMeleeDangle": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/MeleeDangles/PolearmFriendlyMeleeDangle",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 350
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/WeaponAttachments/DamanSugatraBlueprint",
         "count": 1
       }
     ]
@@ -27870,81 +27204,6 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/Helmets/SandmanAltHelmetBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/Scarves/ArmScarf": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Scarves/ArmScarf",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 3500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 5000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Syandanas/YomoSyandanaBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/Scarves/EnergyScarf": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Scarves/EnergyScarf",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Syandanas/AsaSyandanaBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/Scarves/RazorScarf": {
-    "outputCatalogId": "items:/Lotus/Upgrades/Skins/Scarves/RazorScarf",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 5000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Syandanas/UruSyandanaBlueprint",
         "count": 1
       }
     ]
@@ -40049,31 +39308,6 @@
       },
       {
         "catalogId": "items:/Lotus/Types/Recipes/Weapons/TnTwoHandedKatanaBlueprint",
-        "count": 1
-      }
-    ]
-  },
-  "items:/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana": {
-    "outputCatalogId": "items:/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana",
-    "components": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 3250
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
-        "count": 75
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-        "count": 100
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/UmbraKatanaBlueprint",
         "count": 1
       }
     ]

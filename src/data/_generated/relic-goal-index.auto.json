@@ -212,12 +212,12 @@
     "displayName": "100x Squad Ammo Restore (Large) Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 3000
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
         "count": 25000
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "count": 3000
       }
     ]
   },
@@ -225,12 +225,12 @@
     "displayName": "100x Squad Energy Restore (Large) Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 5000
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
         "count": 30000
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "count": 5000
       }
     ]
   },
@@ -281,12 +281,12 @@
     "displayName": "10x Squad Ammo Restore (Medium) Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 225
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
         "count": 1800
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "count": 225
       }
     ]
   },
@@ -294,12 +294,12 @@
     "displayName": "10x Squad Ammo Restore (Small) Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 225
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
         "count": 1800
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "count": 225
       }
     ]
   },
@@ -307,12 +307,12 @@
     "displayName": "10x Squad Energy Restore (Medium) Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 225
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
         "count": 2250
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "count": 225
       }
     ]
   },
@@ -320,12 +320,12 @@
     "displayName": "10x Squad Energy Restore (Small) Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 225
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
         "count": 2250
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "count": 225
       }
     ]
   },
@@ -333,12 +333,12 @@
     "displayName": "10x Squad Health Restore (Medium) Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 450
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
         "count": 2700
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "count": 450
       }
     ]
   },
@@ -795,29 +795,11 @@
   },
   "items:/Lotus/Types/Restoratives/Consumable/MiningLaserC": {
     "displayName": "Advanced Nosam Cutter",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserCBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserCBlueprint": {
     "displayName": "Advanced Nosam Cutter Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonOreAAlloyAItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-        "count": 500
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/Solaris/DebtTokenD": {
     "displayName": "Advances Debt-Bond",
@@ -1173,19 +1155,19 @@
     "edges": [
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 1200
+        "count": 12000
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-        "count": 1
+        "count": 10
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-        "count": 700
+        "count": 7000
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 2000
+        "count": 20000
       }
     ]
   },
@@ -2683,54 +2665,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/AutoCannonTierA": {
     "displayName": "Apoc Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/AutoCannonTierB": {
     "displayName": "Apoc Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/AutoCannonTierC": {
     "displayName": "Apoc Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Keys/ApostasyQuest/ApostasyKey": {
     "displayName": "Apostasy",
@@ -3001,24 +2944,7 @@
   },
   "items:/Lotus/Types/Recipes/OperatorArmour/Hood/OperatorWolfHoodBlueprint": {
     "displayName": "Arcane Scorpion Helmet Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 350
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleSignatureLibrary": {
     "displayName": "Archarbor Scene",
@@ -3320,11 +3246,29 @@
   },
   "items:/Lotus/Types/Recipes/Components/VorBoltRemoverFakeItem": {
     "displayName": "Ascaris Negator",
-    "edges": []
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint",
+        "count": 1
+      }
+    ]
   },
   "items:/Lotus/Types/Recipes/Components/VorBoltRemoverBlueprint": {
     "displayName": "Ascaris Negator Blueprint",
-    "edges": []
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "count": 240
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 450
+      }
+    ]
   },
   "items:/Lotus/Types/Gameplay/Tau/Resources/TwelveBossResourcePrimesItem": {
     "displayName": "Ascaris Prime",
@@ -3377,20 +3321,20 @@
     "displayName": "Ash Locust Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -3523,20 +3467,20 @@
     "displayName": "Ash Scorpion Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -4139,29 +4083,11 @@
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem": {
     "displayName": "Aucrux Capacitors",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/AucruxBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/RailjackResourceRecipes/AucruxBlueprint": {
     "displayName": "Aucrux Capacitors Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
-        "count": 350
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 5500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Research/EnergyFragment",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Upgrades/Skins/Horse/HorseHelmetDrapery": {
     "displayName": "Aumen Chamfron",
@@ -4436,24 +4362,7 @@
   },
   "items:/Lotus/Weapons/Tenno/Melee/Swords/DaxDuviriTwoHandedKatana/DaxDuviriTwoHandedKatanaPlayerWeapon": {
     "displayName": "Azothane",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Duviri/Resource/Fish/GenericDuviriFishPartCItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriFractalItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriPlantItemD",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriProcessedItem",
-        "count": 100
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/DaxDuviriTwoHandedKatanaBlueprint": {
     "displayName": "Azothane Blueprint",
@@ -4695,20 +4604,20 @@
     "displayName": "Banshee Chorus Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -4845,20 +4754,20 @@
     "displayName": "Banshee Reverb Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -6715,29 +6624,11 @@
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/BracoidRailjackItem": {
     "displayName": "Bracoid",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/BracoidBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/RailjackResourceRecipes/BracoidBlueprint": {
     "displayName": "Bracoid Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 13000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 75
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Research/BioFragment",
-        "count": 20
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Upgrades/Skins/Operator/Hair/HairTBraid": {
     "displayName": "Braid Forelocks",
@@ -6783,20 +6674,7 @@
   },
   "items:/Lotus/Types/Recipes/Weapons/GrineerHandcannonBlueprint": {
     "displayName": "Brakk Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/BrakkBarrel",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/BrakkReceiver",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 10
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/WeaponParts/BrakkReceiver": {
     "displayName": "Brakk Receiver",
@@ -7761,97 +7639,27 @@
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem": {
     "displayName": "Carbides",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CarbidesBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CarbidesBlueprint": {
     "displayName": "Carbides Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 26000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 8500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 4000
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/Blaster": {
     "displayName": "Carcinnox",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 10
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 150
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterTierA": {
     "displayName": "Carcinnox Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterTierB": {
     "displayName": "Carcinnox Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterTierC": {
     "displayName": "Carcinnox Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/CarminePenta": {
     "displayName": "Carmine Penta",
@@ -11181,33 +10989,11 @@
   },
   "items:/Lotus/Types/Items/MiscItems/ControlModule": {
     "displayName": "Control Module",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Components/ControlModuleResourceBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Components/ControlModuleResourceBlueprint": {
     "displayName": "Control Module Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 10000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 10000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 25000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 10000
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/Corpus/LongGuns/CrpSplitLaser/CrpSplitLaser": {
     "displayName": "Convectrix",
@@ -11241,29 +11027,11 @@
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/CopernicsRailjackItem": {
     "displayName": "Copernics",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CopernicsBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CopernicsBlueprint": {
     "displayName": "Copernics Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
-        "count": 800
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 8500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
-        "count": 13000
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreBAlloyBItem": {
     "displayName": "Coprite Alloy",
@@ -11935,71 +11703,19 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgun": {
     "displayName": "Cryophon",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 10
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 150
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgunTierA": {
     "displayName": "Cryophon Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgunTierB": {
     "displayName": "Cryophon Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgunTierC": {
     "displayName": "Cryophon Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/MiscItems/Cryotic": {
     "displayName": "Cryotic",
@@ -12078,29 +11794,11 @@
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem": {
     "displayName": "Cubic Diodes",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CubicsBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/RailjackResourceRecipes/CubicsBlueprint": {
     "displayName": "Cubic Diodes Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-        "count": 5500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 8500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 9500
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilC": {
     "displayName": "Cull Sigil",
@@ -13688,20 +13386,7 @@
   },
   "items:/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint": {
     "displayName": "Detron Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DetronBarrel",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/DetronReceiver",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 10
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/DetronBlueprint": {
     "displayName": "Detron Blueprint",
@@ -14228,20 +13913,7 @@
   },
   "items:/Lotus/Types/Recipes/Weapons/LowKatanaBlueprint": {
     "displayName": "Dragon Nikana Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
-        "count": 75
-      },
-      {
-        "catalogId": "items:/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/Katana",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Upgrades/Skins/PvP/Melee/PvPDragonNikana": {
     "displayName": "Dragon Nikana Conclave Skin",
@@ -15078,29 +14750,11 @@
   },
   "items:/Lotus/Types/Items/MiscItems/UmbraEchoes": {
     "displayName": "Echoes Of Umbra",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Components/UmbraEchoesBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Components/UmbraEchoesBlueprint": {
     "displayName": "Echoes Of Umbra Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/MemoryCryptoFragment",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishAnoscopicSensorItem": {
     "displayName": "Echowinder Anoscopic Sensor",
@@ -15142,24 +14796,7 @@
   },
   "items:/Lotus/Weapons/Tenno/Melee/Polearms/DaxDuviriPolearm/DaxDuviriPolearmSpearPlayerWeapon": {
     "displayName": "Edun",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriMushroomItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriFractalItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Duviri/Resource/Fish/GenericDuviriFishPartAItem",
-        "count": 50
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriPlantItemC",
-        "count": 40
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/DaxDuviriPolearmBlueprint": {
     "displayName": "Edun Blueprint",
@@ -15298,12 +14935,7 @@
   },
   "items:/Lotus/Upgrades/Skins/Effects/FootstepsEidolon": {
     "displayName": "Eidolon Ephemera",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WarframeSkins/FootstepsEidolonBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/MiscItems/FocusLensOstron": {
     "displayName": "Eidolon Lens",
@@ -15353,12 +14985,12 @@
     "displayName": "Eidolon Madurai Lens Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/FocusLensOstron",
-        "count": 1
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Eidolonium",
         "count": 2
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/FocusLensOstron",
+        "count": 1
       }
     ]
   },
@@ -15397,12 +15029,12 @@
     "displayName": "Eidolon Naramon Lens Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/FocusLensOstron",
-        "count": 1
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Eidolonium",
         "count": 2
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/FocusLensOstron",
+        "count": 1
       }
     ]
   },
@@ -15475,12 +15107,12 @@
     "displayName": "Eidolon Unairu Lens Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/FocusLensOstron",
-        "count": 1
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Eidolonium",
         "count": 2
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/FocusLensOstron",
+        "count": 1
       }
     ]
   },
@@ -15519,12 +15151,12 @@
     "displayName": "Eidolon Vazarin Lens Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/FocusLensOstron",
-        "count": 1
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Eidolonium",
         "count": 2
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/FocusLensOstron",
+        "count": 1
       }
     ]
   },
@@ -15563,12 +15195,12 @@
     "displayName": "Eidolon Zenurik Lens Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/FocusLensOstron",
-        "count": 1
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Eidolonium",
         "count": 2
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/FocusLensOstron",
+        "count": 1
       }
     ]
   },
@@ -15989,20 +15621,20 @@
     "displayName": "Ember Backdraft Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -16049,20 +15681,20 @@
     "displayName": "Ember Phoenix Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -16337,12 +15969,7 @@
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItem": {
     "displayName": "Engine Cowling",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItemBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodFeatureItemBlueprint": {
     "displayName": "Engine Cowling Blueprint",
@@ -17000,20 +16627,20 @@
     "displayName": "Excalibur Avalon Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -17085,20 +16712,20 @@
     "displayName": "Excalibur Pendragon Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -18223,33 +17850,11 @@
   },
   "items:/Lotus/Types/Restoratives/Consumable/MiningLaserB": {
     "displayName": "Focused Nosam Cutter",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBBlueprint": {
     "displayName": "Focused Nosam Cutter Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonGemACutAItem",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonGemBCutAItem",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-        "count": 500
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Upgrades/Skins/Effects/SmokeEphemera": {
     "displayName": "Fog Of War Ephemera",
@@ -18720,29 +18325,11 @@
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/FresnelsRailjackItem": {
     "displayName": "Fresnels",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/FresnelsBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/RailjackResourceRecipes/FresnelsBlueprint": {
     "displayName": "Fresnels Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
-        "count": 200
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 50
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/Solaris/AnimalTagSawgawRare": {
     "displayName": "Frogmouthed Sawgaw Tag",
@@ -18765,20 +18352,20 @@
     "displayName": "Frost Aurora Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -18941,20 +18528,20 @@
     "displayName": "Frost Squall Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -19175,12 +18762,7 @@
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItem": {
     "displayName": "Fuselage",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItemBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHullFeatureItemBlueprint": {
     "displayName": "Fuselage Blueprint",
@@ -19375,59 +18957,19 @@
   },
   "items:/Lotus/Types/Items/MiscItems/Gallium": {
     "displayName": "Gallium",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Components/GalliumResourceBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Components/GalliumResourceBlueprint": {
     "displayName": "Gallium Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 10000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 25000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 5000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 10000
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem": {
     "displayName": "Gallos Rods",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/GallosBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/RailjackResourceRecipes/GallosBlueprint": {
     "displayName": "Gallos Rods Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 18500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Research/ChemFragment",
-        "count": 750
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/Corpus/Melee/Whips/CrpShockGrip/CrpShockGripWhipWeapon": {
     "displayName": "Galvacord",
@@ -19461,71 +19003,19 @@
   },
   "items:/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeapon": {
     "displayName": "Galvarc",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 10
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 150
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeaponTierA": {
     "displayName": "Galvarc MK I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeaponTierB": {
     "displayName": "Galvarc MK II",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeaponTierC": {
     "displayName": "Galvarc MK III",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerGammaItemA": {
     "displayName": "Gamma",
@@ -20725,54 +20215,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/IceSniperCannonTierA": {
     "displayName": "Glazio Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/IceSniperCannonTierB": {
     "displayName": "Glazio Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/IceSniperCannonTierC": {
     "displayName": "Glazio Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Challenges/Seasons/Daily/SeasonDailyAimGlide": {
     "displayName": "Glider",
@@ -21592,24 +21043,7 @@
   },
   "items:/Lotus/Weapons/Tenno/Grimoire/TnDoppelgangerGrimoire": {
     "displayName": "Grimoire",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiLabMiscItemA",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiLabMiscItemB",
-        "count": 50
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiLabDogTagRare",
-        "count": 15
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Zariman/Resources/ZarimanMiscItemB",
-        "count": 10
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/Tenno/Grimoire/TnGrimoire": {
     "displayName": "Grimoire",
@@ -21841,13 +21275,26 @@
     "displayName": "Growth Sigil",
     "edges": []
   },
-  "items:/Lotus/Types/Recipes/Components/BrandRemovalFakeItem": {
-    "displayName": "Grustrag Bolt Release",
-    "edges": []
-  },
   "items:/Lotus/Types/Recipes/Components/BrandRemovalBlueprint": {
     "displayName": "Grustrag Bolt Release Blueprint",
-    "edges": []
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
+        "count": 20
+      }
+    ]
   },
   "items:/Lotus/Types/Restoratives/Consumable/AssassinBaitC": {
     "displayName": "Grustrag Three Beacon",
@@ -25633,29 +25080,11 @@
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem": {
     "displayName": "Isos",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/IsosBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/RailjackResourceRecipes/IsosBlueprint": {
     "displayName": "Isos Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-        "count": 3000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 7500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Research/EnergyFragment",
-        "count": 500
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Upgrades/Stickers/CreateChasingAntiMatterDropSticker": {
     "displayName": "It Sees You",
@@ -26783,29 +26212,11 @@
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/KesslersRailjackItem": {
     "displayName": "Kesslers",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/KesslersBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/RailjackResourceRecipes/KesslersBlueprint": {
     "displayName": "Kesslers Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
-        "count": 400
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-        "count": 65
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
-        "count": 4500
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/Tenno/Melee/Glaives/Boomerang/BoomerangWeapon": {
     "displayName": "Kestrel",
@@ -27585,29 +26996,11 @@
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem": {
     "displayName": "Komms",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/KommsBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/RailjackResourceRecipes/KommsBlueprint": {
     "displayName": "Komms Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 9000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
-        "count": 100
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Research/ChemFragment",
-        "count": 350
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/Corpus/LongGuns/CrpSentAmlgSniper/CrpSentAmlgSniper": {
     "displayName": "Komorex",
@@ -28607,12 +28000,7 @@
   },
   "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Brakk/KuvaBrakk": {
     "displayName": "Kuva Brakk",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaBrakkBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaBrakkBlueprint": {
     "displayName": "Kuva Brakk Blueprint",
@@ -28712,12 +28100,7 @@
   },
   "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Ogris/KuvaOgris": {
     "displayName": "Kuva Ogris",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaOgrisBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaOgrisBlueprint": {
     "displayName": "Kuva Ogris Blueprint",
@@ -28733,12 +28116,7 @@
   },
   "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Seer/KuvaSeer": {
     "displayName": "Kuva Seer",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaSeerBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaSeerBlueprint": {
     "displayName": "Kuva Seer Blueprint",
@@ -28774,12 +28152,7 @@
   },
   "items:/Lotus/Weapons/Grineer/KuvaLich/Secondaries/Stubba/KuvaStubba": {
     "displayName": "Kuva Twin Stubbas",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaStubbaBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaStubbaBlueprint": {
     "displayName": "Kuva Twin Stubbas Blueprint",
@@ -28930,71 +28303,19 @@
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/ShrapnelShotgun": {
     "displayName": "Laith",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 10
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 150
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/ShrapnelShotgunTierA": {
     "displayName": "Laith Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/ShrapnelShotgunTierB": {
     "displayName": "Laith Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/ShrapnelShotgunTierC": {
     "displayName": "Laith Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleTwo": {
     "displayName": "Laka",
@@ -29130,29 +28451,11 @@
   },
   "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpear": {
     "displayName": "Lanzo Fishing Spear",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBlueprint": {
     "displayName": "Lanzo Fishing Spear Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
-        "count": 10
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
-        "count": 10
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 1200
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Restoratives/Consumable/Toxins/RareAntitoxin": {
     "displayName": "Lapis Antitoxin",
@@ -29346,12 +28649,7 @@
   },
   "items:/Lotus/Weapons/Tenno/Pistol/Pistol": {
     "displayName": "Lato",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/LatoBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/LatoBlueprint": {
     "displayName": "Lato Blueprint",
@@ -29531,66 +28829,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/LavanAutoCannonTierA": {
     "displayName": "Lavan Apoc Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/LavanAutoCannonTierB": {
     "displayName": "Lavan Apoc Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/LavanAutoCannonTierC": {
     "displayName": "Lavan Apoc Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/LavanAutoCannonTierD": {
     "displayName": "Lavan Apoc Mk Iv",
@@ -29598,66 +28845,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterTierA": {
     "displayName": "Lavan Carcinnox Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterTierB": {
     "displayName": "Lavan Carcinnox Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterTierC": {
     "displayName": "Lavan Carcinnox Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterTierD": {
     "displayName": "Lavan Carcinnox Mk Iv",
@@ -29665,66 +28861,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterShotgunTierA": {
     "displayName": "Lavan Cryophon Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterShotgunTierB": {
     "displayName": "Lavan Cryophon Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterShotgunTierC": {
     "displayName": "Lavan Cryophon Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterShotgunTierD": {
     "displayName": "Lavan Cryophon Mk Iv",
@@ -29732,66 +28877,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/LavanIceSniperCannonTierA": {
     "displayName": "Lavan Glazio Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/LavanIceSniperCannonTierB": {
     "displayName": "Lavan Glazio Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/LavanIceSniperCannonTierC": {
     "displayName": "Lavan Glazio Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/LavanIceSniperCannonTierD": {
     "displayName": "Lavan Glazio Mk Iv",
@@ -29799,66 +28893,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/LavanShrapnelShotgunTierA": {
     "displayName": "Lavan Laith Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/LavanShrapnelShotgunTierB": {
     "displayName": "Lavan Laith Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/LavanShrapnelShotgunTierC": {
     "displayName": "Lavan Laith Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/LavanShrapnelShotgunTierD": {
     "displayName": "Lavan Laith Mk Iv",
@@ -29866,66 +28909,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/LavanRailJackBeamWeaponTierA": {
     "displayName": "Lavan Photor Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/LavanRailJackBeamWeaponTierB": {
     "displayName": "Lavan Photor Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/LavanRailJackBeamWeaponTierC": {
     "displayName": "Lavan Photor Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/LavanRailJackBeamWeaponTierD": {
     "displayName": "Lavan Photor Mk Iv",
@@ -29933,66 +28925,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/LavanPulseLaserTierA": {
     "displayName": "Lavan Pulsar Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/LavanPulseLaserTierB": {
     "displayName": "Lavan Pulsar Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/LavanPulseLaserTierC": {
     "displayName": "Lavan Pulsar Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/LavanPulseLaserTierD": {
     "displayName": "Lavan Pulsar Mk Iv",
@@ -30000,66 +28941,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/LavanGatlingLaserTierA": {
     "displayName": "Lavan Talyn Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/LavanGatlingLaserTierB": {
     "displayName": "Lavan Talyn Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/LavanGatlingLaserTierC": {
     "displayName": "Lavan Talyn Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/LavanGatlingLaserTierD": {
     "displayName": "Lavan Talyn Mk Iv",
@@ -30067,66 +28957,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/LavanElectricTetherCannonTierA": {
     "displayName": "Lavan Vort Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/LavanElectricTetherCannonTierB": {
     "displayName": "Lavan Vort Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/LavanElectricTetherCannonTierC": {
     "displayName": "Lavan Vort Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/LavanElectricTetherCannonTierD": {
     "displayName": "Lavan Vort Mk Iv",
@@ -31139,39 +29978,19 @@
   },
   "items:/Lotus/Upgrades/Skins/Sentinels/Masks/ThanoTechMask": {
     "displayName": "Loid Sentinel Mask",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelMaskBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Upgrades/Skins/Sentinels/Skins/ThanotechSentinelSkin": {
     "displayName": "Loid Sentinel Skin",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelSkinBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Upgrades/Skins/Sentinels/Tails/ThanoTechTail": {
     "displayName": "Loid Sentinel Tail",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelTailBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Upgrades/Skins/Sentinels/Wings/ThanoTechWings": {
     "displayName": "Loid Sentinel Wing",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelWingsBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Powersuits/Loki/Loki": {
     "displayName": "Loki",
@@ -31237,20 +30056,20 @@
     "displayName": "Loki Essence Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -31383,20 +30202,20 @@
     "displayName": "Loki Swindle Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -31893,20 +30712,20 @@
     "displayName": "Mag Coil Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -31914,20 +30733,20 @@
     "displayName": "Mag Gauss Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -32297,20 +31116,20 @@
     "displayName": "Mantis Avionics Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 11000
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
+        "count": 8
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-        "count": 4800
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "count": 11000
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
         "count": 6
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
-        "count": 8
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
+        "count": 4800
       }
     ]
   },
@@ -32348,20 +31167,20 @@
     "displayName": "Mantis Engines Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 7500
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
+        "count": 3
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
         "count": 7500
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
-        "count": 5200
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "count": 7500
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
-        "count": 3
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+        "count": 5200
       }
     ]
   },
@@ -32378,20 +31197,20 @@
     "displayName": "Mantis Fuselage Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 9000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
-        "count": 1800
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
         "count": 4500
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
         "count": 10
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
+        "count": 1800
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 9000
       }
     ]
   },
@@ -33030,71 +31849,19 @@
   },
   "items:/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeapon": {
     "displayName": "Milati",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 10
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 150
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeaponTierA": {
     "displayName": "Milati MK I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeaponTierB": {
     "displayName": "Milati MK II",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeaponTierC": {
     "displayName": "Milati MK III",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/Infested/Melee/Swords/Mios/Mios": {
     "displayName": "Mios",
@@ -33828,33 +32595,11 @@
   },
   "items:/Lotus/Types/Items/MiscItems/Morphic": {
     "displayName": "Morphics",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Components/MorphicsResourceBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Components/MorphicsResourceBlueprint": {
     "displayName": "Morphics Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 10000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 25000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 5000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 10000
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/DayUncommonFishBPartItem": {
     "displayName": "Mortus Horn",
@@ -33881,9 +32626,35 @@
       }
     ]
   },
+  "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon": {
+    "displayName": "Mote Amp",
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint",
+        "count": 1
+      }
+    ]
+  },
   "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint": {
     "displayName": "Mote Amp Blueprint",
-    "edges": []
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/CetusWispItem",
+        "count": 1
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/EidolonFishOilItem",
+        "count": 30
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonGemACutAItem",
+        "count": 20
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem",
+        "count": 10
+      }
+    ]
   },
   "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingGrip": {
     "displayName": "Mote Brace",
@@ -34849,8 +33620,8 @@
     "displayName": "Neo L9 Intact",
     "edges": []
   },
-  "items:/Lotus/Types/Game/Projections/T3VoidProjectionKullervoPrimeBBronze": {
-    "displayName": "Neo R6 Intact",
+  "items:/Lotus/Types/Game/Projections/T3VoidProjectionRedeemerPrimeABronze": {
+    "displayName": "Neo R7 Intact",
     "edges": []
   },
   "items:/Lotus/Types/Game/Projections/T3VoidProjectionRhinoPrimeABronze": {
@@ -36887,20 +35658,20 @@
     "displayName": "Nightwave Avionics Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 11000
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
+        "count": 8
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-        "count": 4800
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "count": 11000
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
         "count": 6
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
-        "count": 8
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
+        "count": 4800
       }
     ]
   },
@@ -36925,20 +35696,20 @@
     "displayName": "Nightwave Engines Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 7500
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
+        "count": 3
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
         "count": 7500
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
-        "count": 5200
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
+        "count": 7500
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
-        "count": 3
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
+        "count": 5200
       }
     ]
   },
@@ -36955,20 +35726,20 @@
     "displayName": "Nightwave Fuselage Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 9000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
-        "count": 1800
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
         "count": 4500
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
         "count": 10
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
+        "count": 1800
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 9000
       }
     ]
   },
@@ -37385,25 +36156,11 @@
   },
   "items:/Lotus/Types/Restoratives/Consumable/MiningLaser": {
     "displayName": "Nosam Cutter",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/EidolonRecipes/Prospecting/MiningLaserBlueprint": {
     "displayName": "Nosam Cutter Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 2000
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Challenges/Seasons/Weekly/SeasonWeeklyKillEnemiesWithHeadshots": {
     "displayName": "Not A Warning Shot",
@@ -37556,20 +36313,20 @@
     "displayName": "Nova Flux Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -37964,20 +36721,20 @@
     "displayName": "Nyx Menticide Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -38119,20 +36876,20 @@
     "displayName": "Nyx Vespa Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -40160,20 +38917,20 @@
     "displayName": "Parallax Avionics Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 2400
+        "catalogId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/OrbStoneItem",
+        "count": 24
       },
       {
         "catalogId": "items:/Lotus/Types/Gameplay/Zariman/Resources/VoidWraithItem",
         "count": 80
       },
       {
-        "catalogId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/OrbStoneItem",
-        "count": 24
-      },
-      {
         "catalogId": "items:/Lotus/Types/Gameplay/Zariman/Resources/ZarimanMiscItemB",
         "count": 8
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
+        "count": 2400
       }
     ]
   },
@@ -40211,10 +38968,6 @@
     "displayName": "Parallax Engines Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 13000
-      },
-      {
         "catalogId": "items:/Lotus/Types/Gameplay/Zariman/Resources/ZarimanMiscItemA",
         "count": 20
       },
@@ -40225,6 +38978,10 @@
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
         "count": 2
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+        "count": 13000
       }
     ]
   },
@@ -40241,20 +38998,20 @@
     "displayName": "Parallax Fuselage Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 11000
-      },
-      {
         "catalogId": "items:/Lotus/Types/Gameplay/Zariman/Resources/ZarimanDogTagBounty",
         "count": 30
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Alertium",
+        "count": 4
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
         "count": 5000
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Alertium",
-        "count": 4
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+        "count": 11000
       }
     ]
   },
@@ -40560,33 +39317,11 @@
   },
   "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearC": {
     "displayName": "Peram Fishing Spear",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearCBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearCBlueprint": {
     "displayName": "Peram Fishing Spear Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
-        "count": 55
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
-        "count": 70
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreBAlloyBItem",
-        "count": 100
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonOreAAlloyAItem",
-        "count": 80
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilConclaveC": {
     "displayName": "Perception Sigil",
@@ -41148,71 +39883,19 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamWeapon": {
     "displayName": "Photor",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 10
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 150
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamWeaponTierA": {
     "displayName": "Photor Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamWeaponTierB": {
     "displayName": "Photor Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamWeaponTierC": {
     "displayName": "Photor Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/SongItems/OnlynePickASideSongItem": {
     "displayName": "Pick A Side",
@@ -41593,12 +40276,7 @@
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItem": {
     "displayName": "Port Nacelle",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItemBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleLeftFeatureItemBlueprint": {
     "displayName": "Port Nacelle Blueprint",
@@ -41917,39 +40595,19 @@
   },
   "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitB": {
     "displayName": "Processed Fass Residue",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitBBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitBBlueprint": {
     "displayName": "Processed Fass Residue Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitA",
-        "count": 5
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitB": {
     "displayName": "Processed Vome Residue",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitBBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitBBlueprint": {
     "displayName": "Processed Vome Residue Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Game/FishBait/Infested/OrokinFishBaitA",
-        "count": 5
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Challenges/Seasons/WeeklyHard/SeasonWeeklyHardFriendsProfitTaker": {
     "displayName": "Profit-Taker",
@@ -42099,12 +40757,7 @@
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItem": {
     "displayName": "Propulsion Systems",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItemBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackHoodBraceFeatureItemBlueprint": {
     "displayName": "Propulsion Systems Blueprint",
@@ -42471,54 +41124,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/PulseLaserTierA": {
     "displayName": "Pulsar Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/PulseLaserTierB": {
     "displayName": "Pulsar Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/PulseLaserTierC": {
     "displayName": "Pulsar Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/MiscItems/JuggernautPartA": {
     "displayName": "Pulsating Tubercles",
@@ -42681,29 +41295,11 @@
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/PustrelsRailjackItem": {
     "displayName": "Pustrels",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/PustrelsBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/RailjackResourceRecipes/PustrelsBlueprint": {
     "displayName": "Pustrels Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 8500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 52000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-        "count": 2500
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishAPartItem": {
     "displayName": "Pustulent Cognitive Nodule",
@@ -43306,11 +41902,29 @@
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem": {
     "displayName": "Railjack Cephalon",
-    "edges": []
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint",
+        "count": 1
+      }
+    ]
   },
   "items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint": {
     "displayName": "Railjack Cephalon Blueprint",
-    "edges": []
+    "edges": [
+      {
+        "catalogId": "items:/Lotus/Types/Items/Research/BioFragment",
+        "count": 15
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/Research/ChemFragment",
+        "count": 15
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/Research/EnergyFragment",
+        "count": 15
+      }
+    ]
   },
   "items:/Lotus/Types/Restoratives/Consumable/RecallToRailjack": {
     "displayName": "Railjack Recall",
@@ -44429,20 +43043,7 @@
   },
   "items:/Lotus/Types/Items/RelayRebuild/PhaseOneClanItemBlueprint": {
     "displayName": "Relay Strut Component Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 5000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RelayRebuild/PhaseThreeEarthEssence",
-        "count": 15
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Components/RelayThermicStrutBlueprint": {
     "displayName": "Relay Strut Component Blueprint",
@@ -44907,20 +43508,20 @@
     "displayName": "Rhino Thrak Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -44928,20 +43529,20 @@
     "displayName": "Rhino Vanguard Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -45856,20 +44457,20 @@
     "displayName": "Saryn Chlora Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -45877,20 +44478,20 @@
     "displayName": "Saryn Hemlock Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -46130,20 +44731,20 @@
     "displayName": "Scimitar Avionics Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 11000
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
+        "count": 8
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-        "count": 4800
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "count": 11000
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
         "count": 6
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
-        "count": 8
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
+        "count": 4800
       }
     ]
   },
@@ -46181,11 +44782,11 @@
     "displayName": "Scimitar Engines Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 7500
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
+        "count": 3
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
         "count": 7500
       },
       {
@@ -46193,8 +44794,8 @@
         "count": 5200
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
-        "count": 3
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 7500
       }
     ]
   },
@@ -46211,20 +44812,20 @@
     "displayName": "Scimitar Fuselage Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 8000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
-        "count": 3500
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Alertium",
+        "count": 4
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
         "count": 5000
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Alertium",
-        "count": 4
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
+        "count": 3500
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+        "count": 8000
       }
     ]
   },
@@ -47314,20 +45915,7 @@
   },
   "items:/Lotus/Types/Recipes/Weapons/GrineerCombatKnifeBlueprint": {
     "displayName": "Sheev Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrineerCombatKnifeBlade",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrineerCombatKnifeHeatsink",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/GrineerCombatKnifeHilt",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/GrineerCombatKnifeSortieBlueprint": {
     "displayName": "Sheev Blueprint",
@@ -47402,33 +45990,11 @@
   },
   "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearB": {
     "displayName": "Shockprod Fishing Spear",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearBBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearBBlueprint": {
     "displayName": "Shockprod Fishing Spear Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
-        "count": 35
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
-        "count": 55
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 1000
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Upgrades/Skins/Hoverboard/HoverboardStickerNokkoC": {
     "displayName": "Shooms",
@@ -47976,33 +46542,11 @@
   },
   "items:/Lotus/Weapons/Tenno/Melee/Swords/UmbraKatana/UmbraKatana": {
     "displayName": "Skiajati",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/UmbraKatanaBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/UmbraKatanaBlueprint": {
     "displayName": "Skiajati Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 3250
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
-        "count": 75
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-        "count": 100
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/SolarisUnited/Secondary/SUModularSecondarySet1/Clip/SUModularReloadIClipPart": {
     "displayName": "Slap",
@@ -48280,24 +46824,7 @@
   },
   "items:/Lotus/Types/Recipes/Weapons/EventSnipetronBlueprint": {
     "displayName": "Snipetron Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-        "count": 900
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 1200
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-        "count": 900
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/SnipetronBlueprint": {
     "displayName": "Snipetron Blueprint",
@@ -48963,7 +47490,7 @@
     "displayName": "Squad Ammo Restore (Large)",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Weapons/ClanTech/Chemical/LargeHundredTeamAmmoBlueprint",
+        "catalogId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamAmmoTenPackBlueprint",
         "count": 1
       }
     ]
@@ -48985,7 +47512,7 @@
     "displayName": "Squad Ammo Restore (Medium)",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Weapons/ClanTech/Chemical/ClanTenTeamAmmoBlueprint",
+        "catalogId": "items:/Lotus/Weapons/ClanTech/Chemical/ClanTeamAmmoBlueprint",
         "count": 1
       }
     ]
@@ -48998,34 +47525,25 @@
     "displayName": "Squad Ammo Restore (Small)",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamAmmoTotemBlueprint",
+        "catalogId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint",
         "count": 1
       }
     ]
   },
   "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint": {
     "displayName": "Squad Ammo Restore (Small) Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 7200
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 900
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint": {
     "displayName": "Squad Ammo Restore (Small) Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 7200
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+        "count": 200
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 900
+        "count": 25
       }
     ]
   },
@@ -49033,7 +47551,7 @@
     "displayName": "Squad Energy Restore (Large)",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Weapons/ClanTech/Energy/LargeHundredTeamEnergyBlueprint",
+        "catalogId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamEnergyTenPackBlueprint",
         "count": 1
       }
     ]
@@ -49055,7 +47573,7 @@
     "displayName": "Squad Energy Restore (Medium)",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Weapons/ClanTech/Energy/ClanTenTeamEnergyBlueprint",
+        "catalogId": "items:/Lotus/Weapons/ClanTech/Energy/ClanTeamEnergyBlueprint",
         "count": 1
       }
     ]
@@ -49064,34 +47582,25 @@
     "displayName": "Squad Energy Restore (Small)",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamEnergyTotemBlueprint",
+        "catalogId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint",
         "count": 1
       }
     ]
   },
   "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint": {
     "displayName": "Squad Energy Restore (Small) Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 9000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 900
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint": {
     "displayName": "Squad Energy Restore (Small) Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 9000
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+        "count": 250
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 900
+        "count": 25
       }
     ]
   },
@@ -49099,7 +47608,7 @@
     "displayName": "Squad Health Restore (Large)",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Weapons/ClanTech/Bio/LargeHundredTeamHealBlueprint",
+        "catalogId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamHealTenPackBlueprint",
         "count": 1
       }
     ]
@@ -49121,7 +47630,7 @@
     "displayName": "Squad Health Restore (Medium)",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Weapons/ClanTech/Bio/ClanTenTeamHealBlueprint",
+        "catalogId": "items:/Lotus/Weapons/ClanTech/Bio/ClanTeamHealBlueprint",
         "count": 1
       }
     ]
@@ -49134,34 +47643,25 @@
     "displayName": "Squad Health Restore (Small)",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamHealTotemBlueprint",
+        "catalogId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint",
         "count": 1
       }
     ]
   },
   "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint": {
     "displayName": "Squad Health Restore (Small) Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 108000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 1800
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint": {
     "displayName": "Squad Health Restore (Small) Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 108000
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+        "count": 300
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 1800
+        "count": 50
       }
     ]
   },
@@ -49169,7 +47669,7 @@
     "displayName": "Squad Shield Restore (Large)",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Weapons/ClanTech/Energy/LargeHundredTeamShieldBlueprint",
+        "catalogId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamShieldTenPackBlueprint",
         "count": 1
       }
     ]
@@ -49191,7 +47691,7 @@
     "displayName": "Squad Shield Restore (Medium)",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Weapons/ClanTech/Energy/ClanTenTeamShieldBlueprint",
+        "catalogId": "items:/Lotus/Weapons/ClanTech/Energy/ClanTeamShieldBlueprint",
         "count": 1
       }
     ]
@@ -49200,26 +47700,21 @@
     "displayName": "Squad Shield Restore (Small)",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TenTeamShieldTotemBlueprint",
+        "catalogId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint",
         "count": 1
       }
     ]
   },
   "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint": {
     "displayName": "Squad Shield Restore (Small) Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 14400
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint": {
     "displayName": "Squad Shield Restore (Small) Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 14400
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+        "count": 400
       }
     ]
   },
@@ -49395,12 +47890,7 @@
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItem": {
     "displayName": "Starboard Nacelle",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItemBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackNacelleRightFeatureItemBlueprint": {
     "displayName": "Starboard Nacelle Blueprint",
@@ -50379,33 +48869,11 @@
   },
   "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearC": {
     "displayName": "Stunna Fishing Spear",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearCBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Restoratives/Consumable/RobofishSpearCBlueprint": {
     "displayName": "Stunna Fishing Spear Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
-        "count": 35
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
-        "count": 55
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 1000
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Powersuits/Hoplite/Hoplite": {
     "displayName": "Styanax",
@@ -50762,33 +49230,11 @@
   },
   "items:/Lotus/Types/Restoratives/Consumable/MiningLaserSolaris": {
     "displayName": "Sunpoint Plasma Drill",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/MiningLaserSolarisBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/MiningLaserSolarisBlueprint": {
     "displayName": "Sunpoint Plasma Drill Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Solaris/SolarisCommonOreAAlloyItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/MiningLaserC",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/MiscItems/SolarisMiningToolRangeUpgrade": {
     "displayName": "Sunpoint Plasma Drill Range Widget",
@@ -52734,12 +51180,7 @@
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItem": {
     "displayName": "Tail Section",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItemBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Items/ShipFeatureItems/Railjack/RailjackTailFeatureItemBlueprint": {
     "displayName": "Tail Section Blueprint",
@@ -52831,54 +51272,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/GatlingLaserTierA": {
     "displayName": "Talyn Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/GatlingLaserTierB": {
     "displayName": "Talyn Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/GatlingLaserTierC": {
     "displayName": "Talyn Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Challenges/Seasons/WeeklyHard/SeasonWeeklyHardKillTank": {
     "displayName": "Tanked",
@@ -53345,21 +51747,11 @@
   },
   "items:/Lotus/Weapons/Corpus/Melee/ShieldAndSword/CrpHammerShield/CrpHammerShield": {
     "displayName": "Tenet Agendus",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/CrpHammerShieldBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/CrpHammerShieldBlueprint": {
     "displayName": "Tenet Agendus Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEArcaPlasmor/CrpBEArcaPlasmor": {
     "displayName": "Tenet Arca Plasmor",
@@ -53379,12 +51771,7 @@
   },
   "items:/Lotus/Weapons/Corpus/BoardExec/Secondary/CrpBEDetron/CrpBEDetron": {
     "displayName": "Tenet Detron",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEDetronBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEDetronBlueprint": {
     "displayName": "Tenet Detron Blueprint",
@@ -53392,12 +51779,7 @@
   },
   "items:/Lotus/Weapons/Corpus/Pistols/CrpBriefcaseAkimbo/CrpBriefcaseAkimboPistol": {
     "displayName": "Tenet Diplos",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseAkimboPistolBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseAkimboPistolBlueprint": {
     "displayName": "Tenet Diplos Blueprint",
@@ -53429,12 +51811,7 @@
   },
   "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFluxRifle/CrpBEFluxRifle": {
     "displayName": "Tenet Flux Rifle",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEFluxRifleBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEFluxRifleBlueprint": {
     "displayName": "Tenet Flux Rifle Blueprint",
@@ -53682,33 +52059,11 @@
   },
   "items:/Lotus/Types/Items/MiscItems/FormaOmega": {
     "displayName": "Test Forma",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/Components/FormaOmegaBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/Components/FormaOmegaBlueprint": {
     "displayName": "Test Forma Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Challenges/Seasons/Weekly/SeasonWeeklySanctuaryOnslaught": {
     "displayName": "Test Subject",
@@ -55207,29 +53562,11 @@
   },
   "items:/Lotus/Types/Items/RailjackMiscItems/TrachonsRailjackItem": {
     "displayName": "Trachons",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/RailjackResourceRecipes/TrachonsBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/RailjackResourceRecipes/TrachonsBlueprint": {
     "displayName": "Trachons Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 26000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Research/BioFragment",
-        "count": 45
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyTeshinCaptureB": {
     "displayName": "Track Teshin",
@@ -55383,20 +53720,20 @@
     "displayName": "Trinity Aura Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -55434,20 +53771,20 @@
     "displayName": "Trinity Meridian Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -55753,33 +54090,11 @@
   },
   "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearB": {
     "displayName": "Tulok Fishing Spear",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Restoratives/Consumable/SpearFishingSpearBBlueprint": {
     "displayName": "Tulok Fishing Spear Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/GrokdrulItem",
-        "count": 35
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
-        "count": 55
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/CommonOreAAlloyAItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 1000
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Challenges/Seasons/Weekly/SeasonWeeklyKillThumper": {
     "displayName": "Tusk Thumpin'",
@@ -56147,54 +54462,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeaponTierA": {
     "displayName": "Tycho Seeker MK I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeaponTierB": {
     "displayName": "Tycho Seeker MK II",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeaponTierC": {
     "displayName": "Tycho Seeker MK III",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MeleeMoaPetPayload": {
     "displayName": "Tyli Gyro",
@@ -57472,33 +55748,11 @@
   },
   "items:/Lotus/Types/Restoratives/CatbrowVampireDisinfect": {
     "displayName": "Vasca Curative",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Restoratives/Consumable/CatbrowVampireDisinfectBlueprint",
-        "count": 1
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Restoratives/Consumable/CatbrowVampireDisinfectBlueprint": {
     "displayName": "Vasca Curative Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/EidolonFruitItem",
-        "count": 15
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/NistlebrushItem",
-        "count": 15
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/BothUncommonFishBPartItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightRareFishAPartItem",
-        "count": 3
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Game/CatbrowPet/VampireCatbrowPetPowerSuit": {
     "displayName": "Vasca Kavat",
@@ -57656,20 +55910,20 @@
     "displayName": "Vauban Esprit Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -57677,20 +55931,20 @@
     "displayName": "Vauban Gambit Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -58754,66 +57008,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/VidarAutoCannonTierA": {
     "displayName": "Vidar Apoc Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/VidarAutoCannonTierB": {
     "displayName": "Vidar Apoc Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/VidarAutoCannonTierC": {
     "displayName": "Vidar Apoc Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/VidarAutoCannonTierD": {
     "displayName": "Vidar Apoc Mk Iv",
@@ -58821,66 +57024,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterTierA": {
     "displayName": "Vidar Carcinnox Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterTierB": {
     "displayName": "Vidar Carcinnox Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterTierC": {
     "displayName": "Vidar Carcinnox Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterTierD": {
     "displayName": "Vidar Carcinnox Mk Iv",
@@ -58888,66 +57040,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterShotgunTierA": {
     "displayName": "Vidar Cryophon Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterShotgunTierB": {
     "displayName": "Vidar Cryophon Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterShotgunTierC": {
     "displayName": "Vidar Cryophon Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterShotgunTierD": {
     "displayName": "Vidar Cryophon Mk Iv",
@@ -58955,66 +57056,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/VidarIceSniperCannonTierA": {
     "displayName": "Vidar Glazio Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/VidarIceSniperCannonTierB": {
     "displayName": "Vidar Glazio Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/VidarIceSniperCannonTierC": {
     "displayName": "Vidar Glazio Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/VidarIceSniperCannonTierD": {
     "displayName": "Vidar Glazio Mk Iv",
@@ -59022,66 +57072,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/VidarShrapnelShotgunTierA": {
     "displayName": "Vidar Laith Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/VidarShrapnelShotgunTierB": {
     "displayName": "Vidar Laith Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/VidarShrapnelShotgunTierC": {
     "displayName": "Vidar Laith Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/VidarShrapnelShotgunTierD": {
     "displayName": "Vidar Laith Mk Iv",
@@ -59089,66 +57088,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/VidarRailJackBeamWeaponTierA": {
     "displayName": "Vidar Photor Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/VidarRailJackBeamWeaponTierB": {
     "displayName": "Vidar Photor Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/VidarRailJackBeamWeaponTierC": {
     "displayName": "Vidar Photor Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/VidarRailJackBeamWeaponTierD": {
     "displayName": "Vidar Photor Mk Iv",
@@ -59156,66 +57104,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/VidarPulseLaserTierA": {
     "displayName": "Vidar Pulsar Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/VidarPulseLaserTierB": {
     "displayName": "Vidar Pulsar Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/VidarPulseLaserTierC": {
     "displayName": "Vidar Pulsar Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/VidarPulseLaserTierD": {
     "displayName": "Vidar Pulsar Mk Iv",
@@ -59223,66 +57120,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/VidarGatlingLaserTierA": {
     "displayName": "Vidar Talyn Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/VidarGatlingLaserTierB": {
     "displayName": "Vidar Talyn Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/VidarGatlingLaserTierC": {
     "displayName": "Vidar Talyn Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/VidarGatlingLaserTierD": {
     "displayName": "Vidar Talyn Mk Iv",
@@ -59290,66 +57136,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/VidarElectricTetherCannonTierA": {
     "displayName": "Vidar Vort Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/VidarElectricTetherCannonTierB": {
     "displayName": "Vidar Vort Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/VidarElectricTetherCannonTierC": {
     "displayName": "Vidar Vort Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/VidarElectricTetherCannonTierD": {
     "displayName": "Vidar Vort Mk Iv",
@@ -60096,20 +57891,20 @@
     "displayName": "Volt Pulse Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -60117,20 +57912,20 @@
     "displayName": "Volt Storm Helmet Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-        "count": 500
-      },
-      {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
         "count": 350
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
+        "count": 2
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
         "count": 1
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-        "count": 2
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 500
       }
     ]
   },
@@ -60209,54 +58004,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/ElectricTetherCannonTierA": {
     "displayName": "Vort Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/ElectricTetherCannonTierB": {
     "displayName": "Vort Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/ElectricTetherCannonTierC": {
     "displayName": "Vort Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Types/Restoratives/LisetBlackHole": {
     "displayName": "Vortex",
@@ -61306,7 +59062,7 @@
       }
     ]
   },
-  "items:/Lotus/Types/Recipes/Helmets/WukongAltBHelmetBlueprint": {
+  "items:/Lotus/Types/Recipes/Helmets/MonkeyKingAltBHelmetBlueprint": {
     "displayName": "Wukong Macak Helmet Blueprint",
     "edges": [
       {
@@ -61326,6 +59082,10 @@
         "count": 2
       }
     ]
+  },
+  "items:/Lotus/Types/Recipes/Helmets/WukongAltBHelmetBlueprint": {
+    "displayName": "Wukong Macak Helmet Blueprint",
+    "edges": []
   },
   "items:/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetComponent": {
     "displayName": "Wukong Neuroptics",
@@ -61769,20 +59529,20 @@
     "displayName": "Xiphos Avionics Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-        "count": 11000
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
+        "count": 8
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-        "count": 4800
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+        "count": 11000
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Neurode",
         "count": 6
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
-        "count": 8
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Plastids",
+        "count": 4800
       }
     ]
   },
@@ -61820,11 +59580,11 @@
     "displayName": "Xiphos Engines Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-        "count": 7500
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
+        "count": 3
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
         "count": 7500
       },
       {
@@ -61832,8 +59592,8 @@
         "count": 5200
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
-        "count": 3
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Salvage",
+        "count": 7500
       }
     ]
   },
@@ -61850,20 +59610,20 @@
     "displayName": "Xiphos Fuselage Blueprint",
     "edges": [
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-        "count": 8000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
-        "count": 3500
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Alertium",
+        "count": 4
       },
       {
         "catalogId": "items:/Lotus/Types/Items/MiscItems/Circuits",
         "count": 5000
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/Alertium",
-        "count": 4
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
+        "count": 3500
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
+        "count": 8000
       }
     ]
   },
@@ -63181,66 +60941,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/ZektiAutoCannonTierA": {
     "displayName": "Zetki Apoc Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/ZektiAutoCannonTierB": {
     "displayName": "Zetki Apoc Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/ZektiAutoCannonTierC": {
     "displayName": "Zetki Apoc Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/ZektiAutoCannonTierD": {
     "displayName": "Zetki Apoc Mk Iv",
@@ -63248,66 +60957,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterTierA": {
     "displayName": "Zetki Carcinnox Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterTierB": {
     "displayName": "Zetki Carcinnox Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterTierC": {
     "displayName": "Zetki Carcinnox Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/NullstonesRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterTierD": {
     "displayName": "Zetki Carcinnox Mk Iv",
@@ -63315,66 +60973,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterShotgunTierA": {
     "displayName": "Zetki Cryophon Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterShotgunTierB": {
     "displayName": "Zetki Cryophon Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterShotgunTierC": {
     "displayName": "Zetki Cryophon Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterShotgunTierD": {
     "displayName": "Zetki Cryophon Mk Iv",
@@ -63382,66 +60989,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/ZektiIceSniperCannonTierA": {
     "displayName": "Zetki Glazio Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/ZektiIceSniperCannonTierB": {
     "displayName": "Zetki Glazio Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/ZektiIceSniperCannonTierC": {
     "displayName": "Zetki Glazio Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/IceSniper/ZektiIceSniperCannonTierD": {
     "displayName": "Zetki Glazio Mk Iv",
@@ -63449,66 +61005,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/ZektiShrapnelShotgunTierA": {
     "displayName": "Zetki Laith Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/ZektiShrapnelShotgunTierB": {
     "displayName": "Zetki Laith Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/ZektiShrapnelShotgunTierC": {
     "displayName": "Zetki Laith Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ShrapnelShotgun/ZektiShrapnelShotgunTierD": {
     "displayName": "Zetki Laith Mk Iv",
@@ -63516,66 +61021,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/ZektiRailJackBeamWeaponTierA": {
     "displayName": "Zetki Photor Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/ZektiRailJackBeamWeaponTierB": {
     "displayName": "Zetki Photor Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/ZektiRailJackBeamWeaponTierC": {
     "displayName": "Zetki Photor Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/Beam/ZektiRailJackBeamWeaponTierD": {
     "displayName": "Zetki Photor Mk Iv",
@@ -63583,66 +61037,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/ZektiPulseLaserTierA": {
     "displayName": "Zetki Pulsar Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/ZektiPulseLaserTierB": {
     "displayName": "Zetki Pulsar Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/ZektiPulseLaserTierC": {
     "displayName": "Zetki Pulsar Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/PulseLaser/ZektiPulseLaserTierD": {
     "displayName": "Zetki Pulsar Mk Iv",
@@ -63650,66 +61053,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/ZektiGatlingLaserTierA": {
     "displayName": "Zetki Talyn Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/ZektiGatlingLaserTierB": {
     "displayName": "Zetki Talyn Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/ZektiGatlingLaserTierC": {
     "displayName": "Zetki Talyn Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/Laser/GatlingLaser/ZektiGatlingLaserTierD": {
     "displayName": "Zetki Talyn Mk Iv",
@@ -63717,66 +61069,15 @@
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/ZektiElectricTetherCannonTierA": {
     "displayName": "Zetki Vort Mk I",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 3
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 20
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 300
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/ZektiElectricTetherCannonTierB": {
     "displayName": "Zetki Vort Mk Ii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 4
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 1500
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 450
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/ZektiElectricTetherCannonTierC": {
     "displayName": "Zetki Vort Mk Iii",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-        "count": 5
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-        "count": 40
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-        "count": 2000
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/RailjackMiscItems/TitaniumRailjackItem",
-        "count": 600
-      }
-    ]
+    "edges": []
   },
   "items:/Lotus/Weapons/CrewShip/ElectricTether/ZektiElectricTetherCannonTierD": {
     "displayName": "Zetki Vort Mk Iv",
@@ -64210,23 +61511,6 @@
     "displayName": "Echowinder",
     "edges": []
   },
-  "items:/Lotus/Types/Recipes/WarframeSkins/FootstepsEidolonBlueprint": {
-    "displayName": "Eidolon Ephemera Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/SentientShards/SentientShardBrilliantItem",
-        "count": 10
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/EidolonGemACutAItem",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsComponent",
-        "count": 1
-      }
-    ]
-  },
   "items:/Lotus/Types/Items/Fish/Solaris/CorpusCoolUncommonFishALargeItem": {
     "displayName": "Eye-Eye",
     "edges": []
@@ -64287,90 +61571,6 @@
   "items:/Lotus/Types/Items/Fish/Deimos/InfestedCommonEFishItemLarge": {
     "displayName": "Lobotriscid",
     "edges": []
-  },
-  "items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelMaskBlueprint": {
-    "displayName": "Loid Sentinel Mask Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechPartSystemsItem",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem",
-        "count": 20
-      }
-    ]
-  },
-  "items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelSkinBlueprint": {
-    "displayName": "Loid Sentinel Skin Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechPartSystemsItem",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem",
-        "count": 20
-      }
-    ]
-  },
-  "items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelTailBlueprint": {
-    "displayName": "Loid Sentinel Tail Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechPartSystemsItem",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem",
-        "count": 20
-      }
-    ]
-  },
-  "items:/Lotus/Types/Recipes/DeimosRecipes/Sentinel/ThanotechSentinelWingsBlueprint": {
-    "displayName": "Loid Sentinel Wing Blueprint",
-    "edges": [
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
-        "count": 2
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/Mechs/DamagedMechPartSystemsItem",
-        "count": 1
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
-        "count": 30
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Gems/Eidolon/UncommonGemACutAItem",
-        "count": 20
-      }
-    ]
   },
   "items:/Lotus/Types/Items/Fish/Solaris/SolarisWarmRareFishALargeItem": {
     "displayName": "Longwinder",

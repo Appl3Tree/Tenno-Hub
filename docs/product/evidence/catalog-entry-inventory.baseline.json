@@ -8,30 +8,30 @@
     "publicExportPlus": "8ca032d0c3379476c8623d7361ad057a569d0ecc"
   },
   "fullInventoryArchive": "scripts/data/catalog-media/baseline-entry-inventory.v1.json.gz",
-  "totalExpectedCanonicalEntries": 27794,
+  "totalExpectedCanonicalEntries": 27685,
   "totalReverseAliases": 2037,
   "totalAuditedExclusions": 118,
   "byEntityKind": {
     "ability": 296,
-    "challenge": 219,
+    "challenge": 212,
     "currency": 7,
     "relic_base": 840,
     "enemy": 638,
     "focus_school": 5,
-    "item": 20259,
+    "item": 20220,
     "arcane": 217,
     "mod": 1891,
     "modset": 20,
     "quest": 50,
     "riven_template": 15,
-    "codex_scan": 3267,
-    "star_chart_body": 46,
+    "codex_scan": 3205,
+    "star_chart_body": 45,
     "syndicate": 24
   },
   "byBaselineState": {
     "dedicated_wfcd_art": 17869,
-    "local_bundled_art": 257,
-    "missing_no_image_field": 5242,
+    "local_bundled_art": 250,
+    "missing_no_image_field": 5140,
     "dead_upstream_filename": 2117,
     "generic_shared_component": 955,
     "generic_blank_blueprint": 1354
@@ -41,7 +41,7 @@
       "dedicated_wfcd_art": 296
     },
     "challenge": {
-      "local_bundled_art": 219
+      "local_bundled_art": 212
     },
     "currency": {
       "missing_no_image_field": 7
@@ -57,7 +57,7 @@
     },
     "item": {
       "dedicated_wfcd_art": 15464,
-      "missing_no_image_field": 1847,
+      "missing_no_image_field": 1808,
       "dead_upstream_filename": 639,
       "generic_shared_component": 955,
       "generic_blank_blueprint": 1354
@@ -80,11 +80,11 @@
       "dedicated_wfcd_art": 15
     },
     "codex_scan": {
-      "missing_no_image_field": 3267
+      "missing_no_image_field": 3205
     },
     "star_chart_body": {
-      "missing_no_image_field": 13,
-      "local_bundled_art": 33
+      "local_bundled_art": 33,
+      "missing_no_image_field": 12
     },
     "syndicate": {
       "missing_no_image_field": 24

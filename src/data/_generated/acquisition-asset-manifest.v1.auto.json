@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "manifestVersion": "fa8a721e0be4f617",
+  "manifestVersion": "7267cd22b20d748e",
   "assets": {
     "dispositions": {
-      "path": "data/acquisition-fp/dispositions.c870e2b2e046.json.gz",
-      "sha256": "c870e2b2e04652edaf29563eaa2832fa891ac64d1aef974e6c26120c2d842b17",
-      "uncompressedSha256": "ddefff9cf97a6da981f069d1bdc84f702ac810f8a84599c224dd4adafeb3fed2",
-      "bytes": 215107
+      "path": "data/acquisition-fp/dispositions.707db87f994f.json.gz",
+      "sha256": "707db87f994fb1219a5dbfb26e626c54e4fba7f145abd5c0ea6aa33314f56b2c",
+      "uncompressedSha256": "28955ad37b7749d69b528d1958e65c3bda626ef4e8868f80c9f6b978a7eb9061",
+      "bytes": 215090
     },
     "routes": {
       "path": "data/acquisition-fp/routes.ab8d9e3c1905.json.gz",

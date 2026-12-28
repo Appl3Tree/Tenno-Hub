@@ -1,14 +1,15 @@
 {
   "schemaVersion": 1,
-  "inventorySha256": "7f82a84d0c835c8a793e0f1496649f4ce082d86e34b9df1f30e577ea960e2f83",
+  "inventorySha256": "a3032066813df7e1f288b6f982174ffb8a65dcd8e99085e70256c7aec262a3d2",
   "upstreamCommits": {
     "warframeItems": "a4ee6215fd471469ecf33df14d62a720bea37d61",
     "publicExportPlus": "8ca032d0c3379476c8623d7361ad057a569d0ecc"
   },
-  "totalRawInputIds": 32724,
+  "totalRawInputIds": 32683,
   "rawInputCountByDataset": {
-    "catalog-entry-inventory.baseline": 29947,
+    "catalog-entry-inventory.baseline": 29838,
     "catalog-search": 20804,
+    "challenges-lean": 7,
     "codex-index.v1": 19330,
     "full-catalog": 24516,
     "prereq-registry": 191,
@@ -18,6 +19,7 @@
     "public-export:ExportBoosterPacks": 38,
     "public-export:ExportBoosters": 12,
     "public-export:ExportCustoms": 4856,
+    "public-export:ExportEnemies": 62,
     "public-export:ExportFlavour": 2691,
     "public-export:ExportGear": 180,
     "public-export:ExportRecipes": 4690,
@@ -32,10 +34,10 @@
     "syndicate-vendor-catalog": 2241
   },
   "accounting": {
-    "canonicalEntries": 25281,
+    "canonicalEntries": 25280,
     "aliases": 4977,
-    "excludedInternal": 2466,
-    "totalAccounted": 32724,
+    "excludedInternal": 2426,
+    "totalAccounted": 32683,
     "unaccountedCount": 0,
     "duplicateAccountingCount": 0
   },
@@ -54,7 +56,7 @@
     "quest": 50,
     "relic_base": 840,
     "riven_template": 15,
-    "star_chart_body": 46,
+    "star_chart_body": 45,
     "syndicate": 24
   },
   "allRecordsByEntityKind": {
@@ -65,14 +67,14 @@
     "currency": 6,
     "enemy": 638,
     "focus_school": 5,
-    "item": 19669,
+    "item": 19629,
     "mod": 2235,
     "modset": 20,
     "prereq": 185,
     "quest": 50,
     "relic_base": 840,
     "riven_template": 15,
-    "star_chart_body": 46,
+    "star_chart_body": 45,
     "syndicate": 24
   },
   "byCategory": {
@@ -109,7 +111,7 @@
     "Quests": 78,
     "railjack": 154,
     "Railjack": 15,
-    "region": 19,
+    "region": 18,
     "relics": 3357,
     "Relics": 840,
     "resources": 496,
@@ -128,16 +130,16 @@
     "wrappers": 63
   },
   "byScopeDecision": {
-    "acquisition_bearing": 24315,
+    "acquisition_bearing": 24314,
     "inherent_or_base": 903,
     "redirected_wrapper": 63,
-    "excluded_internal": 2466
+    "excluded_internal": 2426
   },
   "byTradable": {
     "tradable": 7180,
     "untradable": 12702,
     "part_or_bp_only": 585,
-    "not_applicable": 4814
+    "not_applicable": 4813
   },
   "byUiSurface": {
     "codex": 19324,
@@ -152,20 +154,20 @@
     "mastery": 944,
     "syndicates": 2308,
     "prereqs": 241,
-    "starchart": 53,
+    "starchart": 52,
     "challenges": 219,
     "profile": 5589,
     "build_planner": 2547
   },
   "byApplicableSourceFamily": {
-    "missions": 24131,
+    "missions": 24130,
     "bounties_open_world": 24060,
     "enemies_containers_gathering": 23864,
     "relics_prime": 5648,
     "shops_vendors_syndicates": 20248,
-    "quests_progression": 24342,
+    "quests_progression": 24341,
     "crafting_research_conversions": 5982,
-    "specialist_systems": 24370,
+    "specialist_systems": 24369,
     "market_cosmetics_bundles_promos": 20009
   }
 }
