@@ -1,8 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "Tenno Hub Official Profile Sync (Development Only)",
+  "name": "Tenno Hub Profile Sync (Development Only)",
+  "short_name": "Tenno Hub Dev",
   "version": "1.2.0",
-  "description": "Development-only profile sync for the local Tenno Hub server on port 5173. Do not distribute.",
+  "description": "Development-only Tenno Hub Profile Sync for the local server on port 5173. Do not distribute.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
   "permissions": ["storage"],
   "optional_permissions": ["cookies"],
   "host_permissions": [
@@ -21,7 +28,14 @@
     "type": "module"
   },
   "action": {
-    "default_popup": "popup.html"
+    "default_title": "Tenno Hub Profile Sync (Dev)",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
   },
   "content_scripts": [
     {

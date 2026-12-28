@@ -1,11 +1,18 @@
-# Tenno Hub Official Profile Sync (Optional Browser Extension)
+# Tenno Hub Profile Sync (Optional Browser Extension)
 
-Version 1.2.0 lets Tenno Hub import your official Warframe gameplay profile directly from your browser. Installing or upgrading the extension does not turn sync on.
+Version 1.2.0 is the optional companion extension for Tenno Hub that imports your official Warframe gameplay profile directly from your browser. Installing or upgrading the extension does not turn sync on.
+
+## Package for store upload or unpacked install
+
+Run `npm run package:extension` from the repository root to stage a verified production bundle without `manifest.dev.json` or loopback permissions:
+
+- Unpacked directory: `dist-extension/tenno-hub-profile-sync-v1.2.0/`
+- Store upload archive (POSIX paths, ready for Chrome Web Store and Firefox AMO): `dist-extension/tenno-hub-profile-sync-v1.2.0.zip`
 
 ## Install the production extension
 
-- **Chrome / Edge / Brave:** Open your browser’s Extensions page, enable **Developer mode**, select **Load unpacked**, and select `extensions/profile-sync`.
-- **Firefox (121+):** Open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on…**, and select `extensions/profile-sync/manifest.json`.
+- **Chrome / Edge / Brave:** Open your browser’s Extensions page, enable **Developer mode**, select **Load unpacked**, and select `dist-extension/tenno-hub-profile-sync-v1.2.0` (or `extensions/profile-sync`).
+- **Firefox (121+):** Open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on…**, and select `dist-extension/tenno-hub-profile-sync-v1.2.0/manifest.json`.
 
 Reload [Tenno Hub](https://appl3tree.github.io/Tenno-Hub/), then open the extension’s toolbar popup and select **Allow profile sync**. Use **Sync Official Profile (Extension)** in Tenno Hub, or separately opt in to automatic sync for your active profile. Across all tabs, the extension limits automatic Account ID discovery to one attempt every 15 minutes. Automatic profile fetches have a separate 15-minute cooldown per Warframe platform and Account ID. Manual discovery and sync can retry without waiting. Fetching a profile does not count as importing it.
 
@@ -18,7 +25,7 @@ Reload [Tenno Hub](https://appl3tree.github.io/Tenno-Hub/), then open the extens
 
 ## Development only
 
-`manifest.json` is the production manifest: it does not allow loopback pages. Do not publish `manifest.dev.json`. For local development, copy `background.js`, `content.js`, `popup.html`, `popup.js`, and `manifest.dev.json` into a separate directory. Rename the copied `manifest.dev.json` to `manifest.json` and load that directory instead. It accepts only `http://localhost:5173/Tenno-Hub/` or `http://127.0.0.1:5173/Tenno-Hub/` and their subpaths; separate URL globs restrict the port because Firefox does not support ports in content-script match patterns. Run Vite on port 5173 (e.g. `npx vite --port 5173 --strictPort`), and grant consent separately in the development extension.
+`manifest.json` is the production manifest: it does not allow loopback pages. Do not publish `manifest.dev.json`. For local development, copy `background.js`, `content.js`, `popup.html`, `popup.js`, `icons/`, and `manifest.dev.json` into a separate directory. Rename the copied `manifest.dev.json` to `manifest.json` and load that directory instead. It accepts only `http://localhost:5173/Tenno-Hub/` or `http://127.0.0.1:5173/Tenno-Hub/` and their subpaths; separate URL globs restrict the port because Firefox does not support ports in content-script match patterns. Run Vite on port 5173 (e.g. `npx vite --port 5173 --strictPort`), and grant consent separately in the development extension.
 
 ## Rollback and manual import
 

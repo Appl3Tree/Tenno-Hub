@@ -419,7 +419,7 @@ export function requestOfficialProfileRawViaExtension(
     return new Promise<string>((resolve, reject) => {
         const timer = setTimeout(() => {
             cleanup();
-            reject(new Error("Timed out waiting for the Tenno Hub Official Profile Sync extension."));
+            reject(new Error("Timed out waiting for the Tenno Hub Profile Sync extension."));
         }, timeoutMs);
 
         function cleanup(): void {

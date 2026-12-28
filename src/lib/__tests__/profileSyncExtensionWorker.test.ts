@@ -115,14 +115,23 @@ describe("Tenno Hub official profile extension", () => {
     });
 
     it("ships production without loopback or mandatory cookie access and keeps the dev manifest separate", () => {
+        expect(productionManifest.name).toBe("Tenno Hub Profile Sync");
+        expect(productionManifest.short_name).toBe("Tenno Hub Sync");
         expect(productionManifest.version).toBe("1.2.0");
+        expect(productionManifest.icons).toEqual({
+            "16": "icons/icon-16.png",
+            "32": "icons/icon-32.png",
+            "48": "icons/icon-48.png",
+            "128": "icons/icon-128.png",
+        });
         expect(JSON.stringify(productionManifest)).not.toMatch(/localhost|127\.0\.0\.1/);
         expect(productionManifest.content_scripts[0].matches).toEqual([
             "https://appl3tree.github.io/Tenno-Hub", "https://appl3tree.github.io/Tenno-Hub/*",
         ]);
         expect(productionManifest.permissions).not.toContain("cookies");
         expect(productionManifest.optional_permissions).toContain("cookies");
-        expect(developmentManifest.name).toContain("Development Only");
+        expect(developmentManifest.name).toBe("Tenno Hub Profile Sync (Development Only)");
+        expect(developmentManifest.short_name).toBe("Tenno Hub Dev");
         expect(developmentManifest.content_scripts[0].include_globs).toEqual([
             "http://localhost:5173/Tenno-Hub", "http://localhost:5173/Tenno-Hub/*",
             "http://127.0.0.1:5173/Tenno-Hub", "http://127.0.0.1:5173/Tenno-Hub/*",

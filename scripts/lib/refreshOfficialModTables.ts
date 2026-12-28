@@ -1,5 +1,5 @@
 import { researchFingerprint } from "./researchFingerprint";
-import type { OfficialRow } from "./officialDropTables";
+import { normalizeOfficialMissionRows, type OfficialRow } from "./officialDropTables";
 import type { AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
 
 type Snapshot = { schemaVersion: number; sha256: string; rows: OfficialRow[] };
@@ -12,12 +12,14 @@ export function refreshOfficialModTables(previous: Snapshot, current: Snapshot) 
     if (previous.schemaVersion !== 1 || current.schemaVersion !== 1 || previous.sha256 !== historicalSha
         || current.sha256 !== currentSha || previous.rows.length !== current.rows.length)
         throw new Error("Official drop snapshots changed. Review the mod-table refresh.");
+    const normalizedPrevious = normalizeOfficialMissionRows(previous.rows);
+    const normalizedCurrent = normalizeOfficialMissionRows(current.rows);
     const sources = new Set<string>();
     let changes = 0;
     const rows = previous.rows.map((old, index) => {
         const next = current.rows[index]!;
-        const { tableFingerprint: _fingerprint, sourceTableId: _tableId, ...plain } = old;
-        const { tableFingerprint: _nextFingerprint, sourceTableId: _nextTableId, ...nextPlain } = next;
+        const { tableFingerprint: _fingerprint, sourceTableId: _tableId, ...plain } = normalizedPrevious[index]!;
+        const { tableFingerprint: _nextFingerprint, sourceTableId: _nextTableId, ...nextPlain } = normalizedCurrent[index]!;
         void _fingerprint; void _tableId; void _nextFingerprint; void _nextTableId;
         if (researchFingerprint(plain) === researchFingerprint(nextPlain)) return old;
         const triggerChange = old.trigger === 0.03 && next.trigger === 0.06
