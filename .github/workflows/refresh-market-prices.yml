@@ -121,6 +121,10 @@ jobs:
           BASE_SHA: ${{ needs.fetch-and-validate.outputs.base_sha }}
         run: |
           set -euo pipefail
+          if [[ "$(git rev-parse HEAD)" != "$BASE_SHA" ]]; then
+            echo "::error::main moved during market refresh; not publishing stale snapshot."
+            exit 1
+          fi
           git -c fetch.fsckObjects=true fetch --no-tags --no-recurse-submodules \
             "$RUNNER_TEMP/validated-market/market-snapshot.bundle" HEAD
           snapshot_sha="$(git rev-parse FETCH_HEAD)"
@@ -136,10 +140,6 @@ jobs:
           if ! git diff-tree --no-commit-id --raw --no-renames --ignore-submodules=none \
             -r "$BASE_SHA" "$snapshot_sha" | awk '$2 != "100644" && $2 != "000000" { bad = 1 } END { exit bad }'; then
             echo "::error::Market snapshot contains a symlink, submodule, or executable file."
-            exit 1
-          fi
-          if [[ "$(git rev-parse HEAD)" != "$BASE_SHA" ]]; then
-            echo "::error::main moved during market refresh; not publishing stale snapshot."
             exit 1
           fi
           git push origin "$snapshot_sha:refs/heads/main"

@@ -1,7 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-28T04:14:36.701Z",
+  "generatedAtUtc": "2026-12-28T14:31:51.966Z",
+  "extensionName": "Tenno Hub Profile Sync",
+  "shortName": "Tenno Hub Sync",
   "packageVersion": "1.2.0",
+  "zipFile": "tenno-hub-profile-sync-v1.2.0.zip",
+  "zipBytes": 28084,
+  "zipSha256": "a14af6234a48706f285179e190aae3316e4008b86c3a4a64a00f5846a7ba5463",
   "packageFilesSha256": [
     {
       "file": "background.js",
@@ -14,9 +19,29 @@
       "sha256": "5418c71b4ec102dbbeb8ccf5afc2a971175a32c170413b345450a495006cbf67"
     },
     {
+      "file": "icons/icon-128.png",
+      "bytes": 13655,
+      "sha256": "c022c0533c822dfccc6fde703bc53f72146b5e7bc040ebc208474a4a3c5f9b3d"
+    },
+    {
+      "file": "icons/icon-16.png",
+      "bytes": 487,
+      "sha256": "73f2cbac9134d657a30351eb54c12ca6ad8057fcbb8af7e56fdca6337ad3a98e"
+    },
+    {
+      "file": "icons/icon-32.png",
+      "bytes": 1315,
+      "sha256": "4029418410fd845fd2c7a1584cb3a125dadd4260c33e3e32811d1448a7658042"
+    },
+    {
+      "file": "icons/icon-48.png",
+      "bytes": 2462,
+      "sha256": "f34c34717529cea9ee578181f2e13093800c00dd6eeb4a7041710110f5c0858f"
+    },
+    {
       "file": "manifest.json",
-      "bytes": 1324,
-      "sha256": "2ae4508eb70bbe7e7a5a03b8e8237233780ba3e05221ef316514e8cf141e918e"
+      "bytes": 1728,
+      "sha256": "6f3e7b1e4455d3d45066736a83bdc9087f82d5bdb23b17f8409485b96952acbc"
     },
     {
       "file": "popup.html",
@@ -29,6 +54,12 @@
       "sha256": "42ee125d04e257e0401fb1dcda5e833cf2c0b385cfe581ad30966a0303020cd1"
     }
   ],
+  "iconBytesVerified": {
+    "16": 487,
+    "32": 1315,
+    "48": 2462,
+    "128": 13655
+  },
   "chromiumVersion": "161.0.8219.4",
   "checks": {
     "loopbackNoInjection": true,
