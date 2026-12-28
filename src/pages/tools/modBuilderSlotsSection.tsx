@@ -281,44 +281,79 @@ export function ModBuilderSlotsSection({
         </div>
     );
 
-    const exilusBlock = (
-        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-2 2xl:col-start-3">
-            <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">
-                <span>Exilus</span>
+    const exilusBlock = hasExilus ? (
+        <div className="min-w-0 self-start space-y-1.5">
+            <ModSlot {...sharedSlotProps} key={`${weapon.uniqueName}:exilus`} index={0} label="Exilus" mod={exilusMod} rank={exilusRank}
+                slotPolarity={exilusPol} compatMods={compatMods}
+                usedGroups={usedGroups} ownedUniqueNames={ownedSet} onlyOwned={false}
+                isExilusSlot={true}
+                excluded={excluded}
+                onChange={handleExilusChange}
+                onRankChange={(_, r) => setExilusRank(r)}
+                onPolarityChange={(_, p) => setExilusPol(p)}
+                onToggleExclude={toggleExclude}
+                effDrain={exilusMod ? effectiveDrain(exilusMod, exilusPol, exilusRank) : 0}
+                compactEmpty={true}
+                draggable={!!exilusMod}
+                isDragOver={dragOverSlot?.kind === "exilus"}
+                onDragStartSlot={() => setDraggedSlot({ kind: "exilus", index: 0 })}
+                onDragEndSlot={() => { setDraggedSlot(null); setDragOverSlot(null); }}
+                onDragOverSlot={() => setDragOverSlot(canSwapSlots(draggedSlot, { kind: "exilus", index: 0 }) ? { kind: "exilus", index: 0 } : null)}
+                onDropSlot={() => handleDropSwap({ kind: "exilus", index: 0 })} />
+            <div className="flex justify-end">
                 <button type="button" aria-label="Install Exilus Adapter" aria-pressed={hasExilus}
-                    onClick={() => { setHasExilus(v => !v); if (hasExilus) { setExilusMod(null); setExilusRank(0); } }}
-                    className="min-h-11 rounded-full border border-[color:var(--wf-border-strong)] px-2 text-xs text-[color:var(--wf-text)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-accent-primary)]">
-                    {hasExilus ? "Installed" : "Unlock"}
+                    onClick={() => { setHasExilus(v => !v); setExilusMod(null); setExilusRank(0); }}
+                    className="min-h-7 rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-[11px] text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-accent-primary)]">
+                    Adapter Installed
                 </button>
             </div>
-            {hasExilus ? (
-                <ModSlot {...sharedSlotProps} key={`${weapon.uniqueName}:exilus`} index={0} label="Exilus" mod={exilusMod} rank={exilusRank}
-                    slotPolarity={exilusPol} compatMods={compatMods}
-                    usedGroups={usedGroups} ownedUniqueNames={ownedSet} onlyOwned={false}
-                    isExilusSlot={true}
-                    excluded={excluded}
-                    onChange={handleExilusChange}
-                    onRankChange={(_, r) => setExilusRank(r)}
-                    onPolarityChange={(_, p) => setExilusPol(p)}
-                    onToggleExclude={toggleExclude}
-                    effDrain={exilusMod ? effectiveDrain(exilusMod, exilusPol, exilusRank) : 0}
-                    compactEmpty={true}
-                    draggable={!!exilusMod}
-                    isDragOver={dragOverSlot?.kind === "exilus"}
-                    onDragStartSlot={() => setDraggedSlot({ kind: "exilus", index: 0 })}
-                    onDragEndSlot={() => { setDraggedSlot(null); setDragOverSlot(null); }}
-                    onDragOverSlot={() => setDragOverSlot(canSwapSlots(draggedSlot, { kind: "exilus", index: 0 }) ? { kind: "exilus", index: 0 } : null)}
-                    onDropSlot={() => handleDropSwap({ kind: "exilus", index: 0 })} />
-            ) : (
-                <div className="rounded-lg border border-dashed border-[color:var(--wf-border-strong)] px-3 py-6 text-center text-[11px] text-[color:var(--wf-text-disabled)]">
-                    Requires an Exilus Adapter.
+        </div>
+    ) : (
+        <div className="min-w-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-3 self-start">
+            <div className="mb-2 flex items-center justify-between gap-2 text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">
+                <span>Exilus</span>
+                <button type="button" aria-label="Install Exilus Adapter" aria-pressed={hasExilus}
+                    onClick={() => setHasExilus(v => !v)}
+                    className="min-h-8 rounded-full border border-[color:var(--wf-border-strong)] px-2.5 text-xs text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-accent-primary)]">
+                    Unlock
+                </button>
+            </div>
+            <div className="rounded-lg border border-dashed border-[color:var(--wf-border-strong)] px-3 py-6 text-center text-[11px] text-[color:var(--wf-text-disabled)]">
+                Requires an Exilus Adapter.
+            </div>
+        </div>
+    );
+
+    const stanceBlock = stanceMods.length > 0 ? (
+        <div className="min-w-0 self-start">
+            <ModSlot {...sharedSlotProps} key={`${weapon.uniqueName}:stance`} index={0} label="Stance" mod={stanceMod} rank={stanceRank}
+                slotPolarity={stancePol} compatMods={stanceMods}
+                usedGroups={usedGroups} ownedUniqueNames={ownedSet} onlyOwned={false}
+                excluded={excluded}
+                locked={!!fixedStanceMod}
+                onChange={(_, m) => { setStanceMod(m); setStanceRank(m ? m.fusionLimit : 0); }}
+                onRankChange={(_, r) => setStanceRank(r)}
+                onPolarityChange={(_, p) => setStancePol(p)}
+                onToggleExclude={toggleExclude}
+                effDrain={stanceMod ? effectiveDrain(stanceMod, stancePol, stanceRank) : 0}
+                compactEmpty={true} />
+            {fixedStanceMod && (
+                <div className="mt-1.5 px-1 text-[10px] text-[color:var(--wf-text-dim)]">
+                    This exalted weapon uses a permanent built-in stance.
                 </div>
             )}
+        </div>
+    ) : (
+        <div className="min-w-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-3 self-start">
+            <div className="mb-2 text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Stance</div>
+            <div className="rounded-lg border border-dashed border-[color:var(--wf-border-strong)] px-3 py-6 text-center text-[11px] text-[color:var(--wf-text-disabled)]">
+                No stance slot available.
+            </div>
         </div>
     );
 
     const mainSlotsGrid = (
-        <div className="grid auto-rows-[minmax(216px,auto)] grid-cols-2 2xl:grid-cols-4 gap-3">
+        <div className="grid auto-rows-[minmax(176px,auto)] grid-cols-1 @[440px]:grid-cols-2 @[840px]:grid-cols-4 gap-3">
             {slots.map((mod, i) => (
                 <ModSlot {...sharedSlotProps} key={`${weapon.uniqueName}:main:${i}`} index={i} mod={mod} rank={ranks[i] ?? 0}
                     slotPolarity={slotPols[i] ?? ""} compatMods={compatMods}
@@ -339,14 +374,14 @@ export function ModBuilderSlotsSection({
     );
 
     return (
-        <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-4">
+        <div className="@container rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-4">
             <div className="flex items-center justify-between mb-3">
                 <div>
                     <div className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--wf-text-dim)]">Mod Configuration</div>
                     <div className="text-sm text-[color:var(--wf-text)]">
                         {supportsStanceLikeMods(weapon)
-                            ? "8 standard slots, plus stance/exilus/arcane support."
-                            : "8 standard slots, plus exilus/arcane support where the weapon type allows it."}
+                            ? "8 standard slots, plus stance, exilus, and arcane support."
+                            : "8 standard slots, plus exilus and arcane support where the weapon type allows it."}
                     </div>
                 </div>
                 <div className="text-[10px] text-[color:var(--wf-text-dim)]">{slots.filter(Boolean).length}/{SLOT_COUNT} slots filled</div>
@@ -355,55 +390,18 @@ export function ModBuilderSlotsSection({
             <div className="space-y-3">
                 <SlotReorderControls slots={slots} hasExilus={hasExilus} exilusMod={exilusMod} canSwapSlots={canSwapSlots} onSwapSlots={onSwapSlots} />
                 {supportsStanceLikeMods(weapon) ? (
-                    <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_280px]">
-                        <div className="space-y-3">
-                            <div className="grid grid-cols-2 2xl:grid-cols-4 gap-3">
-                                <div className="hidden 2xl:block" />
-                                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-2 2xl:col-start-2">
-                                    <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">
-                                        <span>Stance</span>
-                                    </div>
-                                    {stanceMods.length > 0 ? (
-                                        <ModSlot {...sharedSlotProps} key={`${weapon.uniqueName}:stance`} index={0} label="Stance" mod={stanceMod} rank={stanceRank}
-                                            slotPolarity={stancePol} compatMods={stanceMods}
-                                            usedGroups={usedGroups} ownedUniqueNames={ownedSet} onlyOwned={false}
-                                            excluded={excluded}
-                                            locked={!!fixedStanceMod}
-                                            onChange={(_, m) => { setStanceMod(m); setStanceRank(m ? m.fusionLimit : 0); }}
-                                            onRankChange={(_, r) => setStanceRank(r)}
-                                            onPolarityChange={(_, p) => setStancePol(p)}
-                                            onToggleExclude={toggleExclude}
-                                            effDrain={stanceMod ? effectiveDrain(stanceMod, stancePol, stanceRank) : 0}
-                                            compactEmpty={true} />
-                                    ) : (
-                                        <div className="rounded-lg border border-dashed border-[color:var(--wf-border-strong)] px-3 py-6 text-center text-[11px] text-[color:var(--wf-text-disabled)]">
-                                            No stance slot available.
-                                        </div>
-                                    )}
-                                    {fixedStanceMod && (
-                                        <div className="mt-2 text-[10px] text-[color:var(--wf-text-dim)]">
-                                            This exalted weapon uses a permanent built-in stance.
-                                        </div>
-                                    )}
-                                </div>
-                                {exilusBlock}
-                                <div className="hidden 2xl:block" />
-                            </div>
-                            {mainSlotsGrid}
-                        </div>
+                    <div className="grid grid-cols-1 @[520px]:grid-cols-2 @[740px]:grid-cols-3 gap-3 items-start">
+                        {stanceBlock}
+                        {exilusBlock}
                         {arcaneBlock}
                     </div>
                 ) : (
-                    <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_280px]">
-                        <div className="space-y-3">
-                            {mainSlotsGrid}
-                        </div>
-                        <div className="flex min-h-[435px] flex-col justify-center gap-3">
-                            {arcaneBlock}
-                            {exilusBlock}
-                        </div>
+                    <div className="grid grid-cols-1 @[520px]:grid-cols-2 gap-3 items-start">
+                        {exilusBlock}
+                        {arcaneBlock}
                     </div>
                 )}
+                {mainSlotsGrid}
 
                 {(() => {
                     const equippedRiven = slots.find((m) => m?.compatBucket === "Riven") ?? null;

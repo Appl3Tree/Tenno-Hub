@@ -458,32 +458,38 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
 
     const polMatch = Boolean(mod?.polarity && slotPolarity && (slotPolarity === mod.polarity || slotPolarity === "omni"));
     const polMismatch = Boolean(mod && slotPolarity && slotPolarity !== "omni" && slotPolarity !== mod.polarity);
+    const drainBadge = mod ? (
+        <span aria-label={effDrain < 0 ? `Grants ${-effDrain} capacity` : `Uses ${effDrain} capacity`}
+            className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${effDrain < 0 || polMatch ? "text-green-400 bg-green-950/30" : polMismatch ? "text-amber-400 bg-amber-950/30" : "text-[color:var(--wf-text-muted)] bg-[color:var(--wf-surface-soft)]"}`}>
+            {effDrain < 0 ? `+${-effDrain}` : effDrain}
+        </span>
+    ) : null;
     const summary = mod ? (
         <>
             <CatalogThumb {...getModThumbProps(mod, selectedWeaponId, selectedWeaponName)} size="sm" className="mt-0.5 shrink-0" />
-            <span className="min-w-0 flex-1">
-                <span className="block text-[9px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">{slotName}</span>
-                <span className="line-clamp-2 text-xs font-semibold leading-tight text-[color:var(--wf-text-strong)]">{modName}</span>
-                <span className="line-clamp-2 text-[10px] leading-tight text-[color:var(--wf-text-muted)]">{currentStatsLabel}</span>
-                {mod.compatBucket === "Riven" && <span className="text-[9px] text-yellow-400">Riven</span>}
-                {mod.effect.targetFaction && <span className="text-[9px] text-orange-400">{mod.effect.targetFaction}</span>}
-            </span>
-            <span aria-label={effDrain < 0 ? `Grants ${-effDrain} capacity` : `Uses ${effDrain} capacity`}
-                className={`rounded px-1 font-mono text-[9px] font-bold ${effDrain < 0 || polMatch ? "text-green-400 bg-green-950/30" : polMismatch ? "text-amber-400 bg-amber-950/30" : "text-[color:var(--wf-text-muted)] bg-[color:var(--wf-surface-soft)]"}`}>
-                {effDrain < 0 ? `+${-effDrain}` : effDrain}
+            <span className="min-w-0 flex-1 space-y-0.5">
+                <span className="line-clamp-2 break-words text-xs font-semibold leading-snug text-[color:var(--wf-text-strong)]">{modName}</span>
+                {currentStatsLabel && (
+                    <span className="line-clamp-2 break-words text-[11px] leading-snug text-[color:var(--wf-text-muted)]">{currentStatsLabel}</span>
+                )}
+                {(mod.compatBucket === "Riven" || mod.effect.targetFaction) && (
+                    <span className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                        {mod.compatBucket === "Riven" && <span className="text-[10px] font-medium text-yellow-400">Riven</span>}
+                        {mod.effect.targetFaction && <span className="text-[10px] font-medium text-orange-400">{mod.effect.targetFaction}</span>}
+                    </span>
+                )}
             </span>
         </>
     ) : (
-        <span className="m-auto text-center text-xs text-[color:var(--wf-text-dim)]">
-            <span className="block text-[9px] uppercase tracking-wide">{slotName}</span>
-            <span>+ {label ? `Add ${label}` : "Add Mod"}</span>
+        <span className="m-auto py-2 text-center text-xs text-[color:var(--wf-text-dim)]">
+            + {label ? `Add ${label}` : "Add Mod"}
         </span>
     );
-    const summaryClass = `flex min-w-0 flex-1 items-start gap-1.5 rounded-xl p-2.5 text-left ${compactEmpty ? "min-h-[84px]" : "min-h-[112px]"}`;
+    const summaryClass = `flex w-full min-w-0 flex-1 items-start gap-2.5 px-2.5 py-2.5 text-left ${compactEmpty ? "min-h-[68px]" : "min-h-[82px]"}`;
 
     return (
-        <div className="relative min-w-0" {...picker.root}>
-            <div className={["h-full rounded-xl border transition-colors",
+        <div className="relative min-w-0 h-full" {...picker.root}>
+            <div className={["flex h-full flex-col rounded-xl border transition-colors",
                 isDragOver ? "border-sky-400/80 bg-sky-950/20" :
                 polMismatch ? "border-amber-700/40 bg-[color:var(--wf-surface-1)]" :
                 mod ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)]" :
@@ -499,11 +505,24 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                     event.preventDefault();
                     onDropSlot();
                 }}>
-                <div className="flex items-start">
-                    {locked ? <div className={summaryClass}>{summary}<span className="text-[9px] uppercase">Fixed</span></div> : (
+                <div className="flex items-center justify-between gap-2 border-b border-[color:var(--wf-border-subtle)]/70 px-2.5 py-1.5">
+                    <span className="truncate text-[10px] font-medium uppercase tracking-wider text-[color:var(--wf-text-dim)]">{slotName}</span>
+                    <div className="flex shrink-0 items-center gap-1">
+                        {locked && <span className="text-[9px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Fixed</span>}
+                        {drainBadge}
+                        {mod && !locked && (
+                            <button type="button" aria-label={`Clear ${slotName}: ${modName}`} title={`Remove ${modName}`}
+                                className={`flex h-7 w-7 items-center justify-center rounded-md text-xs text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] ${ACTION_FOCUS}`}
+                                onClick={() => { onChange(index, null); picker.closeAndRestoreFocus(); }}>✕</button>
+                        )}
+                    </div>
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col">
+                    {locked ? <div className={summaryClass} title={mod && currentStatsLabel ? currentStatsLabel : undefined}>{summary}</div> : (
                         <button type="button" {...picker.trigger}
                             aria-label={mod ? `Change mod in ${slotName}: ${modName}` : label ? `Add ${label} mod` : `Add mod to ${slotName}`}
-                            className={`${summaryClass} group relative hover:bg-[color:var(--wf-hover)] ${ACTION_FOCUS}`}
+                            title={mod && currentStatsLabel ? `${modName} — ${currentStatsLabel}` : undefined}
+                            className={`${summaryClass} relative hover:bg-[color:var(--wf-hover)] ${ACTION_FOCUS}`}
                             onClick={() => { setQuery(""); picker.trigger.onClick(); }}
                             draggable={draggable && Boolean(mod)}
                             onDragStart={draggable && mod ? (event) => {
@@ -513,34 +532,24 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                             } : undefined}
                             onDragEnd={onDragEndSlot}>
                             {summary}
-                            {mod && currentStatsLabel && !picker.open && (
-                                <span aria-hidden="true" className="wf-popover pointer-events-none absolute left-0 top-full z-[60] hidden w-56 rounded-lg border p-2 text-[11px] text-[color:var(--wf-text)] group-hover:block group-focus-visible:block">
-                                    {currentStatsLabel}
-                                </span>
-                            )}
                         </button>
                     )}
-                    {mod && !locked && (
-                        <button type="button" aria-label={`Clear ${slotName}: ${modName}`} title={`Remove ${modName}`}
-                            className={`${ACTION_BUTTON} min-w-11 text-[color:var(--wf-text-muted)]`}
-                            onClick={() => { onChange(index, null); picker.closeAndRestoreFocus(); }}>✕</button>
+                    {mod && currentUnmodeledDamageLines.length > 0 && (
+                        <p className="px-2.5 pb-2 text-[11px] leading-snug text-amber-300" title={currentUnmodeledDamageLines.join(" · ")}>
+                            {currentGroupEstimateActive ? "Modeled group estimate" : getUnmodeledDamageEffectBadgeLabel(mod, "slot", scoringEffectContext)}
+                            {currentUnmodeledDamageSourceUrl && (
+                                <a href={currentUnmodeledDamageSourceUrl} target="_blank" rel="noreferrer"
+                                    aria-label={`Open ${modName} source on WARFRAME Wiki`} className={`ml-1 underline underline-offset-2 ${ACTION_FOCUS}`}>
+                                    Wiki source
+                                </a>
+                            )}
+                        </p>
+                    )}
+                    {mod && !mod.hasDamageEffect && !mod.isBuiltIn && currentUnmodeledDamageLines.length === 0 && (
+                        <p className="px-2.5 pb-2 text-[11px] leading-snug text-amber-300">No parsed damage effect; automatic optimization excludes this mod.</p>
                     )}
                 </div>
-                {mod && currentUnmodeledDamageLines.length > 0 && (
-                    <p className="px-2.5 pb-2 text-[10px] text-amber-300" title={currentUnmodeledDamageLines.join(" · ")}>
-                        {currentGroupEstimateActive ? "Modeled group estimate" : getUnmodeledDamageEffectBadgeLabel(mod, "slot", scoringEffectContext)}
-                        {currentUnmodeledDamageSourceUrl && (
-                            <a href={currentUnmodeledDamageSourceUrl} target="_blank" rel="noreferrer"
-                                aria-label={`Open ${modName} source on WARFRAME Wiki`} className={`ml-1 underline underline-offset-2 ${ACTION_FOCUS}`}>
-                                Wiki source
-                            </a>
-                        )}
-                    </p>
-                )}
-                {mod && !mod.hasDamageEffect && !mod.isBuiltIn && currentUnmodeledDamageLines.length === 0 && (
-                    <p className="px-2.5 pb-2 text-[10px] text-amber-300">No parsed damage effect; automatic optimization excludes this mod.</p>
-                )}
-                <div className="flex flex-wrap items-center gap-1 border-t border-[color:var(--wf-border-subtle)] p-2">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-1.5 border-t border-[color:var(--wf-border-subtle)] p-2">
                     <PolarityPicker slotName={slotName} value={slotPolarity} onChange={(polarity) => onPolarityChange(index, polarity)} />
                     {mod && mod.fusionLimit > 0 && (
                         <SlotRankPicker name={`${slotName}: ${modName}`} rank={rank} maxRank={mod.fusionLimit}
@@ -550,7 +559,11 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
             </div>
 
             {picker.open && !locked && (
-                <div id={picker.panelId} className={`${PICKER_PANEL} w-72 max-w-[calc(100vw-4rem)] ${isExilusSlot || index % 2 === 1 ? "right-0" : "left-0"}`}>
+                <div id={picker.panelId} className={`${PICKER_PANEL} w-72 max-w-[calc(100vw-4rem)] ${
+                    isExilusSlot
+                        ? "left-0 @[520px]:left-auto @[520px]:right-0 @[740px]:left-0 @[740px]:right-auto"
+                        : `${index % 2 === 1 ? "right-0" : "left-0"} ${index % 4 >= 2 ? "@[840px]:left-auto @[840px]:right-0" : "@[840px]:left-0 @[840px]:right-auto"}`
+                }`}>
                     <div className="border-b border-[color:var(--wf-border-subtle)] p-2">
                         <input ref={inputRef} type="search" aria-label={`Search mods for ${slotName}`} placeholder="Search mods…"
                             value={query} onChange={(event) => setQuery(event.currentTarget.value)} className={INPUT_STYLE} />
@@ -714,6 +727,7 @@ export function WeaponSelector({ selected, onSelect }: { selected: WeaponEntry |
         const handleKeyDown = (event: globalThis.KeyboardEvent) => {
             if (event.key !== "Escape") return;
             event.preventDefault();
+            event.stopPropagation();
             setOpen(false);
             triggerRef.current?.focus();
         };
@@ -759,41 +773,56 @@ export function WeaponSelector({ selected, onSelect }: { selected: WeaponEntry |
     }, [weapons, query, cat]);
     const activeFilterLabel = WEAPON_FILTER_OPTIONS.find((option) => option.value === cat)?.label ?? "All Weapons";
 
+    const selectedName = selected ? getWeaponDisplayName(selected) : null;
     return (
-        <div className="relative" ref={panelRef}>
-            <button ref={triggerRef} aria-haspopup="dialog" aria-expanded={open} aria-controls="wf-weapon-selector-panel" onClick={() => setOpen(x => !x)}
-                className={["w-full rounded-2xl border px-3 py-3 text-left transition-all",
+        <div className="relative min-w-0 h-full" ref={panelRef}>
+            <button
+                type="button"
+                ref={triggerRef}
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                aria-controls="wf-weapon-selector-panel"
+                title={selectedName ? `Change weapon (${selectedName})` : "Select a weapon"}
+                onClick={() => setOpen(x => !x)}
+                className={[
+                    "flex h-full min-h-11 w-full items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left transition-colors",
                     selected
-                        ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] shadow-[0_18px_50px_rgba(2,6,23,0.28)] hover:border-[color:var(--wf-border-strong)]"
-                        : "border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-surface-input)]",
-                    open ? "border-[color:var(--wf-border-strong)] shadow-[0_22px_60px_rgba(15,23,42,0.42)]" : "",
-                ].join(" ")}>
-                {selected ? (
-                    <div className="flex items-center gap-3">
-                        <CatalogThumb
-                            catalogId={`items:${selected.sourceUniqueName ?? selected.uniqueName}`}
-                            name={getWeaponDisplayName(selected)}
-                            size="md"
-                        />
-                        <div className="min-w-0 flex-1">
-                            <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{getWeaponDisplayName(selected)}</div>
-                            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[color:var(--wf-text-dim)]">
-                                <span>{selected.category}</span>
-                                <span className="text-[color:var(--wf-text-disabled)]">/</span>
-                                <span>{selected.weaponType}</span>
-                                {selected.canOverLevel && (
-                                    <span className="rounded-full border border-[color:var(--wf-warning)] bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-warning)]">
-                                        Rank 40
-                                    </span>
-                                )}
-                            </div>
-                        </div>
-                        <span className="text-xs text-[color:var(--wf-text-dim)] transition-transform">{open ? "▴" : "▾"}</span>
+                        ? "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
+                        : "border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] hover:bg-[color:var(--wf-hover)]",
+                    open ? "border-[color:var(--wf-accent-border)] ring-2 ring-[color:var(--wf-accent-primary)]/30" : "",
+                    ACTION_FOCUS,
+                ].join(" ")}
+            >
+                {selected && (
+                    <CatalogThumb
+                        catalogId={`items:${selected.sourceUniqueName ?? selected.uniqueName}`}
+                        name={selectedName ?? selected.name}
+                        size="xs"
+                        className="shrink-0"
+                    />
+                )}
+                <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                        <span className="truncate text-[9px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Weapon</span>
+                        {selected && (
+                            <span className="truncate text-[10px] text-[color:var(--wf-text-dim)]">
+                                · {selected.category}{selected.weaponType && selected.weaponType !== selected.category ? ` / ${selected.weaponType}` : ""}
+                            </span>
+                        )}
+                        {selected?.canOverLevel && (
+                            <span className="shrink-0 rounded-full border border-[color:var(--wf-warning)] bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-warning)]">
+                                Rank 40
+                            </span>
+                        )}
                     </div>
-                ) : <span className="text-sm text-[color:var(--wf-text-dim)]">Select a weapon…</span>}
+                    <div className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                        {selectedName ?? "Select a weapon…"}
+                    </div>
+                </div>
+                <span aria-hidden="true" className="shrink-0 text-xs text-[color:var(--wf-text-dim)]">{open ? "▴" : "▾"}</span>
             </button>
             {open && (
-                <div id="wf-weapon-selector-panel" role="dialog" aria-label="Choose a weapon" className="wf-popover absolute z-50 mt-2 w-full overflow-hidden rounded-[22px] border backdrop-blur-xl">
+                <div id="wf-weapon-selector-panel" role="dialog" aria-label="Choose a weapon" className="wf-popover absolute left-0 z-50 mt-2 w-[min(440px,calc(100vw-2rem))] overflow-hidden rounded-[22px] border backdrop-blur-xl">
                     <div className="border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-3">
                         <input ref={inputRef} type="text" placeholder="Search weapons, categories, or weapon types…" value={query}
                             aria-label="Search weapons"

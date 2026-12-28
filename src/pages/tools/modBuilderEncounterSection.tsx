@@ -51,7 +51,6 @@ import { getHighestOwnedArcaneRankWithFallback, hasOwnedArcane } from "../../dom
 import { getModRankInventorySnapshot } from "../../domain/logic/modInventory";
 import { decodeEquipmentFeatures, type EquippedObservation } from "../../domain/account/equippedObservations";
 import type { SavedBuild, SavedBuildPlannerConfig, SavedBuildTargetConfig } from "../../domain/models/userState";
-import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { WorkspaceAction, WorkspaceSegmented, WorkspaceSegmentedButton } from "../../components/workspace/WorkspaceChrome";
 import { InfoHint } from "../../ui/components/InfoHint";
 import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
@@ -1860,7 +1859,6 @@ export function ModBuilderController() {
     });
 
     const displayedMath = (reasoningContextAtOptimization === currentReasoningContextKey ? reasoningMath : null) ?? currentBuildExportWithScoreContext?.math ?? null;
-    const [studioTab, setStudioTab] = useState<"slots" | "stats" | "target" | "saved">("slots");
 
     useEffect(() => {
         if (activeFluxOverdriveMaximumOscillatingStatusChancePercent <= 0) return;
@@ -2319,7 +2317,6 @@ export function ModBuilderController() {
             setPendingSharedBuild(null);
             setSharedBuildVersion(payload.v);
             setTab("build");
-            setStudioTab("slots");
         });
         return () => { cancelled = true; };
     }, [pendingSharedBuild, weapon, compatMods, stanceMods, weaponArcanes, applyPlannerScenario, masteryRank]);
@@ -2336,19 +2333,9 @@ export function ModBuilderController() {
                 />
             )}
             {encounterError && <p role="status" className="px-2 text-xs text-amber-300">{encounterError}</p>}
-            <div className="sticky top-0 z-20 grid min-w-0 grid-cols-2 gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2 backdrop-blur sm:grid-cols-4">
-                <div className="flex min-w-0 items-center gap-2 rounded-xl bg-[color:var(--wf-surface-soft)] px-2.5 py-2">
-                    {weapon ? (
-                        <CatalogThumb
-                            catalogId={`items:${weapon.sourceUniqueName ?? weapon.uniqueName}`}
-                            name={getWeaponDisplayName(weapon)}
-                            size="xs"
-                        />
-                    ) : null}
-                    <div className="min-w-0 flex-1">
-                        <div className="truncate text-[9px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Weapon</div>
-                        <div className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{weapon ? getWeaponDisplayName(weapon) : "Select weapon"}</div>
-                    </div>
+            <div className="sticky top-0 z-30 grid min-w-0 grid-cols-3 gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2 backdrop-blur sm:grid-cols-[minmax(220px,1.5fr)_repeat(3,minmax(0,1fr))]">
+                <div className="col-span-3 min-w-0 sm:col-span-1">
+                    <WeaponSelector selected={weapon} onSelect={handleSelectWeapon} />
                 </div>
                 <div className="min-w-0 rounded-xl bg-[color:var(--wf-surface-soft)] px-2.5 py-2">
                     <div className="truncate text-[9px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Burst DPS</div>
@@ -2363,51 +2350,6 @@ export function ModBuilderController() {
                     <div className="truncate font-mono text-xs font-semibold text-[color:var(--wf-warning)]">{activeTargetEncounter?.timeToKillSeconds != null ? `${fmt(activeTargetEncounter.timeToKillSeconds, 2)}s` : "—"}</div>
                 </div>
             </div>
-            {/* Compact Build Studio navigation. The legacy workspace tabs remain available below for
-                saved-build and inventory workflows; these four tabs keep the responsive studio focused. */}
-            <nav aria-label="Build Studio sections" className="grid grid-cols-4 gap-1 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-1 lg:hidden">
-                {(["slots", "stats", "target", "saved"] as const).map((section) => (
-                    <button
-                        key={section}
-                        type="button"
-                        onClick={() => {
-                            setStudioTab(section);
-                            if (section === "saved") setTab("saves");
-                            else setTab("build");
-                            if (section === "target") setShowOptimizeOptions(true);
-                        }}
-                        aria-current={studioTab === section ? "page" : undefined}
-                        className={["min-h-10 rounded-xl px-2 py-2 text-[11px] font-semibold capitalize transition-colors",
-                            studioTab === section
-                                ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
-                                : "text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"].join(" ")}
-                    >
-                        {section === "slots" ? "Slots" : section === "stats" ? "Stats" : section === "target" ? "Target" : "Saved"}
-                    </button>
-                ))}
-            </nav>
-            <nav aria-label="Build Studio sections" className="hidden items-center gap-1 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-1 lg:flex">
-                {(["slots", "stats", "target", "saved"] as const).map((section) => (
-                    <button
-                        key={section}
-                        type="button"
-                        onClick={() => {
-                            setStudioTab(section);
-                            if (section === "saved") setTab("saves");
-                            else setTab("build");
-                            if (section === "target") setShowOptimizeOptions(true);
-                        }}
-                        aria-current={studioTab === section ? "page" : undefined}
-                        className={["rounded-xl px-3 py-1.5 text-[11px] font-semibold transition-colors",
-                            studioTab === section
-                                ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
-                                : "text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"].join(" ")}
-                    >
-                        {section === "slots" ? "Slots" : section === "stats" ? "Stats & Math" : section === "target" ? "Target & Conditionals" : "Saved & Exclusions"}
-                    </button>
-                ))}
-            </nav>
-            {/* Legacy workspace tabs remain available for ownership and exclusion management. */}
             <WorkspaceSegmented className="flex-wrap">
                 {(["build","saves","owned","ownedArcanes","exclude"] as const).map(t => (
                     <WorkspaceSegmentedButton key={t} onClick={() => (weapon || t === "build") && setTab(t)}
@@ -2449,35 +2391,29 @@ export function ModBuilderController() {
             {tab === "build" && (
                 <>
                             <div className="min-w-0 overflow-visible">
-                                <div className="border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-4 py-3">
-                                    <div className="flex flex-wrap items-start gap-3 justify-between">
-                                        <div className="min-w-[min(100%,360px)] flex-1">
-                                            <div className="text-[11px] uppercase tracking-[0.24em] text-[color:var(--wf-warning)]">Arsenal Modding</div>
-                                                <div className="mt-1 flex flex-wrap items-center gap-2">
-                                                    <div className="w-[360px] max-w-full">
-                                                        <WeaponSelector selected={weapon} onSelect={handleSelectWeapon} />
-                                                    </div>
-                                                    {weapon && (
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => setBuildCfg(p => ({ ...p, hasCatalyst: !p.hasCatalyst }))}
-                                                            className={[
-                                                                "rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-wide transition-colors",
-                                                                buildCfg.hasCatalyst
-                                                                    ? "border-amber-700/60 bg-amber-950/30 text-amber-300"
-                                                                    : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
-                                                            ].join(" ")}
-                                                            title="Marks whether this weapon already has an Orokin Catalyst installed."
-                                                        >
-                                                            Catalyst
-                                                        </button>
-                                                    )}
-                                                {weapon && formaCount > 0 && (
+                                <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-4 py-3">
+                                    <div className="flex flex-wrap items-center gap-2 justify-between">
+                                        {weapon && (
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setBuildCfg(p => ({ ...p, hasCatalyst: !p.hasCatalyst }))}
+                                                    className={[
+                                                        "rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-wide transition-colors",
+                                                        buildCfg.hasCatalyst
+                                                            ? "border-amber-700/60 bg-amber-950/30 text-amber-300"
+                                                            : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
+                                                    ].join(" ")}
+                                                    title="Marks whether this weapon already has an Orokin Catalyst installed."
+                                                >
+                                                    Catalyst
+                                                </button>
+                                                {formaCount > 0 && (
                                                     <span className="rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-[10px] uppercase tracking-wide text-[color:var(--wf-text)]">
                                                         {formaCount} forma
                                                     </span>
                                                 )}
-                                                {weapon && matchedEquippedObservation && (
+                                                {matchedEquippedObservation && (
                                                     matchedImportedSlotPolarities.length > 0 ||
                                                     (typeof matchedEquippedObservation.polarized === "number" && matchedEquippedObservation.polarized > 0) ||
                                                     decodeEquipmentFeatures(matchedEquippedObservation.features).hasCatalystOrReactor ||
@@ -2500,13 +2436,8 @@ export function ModBuilderController() {
                                                     </button>
                                                 )}
                                             </div>
-                                            {importedPolarityNotice && (
-                                                <div role="status" className="mt-1.5 text-[11px] text-[color:var(--wf-accent-text)]">
-                                                    {importedPolarityNotice}
-                                                </div>
-                                            )}
-                                        </div>
-                                        <div className="flex flex-wrap items-center gap-2 justify-end">
+                                        )}
+                                        <div className="flex flex-wrap items-center gap-2">
                                             <div className="flex flex-wrap gap-1.5">
                                                 {GOAL_OPTIONS.filter((option) =>
                                                     (option.key !== "meleeDps" || meleeDpsGoalAvailable) &&
@@ -2694,6 +2625,11 @@ export function ModBuilderController() {
                                             </button>
                                         </div>
                                     </div>
+                                    {importedPolarityNotice && (
+                                        <div role="status" className="mt-1.5 text-[11px] text-[color:var(--wf-accent-text)]">
+                                            {importedPolarityNotice}
+                                        </div>
+                                    )}
                                     {optimizerNotice ? (
                                         <div className="mt-2 text-right text-[11px] text-amber-300" role="alert">{optimizerNotice}</div>
                                     ) : optimizerProgress && <OptimizerProgress phase={optimizerProgress} />}
@@ -2928,8 +2864,8 @@ export function ModBuilderController() {
                                 )}
 
                                 {weapon ? (
-                                <div className="grid min-w-0 gap-4 p-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(380px,0.85fr)] lg:items-start">
-                                    <div className="min-w-0 lg:order-2 lg:sticky lg:top-3 lg:max-h-[calc(100dvh-110px)] lg:overflow-y-auto">
+                                <div className="mt-3 grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(340px,420px)] xl:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] lg:items-start">
+                                    <div className="min-w-0 lg:order-2 lg:sticky lg:top-[76px] lg:max-h-[calc(100dvh-156px)] lg:overflow-y-auto">
                                     <ModBuilderSidebarSection
                                         weapon={weapon}
                                         displayedCapacity={displayedCapacity}
