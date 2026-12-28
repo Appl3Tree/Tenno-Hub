@@ -19,7 +19,7 @@ import { makeWeapon, debugEvaluateStrictFixedWindowDps, poissonProbabilityAtLeas
 describe("shared finite area critical bonuses", () => {
     it.each(["cold", "puncture"] as const)("keeps %s critical bonuses on direct hits only", (type) => {
         const base = makeWeapon();
-        const damage = Object.fromEntries(Object.keys(base.damage).map((key) => [key, 0])) as typeof base.damage;
+        const damage = Object.fromEntries(Object.keys(base.damage).map((key) => [key, 0])) as unknown as typeof base.damage;
         damage[type] = 10;
         damage.total = 10;
         const weapon = makeWeapon({ damage, critChance: 0.5, critMultiplier: 2, statusChance: 1, fireRate: 1 });
@@ -35,7 +35,7 @@ describe("shared finite area critical bonuses", () => {
 describe("shared finite beam critical rolls", () => {
     it("uses a single critical roll for combined held-beam multishot", () => {
         const base = makeWeapon();
-        const damage = Object.fromEntries(Object.keys(base.damage).map((key) => [key, 0])) as typeof base.damage;
+        const damage = Object.fromEntries(Object.keys(base.damage).map((key) => [key, 0])) as unknown as typeof base.damage;
         damage.impact = damage.total = 100;
         const weapon = makeWeapon({ damage, critChance: 0.5, critMultiplier: 2, statusChance: 0,
             multishot: 2, fireRate: 0.2, trigger: "Held", tags: ["BEAM"] });

@@ -76,6 +76,8 @@ export interface AlecaFrameInventorySnapshot {
   playerLevel: number | null;
   credits: number | null;
   platinum: number | null;
+  /** Server sync timestamp decoded from LastInventorySync.$oid (community-documented ObjectId prefix), or null when absent/invalid. */
+  lastInventorySyncIso: string | null;
   records: AlecaFrameRecord[];
   unresolvedRecords: AlecaFrameUnresolvedRecord[];
   rivenRecords: CustomRivenRecord[];
@@ -185,6 +187,24 @@ function isObject(value: unknown): value is JsonObject {
 
 function isSafeInteger(value: unknown, maximum = Number.MAX_SAFE_INTEGER): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 && value <= maximum;
+}
+
+const MIN_OBJECT_ID_EPOCH_SEC = Date.UTC(2013, 0, 1) / 1000;
+const MONGO_OBJECT_ID_RE = /^[0-9a-fA-F]{24}$/;
+
+export function parseMongoObjectIdTimestampIso(value: unknown, nowMs = Date.now()): string | null {
+  const oid = typeof value === "string"
+    ? value
+    : isObject(value) && typeof value.$oid === "string"
+      ? value.$oid
+      : null;
+  if (!oid || !MONGO_OBJECT_ID_RE.test(oid)) return null;
+  const epochSeconds = Number.parseInt(oid.slice(0, 8), 16);
+  const maxSeconds = Math.floor(nowMs / 1000) + 86_400;
+  if (!Number.isSafeInteger(epochSeconds) || epochSeconds < MIN_OBJECT_ID_EPOCH_SEC || epochSeconds > maxSeconds) {
+    return null;
+  }
+  return new Date(epochSeconds * 1000).toISOString();
 }
 
 function hasSourceInstanceId(value: unknown): boolean {
@@ -847,6 +867,7 @@ export async function parseAlecaFrameInventory(
     playerLevel: isSafeInteger(playerLevel, 100) ? playerLevel : null,
     credits: numericField("RegularCredits"),
     platinum: numericField("PremiumCredits"),
+    lastInventorySyncIso: parseMongoObjectIdTimestampIso(value.LastInventorySync),
     records: normalizedRecords,
     unresolvedRecords: normalizedUnresolved,
     rivenRecords: [...rivenRecords.values()].sort((left, right) => left.id.localeCompare(right.id)),

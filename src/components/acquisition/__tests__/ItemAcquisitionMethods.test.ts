@@ -1087,6 +1087,8 @@ describe("ItemAcquisitionMethods blueprint and vendor resolution", () => {
             ...stockedProgress,
             vaultTrader: {
                 active: true,
+                character: "Varzia",
+                location: "Maroo's Bazaar",
                 observedAt: new Date(now).toISOString(),
                 activation: new Date(now - 60_000).toISOString(),
                 expiry: new Date(now + 3_600_000).toISOString(),

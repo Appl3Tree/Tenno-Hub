@@ -3,14 +3,17 @@ import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData"
 import { dedupeAcquisitionRoutes, groupAcquisitionRoutes, groupRewardQuantityRoutes, isRewardQuantityGroup } from "./groupAcquisitionRoutes";
 
 function route(id: string, mode = "Capture"): AcquisitionRoute {
-    return { id, rewardItemId: "items:/Lotus/Test", sourceId: "data:node/" + id, sourceKind: "mission",
+    const evidence = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: Region Resource", confidence: "verified" as const };
+    return { id, rewardItemId: "items:/Lotus/Test",
+        rewardAlias: { value: "Test", scope: "exact-source", sourceDataset: "Warframe Wiki: Region Resource", rationale: "Test fixture", evidence },
+        sourceId: "data:node/" + id, sourceKind: "mission",
         context: { nodeId: "data:node/" + id, locationLabel: "Saturn", gameMode: mode },
         chance: { kind: "conditional", value: 0.02, semantics: "table-slot", condition: "Region Resource",
             trigger: { kind: "unknown", reason: "Unpublished" } },
         quantityMin: 1, quantityMax: 1, inputs: [], inputDisposition: "none", costs: [], costsDisposition: "none",
         prerequisites: [], prerequisitesDisposition: "partially-known", availability: "available",
-        evidence: [{ source: "warframe-wiki", dataset: "Warframe Wiki: Region Resource", confidence: "verified" }],
-    } as AcquisitionRoute;
+        evidence: [evidence],
+    };
 }
 
 describe("regional acquisition grouping", () => {

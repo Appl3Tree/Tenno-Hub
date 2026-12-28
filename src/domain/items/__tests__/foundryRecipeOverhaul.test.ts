@@ -486,6 +486,7 @@ describe("Foundry Recipe Overhaul — Canonical Production Store Verification", 
         // Owning finished output stock must never collapse Dossier Crafting Tree or pick 100x batch by default
         const ownedCipherPlan = buildFoundryCraftingPlan({
             catalogId: "items:/Lotus/Types/Restoratives/Cipher",
+            isBlueprint: false,
             counts: { "items:/Lotus/Types/Restoratives/Cipher": 5 },
             credits: 100000,
             completedPrereqs: {},
@@ -498,6 +499,7 @@ describe("Foundry Recipe Overhaul — Canonical Production Store Verification", 
 
         const ownedAirSupportPlan = buildFoundryCraftingPlan({
             catalogId: "items:/Lotus/Types/Restoratives/LisetAirSupport",
+            isBlueprint: false,
             counts: { "items:/Lotus/Types/Restoratives/LisetAirSupport": 10 },
             credits: 100000,
             completedPrereqs: {},

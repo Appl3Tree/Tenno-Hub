@@ -317,6 +317,7 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
       rootFields: preview.rootFields,
       coverageComplete: preview.coverageComplete,
       sections: preview.sections,
+      lastInventorySyncIso: preview.lastInventorySyncIso,
       excludedSections: preview.excludedSections,
       weeklyGuildVaultBonusInfo: preview.weeklyGuildVaultBonusInfo ?? null,
       foundryCounts: preview.foundryCounts ?? null,
@@ -452,6 +453,11 @@ export default function AlecaFrameImport({ onImportResult }: { onImportResult?: 
               <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
                 {accountProgress.accountId ? "The account identity will be checked before applying this snapshot."
                   : "This file has no recognized account identity. Confirm it belongs to your current account before importing."}
+              </p>
+              <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                {preview.lastInventorySyncIso
+                  ? `Snapshot sync time (LastInventorySync ObjectId, community-documented): ${new Date(preview.lastInventorySyncIso).toLocaleString()}.`
+                  : "No valid LastInventorySync timestamp was found in this file; snapshot capture time is unknown."}
               </p>
               {accountProgress.parsed ? <label className="mt-2 flex items-start gap-2 text-sm">
                 <input type="checkbox" checked={importProgression} onChange={e => setImportProgression(e.target.checked)} />

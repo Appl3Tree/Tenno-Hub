@@ -137,7 +137,7 @@ describe("Void Trace Calc", () => {
 
     it("distinguishes an unpriced market entry from an explicit zero and a zero rounded expectation", async () => {
         const render = async () => {
-            await act(async () => root.render(createElement<Parameters<typeof VoidTraceCalc>[0]>(VoidTraceCalc, { selectedRelicKey: TEST_RELIC.key })));
+            await act(async () => root.render(createElement<NonNullable<Parameters<typeof VoidTraceCalc>[0]>>(VoidTraceCalc, { selectedRelicKey: TEST_RELIC.key })));
         };
         marketIndex = quotedRelicPrice(null);
         await render();

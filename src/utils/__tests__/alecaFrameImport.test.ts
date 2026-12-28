@@ -460,6 +460,25 @@ describe("AlecaFrame inventory parser", () => {
     expect((decrypted as Record<string, unknown>).PlayerLevel).toBe(23);
   });
 
+  it("decodes LastInventorySync.$oid server sync timestamps and rejects malformed or out-of-range ObjectIds", async () => {
+    // 0x676b2c00 = 1735076864 = 2024-12-24T21:47:44.000Z
+    const withSync = fixture();
+    withSync.LastInventorySync = { $oid: "676b2c000000000000000001" };
+    const parsedWithSync = await parseAlecaFrameInventory(withSync, classify, resolveRiven);
+    expect(parsedWithSync.lastInventorySyncIso).toBe("2024-12-24T21:47:44.000Z");
+
+    const withoutSync = await parseAlecaFrameInventory(fixture(), classify, resolveRiven);
+    expect(withoutSync.lastInventorySyncIso).toBeNull();
+
+    const malformedSync = fixture();
+    malformedSync.LastInventorySync = { $oid: "not-a-valid-oid" };
+    expect((await parseAlecaFrameInventory(malformedSync, classify, resolveRiven)).lastInventorySyncIso).toBeNull();
+
+    const preWarframeSync = fixture();
+    preWarframeSync.LastInventorySync = { $oid: "000000010000000000000001" };
+    expect((await parseAlecaFrameInventory(preWarframeSync, classify, resolveRiven)).lastInventorySyncIso).toBeNull();
+  });
+
   it("rejects truncated ciphertext and unsupported decoded structures", async () => {
     await expect(decryptAlecaFrameDat(new ArrayBuffer(15))).rejects.toThrow("Invalid AlecaFrame");
 

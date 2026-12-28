@@ -107,7 +107,7 @@ export const CLEAVING_GLAIVE_ENTRY: SyndicateVendorEntry = {
                 ["Axi A27 Relic", 7_500, 2], ["Axi B13 Relic", 7_500, 3], ["Axi F6 Relic", 7_500, 4], ["Axi N26 Relic", 7_500, 2], ["Axi S22 Relic", 7_500, 3],
                 ["Lith G16 Relic", 7_500, 2], ["Lith M11 Relic", 7_500, 2], ["Lith M12 Relic", 7_500, 2], ["Lith N27 Relic", 7_500, 3], ["Lith O8 Relic", 7_500, 3], ["Lith V20 Relic", 7_500, 2],
                 ["Meso B14 Relic", 7_500, 2], ["Meso C16 Relic", 7_500, 2], ["Meso E9 Relic", 7_500, 2], ["Meso S23 Relic", 7_500, 4], ["Meso S24 Relic", 7_500, 2], ["Meso V19 Relic", 7_500, 2],
-                ["Neo A26 Relic", 7_500, 3], ["Neo D11 Relic", 7_500, 4], ["Neo L9 Relic", 7_500, 3], ["Neo R6 Relic", 7_500, 2], ["Neo R8 Relic", 7_500, 2]
+                ["Neo A26 Relic", 7_500, 3], ["Neo D11 Relic", 7_500, 4], ["Neo L9 Relic", 7_500, 3], ["Neo R7 Relic", 7_500, 2], ["Neo R8 Relic", 7_500, 2]
             ]).map(offer => ({ ...offer, repeatable: true })),
             ...[5, 10, 15].map(quantity => ({
                 name: quantity + " Aya bundle", quantityGranted: quantity, repeatable: true,

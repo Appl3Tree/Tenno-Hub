@@ -15,7 +15,6 @@ const EMPTY_COUNTS: Record<string, number> = {};
 
 function data(overrides: Partial<WorldStateData> = {}): WorldStateData {
     return {
-        timestamp: ACTIVE_START,
         buildLabel: "test",
         apiTimestamp: ACTIVE_START,
         alertsApiTimestamp: ACTIVE_START,
@@ -29,6 +28,11 @@ function data(overrides: Partial<WorldStateData> = {}): WorldStateData {
         voidTrader: null,
         voidTraders: [],
         vaultTrader: null,
+        cetusCycle: null,
+        vallisCycle: null,
+        cambionCycle: null,
+        zarimanCycle: null,
+        earthCycle: null,
         duviriCycle: null,
         steelPath: null,
         constructionProgress: null,
@@ -281,8 +285,8 @@ describe("live opportunities", () => {
                 activation: ACTIVE_START,
                 expiry: ACTIVE_END,
                 inventory: [
-                    { uniqueName: "/Lotus/Weapons/Tenno/Prime/BratonPrime", item: "Braton Prime", aya: 2, regalAya: 0 },
-                    { uniqueName: "/Lotus/Powersuits/Prime/NyxPrime", item: "Nyx Prime", regalAya: 3, aya: 0 },
+                    { uniqueName: "/Lotus/Weapons/Tenno/Prime/BratonPrime", item: "Braton Prime" },
+                    { uniqueName: "/Lotus/Powersuits/Prime/NyxPrime", item: "Nyx Prime" },
                 ],
             },
         }), {

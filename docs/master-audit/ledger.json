@@ -793,7 +793,7 @@
       "summary": "Supported Tau records are already present; outstanding exact identities or individual rank thresholds cannot be inferred from labels and prices.",
       "acceptance": "Reopen each record only with authoritative canonical identity or direct gate evidence. Until then unknown/blocked, never fabricate a path. Verify aliases and non-playable exclusions end-to-end.",
       "dependsOn": [],
-      "verificationReceipt": "Preservation verified; source hold remains blocked pending authoritative upstream Tau vendor rank gates and canonical IDs. Reconciled Queen Of Suns Decoration price in docs/syndicate-rank-gate-groups.md (2000 Chips per Hotfix 45.0.4 / tau.ts). npm run audit:syndicate-integration passes with 0 unresolved offerings and exact 73 Fornax Alliance + 3 Cleaving Glaive unknownRank holds preserved."
+      "verificationReceipt": "Live Warframe Wiki audit (2026-12-27) confirmed 0/76 unknown rank gates are published (Helamek?oldid=2837132 has prices only; Shotgun_Chipflip/Melee_Scourge/Arcane_Transposition still contain <!--at Rank X - XYZ.--> placeholders; Catulast?oldid=2837126 Aya bundles omit rank; ExportSyndicates.json has no Tau vendor manifests; unreleasedCatalogRecords.ts paths verified in Module:Resources/data & Module:Honorias/data as unimplemented/404). Fixed Catulast's verified relic typo in tau.ts (Neo R6 Relic -> Neo R7 Relic per live Catulast wiki & Prime Legends Redeemer/Ember/Latron/Nyx/Odonata table) and reconciled Queen Of Suns Decoration price (2000 Chips per Hotfix 45.0.4). npm run audit:syndicate-integration passes with 0 unresolved offerings and exact 73 + 3 unknownRank holds preserved."
     },
     {
       "id": "WF-007",
@@ -1301,7 +1301,7 @@
       "dependsOn": [
         "SEC-007"
       ],
-      "verificationReceipt": "Client/local + mocked-cloud branches verified: backup -> merge -> reload -> confirmed replace -> reload exact restore, account-ID mismatch rejection without write, stale scope/file-picker discard, pristine-guest first merge ignoring ephemeral ui state (progressPack.ts), and synthetic two-device/revocation/corruption/rollback cloud lifecycle (cloudSyncLifecycle.test.ts, importsAndSystem.test.ts, progressPack.test.ts, and Playwright 'DEV-003/QA-004/QA-010' in docs/master-audit/inventory/wave4-browser-receipt.json). Held as verified-client-infra-hold pending live Firebase Emulator (npm run test:firebase-emulators) and authenticated two-device staging Firebase/Drive run after SEC-001/SEC-002/SEC-007 infra deployment."
+      "verificationReceipt": "Client/local, mocked-cloud, AND live Firebase Auth + Firestore Rules Emulator E2E verified: backup -> merge -> reload -> confirmed replace -> reload exact restore, account-ID mismatch rejection without write, stale scope/file-picker discard, synthetic two-device/revocation/corruption/rollback lifecycle (cloudSyncLifecycle.test.ts, importsAndSystem.test.ts, progressPack.test.ts, wave4-browser-receipt.json), AND live `firebase-tools@13.35.1 emulators:exec --project demo-tenno-hub --only auth,firestore \"node scripts/testFirestoreRulesEmulator.mjs\"` PASSED (real Auth users, cross-UID isolation, format-2 chunk/manifest transaction invariants, revision-conflict rejection, multi-chunk shrink, and reauth + cloud wipe + Auth deletion). Narrowed infra hold solely to authenticated two-device staging Firebase Auth + Google Drive OAuth run."
     },
     {
       "id": "SEC-001",
@@ -1321,7 +1321,7 @@
       "summary": "Auto discovery reaches a credentialed DE user-data path with gid fallback and async page bridge; extension install, profile visibility and recurring consent need explicit policy.",
       "acceptance": "Least privilege stable production host; explicit discover/import/persist consent and visible on/off. In synthetic Chrome/Firefox ensure only authorized foreground context and opted-in workflow may exchange minimum fields; revocation/identity change stops and clears prior binding.",
       "dependsOn": [],
-      "verificationReceipt": "Extension v1.2.0 requires explicit popup consent (CONSENT_REQUIRED on unconsented calls), strict top-level sender.url validation (no sender.tab.url fallback), optional lazy cookies permission, minimal importer field projection, and revocation clearing binding; deterministic release packager/verifier added in scripts/packageProfileSyncExtension.mjs (npm run verify:extension-package passes; 15/15 profileSyncExtensionWorker.test.ts tests pass including tampered-manifest and unsafe-outDir negative controls). Infra Hold: Extension v1.2.0 store/release signing and live browser install smoke follow compatible client deployment."
+      "verificationReceipt": "Extension v1.2.0 requires explicit popup consent (CONSENT_REQUIRED on unconsented calls), strict top-level sender.url validation (no sender.tab.url fallback), optional lazy cookies permission, minimal importer field projection, and revocation clearing binding; deterministic release packager/verifier verified (npm run verify:extension-package; 15/15 profileSyncExtensionWorker.test.ts tests pass) AND live unpacked Chromium MV3 smoke test on staged dist-extension/profile-sync-v1.2.0 PASSED (docs/master-audit/inventory/final-extension-chromium-smoke-receipt.json: tab-opened popup.html rejected as Unauthorized extension message sender, real chrome.action.openPopup() consent & revocation, 0 DE requests pre-consent, optional cookies permission kept false, Email/SessionCookie/PrivateToken/PrivateField stripped by projection). Narrowed infra hold solely to Chrome Web Store / Firefox AMO signing and store publishing."
     },
     {
       "id": "SEC-002",
@@ -1340,7 +1340,7 @@
       "summary": "Production package deliberately matches generic loopback contexts and can route identity requests there; it needn't grant local development that scope by default.",
       "acceptance": "No loopback in release package; development-only binding to approved origin/path and separate permission decision. Verify package artifacts and synthetic allowed/denied sender/frame; no personal cookie content.",
       "dependsOn": [],
-      "verificationReceipt": "Split extensions/profile-sync/manifest.json (production only, zero localhost/127.0.0.1) and manifest.dev.json (port 5173 dev-only); deterministic release packager scripts/packageProfileSyncExtension.mjs enforces strict allowlist excluding manifest.dev.json and byte-verifies Chrome/Firefox ZIPs against production manifest schema (npm run verify:extension-package passes; 15/15 profileSyncExtensionWorker.test.ts tests pass). Infra Hold: Extension v1.2.0 store/release signing and live browser install smoke follow compatible client deployment."
+      "verificationReceipt": "Split extensions/profile-sync/manifest.json (production only, zero localhost/127.0.0.1) and manifest.dev.json (port 5173 dev-only); deterministic release packager scripts/packageProfileSyncExtension.mjs enforces strict allowlist excluding manifest.dev.json (npm run verify:extension-package; 15/15 profileSyncExtensionWorker.test.ts tests pass) AND live unpacked Chromium MV3 smoke test on staged dist-extension/profile-sync-v1.2.0 PASSED (docs/master-audit/inventory/final-extension-chromium-smoke-receipt.json: zero content-script injection or bridge reply on http://127.0.0.1:<port>/Tenno-Hub/ and https://appl3tree.github.io/other-app/). Narrowed infra hold solely to Chrome Web Store / Firefox AMO signing and store publishing."
     },
     {
       "id": "SEC-003",
@@ -1531,7 +1531,7 @@
       "summary": "Historical denominators differ; 3 named recipe-only resource BPs, source conflicts, non-published probabilities and provisioned exact holds need preservation.",
       "acceptance": "Current canonical checks on both directions, explicit resolution or continued hold/reopen trigger; no active mutation to unverified ownership/recipe.",
       "dependsOn": [],
-      "verificationReceipt": "Preservation verified; source hold remains blocked on authoritative DE/Wiki resolution of the 3 quarantined rare-resource blueprints (Control Module, Gallium, Morphics), source probability conflicts, and unpublished drop ranges. npm run audit:acquisition-complete passes with 0 violations across 25,281 canonical entries and 57,526 routes."
+      "verificationReceipt": "Live Warframe Wiki (Rare_Resource_Blueprint, Control_Module, Gallium, Morphics) and Public Export Plus (ExportRecipes.json excludeFromMarket: true) corroborate that all 3 quarantined rare-resource blueprints are unobtainable from the current Market (only Neural Sensors, Neurodes, and Orokin Cell are sold for 100p). Kept blocked/quarantined because no official DE note or Wiki record establishes whether they were retired vs never released publicly. npm run audit:acquisition-complete passes with 0 violations across 25,281 canonical entries and 57,526 routes."
     },
     {
       "id": "DOC-003",
@@ -1551,7 +1551,7 @@
       "summary": "Prior sample unresolved exact items, unverified capture date, Tier/mode, currency and allowance semantics cannot be silently promoted or disclosed.",
       "acceptance": "Source authority for each field and migration/reload verification with synthetic minimal case; preserve unknown labels and no personal evidence.",
       "dependsOn": [],
-      "verificationReceipt": "Preservation verified; source hold remains blocked on authoritative semantics for arbitrary AlecaFrame file capture timestamps, DailyAffiliation* remaining-vs-earned allowances, seasonal challenge thresholds, and non-binary mission Tier values beyond Tier >= 1 Steel Path encoding (reconciled in docs/account-data-reconciliation.md with profileImport.ts and api-fields.json)."
+      "verificationReceipt": "Online community-protocol audit (2026-12-27: OpenWF/SpaceNinjaServer, OpenWarframe empirical UTC-reset traces, calamity-inc/browse.wf, WFCD/profile-parser) consistently corroborates DailyAffiliation* as remaining daily standing, Missions[].Tier as strictly binary Normal(0)/Steel Path(1), and LastInventorySync.$oid (leading 4-byte Unix seconds) as the DE serve timestamp for AlecaFrame lastData.dat snapshots. Added LastInventorySync.$oid parsing & preview display with explicit community-documented provenance in alecaFrameImport.ts / AlecaFrameImport.tsx and documented full citations in docs/account-data-reconciliation.md. Kept blocked strictly on lack of official Digital Extremes API documentation and absence of capture timestamps on getProfileViewingData.php exports."
     },
     {
       "id": "DOC-004",

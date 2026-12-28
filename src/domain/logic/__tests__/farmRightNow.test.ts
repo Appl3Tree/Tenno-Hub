@@ -195,7 +195,7 @@ describe("Farm Right Now matching", () => {
                 syndicateMissions: [],
                 sortie: { boss: "Sargas Ruk", faction: "Grineer", expiry: future, activation: "", variants: [] },
                 alerts: [{ id: "al1", node: "Hydron (Sedna)", missionType: "Defense", faction: "Grineer", reward: "Nitain Extract", expiry: future, activation: "" }],
-                arbitration: { node: "Laomedeia (Neptune)", type: "Disruption", enemy: "Corpus", expiry: future, activation: "" },
+                arbitration: { node: "Laomedeia (Neptune)", type: "Disruption", enemy: "Corpus", expiry: future },
                 duviriCycle: {
                     state: "joy",
                     expiry: future,

@@ -185,11 +185,10 @@ describe("Tenno's Handbook knowledge base", () => {
     it("hides spoiler content when spoilerProtection is enabled and reveals it on click", async () => {
         setFarmingPlannerPreferences({ spoilerProtection: true });
         const veiledHtml = renderToStaticMarkup(
-            createElement(
-                SpoilerVeil,
-                { milestone: "Post-The New War (Whispers in the Walls)" },
-                createElement("p", null, "Cavia Rank 2 Helminth Coalescent Segment secret."),
-            ),
+            createElement(SpoilerVeil, {
+                milestone: "Post-The New War (Whispers in the Walls)",
+                children: createElement("p", null, "Cavia Rank 2 Helminth Coalescent Segment secret."),
+            }),
         );
         expect(veiledHtml).toContain("Spoiler Protected — Post-The New War (Whispers in the Walls)");
         expect(veiledHtml).toContain("Reveal This Section");
@@ -340,11 +339,10 @@ describe("Tenno's Handbook knowledge base", () => {
         try {
             await act(async () => {
                 root.render(
-                    createElement(
-                        SpoilerVeil,
-                        { milestone: "Post-The New War (1999)" },
-                        createElement("p", null, "Technocyte Coda revealed content."),
-                    ),
+                    createElement(SpoilerVeil, {
+                        milestone: "Post-The New War (1999)",
+                        children: createElement("p", null, "Technocyte Coda revealed content."),
+                    }),
                 );
             });
             expect(readText(container)).toContain("Reveal This Section");
@@ -361,11 +359,10 @@ describe("Tenno's Handbook knowledge base", () => {
             setFarmingPlannerPreferences({ spoilerProtection: false });
             await act(async () => {
                 root.render(
-                    createElement(
-                        SpoilerVeil,
-                        { milestone: "Post-The New War (Whispers)" },
-                        createElement("p", null, "Directly visible when spoilerProtection is off."),
-                    ),
+                    createElement(SpoilerVeil, {
+                        milestone: "Post-The New War (Whispers)",
+                        children: createElement("p", null, "Directly visible when spoilerProtection is off."),
+                    }),
                 );
             });
             expect(readText(container)).toContain("Directly visible when spoilerProtection is off.");
@@ -381,7 +378,7 @@ describe("Tenno's Handbook knowledge base", () => {
     it("documents sourced Intrinsics Mastery XP totals (75,000 Railjack + 60,000 Duviri = 135,000 XP)", () => {
         const masteryArticle = HANDBOOK_ARTICLES.find((article) => article.id === "mastery-forma");
         expect(masteryArticle).toBeDefined();
-        const html = renderToStaticMarkup(createElement("div", null, masteryArticle!.render({})));
+        const html = renderToStaticMarkup(createElement("div", null, masteryArticle!.render({ onNavigatePage: () => {}, onSelectArticle: () => {} })));
         expect(html).toContain("1,500 / rank");
         expect(html).toContain("75,000 + 60,000");
         expect(html).toContain("135,000 XP total");
@@ -395,7 +392,7 @@ describe("Tenno's Handbook knowledge base", () => {
         expect(starChartArticle!.summary).toContain("Pluto → Eris Junction");
         expect(starChartArticle!.summary).not.toContain("Star Chart completion unlocks Arbitrations");
 
-        const html = renderToStaticMarkup(createElement("div", null, starChartArticle!.render({})));
+        const html = renderToStaticMarkup(createElement("div", null, starChartArticle!.render({ onNavigatePage: () => {}, onSelectArticle: () => {} })));
         expect(html).toContain("Pluto → Eris Junction");
         expect(html).toContain("Equip a Focus Lens");
 

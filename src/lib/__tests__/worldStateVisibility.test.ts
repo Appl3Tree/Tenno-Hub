@@ -11,6 +11,7 @@ function makeWorldData(): WorldStateData {
         alerts: [
             {
                 id: "tau-alert",
+                description: "",
                 activation: "2026-12-19T10:00:00.000Z",
                 expiry: "2026-12-19T14:00:00.000Z",
                 node: "Survival (Fornax)",
@@ -25,7 +26,7 @@ function makeWorldData(): WorldStateData {
         cetusCycle: null,
         vallisCycle: null,
         cambionCycle: null,
-        zarimanCycle: { id: "z1", expiry: "2026-12-19T13:00:00.000Z", state: "corpus", isCorpus: true },
+        zarimanCycle: { state: "corpus", expiry: "2026-12-19T13:00:00.000Z", timeLeft: "1h" },
         earthCycle: null,
         duviriCycle: { state: "anger", expiry: "2026-12-19T13:00:00.000Z", choices: [] },
         nightwave: null,
@@ -40,8 +41,8 @@ function makeWorldData(): WorldStateData {
         dailyDeals: [],
         syndicateMissions: [],
         archimedeas: [
-            { tag: "CT_LAB", endDate: "2026-12-21T00:00:00.000Z", expired: false, variants: [] },
-            { tag: "CT_HEX", endDate: "2026-12-21T00:00:00.000Z", expired: false, variants: [] },
+            { id: "arch-lab", tag: "CT_LAB", endDate: "2026-12-21T00:00:00.000Z", expired: false, variants: [], personalModifiers: [] },
+            { id: "arch-hex", tag: "CT_HEX", endDate: "2026-12-21T00:00:00.000Z", expired: false, variants: [], personalModifiers: [] },
         ],
         arbitration: null,
         kuva: [],
@@ -49,10 +50,18 @@ function makeWorldData(): WorldStateData {
         steelPath: null,
         constructionProgress: null,
         calendar: { days: [], season: "Winter" },
+        simaris: null,
         faceoffBonus: { active: true },
         flashSales: [],
         globalUpgrades: [],
         news: [],
+        persistentEnemies: [],
+        darkSectors: [],
+        conclaveChallenges: [],
+        descendia: null,
+        descendiaRotation: null,
+        clanWeeklyInitiative: null,
+        kinepage: null,
     };
 }
 

@@ -109,7 +109,7 @@ describe("ProjectedCatalogThumb dossier media projection contract", () => {
 
         expect(projectedHtml).toBe(directCatalogThumbHtml);
 
-        const $ = load(projectedHtml, undefined, false);
+        const $ = load(projectedHtml);
         const root = $("[data-catalog-thumb]");
         expect(root.attr("data-media-status")).toBe("resolved");
         expect(root.attr("data-media-treatment")).toBe("blueprint_product");
@@ -138,8 +138,6 @@ describe("ProjectedCatalogThumb dossier media projection contract", () => {
                     size: "lg",
                 }),
             ),
-            undefined,
-            false,
         );
         expect($part("[data-catalog-thumb]").attr("data-media-treatment")).toBe("blueprint_part");
         expect($part("[data-catalog-thumb]").text()).toContain("BP");
@@ -155,8 +153,6 @@ describe("ProjectedCatalogThumb dossier media projection contract", () => {
                     size: "md",
                 }),
             ),
-            undefined,
-            false,
         );
         expect($claws("[data-catalog-thumb]").attr("data-media-treatment")).toBe("beast_claws");
         expect($claws('svg path[d="M3 13 8 3M7 13 12 3M11 13 14 7"]').length).toBe(1);
@@ -170,8 +166,6 @@ describe("ProjectedCatalogThumb dossier media projection contract", () => {
                     size: "md",
                 }),
             ),
-            undefined,
-            false,
         );
         expect($relic("[data-catalog-thumb]").attr("data-media-treatment")).toBe("relic_intact");
         expect($relic("img").attr("src")).toBe(relic.resolved.thumbUrl);
@@ -185,8 +179,6 @@ describe("ProjectedCatalogThumb dossier media projection contract", () => {
                     size: "md",
                 }),
             ),
-            undefined,
-            false,
         );
         expect($focus("[data-catalog-thumb]").attr("data-media-treatment")).toBe("svg_builtin");
         expect($focus("img").attr("src")).toBeTruthy();
@@ -243,7 +235,7 @@ describe("ProjectedCatalogThumb dossier media projection contract", () => {
         expect(html).not.toContain(revealedAtBuild.assetKey!);
         expect(html).not.toContain("media/v1/");
 
-        const $ = load(html, undefined, false);
+        const $ = load(html);
         const root = $("[data-catalog-thumb]");
         expect(root.attr("data-media-status")).toBe("spoiler_concealed");
         expect(root.attr("data-media-treatment")).toBe("spoiler_concealed");
@@ -296,7 +288,7 @@ describe("ProjectedCatalogThumb dossier media projection contract", () => {
         );
         expect(fetchSpy).not.toHaveBeenCalled();
 
-        const $ = load(html, undefined, false);
+        const $ = load(html);
         const root = $("[data-catalog-thumb]");
         expect(root.attr("data-media-status")).toBe("unmapped");
         expect(root.attr("data-media-treatment")).toBe("unmapped");

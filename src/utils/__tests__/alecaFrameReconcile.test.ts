@@ -54,6 +54,7 @@ function snapshot(): AlecaFrameInventorySnapshot {
     playerLevel: null,
     credits: null,
     platinum: null,
+    lastInventorySyncIso: null,
     records: [
       {
         catalogId: modId,

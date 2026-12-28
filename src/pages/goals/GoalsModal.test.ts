@@ -50,19 +50,27 @@ function articleText(markup: string, label: string): string {
 
 // The Node test suite uses a small host DOM for React interactions, as in Handbook's spoiler-reveal test.
 class TestNode extends EventTarget {
+    readonly ownerDocument: Document;
+    readonly nodeType: number;
+    readonly tagName: string;
+    nodeValue: string | null;
     readonly childNodes: TestNode[] = [];
     readonly style: Record<string, string> = {};
     readonly attributes: Record<string, string> = {};
     parentNode: TestNode | null = null;
     private text = "";
 
-    constructor(readonly ownerDocument: Document, readonly nodeType: number, readonly tagName: string, public nodeValue: string | null = null) {
+    constructor(ownerDocument: Document, nodeType: number, tagName: string, nodeValue: string | null = null) {
         super();
+        this.ownerDocument = ownerDocument;
+        this.nodeType = nodeType;
+        this.tagName = tagName;
+        this.nodeValue = nodeValue;
     }
 
     get nodeName() { return this.tagName; }
     get firstChild() { return this.childNodes[0] ?? null; }
-    get lastChild() { return this.childNodes.at(-1) ?? null; }
+    get lastChild(): TestNode | null { return this.childNodes.at(-1) ?? null; }
     get options() { return this.childNodes; }
     get textContent(): string { return this.nodeValue ?? (this.childNodes.map((node) => node.textContent).join(" ") || this.text); }
     set textContent(text: string) {
@@ -245,6 +253,8 @@ describe("Goals crafting tree", () => {
             catalogId: RHINO_PRIME,
             qty: 1,
             isActive: true,
+            createdAtIso: "",
+            updatedAtIso: "",
         }];
         const { container } = installInteractionDom();
         const root = createRoot(container as unknown as Element);

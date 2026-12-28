@@ -33,7 +33,7 @@ vi.mock(import("../../../domain/catalog/loadFullCatalog"), async (importOriginal
 
 vi.mock(import("../../../lib/worldStateCache"), async (importOriginal) => {
     const original = await importOriginal();
-    const snapshot = { data: null, error: null, fetchedAt: null, isLoading: false };
+    const snapshot = { data: null, error: null, fetchedAt: null, isLoading: false, isRefreshing: false };
     return { ...original, subscribeWorldState: () => () => {}, getWorldStateSnapshot: () => snapshot };
 });
 
@@ -245,7 +245,7 @@ it("stays on All when a live kind returns and only selects it explicitly", async
     const activities = STAR_CHART_ACTIVITIES.filter(({ id }) => id === SANCTUARY);
     async function show(rows: readonly StarChartLiveActivity[]) {
         await act(async () => root.render(createElement(StarChartModesView, {
-            activities, planetNames: new Map(), wantedIds: new Set(), liveRows: rows,
+            activities, planetNames: new Map(), wantedIds: new Set<string>(), liveRows: rows,
             liveByActivityId: new Map(), hasWorldState: true, worldStateLoading: false,
             searchQuery: "", onInspectActivity: () => {},
         })));

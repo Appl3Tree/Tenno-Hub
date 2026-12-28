@@ -67,6 +67,7 @@ describe("Rhino Prime exact component blueprint identities", () => {
             expect(amberStarRoutes.some((route) => route.rewardAlias.value === "Ayatan Amber Star"
                 && route.rewardAlias.evidence.source === "alecaframe"
                 && route.rewardAlias.evidence.dataset === "json/Relics.json"
+                && typeof route.rewardAlias.evidence.field === "string"
                 && /^rewards\[\d+\]\.item\.uniqueName$/.test(route.rewardAlias.evidence.field)
                 && route.context.refinement === "intact")).toBe(true);
 

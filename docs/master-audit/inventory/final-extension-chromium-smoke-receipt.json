@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-28T04:14:36.701Z",
+  "packageVersion": "1.2.0",
+  "packageFilesSha256": [
+    {
+      "file": "background.js",
+      "bytes": 22308,
+      "sha256": "ff1db395b93f878f866cb84a5cf9542cb5a3371f6eef9a3d24ca883e7d3916d7"
+    },
+    {
+      "file": "content.js",
+      "bytes": 2467,
+      "sha256": "5418c71b4ec102dbbeb8ccf5afc2a971175a32c170413b345450a495006cbf67"
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 1324,
+      "sha256": "2ae4508eb70bbe7e7a5a03b8e8237233780ba3e05221ef316514e8cf141e918e"
+    },
+    {
+      "file": "popup.html",
+      "bytes": 909,
+      "sha256": "74d1158d7bbee64c07dcbac39126d18cc36f67f982d84a5456a5455ae583d44f"
+    },
+    {
+      "file": "popup.js",
+      "bytes": 2105,
+      "sha256": "42ee125d04e257e0401fb1dcda5e833cf2c0b385cfe581ad30966a0303020cd1"
+    }
+  ],
+  "chromiumVersion": "161.0.8219.4",
+  "checks": {
+    "loopbackNoInjection": true,
+    "otherGithubPagesPathNoInjection": true,
+    "tabOpenedPopupRejected": "Unauthorized extension message sender.",
+    "realActionPopupConsentAndRevoke": true,
+    "prodInjectedVersion": "1.2.0",
+    "unconsentedDetectBlocked": "CONSENT_REQUIRED",
+    "unconsentedFetchBlocked": "CONSENT_REQUIRED",
+    "deRequestsBeforeConsent": 0,
+    "cookiesPermissionGrantedOnConsent": false,
+    "consentedDetectSource": "warframe-user-data",
+    "consentedFetchProjectedMinimalFields": true,
+    "strippedPrivateKeys": [
+      "Email",
+      "SessionCookie",
+      "PrivateToken",
+      "PrivateField"
+    ],
+    "revokedDetectBlocked": "CONSENT_REQUIRED",
+    "revokedFetchBlocked": "CONSENT_REQUIRED",
+    "observedDeRequestsAfterConsent": [
+      "user-data",
+      "profile"
+    ]
+  }
+}

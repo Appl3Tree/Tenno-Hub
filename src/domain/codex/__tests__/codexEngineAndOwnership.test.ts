@@ -464,7 +464,7 @@ describe("Unified Codex Engine, Release Boundaries, Ownership & Worker Parity", 
 
         // Deliver q2 result from worker
         const expectedQ2 = executeCodexQuery(realDataset, q2Payload);
-        workerOnMessage?.({ data: { id: 2, type: "query_ok", result: expectedQ2 } } as MessageEvent);
+        mockWorker.onmessage?.({ data: { id: 2, type: "query_ok", result: expectedQ2 } } as MessageEvent);
         const workerRes = await q2Promise;
         expect(workerRes?.totalMatchingCount).toBe(expectedQ2.totalMatchingCount);
 

@@ -362,7 +362,8 @@ describe("Foundry dossier", () => {
 
     it("shows the Forma Blueprint recipe and does not satisfy a new craft from an owned Forma or store alias", () => {
         for (const id of [FORMA, FORMA_BLUEPRINT]) {
-            for (const stock of [{ [FORMA]: 1 }, { [FORMA_STORE_ALIAS]: 1 }]) {
+            const stocks: Record<string, number>[] = [{ [FORMA]: 1 }, { [FORMA_STORE_ALIAS]: 1 }];
+            for (const stock of stocks) {
                 const plan = planFoundry(id, stock, 0, {});
                 expect(plan.rootStatus).not.toBe("craftable-now");
                 expect(plan.nodes.map(node => node.catalogId)).toEqual(expect.arrayContaining([FORMA_BLUEPRINT, OROKIN_CELL]));

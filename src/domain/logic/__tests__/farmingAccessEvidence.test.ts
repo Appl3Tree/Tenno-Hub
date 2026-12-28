@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { evaluateFarmingRouteAccess } from "../sourcePrerequisiteAccess";
-import type { FarmingRouteAccess } from "../../items/compactFarmingRouteAccess";
+import type { FarmingRouteAccess } from "../../items/routeAvailabilityClassification";
 import { buildFarmingSnapshot, isFarmableOverlapSource, isUsefulUnverifiedFarmingSource, type RequirementsResult } from "../requirementEngine";
 import { buildSharedRequirementPlan } from "../sharedRequirementEngine";
 import { buildCatalogSharedRequirementPlan } from "../sharedRequirementCatalog";

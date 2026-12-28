@@ -23,7 +23,7 @@ describe("catalog search client", () => {
         const port = fakeWorker();
         const client = createCatalogSearchClient(() => port as unknown as Worker);
         const search = client.search("no matches");
-        port.onmessage?.({ data: { id: 1, results: [] } } as MessageEvent<CatalogSearchResponse>);
+        port.onmessage?.({ data: { id: 1, results: [] } } as unknown as MessageEvent<CatalogSearchResponse>);
         await expect(search).resolves.toEqual([]);
         client.dispose();
     });
@@ -36,8 +36,8 @@ describe("catalog search client", () => {
         expect(port.postMessage.mock.calls.map(([request]) => request)).toEqual([
             { id: 1, query: "first", limit: 12 }, { id: 2, query: "second", limit: 4 },
         ]);
-        port.onmessage?.({ data: { id: 2, results: [result] } } as MessageEvent<CatalogSearchResponse>);
-        port.onmessage?.({ data: { id: 1, results: [] } } as MessageEvent<CatalogSearchResponse>);
+        port.onmessage?.({ data: { id: 2, results: [result] } } as unknown as MessageEvent<CatalogSearchResponse>);
+        port.onmessage?.({ data: { id: 1, results: [] } } as unknown as MessageEvent<CatalogSearchResponse>);
         await expect(second).resolves.toEqual([result]);
         await expect(first).resolves.toEqual([]);
         client.dispose();

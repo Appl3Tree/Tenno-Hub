@@ -374,7 +374,7 @@ describe("shared optimizer sparse owned-rank oracle", () => {
                 expect(result.capacityValid, `${scenario.weapon} ${goal} capacity`).toBe(true);
                 expect(result.slots[0]?.uniqueName, `${scenario.weapon} locked slot`).toBe(locked.uniqueName);
 
-                let bestTtk: { damagePerSecond: number; timeToKillSeconds: number | null } | null = null;
+                let bestTtk: { score: number; timeToKillSeconds: number | null } | null = null;
                 let bestWindowDps = 0;
                 const candidateChoices = [null, ...candidates];
                 for (const first of candidateChoices) for (const second of candidateChoices) {
@@ -398,7 +398,7 @@ describe("shared optimizer sparse owned-rank oracle", () => {
                                     const score = debugEvaluateExpectedEncounter(
                                         weapon, effects, "Corpus", target, conditionalState, arcaneEffect,
                                     );
-                                    const candidate = { damagePerSecond: score.damagePerSecond, timeToKillSeconds: score.timeToKillSeconds };
+                                    const candidate = { score: score.damagePerSecond, timeToKillSeconds: score.timeToKillSeconds };
                                     if (!bestTtk || isExpectedEncounterBetter(candidate, bestTtk)) bestTtk = candidate;
                                 } else {
                                     const score = debugEvaluateFixedWindowDps(
@@ -425,7 +425,10 @@ describe("shared optimizer sparse owned-rank oracle", () => {
                         weapon, resultEffects, "Corpus", target, conditionalState, resultArcaneEffect,
                     );
                     expect(bestTtk, `${scenario.weapon} exhaustive TTK oracle`).not.toBeNull();
-                    expect(isExpectedEncounterBetter(bestTtk!, actual), `${scenario.weapon} TTK`).toBe(false);
+                    expect(
+                        isExpectedEncounterBetter(bestTtk!, { score: actual.damagePerSecond, timeToKillSeconds: actual.timeToKillSeconds }),
+                        `${scenario.weapon} TTK`,
+                    ).toBe(false);
                 } else {
                     const actual = debugEvaluateFixedWindowDps(
                         weapon, resultEffects, "Corpus", target, conditionalState, resultArcaneEffect,

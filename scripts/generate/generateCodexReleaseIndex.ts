@@ -2000,6 +2000,8 @@ export async function generateCodexReleaseArtifacts(options?: {
                 character: "Varzia",
                 location: "Maroo's Bazaar",
                 active: true,
+                activation: "",
+                expiry: "",
                 inventory: [{ item: `${rel.tier} ${rel.relicName} Relic` }],
             },
         };

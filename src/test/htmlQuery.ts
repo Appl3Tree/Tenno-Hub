@@ -150,7 +150,7 @@ export interface HtmlQuery {
     root: () => HtmlSelection;
 }
 
-export function loadHtml(html: string, _options?: unknown, _isDocument?: boolean): HtmlQuery {
+export function loadHtml(html: string): HtmlQuery {
     const win = new Window({
         settings: {
             disableJavaScriptEvaluation: true,

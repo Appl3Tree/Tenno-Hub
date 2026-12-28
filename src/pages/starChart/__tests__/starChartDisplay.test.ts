@@ -160,7 +160,7 @@ describe("Star Chart display helpers", () => {
         expect(resolveRewardMasteryTarget(formaBp)).toMatchObject({ kind: "consumable", catalogId: forma });
         expect(resolveRewardMasteryTarget(alloyPlate)).toBeNull();
 
-        const inv = { counts: { [khoraChassisBp]: 2, [forma]: 5 } };
+        const inv = { counts: { [khoraChassisBp]: 2, [forma]: 5 }, credits: 0, platinum: 0 };
         const unmasteredStatus = getRewardItemStatus(khoraChassisBp, inv, { mastered: {}, overLevelMastered: {} }, []);
         expect(unmasteredStatus.ownedCount).toBe(2);
         expect(unmasteredStatus.isOwned).toBe(true);
@@ -186,11 +186,13 @@ describe("Star Chart display helpers", () => {
     it("uses exact Arcane quantities in reward status even when a flat count is stale", () => {
         const arcanePath = "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup";
         const arcaneId = `mods:${arcanePath}` as CatalogId;
-        const mixedInventory = {
+        const mixedInventory: Parameters<typeof getRewardItemStatus>[1] = {
             counts: { [arcaneId]: 1 },
+            credits: 0,
+            platinum: 0,
             arcaneRankCounts: { [arcanePath]: { "5": 1, "0": 2 } },
             arcaneUnknownRankCounts: { [arcanePath]: 1 },
-        } as Parameters<typeof getRewardItemStatus>[1];
+        };
         const status = getRewardItemStatus(arcaneId, mixedInventory, { mastered: {}, overLevelMastered: {} }, []);
         expect(status.kind).toBe("arcane");
         expect(status.ownedCount).toBe(4);
@@ -202,8 +204,10 @@ describe("Star Chart display helpers", () => {
             itemPrefixedArcane,
             {
                 counts: {},
+                credits: 0,
+                platinum: 0,
                 arcaneRankCounts: { [itemArcanePath]: { "3": 1, "0": 1 } },
-            } as Parameters<typeof getRewardItemStatus>[1],
+            },
             { mastered: {}, overLevelMastered: {} },
             [],
         );

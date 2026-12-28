@@ -52,6 +52,8 @@ vi.mock("../../../lib/worldStateCache", () => ({
 function freshVaultTrader(nowMs: number, items: string[], remainingMs = 3_600_000): VaultTrader {
     return {
         active: true,
+        character: "Varzia",
+        location: "Maroo's Bazaar",
         observedAt: new Date(nowMs).toISOString(),
         activation: new Date(nowMs - 60_000).toISOString(),
         expiry: new Date(nowMs + remainingMs).toISOString(),

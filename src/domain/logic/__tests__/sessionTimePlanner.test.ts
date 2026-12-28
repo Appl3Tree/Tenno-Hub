@@ -683,6 +683,7 @@ describe("buildSessionTimePlan", () => {
 
     it("respects fresh imported dailyAllowances and requires pledged === true before naming a Relay faction", () => {
         const observations: AccountObservations = {
+            source: "warframe-profile",
             importedAt: new Date(nowMs - 10 * 60_000).toISOString(),
             dailyAllowances: {
                 DailyAffiliation: 12_500,

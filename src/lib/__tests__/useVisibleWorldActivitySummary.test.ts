@@ -107,7 +107,7 @@ describe("summarizeVisibleWorldActivities", () => {
                 { id: "inv-2", node: "Gabii (Ceres)", nodeName: "Gabii", planet: "Ceres", displayLabel: "Ceres (Gabii)" } as CurrentWorldActivitySummary["invasions"][number],
             ],
             nightwave: [
-                { id: "nw-1", title: "Act 1", desc: "", reputation: 4500, isDaily: false, isElite: false, isPermanent: false, activation: "", expiry: "" },
+                { id: "nw-1", title: "Act 1", desc: "", reputation: 4500, isDaily: false, isElite: false, isPermanent: false, expiry: "" },
             ],
             total: 6,
         };
