@@ -251,6 +251,13 @@ export function verifyLockedCorpusPack({
 
 export function publishLockedCorpusPack(options = {}) {
     const { lock, packPath } = verifyLockedCorpusPack(options);
+    if (options.archiveOnly) {
+        // Candidate publication never replaces a prior pack or advances the release lock.
+        execFileSync("gh", ["release", "upload", lock.releaseTag, packPath, "--repo", lock.repository], { stdio: "inherit" });
+        console.log(`Published corpus candidate archive ${lock.packFileName} (sha256=${lock.packSha256}).`);
+        return lock;
+    }
+
     const lockAssetPath = path.join(path.dirname(packPath), CORPUS_LOCK_FILENAME);
     fs.writeFileSync(lockAssetPath, `${JSON.stringify(lock, null, 2)}\n`, "utf8");
 
@@ -295,7 +302,7 @@ const isMain = process.argv[1] !== undefined && pathToFileURL(path.resolve(proce
 if (isMain) {
     const cmd = process.argv[2] || "restore";
     if (cmd === "--help" || cmd === "-h") {
-        console.log("Usage: node scripts/restoreOnlineAcquisitionCorpus.mjs [restore|publish]");
+        console.log("Usage: node scripts/restoreOnlineAcquisitionCorpus.mjs [restore|publish] [--archive-only]");
         process.exit(0);
     }
     if (cmd === "restore") {
@@ -303,9 +310,11 @@ if (isMain) {
     } else if (cmd === "publish") {
         const lockArg = process.argv.find((a) => a.startsWith("--lock="))?.slice("--lock=".length);
         const packDirArg = process.argv.find((a) => a.startsWith("--pack-dir="))?.slice("--pack-dir=".length);
+        const archiveOnly = process.argv.includes("--archive-only");
         publishLockedCorpusPack({
             ...(lockArg ? { lockFilePath: path.resolve(lockArg) } : {}),
             ...(packDirArg ? { packCacheDir: path.resolve(packDirArg) } : {}),
+            archiveOnly,
         });
     } else {
         throw new Error(`Unknown command: ${cmd} (expected 'restore' or 'publish')`);

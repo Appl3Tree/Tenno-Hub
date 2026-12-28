@@ -13,7 +13,18 @@ Tenno Hub serves deduplicated, content-hashed WebP thumbnails (`128px`) and hero
 - `npm run generate:catalog-media` regenerates `public/data/catalog-media.v1.auto.json.gz`, `src/data/_generated/catalog-media.v1.meta.json`, and `scripts/data/catalog-media/provenance-ledger.v1.json.gz`.
 - `npm run validate:catalog-media` decodes every referenced WebP file via `sharp`, verifies exact baseline reconciliation and provenance parity, checks zero orphaned files, and runs 7 negative-control mutation traps.
 - `npm run verify:dist-budget` enforces the published `dist/` ceiling (`<= 450 MiB`, leaving `> 570 MiB` headroom under GitHub Pages' `1 GiB` limit).
-- `npm run media:sync` (run with `--publish-release` in `refresh-warframe-data.yml`) incrementally encodes any newly added upstream icons, validates the complete set, and publishes a new content-hashed pack while retaining historical packs on `catalog-media-pack-v1` for rollback.
+- `npm run media:sync` incrementally encodes new upstream icons and validates the complete pack. The data refresh workflow publishes a changed pack only after the snapshot passes validation, retaining historical packs on `catalog-media-pack-v1` for rollback.
+
+## Acquisition research corpus
+
+`npm run corpus:restore` uses the checked-in corpus lock, not the latest release
+asset. **Sync Online Acquisition Research Corpus** stages the candidate lock as
+an Actions artifact and publishes its content-addressed archive without changing
+`main` or replacing an existing pack. To adopt a candidate, review changed
+source citations, regenerate the acquisition ledgers and farming data, and
+refresh the Pass B report against that archive. Submit the lock and its matching
+outputs together in a PR; acquisition certification and Farming Planner
+validation must pass before merge.
 
 ## Catalog search index
 
