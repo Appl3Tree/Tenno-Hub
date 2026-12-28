@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-26T15:42:19.541Z",
+  "generatedAtUtc": "2026-12-28T00:46:52.373Z",
   "generator": "scripts/buildAcquisitionVerificationLedgers.ts",
   "fingerprints": {
     "canonicalInventorySha256": "7e35a1e424f8ea681563514c9101bdec35d9656dbfe3b04d6bfd9f0a5a51f562",
@@ -9,7 +9,7 @@
     "deDropTablesPublishedDate": "16 December, 2026",
     "warframeWikiUniverseSha256": "43f4bd13b0e588b4509a1f7811b1770b4d70e72698e1a258c8a613af85a283f7",
     "fandomWikiUniverseSha256": "74cad2e3269169ce2183637880ed1c658735f3d6267922c564acdf829969f366",
-    "productionRoutesSha256": "612e88037790ddb4d44243109d9c6d75d4926701a2f30c11c5a17740a08778a0",
+    "productionRoutesSha256": "ab8d9e3c1905036d8f8ad8fbc36aed6bcc727629a520c59ae9df121f760f8a49",
     "productionDispositionsSha256": "393e2b6a0d781649ef358fe274141b9565fb0d9dd7f2764141b613156c092eb9",
     "productionDispositionsUncompressedSha256": "6ce74c441d4b9279391deb19d9cad344d7c3881e4468861c67c609f8ebd12e90"
   },

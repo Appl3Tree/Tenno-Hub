@@ -219,7 +219,7 @@
     {
       "source": "maintainer",
       "dataset": "src/catalog/sources/curatedSources.ts",
-      "sha256": "9f4036356e0f9d93be09aae3ea94b3ed53165df85c21b1e31c7e6778282755c8",
+      "sha256": "6a2fdce3e90721ee998227b93c1165e4d22e8f0d48250446071e4fb201e3ecb4",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
