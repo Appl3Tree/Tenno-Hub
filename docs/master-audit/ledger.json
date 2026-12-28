@@ -1479,7 +1479,7 @@
       "tier": "high-value-polish",
       "priority": "P2",
       "evidenceStatus": "verified",
-      "state": "verified-client-infra-hold",
+      "state": "verified",
       "wave": 0,
       "owner": "supply-chain",
       "title": "Pin compatible workflow inputs and permissions",
@@ -1491,7 +1491,7 @@
       "summary": "Deploy jobs and untrusted source processing have different privileges. Current references are not uniformly immutable; digest gates important for data/media.",
       "acceptance": "Inventory each action/permission and external provenance; immutable reviewed pins; deploy-only write; access/logging least privilege and no executable filter bypass. Verify rollback with archived immutable asset hashes.",
       "dependsOn": [],
-      "verificationReceipt": "All 8 GitHub Actions workflows (.github/workflows/*.yml) pin third-party Actions to full 40-char commit SHAs, declare top-level permissions: contents: read, and split untrusted fetch/build/test jobs from main-gated publish/deploy jobs (including refresh-market-prices.yml, sync-acquisition-online-sources.yml with --pack-only vs --publish-packed, sync-catalog-media-sources.yml, farming-planner-validation.yml, and account-integration-validation.yml). workflowSecurityAndTokenScoping.test.ts and YAML parsing pass. Infra Hold: Live scheduled refresh/sync workflow publish runs and archived-asset rollback rehearsal on GitHub Actions remain to be observed post-push."
+      "verificationReceipt": "All 8 GitHub Actions workflows (.github/workflows/*.yml) pin third-party Actions to full 40-char commit SHAs, declare top-level permissions: contents: read, and split read-only fetch/build/validate jobs from main-gated publish/deploy jobs (with refresh-warframe-data.yml Pages upload/deploy gated strictly on publish-snapshot success in e33257d3). workflowSecurityAndTokenScoping.test.ts (13/13) passes. Live GitHub Actions split-publish receipts (2026-12-28): (1) Refresh Warframe Data run 52352943781 on e33257d3 passed fetch-and-validate (1,560/1,560 data-refresh tests, build, dist-budget, no-dev-leak), publish-snapshot (backup tag warframe-data-backup-52352943781, atomic push bc561fa7), and deploy-pages; (2) Refresh Warframe.market Prices run 52344616801 proved live stale-base abort when main moved mid-run, and run 52356166609 (priority) on bc561fa7 passed fetch-and-validate + publish-snapshot (push 4dfe9761); (3) Sync Catalog Media Supplement Icons run 52344576510 passed; (4) Sync Online Acquisition Research Corpus run 52344576339 passed harvest-and-validate + publish-corpus (staged immutable online-acquisition-corpus-v1-b98df14042cd8ebc.tar.gz without mutating main's lock). Live archived-immutable-asset rollback rehearsal passed against GitHub Releases: predecessor media pack catalog-media-v1-cd241c6d5bade00f.tar.gz (169,795,287 B, SHA-256 c55d4b33c6c5b237e86ac8443a78c563184b1c573531241cf9757117522efb77, 18,998 validated .webp files, Merkle cd241c6d5bade00ffa43ae5c7dc431aa863df643a5634d8b93613e57a14f67af) and archived corpus b9a0995a online-acquisition-corpus-v1-2d21c89ba705d0ff.tar.gz (53,067,327 B, SHA-256 95522672664ccd1acb5f86aa8f415aa6c2cdd45dab9ae41e7b4aa13c4eed6284, verifyLockedCorpusPack 58 members / 52 files, Merkle 2d21c89ba705d0ff60186123321b45a705337a4b46160eb176c60cd89c64378c)."
     },
     {
       "id": "DOC-001",
