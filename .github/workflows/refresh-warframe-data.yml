@@ -88,9 +88,9 @@ jobs:
           npm run audit:codex-releases
           node scripts/refreshCatalogMediaIncremental.mjs
           NODE_OPTIONS=--max-old-space-size=6144 npm run audit:acquisition-scope
-          NODE_OPTIONS=--max-old-space-size=6144 npm run generate:acquisition-ledgers
           NODE_OPTIONS=--max-old-space-size=6144 npm run generate:normalized-acquisition
           NODE_OPTIONS=--max-old-space-size=6144 npm run postgenerate:data
+          NODE_OPTIONS=--max-old-space-size=6144 npm run generate:acquisition-ledgers
           NODE_OPTIONS=--max-old-space-size=6144 node --import ./scripts/lib/nodeStaticAssetHook.mjs --import tsx/esm scripts/runIndependentPassBReview.ts --allow-quarantined-holds
           npm run refresh:invasion-prices || echo "Keeping previous invasion market price snapshot."
 
