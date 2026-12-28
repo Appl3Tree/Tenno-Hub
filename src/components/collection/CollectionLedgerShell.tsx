@@ -251,7 +251,7 @@ export function CollectionFilterDisclosure({
       hidden={!expanded}
       className="border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 sm:p-4"
     >
-      {children}
+      {expanded ? children : null}
     </section>
   );
 }

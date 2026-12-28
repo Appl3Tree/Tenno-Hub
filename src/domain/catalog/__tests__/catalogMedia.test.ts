@@ -276,4 +276,60 @@ describe("catalog media asset loading", () => {
         expect(await loadCatalogMediaManifest()).toBeNull();
         expect(resolveCatalogMediaEntry({ id: "items:test" }).status).toBe("unavailable");
     });
+
+    it("streams worker batches on demand via pull-paced next messages", async () => {
+        clearCatalogMediaManifestCache();
+        vi.stubGlobal("fetch", async () => new Response(JSON.stringify(doc), { headers: { "content-encoding": "gzip" } }));
+        const receivedPayloads: Array<{ type: string }> = [];
+        let terminated = false;
+
+        class FakeWorker {
+            onmessage: ((ev: { data: unknown }) => void) | null = null;
+            onerror: ((ev: unknown) => void) | null = null;
+            onmessageerror: ((ev: unknown) => void) | null = null;
+            private step = 0;
+
+            postMessage(payload: { type: string }) {
+                receivedPayloads.push(payload);
+                const reply = () => {
+                    if (payload.type === "decode") {
+                        this.onmessage?.({
+                            data: {
+                                type: "header",
+                                header: {
+                                    schemaVersion: doc.schemaVersion,
+                                    assets: doc.assets,
+                                    spoilerPrereqs: doc.spoilerPrereqs,
+                                    relicEraAssets: doc.relicEraAssets,
+                                    aliases: doc.aliases,
+                                },
+                            },
+                        });
+                        return;
+                    }
+                    if (this.step === 0) {
+                        this.step = 1;
+                        this.onmessage?.({ data: { type: "entries", rows: doc.entries } });
+                    } else if (this.step === 1) {
+                        this.step = 2;
+                        this.onmessage?.({ data: { type: "uniqueNames", rows: doc.uniqueNames } });
+                    } else {
+                        this.onmessage?.({ data: { type: "complete" } });
+                    }
+                };
+                queueMicrotask(reply);
+            }
+
+            terminate() {
+                terminated = true;
+            }
+        }
+
+        vi.stubGlobal("Worker", FakeWorker);
+        const loaded = await loadCatalogMediaManifest();
+        expect(loaded?.entries["items:test"]).toEqual([0, 0]);
+        expect(loaded?.uniqueNames["test item"]).toBe("items:test");
+        expect(receivedPayloads.map((p) => p.type)).toEqual(["decode", "next", "next", "next"]);
+        expect(terminated).toBe(true);
+    });
 });

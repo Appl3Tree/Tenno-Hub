@@ -383,6 +383,12 @@ export default function ArcanesPage() {
   const setOwnershipFilter = (value: OwnershipFilter) => updateBrowse({ ownershipFilter: value });
   const ownedByPath = useMemo(() => {
     const result = new Map<string, ExactArcaneInventoryState>();
+    const hasInput =
+      Object.keys(counts ?? {}).length > 0 ||
+      Object.keys(arcaneRanks ?? {}).length > 0 ||
+      Object.keys(arcaneRankCounts ?? {}).length > 0 ||
+      Object.keys(arcaneUnknownRankCounts ?? {}).length > 0;
+    if (!hasInput) return result;
     const stock = { counts, arcaneRanks, arcaneRankCounts, arcaneUnknownRankCounts };
     for (const { path } of ARCANE_ENTRIES) {
       if (!counts?.[modKey(path)] && !counts?.[path] && !arcaneRanks?.[path] && !arcaneRankCounts?.[path] && !arcaneUnknownRankCounts?.[path]) continue;

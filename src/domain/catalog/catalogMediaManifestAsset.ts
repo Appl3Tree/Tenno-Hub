@@ -8,7 +8,9 @@ export interface CatalogMediaManifestDoc {
     uniqueNames: Record<string, string>;
 }
 
-export type CatalogMediaManifestPayload = { bytes: ArrayBuffer; rawGzip: boolean };
+export type CatalogMediaManifestPayload =
+    | { type: "decode"; bytes: ArrayBuffer; rawGzip: boolean }
+    | { type: "next" };
 
 export type CatalogMediaManifestMessage =
     | { type: "header"; header: Omit<CatalogMediaManifestDoc, "entries" | "uniqueNames"> }

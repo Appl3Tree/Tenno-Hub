@@ -29,6 +29,23 @@ export function calculateCollectionVirtualWindow({
   return { start, end, viewportHeight, rowScrollTop };
 }
 
+function estimateInitialCollectionWindow(
+  totalRows: number,
+  rowHeight: number,
+  overscan: number,
+): CollectionVirtualWindow {
+  const estimatedViewportHeight =
+    typeof window !== "undefined" ? Math.max(240, window.innerHeight - 320) : 640;
+  return calculateCollectionVirtualWindow({
+    totalRows,
+    rowHeight,
+    overscan,
+    viewportHeight: estimatedViewportHeight,
+    scrollTop: 0,
+    rowsStart: 0,
+  });
+}
+
 export function useCollectionVirtualWindow(
   totalRows: number,
   rowHeight: number,
@@ -37,20 +54,17 @@ export function useCollectionVirtualWindow(
   const scrollportRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const rowsAnchorRef = useRef<HTMLDivElement | null>(null);
-  const [windowState, setWindowState] = useState<CollectionVirtualWindow>({
-    start: 0,
-    end: Math.min(totalRows, 50),
-    viewportHeight: 0,
-    rowScrollTop: 0,
-  });
+  const [windowState, setWindowState] = useState<CollectionVirtualWindow>(() =>
+    estimateInitialCollectionWindow(totalRows, rowHeight, overscan),
+  );
 
   const recompute = useCallback(() => {
     const scrollport = scrollportRef.current;
     const rowsAnchor = rowsAnchorRef.current;
     if (!scrollport || !rowsAnchor || totalRows === 0) {
       setWindowState((current) => {
-        const next = { start: 0, end: Math.min(totalRows, 50), viewportHeight: scrollport?.clientHeight ?? 0, rowScrollTop: 0 };
-        return current.start === next.start && current.end === next.end && current.viewportHeight === next.viewportHeight && current.rowScrollTop === next.rowScrollTop
+        const next = estimateInitialCollectionWindow(totalRows, rowHeight, overscan);
+        return current.start === next.start && current.end === next.end && current.rowScrollTop === next.rowScrollTop
           ? current
           : next;
       });
@@ -71,14 +85,16 @@ export function useCollectionVirtualWindow(
     });
 
     setWindowState((current) =>
-      current.start === next.start && current.end === next.end && current.viewportHeight === next.viewportHeight && current.rowScrollTop === next.rowScrollTop
+      current.start === next.start && current.end === next.end && current.rowScrollTop === next.rowScrollTop
         ? current
         : next,
     );
   }, [overscan, rowHeight, totalRows]);
 
   const resetScroll = useCallback(() => {
-    if (scrollportRef.current) scrollportRef.current.scrollTop = 0;
+    const scrollport = scrollportRef.current;
+    if (!scrollport || scrollport.scrollTop === 0) return;
+    scrollport.scrollTop = 0;
     requestAnimationFrame(recompute);
   }, [recompute]);
 

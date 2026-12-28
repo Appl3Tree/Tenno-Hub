@@ -1162,7 +1162,7 @@ function ModsPage() {
   );
 
   const filteredCustomRivens = useMemo(() => {
-    if (codexReleaseFilter.mode !== "any") return [];
+    if (modGroup !== "rivens" || codexReleaseFilter.mode !== "any") return [];
     const q = normalize(query.trim());
     let list = [...customRivens];
     if (q) {
@@ -1179,10 +1179,10 @@ function ModsPage() {
     if (ownershipFilter === "unowned") return [];
     list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [codexReleaseFilter.mode, customRivens, excludedPolarities, includedPolarities, ownershipFilter, query]);
+  }, [codexReleaseFilter.mode, customRivens, excludedPolarities, includedPolarities, modGroup, ownershipFilter, query]);
 
   const filteredRivenStacks = useMemo(() => {
-    if (ownershipFilter === "unowned" || includedPolarities.length > 0) return [];
+    if (modGroup !== "rivens" || ownershipFilter === "unowned" || includedPolarities.length > 0) return [];
     if (codexReleaseFilter.mode !== "any" && !codexResolvedRange.valid) return [];
     const q = normalize(query.trim());
     return RIVEN_TEMPLATE_CATALOG
@@ -1199,6 +1199,7 @@ function ModsPage() {
     counts,
     includedPolarities.length,
     matchesCodexPath,
+    modGroup,
     ownershipFilter,
     query,
   ]);
@@ -1501,13 +1502,19 @@ function ModsPage() {
     () => isRivenTab ? customRivens.length + RIVEN_TEMPLATE_CATALOG.reduce((sum, entry) => sum + Number((counts[entry.catalogId] ?? 0) > 0), 0) : 0,
     [counts, customRivens, isRivenTab],
   );
+  const hasAnyCount = useMemo(() => {
+    for (const key in counts) {
+      if ((counts[key] ?? 0) > 0) return true;
+    }
+    return false;
+  }, [counts]);
   const ownedModEntriesCount = useMemo(
-    () => MOD_ENTRIES.reduce((sum, entry) => sum + Number((counts[modKey(entry.path)] ?? 0) > 0), 0),
-    [counts],
+    () => (hasAnyCount ? MOD_ENTRIES.reduce((sum, entry) => sum + Number((counts[modKey(entry.path)] ?? 0) > 0), 0) : 0),
+    [counts, hasAnyCount],
   );
   const ownedMatchingCount = useMemo(
-    () => isRivenTab ? shownRowCount : filteredMods.reduce((sum, entry) => sum + Number((counts[modKey(entry.path)] ?? 0) > 0), 0),
-    [counts, filteredMods, isRivenTab, shownRowCount],
+    () => (isRivenTab ? shownRowCount : hasAnyCount ? filteredMods.reduce((sum, entry) => sum + Number((counts[modKey(entry.path)] ?? 0) > 0), 0) : 0),
+    [counts, filteredMods, hasAnyCount, isRivenTab, shownRowCount],
   );
 
   return (

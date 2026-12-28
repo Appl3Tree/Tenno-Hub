@@ -305,14 +305,54 @@ function resolveFastPathStatus(
     return fallback;
 }
 
+let cachedPrimeAvailabilityCtx: {
+    vaultTrader: VaultTrader | null | undefined;
+    inventory: VaultTrader["inventory"] | undefined;
+    inventoryLen: number;
+    active: boolean;
+    relicKeys: Set<string>;
+    directPaths: Set<string>;
+    memo: Map<string, PrimeAvailabilityStatus>;
+} | null = null;
+
+function getCachedPrimeAvailabilityContext(
+    worldState?: { vaultTrader?: VaultTrader | null } | null,
+    nowMs = Date.now(),
+) {
+    const vaultTrader = worldState?.vaultTrader;
+    const inventory = vaultTrader?.inventory;
+    const inventoryLen = inventory?.length ?? 0;
+    const active = isFastVaultTraderActive(vaultTrader, nowMs);
+    if (
+        cachedPrimeAvailabilityCtx &&
+        cachedPrimeAvailabilityCtx.vaultTrader === vaultTrader &&
+        cachedPrimeAvailabilityCtx.inventory === inventory &&
+        cachedPrimeAvailabilityCtx.inventoryLen === inventoryLen &&
+        cachedPrimeAvailabilityCtx.active === active
+    ) {
+        return cachedPrimeAvailabilityCtx;
+    }
+    const { relicKeys, directPaths } = getPrimeResurgenceSets(worldState, nowMs);
+    cachedPrimeAvailabilityCtx = {
+        vaultTrader,
+        inventory,
+        inventoryLen,
+        active,
+        relicKeys,
+        directPaths,
+        memo: new Map(),
+    };
+    return cachedPrimeAvailabilityCtx;
+}
+
 export function getFastPrimeAvailabilityStatus(
     catalogId: string,
     worldState?: { vaultTrader?: VaultTrader | null } | null,
     nowMs = Date.now(),
 ): PrimeAvailabilityStatus {
     const itemPath = catalogId.startsWith("items:") ? catalogId.slice(6) : catalogId;
-    const { relicKeys, directPaths } = getPrimeResurgenceSets(worldState, nowMs);
-    return resolveFastPathStatus(itemPath, relicKeys, directPaths, new Map());
+    const ctx = getCachedPrimeAvailabilityContext(worldState, nowMs);
+    return resolveFastPathStatus(itemPath, ctx.relicKeys, ctx.directPaths, ctx.memo);
 }
 
 /**

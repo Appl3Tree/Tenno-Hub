@@ -183,6 +183,21 @@ const PLEXUS_CLS: Classification = {
 
 const cachedBaseRowsByKey = new Map<string, Row[]>();
 const cachedSearchBlobById = new Map<string, string>();
+let cachedStaticSellSafetyById: Map<string, InventorySellSafetyInfo> | null = null;
+
+function getStaticSellSafetyById(
+  index: ReturnType<typeof getFastWeaponIngredientIndex>,
+): Map<string, InventorySellSafetyInfo> {
+  if (cachedStaticSellSafetyById) return cachedStaticSellSafetyById;
+  const staticMap = new Map<string, InventorySellSafetyInfo>();
+  for (const [key, weaponRecipeUses] of index) {
+    if (weaponRecipeUses.length > 0) {
+      staticMap.set(key, { protectionReasons: [], weaponRecipeUses, activeGoalNeeds: EMPTY_ARRAY });
+    }
+  }
+  cachedStaticSellSafetyById = staticMap;
+  return staticMap;
+}
 
 function getInventoryRowSearchBlob(r: Row): string {
   const key = String(r.id);
@@ -858,8 +873,11 @@ export default function Inventory() {
 
   const isSafeToSellVerificationBlocked = primaryTab === "safeToSell" && hasActiveGoals && !heavyCatalogMods;
   const sellSafetyById = useMemo(() => {
-    const map = new Map<string, InventorySellSafetyInfo>();
     const index = getFastWeaponIngredientIndex();
+    if (!reservedIds && activeGoalNeedsByCatalogId.size === 0) {
+      return getStaticSellSafetyById(index);
+    }
+    const map = new Map<string, InventorySellSafetyInfo>();
     if (!reservedIds) {
       for (const [key, weaponRecipeUses] of index) {
         if (weaponRecipeUses.length > 0) map.set(key, { protectionReasons: [], weaponRecipeUses, activeGoalNeeds: activeGoalNeedsByCatalogId.get(key) ?? EMPTY_ARRAY });
@@ -887,23 +905,20 @@ export default function Inventory() {
   // (computationally expensive filters run only on already-filtered set)
 
   const weaponTypeOptions = useMemo(() => {
+    if (primaryTab !== "weapons" || weaponClassTab === "all" || weaponClassTab === "companion") {
+      return [];
+    }
     const set = new Set<string>();
-    const tabsToCheck: WeaponClassTab[] =
-      weaponClassTab === "all"
-        ? ["primary", "secondary", "melee"]
-        : [weaponClassTab];
     for (const r of rows) {
-      for (const wc of tabsToCheck) {
-        if (!r.cls.weaponClasses.has(wc)) continue;
-        for (const t of r.cls.weaponTypesByClass[wc] ?? []) {
-          if (t && t.trim()) set.add(normalize(t));
-        }
+      if (!r.cls.weaponClasses.has(weaponClassTab)) continue;
+      for (const t of r.cls.weaponTypesByClass[weaponClassTab] ?? []) {
+        if (t && t.trim()) set.add(normalize(t));
       }
     }
     const out = Array.from(set);
     out.sort((a, b) => a.localeCompare(b));
     return out;
-  }, [rows, weaponClassTab]);
+  }, [primaryTab, rows, weaponClassTab]);
 
   const filtered = useMemo(() => {
     // Railjack tab — Plexus plus Railjack resources/items.
@@ -1209,11 +1224,12 @@ export default function Inventory() {
   }
 
   const displayedRowIdSet = useMemo(
-    () => new Set(finalFiltered.map((row) => String(row.id))),
-    [finalFiltered],
+    () => (selectedRowIds.size === 0 ? null : new Set(finalFiltered.map((row) => String(row.id)))),
+    [finalFiltered, selectedRowIds.size],
   );
 
   const selectedDisplayedCount = useMemo(() => {
+    if (!displayedRowIdSet || selectedRowIds.size === 0) return 0;
     let total = 0;
     for (const id of selectedRowIds) {
       if (displayedRowIdSet.has(id)) total += 1;
@@ -1222,11 +1238,15 @@ export default function Inventory() {
   }, [selectedRowIds, displayedRowIdSet]);
 
   const allDisplayedChecked =
-    finalFiltered.length > 0 && finalFiltered.every((row) => selectedRowIds.has(String(row.id)));
+    selectedRowIds.size >= finalFiltered.length &&
+    finalFiltered.length > 0 &&
+    finalFiltered.every((row) => selectedRowIds.has(String(row.id)));
 
   useEffect(() => {
+    if (!displayedRowIdSet) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelectedRowIds((current) => {
+      if (current.size === 0) return current;
       const next = new Set<string>();
       for (const id of current) {
         if (displayedRowIdSet.has(id)) next.add(id);
@@ -1300,10 +1320,6 @@ export default function Inventory() {
     resetCollectionScroll,
   ]);
 
-  useEffect(() => {
-    // Recompute on data length changes.
-    requestAnimationFrame(() => recomputeWindow());
-  }, [finalFiltered.length, recomputeWindow]);
 
   // -----------------------------------------------
 
@@ -1409,10 +1425,17 @@ export default function Inventory() {
     }
   }
 
-  const ownedShownCount = useMemo(
-    () => finalFiltered.reduce((sum, row) => sum + (row.value > 0 ? 1 : 0), 0),
-    [finalFiltered],
-  );
+  const ownedShownCount = useMemo(() => {
+    let hasOwned = false;
+    for (const key in canonicalCounts) {
+      if ((canonicalCounts[key] ?? 0) > 0) {
+        hasOwned = true;
+        break;
+      }
+    }
+    if (!hasOwned) return 0;
+    return finalFiltered.reduce((sum, row) => sum + (row.value > 0 ? 1 : 0), 0);
+  }, [canonicalCounts, finalFiltered]);
 
   return (
     <section aria-labelledby="inventory-page-title" className="flex min-h-0 flex-1 flex-col gap-2 lg:h-full">

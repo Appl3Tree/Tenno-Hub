@@ -170,26 +170,81 @@ async function fetchCatalogMediaManifest(url: string): Promise<{ response: Respo
     return { response, rawGzip: !encoding || encoding === "identity" };
 }
 
-function decodeCatalogMediaInWorker(worker: Worker, payload: CatalogMediaManifestPayload): Promise<CatalogMediaManifestDoc | null> {
+function decodeCatalogMediaInWorker(
+    worker: Worker,
+    payload: { bytes: ArrayBuffer; rawGzip: boolean },
+): Promise<CatalogMediaManifestDoc | null> {
     return new Promise<CatalogMediaManifestDoc | null>((resolve, reject) => {
         let manifest: CatalogMediaManifestDoc | null = null;
+        let frameId = 0;
+        let timerId: ReturnType<typeof setTimeout> | null = null;
+        let settled = false;
+
+        const cancelScheduled = () => {
+            if (frameId && typeof window !== "undefined" && typeof window.cancelAnimationFrame === "function") {
+                window.cancelAnimationFrame(frameId);
+                frameId = 0;
+            }
+            if (timerId !== null) {
+                clearTimeout(timerId);
+                timerId = null;
+            }
+        };
+
+        const finish = (result: CatalogMediaManifestDoc | null) => {
+            if (settled) return;
+            settled = true;
+            cancelScheduled();
+            resolve(result);
+        };
+
+        const fail = (error: unknown) => {
+            if (settled) return;
+            settled = true;
+            cancelScheduled();
+            reject(error);
+        };
+
+        const requestNextBatch = () => {
+            if (settled) return;
+            const send = () => {
+                timerId = null;
+                if (!settled) worker.postMessage({ type: "next" } satisfies CatalogMediaManifestPayload);
+            };
+            if (
+                typeof window !== "undefined" &&
+                typeof window.requestAnimationFrame === "function" &&
+                typeof document !== "undefined" &&
+                document.visibilityState !== "hidden"
+            ) {
+                frameId = window.requestAnimationFrame(() => {
+                    frameId = 0;
+                    if (!settled) timerId = setTimeout(send, 0);
+                });
+                return;
+            }
+            timerId = setTimeout(send, 0);
+        };
+
         worker.onmessage = ({ data }: MessageEvent<CatalogMediaManifestMessage>) => {
             switch (data.type) {
                 case "header":
                     manifest = { ...data.header, entries: Object.create(null), uniqueNames: Object.create(null) };
+                    requestNextBatch();
                     break;
                 case "entries":
                 case "uniqueNames":
-                    Object.assign(manifest![data.type], data.rows);
+                    if (manifest) Object.assign(manifest[data.type], data.rows);
+                    requestNextBatch();
                     break;
                 case "complete":
                 case "unavailable":
-                    resolve(data.type === "complete" ? manifest : null);
+                    finish(data.type === "complete" ? manifest : null);
                     break;
             }
         };
-        worker.onerror = worker.onmessageerror = reject;
-        worker.postMessage(payload, [payload.bytes]);
+        worker.onerror = worker.onmessageerror = fail;
+        worker.postMessage({ type: "decode", ...payload } satisfies CatalogMediaManifestPayload, [payload.bytes]);
     });
 }
 
