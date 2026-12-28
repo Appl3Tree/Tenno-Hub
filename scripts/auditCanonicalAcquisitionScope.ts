@@ -30,6 +30,11 @@ import type { ProviderEvidenceRecord } from "./lib/acquisitionReauditSchema";
 import { loadOnlineAcquisitionCorpus } from "./lib/onlineAcquisitionCorpus";
 import { buildPassBReleaseCorroboration } from "./lib/passBReleaseCorroboration";
 import { loadPassBNonPlayableEvidence, type PassBNonPlayableEvidenceLookup } from "./lib/passBRetiredAndExcerpts";
+import {
+    collectExportedCodexScanIdentities,
+    type CodexExport,
+    type EnemyExport,
+} from "./lib/codexScanDiscovery";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, "..");
@@ -459,7 +464,7 @@ const EXCLUSION_RULE_DESCRIPTIONS: Readonly<Record<string, { pathOrFlagRule: str
     },
 };
 
-interface BaselineArchiveEntry {
+export interface BaselineArchiveEntry {
     canonicalId: string;
     rawPathOrKey: string;
     displayName: string;
@@ -469,7 +474,7 @@ interface BaselineArchiveEntry {
     aliases: string[];
 }
 
-interface BaselineArchiveDoc {
+export interface BaselineArchiveDoc {
     entries: BaselineArchiveEntry[];
     reverseAliasToCanonical: Record<string, string>;
     excludedNonPlayerRecords: Array<{ id: string; reason: string }>;
@@ -1036,7 +1041,9 @@ function computeApplicableSourceFamilies(args: {
     }
 }
 
-export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionScopeInventory {
+export function buildCanonicalAcquisitionScopeInventory(
+    options?: { baselineArchiveOverride?: BaselineArchiveDoc },
+): CanonicalAcquisitionScopeInventory {
     seedInventoryMeta(inventoryMetaJson as InventoryMetaRecord[]);
 
     const wfcdSync = readJson<{ sourceCommitSha: string }>(path.join(ROOT, "external/warframe-items/raw/.last-sync.json"));
@@ -1239,13 +1246,17 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
     }
 
     // (6) catalog-entry-inventory.baseline.json (+ fullInventoryArchive)
-    const baselineSummary = readJson<{ fullInventoryArchive: string }>(
-        path.join(ROOT, "docs/product/evidence/catalog-entry-inventory.baseline.json"),
-    );
-    const baselineArchive = JSON.parse(
-        zlib.gunzipSync(fs.readFileSync(path.join(ROOT, baselineSummary.fullInventoryArchive))).toString("utf8"),
-    ) as BaselineArchiveDoc;
+    const baselineArchive: BaselineArchiveDoc = options?.baselineArchiveOverride ?? (() => {
+        const baselineSummary = readJson<{ fullInventoryArchive: string }>(
+            path.join(ROOT, "docs/product/evidence/catalog-entry-inventory.baseline.json"),
+        );
+        return JSON.parse(
+            zlib.gunzipSync(fs.readFileSync(path.join(ROOT, baselineSummary.fullInventoryArchive))).toString("utf8"),
+        ) as BaselineArchiveDoc;
+    })();
+    const baselineEntryIds = new Set<string>();
     for (const e of baselineArchive.entries) {
+        baselineEntryIds.add(e.canonicalId);
         recordRawInput(e.canonicalId, "catalog-entry-inventory.baseline");
     }
     for (const aliasKey of Object.keys(baselineArchive.reverseAliasToCanonical)) {
@@ -1254,6 +1265,68 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
     for (const excl of baselineArchive.excludedNonPlayerRecords) {
         recordRawInput(excl.id, "catalog-entry-inventory.baseline");
     }
+
+    // Decouple blind research scope from runtime release-hold filtering:
+    // catalog-entry-inventory.baseline.json tracks playable media surfaces,
+    // which intentionally omit quarantined scans and hidden held challenges.
+    // Re-register any raw exported scans and held challenges absent from the
+    // baseline so Pass B continues auditing them without leaking to runtime.
+    const supplementalBaselineEntries: BaselineArchiveEntry[] = [];
+    const exportEnemies = readJson<EnemyExport>(path.join(rawPeDir, "ExportEnemies.json"));
+    const exportCodex = readJson<CodexExport>(path.join(rawPeDir, "ExportCodex.json"));
+    const rawScanIdentities = collectExportedCodexScanIdentities(exportEnemies, exportCodex, {
+        excludeUnresolvedReleaseHolds: false,
+    });
+    for (const [scanPath, meta] of Object.entries(rawScanIdentities)) {
+        if (
+            baselineEntryIds.has(`enemy:${scanPath}`) ||
+            baselineEntryIds.has(`items:${scanPath}`) ||
+            baselineEntryIds.has(`scan:${scanPath}`)
+        ) {
+            continue;
+        }
+        const cid = `scan:${scanPath}`;
+        baselineEntryIds.add(cid);
+        recordRawInput(
+            cid,
+            meta.source === "codex-object" ? "public-export:ExportCodex" : "public-export:ExportEnemies",
+        );
+        supplementalBaselineEntries.push({
+            canonicalId: cid,
+            rawPathOrKey: scanPath,
+            displayName: scanPath,
+            entityKind: "codex_scan",
+            category: "codex-object",
+            sources: ["PublicExport:Scans"],
+            aliases: [scanPath],
+        });
+    }
+
+    const challengesLean = readJson<Record<string, { uniqueName?: string; name?: string; hidden?: boolean }>>(
+        path.join(ROOT, "src/data/_generated/challenges-lean.auto.json"),
+    );
+    for (const chal of Object.values(challengesLean)) {
+        const uniqueName = typeof chal.uniqueName === "string" ? chal.uniqueName.trim() : "";
+        const name = typeof chal.name === "string" ? chal.name.trim() : "";
+        if (!uniqueName || !name) continue;
+        if (chal.hidden && !isRecordUnresolvedReleaseHold(uniqueName)) continue;
+        const cid = `challenge:${uniqueName}`;
+        if (baselineEntryIds.has(cid)) continue;
+        baselineEntryIds.add(cid);
+        recordRawInput(cid, "challenges-lean");
+        supplementalBaselineEntries.push({
+            canonicalId: cid,
+            rawPathOrKey: uniqueName,
+            displayName: name,
+            entityKind: "challenge",
+            category: "Challenges",
+            sources: ["Challenges"],
+            aliases: [uniqueName],
+        });
+    }
+    const effectiveBaselineEntries = supplementalBaselineEntries.length > 0
+        ? [...baselineArchive.entries, ...supplementalBaselineEntries]
+        : baselineArchive.entries;
 
     // (7) prereqRegistry.ts
     const prereqReferencedIds = new Set<string>();
@@ -1519,7 +1592,7 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
     const questByPath = new Map<string, string>();
     const challengeByPath = new Map<string, string>();
 
-    for (const b of baselineArchive.entries) {
+    for (const b of effectiveBaselineEntries) {
         baselineByCid.set(b.canonicalId, b);
         if (b.entityKind === "enemy") enemyByPath.set(b.rawPathOrKey, b.canonicalId);
         if (b.entityKind === "quest") questByPath.set(b.rawPathOrKey, b.canonicalId);
@@ -1810,7 +1883,7 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
     }
 
     // Baseline non-item entities (enemy, scan, ability, challenge, syndicate, quest, starchart, focus, currency)
-    for (const b of baselineArchive.entries) {
+    for (const b of effectiveBaselineEntries) {
         if (
             b.entityKind === "item" ||
             b.entityKind === "mod" ||

@@ -12,6 +12,7 @@ import {
     buildCanonicalAcquisitionScopeInventory,
     validateCanonicalAcquisitionScopeAccounting,
     type AcquisitionScopeSummary,
+    type BaselineArchiveDoc,
     type CanonicalAcquisitionScopeInventory,
 } from "../auditCanonicalAcquisitionScope";
 
@@ -222,5 +223,67 @@ describe("canonical acquisition scope inventory (Section 4)", () => {
         expect(diskInventory.canonicalEntries.length).toBe(inventory.canonicalEntries.length);
         expect(Object.keys(diskInventory.aliases).length).toBe(Object.keys(inventory.aliases).length);
         expect(diskInventory.excludedInternal.length).toBe(inventory.excludedInternal.length);
+    });
+
+    it("retains raw quarantined scans, indirect held-target agents, and held challenges when the media baseline omits runtime-filtered records", () => {
+        const baselineSummary = JSON.parse(
+            fs.readFileSync(path.join(ROOT, "docs/product/evidence/catalog-entry-inventory.baseline.json"), "utf8"),
+        ) as { fullInventoryArchive: string };
+        const fullBaseline = JSON.parse(
+            zlib.gunzipSync(fs.readFileSync(path.join(ROOT, baselineSummary.fullInventoryArchive))).toString("utf8"),
+        ) as BaselineArchiveDoc;
+        const runtimeScans = JSON.parse(
+            fs.readFileSync(path.join(ROOT, "src/data/_generated/codex-scan-identities.auto.json"), "utf8"),
+        ) as Record<string, unknown>;
+        const runtimeChallenges = JSON.parse(
+            fs.readFileSync(path.join(ROOT, "src/data/_generated/challenges-lean.auto.json"), "utf8"),
+        ) as Record<string, { uniqueName: string; name?: string; hidden?: boolean }>;
+        const visibleChallenges = new Set(
+            Object.values(runtimeChallenges)
+                .filter((entry) => !entry.hidden && Boolean(entry.name))
+                .map((entry) => entry.uniqueName),
+        );
+
+        const filteredBaseline: BaselineArchiveDoc = {
+            ...fullBaseline,
+            entries: fullBaseline.entries.filter((entry) => {
+                if (entry.entityKind === "codex_scan") return entry.rawPathOrKey in runtimeScans;
+                if (entry.entityKind === "challenge") return visibleChallenges.has(entry.rawPathOrKey);
+                return true;
+            }),
+        };
+
+        // Sanity-check that runtime files keep quarantined records off shipped surfaces.
+        expect(runtimeScans["/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipTurretAgent"]).toBeUndefined();
+        expect(visibleChallenges.has("/Lotus/Types/Challenges/DeathFromAbove")).toBe(false);
+        expect(fullBaseline.entries.length - filteredBaseline.entries.length).toBe(69);
+
+        const refreshed = buildCanonicalAcquisitionScopeInventory({ baselineArchiveOverride: filteredBaseline });
+        const accounting = validateCanonicalAcquisitionScopeAccounting(refreshed);
+        expect(accounting.unaccountedIds).toEqual([]);
+        expect(accounting.duplicateIds).toEqual([]);
+        expect(accounting.orphanOutputIds).toEqual([]);
+        expect(accounting.brokenAliases).toEqual([]);
+        expect(accounting.brokenRedirects).toEqual([]);
+        expect(accounting.invalidPrefixes).toEqual([]);
+        expect(accounting.missingExclusionEvidence).toEqual([]);
+
+        const refreshedById = new Map(refreshed.canonicalEntries.map((entry) => [entry.canonicalId, entry]));
+        for (const requiredId of [
+            "scan:/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipTurretAgent",
+            "scan:/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystAgent",
+            "scan:/Lotus/Types/Enemies/SpaceBattles/Sentient/SentientRamSledAgent",
+            "challenge:/Lotus/Types/Challenges/DeathFromAbove",
+            "challenge:/Lotus/Types/Challenges/DedicationToTheCause",
+            "challenge:/Lotus/Types/Challenges/GunningForPromotion",
+            "challenge:/Lotus/Types/Challenges/Mercenary",
+            "challenge:/Lotus/Types/Challenges/NoBrainer",
+            "challenge:/Lotus/Types/Challenges/SevenPrinciples",
+            "challenge:/Lotus/Types/Challenges/StealthyHacking",
+        ]) {
+            expect(refreshedById.get(requiredId), `Missing retained audit entry ${requiredId}`).toBeDefined();
+            expect(refreshedById.get(requiredId)!.scopeDecision).toBe("acquisition_bearing");
+        }
+        expect(refreshed.canonicalEntries.length).toBe(inventory.canonicalEntries.length);
     });
 });
