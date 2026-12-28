@@ -30,6 +30,7 @@ const PROJECTION_DISPLAY_NAMES_OUTPUT = path.join(ROOT, "src/data/_generated/pro
 const LOTUS_MELEE_TREE_PARENT = "/Lotus/Types/LotusMeleeTree/LotusMeleeTree";
 const PLAYER_MELEE_WEAPON_COMPAT = "/Lotus/Weapons/Tenno/Melee/PlayerMeleeWeapon";
 const BEAST_STANCES_PREFIX = "/Lotus/Types/Friendly/Pets/BeastWeapons/Stances/";
+const PVP_MODS_SEGMENT = "/PvPMods/";
 const PROJECTION_PATH_RE = /\/Lotus\/Types\/Game\/Projections\//i;
 
 function compareCodeUnits(a: string, b: string): number {
@@ -209,6 +210,7 @@ function buildBuiltInStances(overframeMods: Record<string, RawOverframeMod>): Re
         if (!itemCompatibility) continue;
         if (itemCompatibility === PLAYER_MELEE_WEAPON_COMPAT) continue;
         if (entryPath.startsWith(BEAST_STANCES_PREFIX)) continue;
+        if (entryPath.includes(PVP_MODS_SEGMENT)) continue;
 
         const dataOut: BuiltInStanceSupplement["data"] = {
             ItemCompatibility: itemCompatibility,

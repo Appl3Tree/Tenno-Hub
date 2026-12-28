@@ -18,6 +18,7 @@ import {
     getHighestSelectedIncarnonTier,
     getTargetHitLocationProfile,
     hasBurstOnlyConditionalAssumption,
+    resolveSavedStanceSlot,
     type BuildCfg,
     type ValenceElement,
 } from "./modBuilderHelpers";
@@ -110,9 +111,7 @@ export function savedBuildToCompareSnapshot(
     const slots = [...mods, ...Array(SLOT_COUNT).fill(null)].slice(0, SLOT_COUNT) as (ModEntry | null)[];
     const ranks = slots.map((mod, idx) => (mod ? (build.slotRanks?.[idx] ?? mod.fusionLimit) : 0));
     const slotPols = [...build.slotPolarities, ...Array(SLOT_COUNT).fill("")].slice(0, SLOT_COUNT);
-    const stanceMod = build.stanceModUniqueName ? stanceMods.find((m) => m.uniqueName === build.stanceModUniqueName) ?? null : null;
-    const stanceRank = stanceMod ? (build.stanceRank ?? stanceMod.fusionLimit) : 0;
-    const stancePol = build.stancePol ?? weapon.stancePolarity ?? "";
+    const savedStance = resolveSavedStanceSlot(weapon, stanceMods, build);
     const exilusMod = build.exilusModUniqueName ? compatMods.find((m) => m.uniqueName === build.exilusModUniqueName) ?? null : null;
     const exilusRank = exilusMod ? (build.exilusRank ?? exilusMod.fusionLimit) : 0;
     const arcane1 = build.arcane1UniqueName ? weaponArcanes.find((a) => a.uniqueName === build.arcane1UniqueName) ?? null : null;
@@ -124,9 +123,7 @@ export function savedBuildToCompareSnapshot(
         slots,
         ranks,
         slotPols,
-        stanceMod,
-        stanceRank,
-        stancePol,
+        ...savedStance,
         hasExilus: build.hasExilus ?? Boolean(exilusMod),
         exilusMod,
         exilusRank,

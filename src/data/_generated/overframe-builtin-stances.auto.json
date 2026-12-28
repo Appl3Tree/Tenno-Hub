@@ -1,12 +1,4 @@
 {
-  "/Lotus/Upgrades/Mods/PvPMods/Stances/PvPDualDaggersStanceOne": {
-    "data": {
-      "ArtifactPolarity": "AP_WARD",
-      "ItemCompatibility": "/Lotus/Weapons/Tenno/Melee/LotusDualDagger"
-    },
-    "name": "Biting Piranha",
-    "path": "/Lotus/Upgrades/Mods/PvPMods/Stances/PvPDualDaggersStanceOne"
-  },
   "/Lotus/Weapons/Tenno/Melee/MeleeTrees/AtlasPunchMeleeTree": {
     "data": {
       "ArtifactPolarity": "AP_POWER",

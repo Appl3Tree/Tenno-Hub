@@ -550,8 +550,12 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                     )}
                 </div>
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-1.5 border-t border-[color:var(--wf-border-subtle)] p-2">
-                    <PolarityPicker slotName={slotName} value={slotPolarity} onChange={(polarity) => onPolarityChange(index, polarity)} />
-                    {mod && mod.fusionLimit > 0 && (
+                    {locked ? (
+                        <span title="Fixed slot polarity"><PolarityIcon polarity={slotPolarity} className="w-3.5 h-3.5" /></span>
+                    ) : (
+                        <PolarityPicker slotName={slotName} value={slotPolarity} onChange={(polarity) => onPolarityChange(index, polarity)} />
+                    )}
+                    {!locked && mod && mod.fusionLimit > 0 && (
                         <SlotRankPicker name={`${slotName}: ${modName}`} rank={rank} maxRank={mod.fusionLimit}
                             onChange={(nextRank) => onRankChange(index, nextRank)} />
                     )}

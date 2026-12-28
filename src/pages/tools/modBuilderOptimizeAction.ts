@@ -475,45 +475,54 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
         const availableFormaBudget = allowForma
             ? Math.max(0, maxFormaAllowed - formaCount)
             : maxFormaAllowed;
-        const selectedStanceOwnedRanks = stanceMod
-            ? Object.entries(ownedModRankCountsByUniqueName[stanceMod.uniqueName] ?? {})
+        const resolveOwnedStanceRank = (mod: ModEntry, preferredRank?: number): number | undefined => {
+            if (mod.isBuiltIn) return mod.fusionLimit;
+            const ownedRanks = Object.entries(ownedModRankCountsByUniqueName[mod.uniqueName] ?? {})
                 .filter(([, count]) => count > 0)
                 .map(([rank]) => Number(rank))
                 .filter(Number.isInteger)
-                .sort((left, right) => left - right)
-            : [];
-        const selectedStanceOwnedRank = selectedStanceOwnedRanks.includes(stanceRank)
-            ? stanceRank
-            : selectedStanceOwnedRanks[selectedStanceOwnedRanks.length - 1];
+                .sort((left, right) => left - right);
+            if (preferredRank !== undefined && ownedRanks.includes(preferredRank)) return preferredRank;
+            return ownedRanks[ownedRanks.length - 1];
+        };
+        const selectedStanceOwnedRank = stanceMod ? resolveOwnedStanceRank(stanceMod, stanceRank) : undefined;
         let optimizerStanceMod = onlyOwned && stanceMod && selectedStanceOwnedRank === undefined ? null : stanceMod;
         let optimizerStanceRank = optimizerStanceMod
-            ? onlyOwned ? selectedStanceOwnedRank ?? 0 : stanceRank
+            ? (optimizerStanceMod.isBuiltIn
+                ? optimizerStanceMod.fusionLimit
+                : onlyOwned ? selectedStanceOwnedRank ?? 0 : stanceRank)
             : 0;
         const keepSelectedMeleeStance = Boolean(
             goal === "meleeDps" &&
             optimizerStanceMod &&
-            (!onlyOwned || ownedSet.has(optimizerStanceMod.uniqueName)),
+            (!onlyOwned || optimizerStanceMod.isBuiltIn || ownedSet.has(optimizerStanceMod.uniqueName)),
         );
         if (supportsStanceLikeMods(weapon)) {
             if ((!fillMode || !optimizerStanceMod) && !keepSelectedMeleeStance) {
                 const stanceCandidates = onlyOwned
-                    ? stanceMods.filter((mod) => ownedSet.has(mod.uniqueName) &&
-                        Object.values(ownedModRankCountsByUniqueName[mod.uniqueName] ?? {}).some((count) => count > 0))
+                    ? stanceMods.filter((mod) => mod.isBuiltIn || (
+                        ownedSet.has(mod.uniqueName) &&
+                        resolveOwnedStanceRank(mod) !== undefined
+                    ))
                     : stanceMods;
                 const candidateStances = goal === "meleeDps"
                     ? stanceCandidates.filter((mod) => !!getWikiMeleeStanceCombo(mod.name))
                     : stanceCandidates;
+                const stanceRankForCandidate = (mod: ModEntry): number => (
+                    mod.isBuiltIn
+                        ? mod.fusionLimit
+                        : onlyOwned
+                            ? resolveOwnedStanceRank(mod) ?? 0
+                            : mod.fusionLimit
+                );
                 const bestStance = candidateStances.reduce<ModEntry | null>((best, current) => {
-                    if (!stancePol) return best;
                     if (!best) return current;
-                    const bestDrain = effectiveDrain(best, stancePol, best.fusionLimit);
-                    const currentDrain = effectiveDrain(current, stancePol, current.fusionLimit);
+                    const bestDrain = effectiveDrain(best, stancePol, stanceRankForCandidate(best));
+                    const currentDrain = effectiveDrain(current, stancePol, stanceRankForCandidate(current));
                     return currentDrain < bestDrain ? current : best;
                 }, null);
                 optimizerStanceMod = bestStance;
-                optimizerStanceRank = bestStance
-                    ? Math.min(bestStance.fusionLimit, ownedModMaxRankByUniqueName[bestStance.uniqueName] ?? bestStance.fusionLimit)
-                    : 0;
+                optimizerStanceRank = bestStance ? stanceRankForCandidate(bestStance) : 0;
             }
         }
         const optimizerMeleeStanceCombo = goal === "meleeDps" && optimizerStanceMod

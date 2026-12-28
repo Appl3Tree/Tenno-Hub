@@ -283,6 +283,40 @@ describe("EFV-5 Buckshot experimental pellet coverage estimate", () => {
     });
 });
 
+describe("Update 45 IPS mod rank scaling", () => {
+    it("matches the Wiki's unranked, intermediate and max-rank bonuses", () => {
+        const dabormu = getWeaponCatalog().find((candidate) => candidate.name === "Dabormu")!;
+        const meleeMods = getModsForWeapon(dabormu);
+        const jaggedEdge = meleeMods.find((mod) => mod.uniqueName === "/Lotus/Upgrades/Mods/Melee/WeaponSlashDamageMod");
+        const rendingStrike = meleeMods.find((mod) => mod.uniqueName === "/Lotus/Upgrades/Mods/Melee/DualStat/RendingStrikeMod");
+        const primedHeavyTrauma = meleeMods.find((mod) => mod.uniqueName === "/Lotus/Upgrades/Mods/Melee/Expert/WeaponImpactDamageModExpert");
+
+        expect(jaggedEdge?.effectsByRank.map((effect) => effect.slashBonus)).toEqual([0.25, 0.5, 0.75, 1, 1.25, 1.5]);
+        expect(rendingStrike?.effectsByRank.map((effect) => effect.slashBonus)).toEqual([0.225, 0.45, 0.675, 0.9]);
+        expect(rendingStrike?.effectsByRank.map((effect) => effect.punctureBonus)).toEqual([0.275, 0.55, 0.825, 1.1]);
+        expect(primedHeavyTrauma?.effectsByRank[0]?.impactBonus).toBeCloseTo(0.25, 10);
+        expect(primedHeavyTrauma?.effectsByRank[10]?.impactBonus).toBeCloseTo(2.75, 10);
+    });
+
+    it.each([
+        ["Piercing Caliber", "Braton Prime"],
+        ["Breach Loader", "Cedo"],
+        ["Bore", "Lex Prime"],
+        ["Auger Strike", "Dabormu"],
+    ])("scores %s as Puncture and discloses the unmodeled stack-cap bonus", (name, weaponName) => {
+        const weapon = getWeaponCatalog().find((entry) => entry.name === weaponName)!;
+        const mod = getModsForWeapon(weapon).find((entry) => entry.name === name)!;
+
+        expect(mod.effectsByRank.map((effect) => effect.punctureBonus)).toEqual([0.3, 0.6, 0.9, 1.2, 1.5, 1.8]);
+        for (const [rank, effect] of mod.effectsByRank.entries()) {
+            expect(effect.impactBonus).toBe(0);
+            expect(getUnmodeledDamageEffectLines(mod, rank)).toContainEqual(
+                expect.stringMatching(/max stacks of Puncture Status by \+1/i),
+            );
+        }
+    });
+});
+
 describe("shared accuracy-effect score boundary", () => {
     const limitation = "Effect: Accuracy changes shot spread and can change projectile hit probability. The shared scorer has no sourced spread/target-overlap model for this attack, so the Accuracy component is not included in the damage score and Auto Optimize skips the whole mod to avoid ranking it without that trade-off. Wiki: https://wiki.warframe.com/w/Accuracy";
 

@@ -61,7 +61,7 @@ import {
     EMPTY_COUNTS, EMPTY_MOD_RANKS, EMPTY_MOD_RANK_COUNTS, EMPTY_MOD_UNKNOWN_RANK_COUNTS,
     EMPTY_ARCANE_RANKS, EMPTY_CUSTOM_RIVENS, EMPTY_SAVED_BUILDS,
     applyWeaponConfig, getSelectedIncarnonTierCount,
-    getHighestSelectedIncarnonTier, INCARNON_TIER_ORDER, maxOptimizerFormaForWeapon, VALENCE_ELEMENTS,
+    getHighestSelectedIncarnonTier, INCARNON_TIER_ORDER, maxOptimizerFormaForWeapon, resolveSavedStanceSlot, VALENCE_ELEMENTS,
     type BuildCfg, type DragSlotKind, type DragSlotRef, type ValenceElement,
 } from "./modBuilderHelpers";
 import {
@@ -187,9 +187,14 @@ export function ModBuilderController() {
     const [slots, setSlots]            = useState<(ModEntry | null)[]>(Array(SLOT_COUNT).fill(null));
     const [ranks, setRanks]            = useState<number[]>(Array(SLOT_COUNT).fill(0));
     const [slotPols, setSlotPols]      = useState<string[]>(Array(SLOT_COUNT).fill(""));
-    const [stanceMod, setStanceMod]    = useState<ModEntry | null>(null);
-    const [stanceRank, setStanceRank]  = useState(0);
-    const [stancePol, setStancePol]    = useState("");
+    const [editableStanceMod, setStanceMod] = useState<ModEntry | null>(null);
+    const [editableStanceRank, setStanceRank] = useState(0);
+    const [editableStancePol, setStancePol] = useState("");
+    const stanceMods = useMemo(() => weapon ? filterBuilderExpertVariants(getStancesForWeapon(weapon)) : [], [weapon]);
+    const fixedStanceMod = stanceMods.find((mod) => mod.isBuiltIn) ?? null;
+    const stanceMod = fixedStanceMod ?? editableStanceMod;
+    const stanceRank = fixedStanceMod?.fusionLimit ?? editableStanceRank;
+    const stancePol = fixedStanceMod ? (weapon?.stancePolarity ?? "") : editableStancePol;
     const meleeDpsInputs = useMemo(() => getWikiMeleeStanceCombo(stanceMod?.name), [stanceMod?.name]);
     // Exilus
     const [hasExilus, setHasExilus]    = useState(false);
@@ -850,8 +855,7 @@ export function ModBuilderController() {
         const pols = Array(SLOT_COUNT).fill("") as string[];
         w.polarities.forEach((p, i) => { if (i < SLOT_COUNT) pols[i] = p; });
         setSlotPols(pols);
-        const builtInStance = getStancesForWeapon(w).find((mod) => mod.isBuiltIn) ?? null;
-        setStanceMod(builtInStance); setStanceRank(builtInStance ? builtInStance.fusionLimit : 0); setStancePol(w.stancePolarity ?? "");
+        setStanceMod(null); setStanceRank(0); setStancePol(w.stancePolarity ?? "");
         setExilusMod(null); setExilusRank(0); setExilusPol(""); setHasExilus(false);
         setArcane1(null); setArcane1Rank(0);
         setSelectedAttackIdx(0);
@@ -991,15 +995,6 @@ export function ModBuilderController() {
             .map((riven: CustomRivenRecord) => buildCustomRivenEntry(riven));
         return [...filterBuilderExpertVariants(baseMods), ...customRivens];
     }, [weapon, inventoryCustomRivens]);
-    const stanceMods   = useMemo(() => {
-        if (!weapon) return [];
-        const mods = getStancesForWeapon(weapon);
-        return filterBuilderExpertVariants(mods);
-    }, [weapon]);
-    const fixedStanceMod = useMemo(() => {
-        if (!weapon) return null;
-        return stanceMods.find((mod) => mod.isBuiltIn) ?? null;
-    }, [weapon, stanceMods]);
     const weaponArcanes = useMemo(() => weapon ? getArcanesForWeapon(weapon) : [], [weapon]);
     const hasEnergyScaledArcanes = weaponArcanes.some((entry) => !!entry.energyScaledMultishot);
     const selectedArcaneEnergyEffect = arcane1?.energyScaledMultishot
@@ -1622,14 +1617,6 @@ export function ModBuilderController() {
         setShowMathWindow(false);
     }
 
-    useEffect(() => {
-        if (!weapon || !fixedStanceMod) return;
-        if (stanceMod?.uniqueName === fixedStanceMod.uniqueName && stanceRank === fixedStanceMod.fusionLimit) return;
-        queueMicrotask(() => {
-            setStanceMod(fixedStanceMod);
-            setStanceRank(fixedStanceMod.fusionLimit);
-        });
-    }, [weapon, fixedStanceMod, stanceMod, stanceRank]);
     function handleRankChange(i: number, r: number) {
         setRanks(p => { const n = [...p]; n[i] = r; return n; });
         setReasoning(null);
@@ -2031,15 +2018,10 @@ export function ModBuilderController() {
             incarnonSelectedOptionsByTier: build.incarnonSelectedOptionsByTier ?? p.incarnonSelectedOptionsByTier,
             optimizeIncarnonSelections: build.optimizeIncarnonSelections ?? false,
         }));
-        if (build.stanceModUniqueName) {
-            const sm = stanceMods.find(m => m.uniqueName === build.stanceModUniqueName) ?? null;
-            setStanceMod(sm);
-            setStanceRank(sm ? (build.stanceRank ?? sm.fusionLimit) : 0);
-        } else {
-            setStanceMod(null);
-            setStanceRank(0);
-        }
-        setStancePol(build.stancePol ?? weapon.stancePolarity ?? "");
+        const savedStance = resolveSavedStanceSlot(weapon, stanceMods, build);
+        setStanceMod(savedStance.stanceMod);
+        setStanceRank(savedStance.stanceRank);
+        setStancePol(savedStance.stancePol);
         setHasExilus(build.hasExilus ?? false);
         if (build.exilusModUniqueName) {
             const em = compatMods.find(m => m.uniqueName === build.exilusModUniqueName) ?? null;

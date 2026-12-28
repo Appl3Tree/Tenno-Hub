@@ -38,6 +38,16 @@ const PRIMARY_SHOTGUN_MOD_COMPAT_OVERRIDES = new Set([
     "/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaBubonico/CodaBubonicoCannon",
 ]);
 
+// Update 45 melee weapons missing from the Overframe stance-tag snapshot and
+// labeled Rifle in WFCD. Keep their Wiki-verified melee classes until upstream
+// compatibility tags publish.
+// https://wiki.warframe.com/w/Dabormu
+// https://wiki.warframe.com/w/Rain_%26_Shine
+const VERIFIED_MELEE_CLASSES: Partial<Record<string, { weaponType: string; stanceClass: string }>> = {
+    "/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon": { weaponType: "Tonfa", stanceClass: "Tonfas" },
+    "/Lotus/Weapons/Sentients/SentEntBryskoFists/SentEntBryskoFistWeaponPlayer": { weaponType: "Fist", stanceClass: "Fists" },
+};
+
 // Sirocco is an Amp, not a rifle. The upstream All.json snapshot also includes
 // a stale Primary-profile row, which would otherwise enter the generic weapon
 // planner without its Amp-specific damage and upgrade rules.
@@ -423,13 +433,12 @@ export {
     type MeleeComboRules,
 } from "./weaponRules";
 
-export function supportsStanceMods(category: WeaponCategory): boolean {
-    return category === "Melee";
-}
-
-export function supportsStanceLikeMods(weapon: Pick<WeaponEntry, "category" | "tags"> | null | undefined): boolean {
+export function supportsStanceLikeMods(
+    weapon: Pick<WeaponEntry, "category" | "tags" | "weaponType"> | null | undefined,
+): boolean {
     if (!weapon) return false;
-    return weapon.category === "Melee" || (weapon.category === "Companion" && weapon.tags.includes("BEAST_WEAPON"));
+    if (weapon.category === "Melee") return weapon.weaponType !== "Zaw Component";
+    return weapon.category === "Companion" && weapon.tags.includes("BEAST_WEAPON");
 }
 
 /** Kuva/Tenet/Coda weapons can rank to 40 */
@@ -1662,7 +1671,10 @@ function resolveWeaponFamily(category: WeaponCategory, item: Record<string, unkn
     if (category === "Arch-Gun") return { weaponType: weaponType || "Arch-Gun", modCompat: "Archgun" };
     if (category === "Arch-Melee") return { weaponType: weaponType || "Arch-Melee", modCompat: "Archmelee" };
     if (category === "Secondary") return { weaponType: weaponType || "Pistol", modCompat: "Pistol" };
-    if (category === "Melee") return { weaponType: weaponType || "Melee", modCompat: "Melee" };
+    if (category === "Melee") {
+        const verifiedMelee = VERIFIED_MELEE_CLASSES[String(item.uniqueName ?? "")];
+        return { weaponType: verifiedMelee?.weaponType ?? (weaponType || "Melee"), modCompat: "Melee" };
+    }
     if (category === "Primary" && PRIMARY_RIFLE_MOD_COMPAT_OVERRIDES.has(String(item.uniqueName ?? ""))) {
         return { weaponType: "Rifle", modCompat: "Rifle" };
     }
@@ -1873,6 +1885,19 @@ function mapArtifactSlotToPolarity(slot: unknown): string {
     }
 }
 
+/**
+ * Normalize raw WFCD / legacy saved stancePolarity strings. DE's AP_UNIVERSAL
+ * means an unpolarized slot (distinct from Omni / AP_ANY); WFCD emits
+ * "universal" for Dual Heat Swords, which must be treated as unpolarized
+ * rather than a mismatched polarity name.
+ */
+export function normalizeStancePolarity(raw: unknown): string | undefined {
+    if (typeof raw !== "string") return undefined;
+    const normalized = raw.trim().toLowerCase();
+    if (!normalized || normalized === "none" || normalized === "universal") return undefined;
+    return normalized;
+}
+
 function inferMainPolaritiesFromItems(uniqueName: string): string[] {
     const raw = ITEMS_CATALOG.byKey[uniqueName]?.raw as
         | {
@@ -1902,8 +1927,8 @@ function inferArtifactSlotPolarity(uniqueName: string, index: number): string {
     return mapArtifactSlotToPolarity(artifactSlots[index]);
 }
 
-function inferStanceClassFallback(item: Record<string, unknown>, isExalted: boolean): string | undefined {
-    if (isExalted || typeof item.stancePolarity !== "string") return undefined;
+function inferStanceClassFallback(item: Record<string, unknown>): string | undefined {
+    if (typeof item.stancePolarity !== "string") return undefined;
     const uniqueName = String(item.uniqueName ?? "").toLowerCase();
     const name = String(item.name ?? "").toLowerCase();
     const description = String(item.description ?? "").toLowerCase();
@@ -1920,6 +1945,7 @@ function inferStanceClassFallback(item: Record<string, unknown>, isExalted: bool
     const directMap: Array<[string, string]> = [
         ["/longsword/", "Swords"],
         ["/greatsword/", "Heavy Blade"],
+        ["/heavyscythe/", "Heavy Scythe"],
         ["/glaives/", "Glaives"],
         ["/tonfa/", "Tonfas"],
         ["/staff/", "Staves"],
@@ -1961,7 +1987,6 @@ function inferStanceClassFallback(item: Record<string, unknown>, isExalted: bool
 }
 
 function inferStanceClasses(item: Record<string, unknown>, isExalted: boolean): string[] {
-    if (isExalted) return [];
     const uniqueName = String(item.uniqueName ?? "");
     const raw = ITEMS_CATALOG.byKey[uniqueName]?.raw as { data?: { CompatibilityTags?: unknown[] } } | undefined;
     const compatibilityTags = raw?.data?.CompatibilityTags?.map((tag) => String(tag ?? "")) ?? [];
@@ -1970,8 +1995,10 @@ function inferStanceClasses(item: Record<string, unknown>, isExalted: boolean): 
     }
     const fromItems = inferStanceClassesFromItems(uniqueName);
     if (fromItems.length > 0) return fromItems;
-    if (typeof item.stancePolarity !== "string") return [];
-    const fallback = inferStanceClassFallback(item, isExalted);
+    // Most Exalted melee weapons use a built-in melee tree (no *_STANCE tag);
+    // Garuda Talons carry CLAWS_STANCE_STANCE and resolve above.
+    if (isExalted) return [];
+    const fallback = VERIFIED_MELEE_CLASSES[uniqueName]?.stanceClass ?? inferStanceClassFallback(item);
     return fallback ? [fallback] : [];
 }
 
@@ -3823,7 +3850,7 @@ export function getWeaponCatalog(): WeaponEntry[] {
             intrinsicDamagePerStatusMode: firstAttack?.intrinsicDamagePerStatusMode ?? "additiveBase",
             forcedProcs: parseForcedProcs(item.forcedProcs),
             isExalted:     exaltedType,
-            stancePolarity: typeof item.stancePolarity === "string" ? String(item.stancePolarity) : undefined,
+            stancePolarity: normalizeStancePolarity(item.stancePolarity),
             stanceClass: stanceClasses[0],
             stanceClasses,
             // WFCD's comboDuration field carries Wiki ComboDur values, including
@@ -4201,14 +4228,17 @@ export function getWeaponCatalog(): WeaponEntry[] {
         seenUniqueNames.add(uniqueName);
     }
 
-    // Some Prime melee records have a stance polarity but no exact stance-family
-    // metadata. Reuse the paired non-Prime weapon's family when available.
+    // Prime melee records missing explicit items-lean stance tags should
+    // inherit their base weapon's stance family before trusting path heuristics
+    // (e.g. War Prime and Vitrica Prime live under /Swords/ despite being Heavy Blades).
     const meleeByName = new Map<string, WeaponEntry>();
     for (const weapon of entries) {
         if (weapon.category === "Melee") meleeByName.set(weapon.name.toLowerCase(), weapon);
     }
     for (const weapon of entries) {
-        if (weapon.category !== "Melee" || weapon.stanceClasses?.length || weapon.stanceClass) continue;
+        if (weapon.category !== "Melee" || weapon.isExalted) continue;
+        if (inferStanceClassesFromItems(weapon.uniqueName).length > 0) continue;
+        if (VERIFIED_MELEE_CLASSES[weapon.uniqueName]) continue;
         const primeName = weapon.name.match(/^(.*?)\s+Prime$/i);
         if (!primeName) continue;
         const baseName = primeName[1].trim();

@@ -4,7 +4,7 @@ import { getFactionFocusOptions, getTargetProfileAssumptions, type TargetProfile
 import { withoutBurstOnlyConditionalAssumptions, type ConditionalState, type HitLocationDamageProfile } from "../../domain/logic/damageCalc";
 import { type EnemyScalingFaction } from "../../domain/logic/enemyScaling";
 import { type IncarnonTier, resolveIncarnonState } from "../../domain/catalog/incarnonCatalog";
-import { supportsStanceLikeMods, withSelectedAttack, type WeaponCategory, type WeaponEntry } from "../../domain/catalog/weaponCatalog";
+import { normalizeStancePolarity, supportsStanceLikeMods, withSelectedAttack, type WeaponCategory, type WeaponEntry } from "../../domain/catalog/weaponCatalog";
 import { type ModEntry, type ModEffect } from "../../domain/catalog/modCatalog";
 import { type CustomRivenRecord } from "../../domain/rivens";
 import { type SavedBuild } from "../../domain/models/userState";
@@ -542,6 +542,24 @@ export function shouldAutoInstallCatalyst(
     if (!uncatalyzed.overCapacity) return false;
     const catalyzed = computeCapacity({ ...cfg, hasCatalyst: true }, [...extraCfgs, ...slotCfgs], [...extraMods, ...slots], [...extraRanks, ...ranks]);
     return !catalyzed.overCapacity;
+}
+
+export function resolveSavedStanceSlot(
+    weapon: WeaponEntry,
+    stanceMods: readonly ModEntry[],
+    build: Pick<SavedBuild, "stanceModUniqueName" | "stanceRank" | "stancePol">,
+) {
+    const fixed = stanceMods.find((mod) => mod.isBuiltIn);
+    if (fixed) {
+        // Hotfix 38.5.2 restores the fixed polarity to match the built-in stance.
+        return { stanceMod: fixed, stanceRank: fixed.fusionLimit, stancePol: weapon.stancePolarity ?? "" };
+    }
+    const stanceMod = stanceMods.find((mod) => mod.uniqueName === build.stanceModUniqueName) ?? null;
+    return {
+        stanceMod,
+        stanceRank: stanceMod ? (build.stanceRank ?? stanceMod.fusionLimit) : 0,
+        stancePol: normalizeStancePolarity(build.stancePol ?? weapon.stancePolarity) ?? "",
+    };
 }
 
 export function maxOptimizerFormaForWeapon(weapon: WeaponEntry | null) {

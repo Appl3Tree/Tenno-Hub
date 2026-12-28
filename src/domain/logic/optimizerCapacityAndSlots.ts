@@ -15,7 +15,6 @@ import {
     CRITICAL_MUTATION_MOD_PATH,
     FLUX_OVERDRIVE_MOD_PATH,
     PRECISION_STRIKE_MOD_PATH,
-    SENTIENT_BARRAGE_MOD_PATH,
     THERMAGNETIC_SHELLS_MOD_PATH,
     VILE_DISCHARGE_MOD_PATH,
     VULCAN_BLITZ_MOD_PATH,
@@ -164,16 +163,6 @@ export function getBlockingOptimizerEffectLines(
     );
 }
 
-function normalizeOptimizerVariantPath(path: string): string {
-    return path
-        .replace(/\/(Beginner|Intermediate|Expert)\//g, "/")
-        .replace(/(Beginner|Intermediate|Expert)$/g, "");
-}
-
-function getOptimizerVariantTier(path: string): "flawed" | "standard" {
-    return /\/beginner\//i.test(path) || /Beginner$/i.test(path) ? "flawed" : "standard";
-}
-
 export function getAllowedOwnedModRanks(mod: ModEntry, opts: OptimizerOptions): number[] {
     const exactRankCounts = opts.ownedModRankCountsByUniqueName?.[mod.uniqueName];
     if (exactRankCounts !== undefined) {
@@ -261,12 +250,6 @@ export function buildCandidates(allMods: ModEntry[], goal: OptimizeGoal, opts: O
     const isDeadlyManeuvers = (mod: ModEntry): boolean => mod.effectsByRank.some((effect) =>
         (effect.deadlyManeuversHeadshotCritChanceBonus ?? 0) > 0,
     );
-    const isCriticalPrecision = (mod: ModEntry): boolean => mod.effectsByRank.some((effect) =>
-        (effect.criticalPrecisionCritChancePerHeadshot ?? 0) > 0,
-    );
-    const isUnseenDread = (mod: ModEntry): boolean => mod.effectsByRank.some((effect) =>
-        (effect.unseenDreadCritDamageBonus ?? 0) > 0,
-    );
     const isCriticalMutation = (mod: ModEntry): boolean => mod.path === CRITICAL_MUTATION_MOD_PATH;
     const isNecrophagicVigor = (mod: ModEntry): boolean => mod.path === NECROPHAGIC_VIGOR_MOD_PATH;
     const deadlyManeuversCanScore = goal === "burst" &&
@@ -274,12 +257,6 @@ export function buildCandidates(allMods: ModEntry[], goal: OptimizeGoal, opts: O
         weapon.selectedAttackIsAreaDamage !== true &&
         scoringTargetAssumptions.headshotHitRate > 0 &&
         normalizeDeadlyManeuversShotsRemaining(opts.conditionalState?.deadlyManeuversShotsRemaining) > 0;
-    const criticalPrecisionCanScore = goal === "burst" && weapon.trigger === "Burst" && weapon.selectedAttackIsAreaDamage === false &&
-        ((weapon.name === "Tiberon" && weapon.selectedAttackName === "Normal Attack") ||
-            (weapon.name === "Tiberon Prime" && weapon.selectedAttackName === "Burst")) &&
-        normalizeCriticalPrecisionHeadshotProjectiles(opts.conditionalState?.criticalPrecisionHeadshotProjectiles) > 0;
-    const unseenDreadCanScore = goal === "burst" && weapon.name === "Dread" &&
-        weapon.selectedAttackIsAreaDamage === false && opts.conditionalState?.unseenDreadInvisibilityActive === true;
     const criticalMutationCanScore = goal === "burst" &&
         (weapon.name === "Catabolyst" || weapon.name === "Coda Catabolyst") &&
         weapon.selectedAttackName === "Primary" && weapon.selectedAttackIsAreaDamage === false &&
@@ -288,40 +265,11 @@ export function buildCandidates(allMods: ModEntry[], goal: OptimizeGoal, opts: O
         (weapon.name === "Hema" || weapon.name === "Coda Hema") &&
         weapon.selectedAttackIsAreaDamage !== true &&
         normalizeNecrophagicVigorHealthDrained(opts.conditionalState?.necrophagicVigorHealthDrained) > 0;
-    const sentientBarrageCanScore = goal === "burst" && weapon.name === "Battacor" &&
-        weapon.selectedAttackName === "Secondary Fire" && weapon.selectedAttackIsAreaDamage === false &&
-        normalizeBattacorAltFireChargeCount(opts.conditionalState?.battacorAltFireChargeCount) > 0 &&
-        opts.conditionalState?.sentientBarrageNextDischargeReady === true;
-    const isSentientBarrage = (mod: ModEntry): boolean => mod.path === SENTIENT_BARRAGE_MOD_PATH;
     const isSentientIncision = (mod: ModEntry): boolean => mod.effectsByRank.some((effect) =>
         (effect.sentientIncisionDamageBonus ?? 0) > 0,
     );
     const sentientIncisionBlockedByOverguard = (mod: ModEntry): boolean =>
         goal !== "burst" && scoringEffectContext.targetHasOverguard === true && isSentientIncision(mod);
-    const hasSupportedDamageRank = (mod: ModEntry): boolean =>
-        !sentientIncisionBlockedByOverguard(mod) && mod.hasDamageEffect && (goal === "burst" || !isDreadfulKillshot(mod)) &&
-        (!isDeadlyManeuvers(mod) || deadlyManeuversCanScore) &&
-        (!isCriticalPrecision(mod) || criticalPrecisionCanScore) &&
-        (!isUnseenDread(mod) || unseenDreadCanScore) &&
-        (!isCriticalMutation(mod) || criticalMutationCanScore) &&
-        (!isNecrophagicVigor(mod) || necrophagicVigorCanScore) &&
-        (!isSentientBarrage(mod) || sentientBarrageCanScore) &&
-        (precisionStrikeCanScore || !hasPrecisionStrikeEffect(mod)) &&
-        getAllowedOwnedModRanks(mod, opts).some((rank) => getBlockingOptimizerEffectLines(mod, rank, scoringEffectContext).length === 0);
-    const familyHasStandard = new Set<string>();
-    for (const mod of allMods) {
-        if (!hasSupportedDamageRank(mod)) continue;
-        if (mod.isAura) continue;
-        if (excludedModUniqueNames?.has(mod.uniqueName)) continue;
-        if (ownedModUniqueNames && !ownedModUniqueNames.has(mod.uniqueName)) continue;
-        if (lockedIncompatibilityGroups?.has(mod.incompatibilityGroup)) continue;
-        if (lockedUniqueNames?.has(mod.uniqueName)) continue;
-        if (mod.effect.targetFaction && !targetFaction) continue;
-        if (mod.effect.targetFaction &&
-            mod.effect.targetFaction.toLowerCase() !== targetFaction.toLowerCase()) continue;
-        if (getOptimizerVariantTier(mod.path) !== "standard") continue;
-        familyHasStandard.add(normalizeOptimizerVariantPath(mod.path));
-    }
     const out: Candidate[] = [];
     for (const mod of allMods) {
         // A zero-effect parse is not a neutral optimizer choice: it means the
@@ -341,8 +289,8 @@ export function buildCandidates(allMods: ModEntry[], goal: OptimizeGoal, opts: O
         if (mod.effect.targetFaction && !targetFaction) continue;
         if (mod.effect.targetFaction &&
             mod.effect.targetFaction.toLowerCase() !== targetFaction.toLowerCase()) continue;
-        const familyKey = normalizeOptimizerVariantPath(mod.path);
-        if (getOptimizerVariantTier(mod.path) === "flawed" && familyHasStandard.has(familyKey)) continue;
+        // Variants share an incompatibility group, not a rank or drain budget.
+        // Let scoring and capacity choose between eligible copies of each card.
         for (const rank of getAllowedOwnedModRanks(mod, opts).sort((a, b) => b - a)) {
             if (getBlockingOptimizerEffectLines(mod, rank, scoringEffectContext).length > 0) continue;
             out.push({ mod, rank });

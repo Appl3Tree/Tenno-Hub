@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { filterBuilderExpertVariants, getModsForCompat, getModsForWeapon, getStancesForWeapon, getUnmodeledDamageEffectLines, sortBuilderModsForDisplay } from "../catalog/modCatalog";
 import { getUnmodeledDamageEffectSourceUrl } from "../catalog/modEffectUtils";
-import { getWeaponCatalog, getWeaponDisplayName, isBurstTriggerType } from "../catalog/weaponCatalog";
+import { getWeaponCatalog, getWeaponDisplayName, isBurstTriggerType, supportsStanceLikeMods } from "../catalog/weaponCatalog";
 import { withSelectedAttack } from "../catalog/weaponRules";
 import { effectiveDrain } from "../logic/capacityCalc";
 import ITEMS_RAW from "../../data/_generated/items-lean.auto.json";
@@ -699,6 +699,75 @@ describe("weapon catalog stance inference", () => {
         expect(ohma?.polarities).toEqual(["madurai", "naramon"]);
         expect(ohma?.stanceClasses).toContain("Tonfas");
         expect(new Set(getStancesForWeapon(ohma!).map((mod) => mod.name)).has("Sovereign Outcast")).toBe(true);
+    });
+
+    it("offers both PvE Tonfa stances on Dabormu's unpolarized slot", () => {
+        const dabormu = getWeaponCatalog().find((weapon) => weapon.name === "Dabormu")!;
+        const stances = getStancesForWeapon(dabormu);
+
+        expect(dabormu.weaponType).toBe("Tonfa");
+        expect(stances.map((mod) => mod.name)).toEqual(["Gemini Cross", "Sovereign Outcast"]);
+        for (const stance of stances) {
+            expect(effectiveDrain(stance, dabormu.stancePolarity ?? "", stance.fusionLimit)).toBe(-5);
+        }
+    });
+
+    it("resolves stance slots, families, and default polarities accurately across every catalog weapon", () => {
+        const catalog = getWeaponCatalog();
+        const byName = new Map(catalog.map((weapon) => [weapon.name, weapon]));
+
+        // Every weapon that supports stance/posture slots must expose at least one valid stance/posture mod,
+        // and no non-stance weapon (including raw Zaw Components and Arch-Melee) may advertise a stance slot.
+        for (const weapon of catalog) {
+            const stances = filterBuilderExpertVariants(getStancesForWeapon(weapon));
+            if (supportsStanceLikeMods(weapon)) {
+                expect(stances.length, `${weapon.name} (${weapon.uniqueName}) should have stance/posture mods`).toBeGreaterThan(0);
+                expect(weapon.stancePolarity, `${weapon.name} stancePolarity should not be raw "universal"`).not.toBe("universal");
+                for (const stance of stances) {
+                    expect(stance.path, `${weapon.name} should not receive PvP stance ${stance.name}`).not.toContain("/PvPMods/");
+                    if (weapon.tags.includes("BEAST_WEAPON")) {
+                        expect(stance.path).toContain("/BeastWeapons/Stances/");
+                    } else {
+                        expect(stance.path, `${weapon.name} should not receive Beast Posture ${stance.name}`).not.toContain("/BeastWeapons/Stances/");
+                    }
+                }
+            } else {
+                expect(stances, `${weapon.name} should not expose stances`).toEqual([]);
+            }
+        }
+
+        // Targeted regression checks for previously broken melee classes and polarities.
+        expect(getStancesForWeapon(byName.get("Rain & Shine")!).map((mod) => mod.name)).toEqual([
+            "Fracturing Wind", "Gaia's Tragedy", "Seismic Palm",
+        ]);
+        expect(byName.get("Rain & Shine")?.weaponType).toBe("Fist");
+        expect(byName.get("Rain & Shine")?.stancePolarity).toBe("vazarin");
+
+        for (const name of ["Pride", "Wrath"]) {
+            expect(getStancesForWeapon(byName.get(name)!).map((mod) => mod.name)).toEqual(["Galeforce Dawn"]);
+        }
+        for (const name of ["War Prime", "Vitrica Prime"]) {
+            expect(byName.get(name)?.stanceClasses).toEqual(["Heavy Blade"]);
+            expect(getStancesForWeapon(byName.get(name)!).map((mod) => mod.name)).toEqual([
+                "Cleaving Whirlwind", "Rending Crane", "Tempo Royale",
+            ]);
+        }
+        for (const name of ["Garuda Talons", "Garuda Prime Talons"]) {
+            expect(byName.get(name)?.stanceClasses).toEqual(["Claws"]);
+            expect(getStancesForWeapon(byName.get(name)!).map((mod) => mod.name)).toEqual([
+                "Four Riders", "Malicious Raptor", "Vermillion Storm",
+            ]);
+        }
+
+        // Dual Heat Swords has an unpolarized stance slot (Wiki "Universal" / DE AP_UNIVERSAL), granting -5 rather than mismatched -4.
+        const dualHeatSwords = byName.get("Dual Heat Swords")!;
+        expect(dualHeatSwords.stancePolarity).toBeUndefined();
+        for (const stance of getStancesForWeapon(dualHeatSwords)) {
+            expect(effectiveDrain(stance, dualHeatSwords.stancePolarity ?? "", stance.fusionLimit)).toBe(-5);
+        }
+
+        // Raw Zaw Component entries do not define a stance family without a grip.
+        expect(supportsStanceLikeMods(byName.get("Balla"))).toBe(false);
     });
 
     it("maps Heavy Scythe weapons to Heavy Scythe stance mods", () => {

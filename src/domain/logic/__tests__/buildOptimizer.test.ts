@@ -5107,7 +5107,7 @@ describe("build optimizer scoring", () => {
         expect(fromAttack.totalDamage).toBe(160);
     });
 
-    it("prefers standard mod variants over flawed ones when both are available", () => {
+    it("selects the higher-scoring standard variant when both variants fit", () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Iron Staff");
         expect(weapon).toBeTruthy();
 
@@ -5135,6 +5135,65 @@ describe("build optimizer scoring", () => {
 
         expect(result.mods).toHaveLength(1);
         expect(result.mods[0]?.uniqueName).toBe(standard!.uniqueName);
+    });
+
+    it.each([
+        { description: "uses the cheaper Flawed R0 copy when limited to the highest owned ranks", allowNonMaxRank: false, variant: "flawed", improvement: true },
+        { description: "uses the standard R0 copy when lower ranks are allowed", allowNonMaxRank: true, variant: "standard", improvement: true },
+        { description: "leaves capacity free when the affordable mod adds no damage", allowNonMaxRank: false, variant: "impact", improvement: false },
+    ])("$description", ({ allowNonMaxRank, variant, improvement }) => {
+        const weapon = withSelectedAttack(getWeaponCatalog().find((entry) => entry.name === "Dabormu")!, 0);
+        const pool = filterBuilderExpertVariants(getModsForWeapon(weapon));
+        const findMod = (path: string) => {
+            const uniqueName = `/Lotus/Upgrades/Mods/Melee/${path}`;
+            return pool.find((mod) => mod.uniqueName === uniqueName)!;
+        };
+        const baseline = [
+            [findMod("DualStat/PoisonEventMeleeMod"), 3],
+            [findMod("DualStat/IceEventMeleeMod"), 3],
+            [findMod("DualStat/MagneticAttackSpeedMeleeMod"), 3],
+            [findMod("WeaponDamageIfVictimProcActive"), 5],
+        ] as const;
+        const standard = findMod("WeaponSlashDamageMod");
+        const cheap = variant === "flawed" ? findMod("Beginner/WeaponSlashDamageModBeginner")
+            : variant === "impact" ? findMod("Beginner/WeaponImpactDamageModBeginner") : standard;
+        const ownedRanks = Object.fromEntries(baseline.map(([mod, rank]) => [mod.uniqueName, { [rank]: 1 }]));
+        ownedRanks[standard.uniqueName] = { 0: 1, 5: 1 };
+        if (cheap !== standard) ownedRanks[cheap.uniqueName] = { 0: 1 };
+        const capacityConfig = { weaponRank: 30, masteryRank: 38, hasCatalyst: false, canOverLevel: false };
+        const slotPolarities = Array<string>(8).fill("");
+        const conditionalState: ConditionalState = { mode: "realistic", meleeComboMultiplier: 1 };
+        const baselineScore = debugScoreBuild(weapon, baseline.map(([mod, rank]) => mod.effectsByRank[rank]),
+            "scaling", "", null, undefined, conditionalState);
+        const result = optimizeBuild(weapon, pool, "scaling", 8, {
+            allowNonMaxRank,
+            capacityConfig,
+            slotPolarities,
+            defaultSlotPolarities: slotPolarities,
+            ownedModUniqueNames: new Set(Object.keys(ownedRanks)),
+            ownedModRankCountsByUniqueName: ownedRanks,
+            conditionalState,
+        });
+        const score = scoreOptimizerResultForConfiguration({
+            weapon, result, goal: "scaling", targetFaction: "", selectedAttackIdx: 0, conditionalState,
+        });
+        const cap = computeCapacity(
+            capacityConfig,
+            result.slotPolarities.map((polarity) => ({ polarity })),
+            result.slots,
+            result.slotRanks,
+        );
+        expect(result.capacityValid).toBe(true);
+        expect(cap.remainingCapacity).toBe(improvement ? 0 : 2);
+        const cheapSlot = result.slots.findIndex((mod) => mod?.uniqueName === cheap.uniqueName);
+        if (improvement) {
+            expect(score).toBeGreaterThan(baselineScore);
+            expect(cheapSlot).toBeGreaterThanOrEqual(0);
+            expect(result.slotRanks[cheapSlot]).toBe(0);
+        } else {
+            expect(score).toBeCloseTo(baselineScore, 8);
+            expect(cheapSlot).toBe(-1);
+        }
     });
 
     it("limits Owned Only rank search to copies recorded at exact ranks", () => {

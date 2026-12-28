@@ -1,7 +1,9 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import type { ModEntry } from "../../../domain/catalog/modCatalog";
-import { emptyEffect } from "../../../domain/catalog/modCatalog";
-import type { WeaponEntry } from "../../../domain/catalog/weaponCatalog";
+import { emptyEffect, getStancesForWeapon } from "../../../domain/catalog/modCatalog";
+import { getWeaponCatalog, type WeaponEntry } from "../../../domain/catalog/weaponCatalog";
+import { effectiveDrain } from "../../../domain/logic/capacityCalc";
+import { resolveSavedStanceSlot } from "../modBuilderHelpers";
 
 const mockExplainImpl = vi.fn();
 const mockKillRateImpl = vi.fn();
@@ -260,6 +262,33 @@ describe("ModBuilder Milestone 5 review fixes", () => {
         mockKillRateImpl.mockReset();
     });
 
+    it.each(["obsolete", "missing"])("preserves +10 on Iron Staff Prime with %s saved stance data", (savedStance) => {
+        const weapon = getWeaponCatalog().find((entry) => entry.name === "Iron Staff Prime")!;
+        const stances = getStancesForWeapon(weapon);
+        const { stanceMod, stanceRank, stancePol } = resolveSavedStanceSlot(weapon, stances, {
+            stanceModUniqueName: savedStance === "obsolete" ? stances[0]?.uniqueName : undefined,
+            stanceRank: 3,
+            stancePol: "madurai",
+        });
+
+        expect(stanceMod?.name).toBe("Primal Fury");
+        expect(stancePol).toBe("zenurik");
+        expect(effectiveDrain(stanceMod!, stancePol, stanceRank)).toBe(-10);
+    });
+
+    it("preserves the saved rank and polarity of Garuda Talons' editable stance", () => {
+        const weapon = getWeaponCatalog().find((entry) => entry.name === "Garuda Talons")!;
+        const stances = getStancesForWeapon(weapon);
+        const stance = stances.find((mod) => mod.name === "Four Riders")!;
+        const resolved = resolveSavedStanceSlot(weapon, stances, {
+            stanceModUniqueName: stance.uniqueName,
+            stanceRank: 1,
+            stancePol: "omni",
+        });
+
+        expect(resolved).toEqual({ stanceMod: stance, stanceRank: 1, stancePol: "omni" });
+    });
+
     it("applies polarizedCount rank-40 over-level progression and hasCatalyst feature flags", () => {
         // Rank-40 weapon (Kuva/Tenet/Coda/Paracesis) with 3 Forma -> rank 36 + Catalyst object
         expect(
@@ -404,5 +433,82 @@ describe("ModBuilder Milestone 5 review fixes", () => {
         await runPromise;
 
         expect(setReasoningMath).not.toHaveBeenCalled();
+    });
+
+    it("auto-selects the highest-grant owned stance on an unpolarized slot and retains built-in Exalted stances in Owned Only mode", async () => {
+        const makeStance = (uniqueName: string, name: string, polarity: string, isBuiltIn = false): ModEntry => ({
+            ...makeTestMod(uniqueName, name),
+            compatBucket: "Stance",
+            rawCompatName: "Tonfas",
+            path: uniqueName,
+            polarity,
+            baseDrain: -2,
+            fusionLimit: 3,
+            isStance: true,
+            isBuiltIn,
+            effect: emptyEffect(),
+            effectsByRank: Array.from({ length: 4 }, () => emptyEffect()),
+        } as unknown as ModEntry);
+
+        // 1. Unpolarized stance slot (Dabormu): should select the owned R3 stance (-5) over R0 (-2), not null.
+        const gemini = makeStance("/Lotus/Weapons/Tenno/Melee/MeleeTrees/TonfaCmbOneMeleeTree", "Gemini Cross", "madurai");
+        const sovereign = makeStance("/Lotus/Weapons/Tenno/Melee/MeleeTrees/TonfaCmbTwoMeleeTree", "Sovereign Outcast", "naramon");
+        const dabormu = {
+            ...makeTestWeapon(),
+            uniqueName: "/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon",
+            name: "Dabormu",
+            category: "Melee" as const,
+            weaponType: "Tonfa",
+            modCompat: "Melee" as const,
+            tags: [],
+        } as unknown as WeaponEntry;
+        const setStanceMod = vi.fn();
+        const setStanceRank = vi.fn();
+        const unpol = makeOptimizationParams({
+            weapon: dabormu,
+            onlyOwned: true,
+            ownedSet: new Set([gemini.uniqueName, sovereign.uniqueName]),
+            ownedModMaxRankByUniqueName: { [gemini.uniqueName]: 0, [sovereign.uniqueName]: 3 },
+            ownedModRankCountsByUniqueName: { [gemini.uniqueName]: { "0": 1 }, [sovereign.uniqueName]: { "3": 1 } },
+            stancePol: "",
+            stanceMods: [gemini, sovereign],
+            setStanceMod,
+            setStanceRank,
+        });
+        mockExplainImpl.mockResolvedValue({ summary: "ok" });
+        mockKillRateImpl.mockResolvedValue(undefined);
+        await runBuildOptimization(unpol.params);
+        expect(setStanceMod).toHaveBeenCalledWith(sovereign);
+        expect(setStanceRank).toHaveBeenCalledWith(3);
+
+        // 2. Built-in Exalted stance under Owned Only: must be preserved even though it is not in ownedSet.
+        const primalFury = makeStance("/Lotus/Weapons/Tenno/Melee/MeleeTrees/MonkeyKingStaffMeleeTreeRework", "Primal Fury", "zenurik", true);
+        const ironStaffPrime = {
+            ...dabormu,
+            uniqueName: "/Lotus/Powersuits/MonkeyKing/WukongPrimeStaff",
+            name: "Iron Staff Prime",
+            isExalted: true,
+            stancePolarity: "zenurik",
+        } as unknown as WeaponEntry;
+        const setExaltedStanceMod = vi.fn();
+        const setExaltedStanceRank = vi.fn();
+        const pressurePoint = makeTestMod("/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageMod", "Pressure Point");
+        const exalted = makeOptimizationParams({
+            weapon: ironStaffPrime,
+            onlyOwned: true,
+            compatMods: [pressurePoint],
+            ownedSet: new Set([pressurePoint.uniqueName]),
+            ownedModMaxRankByUniqueName: { [pressurePoint.uniqueName]: 5 },
+            ownedModRankCountsByUniqueName: { [pressurePoint.uniqueName]: { "5": 1 } },
+            stanceMod: primalFury,
+            stanceRank: 3,
+            stancePol: "zenurik",
+            stanceMods: [primalFury],
+            setStanceMod: setExaltedStanceMod,
+            setStanceRank: setExaltedStanceRank,
+        });
+        await runBuildOptimization(exalted.params);
+        expect(setExaltedStanceMod).toHaveBeenCalledWith(primalFury);
+        expect(setExaltedStanceRank).toHaveBeenCalledWith(3);
     });
 });
