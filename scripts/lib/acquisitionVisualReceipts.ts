@@ -446,7 +446,7 @@ function readReviewedVisualCases(
     for (const [caseId, rec] of casesById) {
         if (!rec || !eligible.has(rec.canonicalId) || invalidCanonicalIds.has(rec.canonicalId)
             || rec.visualVerdict !== "passed" || rec.renderedPassed !== true || !rec.inspector || !rec.inspectedAt || !rec.observations
-            || path.basename(rec.capturePath) !== acquisitionCaptureFileName(runKey, caseId, rec.captureSha256)) continue;
+            || path.basename(rec.capturePath.replace(/\\/g, "/")) !== acquisitionCaptureFileName(runKey, caseId, rec.captureSha256)) continue;
         const capturedAt = utcTimestampMs(rec.capturedAtUtc);
         if (!Number.isFinite(capturedAt) || !(utcTimestampMs(rec.inspectedAt) >= capturedAt)) continue;
         // A standalone capture has no sheet digest; a sheet review must bind both PNGs and its exact cell.

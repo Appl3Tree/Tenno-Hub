@@ -23,12 +23,15 @@ env:
     scripts/data/official-drop-rows.current.v1.json.gz
     scripts/data/wiki-circuit-rewards.v1.json
     scripts/data/acquisition-overhaul
+    scripts/data/acquisition-reaudit
     scripts/data/acquisition-verification
     scripts/data/acquisition-verification-corpus-lock.v1.json
     scripts/data/catalog-media
+    docs/product/evidence/catalog-display-inventory.baseline.json
     docs/product/evidence/catalog-entry-inventory.baseline.json
     public/data
     src/data/_generated
+    src/dev/acquisitionVerificationSummary.dev.json
 
 jobs:
   fetch-and-validate:
@@ -84,6 +87,11 @@ jobs:
           npm run generate:codex-releases
           npm run audit:codex-releases
           node scripts/refreshCatalogMediaIncremental.mjs
+          NODE_OPTIONS=--max-old-space-size=6144 npm run audit:acquisition-scope
+          NODE_OPTIONS=--max-old-space-size=6144 npm run generate:acquisition-ledgers
+          NODE_OPTIONS=--max-old-space-size=6144 npm run generate:normalized-acquisition
+          NODE_OPTIONS=--max-old-space-size=6144 npm run postgenerate:data
+          NODE_OPTIONS=--max-old-space-size=6144 node --import ./scripts/lib/nodeStaticAssetHook.mjs --import tsx/esm scripts/runIndependentPassBReview.ts --allow-quarantined-holds
           npm run refresh:invasion-prices || echo "Keeping previous invasion market price snapshot."
 
       - name: Verify approved AlecaFrame input was preserved
