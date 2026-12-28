@@ -180,6 +180,11 @@ const CURATED_EXACT_OVERRIDES: Readonly<Record<string, CuratedOverride>> = {
         classification: "verified_blueprint_or_part_composition",
         rationale: "Snipetron Blueprint composes Snipetron rifle over blueprint schematic.",
     },
+    "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon": {
+        peIcon: "/Lotus/Interface/Icons/StoreIcons/Operator/Amps/SentTrainingAmpAssembled.png",
+        classification: "dedicated_official_art",
+        rationale: "Mote Amp uses the assembled training Amp icon from Digital Extremes Public Export.",
+    },
     "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint": {
         wfcdFile: "SentAmpSet1BarrelPartA.png",
         classification: "verified_blueprint_or_part_composition",

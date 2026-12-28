@@ -27,6 +27,8 @@ function collectRequiredPublicExportIcons(wfcdStemSet, wfcdLowerSet) {
         "/Lotus/Interface/Icons/StoreIcons/Currency/Aya.png",
         "/Lotus/Interface/Icons/StoreIcons/Currency/VoidTraces.png",
         "/Lotus/Interface/Icons/Categories/ModIcon.png",
+        // The assembled Amp is a recipe output, not a component record in ExportWeapons.
+        "/Lotus/Interface/Icons/StoreIcons/Operator/Amps/SentTrainingAmpAssembled.png",
     ]);
 
     const peDir = path.join(ROOT, "external/warframe-public-export-plus/raw");

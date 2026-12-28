@@ -57,11 +57,12 @@ if (fs.existsSync(peManifestPath)) {
 }
 fs.writeFileSync(ENCODED_GZ, zlib.gzipSync(Buffer.from(JSON.stringify(state)), { level: 9 }));
 
+const TSX_CLI = path.join(ROOT, "node_modules", "tsx", "dist", "cli.mjs");
 console.log("4. Updating expected Entry Inventory, generating manifest, packing locally, and running full asset validation...");
-execFileSync("npx", ["tsx", "scripts/auditCatalogImageScope.ts"], { cwd: ROOT, stdio: "inherit" });
-execFileSync("npx", ["tsx", "scripts/generate/generateCatalogMediaManifest.ts"], { cwd: ROOT, stdio: "inherit" });
-execFileSync("node", ["scripts/manageCatalogMediaPack.mjs", "pack"], { cwd: ROOT, stdio: "inherit" });
-execFileSync("npx", ["tsx", "scripts/validateCatalogMediaAssets.ts"], { cwd: ROOT, stdio: "inherit" });
+execFileSync(process.execPath, [TSX_CLI, "scripts/auditCatalogImageScope.ts"], { cwd: ROOT, stdio: "inherit" });
+execFileSync(process.execPath, [TSX_CLI, "scripts/generate/generateCatalogMediaManifest.ts"], { cwd: ROOT, stdio: "inherit" });
+execFileSync(process.execPath, ["scripts/manageCatalogMediaPack.mjs", "pack"], { cwd: ROOT, stdio: "inherit" });
+execFileSync(process.execPath, [TSX_CLI, "scripts/validateCatalogMediaAssets.ts"], { cwd: ROOT, stdio: "inherit" });
 
 const nextLock = JSON.parse(fs.readFileSync(LOCK_FILE, "utf8"));
 if (publishRelease && prevLock?.merkleSha256 !== nextLock.merkleSha256) {
