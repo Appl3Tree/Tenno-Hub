@@ -80,6 +80,7 @@ export function CodexBulkGoalsModal({
         const coveredBySelectedParent: BulkGoalPreviewItem[] = [];
         const coveredByExistingGoal: BulkGoalPreviewItem[] = [];
         const unknownOrOwned: BulkGoalPreviewItem[] = [];
+        const inFoundry: BulkGoalPreviewItem[] = [];
         const cosmeticNonGoal: BulkGoalPreviewItem[] = [];
 
         for (const item of preview.items) {
@@ -92,6 +93,8 @@ export function CodexBulkGoalsModal({
                 coveredByExistingGoal.push(item);
             } else if (item.disposition === "already_owned" || item.disposition === "ownership_unknown") {
                 unknownOrOwned.push(item);
+            } else if (item.disposition === "already_in_foundry") {
+                inFoundry.push(item);
             } else {
                 cosmeticNonGoal.push(item);
             }
@@ -121,6 +124,12 @@ export function CodexBulkGoalsModal({
                 label: "Ownership unknown / already owned",
                 description: "Already in stock, or ownership is unrecorded for an automatic missing pass.",
                 items: unknownOrOwned,
+            },
+            {
+                id: "in_foundry",
+                label: "Already in Foundry",
+                description: "No new goal is needed for a copy already being crafted.",
+                items: inFoundry,
             },
             {
                 id: "cosmetic_non_goal",
@@ -262,7 +271,7 @@ export function CodexBulkGoalsModal({
 
                         {addableCount === 0 ? (
                             <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-6 text-center text-xs text-[color:var(--wf-text-muted)]">
-                                None of the inspected items need a new goal — all candidates are already in Goals, covered by an active or selected parent crafting recipe, owned, or non-goal cosmetics.
+                                None of the inspected items need a new goal. See the reasons below.
                             </div>
                         ) : (
                             <div className="space-y-1.5">

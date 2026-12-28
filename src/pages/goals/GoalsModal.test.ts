@@ -222,7 +222,7 @@ describe("Goals crafting tree", () => {
         });
         const markup = renderTree(root, true);
         expect(markup).toContain("Inactive goal preview · standalone stock");
-        expect(articleText(markup, "Cipher")).toContain("Pending craft Need 5 Have 2 Pending 3 Left 3");
+        expect(articleText(markup, "Cipher")).toContain("Pending craft Need 5 Have 2 In Foundry 3 Left 0");
         expect(markup).not.toContain("Ready to craft");
         expect(markup).not.toContain('aria-label="Cipher Blueprint"');
     });
@@ -267,6 +267,70 @@ describe("Goals crafting tree", () => {
             expect(text).toContain("Waiting on Foundry");
             expect(text).not.toContain("Ready to craft");
             expect(text).toContain("0 / 1");
+            expect(text).toContain("1 left");
+            expect(text).not.toContain("Claim when ready");
+        } finally {
+            await act(async () => root.unmount());
+            useTrackerStore.setState({ state: previous });
+            resetFarmingPlannerPreferences();
+            vi.unstubAllGlobals();
+        }
+    });
+
+    it("distinguishes fully pending, partially pending, and claimed Cyte-09 GoalCard counts without false left warnings", async () => {
+        const CYTE_09 = "items:/Lotus/Powersuits/Frumentarius/Frumentarius";
+        const previous = useTrackerStore.getState().state;
+        const state = makeDefaultState();
+        state.inventory.foundryCounts = { [CYTE_09]: 1 };
+        state.goals = [{
+            id: "goal-cyte-09-foundry",
+            type: "item",
+            catalogId: CYTE_09,
+            qty: 1,
+            isActive: true,
+            createdAtIso: "",
+            updatedAtIso: "",
+        }];
+        const { container } = installInteractionDom();
+        const root = createRoot(container as unknown as Element);
+        try {
+            setFarmingPlannerPreferences({ spoilerProtection: false, accessibilityMode: "ignore-prerequisites" });
+            useTrackerStore.setState({ state });
+            await act(async () => root.render(createElement(Goals)));
+
+            const coveredText = readText(container);
+            expect(coveredText).toContain("Cyte-09");
+            expect(coveredText).toContain("0 / 1");
+            expect(coveredText).toContain("1 in Foundry");
+            expect(coveredText).toContain("Claim when ready");
+            expect(coveredText).toContain("In Foundry");
+            expect(coveredText).not.toContain("1 left");
+            expect(coveredText).not.toContain("✓ Done");
+
+            // Quantity 2 with 1 pending in Foundry shows only the 1 uncovered copy as left.
+            await act(async () => {
+                useTrackerStore.getState().setGoalQty("goal-cyte-09-foundry", 2);
+            });
+            const partialText = readText(container);
+            expect(partialText).toContain("0 / 2");
+            expect(partialText).toContain("1 in Foundry");
+            expect(partialText).toContain("1 left");
+            expect(partialText).not.toContain("2 left");
+            expect(partialText).not.toContain("Claim when ready");
+            expect(partialText).not.toContain("✓ Done");
+
+            // Direct claim transitions a covered qty-1 pending goal to owned/Done.
+            await act(async () => {
+                useTrackerStore.getState().setGoalQty("goal-cyte-09-foundry", 1);
+                useTrackerStore.getState().claimFoundryItem(CYTE_09);
+            });
+            const claimedText = readText(container);
+            expect(claimedText).toContain("1 / 1");
+            expect(claimedText).toContain("✓ Done");
+            expect(claimedText).toContain("Ready");
+            expect(claimedText).not.toContain("in Foundry");
+            expect(claimedText).not.toContain("Claim when ready");
+            expect(claimedText).not.toContain("1 left");
         } finally {
             await act(async () => root.unmount());
             useTrackerStore.setState({ state: previous });

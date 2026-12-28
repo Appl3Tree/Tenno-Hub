@@ -1,7 +1,10 @@
 import { matchesTriStateFilter } from "../filters/triStateFilter";
+import type { EvaluatedCodexItemState } from "./codexOwnership";
 import {
     CODEX_AVAILABILITY_OPTIONS,
     CODEX_CATEGORIES,
+    isCodexGoalCandidate,
+    resolveCodexStockStatus,
     type CodexAvailabilityKey,
     type CodexCategoryKey,
     type CodexIndexEntry,
@@ -45,6 +48,8 @@ export interface CodexWorkerPlayerOverlay {
     hasModOrArcaneData: boolean;
     /** Sparse map of canonical/raw cid -> owned count (> 0). */
     ownedCounts: Record<string, number>;
+    /** Sparse map of canonical output cid -> unclaimed copies. */
+    foundryCounts?: Readonly<Record<string, number>>;
     /** Canonical IDs explicitly recorded at 0 count (manual/profile zero). */
     recordedZeroCids?: string[];
     /** Paths of owned mods. */
@@ -80,22 +85,12 @@ export interface CodexQueryRequestPayload {
     overlay: CodexWorkerPlayerOverlay;
 }
 
-export interface CodexGroupChildItem {
+export interface CodexGroupChildItem extends EvaluatedCodexItemState {
     entry: CodexIndexEntry;
-    ownership: "owned" | "missing" | "unknown" | "untracked";
-    quantity: number;
-    isMastered: boolean;
-    inGoals: boolean;
     isPrimeResurgence: boolean;
 }
 
-export interface CodexResultRow {
-    entry: CodexIndexEntry;
-    ownership: "owned" | "missing" | "unknown" | "untracked";
-    quantity: number;
-    isMastered: boolean;
-    inGoals: boolean;
-    isPrimeResurgence: boolean;
+export interface CodexResultRow extends CodexGroupChildItem {
     /** True when placed in the trailing "Release date unverified / bounded" section of chronological sorts. */
     inUnverifiedChronologySection: boolean;
     /** Present in groupRelated mode when a parent header is shown for context only without matching the active filter itself. */
@@ -111,6 +106,7 @@ export interface CodexCategoryCountItem {
     /** Count after category include/exclude is also applied. */
     matchedCount: number;
     owned: number;
+    foundry: number;
     missing: number;
     unknown: number;
     untracked: number;
@@ -138,6 +134,7 @@ export interface CodexQueryResult {
     };
     ownershipCounts: {
         owned: number;
+        foundry: number;
         missing: number;
         unknown: number;
         untracked: number;
@@ -154,7 +151,7 @@ export interface CodexQueryResult {
     };
     /** Ordered display rows (flat items, or grouped items when groupRelated === true). */
     rows: CodexResultRow[];
-    /** All matching goal-eligible canonical IDs that can be selected/added (excludes owned, untracked, and already in goals). */
+    /** All matching goal-eligible missing or unknown canonical IDs not already in goals. */
     allMatchingGoalSelectableCids: string[];
     /** All matching goal-eligible confirmed-missing canonical IDs (for "Preview all matching missing" bulk goal action). */
     allMatchingMissingGoalEligibleCids: string[];
@@ -266,8 +263,9 @@ function evalFastOverlayState(
     recordedZeroSet: ReadonlySet<string>,
     masteredSet: ReadonlySet<string>,
     goalsSet: ReadonlySet<string>,
-): { ownership: "owned" | "missing" | "unknown" | "untracked"; quantity: number; isMastered: boolean; inGoals: boolean } {
+): EvaluatedCodexItemState {
     const rawQty = ov.ownedCounts[entry.cid] ?? 0;
+    const foundryQuantity = ov.foundryCounts?.[entry.cid] ?? 0;
     const isMastered = entry.ownMode === "equipment_mastery" && masteredSet.has(entry.cid);
     const inGoals = goalsSet.has(entry.cid);
     const isExplicitZero =
@@ -275,7 +273,7 @@ function evalFastOverlayState(
         (entry.cat === "arcanes" && recordedZeroSet.has(`mods:${entry.path}`));
 
     if (entry.ownMode === "cosmetic_untracked") {
-        return { ownership: rawQty > 0 ? "owned" : "untracked", quantity: rawQty, isMastered: false, inGoals };
+        return { ownership: resolveCodexStockStatus(rawQty, foundryQuantity, "untracked"), quantity: rawQty, foundryQuantity, isMastered: false, inGoals };
     }
     if (entry.ownMode === "rank_collection") {
         const arcaneQty = entry.cat === "arcanes" ? (ov.arcaneCopyCounts?.[entry.path] ?? 0) : 0;
@@ -283,17 +281,14 @@ function evalFastOverlayState(
             entry.cat === "arcanes"
                 ? rawQty > 0 || arcaneQty > 0 || ownedArcanesSet.has(entry.path)
                 : rawQty > 0 || ownedModsSet.has(entry.path);
-        if (isOwned) return { ownership: "owned", quantity: Math.max(1, rawQty, arcaneQty), isMastered: false, inGoals };
-        return { ownership: ov.hasModOrArcaneData || isExplicitZero ? "missing" : "unknown", quantity: 0, isMastered: false, inGoals };
+        const quantity = isOwned ? Math.max(1, rawQty, arcaneQty) : 0;
+        return { ownership: resolveCodexStockStatus(quantity, foundryQuantity, ov.hasModOrArcaneData || isExplicitZero ? "missing" : "unknown"),
+            quantity, foundryQuantity, isMastered: false, inGoals };
     }
-    if (entry.ownMode === "equipment_mastery") {
-        if (rawQty > 0) return { ownership: "owned", quantity: rawQty, isMastered, inGoals };
-        if (ov.hasStockInventorySnapshot || isExplicitZero) return { ownership: "missing", quantity: 0, isMastered, inGoals };
-        if (ov.hasEquipmentOrStockData && !isMastered) return { ownership: "missing", quantity: 0, isMastered: false, inGoals };
-        return { ownership: "unknown", quantity: 0, isMastered, inGoals };
-    }
-    if (rawQty > 0) return { ownership: "owned", quantity: rawQty, isMastered: false, inGoals };
-    return { ownership: ov.hasStockInventorySnapshot || isExplicitZero ? "missing" : "unknown", quantity: 0, isMastered: false, inGoals };
+    const isMissing = ov.hasStockInventorySnapshot || isExplicitZero ||
+        (entry.ownMode === "equipment_mastery" && ov.hasEquipmentOrStockData && !isMastered);
+    return { ownership: resolveCodexStockStatus(rawQty, foundryQuantity, isMissing ? "missing" : "unknown"),
+        quantity: rawQty, foundryQuantity, isMastered, inGoals };
 }
 
 function resolveEffectiveAvailability(
@@ -347,6 +342,7 @@ export function executeCodexQuery(
                 availableCount: 0,
                 matchedCount: 0,
                 owned: 0,
+                foundry: 0,
                 missing: 0,
                 unknown: 0,
                 untracked: 0,
@@ -371,6 +367,7 @@ export function executeCodexQuery(
 
     const ownershipCounts = {
         owned: 0,
+        foundry: 0,
         missing: 0,
         unknown: 0,
         untracked: 0,
@@ -466,10 +463,8 @@ export function executeCodexQuery(
         }
 
         const passesOwnershipFilter =
-            req.ownership === "all" ||
-            (req.ownership === "owned" && st.ownership === "owned") ||
-            (req.ownership === "missing" && st.ownership === "missing") ||
-            (req.ownership === "unknown" && st.ownership === "unknown");
+            req.ownership === "all" || req.ownership === st.ownership ||
+            (req.ownership === "foundry" && st.foundryQuantity > 0);
 
         const effAvail = resolveEffectiveAvailability(e, resurgenceSet);
         const passesCategory = matchesTriStateFilter(e.cat, includeCatSet, excludeCatSet);
@@ -493,7 +488,7 @@ export function executeCodexQuery(
         const catBucket = categoryCounts[e.cat];
         catBucket[st.ownership] += 1;
         ownershipCounts[st.ownership] += 1;
-        if (DURABLE_CATS.has(e.cat) && (st.ownership === "owned" || st.ownership === "missing")) {
+        if (DURABLE_CATS.has(e.cat) && st.ownership !== "unknown" && st.ownership !== "untracked") {
             ownershipCounts.durableDenominator += 1;
             if (st.ownership === "owned") ownershipCounts.durableOwned += 1;
         }
@@ -508,7 +503,7 @@ export function executeCodexQuery(
         }
         precisionCounts[e.prec] += 1;
 
-        if (e.goalEligible && e.ownMode !== "cosmetic_untracked" && !st.inGoals && st.ownership !== "owned" && st.ownership !== "untracked") {
+        if (e.goalEligible && e.ownMode !== "cosmetic_untracked" && !st.inGoals && isCodexGoalCandidate(st.ownership)) {
             allMatchingGoalSelectableCids.push(e.cid);
             if (st.ownership === "missing") {
                 allMatchingMissingGoalEligibleCids.push(e.cid);
@@ -577,10 +572,7 @@ export function executeCodexQuery(
     if (!req.groupRelated) {
         const rows: CodexResultRow[] = matchedItems.map((m) => ({
             entry: m.entry,
-            ownership: m.state.ownership,
-            quantity: m.state.quantity,
-            isMastered: m.state.isMastered,
-            inGoals: m.state.inGoals,
+            ...m.state,
             isPrimeResurgence: m.isPrimeResurgence,
             inUnverifiedChronologySection: isChronologicalSort && !m.hasVerifiedChronology,
         }));
@@ -620,10 +612,7 @@ export function executeCodexQuery(
             const single = members[0]!;
             groupedRows.push({
                 entry: single.entry,
-                ownership: single.state.ownership,
-                quantity: single.state.quantity,
-                isMastered: single.state.isMastered,
-                inGoals: single.state.inGoals,
+                ...single.state,
                 isPrimeResurgence: single.isPrimeResurgence,
                 inUnverifiedChronologySection: isChronologicalSort && !single.hasVerifiedChronology,
             });
@@ -637,18 +626,12 @@ export function executeCodexQuery(
                 .filter((_, idx) => idx !== matchedRootIdx)
                 .map((c) => ({
                     entry: c.entry,
-                    ownership: c.state.ownership,
-                    quantity: c.state.quantity,
-                    isMastered: c.state.isMastered,
-                    inGoals: c.state.inGoals,
+                    ...c.state,
                     isPrimeResurgence: c.isPrimeResurgence,
                 }));
             groupedRows.push({
                 entry: rootMatch.entry,
-                ownership: rootMatch.state.ownership,
-                quantity: rootMatch.state.quantity,
-                isMastered: rootMatch.state.isMastered,
-                inGoals: rootMatch.state.inGoals,
+                ...rootMatch.state,
                 isPrimeResurgence: rootMatch.isPrimeResurgence,
                 inUnverifiedChronologySection: isChronologicalSort && !rootMatch.hasVerifiedChronology,
                 groupChildren: children.length > 0 ? children : undefined,
@@ -665,6 +648,7 @@ export function executeCodexQuery(
                     entry: contextRoot,
                     ownership: "unknown",
                     quantity: 0,
+                    foundryQuantity: 0,
                     isMastered: false,
                     inGoals: false,
                     isPrimeResurgence: false,
@@ -672,10 +656,7 @@ export function executeCodexQuery(
                     isContextOnlyParent: true,
                     groupChildren: members.map((c) => ({
                         entry: c.entry,
-                        ownership: c.state.ownership,
-                        quantity: c.state.quantity,
-                        isMastered: c.state.isMastered,
-                        inGoals: c.state.inGoals,
+                        ...c.state,
                         isPrimeResurgence: c.isPrimeResurgence,
                     })),
                 });
@@ -683,20 +664,14 @@ export function executeCodexQuery(
                 const primary = members[0]!;
                 groupedRows.push({
                     entry: primary.entry,
-                    ownership: primary.state.ownership,
-                    quantity: primary.state.quantity,
-                    isMastered: primary.state.isMastered,
-                    inGoals: primary.state.inGoals,
+                    ...primary.state,
                     isPrimeResurgence: primary.isPrimeResurgence,
                     inUnverifiedChronologySection: isChronologicalSort && !primary.hasVerifiedChronology,
                     groupChildren:
                         members.length > 1
                             ? members.slice(1).map((c) => ({
                                   entry: c.entry,
-                                  ownership: c.state.ownership,
-                                  quantity: c.state.quantity,
-                                  isMastered: c.state.isMastered,
-                                  inGoals: c.state.inGoals,
+                                  ...c.state,
                                   isPrimeResurgence: c.isPrimeResurgence,
                               }))
                             : undefined,

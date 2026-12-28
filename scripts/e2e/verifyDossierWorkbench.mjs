@@ -55,6 +55,7 @@ const BLUEPRINT = { id: "blueprint", family: "resource/crafting", kind: "item", 
 const FORMA = { kind: "item", path: "/Lotus/Types/Items/MiscItems/Forma", title: "Forma" };
 const CIPHER = { kind: "item", path: "/Lotus/Types/Restoratives/Cipher", title: "Cipher" };
 const WARFRAME = { id: "warframe", family: "warframe", kind: "item", path: "/Lotus/Powersuits/Excalibur/Excalibur", title: "Excalibur" };
+const CYTE = { kind: "item", path: "/Lotus/Powersuits/Frumentarius/Frumentarius", title: "Cyte-09" };
 const WEAPON = { id: "weapon", family: "weapon", kind: "item", path: "/Lotus/Weapons/Tenno/Rifle/BratonPrime", title: "Braton Prime" };
 const MELEE = { id: "melee", family: "weapon", kind: "item", path: "/Lotus/Weapons/Tenno/Melee/Swords/StalkerTwo/StalkerTwoSmallSword", title: "Broken War" };
 const MOD_SET = { id: "mod-set", family: "mod", kind: "mod", path: "/Lotus/Upgrades/Mods/Sets/Vigilante/PrimaryVigilanteArmamentsMod", title: "Vigilante Armaments" };
@@ -836,6 +837,66 @@ async function verifyFoundryTracking(env, result) {
     result.foundryTracking = { batch: 100, survivesReload: true, visibleWithoutGoals: true, claimed: 100 };
 }
 
+async function verifyFoundryGoal(env, result) {
+    const { page, context, vp } = env;
+    const { tsImport } = await import("tsx/esm/api");
+    const { makeDefaultState } = await tsImport("../../src/store/progressPack.ts", import.meta.url);
+    const { PR } = await tsImport("../../src/domain/ids/prereqIds.ts", import.meta.url);
+    const state = makeDefaultState();
+    const key = canonicalId(CYTE);
+    const now = new Date(FIXTURE_EPOCH).toISOString();
+    state.inventory.counts[key] = 0;
+    state.prereqs.completed[PR.THE_HEX] = true;
+    state.goals = [{ id: "cyte-foundry", type: "item", catalogId: key, qty: 1, isActive: true, createdAtIso: now, updatedAtIso: now }];
+    await context.addInitScript(({ key: persistKey, save }) => {
+        if (localStorage.getItem(persistKey) === null) localStorage.setItem(persistKey, save);
+    }, { key: PERSIST_KEY, save: JSON.stringify({ version: PERSIST_VERSION, state: { state } }) });
+
+    await openPage(env, "#/codex?q=Cyte-09&cat=warframes&own=missing&goals=1&view=list");
+    const main = page.getByRole("main");
+    const inspect = main.locator(`[data-codex-cid="${key}"]`);
+    const row = main.locator("article").filter({ has: page.locator(`[data-codex-cid="${key}"]`) });
+    await text(row, "Missing");
+    await text(row, "In Goals");
+    await activate(inspect, vp);
+    const dossier = await exactDossier(page, CYTE);
+    const crafting = await useTab(dossier, /^Crafting Tree$/, vp);
+    const tracking = crafting.getByRole("group", { name: "Foundry tracking for Cyte-09" });
+    await activate(tracking.getByRole("button", { name: "Track in Foundry", exact: true }), vp);
+    await text(tracking, "1 in Foundry");
+    await text(crafting, "Recipe Preview · Another Batch");
+    assert.equal(await crafting.getByRole("heading", { name: /Still Needed/ }).count(), 0);
+    await activate(closeControl(dossier), vp);
+    await text(main, "No collectibles match your current Codex filters");
+
+    await activate(main.getByRole("button", { name: /^Filters\b/ }).first(), vp);
+    const ownershipFilters = main.getByRole("group", { name: "Ownership filter" });
+    await activate(ownershipFilters.getByRole("button", { name: "In Foundry", exact: true }), vp);
+    await text(row, "In Foundry");
+    assert.equal(await row.getByText("In Goals", { exact: true }).count(), 0, "Queued copies still show an acquisition badge");
+
+    await openPage(env, "#/goals");
+    await text(main, "Claim when ready");
+    assert.equal(await main.getByText("1 left", { exact: true }).count(), 0);
+    assert.equal(await main.getByText("✓ Done", { exact: true }).count(), 0);
+    await activate(main.getByRole("button", { name: "Increase Cyte-09 goal quantity", exact: true }), vp);
+    await text(main, "1 left");
+    assert.equal(await main.getByText("2 left", { exact: true }).count(), 0);
+    await activate(main.getByRole("button", { name: "Decrease Cyte-09 goal quantity", exact: true }), vp);
+    const reopened = await goToDossier(env, CYTE);
+    const claimPanel = await useTab(reopened, /^Crafting Tree$/, vp);
+    await activate(claimPanel.getByRole("button", { name: "Claim 1 to Owned", exact: true }), vp);
+    await text(reopened.locator("header"), "Owned 1");
+    await openPage(env, "#/goals");
+    await text(main, "✓ Done");
+    const claimed = await page.evaluate(persistKey => JSON.parse(localStorage.getItem(persistKey)).state.state, PERSIST_KEY);
+    assert.equal(claimed.inventory.counts[key], 1);
+    assert.equal(claimed.inventory.foundryCounts?.[key], undefined);
+    assert.equal(claimed.goals.find(goal => goal.id === "cyte-foundry")?.qty, 1, "Claiming lost the pinned goal");
+    assert.deepEqual(env.problems, []);
+    result.foundryGoal = { excludedFromMissing: true, partialQuantity: 1, claimPreservedGoal: true };
+}
+
 async function verifyInventoryParity(env, result) {
     const { page } = env;
     const main = page.getByRole("main");
@@ -1200,7 +1261,7 @@ async function verifyTwoBuildPersistent(browserType, vp, theme, distDir, result)
     }
 }
 
-const JOURNEYS = ["keyboard-back", "reversed-requests", "failed-preload", "warm-cache", "inventory-parity", "populated-dossier", "foundry-tracking", "two-build-persistent"];
+const JOURNEYS = ["keyboard-back", "reversed-requests", "failed-preload", "warm-cache", "inventory-parity", "populated-dossier", "foundry-tracking", "foundry-goal", "two-build-persistent"];
 const BROWSER_ENGINES = { chromium, webkit, firefox };
 
 async function createEnvironment(browser, dist, vp, theme, intercept) {
@@ -1364,6 +1425,7 @@ async function main() {
                                 else if (name === "inventory-parity") await verifyInventoryParity(env, result);
                                 else if (name === "populated-dossier") await verifyPopulatedDossier(env, result);
                                 else if (name === "foundry-tracking") await verifyFoundryTracking(env, result);
+                                else if (name === "foundry-goal") await verifyFoundryGoal(env, result);
                                 else if (name === "failed-preload") {
                                     await env.page.addInitScript(bucket => {
                                         const original = window.fetch;

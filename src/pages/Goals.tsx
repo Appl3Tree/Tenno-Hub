@@ -362,12 +362,14 @@ export default function Goals() {
             const cid = goal.catalogId as CatalogId;
             const name = FULL_CATALOG.recordsById[cid]?.displayName ?? "Unknown item";
             const qty = Math.max(1, safeInt(goal.qty, 1));
-            const have = goalRoots.get(goal.id)?.owned ?? getOwnedCountForCatalogId(cid, inventory);
+            const root = goalRoots.get(goal.id);
+            const have = root?.owned ?? getOwnedCountForCatalogId(cid, inventory);
             const remaining = Math.max(0, qty - have);
+            const remainingToGet = Math.max(0, remaining - (root?.pending ?? 0));
             if (goal.isActive) activeGoalCount += 1;
             if (remaining === 0) completedGoalCount += 1;
             goalNamesById.set(goal.id, name);
-            personalRows.push({ id: goal.id, orderIndex: personalRows.length, explicitPriority: goal.priority ?? 0, isActive: goal.isActive, remaining, have, qty, name });
+            personalRows.push({ id: goal.id, orderIndex: personalRows.length, explicitPriority: goal.priority ?? 0, isActive: goal.isActive, remaining, remainingToGet, have, qty, name });
         }
         return { personalRows, goalNamesById, activeGoalCount, completedGoalCount };
     }, [visiblePlanGoals, goalRoots, inventory]);
@@ -386,8 +388,8 @@ export default function Goals() {
             switch (sortBy) {
                 case "nameAZ": return a.name.localeCompare(b.name);
                 case "nameZA": return b.name.localeCompare(a.name);
-                case "mostRemaining": return b.remaining - a.remaining || a.name.localeCompare(b.name);
-                case "leastRemaining": return a.remaining - b.remaining || a.name.localeCompare(b.name);
+                case "mostRemaining": return b.remainingToGet - a.remainingToGet || b.remaining - a.remaining || a.name.localeCompare(b.name);
+                case "leastRemaining": return a.remainingToGet - b.remainingToGet || a.remaining - b.remaining || a.name.localeCompare(b.name);
                 case "mostProgress": {
                     const pa = a.qty > 0 ? a.have / a.qty : 1;
                     const pb = b.qty > 0 ? b.have / b.qty : 1;
@@ -400,6 +402,7 @@ export default function Goals() {
                 }
                 case "activeFirst":
                     if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
+                    if (a.remainingToGet !== b.remainingToGet) return b.remainingToGet - a.remainingToGet;
                     if (a.remaining !== b.remaining) return b.remaining - a.remaining;
                     return a.name.localeCompare(b.name);
                 default:

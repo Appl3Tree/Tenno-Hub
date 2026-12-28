@@ -6,7 +6,7 @@ import { PR } from "../ids/prereqIds";
 import { getModRankInventorySnapshot } from "../logic/modInventory";
 import { canRevealSpoilerRegion } from "../logic/spoilerRegionAccess";
 import type { UserGoalV1, UserStateV2 } from "../models/userState";
-import type { CodexCategoryKey, CodexIndexEntry } from "./codexTypes";
+import { isCodexGoalCandidate, resolveCodexStockStatus, type CodexCategoryKey, type CodexIndexEntry, type CodexItemOwnershipStatus } from "./codexTypes";
 
 export type CodexRecipeTreeMap = Readonly<
     Record<
@@ -40,13 +40,12 @@ export async function loadBulkGoalRecipes(): Promise<CodexRecipeTreeMap> {
     return mod.getWfcdRequirementRecipes();
 }
 
-export type CodexItemOwnershipStatus = "owned" | "missing" | "unknown" | "untracked";
-
 export interface CodexPlayerSignals {
     hasEquipmentOrStockData: boolean;
     hasStockInventorySnapshot: boolean;
     hasModOrArcaneData: boolean;
     canonicalCounts: Readonly<Record<string, number>>;
+    foundryCounts?: Readonly<Record<string, number>>;
     recordedZeroCids: ReadonlySet<string>;
     ownedModPaths: ReadonlySet<string>;
     ownedArcanePaths: ReadonlySet<string>;
@@ -61,6 +60,7 @@ export interface CodexPlayerSignals {
 export interface EvaluatedCodexItemState {
     ownership: CodexItemOwnershipStatus;
     quantity: number;
+    foundryQuantity: number;
     isMastered: boolean;
     inGoals: boolean;
 }
@@ -69,6 +69,7 @@ export interface CodexCategoryOwnershipSummary {
     category: CodexCategoryKey;
     totalMatched: number;
     owned: number;
+    foundry: number;
     missing: number;
     unknown: number;
     untracked: number;
@@ -81,6 +82,7 @@ export interface CodexCategoryOwnershipSummary {
 export interface CodexOwnershipRollup {
     totalMatched: number;
     owned: number;
+    foundry: number;
     missing: number;
     unknown: number;
     untracked: number;
@@ -96,6 +98,7 @@ export type BulkGoalCandidateDisposition =
     | "covered_by_parent_selection"
     | "covered_by_existing_goal_tree"
     | "already_owned"
+    | "already_in_foundry"
     | "ownership_unknown"
     | "unsupported_cosmetic";
 
@@ -297,6 +300,7 @@ export function buildCodexPlayerSignals(
         hasStockInventorySnapshot,
         hasModOrArcaneData,
         canonicalCounts,
+        foundryCounts: state.inventory.foundryCounts,
         recordedZeroCids,
         ownedModPaths,
         ownedArcanePaths,
@@ -315,6 +319,7 @@ export function evaluateCodexItemState(
 ): EvaluatedCodexItemState {
     const canonicalCid = getFastCanonicalCodexId(entry.cid);
     const rawQty = Math.max(0, Math.floor(Number(signals.canonicalCounts[canonicalCid] ?? signals.canonicalCounts[entry.cid] ?? 0)));
+    const foundryQuantity = signals.foundryCounts?.[canonicalCid] ?? 0;
     const isMastered =
         entry.ownMode === "equipment_mastery" &&
         (signals.masteredCids.has(canonicalCid) || signals.masteredCids.has(entry.cid));
@@ -322,8 +327,9 @@ export function evaluateCodexItemState(
 
     if (entry.ownMode === "cosmetic_untracked") {
         return {
-            ownership: rawQty > 0 ? "owned" : "untracked",
+            ownership: resolveCodexStockStatus(rawQty, foundryQuantity, "untracked"),
             quantity: rawQty,
+            foundryQuantity,
             isMastered: false,
             inGoals,
         };
@@ -340,46 +346,26 @@ export function evaluateCodexItemState(
             entry.cat === "arcanes"
                 ? rawQty > 0 || arcaneQty > 0 || signals.ownedArcanePaths.has(entry.path)
                 : rawQty > 0 || signals.ownedModPaths.has(entry.path);
-        const qty = isOwned ? Math.max(1, rawQty, arcaneQty) : 0;
-        if (isOwned) {
-            return { ownership: "owned", quantity: qty, isMastered: false, inGoals };
-        }
+        const quantity = isOwned ? Math.max(1, rawQty, arcaneQty) : 0;
         return {
-            ownership: signals.hasModOrArcaneData || isExplicitZero ? "missing" : "unknown",
-            quantity: 0,
+            ownership: resolveCodexStockStatus(quantity, foundryQuantity, signals.hasModOrArcaneData || isExplicitZero ? "missing" : "unknown"),
+            quantity,
+            foundryQuantity,
             isMastered: false,
             inGoals,
         };
     }
 
-    if (entry.ownMode === "equipment_mastery") {
-        // Mastery is lifetime XP progression, never a synonym for current stock ownership.
-        if (rawQty > 0) {
-            return { ownership: "owned", quantity: rawQty, isMastered, inGoals };
-        }
-        if (signals.hasStockInventorySnapshot || isExplicitZero) {
-            return { ownership: "missing", quantity: 0, isMastered, inGoals };
-        }
-        // Account Viewing Data without AlecaFrame stock counts proves unmastered equipment was never leveled, while mastered equipment ownership remains unknown.
-        if (signals.hasEquipmentOrStockData && !isMastered) {
-            return { ownership: "missing", quantity: 0, isMastered: false, inGoals };
-        }
-        return { ownership: "unknown", quantity: 0, isMastered, inGoals };
-    }
-
     const segmentPrereqId = ORBITER_SEGMENT_PREREQ_BY_PATH[entry.path];
-    if (segmentPrereqId && signals.completedPrereqs[segmentPrereqId]) {
-        return { ownership: "owned", quantity: Math.max(1, rawQty), isMastered: false, inGoals };
-    }
-
-    // stock_balance (Blueprints, Components, Relics, Resources, Gear, Railjack)
-    if (rawQty > 0) {
-        return { ownership: "owned", quantity: rawQty, isMastered: false, inGoals };
-    }
+    const quantity = segmentPrereqId && signals.completedPrereqs[segmentPrereqId] ? Math.max(1, rawQty) : rawQty;
+    // Mastery is lifetime XP, not stock. Without an inventory snapshot, only equipment known unmastered is treated as missing.
+    const isMissing = signals.hasStockInventorySnapshot || isExplicitZero ||
+        (entry.ownMode === "equipment_mastery" && signals.hasEquipmentOrStockData && !isMastered);
     return {
-        ownership: signals.hasStockInventorySnapshot || isExplicitZero ? "missing" : "unknown",
-        quantity: 0,
-        isMastered: false,
+        ownership: resolveCodexStockStatus(quantity, foundryQuantity, isMissing ? "missing" : "unknown"),
+        quantity,
+        foundryQuantity,
+        isMastered,
         inGoals,
     };
 }
@@ -390,7 +376,7 @@ export function isCodexEntryGoalSelectable(
 ): boolean {
     if (!entry.goalEligible || entry.ownMode === "cosmetic_untracked") return false;
     const st = evaluateCodexItemState(entry, signals);
-    return st.ownership !== "owned" && st.ownership !== "untracked" && !st.inGoals;
+    return isCodexGoalCandidate(st.ownership) && !st.inGoals;
 }
 
 export function pruneValidSelectedCids(
@@ -483,7 +469,7 @@ export function buildBulkMissingGoalPreview(args: {
         const st = evaluateCodexItemState(entry, args.signals);
         const canCid = getFastCanonicalCodexId(entry.cid);
         const isPausedGoal = args.signals.pausedGoalCids.has(canCid) || args.signals.pausedGoalCids.has(entry.cid);
-        if (st.inGoals || isPausedGoal || st.ownership === "owned") continue;
+        if (st.inGoals || isPausedGoal || !isCodexGoalCandidate(st.ownership)) continue;
         if (args.scope === "all_matching_missing" && st.ownership !== "missing") continue;
         if (existingGoalCoveredCids.has(canCid)) continue;
         candidateWillAddCids.add(canCid);
@@ -530,6 +516,19 @@ export function buildBulkMissingGoalPreview(args: {
                 qty: 1,
                 disposition: "already_in_goals",
                 reasonLabel: isPausedGoal ? "Already in Goals (paused)" : "Already in active Goals",
+            });
+            continue;
+        }
+
+        if (st.ownership === "foundry") {
+            items.push({
+                cid: entry.cid,
+                name: entry.name,
+                category: entry.cat,
+                goalType,
+                qty: 1,
+                disposition: "already_in_foundry",
+                reasonLabel: `${st.foundryQuantity.toLocaleString()} in Foundry · claim when ready`,
             });
             continue;
         }

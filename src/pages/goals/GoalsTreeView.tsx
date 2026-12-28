@@ -615,7 +615,7 @@ function InspectorTreeNode({ node, depth = 0 }: { node: RequirementPlanNode; dep
                         <div className="mt-1 flex flex-wrap gap-1.5 text-[10px]">
                             <span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5 text-[color:var(--wf-text-muted)]">{statusLabel}</span>
                             <span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5 font-mono tabular-nums text-[color:var(--wf-text-dim)]">
-                                Need {fmtI(node.requested)} · Have {fmtI(node.owned)}{node.pending > 0 ? ` · Pending ${fmtI(node.pending)}` : ""} · Left {fmtI(node.remaining)}
+                                Need {fmtI(node.requested)} · Have {fmtI(node.owned)}{node.pending > 0 ? ` · In Foundry ${fmtI(node.pending)}` : ""} · Left {fmtI(node.remaining - node.pending)}
                             </span>
                         </div>
                     </div>
@@ -765,9 +765,9 @@ function CraftingTreeRow(props: {
                         <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
                             <span>Need {fmtI(node.requested)}</span>
                             <span>Have {fmtI(node.owned)}</span>
-                            {node.pending > 0 ? <span>Pending {fmtI(node.pending)}</span> : null}
-                            <span title="Not yet owned, including pending output" className={complete ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-warning)]"}>
-                                Left {fmtI(node.remaining)}
+                            {node.pending > 0 ? <span>In Foundry {fmtI(node.pending)}</span> : null}
+                            <span title="Not yet owned or in Foundry" className={node.remaining > node.pending ? "text-[color:var(--wf-warning)]" : undefined}>
+                                Left {fmtI(node.remaining - node.pending)}
                             </span>
                         </div>
                         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]">

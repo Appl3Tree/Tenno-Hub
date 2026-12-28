@@ -84,12 +84,16 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
 
     const { catalogId, goalKind, qty, note, isActive } = d;
     const have = planRoot?.owned ?? d.have;
+    const pending = planRoot?.pending ?? 0;
     const record = FULL_CATALOG.recordsById[catalogId];
     const name = record?.displayName ?? "Unknown item";
     const remaining = Math.max(0, qty - have);
+    // A planned recipe is not a batch the player has started in-game.
+    const remainingToGet = Math.max(0, remaining - pending);
     const pct = qty > 0 ? Math.min(100, Math.round((have / qty) * 100)) : 100;
     const done = remaining === 0;
-    const nearlyDone = !done && pct >= 90;
+    const coveredByFoundry = !done && remainingToGet === 0;
+    const nearlyDone = !done && !coveredByFoundry && pct >= 90;
     const kindLabel = goalKind === "arcane" ? "Arcane" : goalKind === "mod" ? "Mod" : "Item";
     const detailRef = getSearchDetailRefForCatalogId(catalogId);
     const canOpenTree = goalKind === "item" && (isActive ? Boolean(planRoot) : isRecordPlannerEligible(catalogId));
@@ -100,6 +104,7 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
             className={[
                 "flex flex-col justify-between rounded-2xl border p-3.5 transition-colors",
                 done ? "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)]" :
+                coveredByFoundry ? "border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)]" :
                 nearlyDone ? "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)]" :
                 "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
             ].join(" ")}
@@ -139,12 +144,17 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
                     </span>
                     </div>
                 </div>
-                <div className="shrink-0 flex items-center gap-1.5 text-xs">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
                     <span className="text-[color:var(--wf-text-muted)]">{have.toLocaleString()} / {qty.toLocaleString()}</span>
-                    {(planRoot?.pending ?? 0) > 0 && (
-                        <span className="text-[color:var(--wf-info)] font-medium">{planRoot!.pending.toLocaleString()} in Foundry</span>
+                    {pending > 0 && (
+                        <span className="text-[color:var(--wf-info)] font-medium">{pending.toLocaleString()} in Foundry</span>
                     )}
-                    {!done && <span className="text-[color:var(--wf-warning)] font-semibold">{remaining.toLocaleString()} left</span>}
+                    {!done && remainingToGet > 0 && (
+                        <span className="text-[color:var(--wf-warning)] font-semibold">{remainingToGet.toLocaleString()} left</span>
+                    )}
+                    {coveredByFoundry && (
+                        <span className="text-[color:var(--wf-info)] font-semibold">Claim when ready</span>
+                    )}
                     {done && <span className="text-[color:var(--wf-success)] font-semibold">✓ Done</span>}
                 </div>
             </div>

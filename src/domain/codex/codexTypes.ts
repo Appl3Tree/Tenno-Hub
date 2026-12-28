@@ -133,7 +133,21 @@ export const CODEX_AVAILABILITY_OPTIONS: readonly CodexAvailabilityOptionMeta[] 
 export const CODEX_AVAILABILITY_ORDER: readonly CodexAvailabilityKey[] = CODEX_AVAILABILITY_OPTIONS.map((o) => o.key);
 export const VALID_CODEX_AVAILABILITY_KEYS = new Set<CodexAvailabilityKey>(CODEX_AVAILABILITY_ORDER);
 
-export type CodexOwnershipFilter = "all" | "owned" | "missing" | "unknown";
+export type CodexItemOwnershipStatus = "owned" | "foundry" | "missing" | "unknown" | "untracked";
+export type CodexOwnershipFilter = "all" | Exclude<CodexItemOwnershipStatus, "untracked">;
+
+export function resolveCodexStockStatus(
+    quantity: number,
+    foundryQuantity: number,
+    unowned: "missing" | "unknown" | "untracked",
+): CodexItemOwnershipStatus {
+    return quantity > 0 ? "owned" : foundryQuantity > 0 ? "foundry" : unowned;
+}
+
+/** A Codex goal action adds one copy, so neither owned nor queued copies are candidates. */
+export function isCodexGoalCandidate(ownership: CodexItemOwnershipStatus): boolean {
+    return ownership === "missing" || ownership === "unknown";
+}
 export type CodexMasteryFilter = "all" | "mastered" | "hide_mastered" | "unmastered";
 export type CodexReleaseStatusFilter = "all" | "verified" | "interval" | "unverified";
 export type CodexSortKey = "auto" | "newest" | "oldest" | "az" | "za" | "relevance";
@@ -354,7 +368,7 @@ export function parseCodexUrlParams(params: URLSearchParams, preferredView?: Cod
 
     const ownParam = params.get("own")?.trim().toLowerCase();
     const ownership: CodexOwnershipFilter =
-        ownParam === "owned" || ownParam === "missing" || ownParam === "unknown" ? ownParam : "all";
+        ownParam === "owned" || ownParam === "foundry" || ownParam === "missing" || ownParam === "unknown" ? ownParam : "all";
 
     const goalsOnly = params.get("goals")?.trim() === "1";
 

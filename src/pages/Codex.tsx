@@ -64,6 +64,7 @@ import {
     CODEX_CATEGORY_ORDER,
     codexQueryStatesEqual,
     createDefaultCodexQueryState,
+    isCodexGoalCandidate,
     isCodexReturnRestorePending,
     loadPreferredCodexView,
     markCodexReturnRestorePending,
@@ -101,6 +102,13 @@ import { hasOpenAccessibleDialogs } from "../ui/hooks/useAccessibleDialog";
 
 const CODEX_SCROLL_FOCUS_STORAGE_KEY = "tnh.codex.scrollFocusState";
 const EMPTY_CODEX_ROWS: readonly CodexResultRow[] = [];
+const OWNERSHIP_LABELS = {
+    all: "All",
+    owned: "Owned",
+    foundry: "In Foundry",
+    missing: "Confirmed Missing",
+    unknown: "Unknown Ownership",
+} satisfies Record<CodexOwnershipFilter, string>;
 
 function computeOverlayFingerprint(overlay: CodexWorkerPlayerOverlay): string {
     let h = 0x811c9dc5;
@@ -118,6 +126,9 @@ function computeOverlayFingerprint(overlay: CodexWorkerPlayerOverlay): string {
     feed(overlay.hasModOrArcaneData ? "ma1" : "ma0");
     for (const k of Object.keys(overlay.ownedCounts).sort()) {
         feed(`${k}=${overlay.ownedCounts[k]}`);
+    }
+    if (overlay.foundryCounts) {
+        for (const k of Object.keys(overlay.foundryCounts).sort()) feed(`f:${k}=${overlay.foundryCounts[k]}`);
     }
     for (const k of [...(overlay.recordedZeroCids ?? [])].sort()) feed(`z:${k}`);
     for (const k of [...overlay.ownedModPaths].sort()) feed(`m:${k}`);
@@ -425,6 +436,7 @@ export default function Codex() {
             hasStockInventorySnapshot: playerSignals.hasStockInventorySnapshot,
             hasModOrArcaneData: playerSignals.hasModOrArcaneData,
             ownedCounts: sparseOwnedCounts,
+            foundryCounts: playerSignals.foundryCounts,
             recordedZeroCids: [...playerSignals.recordedZeroCids],
             ownedModPaths: [...playerSignals.ownedModPaths],
             ownedArcanePaths: [...playerSignals.ownedArcanePaths],
@@ -694,14 +706,14 @@ export default function Codex() {
         for (const r of result.rows) {
             if (!r.isContextOnlyParent) {
                 byCid.set(r.entry.cid, r.entry);
-                if (r.entry.goalEligible && r.ownership !== "owned" && r.ownership !== "untracked" && !r.inGoals) {
+                if (r.entry.goalEligible && isCodexGoalCandidate(r.ownership) && !r.inGoals) {
                     orderedSelectableCids.push(r.entry.cid);
                 }
             }
             if (r.groupChildren) {
                 for (const child of r.groupChildren) {
                     byCid.set(child.entry.cid, child.entry);
-                    if (child.entry.goalEligible && child.ownership !== "owned" && child.ownership !== "untracked" && !child.inGoals) {
+                    if (child.entry.goalEligible && isCodexGoalCandidate(child.ownership) && !child.inGoals) {
                         orderedSelectableCids.push(child.entry.cid);
                     }
                 }
@@ -939,9 +951,9 @@ export default function Codex() {
 
     const handleAddSingleGoal = useCallback(
         (entry: CodexIndexEntry) => {
-            addGoalCatalog(entry.cid, 1, entry.detailKind);
+            if (isCodexEntryGoalSelectable(entry, playerSignals)) addGoalCatalog(entry.cid, 1, entry.detailKind);
         },
-        [addGoalCatalog],
+        [addGoalCatalog, playerSignals],
     );
 
     const openBulkGoalsPreview = useCallback(
@@ -1163,15 +1175,9 @@ export default function Codex() {
             }
         }
         if (queryState.ownership !== "all") {
-            const ownLabel =
-                queryState.ownership === "owned"
-                    ? "Owned"
-                    : queryState.ownership === "missing"
-                        ? "Confirmed Missing"
-                        : "Unknown Ownership";
             chips.push({
                 id: "ownership",
-                label: `Ownership: ${ownLabel}`,
+                label: `Ownership: ${OWNERSHIP_LABELS[queryState.ownership]}`,
             });
         }
         if (queryState.goalsOnly) {
@@ -1648,29 +1654,26 @@ export default function Codex() {
                         </div>
                         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Ownership filter">
                             {(
-                                [
-                                    { value: "all", label: "All" },
-                                    { value: "owned", label: "Owned" },
-                                    { value: "missing", label: "Missing" },
-                                    { value: "unknown", label: "Unknown" },
-                                ] as ReadonlyArray<{ value: CodexOwnershipFilter; label: string }>
-                            ).map((opt) => (
+                                Object.keys(OWNERSHIP_LABELS) as CodexOwnershipFilter[]
+                            ).map((value) => (
                                 <FilterChoicePill
-                                    key={opt.value}
-                                    label={opt.label}
-                                    active={queryState.ownership === opt.value}
+                                    key={value}
+                                    label={value === "missing" ? "Missing" : value === "unknown" ? "Unknown" : OWNERSHIP_LABELS[value]}
+                                    active={queryState.ownership === value}
                                     onClick={() =>
-                                        applyQueryState((prev) => ({ ...prev, ownership: opt.value }), "push")
+                                        applyQueryState((prev) => ({ ...prev, ownership: value }), "push")
                                     }
                                 />
                             ))}
                         </div>
                         <p className="text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
-                            {!hasAnyCollectionImport
-                                ? "No profile or inventory snapshot imported yet — items remain Unknown rather than falsely marked Missing."
-                                : !playerSignals.hasStockInventorySnapshot
-                                    ? "Account profile loaded (equipment mastery/XP known). Import AlecaFrame or record counts to confirm stock balances for blueprints, parts, and resources."
-                                    : "Matches your imported stock counts, ranked Mods/Arcanes, and manual overrides."}
+                            {queryState.ownership === "foundry"
+                                ? "Tracked builds are separate from owned inventory until you claim them."
+                                : !hasAnyCollectionImport
+                                    ? "No profile or inventory snapshot imported yet — items remain Unknown rather than falsely marked Missing."
+                                    : !playerSignals.hasStockInventorySnapshot
+                                        ? "Account profile loaded (equipment mastery/XP known). Import AlecaFrame or record counts to confirm stock balances for blueprints, parts, and resources."
+                                        : "Matches your imported stock counts, ranked Mods/Arcanes, and manual overrides."}
                         </p>
                     </div>
 
@@ -1932,6 +1935,11 @@ export default function Codex() {
                             <span className="rounded-lg border border-[color:var(--wf-warning)]/35 bg-[color:var(--wf-warning-soft)] px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums text-[color:var(--wf-warning)]">
                                 {result.ownershipCounts.missing.toLocaleString()} Confirmed Missing
                             </span>
+                            {result.ownershipCounts.foundry > 0 && (
+                                <span className="rounded-lg border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-2 py-0.5 font-mono text-[11px] tabular-nums text-[color:var(--wf-info)]">
+                                    {result.ownershipCounts.foundry.toLocaleString()} In Foundry, not owned
+                                </span>
+                            )}
                             {result.ownershipCounts.unknown > 0 ? (
                                 <span className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
                                     {result.ownershipCounts.unknown.toLocaleString()} Unknown Ownership
@@ -1975,7 +1983,7 @@ export default function Codex() {
                         {CODEX_CATEGORIES.map((cat) => {
                             const bucket = result.categoryCounts[cat.key]!;
                             const durable = isDurableCollectionCategory(cat.key);
-                            const knownDenom = bucket.owned + bucket.missing;
+                            const knownDenom = bucket.owned + bucket.missing + bucket.foundry;
                             const mode = getTriStateValueMode(
                                 {
                                     include: queryState.includeCategories,

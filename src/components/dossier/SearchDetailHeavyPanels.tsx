@@ -1655,12 +1655,6 @@ export function SearchDetailCraftingTreePanel(props: {
         rootStatus: plan.rootStatus, missingCredits: plan.missingCredits });
     const { state } = readiness;
     const waitingOnFoundryComponents = state === "not-ready" && plan.rootStatus === "pending";
-    const readinessLabel = state === "ready" ? "Ready to Craft in Foundry"
-        : state === "missing-materials" ? `Still Needed (${readiness.missingCount} item${readiness.missingCount === 1 ? "" : "s"})`
-        : state === "missing-credits" ? "More Credits needed"
-        : state === "craft-components-first" ? "Craft components first"
-        : waitingOnFoundryComponents ? "Waiting on components in Foundry"
-        : state === "materials-accounted-for" ? "Materials accounted for" : "Not ready to craft";
     const [treeExpandCommand, setTreeExpandCommand] = useState<TreeExpandCommand>({ mode: "default", version: 0 });
     const buildDurationLabel = formatFoundryDuration(plan.recipe ? plan.recipe.buildTimeSeconds : props.summary.buildTimeSeconds);
     const buildCredits = plan.recipe ? plan.recipe.buildCredits : props.summary.buildCredits;
@@ -1675,14 +1669,35 @@ export function SearchDetailCraftingTreePanel(props: {
     const outputName = canTrackOutput && isBlueprint
         ? props.summary.blueprintLinks.find(link => link.id === outputId)?.name ?? getAcquisitionItemDisplayName(outputId)
         : props.summary.name;
+    const hasTrackedOutputInFoundry = Boolean(canTrackOutput && getFoundryCount(foundryCounts, outputId) > 0);
+    const readinessLabel = readiness.state === "ready" ? "Ready to Craft in Foundry"
+        : readiness.state === "missing-materials" ? (() => {
+            const missingItems = `${readiness.missingCount} item${readiness.missingCount === 1 ? "" : "s"}`;
+            return hasTrackedOutputInFoundry ? `Additional batch missing ${missingItems}` : `Still Needed (${missingItems})`;
+        })()
+        : readiness.state === "missing-credits" ? "More Credits needed"
+        : readiness.state === "craft-components-first" ? "Craft components first"
+        : waitingOnFoundryComponents ? "Waiting on components in Foundry"
+        : readiness.state === "materials-accounted-for" ? "Materials accounted for" : "Not ready to craft";
 
     return (
         <div className="space-y-4">
+            {canTrackOutput && (
+                <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4">
+                    {isBlueprint && (
+                        <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                            Crafted Output · {outputName}
+                        </div>
+                    )}
+                    <FoundryControls catalogId={outputId} batchQuantity={batchQuantity} itemName={outputName} />
+                </div>
+            )}
+
             <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[color:var(--wf-border-subtle)] pb-3">
                     <div>
                         <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
-                            Foundry Summary
+                            {hasTrackedOutputInFoundry ? "Recipe Preview · Another Batch" : "Foundry Summary"}
                         </div>
                         <h2 className="mt-0.5 text-base font-semibold text-[color:var(--wf-text-strong)]">
                             {readinessLabel}
@@ -1713,22 +1728,6 @@ export function SearchDetailCraftingTreePanel(props: {
                         {recipe.outputQuantity?.toLocaleString()}× Batch
                     </button>)}
                 </div>}
-
-                {canTrackOutput && (
-                    <div className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-3">
-                        {isBlueprint && (
-                            <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
-                                Crafted Output{outputName ? ` · ${outputName}` : ""}
-                            </div>
-                        )}
-                        <FoundryControls catalogId={outputId} batchQuantity={batchQuantity} itemName={outputName} />
-                        {getFoundryCount(foundryCounts, outputId) > 0 && (
-                            <p className="mt-2 text-xs text-[color:var(--wf-text-muted)]">
-                                The recipe preview shows requirements for one additional batch.
-                            </p>
-                        )}
-                    </div>
-                )}
 
                 {plan.missingCredits > 0 && <p className="mt-3 text-sm text-[color:var(--wf-warning)]">
                     Need {plan.missingCredits.toLocaleString()} more Credits.
@@ -1814,8 +1813,10 @@ export function SearchDetailCraftingTreePanel(props: {
             </div>
 
             <WorkspaceSection
-                title="Component Tree"
-                subtitle="Full build hierarchy. Click any part to drill down."
+                title={hasTrackedOutputInFoundry ? "Component Tree (Additional Batch Preview)" : "Component Tree"}
+                subtitle={hasTrackedOutputInFoundry
+                    ? "Build hierarchy for crafting one additional batch. Click any part to drill down."
+                    : "Full build hierarchy. Click any part to drill down."}
                 actions={
                     <div className="flex items-center gap-2">
                         <button

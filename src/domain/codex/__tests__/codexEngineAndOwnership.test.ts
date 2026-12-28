@@ -436,6 +436,63 @@ describe("Unified Codex Engine, Release Boundaries, Ownership & Worker Parity", 
         expect(useTrackerStore.getState().state.goals).toHaveLength(0);
     }, 15_000);
 
+    it("removes an unclaimed Cyte-09 from Missing and bulk Goals without counting it as owned", () => {
+        const cyte = realDataset.entries.find((entry) => entry.name === "Cyte-09" && entry.cat === "warframes")!;
+        const store = useTrackerStore.getState();
+        const before = store.state;
+        const query = (ownership: CodexQueryRequestPayload["ownership"], goalsOnly = false) => {
+            const state = useTrackerStore.getState().state;
+            const signals = buildCodexPlayerSignals(state, {}, false);
+            return executeCodexQuery(realDataset, makeQuery({
+                q: "Cyte-09", includeCategories: ["warframes"], ownership, goalsOnly, groupRelated: true,
+                overlay: {
+                    ...EMPTY_OVERLAY,
+                    ownedCounts: signals.canonicalCounts,
+                    foundryCounts: signals.foundryCounts,
+                    recordedZeroCids: [...signals.recordedZeroCids],
+                    activeGoalCids: [...signals.activeGoalCids],
+                },
+            }));
+        };
+        try {
+            store.resetToDefaults();
+            store.setCount(cyte.cid, 0);
+            const missing = query("missing");
+            expect(missing.rows.map(row => row.entry.cid)).toEqual([cyte.cid]);
+            expect(missing.allMatchingMissingGoalEligibleCids).toEqual([cyte.cid]);
+
+            store.adjustFoundryCount(cyte.cid, 1);
+            const pending = query("foundry");
+            expect(pending.rows).toMatchObject([{ entry: { cid: cyte.cid }, ownership: "foundry", quantity: 0, foundryQuantity: 1 }]);
+            expect(pending.ownershipCounts).toMatchObject({ owned: 0, foundry: 1, missing: 0, durableCompletionPercent: 0 });
+            expect(pending.allMatchingGoalSelectableCids).toEqual([]);
+            expect(query("missing").rows).toEqual([]);
+            expect(query("owned").rows).toEqual([]);
+            const signals = buildCodexPlayerSignals(useTrackerStore.getState().state, {}, false);
+            expect(evaluateCodexItemState(cyte, signals).ownership).toBe("foundry");
+            expect(buildBulkMissingGoalPreview({ scope: "selected", candidateEntries: [cyte], signals, existingGoals: [] }))
+                .toMatchObject({ items: [{ disposition: "already_in_foundry" }], addableItems: [] });
+
+            store.addGoalCatalog(cyte.cid, 1, "item");
+            expect(query("foundry", true).rows).toMatchObject([{ entry: { cid: cyte.cid }, inGoals: true }]);
+            expect(query("missing", true).rows).toEqual([]);
+            store.claimFoundryItem(cyte.cid);
+            expect(query("foundry").rows).toEqual([]);
+            expect(query("owned", true).rows).toMatchObject([{ entry: { cid: cyte.cid }, ownership: "owned", quantity: 1, foundryQuantity: 0, inGoals: true }]);
+
+            store.adjustFoundryCount(cyte.cid, 2);
+            expect(query("foundry").rows).toMatchObject([{ entry: { cid: cyte.cid }, ownership: "owned", quantity: 1, foundryQuantity: 2 }]);
+        } finally {
+            useTrackerStore.setState({ state: before });
+        }
+    });
+
+    it("round-trips the In Foundry Codex filter without serializing stock", () => {
+        const parsed = parseCodexUrlParams(new URLSearchParams("q=Cyte-09&own=foundry"), "grid");
+        expect(parsed.ownership).toBe("foundry");
+        expect(serializeCodexUrlParams(parsed, "grid")).toMatchObject({ q: "Cyte-09", own: "foundry" });
+    });
+
     it("handles out-of-order worker responses, cancellation, and matches main-thread fallback identically", async () => {
         const postedMessages: Array<{ id: number; type: string; payload?: CodexQueryRequestPayload }> = [];
         let workerOnMessage: ((ev: MessageEvent) => void) | null = null;

@@ -463,11 +463,18 @@ describe("Foundry dossier", () => {
         expect(overview("button").filter((_, el) => /Claim/.test(overview(el).text()))).toHaveLength(1);
 
         const tree = renderFoundry(FORMA);
+        const treeText = tree.root().text();
+        expect(tree("h2").first().text()).toMatch(/^Additional batch missing/);
+        expect(treeText).not.toContain("Still Needed");
+        expect(treeText).toContain("Recipe Preview · Another Batch");
+        expect(treeText).toContain("Component Tree (Additional Batch Preview)");
+        expect(treeText.indexOf("1 in Foundry")).toBeLessThan(treeText.indexOf("Recipe Preview · Another Batch"));
+        expect(treeText.indexOf("1 in Foundry")).toBeLessThan(treeText.indexOf("Forma Blueprint"));
         expect(tree("[role='group'][aria-label='Foundry tracking for Forma']").text()).toContain("1 in Foundry");
         expect(tree("button").filter((_, el) => /Claim/.test(tree(el).text()))).toHaveLength(1);
-        expect(tree.root().text()).toContain("Forma Blueprint");
-        expect(tree.root().text()).toContain("Orokin Cell");
-        expect(tree.root().text()).toContain("35,000 Credits");
+        expect(treeText).toContain("Forma Blueprint");
+        expect(treeText).toContain("Orokin Cell");
+        expect(treeText).toContain("35,000 Credits");
     });
 
     it("tracks 100x Cipher Blueprint output quantity in Foundry rather than blueprint stock", () => {
@@ -492,7 +499,15 @@ describe("Foundry dossier", () => {
         expect(overview("[role='group'][aria-label^='Foundry tracking']")).toHaveLength(0);
 
         const tree = renderFoundry(blueprint);
-        expect(tree.root().text()).toContain("Crafted Output · Cipher");
+        const treeText = tree.root().text();
+        expect(treeText).not.toContain("Still Needed");
+        expect(treeText).toContain("Recipe Preview · Another Batch");
+        expect(treeText).toContain("Component Tree (Additional Batch Preview)");
+        expect(treeText.indexOf("100 in Foundry")).toBeLessThan(treeText.indexOf("Recipe Preview · Another Batch"));
+        expect(treeText.indexOf("100 in Foundry")).toBeLessThan(treeText.indexOf("Nano Spores"));
+        expect(treeText).toContain("Crafted Output · Cipher");
+        expect(treeText).toContain("Nano Spores");
+        expect(treeText).toContain("90,000 Credits");
         expect(tree("[role='group'][aria-label='Foundry tracking for Cipher']").text()).toContain("100 in Foundry");
         expect(tree("button").map((_, el) => tree(el).text()).get()).toEqual(
             expect.arrayContaining(["Add to Foundry (+100)", "Remove 100 from Foundry", "Claim 100 to Owned"]),

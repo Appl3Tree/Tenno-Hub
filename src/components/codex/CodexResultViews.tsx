@@ -12,9 +12,11 @@ import {
 import type { CodexGroupChildItem, CodexResultRow } from "../../domain/codex/codexEngine";
 import {
     CODEX_CATEGORIES,
+    isCodexGoalCandidate,
     type CodexCategoryKey,
     type CodexCategoryMeta,
     type CodexIndexEntry,
+    type CodexItemOwnershipStatus,
     type CodexViewMode,
 } from "../../domain/codex/codexTypes";
 import { CollectionScrollSurface } from "../collection/CollectionLedgerShell";
@@ -108,18 +110,21 @@ function PrimeStatusBadge({
     return null;
 }
 
-function OwnershipBadge({
-    ownership,
-    quantity,
-}: {
-    ownership: "owned" | "missing" | "unknown" | "untracked";
-    quantity: number;
-}) {
+function OwnershipBadges({ ownership, quantity, foundryQuantity }: Pick<CodexGroupChildItem, "ownership" | "quantity" | "foundryQuantity">) {
+    const foundryBadge = foundryQuantity > 0 ? (
+        <span className="inline-flex items-center rounded-md border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-[color:var(--wf-info)]">
+            {foundryQuantity > 1 ? `${foundryQuantity.toLocaleString()} in Foundry` : "In Foundry"}
+        </span>
+    ) : null;
+    if (ownership === "foundry") return foundryBadge;
     if (ownership === "owned") {
         return (
-            <span className="inline-flex items-center rounded-md border border-[color:var(--wf-success)]/35 bg-[color:var(--wf-success-soft)] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-[color:var(--wf-success)]">
-                {quantity > 1 ? `Owned ×${quantity.toLocaleString()}` : "Owned"}
-            </span>
+            <>
+                <span className="inline-flex items-center rounded-md border border-[color:var(--wf-success)]/35 bg-[color:var(--wf-success-soft)] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-[color:var(--wf-success)]">
+                    {quantity > 1 ? `Owned ×${quantity.toLocaleString()}` : "Owned"}
+                </span>
+                {foundryBadge}
+            </>
         );
     }
     if (ownership === "missing") {
@@ -187,7 +192,7 @@ function EntitySelectionCheckbox({
     onToggle,
 }: {
     entry: CodexIndexEntry;
-    ownership: "owned" | "missing" | "unknown" | "untracked";
+    ownership: CodexItemOwnershipStatus;
     inGoals: boolean;
     isContextOnlyParent?: boolean;
     checked: boolean;
@@ -196,12 +201,12 @@ function EntitySelectionCheckbox({
 }) {
     const lastShiftKeyRef = useRef(false);
 
-    if (isContextOnlyParent || !entry.goalEligible || ownership === "untracked") {
+    if (isContextOnlyParent || !entry.goalEligible || ownership === "untracked" || ownership === "foundry") {
         if (layoutMode === "grid") return null;
         return (
             <span
                 aria-hidden="true"
-                title="Not tracked as a Farming Goal"
+                title={ownership === "foundry" ? `${entry.name} is already in Foundry` : "Not tracked as a Farming Goal"}
                 className="inline-flex min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 shrink-0 items-center justify-center text-[color:var(--wf-border-strong)] select-none"
             >
                 <span className="h-1.5 w-1.5 rounded-full bg-current opacity-55" />
@@ -300,7 +305,7 @@ function GroupChildRow({
     onAddGoal: (entry: CodexIndexEntry) => void;
     eager?: boolean;
 }) {
-    const { entry, ownership, quantity, isMastered, inGoals, isPrimeResurgence } = child;
+    const { entry, ownership, quantity, foundryQuantity, isMastered, inGoals, isPrimeResurgence } = child;
 
     return (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5">
@@ -330,7 +335,7 @@ function GroupChildRow({
                     <div className="mt-0.5 flex flex-wrap items-center gap-1">
                         <PrimeStatusBadge entry={entry} isPrimeResurgence={isPrimeResurgence} />
                         <ReleaseBadge entry={entry} />
-                        <OwnershipBadge ownership={ownership} quantity={quantity} />
+                        <OwnershipBadges ownership={ownership} quantity={quantity} foundryQuantity={foundryQuantity} />
                         {entry.ownMode === "equipment_mastery" && isMastered ? (
                             <span className="rounded-md border border-[color:var(--wf-accent-teal)]/35 bg-[color:var(--wf-accent-teal)]/12 px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-accent-teal)]">
                                 Mastered
@@ -342,11 +347,11 @@ function GroupChildRow({
 
             <div className="flex shrink-0 items-center gap-1.5">
                 {entry.goalEligible ? (
-                    inGoals ? (
+                    inGoals && foundryQuantity === 0 ? (
                         <span className="inline-flex min-h-11 sm:min-h-7 items-center rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 text-[11px] font-medium text-[color:var(--wf-accent-text)]">
                             In Goals
                         </span>
-                    ) : ownership !== "owned" ? (
+                    ) : !inGoals && isCodexGoalCandidate(ownership) ? (
                         <button
                             type="button"
                             onClick={() => onAddGoal(entry)}
@@ -396,6 +401,7 @@ const CodexGridCard = memo(function CodexGridCard({
         entry,
         ownership,
         quantity,
+        foundryQuantity,
         isMastered,
         inGoals,
         isPrimeResurgence,
@@ -525,13 +531,13 @@ const CodexGridCard = memo(function CodexGridCard({
 
                 <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                     <ReleaseBadge entry={entry} />
-                    <OwnershipBadge ownership={ownership} quantity={quantity} />
+                    <OwnershipBadges ownership={ownership} quantity={quantity} foundryQuantity={foundryQuantity} />
                     {entry.ownMode === "equipment_mastery" && isMastered ? (
                         <span className="inline-flex items-center rounded-md border border-[color:var(--wf-accent-teal)]/35 bg-[color:var(--wf-accent-teal)]/12 px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--wf-accent-teal)]">
                             Mastered
                         </span>
                     ) : null}
-                    {inGoals ? (
+                    {inGoals && foundryQuantity === 0 ? (
                         <span className="inline-flex items-center rounded-md border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--wf-accent-text)]">
                             In Goals
                         </span>
@@ -575,7 +581,7 @@ const CodexGridCard = memo(function CodexGridCard({
             </div>
 
             <div className="mt-3 flex items-center justify-end gap-1.5 border-t border-[color:var(--wf-border-subtle)] pt-2.5">
-                {entry.goalEligible && !inGoals && ownership !== "owned" ? (
+                {entry.goalEligible && !inGoals && isCodexGoalCandidate(ownership) ? (
                     <button
                         type="button"
                         onClick={() => onAddGoal(entry)}
@@ -624,6 +630,7 @@ const CodexListRow = memo(function CodexListRow({
         entry,
         ownership,
         quantity,
+        foundryQuantity,
         isMastered,
         inGoals,
         isPrimeResurgence,
@@ -745,7 +752,7 @@ const CodexListRow = memo(function CodexListRow({
                 <div className="flex flex-wrap items-center justify-between gap-1.5 pl-12 sm:justify-end sm:pl-0">
                     <div className="flex flex-wrap items-center gap-1.5">
                         <ReleaseBadge entry={entry} />
-                        <OwnershipBadge ownership={ownership} quantity={quantity} />
+                        <OwnershipBadges ownership={ownership} quantity={quantity} foundryQuantity={foundryQuantity} />
                         {entry.ownMode === "equipment_mastery" && isMastered ? (
                             <span className="inline-flex items-center rounded-md border border-[color:var(--wf-accent-teal)]/35 bg-[color:var(--wf-accent-teal)]/12 px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--wf-accent-teal)]">
                                 Mastered
@@ -753,11 +760,11 @@ const CodexListRow = memo(function CodexListRow({
                         ) : null}
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5">
-                        {inGoals ? (
+                        {inGoals && foundryQuantity === 0 ? (
                             <span className="inline-flex min-h-11 sm:min-h-8 items-center rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-accent-text)]">
                                 In Goals
                             </span>
-                        ) : entry.goalEligible && ownership !== "owned" ? (
+                        ) : entry.goalEligible && !inGoals && isCodexGoalCandidate(ownership) ? (
                             <button
                                 type="button"
                                 onClick={() => onAddGoal(entry)}
@@ -1205,7 +1212,7 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
             const endIdx = Math.max(startIdx, Math.min(displayRows.length, windowSlice.visibleEnd));
 
             const collectFromRow = (r: CodexResultRow) => {
-                if (!r.isContextOnlyParent && r.entry.goalEligible && !r.inGoals && r.ownership !== "owned" && r.ownership !== "untracked") {
+                if (!r.isContextOnlyParent && r.entry.goalEligible && !r.inGoals && isCodexGoalCandidate(r.ownership)) {
                     selectableCids.push(r.entry.cid);
                     if (r.ownership === "missing") {
                         missingCids.push(r.entry.cid);
@@ -1213,7 +1220,7 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
                 }
                 if (r.groupChildren) {
                     for (const child of r.groupChildren) {
-                        if (child.entry.goalEligible && !child.inGoals && child.ownership !== "owned" && child.ownership !== "untracked") {
+                        if (child.entry.goalEligible && !child.inGoals && isCodexGoalCandidate(child.ownership)) {
                             selectableCids.push(child.entry.cid);
                             if (child.ownership === "missing") {
                                 missingCids.push(child.entry.cid);
