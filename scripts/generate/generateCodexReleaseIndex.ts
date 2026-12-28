@@ -14,6 +14,12 @@ import RELICS_RAW from "../../src/data/_generated/relics-lean.auto.json";
 import missionIndexRaw from "../../src/data/_generated/relic-missionRewards-index.auto.json";
 import { FULL_CATALOG, type CatalogId } from "../../src/domain/catalog/loadFullCatalog";
 import { getEquipmentMasteryScale } from "../../src/domain/catalog/masteryEquipment";
+import {
+    isAmpPrismPath,
+    isKDriveDeckPath,
+    isModularNonMasteryCompanionPartPath,
+    isZawNonStrikeComponentPath,
+} from "../../src/domain/catalog/modularParts";
 import { getPrimeAvailabilityStatus, isItemPrime } from "../../src/domain/catalog/primeAvailability";
 import { getResourceRewardInventoryId } from "../../src/domain/catalog/resourceRewardRecords";
 import { PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH } from "../../src/domain/catalog/primeInheritedParents";
@@ -710,16 +716,18 @@ export async function generateCodexReleaseArtifacts(options?: {
             };
         }
         if (cid.startsWith("mods:") || rawCat === "Mods") {
-            const isRealAugment = /Augment(?:Mod|Card)$/i.test(pathStr);
+            const isRealAugment = /Augment(?:[0-9]+|Two)?(?:Mod|Card)$|DisablePassiveMod$/i.test(pathStr);
+            const rawCompat = String(rawRow?.compatName ?? "").trim();
+            const normalizedCompat = /^WARFRAME$/i.test(rawCompat) ? "Warframe Mod" : rawCompat;
             const sub = isRealAugment
                 ? "Augment Mod"
-                : pathStr.includes("/Mods/Aura/")
+                : pathStr.includes("/Mods/Aura/") || /^AURA$/i.test(rawCompat)
                     ? "Aura Mod"
                     : pathStr.includes("/Mods/Warframe/") || pathStr.includes("/Mods/Nemesis/")
                         ? "Warframe Mod"
                         : rawType && !rawType.startsWith("/Lotus/") && rawType !== "Warframe Mod"
                             ? rawType
-                            : String(rawRow?.compatName ?? "Mod");
+                            : (normalizedCompat || "Mod");
             return { cat: "mods", subcat: sub || "Mod", detailKind: "mod", ownMode: "rank_collection", goalEligible: true };
         }
         if (rawCat === "Relics" || pathStr.startsWith("/Lotus/Types/Game/Projections/")) {
@@ -744,6 +752,7 @@ export async function generateCodexReleaseArtifacts(options?: {
         }
         if (
             pathStr.includes("/ShipDecos/") ||
+            pathStr.includes("/LoreCards/") ||
             pathStr.includes("/PhotoBooth/") ||
             pathStr.includes("/CapturaDates/") ||
             /PhotoboothTileDate|Scene$|BobbleHead|Floof|Plushy|Poster|Relief|Ornament/i.test(pathStr) ||
@@ -817,17 +826,41 @@ export async function generateCodexReleaseArtifacts(options?: {
         if (pathStr === "/Lotus/Types/Items/MiscItems/WeaponAmpArcaneUnlocker") {
             return { cat: "components", subcat: "Arcane Adapter", detailKind: "item", ownMode: "stock_balance", goalEligible: true };
         }
-        if (/\/HoverboardParts\/PartComponents\/.*Deck$/i.test(pathStr) && !/Blueprint$/i.test(name)) {
+        if (isKDriveDeckPath(pathStr) && !/Blueprint$/i.test(name)) {
             return { cat: "vehicles", subcat: "K-Drive", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
         }
-        if (/\/OperatorAmplifiers\/(?:Set\d+\/Barrel\/.*BarrelPart|SentTrainingAmplifier\/SentAmpTrainingBarrel)/i.test(pathStr) && !/Blueprint$/i.test(name)) {
+        if (pathStr === "/Lotus/Types/Vehicles/Hoverboard/HoverboardSuit") {
+            return { cat: "vehicles", subcat: "K-Drive", detailKind: "item", ownMode: "stock_balance", goalEligible: true };
+        }
+        if (pathStr === "/Lotus/Powersuits/Yareli/BoardPrimeSuit") {
+            // Exalted board (Yareli Prime's Merulina Prime) is never a masterable K-Drive.
+            return { cat: "vehicles", subcat: "Exalted K-Drive", detailKind: "item", ownMode: "stock_balance", goalEligible: true };
+        }
+        if (pathStr === "/Lotus/Powersuits/Wraith/SevagothShadowPrime") {
+            return { cat: "warframes", subcat: "Warframe", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
+        }
+        if (
+            (
+                isAmpPrismPath(pathStr) ||
+                pathStr === "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon" ||
+                pathStr === "/Lotus/Weapons/Operator/Pistols/DrifterPistol/DrifterPistolPlayerWeapon"
+            ) &&
+            !/Blueprint$/i.test(name)
+        ) {
             return { cat: "weapons", subcat: "Amp", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
+        }
+        if (isModularNonMasteryCompanionPartPath(pathStr) && !/Blueprint$/i.test(name)) {
+            return { cat: "components", subcat: "Companion Part", detailKind: "item", ownMode: "stock_balance", goalEligible: true };
+        }
+        if (isZawNonStrikeComponentPath(pathStr) && !/Blueprint$/i.test(name)) {
+            return { cat: "components", subcat: "Zaw Part", detailKind: "item", ownMode: "stock_balance", goalEligible: true };
         }
         if (rawCat === "Railjack" || rawCat === "CrewShipWeapons" || pathStr.includes("/CrewShip/")) {
             return { cat: "railjack", subcat: rawType || "Railjack Equipment", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
         }
         if (rawCat === "Gear" || pathStr.startsWith("/Lotus/Types/Restoratives/") || pathStr.includes("/FishBait/")) {
-            return { cat: "gear", subcat: rawType || "Gear", detailKind: "item", ownMode: "stock_balance", goalEligible: true };
+            const sub = pathStr.includes("/FishBait/") ? "Fish Bait" : (rawType || "Gear");
+            return { cat: "gear", subcat: sub, detailKind: "item", ownMode: "stock_balance", goalEligible: true };
         }
         if (rawCat === "Resources" || rawCat === "Fish" || pathStr.includes("/Items/Fish/") || pathStr.includes("/Items/Gems/")) {
             const isFish = rawCat === "Fish" || (pathStr.includes("/Fish/") && !/Blueprint$/i.test(pathStr));
@@ -883,12 +916,8 @@ export async function generateCodexReleaseArtifacts(options?: {
                                     : "Companion Weapon";
                 return { cat: "weapons", subcat: sub, detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
             }
-            if (cls.specialSub.has("kdrives") || pathStr.includes("/Items/Ships/")) {
-                const sub = pathStr.includes("/Items/Ships/") ? "Landing Craft" : "K-Drive";
-                return { cat: "vehicles", subcat: sub, detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
-            }
-            if (cls.specialSub.has("amps")) {
-                return { cat: "weapons", subcat: "Amp", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
+            if (pathStr.includes("/Items/Ships/")) {
+                return { cat: "vehicles", subcat: "Landing Craft", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
             }
             if (cls.specialSub.has("companionClaws") || pathStr.includes("/BeastWeapons/")) {
                 return { cat: "weapons", subcat: "Beast Claws", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };

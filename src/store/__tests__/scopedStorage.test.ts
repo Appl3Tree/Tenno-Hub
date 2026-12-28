@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { PR } from "../../domain/ids/prereqIds";
 import { makeDefaultState } from "../progressPack";
 import { PERSIST_KEY, PERSIST_VERSION } from "../persistence";
 import { getStorageScope, readScopedState, scopedStorage, setStorageScope, storageKey, writeScopedState } from "../scopedStorage";
@@ -40,6 +41,37 @@ describe("account storage scopes", () => {
         writeScopedState("account-b", profile);
         expect(JSON.parse(values.get(storageKey("account-b"))!).state.state.player.accountId).toBe("synthetic-warframe-id");
         expect(readScopedState("account-b")?.player.masteryRank).toBe(25);
+    });
+
+    it("preserves a legacy guest save when startup navigates and cloud activation changes the storage scope", async () => {
+        const values = installStorage();
+        const { useTrackerStore } = await import("../store");
+        const guest = makeDefaultState();
+        guest.ui.activePage = "dashboard";
+        guest.inventory = { ...guest.inventory, credits: 12345 };
+        guest.prereqs.completed[PR.VORS_PRIZE] = true;
+        const account = makeDefaultState();
+        account.inventory = { ...account.inventory, credits: 67890 };
+        values.set(PERSIST_KEY, JSON.stringify({ state: { state: guest }, version: PERSIST_VERSION - 1 }));
+        writeScopedState("account-a", account);
+
+        try {
+            // App navigation may write immediately; cloud may switch storage scope on the same turn.
+            const hydration = useTrackerStore.persist.rehydrate();
+            useTrackerStore.getState().setActivePage("codex");
+            expect(readScopedState(null)).toMatchObject({ ui: { activePage: "codex" }, inventory: { credits: 12345 } });
+            expect(JSON.parse(values.get(PERSIST_KEY)!).state.state.prereqs.completed[PR.AWAKENING]).toBe(true);
+
+            setStorageScope("account-a");
+            useTrackerStore.setState({ state: readScopedState("account-a")! });
+            await hydration;
+            expect(useTrackerStore.getState().state.inventory.credits).toBe(67890);
+            expect(readScopedState("account-a")?.inventory.credits).toBe(67890);
+            expect(readScopedState(null)).toMatchObject({ ui: { activePage: "codex" }, inventory: { credits: 12345 } });
+        } finally {
+            setStorageScope(null);
+            useTrackerStore.setState({ state: makeDefaultState() });
+        }
     });
 
     it("rejects malformed profiles instead of migrating them into a blank profile", () => {

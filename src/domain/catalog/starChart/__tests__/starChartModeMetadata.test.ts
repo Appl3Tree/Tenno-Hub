@@ -3,6 +3,7 @@ import { SOURCE_INDEX } from "../../../../catalog/sources/sourceCatalog";
 import { PR } from "../../../ids/prereqIds";
 import { normalizeSourceId } from "../../../ids/sourceIds";
 import { SY } from "../../../ids/syndicateIds";
+import { getActivityOwnableRewardIds } from "../../../../pages/starChart/starChartRewardLoot";
 import { STAR_CHART_DATA } from "..";
 import {
     getSanctuaryOnslaughtRotation, getStarChartActivitiesForLocation,
@@ -86,6 +87,18 @@ describe("activity routes", () => {
         expect(activity("activity:world-seeder-oasis").sourceIds).toContain("data:vendor/tau/catulast/aya");
         expect(activity("activity:natahgasa").access[0]?.conditions).toContainEqual({ type: "syndicate_rank", syndicateId: SY.FORNAX_ALLIANCE, rank: 5 });
         expect(activity("activity:natahgasa").sourceIds).not.toContain("data:vendor/tau/praghasa");
+    });
+
+    it("shows each Fornax board's bounty resources and Helamek's wares only at Elder Rustgarden", () => {
+        const resources = "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxResource";
+        const helamekOffer = "items:/Lotus/Types/Items/Emotes/PlatFlipEmote";
+        const boards = ["activity:fornax-lastbloom-bounties", "activity:fornax-manifold-bounties", "activity:fornax-rustgarden-bounties"] as const;
+        const rewardIds = ["LastbloomSignet", "UniversalAmniotika", "HydraulysticFluid"].map(name => `${resources}${name}`);
+        for (const [index, id] of boards.entries()) {
+            const rewards = getActivityOwnableRewardIds(activity(id).sourceIds, false);
+            expect(rewards.filter(r => rewardIds.includes(r))).toEqual([rewardIds[index]]);
+            expect(rewards.filter(r => r === helamekOffer)).toEqual(index === 2 ? [helamekOffer] : []);
+        }
     });
 
     it("requires all earlier Perita missions for Garnet, not just access to the Oasis", () => {

@@ -11,6 +11,7 @@ import {
     buildSameOriginMediaUrls,
     clearCatalogMediaManifestCache,
     getCatalogMediaManifestStatus,
+    getCatalogMediaManifestUrl,
     loadCatalogMediaManifest,
     resolveCatalogMediaEntry,
     seedCatalogMediaManifest,
@@ -331,5 +332,18 @@ describe("catalog media asset loading", () => {
         expect(loaded?.uniqueNames["test item"]).toBe("items:test");
         expect(receivedPayloads.map((p) => p.type)).toEqual(["decode", "next", "next", "next"]);
         expect(terminated).toBe(true);
+    });
+
+    it("appends build version query string to catalog media manifest URL when __BUILD_ID__ is defined", async () => {
+        clearCatalogMediaManifestCache();
+        vi.stubGlobal("__BUILD_ID__", undefined);
+        expect(getCatalogMediaManifestUrl()).toMatch(/data\/catalog-media\.v1\.auto\.json\.gz$/);
+        vi.stubGlobal("__BUILD_ID__", "abc1234");
+        expect(getCatalogMediaManifestUrl()).toMatch(/data\/catalog-media\.v1\.auto\.json\.gz\?version=abc1234$/);
+
+        const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(doc), { headers: { "content-encoding": "gzip" } }));
+        vi.stubGlobal("fetch", fetchMock);
+        await loadCatalogMediaManifest();
+        expect(fetchMock).toHaveBeenCalledWith(expect.stringMatching(/data\/catalog-media\.v1\.auto\.json\.gz\?version=abc1234$/));
     });
 });

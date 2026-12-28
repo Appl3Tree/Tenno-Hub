@@ -163,4 +163,191 @@ describe("Baseline regression checks for Codex inclusion/exclusion, Not Mastered
         ).toBeDefined();
         expect(getEquipmentMasteryScale("/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipOne")).toBeDefined();
     });
+
+    it("places representative conservation tags, vehicles, modular parts, fish bait, Prex cards, and mod subcategories in their canonical Codex categories", () => {
+        const expectEntry = (
+            cid: string,
+            expected: { cat: string; subcat?: string; ownMode?: string },
+        ) => {
+            const entry = realDataset.byCid.get(cid);
+            expect(entry, `Missing expected Codex entry ${cid}`).toBeDefined();
+            expect(entry!.cat, `${cid} category`).toBe(expected.cat);
+            if (expected.subcat !== undefined) {
+                expect(entry!.subcat, `${cid} subcategory`).toBe(expected.subcat);
+            }
+            if (expected.ownMode !== undefined) {
+                expect(entry!.ownMode, `${cid} ownership mode`).toBe(expected.ownMode);
+            }
+        };
+
+        // Conservation tags must be Resources / Conservation Tag (never Vehicles)
+        expectEntry("items:/Lotus/Types/Items/Deimos/AnimalTagInfestedKdriveCommon", {
+            cat: "resources",
+            subcat: "Conservation Tag",
+        });
+        expectEntry("items:/Lotus/Types/Items/Deimos/AnimalTagInfestedKdriveRare", {
+            cat: "resources",
+            subcat: "Conservation Tag",
+        });
+
+        // K-Drive Decks are masterable vehicles; generic Bondi K-Drive and exalted Merulina Prime are non-masterable vehicles; non-Deck parts are components
+        expectEntry(
+            "items:/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusADeck",
+            { cat: "vehicles", subcat: "K-Drive", ownMode: "equipment_mastery" },
+        );
+        expectEntry("items:/Lotus/Types/Vehicles/Hoverboard/HoverboardSuit", {
+            cat: "vehicles",
+            subcat: "K-Drive",
+            ownMode: "stock_balance",
+        });
+        expectEntry("items:/Lotus/Powersuits/Yareli/BoardPrimeSuit", {
+            cat: "vehicles",
+            subcat: "Exalted K-Drive",
+            ownMode: "stock_balance",
+        });
+        expectEntry(
+            "items:/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAEngine",
+            { cat: "components", ownMode: "stock_balance" },
+        );
+
+        // Exalted Prime shadow belongs with Warframes alongside non-Prime Sevagoth's Shadow
+        expectEntry("items:/Lotus/Powersuits/Wraith/SevagothShadowPrime", {
+            cat: "warframes",
+            subcat: "Warframe",
+            ownMode: "stock_balance",
+        });
+
+        // Modular companion non-head parts and Deimos antigens/mutagens belong in Components, not Companions
+        expectEntry("items:/Lotus/Types/Friendly/Pets/CreaturePets/CreaturePetParts/Deimos/InfestedCritterAntigenA", {
+            cat: "components",
+            subcat: "Companion Part",
+            ownMode: "stock_balance",
+        });
+        expectEntry("items:/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetEngineArcotek", {
+            cat: "components",
+            subcat: "Companion Part",
+            ownMode: "stock_balance",
+        });
+        expectEntry("items:/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartLegsA", {
+            cat: "components",
+            subcat: "Companion Part",
+            ownMode: "stock_balance",
+        });
+
+        // Zaw Links/Grips belong in Components; Zaw Strikes stay masterable Weapons
+        expectEntry("items:/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageI", {
+            cat: "components",
+            subcat: "Zaw Part",
+            ownMode: "stock_balance",
+        });
+        expectEntry("items:/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleOne", {
+            cat: "components",
+            subcat: "Zaw Part",
+            ownMode: "stock_balance",
+        });
+        expectEntry("items:/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Handles/InfestedHandleOne", {
+            cat: "components",
+            subcat: "Zaw Part",
+            ownMode: "stock_balance",
+        });
+        expectEntry("items:/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/TipOne", {
+            cat: "weapons",
+            ownMode: "equipment_mastery",
+        });
+
+        // Amp Prisms, Sirocco, and Mote Amp belong in Weapons / Amp; Scaffolds and Braces belong in Components
+        expectEntry("items:/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartA", {
+            cat: "weapons",
+            subcat: "Amp",
+            ownMode: "equipment_mastery",
+        });
+        expectEntry("items:/Lotus/Weapons/Operator/Pistols/DrifterPistol/DrifterPistolPlayerWeapon", {
+            cat: "weapons",
+            subcat: "Amp",
+            ownMode: "equipment_mastery",
+        });
+        expectEntry("items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon", {
+            cat: "weapons",
+            subcat: "Amp",
+            ownMode: "stock_balance",
+        });
+        expectEntry("items:/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Chassis/SentAmpSet1ChassisPartA", {
+            cat: "components",
+            ownMode: "stock_balance",
+        });
+        expectEntry("items:/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Grip/SentAmpSet1GripPartA", {
+            cat: "components",
+            ownMode: "stock_balance",
+        });
+
+        // Fish Bait belongs in Gear / Fish Bait (never Gear / Fish)
+        expectEntry("items:/Lotus/Types/Game/FishBait/BothRareFishBaitAItem", {
+            cat: "gear",
+            subcat: "Fish Bait",
+        });
+        expectEntry("items:/Lotus/Types/Game/FishBait/Venus/CaveContaminantTierA", {
+            cat: "gear",
+            subcat: "Fish Bait",
+        });
+
+        // LoreCard Prex cards belong in Decorations (never Components)
+        expectEntry("items:/Lotus/Types/PickUps/LoreCards/LoreCardItem/LoreCardProteaItem", {
+            cat: "decorations",
+            subcat: "Decoration",
+            ownMode: "cosmetic_untracked",
+        });
+        expectEntry("items:/Lotus/Types/PickUps/LoreCards/LoreCardItem/LoreCardEmberItem", {
+            cat: "decorations",
+            subcat: "Decoration",
+            ownMode: "cosmetic_untracked",
+        });
+
+        // Mod subcategories normalize Aura, Warframe, and newer Augment / DisablePassiveMod labels
+        expectEntry("mods:/Lotus/Upgrades/Mods/Sets/Mecha/WarframeAuraMechaEmpowerMod", {
+            cat: "mods",
+            subcat: "Aura Mod",
+        });
+        expectEntry("mods:/Lotus/Upgrades/Mods/Sets/Umbra/WarframeUmbraModC", {
+            cat: "mods",
+            subcat: "Warframe Mod",
+        });
+        expectEntry("mods:/Lotus/Powersuits/Dragon/DragonScalesAugmentTwoCard", {
+            cat: "mods",
+            subcat: "Augment Mod",
+        });
+        expectEntry("mods:/Lotus/Powersuits/Fairy/FairyDisablePassiveMod", {
+            cat: "mods",
+            subcat: "Augment Mod",
+        });
+        expectEntry("mods:/Lotus/Powersuits/Pagemaster/PagemasterBookAugment1Card", {
+            cat: "mods",
+            subcat: "Augment Mod",
+        });
+
+        // Consumer-visible query: unmastered mastery-eligible vehicles include K-Drive Decks but exclude exalted Merulina Prime
+        const unmasteredVehicles = executeCodexQuery(realDataset, {
+            q: "",
+            releaseFilter: { mode: "any" },
+            includeCategories: ["vehicles"],
+            excludeCategories: [],
+            includeAvailability: [],
+            excludeAvailability: [],
+            ownership: "all",
+            goalsOnly: false,
+            mastery: "unmastered",
+            groupRelated: false,
+            releaseStatus: "all",
+            sort: "auto",
+            overlay: CLEAN_OVERLAY,
+        });
+        const unmasteredVehicleCids = new Set(unmasteredVehicles.rows.map((r) => r.entry.cid));
+        expect(
+            unmasteredVehicleCids.has(
+                "items:/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusADeck",
+            ),
+        ).toBe(true);
+        expect(unmasteredVehicleCids.has("items:/Lotus/Powersuits/Yareli/BoardPrimeSuit")).toBe(false);
+        expect(unmasteredVehicleCids.has("items:/Lotus/Types/Vehicles/Hoverboard/HoverboardSuit")).toBe(false);
+        expect(unmasteredVehicleCids.has("items:/Lotus/Types/Items/Deimos/AnimalTagInfestedKdriveCommon")).toBe(false);
+    });
 });

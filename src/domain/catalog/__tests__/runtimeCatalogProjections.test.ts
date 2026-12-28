@@ -9,7 +9,7 @@ import wfItemsNamesJson from "../../../data/_generated/wfitems-names.auto.json";
 import inventoryMetaJson from "../../../data/_generated/inventory-item-meta.auto.json";
 import fullCatalogWfcdJson from "../../../data/_generated/full-catalog-wfcd-lean.auto.json";
 import { clearEntityDetailCache, getEntityDetail, loadEntityDetail } from "../entityDetailsLoader";
-import { clearInventoryMetaCache, getLoadedInventoryMeta, loadInventoryMeta } from "../inventoryMetaLoader";
+import { clearInventoryMetaCache, getInventoryMetaUrl, getLoadedInventoryMeta, loadInventoryMeta } from "../inventoryMetaLoader";
 
 const ROOT = path.resolve(__dirname, "../../../..");
 const DETAILS_DIR = path.join(ROOT, "public/data/entity-details/v1");
@@ -105,9 +105,13 @@ describe("runtime catalog projections", () => {
                 controller.close();
             },
         });
-        vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(mockStream, { status: 200 })));
+        const fetchMock = vi.fn().mockResolvedValue(new Response(mockStream, { status: 200 }));
+        vi.stubGlobal("fetch", fetchMock);
+        vi.stubGlobal("__BUILD_ID__", "abc1234");
 
+        expect(getInventoryMetaUrl()).toMatch(/data\/inventory-item-meta\.v1\.auto\.json\.gz\?version=abc1234$/);
         const loaded = await loadInventoryMeta();
+        expect(fetchMock).toHaveBeenCalledWith(expect.stringMatching(/data\/inventory-item-meta\.v1\.auto\.json\.gz\?version=abc1234$/));
         expect(loaded).toEqual([{ uniqueName: "/Lotus/TestItem", name: "Test Item" }]);
         expect(getLoadedInventoryMeta()).toEqual([{ uniqueName: "/Lotus/TestItem", name: "Test Item" }]);
     });

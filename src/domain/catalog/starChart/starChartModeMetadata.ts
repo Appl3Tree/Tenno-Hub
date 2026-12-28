@@ -1,7 +1,7 @@
 import type { PrereqCondition } from "../../../catalog/prereqs/prereqRegistry";
 import { PR, type PrereqId } from "../../ids/prereqIds";
 import { SY, type SyndicateId } from "../../ids/syndicateIds";
-import { canRevealSpoilerRegion } from "../../logic/spoilerRegionAccess";
+import { canRevealSpoilerRegion, isSpoilerPrereqConcealed } from "../../logic/spoilerRegionAccess";
 import { PERITA_GARNET_PRECEDING_NODES } from "./peritaAccess";
 import { DROP_TABLE_EVIDENCE, patchEvidence, wikiEvidence, type StarChartEvidence } from "./starChartEvidence";
 
@@ -81,6 +81,9 @@ const DUVIRI = wikiEvidence("Duviri");
 const EMPYREAN = wikiEvidence("Empyrean");
 const ONSLAUGHT_ROTATIONS = "A reward every two completed zones: A at zones 2 and 4, B at 6, C at 8, then repeat.";
 const RANK_30_FRAME = "Equip a Rank 30 Warframe, or at Mastery Rank 30 or higher equip a Warframe that has had at least one Forma applied to it. Weapon rank does not substitute for Warframe rank.";
+const BOUNTY_TIERS = ["55-60", "65-70", "75-80", "85-90"] as const;
+const fornaxBountySources = (site: "casino" | "docks" | "junkyard") =>
+    BOUNTY_TIERS.map(tier => `data:bounty/fornax/level-${tier}-tau-fornax-${site}-bounty`);
 const peritaAccess = (preceding?: string): StarChartActivityAccess => ({
     label: "Tau Navigation or the World-Seeder Oasis Navigation console",
     prereqIds: [PR.TAU_QUEST],
@@ -491,7 +494,7 @@ export const STAR_CHART_ACTIVITIES: readonly StarChartActivity[] = [
     },
     {
         id: "activity:fornax-lastbloom-bounties", title: "Lastbloom Lounge Bounties", category: "bounty", ...FORNAX_HOSTS, hostNodeIds: [LASTBLOOM], syndicateIds: [SY.FORNAX_ALLIANCE],
-        sourceIds: ["data:bounty/tau/lastbloom-lounge", "data:activity/steel-path/fornax-bounties", "data:vendor/tau/takkatamma"],
+        sourceIds: ["data:bounty/tau/lastbloom-lounge", ...fornaxBountySources("casino"), "data:activity/steel-path/fornax-bounties", "data:vendor/tau/takkatamma"],
         access: [{ label: "Larynde at Lastbloom Lounge", prereqIds: [PR.TAU_QUEST] }],
         gameplay: "Larynde offers Void Cascade, Mayhem, Survival and Assassination bounties. Both the mission and the extra objective are required.",
         rewards: "Fornax Alliance Standing, tier rewards including Brysko Neuroptics, and separate Takkatamma Standing offers. Garvon handles medallion trades.",
@@ -499,7 +502,7 @@ export const STAR_CHART_ACTIVITIES: readonly StarChartActivity[] = [
     },
     {
         id: "activity:fornax-manifold-bounties", title: "Manifold 90-BF Bounties", category: "bounty", ...FORNAX_HOSTS, hostNodeIds: [MANIFOLD], syndicateIds: [SY.FORNAX_ALLIANCE],
-        sourceIds: ["data:bounty/tau/manifold-90bf", "data:activity/steel-path/fornax-bounties", "data:vendor/tau/vyathan"],
+        sourceIds: ["data:bounty/tau/manifold-90bf", ...fornaxBountySources("docks"), "data:activity/steel-path/fornax-bounties", "data:vendor/tau/vyathan"],
         access: [{ label: "Ikkilyst at Manifold 90-BF", prereqIds: [PR.TAU_QUEST] }],
         gameplay: "Ikkilyst offers Spy, Racket, Mayhem and Survival bounties. Finish both the underlying mission and Ikkilyst's additional requirement.",
         rewards: "Fornax Alliance Standing and tier rewards including Brysko Systems; Vyathan's weapon blueprints are Standing purchases.",
@@ -507,7 +510,7 @@ export const STAR_CHART_ACTIVITIES: readonly StarChartActivity[] = [
     },
     {
         id: "activity:fornax-rustgarden-bounties", title: "Elder Rustgarden Bounties", category: "bounty", ...FORNAX_HOSTS, hostNodeIds: [RUSTGARDEN], syndicateIds: [SY.FORNAX_ALLIANCE],
-        sourceIds: ["data:bounty/tau/elder-rustgarden", "data:activity/steel-path/fornax-bounties"],
+        sourceIds: ["data:bounty/tau/elder-rustgarden", ...fornaxBountySources("junkyard"), "data:activity/steel-path/fornax-bounties", "data:vendor/tau/helamek"],
         access: [{ label: "Mantanimax at Elder Rustgarden", prereqIds: [PR.TAU_QUEST] }],
         gameplay: "Mantanimax posts Spy, Racket, Assassination and Void Cascade bounties with an added objective.",
         rewards: "Fornax Alliance Standing and tier rewards including Brysko Chassis; Helamek's Chip and Standing wares are different routes.",
@@ -916,10 +919,8 @@ export function isStarChartActivityVisible(
 ): boolean {
     if (!spoilerProtection) return true;
     const { realm, spoilerPrereqId } = activity;
-    if ((realm === "tau" || realm === "duviri") && !canRevealSpoilerRegion(realm, completedPrereqs, true)) return false;
-    if (spoilerPrereqId === PR.TAU_QUEST) return canRevealSpoilerRegion("tau", completedPrereqs, true);
-    if (spoilerPrereqId === PR.DUVIRI_PARADOX) return canRevealSpoilerRegion("duviri", completedPrereqs, true);
-    return spoilerPrereqId === undefined || completedPrereqs[spoilerPrereqId] === true;
+    return ((realm !== "tau" && realm !== "duviri") || canRevealSpoilerRegion(realm, completedPrereqs, true))
+        && !isSpoilerPrereqConcealed(spoilerPrereqId, true, completedPrereqs);
 }
 
 /** With a node selected, use only precise node/host associations, not every activity in that region. */

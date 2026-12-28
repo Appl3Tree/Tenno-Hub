@@ -103,6 +103,12 @@ export function getMediaBaseUrl(): string {
     return raw.endsWith("/") ? raw : `${raw}/`;
 }
 
+export function getCatalogMediaManifestUrl(): string {
+    const buildId = typeof __BUILD_ID__ === "string" ? __BUILD_ID__.trim() : "";
+    const query = buildId ? `?version=${encodeURIComponent(buildId)}` : "";
+    return `${getMediaBaseUrl()}${MANIFEST_PATH}${query}`;
+}
+
 export function buildSameOriginMediaUrls(assetToken: string): { assetKey: string; thumbUrl: string; detailUrl: string } {
     const hasDetail = assetToken.endsWith("+");
     const assetKey = hasDetail ? assetToken.slice(0, -1) : assetToken;
@@ -277,7 +283,7 @@ export async function loadCatalogMediaManifest(): Promise<CatalogMediaManifestDo
         setManifestStatus("unavailable");
         return null;
     }
-    const url = `${getMediaBaseUrl()}${MANIFEST_PATH}`;
+    const url = getCatalogMediaManifestUrl();
 
     const pending = readCatalogMediaManifest(url)
         .catch(() => null)

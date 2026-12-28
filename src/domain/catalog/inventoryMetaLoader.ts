@@ -31,13 +31,20 @@ export function clearInventoryMetaCache(): void {
     pendingMeta = null;
 }
 
+export function getInventoryMetaUrl(): string {
+    const raw = typeof import.meta !== "undefined" && import.meta.env?.BASE_URL ? import.meta.env.BASE_URL : "/";
+    const baseUrl = raw.endsWith("/") ? raw : `${raw}/`;
+    const buildId = typeof __BUILD_ID__ === "string" ? __BUILD_ID__.trim() : "";
+    const query = buildId ? `?version=${encodeURIComponent(buildId)}` : "";
+    return `${baseUrl}${INVENTORY_META_PATH}${query}`;
+}
+
 /** Lazily fetch and gunzip the externalized inventory metadata snapshot in browser contexts. */
 export async function loadInventoryMeta(): Promise<InventoryMetaRecord[] | null> {
     if (cachedMeta) return cachedMeta;
     if (pendingMeta) return pendingMeta;
     if (typeof fetch !== "function") return null;
-    const baseUrl = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-    pendingMeta = fetch(`${baseUrl}${INVENTORY_META_PATH}`)
+    pendingMeta = fetch(getInventoryMetaUrl())
         .then(async (response) => {
             if (!response.ok) throw new Error(`Failed to load inventory metadata (${response.status}).`);
             const encoding = response.headers.get("content-encoding")?.trim().toLowerCase();

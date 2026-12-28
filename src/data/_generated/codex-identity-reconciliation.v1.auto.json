@@ -41,21 +41,21 @@
     "unverified": 1
   },
   "countsByCategory": {
-    "warframes": 123,
-    "weapons": 718,
-    "companions": 84,
-    "vehicles": 19,
+    "warframes": 124,
+    "weapons": 692,
+    "companions": 42,
+    "vehicles": 21,
     "mods": 1566,
     "arcanes": 174,
     "blueprints": 1795,
-    "components": 1386,
+    "components": 1446,
     "relics": 3361,
     "resources": 495,
     "gear": 173,
     "railjack": 154,
     "skins": 4982,
     "glyphs_sigils": 2200,
-    "decorations": 1864,
+    "decorations": 1869,
     "honoria": 236
   }
 }

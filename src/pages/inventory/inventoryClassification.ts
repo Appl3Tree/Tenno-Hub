@@ -1,4 +1,9 @@
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
+import {
+  isModularAssemblyPartPath,
+  isModularMasteryDriverPath,
+  isZawNonStrikeComponentPath,
+} from "../../domain/catalog/modularParts";
 import { OVERLEVEL_WEAPON_PATHS } from "../../domain/catalog/overLevelWeapons";
 import { cycleTriStateFilterMode } from "../../domain/filters/triStateFilter";
 import { type TagFilterState } from "./inventoryFormatters";
@@ -227,28 +232,10 @@ export function isModularAssemblyPartCatalogId(id: CatalogId): boolean {
   const rec = FULL_CATALOG.recordsById[id];
   if (!rec) return false;
 
-  const path = resolveRecordPath(rec);
-  if (!path) return false;
-
-  return (
-    path.includes("/Weapons/Ostron/Melee/ModularMelee") ||
-    path.includes("/Weapons/Sentients/OperatorAmplifiers/") ||
-    path.includes("/Weapons/SolarisUnited/Primary/SUModularPrimary") ||
-    path.includes("/Weapons/SolarisUnited/Secondary/SUModularSecondary") ||
-    path.includes("/Types/Friendly/Pets/MoaPets/MoaPetParts/") ||
-    path.includes("/Types/Friendly/Pets/CreaturePets/CreaturePetParts/")
-  );
+  return isModularAssemblyPartPath(resolveRecordPath(rec));
 }
 
-export function isModularMasteryDriverPath(path: string): boolean {
-  return (
-    path.includes("/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHead") ||
-    path.includes("/Weapons/Ostron/Melee/ModularMelee/") ||
-    path.includes("/Weapons/Sentients/OperatorAmplifiers/") ||
-    path.includes("/Weapons/SolarisUnited/Primary/SUModularPrimary") ||
-    path.includes("/Weapons/SolarisUnited/Secondary/SUModularSecondary")
-  );
-}
+export { isModularMasteryDriverPath };
 
 export type CategoryMeta = {
   main: string;
@@ -334,7 +321,7 @@ export function classifyFromCategories(categories: string[]): Classification {
         ? "archonShards"
         : category === "amp" || category === "amps" || category.includes("amp part")
           ? "amps"
-          : category.includes("companion claw") || category.includes("companionclaw") || category.includes("claw")
+          : category.includes("companion claw") || category.includes("companionclaw") || category === "beast claw" || category === "beast claws"
             ? "companionClaws"
             : category === "forma" || category.startsWith("forma ") || category.includes("umbra forma") || category.includes("aura forma") || category.includes("stance forma") || category.includes("omni forma")
               ? "forma"
@@ -773,6 +760,13 @@ export function classifyFromRecord(catalogId: string, rec: FullCatalogRecord): C
 
     cls.groups.add("weapons");
     cls.weaponClasses.add("companion");
+    if (
+      pathLower.includes("/types/friendly/pets/beastweapons/") &&
+      !pathLower.includes("/stances/")
+    ) {
+      cls.groups.add("special");
+      cls.specialSub.add("companionClaws");
+    }
 
     return cls;
   }
@@ -803,19 +797,57 @@ export function classifyFromRecord(catalogId: string, rec: FullCatalogRecord): C
     cls.isComponent = true;
   }
 
-  // Name/path fallbacks for catalog rows with weak category metadata.
-  const specialHeuristic = normalize(`${catalogId} ${rec?.displayName ?? ""}`);
-  const specialByHeuristic: Array<[string, SpecialInventoryTab]> = [
-    ["k drive", "kdrives"], ["kdrive", "kdrives"], ["archon shard", "archonShards"],
-    ["archonshard", "archonShards"], ["companion claw", "companionClaws"], ["companionclaw", "companionClaws"],
-    ["aura forma", "forma"], ["umbra forma", "forma"], ["stance forma", "forma"], ["omni forma", "forma"],
-    ["forma", "forma"], ["/amps/", "amps"], [" amp", "amps"],
-  ];
-  for (const [needle, special] of specialByHeuristic) {
-    if (specialHeuristic.includes(needle)) {
-      cls.groups.add("special");
-      cls.specialSub.add(special);
-    }
+  // Canonical Lotus-path rules for modular non-mastery components and special inventory families.
+  // Never match bare substrings like "kdrive", " amp", or "forma" against arbitrary paths/names
+  // (which falsely match AnimalTagInfestedKdrive*, AbilityStrengthForMaxHealth, Amprex, Detonite Ampule, etc.).
+  const rawPath = String(rec?.path ?? catalogId).replace(/^(?:items|mods):/i, "");
+  const rawPathLower = rawPath.toLowerCase();
+
+  // Modular Zaw Links (Balance) and Grips (Handle) are crafting components, not standalone melee weapons.
+  if (isZawNonStrikeComponentPath(rawPath)) {
+    cls.groups.delete("weapons");
+    cls.weaponClasses.clear();
+    cls.weaponTypesByClass = {
+      primary: new Set(),
+      secondary: new Set(),
+      melee: new Set(),
+      companion: new Set(),
+    };
+    cls.groups.add("components");
+    cls.isComponent = true;
+  }
+
+  if (
+    rawPathLower.includes("/types/vehicles/hoverboard/") &&
+    !rawPathLower.includes("lotusgildhoverboard")
+  ) {
+    cls.groups.add("special");
+    cls.specialSub.add("kdrives");
+  }
+  if (rawPathLower.includes("/types/gameplay/narmersorties/archoncrystal")) {
+    cls.groups.add("special");
+    cls.specialSub.add("archonShards");
+  }
+  if (
+    (rawPathLower.includes("/operatoramplifiers/") && !rawPathLower.includes("operatorgildamp")) ||
+    rawPathLower === "/lotus/weapons/operator/pistols/drifterpistol/drifterpistolplayerweapon"
+  ) {
+    cls.groups.add("special");
+    cls.specialSub.add("amps");
+  }
+  if (
+    rawPathLower.includes("/types/friendly/pets/beastweapons/") &&
+    !rawPathLower.includes("/stances/")
+  ) {
+    cls.groups.add("special");
+    cls.specialSub.add("companionClaws");
+  }
+  if (
+    /\/Types\/Items\/MiscItems\/Forma(?:Aura|Stance|Umbra|Omega)?$/i.test(rawPath) ||
+    /\/Types\/Recipes\/Components\/(?:Umbra)?Forma(?:Aura|Stance|Omega)?Blueprint$/i.test(rawPath)
+  ) {
+    cls.groups.add("special");
+    cls.specialSub.add("forma");
   }
 
   // WFCD sometimes encodes materials as type="Misc"
