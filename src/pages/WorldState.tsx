@@ -916,7 +916,7 @@ function PulseRailContent({
                             >
                                 <div className="flex items-center justify-between gap-1">
                                     <span className="truncate text-[10px] text-[color:var(--wf-text-dim)]">{name}</span>
-                                    <span className="shrink-0 text-[9px] text-[color:var(--wf-text-disabled)]">→ {nextLabel}</span>
+                                    <span className="shrink-0 text-[9px] text-[color:var(--wf-text-dim)]">→ {nextLabel}</span>
                                 </div>
                                 <div className="mt-0.5 flex items-baseline justify-between gap-1.5">
                                     <span className="min-w-0 flex items-center gap-1.5">

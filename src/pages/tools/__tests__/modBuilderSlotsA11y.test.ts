@@ -213,5 +213,21 @@ describe("Build Planner keyboard and named actions", () => {
         expect(container.textContent).toContain("Legacy V1 link: weapon rank");
         expect(container.textContent).toContain("conditional settings were not shared");
         expect(button("Change rank for Slot 1: Serration").textContent).toContain("2/10");
+
+        // WebKit/Safari does not focus <button> on pointer click, so clicking Load Build
+        // fires blur with relatedTarget === null while pointerdown is inside the popover.
+        await press("Share / Export ▾");
+        await press("Import Code");
+        const webkitInput = labelControl<HTMLInputElement>("Paste share link or code", "input");
+        const loadBtn = button("Load Build");
+        await act(async () => {
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(webkitInput, code);
+            webkitInput.dispatchEvent(new Event("input", { bubbles: true }));
+            loadBtn.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+            webkitInput.dispatchEvent(new FocusEvent("blur", { bubbles: true, relatedTarget: null }));
+        });
+        expect(loadBtn.isConnected).toBe(true);
+        await press("Load Build");
+        expect(container.textContent).toContain("Legacy V1 link: weapon rank");
     });
 });

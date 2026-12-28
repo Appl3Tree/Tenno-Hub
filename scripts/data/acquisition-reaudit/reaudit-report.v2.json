@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
-  "generatedAtUtc": "2026-12-28T00:47:52.336Z",
+  "generatedAtUtc": "2026-12-28T02:29:05.441Z",
   "passAResearcherId": "AcquisitionBlindResearcher/PassA-v2",
   "passBReviewerId": "IndependentAcquisitionChallenger/PassB-v2",
   "ruleVersion": "reaudit-pass-b-v2.6.0",
   "priorAuditInvalidated": true,
   "baselineCommitSha": "87132c255f4e281829244c729d9f3a34a1b51af2",
   "fingerprints": {
-    "inputFingerprintSha256": "ebe60a2c426398e62c7fe9def3f24873841ab6068cf0c158ed49de7d2c82b4fe",
-    "canonicalInventorySha256": "7e35a1e424f8ea681563514c9101bdec35d9656dbfe3b04d6bfd9f0a5a51f562",
-    "passAFindingsSha256": "2d87eca3642aabb8af1fbc21cfd5ed7442cf88a69c2f4608851a873e6f1bc440",
+    "inputFingerprintSha256": "9d0c6a4f0b4454cecd1c8396bec54f4ee7a6c85688765c8171c332cefb400b59",
+    "canonicalInventorySha256": "af8487f7507124754bfbbf081be493cd5cffe23a9079bad68607351c3ea5bdb6",
+    "passAFindingsSha256": "98c5801ebb1cba59a164ab1487e42419b99c03c6c2fed6732d42f91c9792e754",
     "corpusLockSha256": "73e020fabffd4e9178c10a4c443fb66e206fc21472ac3e9c075025cdc8de2f1f",
     "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
     "deDropTablesPublishedDate": "16 December, 2026",
@@ -17,8 +17,8 @@
     "fandomWikiUniverseSha256": "74cad2e3269169ce2183637880ed1c658735f3d6267922c564acdf829969f366",
     "productionRoutesSha256": "ab8d9e3c1905036d8f8ad8fbc36aed6bcc727629a520c59ae9df121f760f8a49",
     "productionRoutesUncompressedSha256": "2b1c226a89b3d1c27cec5fe7ce467018e1b049b8ef7623e391a3c3670f444870",
-    "productionDispositionsSha256": "393e2b6a0d781649ef358fe274141b9565fb0d9dd7f2764141b613156c092eb9",
-    "productionDispositionsUncompressedSha256": "6ce74c441d4b9279391deb19d9cad344d7c3881e4468861c67c609f8ebd12e90",
+    "productionDispositionsSha256": "c870e2b2e04652edaf29563eaa2832fa891ac64d1aef974e6c26120c2d842b17",
+    "productionDispositionsUncompressedSha256": "ddefff9cf97a6da981f069d1bdc84f702ac810f8a84599c224dd4adafeb3fed2",
     "publicExportCommitSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc",
     "corpusMerkleSha256": "66b88554dcb937df4388722686bade5bc888f8fd8217bf15b593a146c6f2ceb5",
     "ironWakeSupplementSha256": "c1d15223e6e101351dba0a69b6b8352334a4e6601666bcd81e3479eb28a94b49"
@@ -26,27 +26,27 @@
   "denominators": {
     "rawRecords": 32716,
     "aliases": 4988,
-    "canonicalEntities": 25280,
-    "releasedCollectibles": 23911,
+    "canonicalEntities": 25281,
+    "releasedCollectibles": 23912,
     "unreleasedExcluded": 6,
     "internalExcluded": 2253,
     "methods": 62898,
     "claims": 57515
   },
   "stageCounters": {
-    "collected": 25280,
-    "parsed": 25280,
-    "exactIdentityMatched": 25134,
+    "collected": 25281,
+    "parsed": 25281,
+    "exactIdentityMatched": 25135,
     "claimSubstantiated": 12544,
-    "independentlyChecked": 24963,
+    "independentlyChecked": 24964,
     "disputed": 0,
     "fixed": 108,
     "rendered": 0,
     "visuallyInspected": 0,
-    "released": 24916
+    "released": 24917
   },
   "verdictCounts": {
-    "confirmed": 24963,
+    "confirmed": 24964,
     "disputed": 0,
     "reopened": 317
   },
@@ -61,11 +61,11 @@
   "beforeAfterVs87132c2": {
     "baselineCommitSha": "87132c255f4e281829244c729d9f3a34a1b51af2",
     "baselineCanonicalEntries": 25475,
-    "afterCanonicalEntries": 25280,
+    "afterCanonicalEntries": 25281,
     "baselineProductionRoutes": 59371,
     "afterProductionRoutes": 57526,
     "baselineProductionDispositions": 15937,
-    "afterProductionDispositions": 16403,
+    "afterProductionDispositions": 16404,
     "sixteenLiveExamplesMovement": [
       {
         "canonicalId": "items:/Lotus/Types/Friendly/Pets/BeastWeapons/AdarzaPetWeapon",
@@ -2204,5 +2204,5 @@
       ]
     }
   ],
-  "receiptsSha256": "53f25dde87b364140c30b7482964c62955ecc44209277149e1152085b53c8d83"
+  "receiptsSha256": "98fed195472cbd4d131875c86579a1b47420eaf0df17e3f2960c6e8b12579deb"
 }

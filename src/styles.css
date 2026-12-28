@@ -21,8 +21,8 @@
     --wf-border-input: rgba(255, 255, 255, 0.4);
     --wf-text-strong: #f3f7fb;
     --wf-text: #c5d1de;
-    --wf-text-muted: #8da0b5;
-    --wf-text-dim: #74869a;
+    --wf-text-muted: #95a8bc;
+    --wf-text-dim: #8599ad;
     --wf-text-disabled: #536170;
     --wf-accent-primary: #8c7bff;
     --wf-accent-text: #b8adff;
@@ -302,8 +302,8 @@ body,
     --wf-border-input: #768ca1;
     --wf-text-strong: #0d1421;
     --wf-text: #1e3045;
-    --wf-text-muted: #4e6880;
-    --wf-text-dim: #536d82;
+    --wf-text-muted: #435c73;
+    --wf-text-dim: #496278;
     --wf-text-disabled: #70879a;
     --wf-accent-primary: #5b4bd4;
     --wf-accent-text: #4c3abd;
@@ -313,6 +313,8 @@ body,
     --wf-selection: rgba(91, 75, 212, 0.13);
     --wf-selection-text: #25205f;
     --wf-selection-border: rgba(91, 75, 212, 0.38);
+    --wf-accent-gold: #7a4c00;
+    --wf-accent-teal: #0e5f5b;
     --wf-success: #187548;
     --wf-success-soft: rgba(34, 197, 94, 0.12);
     --wf-warning: #8a5600;
@@ -375,8 +377,8 @@ body,
     --color-slate-100: #d8e4ee;
     --color-slate-200: #e8eef4;
     --color-slate-300: #d8dfe8;
-    --color-slate-400: #4e6880;
-    --color-slate-500: #536d82;
+    --color-slate-400: #435c73;
+    --color-slate-500: #496278;
     --color-slate-600: #637d93;
     --color-slate-700: #637d93;
     --color-slate-800: #a5b9cd;
@@ -391,14 +393,14 @@ body,
     --color-cyan-500: #0e7490;
     --color-emerald-100: #064e3b;
     --color-emerald-200: #065f46;
-    --color-emerald-300: #047857;
-    --color-emerald-400: #047857;
+    --color-emerald-300: #046c4e;
+    --color-emerald-400: #046c4e;
     --color-emerald-500: #059669;
     --color-blue-200: #1e40af;
     --color-blue-300: #1d4ed8;
-    --color-blue-400: #2563eb;
-    --color-blue-500: #2563eb;
-    --color-blue-600: #2563eb;
+    --color-blue-400: #1d4ed8;
+    --color-blue-500: #1d4ed8;
+    --color-blue-600: #1d4ed8;
     --color-sky-100: #0c4a6e;
     --color-sky-200: #075985;
     --color-sky-300: #0369a1;
@@ -464,6 +466,8 @@ body,
 .theme-light .wf-preserve-dark,
 .theme-light .portau-match,
 .theme-light [class*="h-\\[72vh\\]"] {
+    --wf-accent-gold: #c9a86a;
+    --wf-accent-teal: #49c6c1;
     --color-slate-50: #f8fafc;
     --color-slate-100: #f1f5f9;
     --color-slate-200: #e2e8f0;

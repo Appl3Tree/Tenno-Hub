@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-28T03:25:02.670Z",
+  "sourceHead": "f66d189a29a4b2b05d3d1addc3980241a1de6d2d",
+  "indexHtmlSha256": "d87014b2c5aef3fc963cb551c861c52601194d71b2f4b4100aae4c9d5c8f71f4",
+  "browser": "161.0.8219.4",
+  "checks": [
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "dashboard",
+      "checked": 118,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "world-state",
+      "checked": 36,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "codex",
+      "checked": 207,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "inventory",
+      "checked": 108,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "mods",
+      "checked": 141,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "arcanes",
+      "checked": 112,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "star-chart",
+      "checked": 65,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "farming",
+      "checked": 38,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "relic-planner",
+      "checked": 770,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "build-planner",
+      "checked": 16,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "portau-solver",
+      "checked": 41,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "komi-solver",
+      "checked": 44,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "imports",
+      "checked": 17,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "settings",
+      "checked": 28,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "dark",
+      "route": "dossier",
+      "checked": 28,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "dashboard",
+      "checked": 123,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "world-state",
+      "checked": 43,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "codex",
+      "checked": 207,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "inventory",
+      "checked": 108,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "mods",
+      "checked": 141,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "arcanes",
+      "checked": 112,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "star-chart",
+      "checked": 65,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "farming",
+      "checked": 38,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "relic-planner",
+      "checked": 770,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "build-planner",
+      "checked": 16,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "portau-solver",
+      "checked": 41,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "komi-solver",
+      "checked": 44,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "imports",
+      "checked": 17,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "settings",
+      "checked": 28,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "contrast",
+      "theme": "light",
+      "route": "dossier",
+      "checked": 28,
+      "lowContrastCount": 0,
+      "lowContrast": []
+    },
+    {
+      "kind": "a11y-mode",
+      "mode": "zoom200-dark",
+      "errors": [],
+      "searchShortcutActivated": true,
+      "searchDismissedOnEscape": true,
+      "routeMetrics": [
+        {
+          "route": "dashboard",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "codex",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "inventory",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "farming",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "settings",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        }
+      ]
+    },
+    {
+      "kind": "a11y-mode",
+      "mode": "forced-colors",
+      "errors": [],
+      "searchShortcutActivated": true,
+      "searchDismissedOnEscape": true,
+      "routeMetrics": [
+        {
+          "route": "dashboard",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": true
+        },
+        {
+          "route": "codex",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": true
+        },
+        {
+          "route": "inventory",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": true
+        },
+        {
+          "route": "farming",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": true
+        },
+        {
+          "route": "settings",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": true
+        }
+      ]
+    },
+    {
+      "kind": "a11y-mode",
+      "mode": "reduced-motion-light",
+      "errors": [],
+      "searchShortcutActivated": true,
+      "searchDismissedOnEscape": true,
+      "routeMetrics": [
+        {
+          "route": "dashboard",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": true,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "codex",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": true,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "inventory",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": true,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "farming",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": true,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "settings",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": true,
+          "forcedColorsMatches": false
+        }
+      ]
+    },
+    {
+      "kind": "a11y-mode",
+      "mode": "text-spacing-dark",
+      "errors": [],
+      "searchShortcutActivated": true,
+      "searchDismissedOnEscape": true,
+      "routeMetrics": [
+        {
+          "route": "dashboard",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "codex",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "inventory",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "farming",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "settings",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        }
+      ]
+    },
+    {
+      "kind": "a11y-mode",
+      "mode": "text-spacing-light",
+      "errors": [],
+      "searchShortcutActivated": true,
+      "searchDismissedOnEscape": true,
+      "routeMetrics": [
+        {
+          "route": "dashboard",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "codex",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "inventory",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "farming",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        },
+        {
+          "route": "settings",
+          "overflowX": 0,
+          "headingVisible": true,
+          "reducedMotionMatches": false,
+          "forcedColorsMatches": false
+        }
+      ]
+    }
+  ]
+}

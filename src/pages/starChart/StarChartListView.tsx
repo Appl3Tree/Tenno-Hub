@@ -81,7 +81,10 @@ export function StarChartListView({
                                                 <span className="sr-only">Mark {group.displayName} complete</span>
                                             </label>
                                         )}
-                                        <button type="button" onClick={() => onInspectNode(id)} aria-label={`Inspect ${group.displayName} on ${planet.name}`}
+                                        <button type="button" onClick={(event) => {
+                                            event.currentTarget.focus({ preventScroll: true });
+                                            onInspectNode(id);
+                                        }} aria-label={`Inspect ${group.displayName} on ${planet.name}`}
                                             className="min-h-11 min-w-0 flex-1 rounded px-2 py-2 text-left hover:bg-[color:var(--wf-hover)] focus-visible:outline-offset-2">
                                             <span className="block break-words text-sm font-semibold text-[color:var(--wf-text-strong)]">{group.displayName}</span>
                                             <span className="flex flex-wrap gap-x-2 gap-y-0.5 text-xs text-[color:var(--wf-text-muted)]">

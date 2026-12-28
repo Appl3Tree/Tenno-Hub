@@ -59,15 +59,33 @@ function useDisclosure() {
     const panelId = useId();
     const rootRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
+    const pointerInsideRef = useRef(false);
     useEffect(() => {
-        if (!open) return;
+        if (!open) {
+            pointerInsideRef.current = false;
+            return;
+        }
         const closeOnOutsidePointer = (event: PointerEvent) => {
-            if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+            if (!rootRef.current?.contains(event.target as Node)) {
+                pointerInsideRef.current = false;
+                setOpen(false);
+            }
+        };
+        const clearPointerInside = () => {
+            pointerInsideRef.current = false;
         };
         document.addEventListener("pointerdown", closeOnOutsidePointer);
-        return () => document.removeEventListener("pointerdown", closeOnOutsidePointer);
+        window.addEventListener("pointerup", clearPointerInside);
+        window.addEventListener("pointercancel", clearPointerInside);
+        return () => {
+            pointerInsideRef.current = false;
+            document.removeEventListener("pointerdown", closeOnOutsidePointer);
+            window.removeEventListener("pointerup", clearPointerInside);
+            window.removeEventListener("pointercancel", clearPointerInside);
+        };
     }, [open]);
     function closeAndRestoreFocus() {
+        pointerInsideRef.current = false;
         triggerRef.current?.focus();
         setOpen(false);
     }
@@ -83,8 +101,15 @@ function useDisclosure() {
         },
         root: {
             ref: rootRef,
+            onPointerDownCapture: () => {
+                pointerInsideRef.current = true;
+            },
             onBlur: (event: FocusEvent<HTMLDivElement>) => {
-                if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+                if (!open) return;
+                const next = event.relatedTarget as Node | null;
+                if (next && event.currentTarget.contains(next)) return;
+                if (!next && pointerInsideRef.current) return;
+                setOpen(false);
             },
             onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
                 if (!open || event.key !== "Escape") return;

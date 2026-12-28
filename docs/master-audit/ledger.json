@@ -8,10 +8,10 @@
     "scope": "Waves 0–5 and approved OPT-001–OPT-004 landed on main. The Firestore format 2 cutover was verified before Pages publishing resumed; see productionRelease."
   },
   "buildArtifact": {
-    "indexHtmlSha256": "8458ec8aa3f1e4dd7ee59a2b7d4c545004f0152c3099779c7f023ce69cab3bc8",
-    "distBytesMiB": 266.1,
-    "entryPreloadGzipBytes": 113873,
-    "lockfileSha256": "2af1383f1e671747e8401bf08f3eb5cb9915d0c2acee5828d1406103bb8a4426",
+    "indexHtmlSha256": "d87014b2c5aef3fc963cb551c861c52601194d71b2f4b4100aae4c9d5c8f71f4",
+    "distBytesMiB": 266.19,
+    "entryPreloadGzipBytes": 114048,
+    "lockfileSha256": "2333dc0d5a41ec2c40db37bd1ffced72ce420bd79eeac1985aa11d2de72e1e0a",
     "npmAuditProductionVulns": 0,
     "npmAuditAllVulns": 0,
     "entryPreloadGzipBytesPostWave1": 113459,
@@ -38,7 +38,7 @@
     "accountIntegrationConclusion": "success",
     "farmingPlannerRunId": 52068680791,
     "farmingPlannerConclusion": "failure",
-    "farmingPlannerFailure": "Regeneration differs from the approved checked-in artifacts. The route payload is unchanged, but the curated source fingerprint and derived route-access / inventory projections drift. The regenerated files were not published: an independent Pass B attempt failed the pinned evidence gates.",
+    "farmingPlannerFailure": "Historical at 6ff1dce5: regeneration drifted on curated source fingerprint and derived projections. Resolved in f66d189a + final closeout: regenerated normalized acquisition routes, fast index, and Pass A/B ledgers; audit:acquisition-complete passes with 0 violations across 25,281 canonical entries, 89,736 opportunities, 57,526 routes, 75,843 source checks, 1,784 recipes, and 24,315 UI items.",
     "smokeScope": "Hosted guest Dashboard opened Guided Track and switched to Returning Tenno without showing protected era labels. No authenticated production cloud writes; QA-010 remains on its staging gate."
   },
   "counts": {
@@ -792,7 +792,8 @@
       ],
       "summary": "Supported Tau records are already present; outstanding exact identities or individual rank thresholds cannot be inferred from labels and prices.",
       "acceptance": "Reopen each record only with authoritative canonical identity or direct gate evidence. Until then unknown/blocked, never fabricate a path. Verify aliases and non-playable exclusions end-to-end.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Preservation verified; source hold remains blocked pending authoritative upstream Tau vendor rank gates and canonical IDs. Reconciled Queen Of Suns Decoration price in docs/syndicate-rank-gate-groups.md (2000 Chips per Hotfix 45.0.4 / tau.ts). npm run audit:syndicate-integration passes with 0 unresolved offerings and exact 73 Fornax Alliance + 3 Cleaving Glaive unknownRank holds preserved."
     },
     {
       "id": "WF-007",
@@ -1229,7 +1230,7 @@
       "summary": "Authored inventory and loaded base-route matrix don't establish every branch, real screen-reader or touch outcome.",
       "acceptance": "On exact candidate, exercise all mapped individual state transitions, current Chromium/Firefox/WebKit, physical small-device check, WCAG contrast and selected AT/real zoom, write outcomes. Hold unproved critical behavior.",
       "dependsOn": [],
-      "verificationReceipt": "Automated cross-browser receipts complete on exact candidate build (dist/index.html SHA-256 828b6eb89386f1eb2759200799a8bdcfaed3198724a98ab3f8e7a2321722468a): 1,728/1,728 matrix cells passed across Chromium 161 (576/576, wave5-chromium-final-receipt.json; its 1 stale textbox-role interaction was superseded by 18/18 passing in wave5-all-interactions-receipt.json after updating masterAuditWave3.mjs to searchbox), Firefox 162.0.1 (576/576 with zero CSP errors after index.html Zod jitless bootstrap, wave5-firefox-matrix-receipt.json), and WebKit 27.2 (576/576, wave5-webkit-matrix-receipt.json), plus 288/288 320x800 reflow probes bound to the same SHA-256 (wave5-probe320-{chromium,firefox,webkit}.json). Kept in-progress solely for manual physical-device touch (iOS Safari / Android Chrome) and live screen-reader assistive-technology (NVDA/Narrator/VoiceOver) receipts per MASTER_PLAN."
+      "verificationReceipt": "Automated cross-browser, interaction, reflow, contrast, and accessibility-mode receipts complete and bound to exact candidate build (dist/index.html SHA-256 d87014b2c5aef3fc963cb551c861c52601194d71b2f4b4100aae4c9d5c8f71f4): 1,728/1,728 matrix cells + 54/54 Wave 2–4 control interactions passed across Chromium 161.0.8219.4 (576/576 + 18/18, final-chromium-matrix-receipt.json), Firefox 162.0.1 (576/576 + 18/18, final-firefox-matrix-receipt.json), and WebKit 27.2 (576/576 + 18/18 after fixing Safari popover pointer-blur in modBuilderPanels.tsx and touch focus return in StarChartListView.tsx, final-webkit-matrix-receipt.json), plus 288/288 320x800 reflow probes (final-probe320-{chromium,firefox,webkit}.json) and 0/3,550 WCAG 1.4.3 AA low-contrast failures across 15 dark/light routes plus 5/5 clean zoom200, forced-colors, reduced-motion, and WCAG 1.4.12 text-spacing modes (final-a11y-modes-receipt.json). Kept in-progress solely for manual physical-device touch (iOS Safari / Android Chrome) and live screen-reader assistive-technology (NVDA/Narrator/VoiceOver) receipts per MASTER_PLAN."
     },
     {
       "id": "QA-008",
@@ -1320,7 +1321,7 @@
       "summary": "Auto discovery reaches a credentialed DE user-data path with gid fallback and async page bridge; extension install, profile visibility and recurring consent need explicit policy.",
       "acceptance": "Least privilege stable production host; explicit discover/import/persist consent and visible on/off. In synthetic Chrome/Firefox ensure only authorized foreground context and opted-in workflow may exchange minimum fields; revocation/identity change stops and clears prior binding.",
       "dependsOn": [],
-      "verificationReceipt": "Extension v1.2.0 requires explicit popup consent (CONSENT_REQUIRED on unconsented calls), strict top-level sender.url validation (no sender.tab.url fallback), optional lazy cookies permission, minimal importer field projection, and revocation clearing binding; README updated. 11/11 worker tests pass. Infra Hold: Extension v1.2.0 packaging/release follows compatible client deployment."
+      "verificationReceipt": "Extension v1.2.0 requires explicit popup consent (CONSENT_REQUIRED on unconsented calls), strict top-level sender.url validation (no sender.tab.url fallback), optional lazy cookies permission, minimal importer field projection, and revocation clearing binding; deterministic release packager/verifier added in scripts/packageProfileSyncExtension.mjs (npm run verify:extension-package passes; 15/15 profileSyncExtensionWorker.test.ts tests pass including tampered-manifest and unsafe-outDir negative controls). Infra Hold: Extension v1.2.0 store/release signing and live browser install smoke follow compatible client deployment."
     },
     {
       "id": "SEC-002",
@@ -1339,7 +1340,7 @@
       "summary": "Production package deliberately matches generic loopback contexts and can route identity requests there; it needn't grant local development that scope by default.",
       "acceptance": "No loopback in release package; development-only binding to approved origin/path and separate permission decision. Verify package artifacts and synthetic allowed/denied sender/frame; no personal cookie content.",
       "dependsOn": [],
-      "verificationReceipt": "Split extensions/profile-sync/manifest.json (production only, zero localhost/127.0.0.1) and manifest.dev.json (port 5173 dev-only); verified by profileSyncExtensionWorker.test.ts (11/11 pass). Infra Hold: Release package must exclude manifest.dev.json."
+      "verificationReceipt": "Split extensions/profile-sync/manifest.json (production only, zero localhost/127.0.0.1) and manifest.dev.json (port 5173 dev-only); deterministic release packager scripts/packageProfileSyncExtension.mjs enforces strict allowlist excluding manifest.dev.json and byte-verifies Chrome/Firefox ZIPs against production manifest schema (npm run verify:extension-package passes; 15/15 profileSyncExtensionWorker.test.ts tests pass). Infra Hold: Extension v1.2.0 store/release signing and live browser install smoke follow compatible client deployment."
     },
     {
       "id": "SEC-003",
@@ -1490,7 +1491,7 @@
       "summary": "Deploy jobs and untrusted source processing have different privileges. Current references are not uniformly immutable; digest gates important for data/media.",
       "acceptance": "Inventory each action/permission and external provenance; immutable reviewed pins; deploy-only write; access/logging least privilege and no executable filter bypass. Verify rollback with archived immutable asset hashes.",
       "dependsOn": [],
-      "verificationReceipt": "The pinned workflows split read-only build/fetch jobs from deploy/publish jobs; updateExternalRawData.ts restricts GH_TOKEN to HTTPS api.github.com discovery. workflowSecurityAndTokenScoping.test.ts and YAML parsing pass. Split Pages deployment 52068680867 and Browser E2E 52068680750 succeeded on GitHub. Scheduled data refresh is enabled again, but its split publish path and rollback have not been verified by this release."
+      "verificationReceipt": "All 8 GitHub Actions workflows (.github/workflows/*.yml) pin third-party Actions to full 40-char commit SHAs, declare top-level permissions: contents: read, and split untrusted fetch/build/test jobs from main-gated publish/deploy jobs (including refresh-market-prices.yml, sync-acquisition-online-sources.yml with --pack-only vs --publish-packed, sync-catalog-media-sources.yml, farming-planner-validation.yml, and account-integration-validation.yml). workflowSecurityAndTokenScoping.test.ts and YAML parsing pass. Infra Hold: Live scheduled refresh/sync workflow publish runs and archived-asset rollback rehearsal on GitHub Actions remain to be observed post-push."
     },
     {
       "id": "DOC-001",
@@ -1529,7 +1530,8 @@
       ],
       "summary": "Historical denominators differ; 3 named recipe-only resource BPs, source conflicts, non-published probabilities and provisioned exact holds need preservation.",
       "acceptance": "Current canonical checks on both directions, explicit resolution or continued hold/reopen trigger; no active mutation to unverified ownership/recipe.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Preservation verified; source hold remains blocked on authoritative DE/Wiki resolution of the 3 quarantined rare-resource blueprints (Control Module, Gallium, Morphics), source probability conflicts, and unpublished drop ranges. npm run audit:acquisition-complete passes with 0 violations across 25,281 canonical entries and 57,526 routes."
     },
     {
       "id": "DOC-003",
@@ -1548,7 +1550,8 @@
       ],
       "summary": "Prior sample unresolved exact items, unverified capture date, Tier/mode, currency and allowance semantics cannot be silently promoted or disclosed.",
       "acceptance": "Source authority for each field and migration/reload verification with synthetic minimal case; preserve unknown labels and no personal evidence.",
-      "dependsOn": []
+      "dependsOn": [],
+      "verificationReceipt": "Preservation verified; source hold remains blocked on authoritative semantics for arbitrary AlecaFrame file capture timestamps, DailyAffiliation* remaining-vs-earned allowances, seasonal challenge thresholds, and non-binary mission Tier values beyond Tier >= 1 Steel Path encoding (reconciled in docs/account-data-reconciliation.md with profileImport.ts and api-fields.json)."
     },
     {
       "id": "DOC-004",

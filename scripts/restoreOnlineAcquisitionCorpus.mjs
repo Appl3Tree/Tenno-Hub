@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -192,12 +193,121 @@ async function restoreCorpus() {
     );
 }
 
-const cmd = process.argv[2] || "restore";
-if (cmd === "--help" || cmd === "-h") {
-    console.log("Usage: node scripts/restoreOnlineAcquisitionCorpus.mjs [restore]");
-    process.exit(0);
+export function verifyLockedCorpusPack({
+    lockFilePath = LOCK_FILE,
+    packCacheDir = PACK_CACHE_DIR,
+    expectedRepository = "Appl3Tree/Tenno-Hub",
+    expectedReleaseTag = "acquisition-research-corpus-v1",
+} = {}) {
+    if (!fs.existsSync(lockFilePath)) {
+        throw new Error(`Missing corpus lock file: ${lockFilePath}`);
+    }
+    const lock = JSON.parse(fs.readFileSync(lockFilePath, "utf8"));
+    if (
+        lock?.schemaVersion !== 1 ||
+        typeof lock.packFileName !== "string" ||
+        !PACK_FILENAME_RE.test(lock.packFileName) ||
+        typeof lock.packSha256 !== "string" ||
+        !SHA256_HEX_RE.test(lock.packSha256) ||
+        typeof lock.merkleSha256 !== "string" ||
+        !SHA256_HEX_RE.test(lock.merkleSha256) ||
+        typeof lock.fileCount !== "number" ||
+        lock.fileCount <= 0 ||
+        typeof lock.packBytes !== "number" ||
+        lock.packBytes <= 0 ||
+        lock.repository !== expectedRepository ||
+        lock.releaseTag !== expectedReleaseTag
+    ) {
+        throw new Error(`Invalid corpus lock metadata in ${lockFilePath}`);
+    }
+
+    const packPath = path.join(packCacheDir, lock.packFileName);
+    if (!fs.existsSync(packPath)) {
+        throw new Error(`Missing locked corpus archive: ${packPath}`);
+    }
+    const stat = fs.lstatSync(packPath);
+    if (stat.isSymbolicLink() || !stat.isFile() || stat.size !== lock.packBytes) {
+        throw new Error(`Corpus archive size mismatch for ${packPath}: expected ${lock.packBytes}, got ${stat.size}`);
+    }
+    const actualSha = sha256Hex(fs.readFileSync(packPath));
+    if (actualSha !== lock.packSha256) {
+        throw new Error(`Corpus archive SHA-256 mismatch for ${packPath}: expected ${lock.packSha256}, got ${actualSha}`);
+    }
+
+    // List members without extracting to reject path traversal or unsafe entries.
+    const listing = execFileSync("tar", ["-ztf", packPath], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+    const members = listing.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    if (members.length === 0) {
+        throw new Error(`Corpus archive is empty: ${packPath}`);
+    }
+    for (const member of members) {
+        if (member.startsWith("/") || member.includes("..") || !SAFE_REL_MEMBER_RE.test(member)) {
+            throw new Error(`Unsafe tar member in corpus archive: ${member}`);
+        }
+    }
+
+    return { lock, packPath, memberCount: members.length };
 }
-if (cmd !== "restore") {
-    throw new Error(`Unknown command: ${cmd} (expected 'restore')`);
+
+export function publishLockedCorpusPack(options = {}) {
+    const { lock, packPath } = verifyLockedCorpusPack(options);
+    const lockAssetPath = path.join(path.dirname(packPath), CORPUS_LOCK_FILENAME);
+    fs.writeFileSync(lockAssetPath, `${JSON.stringify(lock, null, 2)}\n`, "utf8");
+
+    let releaseExists = true;
+    try {
+        execFileSync("gh", ["release", "view", lock.releaseTag, "--repo", lock.repository], { stdio: "ignore" });
+    } catch {
+        releaseExists = false;
+    }
+
+    if (!releaseExists) {
+        execFileSync(
+            "gh",
+            [
+                "release",
+                "create",
+                lock.releaseTag,
+                packPath,
+                lockAssetPath,
+                "--repo",
+                lock.repository,
+                "--title",
+                "Tenno-Hub Verified Online Acquisition Research Corpus (v1)",
+                "--notes",
+                "Immutable content-fingerprinted three-source online acquisition research corpus (DE Official Drop Tables & Patch Notes, Official Warframe Wiki, Warframe Fandom Wiki) locked by corpus-lock.v1.json.",
+            ],
+            { stdio: "inherit" },
+        );
+    } else {
+        execFileSync(
+            "gh",
+            ["release", "upload", lock.releaseTag, packPath, lockAssetPath, "--clobber", "--repo", lock.repository],
+            { stdio: "inherit" },
+        );
+    }
+
+    console.log(`Published verified online acquisition corpus ${lock.packFileName} (sha256=${lock.packSha256}) to ${lock.releaseTag}.`);
+    return lock;
 }
-await restoreCorpus();
+
+const isMain = process.argv[1] !== undefined && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+if (isMain) {
+    const cmd = process.argv[2] || "restore";
+    if (cmd === "--help" || cmd === "-h") {
+        console.log("Usage: node scripts/restoreOnlineAcquisitionCorpus.mjs [restore|publish]");
+        process.exit(0);
+    }
+    if (cmd === "restore") {
+        await restoreCorpus();
+    } else if (cmd === "publish") {
+        const lockArg = process.argv.find((a) => a.startsWith("--lock="))?.slice("--lock=".length);
+        const packDirArg = process.argv.find((a) => a.startsWith("--pack-dir="))?.slice("--pack-dir=".length);
+        publishLockedCorpusPack({
+            ...(lockArg ? { lockFilePath: path.resolve(lockArg) } : {}),
+            ...(packDirArg ? { packCacheDir: path.resolve(packDirArg) } : {}),
+        });
+    } else {
+        throw new Error(`Unknown command: ${cmd} (expected 'restore' or 'publish')`);
+    }
+}

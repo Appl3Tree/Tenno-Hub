@@ -1542,7 +1542,7 @@ async function main() {
     writeJsonAtomic(manifestPath, corpusManifest);
 
     const repoLockPath = path.join(REPO_ROOT, "scripts/data/acquisition-verification-corpus-lock.v1.json");
-    if (opts.publishRelease) {
+    const assertCompleteHarvest = (action) => {
         const requestedStatuses = [
             ...(runDe ? [["de_official", corpusManifest.providers.de_official?.status]] : []),
             ...(runWiki ? [["warframe_wiki", corpusManifest.providers.warframe_wiki?.status]] : []),
@@ -1551,17 +1551,21 @@ async function main() {
         const failed = requestedStatuses.filter(([, st]) => st !== "ok");
         if (failed.length > 0) {
             throw new Error(
-                `Refusing to publish incomplete online corpus release; failed providers: ${failed
+                `Refusing to ${action} incomplete online corpus; failed providers: ${failed
                     .map(([p, s]) => `${p}=${s}`)
                     .join(", ")}`,
             );
         }
+    };
+    if (opts.publishRelease) {
+        assertCompleteHarvest("publish");
         const lock = publishCorpusRelease({ outDir: opts.outDir });
         writeJsonAtomic(repoLockPath, lock);
         console.log(
             `[release] Published ${lock.packFileName} (sha256=${lock.packSha256}, files=${lock.fileCount}) to ${lock.releaseTag} and updated ${path.relative(REPO_ROOT, repoLockPath)}.`,
         );
     } else if (opts.packOnly || opts.writeRepoLock) {
+        if (opts.writeRepoLock) assertCompleteHarvest("write repo lock for");
         const { lock, packPath } = packCorpusArchive({ outDir: opts.outDir });
         if (opts.writeRepoLock) {
             writeJsonAtomic(repoLockPath, lock);

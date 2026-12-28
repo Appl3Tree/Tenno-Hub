@@ -13,7 +13,8 @@
     padding: 0.8rem 1rem;
     border: 1px solid rgba(126, 219, 255, 0.2);
     border-radius: 1rem;
-    background: radial-gradient(ellipse at 50% -90%, rgba(29, 150, 209, 0.22), transparent 68%), linear-gradient(115deg, #07111d, #0d1d2b 52%, #130f18);
+    background-color: #07111d;
+    background-image: radial-gradient(ellipse at 50% -90%, rgba(29, 150, 209, 0.22), transparent 68%), linear-gradient(115deg, #07111d, #0d1d2b 52%, #130f18);
     box-shadow: inset 0 1px rgba(255,255,255,0.04), 0 12px 26px rgba(0,0,0,0.2);
 }
 .portau-reset {
@@ -33,7 +34,8 @@
     padding: clamp(0.65rem, 2.5vw, 1.2rem);
     border: 1px solid rgba(90, 191, 236, 0.2);
     border-radius: 1.35rem;
-    background: radial-gradient(ellipse at 50% 48%, rgba(24, 82, 108, 0.3), transparent 70%), linear-gradient(180deg, #08131e, #0b1722 52%, #0a111c);
+    background-color: #08131e;
+    background-image: radial-gradient(ellipse at 50% 48%, rgba(24, 82, 108, 0.3), transparent 70%), linear-gradient(180deg, #08131e, #0b1722 52%, #0a111c);
     box-shadow: inset 0 1px rgba(255,255,255,0.035), 0 18px 44px rgba(0,0,0,0.22);
 }
 .portau-seat-row {
@@ -386,7 +388,8 @@
     border: 1px solid rgba(115, 196, 230, 0.17);
     border-radius: 1rem;
     padding: 0.65rem 0.9rem;
-    background: linear-gradient(112deg, rgba(8, 20, 32, 0.95), rgba(13, 30, 42, 0.9) 55%, rgba(24, 21, 31, 0.92));
+    background-color: #0b1a26;
+    background-image: linear-gradient(112deg, rgba(8, 20, 32, 0.95), rgba(13, 30, 42, 0.9) 55%, rgba(24, 21, 31, 0.92));
     box-shadow: inset 0 1px rgba(255,255,255,0.035), 0 10px 26px rgba(0,0,0,0.18);
 }
 .komi-header-copy { min-width: 0; }
@@ -409,7 +412,8 @@
     border: 1px solid rgba(120, 189, 217, 0.17);
     border-radius: 0.9rem;
     padding: 0.55rem 0.8rem;
-    background: linear-gradient(100deg, rgba(10, 29, 42, 0.95), rgba(13, 22, 34, 0.95));
+    background-color: #0b1a26;
+    background-image: linear-gradient(100deg, rgba(10, 29, 42, 0.95), rgba(13, 22, 34, 0.95));
 }
 .komi-score-seat { display: grid; grid-template-columns: 1.25rem auto 1fr; align-items: center; gap: 0 0.48rem; min-width: 0; }
 .komi-score-seat.is-house { justify-items: end; text-align: right; }
@@ -430,14 +434,14 @@
 .komi-turn-pill.is-finished { border-color: rgba(244, 199, 106, 0.48); color: #ffe3a2; background: rgba(112, 75, 20, 0.22); }
 .komi-turn-pill.is-draw { border-color: rgba(244, 199, 106, 0.62); color: #ffe3a2; background: rgba(112, 75, 20, 0.3); }
 .komi-mode-row { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; margin-bottom: 0.65rem; }
-.komi-mode-switch { display: inline-flex; gap: 0.2rem; border: 1px solid rgba(105, 180, 207, 0.18); border-radius: 999px; padding: 0.17rem; background: rgba(5, 15, 24, 0.56); }
-.komi-mode-switch button, .komi-turn-control button { border: 0; border-radius: 999px; padding: 0.32rem 0.6rem; color: #7896a5; background: transparent; font-size: 0.59rem; font-weight: 800; }
+.komi-mode-switch { display: inline-flex; gap: 0.2rem; border: 1px solid rgba(105, 180, 207, 0.18); border-radius: 999px; padding: 0.17rem; background: rgba(8, 20, 32, 0.94); }
+.komi-mode-switch button, .komi-turn-control button { border: 0; border-radius: 999px; padding: 0.32rem 0.6rem; color: #87a6b6; background: transparent; font-size: 0.59rem; font-weight: 800; }
 .komi-mode-switch button.is-active { color: #e4faff; background: rgba(38, 133, 164, 0.4); box-shadow: inset 0 0 0 1px rgba(104, 222, 249, 0.25); }
-.komi-turn-control { display: inline-flex; align-items: center; gap: 0.18rem; border: 1px solid rgba(111, 190, 215, 0.16); border-radius: 999px; padding: 0.14rem; background: rgba(5, 15, 24, 0.42); }
-.komi-turn-control > span { padding-inline: 0.4rem; color: #7f9ba9; font-size: 0.55rem; font-weight: 800; }
+.komi-turn-control { display: inline-flex; align-items: center; gap: 0.18rem; border: 1px solid rgba(111, 190, 215, 0.16); border-radius: 999px; padding: 0.14rem; background: rgba(8, 20, 32, 0.94); }
+.komi-turn-control > span { padding-inline: 0.4rem; color: #8ca8b8; font-size: 0.55rem; font-weight: 800; }
 .komi-turn-control button.is-active { color: #c5f4ff; background: rgba(28, 120, 151, 0.38); }
 .komi-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr); align-items: start; gap: 0.65rem; }
-.komi-board-panel, .komi-recommendation-card, .komi-rules-card, .komi-strategy-card { min-width: 0; border: 1px solid rgba(111, 188, 219, 0.17); border-radius: 0.95rem; background: linear-gradient(145deg, rgba(11, 26, 38, 0.96), rgba(8, 17, 28, 0.97)); box-shadow: inset 0 1px rgba(255,255,255,0.028), 0 11px 24px rgba(0,0,0,0.12); }
+.komi-board-panel, .komi-recommendation-card, .komi-rules-card, .komi-strategy-card { min-width: 0; border: 1px solid rgba(111, 188, 219, 0.17); border-radius: 0.95rem; background-color: #0b1a26; background-image: linear-gradient(145deg, rgba(11, 26, 38, 0.96), rgba(8, 17, 28, 0.97)); box-shadow: inset 0 1px rgba(255,255,255,0.028), 0 11px 24px rgba(0,0,0,0.12); }
 .komi-board-panel { padding: 0.75rem; }
 .komi-board-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.7rem; margin-bottom: 0.5rem; }
 .komi-board-panel-head h2 { margin: 0; color: #eaf8ff; font-size: 0.81rem; font-weight: 850; }

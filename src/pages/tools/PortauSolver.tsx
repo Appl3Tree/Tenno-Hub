@@ -313,7 +313,7 @@ function CardPicker(props: {
                     <span className="portau-card-edit-icon" aria-hidden="true">⌄</span>
                 </>
             ) : (
-                <span className="flex h-full flex-col items-center justify-center gap-0.5 text-[#355063]" aria-hidden="true">
+                <span className="flex h-full flex-col items-center justify-center gap-0.5 text-[#7ca2b8]" aria-hidden="true">
                     <span className="text-xl leading-none">＋</span>
                     <span className="text-[11px] font-semibold uppercase tracking-[0.08em]">Add</span>
                 </span>

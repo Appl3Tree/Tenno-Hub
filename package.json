@@ -96,7 +96,9 @@
     "verify:dist-budget": "node scripts/verifyDistSizeBudget.mjs",
     "verify:tracker": "tsx scripts/verifyProductTracker.ts",
     "verify:tracker:docs": "tsx scripts/verifyProductTracker.ts --write-docs",
-    "verify:prod-no-dev-leak": "node scripts/verifyProdNoDevLeak.mjs"
+    "verify:prod-no-dev-leak": "node scripts/verifyProdNoDevLeak.mjs",
+    "package:extension": "node scripts/packageProfileSyncExtension.mjs",
+    "verify:extension-package": "node scripts/packageProfileSyncExtension.mjs --check"
   },
   "x-script-docs": {
     "_note": "See DATA_WORKFLOW.md for the full raw-data, generated-data, and wiki-blueprint workflow.",

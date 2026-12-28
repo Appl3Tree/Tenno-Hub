@@ -62,7 +62,7 @@ Sources · [Vendor listing](https://wiki.warframe.com/w/Helamek) · [Public synd
 | Fornax Bit Decoration | 2000 Chips | Unknown |
 | Lastbloom Chip Decoration | 2000 Chips | Unknown |
 | Stolen Lastbloom Chip Decoration | 2000 Chips | Unknown |
-| Queen Of Suns Decoration | 4000 Chips | Unknown |
+| Queen Of Suns Decoration | 2000 Chips | Unknown |
 | Handful Of Bits Decoration | 8000 Chips | Unknown |
 | Handful Of Chips Decoration | 8000 Chips | Unknown |
 | Handful Of Stolen Chips Decoration | 8000 Chips | Unknown |

@@ -1,10 +1,10 @@
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS } from "../../src/domain/catalog/adversaryBlueprintWrappers";
 import { REPO_ROOT, runIndependentPassBReview, type RunPassBReviewResult } from "../runIndependentPassBReview";
 import { loadOnlineAcquisitionCorpus } from "../lib/onlineAcquisitionCorpus";
+import { sha256SourceText } from "../lib/sourceTextHash";
 import { readQuotedDropChances, readRegionalTableRoll, readRegionResourceSlot } from "../lib/validateReauditReceipts";
 
 const prefix = "items:/Lotus/";
@@ -84,7 +84,7 @@ describe("Pass B affirmative release", () => {
     ])("validates the pinned export row for %s", (id, file, token) => {
         const bytes = readFileSync(path.join(REPO_ROOT, "external/warframe-public-export-plus/raw", file));
         const record = releaseRecords(id).find((entry) => entry.provider === "public_export");
-        expect(record).toMatchObject({ contentSha256: createHash("sha256").update(bytes).digest("hex"), evidenceRole: "supports_release" });
+        expect(record).toMatchObject({ contentSha256: sha256SourceText(bytes), evidenceRole: "supports_release" });
         expect(record!.excerpt).toContain(token);
         expect(bytes.toString("utf8")).toContain(token);
         expect(failuresFor(id, releaseCode)).toEqual([]);
@@ -161,7 +161,7 @@ describe("Pass B affirmative release", () => {
             );
             expect(record).toMatchObject({
                 provider: "public_export",
-                contentSha256: createHash("sha256").update(bytes).digest("hex"),
+                contentSha256: sha256SourceText(bytes),
                 evidenceRole: "supports_release",
                 section: file,
                 locator: `${file}#${id.slice(prefix.length - "/Lotus/".length)}`,
@@ -199,8 +199,8 @@ describe("Pass B adversary delivery identity", () => {
     it("checks the exact recipe keys without using them as release evidence for a blueprint", () => {
         const file = "ExportRecipes.json";
         const bytes = readFileSync(path.join(REPO_ROOT, "external/warframe-public-export-plus/raw", file));
-        const contentSha256 = createHash("sha256").update(bytes).digest("hex");
-        const text = bytes.toString("utf8");
+        const contentSha256 = sha256SourceText(bytes);
+        const text = bytes.toString("utf8").replace(/\r\n/g, "\n");
         for (const { wrapperId, parentWeaponId } of deliveries) {
             const { claims, passA, providerChecks, verifiedTradable } = receiptFor(wrapperId);
             const recipe = providerChecks.find(({ evidenceId }) => evidenceId === `check:public_export:delivery-wrapper:${wrapperId}`);

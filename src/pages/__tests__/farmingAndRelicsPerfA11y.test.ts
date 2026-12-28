@@ -26,6 +26,7 @@ vi.mock("../../lib/useVaultTraderData", () => ({ useVaultTraderData: () => null 
 vi.mock("../../lib/useWorldStateData", async (importOriginal) => ({
     ...await importOriginal<typeof worldStateHooks>(),
     useWorldStateData: () => worldState,
+    useWorldStateSnapshot: () => ({ data: worldState, error: null, fetchedAt: null, isLoading: false, refresh: async () => {} }),
 }));
 vi.mock("../../lib/warframeMarket", async (importOriginal) => ({
     ...await importOriginal<typeof market>(),

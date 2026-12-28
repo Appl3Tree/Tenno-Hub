@@ -1,8 +1,13 @@
 /// <reference lib="es2024.promise" />
 
+import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import productionManifest from "../../../extensions/profile-sync/manifest.json";
 import developmentManifest from "../../../extensions/profile-sync/manifest.dev.json";
+// @ts-expect-error Packaging script is plain ESM JavaScript.
+import { RELEASE_EXTENSION_FILES, stageProfileSyncRelease, verifyProfileSyncReleaseDir } from "../../../scripts/packageProfileSyncExtension.mjs";
 
 const PLAYER_ID = "51c925bd1a4d80502e000046";
 const OTHER_PLAYER_ID = "51c925bd1a4d80502e000047";
@@ -33,7 +38,7 @@ async function startWorker({
     apiName = "chrome",
 } = {}) {
     const fetch = vi.fn<typeof globalThis.fetch>(async () => profileResponse());
-    const cookies = { get: vi.fn(async (_details: { url: string; name: string }): Promise<Record<string, unknown> | null> => null) };
+    const cookies = { get: vi.fn<(_details: { url: string; name: string }) => Promise<Record<string, unknown> | null>>(async () => null) };
     const permissions = { contains: vi.fn(async () => false) };
     const storage = {
         async get(key: string) { return { [key]: structuredClone(data[key]) }; },
@@ -357,5 +362,46 @@ describe("Tenno Hub official profile extension", () => {
         await expect(restarted.send(PROFILE)).resolves.toMatchObject({ ok: true });
         await expect(restarted.send(PROFILE, SECOND_TAB)).resolves.toMatchObject({ ...cooldown, retryAt: start + 2 * COOLDOWN_MS });
         expect(restarted.fetch).toHaveBeenCalledTimes(2);
+    });
+
+    it("stages a clean v1.2.0 release package without manifest.dev.json or loopback origins and rejects tampered artifacts", () => {
+        const tmpDir = mkdtempSync(path.join(os.tmpdir(), "tenno-hub-ext-test-"));
+        try {
+            const staged = stageProfileSyncRelease(tmpDir);
+            expect(staged.ok).toBe(true);
+            expect(staged.manifest.version).toBe("1.2.0");
+            expect(staged.files.map((f: { file: string }) => f.file).sort()).toEqual([...RELEASE_EXTENSION_FILES].sort());
+
+            // Negative control 1: leaking manifest.dev.json into the release package must fail verification.
+            cpSync(
+                path.resolve(process.cwd(), "extensions/profile-sync/manifest.dev.json"),
+                path.join(tmpDir, "manifest.dev.json"),
+            );
+            const withDev = verifyProfileSyncReleaseDir(tmpDir);
+            expect(withDev.ok).toBe(false);
+            expect(withDev.errors.some((e: string) => e.includes("manifest.dev.json"))).toBe(true);
+            rmSync(path.join(tmpDir, "manifest.dev.json"));
+
+            // Negative control 2: injecting a loopback origin into manifest.json must fail verification.
+            const tampered = structuredClone(productionManifest);
+            tampered.content_scripts[0].matches.push("http://localhost:5173/Tenno-Hub/*");
+            writeFileSync(path.join(tmpDir, "manifest.json"), JSON.stringify(tampered, null, 2), "utf8");
+            const withLoopback = verifyProfileSyncReleaseDir(tmpDir);
+            expect(withLoopback.ok).toBe(false);
+            expect(withLoopback.errors.some((e: string) => /loopback/i.test(e))).toBe(true);
+
+            // Negative control 3: promoting cookies into mandatory permissions must fail verification.
+            const mandatoryCookies = structuredClone(productionManifest);
+            mandatoryCookies.permissions.push("cookies");
+            writeFileSync(path.join(tmpDir, "manifest.json"), JSON.stringify(mandatoryCookies, null, 2), "utf8");
+            const withCookies = verifyProfileSyncReleaseDir(tmpDir);
+            expect(withCookies.ok).toBe(false);
+            expect(withCookies.errors.some((e: string) => /permissions/i.test(e))).toBe(true);
+
+            // Negative control 4: refusing to overwrite an existing directory outside dist-extension/ or tmpdir.
+            expect(() => stageProfileSyncRelease(path.resolve(process.cwd(), "extensions/profile-sync"))).toThrow(/Refusing to overwrite/i);
+        } finally {
+            rmSync(tmpDir, { recursive: true, force: true });
+        }
     });
 });

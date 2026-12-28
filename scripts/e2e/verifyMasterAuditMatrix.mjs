@@ -59,7 +59,8 @@ const server = createServer(async (req, res) => {
 });
 await new Promise(resolveListen => server.listen(0, '127.0.0.1', resolveListen));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const base = `${origin}/Tenno-Hub/`;
+const buildId = index.toString('utf8').match(/<meta name="wfpt-build-id" content="([^"]+)"/)?.[1];
+const base = buildId ? `${origin}/Tenno-Hub/?version=${encodeURIComponent(buildId)}` : `${origin}/Tenno-Hub/`;
 const receipt = {
     sourceHead: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     indexHtmlSha256: sha256(index),

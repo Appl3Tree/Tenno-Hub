@@ -325,7 +325,23 @@ async function support({ page, visit, importPack, seed, assetRequests }) {
 }
 
 async function buildPlanner({ page, context, base }) {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    let clipboardGranted = true;
+    try {
+        await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    } catch {
+        clipboardGranted = false;
+        await context.addInitScript(() => {
+            let buffered = '';
+            Object.defineProperty(Navigator.prototype, 'clipboard', {
+                get: () => ({
+                    writeText: async (text) => { buffered = String(text); },
+                    readText: async () => buffered,
+                }),
+                configurable: true,
+            });
+        });
+    }
+    void clipboardGranted;
     const payload = {
         v: 2, w: BRATON_PRIME, a: 0, wr: 21, mr: 18, c: true, e: true,
         sp: ['madurai', 'vazarin'], stp: '', exp: 'naramon',

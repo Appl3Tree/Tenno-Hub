@@ -76,6 +76,8 @@ describe("semantic theme contrast", () => {
             const surfaces = [
                 ["canvas", canvas],
                 ["panel", panel],
+                ["surface-2", composite(parseColor(getToken(block, "--wf-surface-2")), canvas)],
+                ["surface-strong", composite(parseColor(getToken(block, "--wf-surface-strong")), panel)],
                 ["dialog", composite(parseColor(getToken(block, "--wf-surface-dialog")), canvas)],
                 ["input", composite(parseColor(getToken(block, "--wf-surface-input")), canvas)],
             ] as const;
@@ -86,6 +88,8 @@ describe("semantic theme contrast", () => {
                 "--wf-text-dim",
                 "--wf-accent-text",
                 "--wf-accent-primary",
+                "--wf-accent-gold",
+                "--wf-accent-teal",
                 "--wf-success",
                 "--wf-warning",
                 "--wf-danger",
@@ -118,6 +122,21 @@ describe("semantic theme contrast", () => {
             const selectionSurface = composite(parseColor(getToken(block, "--wf-selection")), panel);
             const selectionText = parseColor(getToken(block, "--wf-selection-text"));
             expect(contrastRatio(selectionText, selectionSurface), `${themeName} selection`).toBeGreaterThanOrEqual(4.5);
+        });
+
+        it(`${themeName} gold and teal accents meet WCAG AA on soft badge tints and inverted notification badges`, () => {
+            const gold = parseColor(getToken(block, "--wf-accent-gold"));
+            const teal = parseColor(getToken(block, "--wf-accent-teal"));
+            const warningSoftOnCanvas = composite(parseColor(getToken(block, "--wf-warning-soft")), canvas);
+            const warningSoftOnPanel = composite(parseColor(getToken(block, "--wf-warning-soft")), panel);
+            const infoSoftOnCanvas = composite(parseColor(getToken(block, "--wf-info-soft")), canvas);
+            const infoSoftOnPanel = composite(parseColor(getToken(block, "--wf-info-soft")), panel);
+
+            expect(contrastRatio(gold, warningSoftOnCanvas), `${themeName} --wf-accent-gold on warning-soft/canvas`).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(gold, warningSoftOnPanel), `${themeName} --wf-accent-gold on warning-soft/panel`).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(teal, infoSoftOnCanvas), `${themeName} --wf-accent-teal on info-soft/canvas`).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(teal, infoSoftOnPanel), `${themeName} --wf-accent-teal on info-soft/panel`).toBeGreaterThanOrEqual(4.5);
+            expect(contrastRatio(canvas, gold), `${themeName} --wf-bg-app on --wf-accent-gold badge`).toBeGreaterThanOrEqual(4.5);
         });
     }
 

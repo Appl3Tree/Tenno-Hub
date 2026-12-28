@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 dist-benchmark
+dist-extension
 *.local
 .jython_cache
 tmp/

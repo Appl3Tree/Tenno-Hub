@@ -1,6 +1,8 @@
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { sha256SourceText } from "../lib/sourceTextHash";
+
+const normalizeLf = (text: string) => text.replace(/\r\n/g, "\n");
 import { beforeAll, describe, expect, it } from "vitest";
 import { evaluateCatalogRecordEligibility } from "../../src/domain/catalog/acquisitionEligibility";
 import { getNonPlayableRecordInfo, isRecordUnresolvedReleaseHold } from "../../src/domain/catalog/unreleasedCatalogRecords";
@@ -378,7 +380,7 @@ describe("pinned affirmative release corroboration", () => {
         const evidence = expectRelease(agent, "ExportEnemies.json:agent-to-avatar");
         const raw = readFileSync(new URL("ExportEnemies.json", exportFolder));
         expect(evidence.scanAvatarPath).toBe(avatar.gamePath);
-        expect(evidence.record.contentSha256).toBe(createHash("sha256").update(raw).digest("hex"));
+        expect(evidence.record.contentSha256).toBe(sha256SourceText(raw));
         expect(evidence.record.excerpt).toContain(`"STANDARD": "${avatar.gamePath}"`);
         expect(evidence.record.excerpt).toContain('"codexScansRequired": 5');
         const direct = expectRelease(avatar, "ExportEnemies.json");
@@ -388,11 +390,11 @@ describe("pinned affirmative release corroboration", () => {
     });
 
     it.each(resourceObjects)("binds %s to the independently published Object Codex roster", (identity, name) => {
-        const raw = readFileSync(new URL("ExportCodex.json", exportFolder), "utf8");
+        const raw = normalizeLf(readFileSync(new URL("ExportCodex.json", exportFolder), "utf8"));
         const module = corpus.getLuaModule("warframe_wiki", "Module:Codex/data")!;
         const { record } = expectRelease(identity, "ExportCodex.json");
         expect(record).toMatchObject({ revision: `commit:${exportPin.sourceCommitSha}`,
-            contentSha256: createHash("sha256").update(raw).digest("hex"), excerpt: expect.stringContaining(identity.gamePath) });
+            contentSha256: sha256SourceText(raw), excerpt: expect.stringContaining(identity.gamePath) });
         expect(raw).toContain(record.excerpt);
         expect(record.limitations[0]).toContain(`${module.permanentUrl} (Module:Codex/data#Object.["${name}"]`);
         expect(record.limitations[0]).toContain(module.sha256);
@@ -586,7 +588,7 @@ describe("pinned affirmative release corroboration", () => {
 
     it("matches a past bait blueprint by its named material row, not the built bait's current purchase", () => {
         const { record } = expectRelease(murkrayBait, "ExportRecipes.json");
-        expect(readFileSync(new URL("ExportRecipes.json", exportFolder), "utf8")).toContain(record.excerpt);
+        expect(normalizeLf(readFileSync(new URL("ExportRecipes.json", exportFolder), "utf8"))).toContain(record.excerpt);
         expect(record.limitations[0]).toContain("Fisher Hai-Luk sold reusable bait blueprints");
         expect(record.limitations[0]).toContain("{{Resource|Tralok Eyes}} (5)");
         expect(index.find({ ...murkrayBait, displayName: "Murkray Bait" }).kind).toBe("unverified");
@@ -594,7 +596,7 @@ describe("pinned affirmative release corroboration", () => {
 
     it("verifies the exact craft output separately from the listed blueprint", () => {
         const { record } = expectRelease(enkausBarrel, "ExportResources.json");
-        expect(readFileSync(new URL("ExportResources.json", exportFolder), "utf8")).toContain(record.excerpt);
+        expect(normalizeLf(readFileSync(new URL("ExportResources.json", exportFolder), "utf8"))).toContain(record.excerpt);
         expect(record.limitations[0]).toContain("Enkaus Barrel Blueprint");
         expect(index.find({ ...enkausBarrel, displayName: "Enkaus Stock" }).kind).toBe("unverified");
     });
@@ -882,10 +884,10 @@ describe("pinned affirmative release corroboration", () => {
     it.each(bryskoComponents)("binds the exact nested recipe and published blueprint of $displayName", (identity) => {
         const { record } = expectRelease(identity, "ExportRecipes_en.json");
         const recipePath = identity.gamePath.replace(/Component$/, "Blueprint");
-        const officialBytes = readFileSync(exportRecipePath, "utf8");
+        const officialBytes = normalizeLf(readFileSync(exportRecipePath, "utf8"));
         expect(record).toMatchObject({
             provider: "public_export", locator: `ExportRecipes_en.json#${recipePath}`,
-            contentSha256: createHash("sha256").update(officialBytes).digest("hex"),
+            contentSha256: sha256SourceText(officialBytes),
         });
         expect(JSON.parse(record.excerpt)).toMatchObject({ uniqueName: recipePath, resultType: identity.gamePath });
         expect(officialBytes).toContain(record.excerpt);
@@ -1253,7 +1255,7 @@ describe("non-exact release matches", () => {
     ] as const)("requires real publication of the exact exported form: %s", (identity, source, field, quote) => {
         const { record, alias } = expectRelease(identity, source);
         expect(alias).toBe(identity.gamePath);
-        expect(readFileSync(new URL(source, exportFolder), "utf8")).toContain(record.excerpt);
+        expect(normalizeLf(readFileSync(new URL(source, exportFolder), "utf8"))).toContain(record.excerpt);
         expect(record.excerpt).toContain(field);
         expect(record.limitations[0]).toContain(quote);
     });

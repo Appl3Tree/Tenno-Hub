@@ -2668,6 +2668,7 @@ const PREREQUISITE_GATE_QUOTES: Readonly<Record<string, { title: string; pattern
     system_railjack_intrinsics: { title: "Railjack/Intrinsics", pattern: /Players can access their Intrinsics via the \[\[Dry Dock\]\] console/ },
     system_railjack_market_acquired: { title: "Railjack/Main", pattern: /purchasing the \[\[Starter Railjack Bundle\]\] in the \[\[Market\]\] for \{\{pc\|175\}\}, containing a fully built Railjack/ },
     system_railjack_owned: { title: "Rising Tide", pattern: /Players can enter the completed Railjack and inspect its interior/ },
+    system_railjack_reliquary_drive_installed: { title: "Rising Tide", pattern: /With the Void Key recovered, the Tenno inserts it into the Reliquary Drive, making the Railjack fully operational\./ },
     system_rank30_warframe_eligible: { title: "Sortie", pattern: /Only rank 30 Warframes or a \[\[Mastery Rank\]\] 30 player whose Warframe has been \[\[Polarization\|polarized\]\] once can be used in Sorties/ },
     activity_circuit_completed: { title: "The Steel Path", pattern: /\[\[The Circuit\]\]\) in normal mode/ },
     activity_circuit_steel_path: { title: "The Steel Path", pattern: /\[\[The Circuit\]\] has its own set of Steel Path rewards/ },
