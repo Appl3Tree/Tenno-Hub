@@ -69,11 +69,11 @@
       "deferred": 1
     },
     "byState": {
-      "verified": 68,
+      "verified": 69,
       "in-progress": 1,
       "blocked": 3,
       "deferred": 1,
-      "verified-client-infra-hold": 5
+      "verified-client-infra-hold": 4
     }
   },
   "items": [
