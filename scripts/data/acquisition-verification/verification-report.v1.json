@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-28T18:05:20.740Z",
+  "generatedAtUtc": "2026-12-28T19:19:44.423Z",
   "generator": "scripts/buildAcquisitionVerificationLedgers.ts",
   "fingerprints": {
     "canonicalInventorySha256": "5767ad74c56c8b19520e195940307eca9bf61a9faa602ce38f492f9e122be528",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUtc": "2026-12-28T18:06:25.985Z",
+  "generatedAtUtc": "2026-12-28T19:21:06.689Z",
   "passAResearcherId": "AcquisitionBlindResearcher/PassA-v2",
   "passBReviewerId": "IndependentAcquisitionChallenger/PassB-v2",
   "ruleVersion": "reaudit-pass-b-v2.6.0",
@@ -9,7 +9,7 @@
   "fingerprints": {
     "inputFingerprintSha256": "c1c66aae07c4d5d200dec733df30a096e9a9be6f93aadaf2bd0d64dc60249594",
     "canonicalInventorySha256": "5767ad74c56c8b19520e195940307eca9bf61a9faa602ce38f492f9e122be528",
-    "passAFindingsSha256": "c250c34449287ebd61aad0edc6b4500470d6ce9f9ad5f06a2b69b78b63e25017",
+    "passAFindingsSha256": "e0ac41052bcdc5e3042718ed4b56b3708f834c40826d12cb784308a1dabc5bd1",
     "corpusLockSha256": "73e020fabffd4e9178c10a4c443fb66e206fc21472ac3e9c075025cdc8de2f1f",
     "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
     "deDropTablesPublishedDate": "16 December, 2026",
@@ -2204,5 +2204,5 @@
       ]
     }
   ],
-  "receiptsSha256": "ac126725f9c5b17c5823350bbcfc742a8eba47a11ba2fe65d786cd585b7063c0"
+  "receiptsSha256": "9f7c5e30968b26f724e0d5301c71f3255e508f8e8d6f0ac37d25b614c056666e"
 }
