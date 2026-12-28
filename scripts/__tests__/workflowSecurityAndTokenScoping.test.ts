@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { afterEach, describe, expect, it, vi } from "vitest";
 // @ts-expect-error Pure ESM helper script.
 import { verifyLockedCorpusPack } from "../restoreOnlineAcquisitionCorpus.mjs";
-import { fetchExternalRawDataText } from "../updateExternalRawData";
+import { computeGitBlobSha1, fetchExternalRawDataText } from "../updateExternalRawData";
 
 const apiRoot = "https://api.github.com/repos/WFCD/warframe-items";
 
@@ -50,6 +50,11 @@ describe("external data refresh credentials", () => {
 
         expect(fetch.mock.calls.map(([input, init]) => [input, new Headers(init?.headers).get("authorization")]))
             .toEqual([[url, null]]);
+    });
+
+    it("matches git hash-object blob SHA-1 for exact local reuse verification", () => {
+        expect(computeGitBlobSha1(Buffer.from('{"ok":true}\n', "utf8")))
+            .toBe("31bc455f9ac760b644a6afae1be19e4392a79094");
     });
 });
 

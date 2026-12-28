@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -216,7 +217,7 @@ export async function fetchExternalRawDataText(
         Accept: "application/vnd.github+json, application/json, text/plain, */*",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
     };
-    const maxAttempts = 3;
+    const maxAttempts = 5;
     let lastError: Error | undefined;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
         try {
@@ -242,7 +243,8 @@ export async function fetchExternalRawDataText(
             lastError = cause;
             if (attempt === maxAttempts) break;
         }
-        await new Promise((resolve) => setTimeout(resolve, attempt * 300));
+        const backoffMs = Math.min(8_000, 500 * (2 ** (attempt - 1)));
+        await new Promise((resolve) => setTimeout(resolve, backoffMs));
     }
     throw new Error(`${purpose} failed after ${maxAttempts} attempts: ${lastError?.message ?? "unknown network error"} (URL: ${url})`);
 }
@@ -300,6 +302,33 @@ function buildDownloadUrl(config: DatasetConfig, treeSha: string, file: Discover
     return `${config.rawCommitRoot}/${treeSha}/${encodedPath}`;
 }
 
+const GIT_BLOB_SHA_RE = /^[0-9a-f]{40}$/i;
+
+export function computeGitBlobSha1(bytes: Buffer): string {
+    return createHash("sha1")
+        .update(`blob ${bytes.byteLength}\0`)
+        .update(bytes)
+        .digest("hex");
+}
+
+async function readReusableLocalBlob(filePath: string, expectedSha?: string): Promise<string | null> {
+    if (!expectedSha || !GIT_BLOB_SHA_RE.test(expectedSha)) return null;
+    if (!(await pathExists(filePath))) return null;
+    const bytes = await readFile(filePath);
+    if (computeGitBlobSha1(bytes) === expectedSha.toLowerCase()) {
+        return bytes.toString("utf8");
+    }
+    // Windows checkouts may store LF upstream blobs with CRLF; match exact LF-normalized blob too.
+    if (bytes.includes(0x0d)) {
+        const text = bytes.toString("utf8");
+        const lfBytes = Buffer.from(text.replaceAll("\r\n", "\n"), "utf8");
+        if (computeGitBlobSha1(lfBytes) === expectedSha.toLowerCase()) {
+            return text;
+        }
+    }
+    return null;
+}
+
 async function readCurrentJsonInfo(filePath: string): Promise<ReturnType<typeof inspectJsonText> | null> {
     if (!(await pathExists(filePath))) return null;
     return inspectJsonText(path.basename(filePath), await readFile(filePath, "utf8"));
@@ -311,8 +340,10 @@ async function downloadInventory(
     files: DiscoveredJsonFile[],
 ): Promise<Map<string, { raw: string; url: string; info: ReturnType<typeof inspectJsonText> }>> {
     const downloaded = new Map<string, { raw: string; url: string; info: ReturnType<typeof inspectJsonText> }>();
+    const hasRawOverride = Boolean(process.env[config.rawBaseEnv]);
     let nextIndex = 0;
-    const workerCount = Math.min(5, files.length);
+    let reusedCount = 0;
+    const workerCount = Math.min(3, files.length);
 
     const workers = Array.from({ length: workerCount }, async () => {
         while (true) {
@@ -320,11 +351,16 @@ async function downloadInventory(
             if (index >= files.length) return;
             const file = files[index]!;
             const url = buildDownloadUrl(config, treeSha, file);
-            let raw: string;
-            try {
-                raw = await fetchExternalRawDataText(url, `${config.label} ${file.name}`, "download");
-            } catch (error) {
-                throw new Error(`${config.label} failed to download ${file.name} from ${url}: ${(error as Error).message}`);
+            const localPath = path.join(config.targetDir, file.name);
+            let raw: string | null = hasRawOverride ? null : await readReusableLocalBlob(localPath, file.sha);
+            if (raw !== null) {
+                reusedCount += 1;
+            } else {
+                try {
+                    raw = await fetchExternalRawDataText(url, `${config.label} ${file.name}`, "download");
+                } catch (error) {
+                    throw new Error(`${config.label} failed to download ${file.name} from ${url}: ${(error as Error).message}`);
+                }
             }
             let info: ReturnType<typeof inspectJsonText>;
             try {
@@ -358,6 +394,9 @@ async function downloadInventory(
     const results = await Promise.allSettled(workers);
     const failed = results.find((result): result is PromiseRejectedResult => result.status === "rejected");
     if (failed) throw failed.reason;
+    if (reusedCount > 0) {
+        console.log(`  reused ${reusedCount}/${files.length} byte-verified local blob(s) matching Git tree SHA`);
+    }
     return downloaded;
 }
 
