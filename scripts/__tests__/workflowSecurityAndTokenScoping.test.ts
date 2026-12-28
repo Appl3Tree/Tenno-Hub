@@ -62,7 +62,7 @@ type Permissions = Record<string, "read" | "write" | "none">;
 type Step = { uses?: string; with?: Record<string, unknown> };
 type Workflow = {
     permissions: Permissions;
-    jobs: Record<string, { needs?: string | string[]; permissions?: Permissions; steps: Step[] }>;
+    jobs: Record<string, { if?: string; needs?: string | string[]; permissions?: Permissions; steps: Step[] }>;
 };
 
 // Reuse the YAML parser installed with the repo's ESLint dependencies.
@@ -125,6 +125,8 @@ describe("Pages and refresh workflow security", () => {
         const { jobs } = refresh.workflow;
         expect(deploy.workflow.jobs.deploy?.needs).toBe("build");
         expect(jobs["deploy-pages"]?.needs).toEqual(["fetch-and-validate", "publish-snapshot"]);
+        expect(jobs["deploy-pages"]?.if).toContain("needs.publish-snapshot.result == 'success'");
+        expect(jobs["deploy-pages"]?.if).not.toContain("needs.publish-snapshot.result == 'skipped'");
         expect(jobs["publish-snapshot"]?.needs).toBe("fetch-and-validate");
 
         const uploads = jobs["fetch-and-validate"]?.steps.filter(({ uses }) => uses?.startsWith("actions/upload-artifact@"));

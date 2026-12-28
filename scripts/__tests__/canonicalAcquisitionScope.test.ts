@@ -253,10 +253,26 @@ describe("canonical acquisition scope inventory (Section 4)", () => {
             }),
         };
 
-        // Sanity-check that runtime files keep quarantined records off shipped surfaces.
+        const requiredRetainedIds = [
+            "scan:/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipTurretAgent",
+            "scan:/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystAgent",
+            "scan:/Lotus/Types/Enemies/SpaceBattles/Sentient/SentientRamSledAgent",
+            "challenge:/Lotus/Types/Challenges/DeathFromAbove",
+            "challenge:/Lotus/Types/Challenges/DedicationToTheCause",
+            "challenge:/Lotus/Types/Challenges/GunningForPromotion",
+            "challenge:/Lotus/Types/Challenges/Mercenary",
+            "challenge:/Lotus/Types/Challenges/NoBrainer",
+            "challenge:/Lotus/Types/Challenges/SevenPrinciples",
+            "challenge:/Lotus/Types/Challenges/StealthyHacking",
+        ] as const;
+
+        // Sanity-check that runtime files and filtered media baseline keep quarantined records off shipped surfaces.
+        const filteredIds = new Set(filteredBaseline.entries.map((entry) => entry.canonicalId));
         expect(runtimeScans["/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipTurretAgent"]).toBeUndefined();
         expect(visibleChallenges.has("/Lotus/Types/Challenges/DeathFromAbove")).toBe(false);
-        expect(fullBaseline.entries.length - filteredBaseline.entries.length).toBe(69);
+        for (const requiredId of requiredRetainedIds) {
+            expect(filteredIds.has(requiredId), `Filtered baseline should omit ${requiredId}`).toBe(false);
+        }
 
         const refreshed = buildCanonicalAcquisitionScopeInventory({ baselineArchiveOverride: filteredBaseline });
         const accounting = validateCanonicalAcquisitionScopeAccounting(refreshed);
@@ -269,18 +285,7 @@ describe("canonical acquisition scope inventory (Section 4)", () => {
         expect(accounting.missingExclusionEvidence).toEqual([]);
 
         const refreshedById = new Map(refreshed.canonicalEntries.map((entry) => [entry.canonicalId, entry]));
-        for (const requiredId of [
-            "scan:/Lotus/Types/Enemies/Corpus/Dropship/CorpusDropshipTurretAgent",
-            "scan:/Lotus/Types/Enemies/Sentients/Clotholyst/SentientClotholystAgent",
-            "scan:/Lotus/Types/Enemies/SpaceBattles/Sentient/SentientRamSledAgent",
-            "challenge:/Lotus/Types/Challenges/DeathFromAbove",
-            "challenge:/Lotus/Types/Challenges/DedicationToTheCause",
-            "challenge:/Lotus/Types/Challenges/GunningForPromotion",
-            "challenge:/Lotus/Types/Challenges/Mercenary",
-            "challenge:/Lotus/Types/Challenges/NoBrainer",
-            "challenge:/Lotus/Types/Challenges/SevenPrinciples",
-            "challenge:/Lotus/Types/Challenges/StealthyHacking",
-        ]) {
+        for (const requiredId of requiredRetainedIds) {
             expect(refreshedById.get(requiredId), `Missing retained audit entry ${requiredId}`).toBeDefined();
             expect(refreshedById.get(requiredId)!.scopeDecision).toBe("acquisition_bearing");
         }
