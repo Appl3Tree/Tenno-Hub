@@ -4,7 +4,7 @@
   "baselineCommitSha": "0552192621f053bcdec10bbf5691245371027041",
   "deployedPagesBuildId": "ad15602a",
   "upstreamCommits": {
-    "warframeItems": "a4ee6215fd471469ecf33df14d62a720bea37d61",
+    "warframeItems": "4d46e71468a7cfe91509d440ea385f4c455c7587",
     "publicExportPlus": "8ca032d0c3379476c8623d7361ad057a569d0ecc"
   },
   "fullInventoryArchive": "scripts/data/catalog-media/baseline-entry-inventory.v1.json.gz",

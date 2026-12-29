@@ -47042,7 +47042,9 @@
     "category": "Honoria",
     "productCategory": null,
     "type": "Honorium",
-    "tags": [],
+    "tags": [
+      "TennoGen"
+    ],
     "masteryReq": null,
     "masterable": false,
     "tradable": false,
@@ -62032,7 +62034,7 @@
     "name": "Dabormu",
     "category": "Melee",
     "productCategory": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "tags": [],
     "masteryReq": 14,
     "masterable": true,
@@ -70559,7 +70561,7 @@
     "name": "Dual Viciss",
     "category": "Melee",
     "productCategory": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "tags": [
       "Scaldra"
     ],
@@ -72253,7 +72255,7 @@
     "name": "Ekhein",
     "category": "Melee",
     "productCategory": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "tags": [
       "Entrati"
     ],
@@ -133425,7 +133427,7 @@
     "productCategory": null,
     "type": "Honorium",
     "tags": [
-      "Event"
+      "Miscellaneous"
     ],
     "masteryReq": null,
     "masterable": false,
@@ -148796,7 +148798,7 @@
     "name": "Mk1-Bo",
     "category": "Melee",
     "productCategory": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "tags": [
       "Tenno"
     ],
@@ -148824,7 +148826,7 @@
     "name": "Mk1-Furax",
     "category": "Melee",
     "productCategory": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "tags": [
       "Grineer"
     ],
@@ -179098,7 +179100,7 @@
     "name": "Paracesis",
     "category": "Melee",
     "productCategory": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "tags": [
       "Orokin"
     ],
@@ -185199,7 +185201,7 @@
     "name": "Prisma Skana",
     "category": "Melee",
     "productCategory": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "tags": [
       "Prisma",
       "Baro"
@@ -186556,7 +186558,7 @@
     "name": "Prova",
     "category": "Melee",
     "productCategory": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "tags": [
       "Corpus"
     ],
@@ -186582,7 +186584,7 @@
     "name": "Prova Vandal",
     "category": "Melee",
     "productCategory": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "tags": [
       "Corpus",
       "Vandal"
@@ -188783,7 +188785,7 @@
     "name": "Rain & Shine",
     "category": "Melee",
     "productCategory": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "tags": [],
     "masteryReq": 14,
     "masterable": true,
@@ -189442,7 +189444,7 @@
     "name": "Rauta Prime",
     "category": "Primary",
     "productCategory": "LongGuns",
-    "type": "Rifle",
+    "type": "Shotgun",
     "tags": [
       "Prime"
     ],
@@ -196637,7 +196639,7 @@
     "name": "Ruvox",
     "category": "Melee",
     "productCategory": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "tags": [
       "Incarnon",
       "Entrati"
@@ -235588,7 +235590,7 @@
     "name": "Venato",
     "category": "Melee",
     "productCategory": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "tags": [
       "Tenno",
       "Sentient"

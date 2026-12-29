@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
-  "generatedAtUtc": "2026-12-28T19:21:06.689Z",
+  "generatedAtUtc": "2026-12-29T16:42:33.389Z",
   "passAResearcherId": "AcquisitionBlindResearcher/PassA-v2",
   "passBReviewerId": "IndependentAcquisitionChallenger/PassB-v2",
   "ruleVersion": "reaudit-pass-b-v2.6.0",
   "priorAuditInvalidated": true,
   "baselineCommitSha": "87132c255f4e281829244c729d9f3a34a1b51af2",
   "fingerprints": {
-    "inputFingerprintSha256": "c1c66aae07c4d5d200dec733df30a096e9a9be6f93aadaf2bd0d64dc60249594",
-    "canonicalInventorySha256": "5767ad74c56c8b19520e195940307eca9bf61a9faa602ce38f492f9e122be528",
-    "passAFindingsSha256": "e0ac41052bcdc5e3042718ed4b56b3708f834c40826d12cb784308a1dabc5bd1",
+    "inputFingerprintSha256": "53db7a3c9ea25f286e56ae92032d3d44c0770c8a6194a5d5f495730cde6336ad",
+    "canonicalInventorySha256": "325b64f0db45121c1645a9c99a306000c5060fd4b6400daf4dfd96bcbcfad953",
+    "passAFindingsSha256": "f435ebf198502c7de1ddbef616cbb19c4d7631e2071dc30120922fa6d216fedc",
     "corpusLockSha256": "73e020fabffd4e9178c10a4c443fb66e206fc21472ac3e9c075025cdc8de2f1f",
     "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
     "deDropTablesPublishedDate": "16 December, 2026",
     "warframeWikiUniverseSha256": "43f4bd13b0e588b4509a1f7811b1770b4d70e72698e1a258c8a613af85a283f7",
     "fandomWikiUniverseSha256": "74cad2e3269169ce2183637880ed1c658735f3d6267922c564acdf829969f366",
-    "productionRoutesSha256": "ab8d9e3c1905036d8f8ad8fbc36aed6bcc727629a520c59ae9df121f760f8a49",
-    "productionRoutesUncompressedSha256": "2b1c226a89b3d1c27cec5fe7ce467018e1b049b8ef7623e391a3c3670f444870",
+    "productionRoutesSha256": "db2fe002dc1ee9986918df93dd8741c6f86bf1d472ca64d09ebe3e672d9f636e",
+    "productionRoutesUncompressedSha256": "bd97b19beff332138f631a836a57399cba71e5d1d4628d5db5075213e77b6bc6",
     "productionDispositionsSha256": "707db87f994fb1219a5dbfb26e626c54e4fba7f145abd5c0ea6aa33314f56b2c",
     "productionDispositionsUncompressedSha256": "28955ad37b7749d69b528d1958e65c3bda626ef4e8868f80c9f6b978a7eb9061",
     "publicExportCommitSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc",
@@ -2204,5 +2204,5 @@
       ]
     }
   ],
-  "receiptsSha256": "9f7c5e30968b26f724e0d5301c71f3255e508f8e8d6f0ac37d25b614c056666e"
+  "receiptsSha256": "478dc61c42c586f7c616efc8b307a8907a9bd597ac15940eedb66684c52354aa"
 }

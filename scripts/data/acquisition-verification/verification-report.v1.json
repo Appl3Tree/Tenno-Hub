@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-28T19:19:44.423Z",
+  "generatedAtUtc": "2026-12-29T16:41:35.260Z",
   "generator": "scripts/buildAcquisitionVerificationLedgers.ts",
   "fingerprints": {
-    "canonicalInventorySha256": "5767ad74c56c8b19520e195940307eca9bf61a9faa602ce38f492f9e122be528",
+    "canonicalInventorySha256": "325b64f0db45121c1645a9c99a306000c5060fd4b6400daf4dfd96bcbcfad953",
     "independentInventorySha256": "33b9bdf379bb9a54570376c89b6ec75c1dcc41328cd69bb002f6c4b828a15d14",
     "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
     "deDropTablesPublishedDate": "16 December, 2026",
     "warframeWikiUniverseSha256": "43f4bd13b0e588b4509a1f7811b1770b4d70e72698e1a258c8a613af85a283f7",
     "fandomWikiUniverseSha256": "74cad2e3269169ce2183637880ed1c658735f3d6267922c564acdf829969f366",
-    "productionRoutesSha256": "ab8d9e3c1905036d8f8ad8fbc36aed6bcc727629a520c59ae9df121f760f8a49",
+    "productionRoutesSha256": "db2fe002dc1ee9986918df93dd8741c6f86bf1d472ca64d09ebe3e672d9f636e",
     "productionDispositionsSha256": "707db87f994fb1219a5dbfb26e626c54e4fba7f145abd5c0ea6aa33314f56b2c",
     "productionDispositionsUncompressedSha256": "28955ad37b7749d69b528d1958e65c3bda626ef4e8868f80c9f6b978a7eb9061"
   },
@@ -43,8 +43,8 @@
       "supports": 3598,
       "contradicts": 0,
       "historical_only": 0,
-      "searched_no_match": 1074,
-      "outside_scope": 20608,
+      "searched_no_match": 1069,
+      "outside_scope": 20613,
       "missing_article": 0,
       "access_failed": 0
     },
@@ -52,18 +52,18 @@
       "supports": 16488,
       "contradicts": 72,
       "historical_only": 3889,
-      "searched_no_match": 4588,
+      "searched_no_match": 4591,
       "outside_scope": 56,
-      "missing_article": 187,
+      "missing_article": 184,
       "access_failed": 0
     },
     "fandom_wiki": {
       "supports": 9091,
       "contradicts": 182,
       "historical_only": 3043,
-      "searched_no_match": 11425,
+      "searched_no_match": 11430,
       "outside_scope": 562,
-      "missing_article": 977,
+      "missing_article": 972,
       "access_failed": 0
     }
   },

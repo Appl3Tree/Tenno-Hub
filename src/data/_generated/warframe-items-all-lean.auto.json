@@ -28998,7 +28998,7 @@
       {
         "name": "Heavy Slam Attack",
         "damage": {
-          "electricity": 378
+          "electricity": 390
         },
         "crit_chance": 24,
         "crit_mult": 2,
@@ -224020,7 +224020,11 @@
     "type": "Honorium",
     "imageName": "GenericHonoriaIcon.png",
     "tradable": false,
-    "description": "An Honoria for your profile."
+    "description": "An Honoria for your profile.",
+    "wikiaUrl": "https://wiki.warframe.com/w/Honoria#By_Tenno,_For_Tenno",
+    "tags": [
+      "TennoGen"
+    ]
   },
   {
     "uniqueName": "/Lotus/Upgrades/Mods/Immortal/AntivirusOneMod",
@@ -289225,7 +289229,7 @@
     "tradable": false,
     "description": "Flaunting ceremonial beauty, this arch gun flak cannon is even more devastating than its standard issue counterpart.",
     "wikiaThumbnail": "https://wiki.warframe.com/images/CorvasPrime.png?290fd",
-    "wikiaUrl": "https://wiki.warframe.com/w/Corvas_Prime_(Atmosphere)",
+    "wikiaUrl": "https://wiki.warframe.com/w/Corvas_Prime",
     "masteryReq": 14,
     "vaulted": true,
     "vaultDate": "2024-01-17",
@@ -300868,7 +300872,7 @@
     "uniqueName": "/Lotus/Weapons/Sentients/SentEntTonfa/SentEntTonfaWeapon",
     "name": "Dabormu",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "isPrime": false,
     "imageName": "SentEntTonfaWeapon.png",
     "introduced": {
@@ -306462,7 +306466,6 @@
     "releaseDate": "2012-12-18",
     "tradable": false,
     "description": "This short blade weapon forged using dark metals has limited range but comes out fast.",
-    "wikiaThumbnail": "https://wiki.warframe.com/images/DarkDagger.png?7fd23",
     "wikiaUrl": "https://wiki.warframe.com/w/Dark_Dagger",
     "masteryReq": 2,
     "damage": {
@@ -325514,9 +325517,9 @@
       {
         "name": "Dokrahm Strike",
         "damage": {
-          "impact": 46.4,
+          "impact": 46.35,
           "slash": 154.5,
-          "puncture": 108.1
+          "puncture": 108.15
         },
         "crit_chance": 18,
         "crit_mult": 2,
@@ -337847,7 +337850,7 @@
     "uniqueName": "/Lotus/Weapons/Lasria/LasGooSickle/LasGooSicklePlayerWeapon",
     "name": "Dual Viciss",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "isPrime": false,
     "imageName": "LasGooSickle.png",
     "introduced": {
@@ -345217,7 +345220,7 @@
     "uniqueName": "/Lotus/Weapons/Thanotech/EntSphereHammer/EntSphereHammer",
     "name": "Ekhein",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "isPrime": false,
     "imageName": "EntSphereHammer.png",
     "introduced": {
@@ -374953,7 +374956,7 @@
       {
         "name": "Heavy Slam Attack",
         "damage": {
-          "electricity": 750
+          "electricity": 690
         },
         "crit_chance": 12,
         "crit_mult": 1.6,
@@ -435053,7 +435056,7 @@
       {
         "name": "Slam Attack",
         "damage": {
-          "impact": 702
+          "impact": 468
         },
         "crit_chance": 19,
         "crit_mult": 2.5,
@@ -435064,7 +435067,7 @@
       {
         "name": "Heavy Slam Attack",
         "damage": {
-          "blast": 1170
+          "blast": 702
         },
         "crit_chance": 19,
         "crit_mult": 2.5,
@@ -659331,7 +659334,7 @@
       {
         "name": "Slam Attack",
         "damage": {
-          "impact": 240
+          "impact": 422
         },
         "crit_chance": 19,
         "crit_mult": 2.1,
@@ -659342,7 +659345,7 @@
       {
         "name": "Heavy Slam Attack",
         "damage": {
-          "blast": 360
+          "blast": 633
         },
         "crit_chance": 19,
         "crit_mult": 2.1,
@@ -667581,7 +667584,7 @@
     "description": "An Honoria for your profile.",
     "wikiaUrl": "https://wiki.warframe.com/w/Honoria#Make_Your_Own_Fate",
     "tags": [
-      "Event"
+      "Miscellaneous"
     ]
   },
   {
@@ -736187,7 +736190,7 @@
     "uniqueName": "/Lotus/Weapons/MK1Series/MK1Bo",
     "name": "Mk1-Bo",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "isPrime": false,
     "imageName": "Bo.png",
     "introduced": {
@@ -736396,7 +736399,7 @@
     "uniqueName": "/Lotus/Weapons/MK1Series/MK1Furax",
     "name": "Mk1-Furax",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "isPrime": false,
     "imageName": "Furax.png",
     "introduced": {
@@ -863015,7 +863018,7 @@
     "uniqueName": "/Lotus/Weapons/Orokin/BallasSword/BallasSwordWeapon",
     "name": "Paracesis",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "isPrime": false,
     "imageName": "BallasSword.png",
     "introduced": {
@@ -912663,7 +912666,7 @@
     "uniqueName": "/Lotus/Weapons/VoidTrader/PrismaSkana",
     "name": "Prisma Skana",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "isPrime": false,
     "imageName": "PrismaSkana.png",
     "introduced": {
@@ -917814,7 +917817,7 @@
     "uniqueName": "/Lotus/Weapons/ClanTech/Energy/ElectroProd",
     "name": "Prova",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "isPrime": false,
     "imageName": "Prova.png",
     "introduced": {
@@ -918275,7 +918278,7 @@
     "uniqueName": "/Lotus/Weapons/ClanTech/Energy/VandalElectroProd",
     "name": "Prova Vandal",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "isPrime": false,
     "imageName": "ProvaVandal.png",
     "introduced": {
@@ -932799,7 +932802,7 @@
     "uniqueName": "/Lotus/Weapons/Sentients/SentEntBryskoFists/SentEntBryskoFistWeaponPlayer",
     "name": "Rain & Shine",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "isPrime": false,
     "imageName": "SentEntBryskoFistWeapon.png",
     "introduced": {
@@ -935989,7 +935992,7 @@
     "uniqueName": "/Lotus/Weapons/Tenno/LongGuns/PrimeRauta/PrimeRauta",
     "name": "Rauta Prime",
     "category": "Primary",
-    "type": "Rifle",
+    "type": "Shotgun",
     "isPrime": true,
     "imageName": "RautaPrime.png",
     "introduced": {
@@ -980807,7 +980810,7 @@
     "uniqueName": "/Lotus/Weapons/Thanotech/EntFistIncarnon/EntFistIncarnon",
     "name": "Ruvox",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "isPrime": false,
     "imageName": "EntFistIncarnon.png",
     "introduced": {
@@ -984759,7 +984762,6 @@
     "releaseDate": "2026-04-08",
     "tradable": false,
     "description": "Voruna Prime's signature axe is adorned with Orokin gold. She personally ensured that the former owners would have no further use for it.",
-    "wikiaThumbnail": "https://wiki.warframe.com/images/SarofangPrime.png?a466a",
     "wikiaUrl": "https://wiki.warframe.com/w/Sarofang_Prime",
     "masteryReq": 16,
     "vaulted": false,
@@ -985133,7 +985135,6 @@
     "releaseDate": "2016-08-19",
     "tradable": false,
     "description": "Makes sweeping cuts punctuated by bursts of heavy gunfire.",
-    "wikiaThumbnail": "https://wiki.warframe.com/images/Sarpa.png?5a43c",
     "wikiaUrl": "https://wiki.warframe.com/w/Sarpa",
     "masteryReq": 8,
     "polarities": [
@@ -1043399,7 +1043400,7 @@
       {
         "name": "Slam Attack",
         "damage": {
-          "toxin": 168
+          "toxin": 336
         },
         "crit_chance": 16,
         "crit_mult": 2.4,
@@ -1105518,7 +1105519,7 @@
       {
         "name": "Heavy Slam Attack",
         "damage": {
-          "blast": 522
+          "blast": 591
         },
         "crit_chance": 21,
         "crit_mult": 1.9,
@@ -1185214,7 +1185215,7 @@
     "uniqueName": "/Lotus/Weapons/Sentients/SentJointedScythe/SentJointedScytheWeapon",
     "name": "Venato",
     "category": "Melee",
-    "type": "Rifle",
+    "type": "Melee",
     "isPrime": false,
     "imageName": "SentJointedScytheWeapon.png",
     "introduced": {
@@ -1185231,7 +1185232,6 @@
     "releaseDate": "2021-12-15",
     "tradable": false,
     "description": "Caliban’s signature scythe, forged from a limb wrenched off a fallen Eidolon centuries ago. 50% increased Melee Combo Counter Chance when wielded by Caliban.",
-    "wikiaThumbnail": "https://wiki.warframe.com/images/Venato.png?56f40",
     "wikiaUrl": "https://wiki.warframe.com/w/Venato",
     "masteryReq": 9,
     "damage": {
@@ -1185773,7 +1185773,6 @@
     "releaseDate": "2025-08-26",
     "tradable": false,
     "description": "Fashioned from the willingly donated bone of the Sentient Ur-Hatho and embellished by Orokin luxurator Sembik Vol, Venato Prime was to be wielded against 'common enemies' of the united peoples – had any ever emerged from the darkness beyond Tau.",
-    "wikiaThumbnail": "https://wiki.warframe.com/images/VenatoPrime.png?eb0e1",
     "wikiaUrl": "https://wiki.warframe.com/w/Venato_Prime",
     "masteryReq": 14,
     "vaulted": false,
@@ -1217319,7 +1217318,7 @@
       {
         "name": "Slam Attack",
         "damage": {
-          "impact": 500
+          "impact": 540
         },
         "crit_chance": 26,
         "crit_mult": 3.2,
@@ -1248861,7 +1248860,7 @@
         "status_chance": 40,
         "speed": 1,
         "charge_time": 0.6,
-        "shot_type": "Hitscan"
+        "shot_type": "Hit-Scan"
       },
       {
         "name": "Incarnon Form Radial Attack",
@@ -1249523,7 +1249522,7 @@
         "status_chance": 40,
         "speed": 1,
         "charge_time": 0.6,
-        "shot_type": "Hitscan"
+        "shot_type": "Hit-Scan"
       },
       {
         "name": "Incarnon Form Radial Attack",
