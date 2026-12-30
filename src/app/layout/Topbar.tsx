@@ -937,14 +937,14 @@ export default function Topbar() {
                                             <button
                                                 type="button"
                                                 onClick={() => window.location.reload()}
-                                                className="min-h-9 rounded-md border border-current/40 px-2.5 py-1 text-xs font-semibold hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                className="min-h-9 rounded-md border border-current/40 px-2.5 py-1 text-xs font-semibold hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                             >
                                                 Reload page
                                             </button>
                                             <a
                                                 href={extensionZipUrl}
                                                 download={PROFILE_EXTENSION_ZIP_FILENAME}
-                                                className="inline-flex min-h-9 items-center rounded-md border border-current/40 px-2.5 py-1 text-xs font-semibold hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                className="inline-flex min-h-9 items-center rounded-md border border-current/40 px-2.5 py-1 text-xs font-semibold hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                             >
                                                 Download v{PROFILE_EXTENSION_VERSION} .zip
                                             </a>

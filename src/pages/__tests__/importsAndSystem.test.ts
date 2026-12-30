@@ -502,12 +502,12 @@ describe("Imports & Backups", () => {
                         new MessageEvent("message", {
                             source: window,
                             origin: window.location.origin,
-                            data: {
-                                type: "tenno-hub:profile-extension-result",
-                                requestId: payload.requestId,
-                                ok: false,
-                                error: "Extension context invalidated.",
-                            },
+                        data: {
+                            type: "tenno-hub:profile-extension-result",
+                            requestId: payload.requestId,
+                            ok: false,
+                            error: "The extension was reloaded or updated. Refresh this Tenno Hub tab and try again.",
+                        },
                         }),
                     );
                 });
@@ -523,6 +523,7 @@ describe("Imports & Backups", () => {
         });
         const alertBox = popover.querySelector('[role="alert"]')!;
         expect(alertBox.textContent).toContain("The extension was reloaded or updated. Refresh this Tenno Hub tab and try again.");
+        expect(alertBox.textContent).not.toContain("Extension sync failed:");
         expect(alertBox.textContent).not.toContain("..");
         expect(button("Reload page", alertBox)).toBeDefined();
     });

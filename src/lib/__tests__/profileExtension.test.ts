@@ -125,8 +125,17 @@ describe("profileExtension browser bridge", () => {
         expect(formatProfileExtensionError(new Error("Extension context invalidated."))).toBe(
             "The extension was reloaded or updated. Refresh this Tenno Hub tab and try again.",
         );
+        expect(formatProfileExtensionError("The extension was reloaded or updated. Refresh this Tenno Hub tab and try again.")).toBe(
+            "The extension was reloaded or updated. Refresh this Tenno Hub tab and try again.",
+        );
         expect(formatProfileExtensionError("Open the Tenno Hub Profile Sync extension and select Allow profile sync.")).toBe(
             "Open the Tenno Hub Profile Sync extension and select Allow profile sync.",
+        );
+        expect(formatProfileExtensionError("Enter your Warframe Account ID manually, or enable the cookie fallback in the extension.")).toBe(
+            "Enter your Warframe Account ID manually, or enable the cookie fallback in the extension.",
+        );
+        expect(formatProfileExtensionError("Sign in to https://www.warframe.com in this browser or enter your Warframe Account ID manually.")).toBe(
+            "Sign in to https://www.warframe.com in this browser or enter your Warframe Account ID manually.",
         );
         expect(formatProfileExtensionError(new Error("HTTP 503 Service Unavailable."))).toBe(
             "Extension sync failed: HTTP 503 Service Unavailable.",

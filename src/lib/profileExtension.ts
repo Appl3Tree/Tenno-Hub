@@ -172,10 +172,19 @@ export function formatProfileExtensionError(error: unknown): string {
     if (!cleaned) {
         return "Extension sync failed. Reload this page or use Imports → Profile JSON.";
     }
-    if (/context invalidated/i.test(cleaned) || /could not reach the tenno hub profile sync extension/i.test(cleaned)) {
+    if (
+        /context invalidated/i.test(cleaned)
+        || /reloaded or updated|refresh this tenno hub tab/i.test(cleaned)
+        || /could not reach the tenno hub profile sync extension/i.test(cleaned)
+    ) {
         return "The extension was reloaded or updated. Refresh this Tenno Hub tab and try again.";
     }
-    if (/allow profile sync|consent/i.test(cleaned)) {
+    if (
+        /allow profile sync|consent/i.test(cleaned)
+        || /enter your warframe account id manually/i.test(cleaned)
+        || /sign in to https:\/\/www\.warframe\.com/i.test(cleaned)
+        || /automatic sync is limited to once every/i.test(cleaned)
+    ) {
         return `${cleaned}.`;
     }
     if (/timed out waiting/i.test(cleaned)) {
