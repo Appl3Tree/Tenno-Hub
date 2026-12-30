@@ -8,15 +8,19 @@
         body { width: 19rem; margin: 1rem; font: 0.875rem/1.5 system-ui, sans-serif; }
         h1 { font-size: 1rem; }
         button { padding: 0.4rem 0.6rem; }
+        #account-detection { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
     </style>
     <script type="module" src="popup.js"></script>
 </head>
 <body>
     <h1>Tenno Hub Profile Sync</h1>
-    <p>Allow Tenno Hub to look up your Account ID using your Warframe sign-in and import your gameplay profile. Turn off sync below at any time.</p>
+    <p>Allow Tenno Hub to import your official Warframe gameplay profile on demand. Turn off sync below at any time.</p>
     <p id="consent-status" role="status">Checking sync permission…</p>
     <button type="button" id="consent" disabled>Allow profile sync</button>
-    <button type="button" id="cookie-fallback" hidden>Enable cookie fallback</button>
-    <p id="cookie-status" role="status"></p>
+    <section id="account-detection" hidden>
+        <p>Optional Account ID detection reads only the 24-character <code>gid</code> Account ID cookie from <code>warframe.com</code> while you are signed in to https://www.warframe.com in this browser. Or enter your Account ID manually in Tenno Hub without granting cookie access.</p>
+        <button type="button" id="account-detection-button">Enable Account ID detection</button>
+        <p id="account-detection-status" role="status"></p>
+    </section>
 </body>
 </html>

@@ -26,6 +26,7 @@ import { getStorageScope, getStorageScopeEpoch, subscribeStorageScope } from "..
 import { assertFileSizeWithinImportLimit, assertTextWithinImportLimit } from "../lib/importBounds";
 import type { UserStateV2 } from "../domain/models/userState";
 import { parseProfileImportText, parseWarframeStatApiProfile, type ProfileImportResult } from "../utils/profileImport";
+import { WarframeAccountIdHelpDisclosure } from "../components/WarframeAccountIdHelp";
 
 const AlecaFrameImport = lazy(() => import("../components/AlecaFrameImport"));
 type ProfileApplyResult = { ok: boolean; error?: string };
@@ -537,7 +538,7 @@ export default function Imports() {
                                         type="text"
                                         value={accountIdDraft}
                                         onChange={(e) => changeAccountDraft(e.target.value)}
-                                        placeholder="Enter your 24-character Account ID"
+                                        placeholder="24-character hex ID (not username)"
                                         className="mt-1.5 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none"
                                     />
                                 </label>
@@ -556,6 +557,8 @@ export default function Imports() {
                                     </span>
                                 </div>
                             </div>
+
+                            <WarframeAccountIdHelpDisclosure />
 
                             <div className="flex flex-wrap items-center gap-2">
                                 <WorkspaceAction
@@ -647,7 +650,7 @@ export default function Imports() {
                 {id === "profile-json" && activeSource === id && (
                     <WorkspaceSection
                         title="Official Profile JSON Import"
-                        subtitle="Step 1: Open your platform's getProfileViewingData endpoint. Step 2: Upload or paste JSON to review diffs. Step 3: Apply."
+                        subtitle="Fetch with Profile Sync or open the official profile for your Account ID and platform. If you already have a profile file, upload or paste it below without entering an ID."
                     >
                         <div className="space-y-4 [&_button]:min-h-11 [&_input[type=text]]:min-h-11 [&_select]:min-h-11">
                             <div className="grid gap-3 sm:grid-cols-2">
@@ -657,7 +660,7 @@ export default function Imports() {
                                         type="text"
                                         value={accountIdDraft}
                                         onChange={(e) => changeAccountDraft(e.target.value)}
-                                        placeholder="Enter your Account ID"
+                                        placeholder="24-character hex ID (not username)"
                                         className="mt-1.5 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none"
                                     />
                                 </label>
@@ -675,6 +678,8 @@ export default function Imports() {
                                 </label>
                             </div>
 
+                            <WarframeAccountIdHelpDisclosure />
+
                             <div className="flex flex-wrap items-center gap-2">
                                 {extensionInstalled ? (
                                     <WorkspaceAction
@@ -682,31 +687,19 @@ export default function Imports() {
                                         disabled={jsonBusy}
                                         onClick={() => { void handleFetchOfficialProfileViaExtension(); }}
                                     >
-                                        {jsonBusy ? "Fetching official profile…" : `Fetch Official Profile (${selectedEndpoint.label})`}
+                                        {jsonBusy ? "Fetching official profile…" : accountIdDraft.trim() ? `Fetch Official Profile (${selectedEndpoint.label})` : `Detect Account ID & Fetch (${selectedEndpoint.label})`}
                                     </WorkspaceAction>
                                 ) : null}
-                                <a
-                                    href="https://www.warframe.com/api/user-data"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)]"
-                                >
-                                    Find Account ID (warframe.com) ↗
-                                </a>
                                 {officialProfileUrl ? (
                                     <a
                                         href={officialProfileUrl}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)]"
+                                        className="inline-flex min-h-11 items-center rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)]"
                                     >
                                         Open Official Profile JSON ({selectedEndpoint.label})
                                     </a>
-                                ) : (
-                                    <span className="text-xs text-[color:var(--wf-text-dim)]">
-                                        Sign in to warframe.com only to copy your Warframe user_id for import (no Tenno-Hub sign-in needed), or upload/paste a file directly below.
-                                    </span>
-                                )}
+                                ) : null}
                                 <WorkspaceAction onClick={() => jsonFileRef.current?.click()} disabled={jsonBusy}>
                                     Upload Profile File (.json / .html)
                                 </WorkspaceAction>

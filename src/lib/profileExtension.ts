@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from "react";
 import { getStorageScope, getStorageScopeEpoch, subscribeStorageScope } from "../store/scopedStorageCore";
 import { assertTextWithinImportLimit } from "./importBounds";
+import { version } from "../../extensions/profile-sync/manifest.json";
 
-export const PROFILE_EXTENSION_VERSION = "1.2.0";
+export const PROFILE_EXTENSION_VERSION = version;
 export const PROFILE_EXTENSION_ZIP_FILENAME = `tenno-hub-profile-sync-v${PROFILE_EXTENSION_VERSION}.zip`;
 
 export function getProfileExtensionZipUrl(): string {
@@ -433,7 +434,7 @@ function makeRequestId(override?: string): string {
     return `req-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-/** Ask the installed extension to detect the user's Warframe Account ID (user-data / gid cookie). */
+/** Ask the installed extension to detect the user's Warframe Account ID via the optional warframe.com gid cookie permission. */
 export function detectAccountIdViaExtension(options?: {
     timeoutMs?: number;
     requestId?: string;

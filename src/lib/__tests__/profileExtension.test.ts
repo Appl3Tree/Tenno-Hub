@@ -120,7 +120,7 @@ describe("profileExtension browser bridge", () => {
     it("keeps extension ZIP version aligned with manifest.json and formats bridge errors cleanly", () => {
         expect(PROFILE_EXTENSION_VERSION).toBe(productionManifest.version);
         expect(PROFILE_EXTENSION_ZIP_FILENAME).toBe(`tenno-hub-profile-sync-v${productionManifest.version}.zip`);
-        expect(getProfileExtensionZipUrl()).toMatch(/\/downloads\/tenno-hub-profile-sync-v1\.2\.0\.zip$/);
+        expect(getProfileExtensionZipUrl()).toBe(`${import.meta.env.BASE_URL}downloads/tenno-hub-profile-sync-v${productionManifest.version}.zip`);
 
         expect(formatProfileExtensionError(new Error("Extension context invalidated."))).toBe(
             "The extension was reloaded or updated. Refresh this Tenno Hub tab and try again.",
@@ -131,8 +131,8 @@ describe("profileExtension browser bridge", () => {
         expect(formatProfileExtensionError("Open the Tenno Hub Profile Sync extension and select Allow profile sync.")).toBe(
             "Open the Tenno Hub Profile Sync extension and select Allow profile sync.",
         );
-        expect(formatProfileExtensionError("Enter your Warframe Account ID manually, or enable the cookie fallback in the extension.")).toBe(
-            "Enter your Warframe Account ID manually, or enable the cookie fallback in the extension.",
+        expect(formatProfileExtensionError("Enter your Warframe Account ID manually, or open the extension and select Enable Account ID detection.")).toBe(
+            "Enter your Warframe Account ID manually, or open the extension and select Enable Account ID detection.",
         );
         expect(formatProfileExtensionError("Sign in to https://www.warframe.com in this browser or enter your Warframe Account ID manually.")).toBe(
             "Sign in to https://www.warframe.com in this browser or enter your Warframe Account ID manually.",

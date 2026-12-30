@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Tenno Hub Profile Sync",
   "short_name": "Tenno Hub Sync",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Optional Tenno Hub companion that imports your Warframe gameplay profile on demand after you grant consent.",
   "icons": {
     "16": "icons/icon-16.png",

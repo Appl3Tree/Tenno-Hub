@@ -8,7 +8,7 @@ import { makeDefaultState } from "../../store/progressPack";
 import { setStorageScope, storageKey } from "../../store/scopedStorageCore";
 import { useTrackerStore } from "../../store/store";
 import Topbar from "../../app/layout/Topbar";
-import { _resetProfileExtensionDetectionForTests } from "../../lib/profileExtension";
+import { PROFILE_EXTENSION_VERSION, PROFILE_EXTENSION_ZIP_FILENAME, _resetProfileExtensionDetectionForTests } from "../../lib/profileExtension";
 import Diagnostics from "../Diagnostics";
 import Imports from "../Imports";
 import Settings from "../Settings";
@@ -474,24 +474,29 @@ describe("Imports & Backups", () => {
         const wsBtn = button(/WarframeStatus \(PC only\)/, popover) as HTMLButtonElement;
         expect(wsBtn.disabled).toBe(true);
 
-        // No GitHub links anywhere in the profile popover; direct .zip download is exposed
+        // No GitHub links or defunct warframe.com/api/user-data links anywhere in the profile popover; direct .zip download is exposed
         const anchors = Array.from(popover.querySelectorAll("a"));
         expect(anchors.some((a) => a.href.includes("github.com"))).toBe(false);
-        const zipLinks = anchors.filter((a) => a.getAttribute("download") === "tenno-hub-profile-sync-v1.2.0.zip");
+        expect(anchors.some((a) => a.href.includes("/api/user-data"))).toBe(false);
+        expect(anchors.some((a) => a.getAttribute("href") === "https://www.warframe.com/")).toBe(true);
+        expect(popover.textContent).toContain("24-character hex string");
+        expect(popover.textContent).toContain("gid");
+        expect(popover.textContent).toContain("Enable Account ID detection");
+        const zipLinks = anchors.filter((a) => a.getAttribute("download") === PROFILE_EXTENSION_ZIP_FILENAME);
         expect(zipLinks.length).toBeGreaterThanOrEqual(1);
-        expect(zipLinks[0].getAttribute("href")).toMatch(/downloads\/tenno-hub-profile-sync-v1\.2\.0\.zip$/);
+        expect(zipLinks[0].getAttribute("href")).toContain(`downloads/${PROFILE_EXTENSION_ZIP_FILENAME}`);
 
-        // Simulate an outdated v1.1.0 extension responding and throwing Extension context invalidated.
+        // Simulate an outdated v1.2.0 extension responding and throwing Extension context invalidated.
         await act(async () => {
             window.dispatchEvent(
                 new MessageEvent("message", {
                     source: window,
                     origin: window.location.origin,
-                    data: { type: "tenno-hub:profile-extension-pong", version: "1.1.0" },
+                    data: { type: "tenno-hub:profile-extension-pong", version: "1.2.0" },
                 }),
             );
         });
-        expect(popover.textContent).toContain("Extension update available (v1.2.0).");
+        expect(popover.textContent).toContain(`Extension update available (v${PROFILE_EXTENSION_VERSION}).`);
 
         const origPostMessage = window.postMessage.bind(window);
         vi.spyOn(window, "postMessage").mockImplementation((message: unknown, targetOrigin: unknown) => {
@@ -526,6 +531,32 @@ describe("Imports & Backups", () => {
         expect(alertBox.textContent).not.toContain("Extension sync failed:");
         expect(alertBox.textContent).not.toContain("..");
         expect(button("Reload page", alertBox)).toBeDefined();
+    });
+
+    it("provides accurate gid Account ID guidance on Imports and Settings without defunct api/user-data links", async () => {
+        await render(createElement(Imports));
+        // WarframeStatus tab
+        expect(container.textContent).toContain("How to find your Warframe Account ID");
+        expect(Array.from(container.querySelectorAll("a")).some((a) => a.href.includes("/api/user-data"))).toBe(false);
+
+        // Profile JSON tab
+        await act(async () => button("Profile JSON").click());
+        expect(container.textContent).toContain("How to find your Warframe Account ID");
+        expect(container.textContent).toContain("gid");
+        expect(container.textContent).not.toContain("user_id");
+        expect(Array.from(container.querySelectorAll("a")).some((a) => a.href.includes("/api/user-data"))).toBe(false);
+        expect(Array.from(container.querySelectorAll("a")).some((a) => a.getAttribute("download") === PROFILE_EXTENSION_ZIP_FILENAME)).toBe(true);
+
+        await unmount();
+
+        // Settings Troubleshooting tab
+        await render(createElement(Settings));
+        await act(async () => button("Troubleshooting").click());
+        expect(container.textContent).toContain("Account ID help");
+        expect(container.textContent).toContain("24-character hex string");
+        expect(container.textContent).toContain("gid");
+        expect(container.textContent).not.toContain("If support asks");
+        expect(Array.from(container.querySelectorAll("a")).some((a) => a.href.includes("/api/user-data"))).toBe(false);
     });
 });
 

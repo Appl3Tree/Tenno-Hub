@@ -106,7 +106,7 @@ describe("Tenno Hub official profile extension", () => {
         await onPageMessage({ source: fakeWindow, origin, data: { type: "tenno-hub:profile-extension-revoke-consent", requestId: "revoke-1" } });
 
         expect(posted).toEqual([
-            { type: "tenno-hub:profile-extension-pong", version: "1.2.0" },
+            { type: "tenno-hub:profile-extension-pong", version: productionManifest.version },
             expect.objectContaining({ type: "tenno-hub:profile-extension-result", requestId: "fetch-1", ok: false, code: "CONSENT_REQUIRED" }),
             expect.objectContaining({ type: "tenno-hub:profile-extension-get-consent-status-result", requestId: "status-1", ok: true, consented: true }),
             expect.objectContaining({ type: "tenno-hub:profile-extension-revoke-consent-result", requestId: "revoke-1", ok: true, consented: false }),
@@ -116,7 +116,8 @@ describe("Tenno Hub official profile extension", () => {
     it("ships production without loopback or mandatory cookie access and keeps the dev manifest separate", () => {
         expect(productionManifest.name).toBe("Tenno Hub Profile Sync");
         expect(productionManifest.short_name).toBe("Tenno Hub Sync");
-        expect(productionManifest.version).toBe("1.2.0");
+        expect(productionManifest.version).toBe("1.2.1");
+        expect(developmentManifest.version).toBe(productionManifest.version);
         expect(productionManifest.icons).toEqual({
             "16": "icons/icon-16.png",
             "32": "icons/icon-32.png",
@@ -172,7 +173,7 @@ describe("Tenno Hub official profile extension", () => {
 
     it("requires popup consent for detection and profile fetch regardless of trigger", async () => {
         const { send, fetch, cookies, permissions } = await startWorker();
-        await expect(send({ type: "tenno-hub:ping" })).resolves.toEqual({ ok: true, version: "1.2.0" });
+        await expect(send({ type: "tenno-hub:ping" })).resolves.toEqual({ ok: true, version: productionManifest.version });
         await expect(send(ENABLE)).resolves.toMatchObject({ ok: false, code: "UNAUTHORIZED_SENDER" });
         await expect(send(STATUS)).resolves.toEqual({ ok: true, consented: false });
         for (const message of [DETECT, PROFILE, { ...PROFILE, trigger: "manual" }]) {
@@ -201,8 +202,11 @@ describe("Tenno Hub official profile extension", () => {
             PlayerSkills: { LPS_PILOTING: 3, LPP_SPACE: 20 },
         };
         await send(ENABLE, POPUP);
-        fetch.mockResolvedValueOnce(Response.json({ user_id: PLAYER_ID, email: "private", cookies: ["session"] }));
-        await expect(send(DETECT)).resolves.toEqual({ ok: true, playerId: PLAYER_ID, source: "warframe-user-data" });
+        permissions.contains.mockResolvedValueOnce(true);
+        cookies.get.mockResolvedValueOnce({ value: PLAYER_ID, domain: "warframe.com", httpOnly: true, session: true });
+        await expect(send(DETECT)).resolves.toEqual({ ok: true, playerId: PLAYER_ID, source: "warframe-gid-cookie" });
+        expect(fetch).not.toHaveBeenCalled();
+        expect(cookies.get.mock.calls).toEqual([[{ url: "https://www.warframe.com/", name: "gid" }]]);
 
         fetch.mockResolvedValueOnce(Response.json({
             cookies: ["session"],
@@ -221,28 +225,71 @@ describe("Tenno Hub official profile extension", () => {
         const result = await send({ ...PROFILE, platform: "PlayStation", trigger: "manual" });
         expect(result).toEqual({ ok: true, status: 200, raw: expect.any(String) });
         expect(JSON.parse(result.raw ?? "")).toEqual({ Results: [expected], Stats: stats });
-        expect(fetch).toHaveBeenNthCalledWith(1, "https://www.warframe.com/api/user-data", expect.objectContaining({ credentials: "include", redirect: "error" }));
-        expect(fetch).toHaveBeenNthCalledWith(2, `https://api-ps4.warframe.com/cdn/getProfileViewingData.php?playerId=${PLAYER_ID}`,
+        expect(fetch).toHaveBeenNthCalledWith(1, `https://api-ps4.warframe.com/cdn/getProfileViewingData.php?playerId=${PLAYER_ID}`,
             expect.objectContaining({ credentials: "omit", redirect: "error" }));
         await expect(send({ ...PROFILE, playerId: "../invalid-id" })).resolves.toMatchObject({ ok: false, code: "INVALID_REQUEST" });
         await expect(send({ ...PROFILE, platform: "unknown" })).resolves.toMatchObject({ ok: false, code: "INVALID_REQUEST" });
-        expect(fetch).toHaveBeenCalledTimes(2);
-        expect(permissions.contains).not.toHaveBeenCalled();
-        expect(cookies.get).not.toHaveBeenCalled();
+        expect(fetch).toHaveBeenCalledTimes(1);
     });
 
-    it("reads only gid after the website lookup fails and optional cookie access is granted", async () => {
+    it("detects only 24-hex gid cookies without network requests and allows manual ID sync without cookie permission", async () => {
         const { send, fetch, cookies, permissions } = await startWorker();
         await send(ENABLE, POPUP);
-        fetch.mockResolvedValueOnce(new Response(null, { status: 401 }));
-        await expect(send(DETECT)).resolves.toMatchObject({ ok: false, code: "COOKIE_PERMISSION_REQUIRED" });
+
+        // Optional cookie permission denied/not granted: no cookies or network touched.
+        await expect(send(DETECT)).resolves.toMatchObject({
+            ok: false,
+            code: "COOKIE_PERMISSION_REQUIRED",
+            error: expect.stringMatching(/^Enter your Warframe Account ID manually.*Enable Account ID detection/),
+        });
+        expect(cookies.get).not.toHaveBeenCalled();
+        expect(fetch).not.toHaveBeenCalled();
+
+        // Manually supplied Account ID profile fetch still works without optional cookie permission.
+        await expect(send({ ...PROFILE, trigger: "manual" })).resolves.toMatchObject({ ok: true, status: 200 });
+        expect(fetch).toHaveBeenCalledTimes(1);
         expect(cookies.get).not.toHaveBeenCalled();
 
+        // Granted cookie permission with missing gid cookie on both www and apex.
         permissions.contains.mockResolvedValueOnce(true);
-        fetch.mockResolvedValueOnce(new Response(null, { status: 401 }));
-        cookies.get.mockResolvedValueOnce({ value: PLAYER_ID, domain: "warframe.com", httpOnly: true, session: true });
-        await expect(send({ ...DETECT, trigger: "manual" })).resolves.toEqual({ ok: true, playerId: PLAYER_ID, source: "warframe-gid-cookie" });
-        expect(cookies.get.mock.calls).toEqual([[{ url: "https://www.warframe.com/", name: "gid" }]]);
+        cookies.get.mockResolvedValueOnce(null).mockResolvedValueOnce(null);
+        await expect(send({ ...DETECT, trigger: "manual" })).resolves.toMatchObject({
+            ok: false,
+            code: "ACCOUNT_NOT_FOUND",
+            error: expect.stringMatching(/^Sign in to https:\/\/www\.warframe\.com/),
+        });
+        expect(cookies.get.mock.calls).toEqual([
+            [{ url: "https://www.warframe.com/", name: "gid" }],
+            [{ url: "https://warframe.com/", name: "gid" }],
+        ]);
+
+        // Non-24-hex gid cookie values are rejected (never accepted as Account IDs).
+        cookies.get.mockClear();
+        permissions.contains.mockResolvedValueOnce(true);
+        cookies.get
+            .mockResolvedValueOnce({ value: "not-a-24-hex-id" })
+            .mockResolvedValueOnce({ value: "51c925bd1a4d80502e00004z" });
+        await expect(send({ ...DETECT, trigger: "manual" })).resolves.toMatchObject({
+            ok: false,
+            code: "ACCOUNT_NOT_FOUND",
+        });
+
+        // Falls through from non-ID www cookie to valid 24-hex apex cookie.
+        cookies.get.mockClear();
+        permissions.contains.mockResolvedValueOnce(true);
+        cookies.get
+            .mockResolvedValueOnce({ value: "51c925bd1a4d80502e0000460" })
+            .mockResolvedValueOnce({ value: PLAYER_ID, domain: "warframe.com", httpOnly: true, session: true });
+        await expect(send({ ...DETECT, trigger: "manual" })).resolves.toEqual({
+            ok: true,
+            playerId: PLAYER_ID,
+            source: "warframe-gid-cookie",
+        });
+        expect(cookies.get.mock.calls).toEqual([
+            [{ url: "https://www.warframe.com/", name: "gid" }],
+            [{ url: "https://warframe.com/", name: "gid" }],
+        ]);
+        expect(fetch).toHaveBeenCalledTimes(1);
     });
 
     it("revokes consent, aborts pending profile delivery and lets a subsequent grant bind a different ID", async () => {
@@ -291,14 +338,16 @@ describe("Tenno Hub official profile extension", () => {
     });
 
     it("clears persisted binding when detection observes a different signed-in Account ID", async () => {
-        const { send, fetch, data } = await startWorker();
+        const { send, fetch, cookies, permissions, data } = await startWorker();
         await send(ENABLE, POPUP);
-        fetch.mockResolvedValueOnce(Response.json({ user_id: PLAYER_ID }));
-        await expect(send(DETECT)).resolves.toMatchObject({ ok: true, playerId: PLAYER_ID });
-        fetch.mockResolvedValueOnce(Response.json({ user_id: OTHER_PLAYER_ID }));
+        permissions.contains.mockResolvedValue(true);
+        cookies.get.mockResolvedValueOnce({ value: PLAYER_ID });
+        await expect(send(DETECT)).resolves.toMatchObject({ ok: true, playerId: PLAYER_ID, source: "warframe-gid-cookie" });
+        cookies.get.mockResolvedValueOnce({ value: OTHER_PLAYER_ID });
         const changed = await send({ ...DETECT, trigger: "manual" });
         expect(changed).toMatchObject({ ok: false, code: "CONSENT_REQUIRED" });
         expect(changed).not.toHaveProperty("playerId");
+        expect(fetch).not.toHaveBeenCalled();
 
         const restarted = await startWorker({ data });
         await expect(restarted.send(STATUS)).resolves.toEqual({ ok: true, consented: false });
@@ -310,31 +359,36 @@ describe("Tenno Hub official profile extension", () => {
         vi.useFakeTimers();
         const start = Date.parse("2026-12-24T20:00:00Z");
         vi.setSystemTime(start);
-        const { send, fetch, data } = await startWorker();
+        const { send, fetch, cookies, permissions, data } = await startWorker();
         await send(ENABLE, POPUP);
+        permissions.contains.mockResolvedValue(true);
+        cookies.get.mockResolvedValue({ value: PLAYER_ID });
         const autoDetect = { ...DETECT, trigger: "auto" };
-        const found = { ok: true, playerId: PLAYER_ID, source: "warframe-user-data" };
-        fetch.mockResolvedValueOnce(Response.json({ user_id: PLAYER_ID }));
+        const found = { ok: true, playerId: PLAYER_ID, source: "warframe-gid-cookie" };
         await expect(send(autoDetect, PAGE)).resolves.toEqual(found);
+        expect(fetch).not.toHaveBeenCalled();
 
         vi.setSystemTime(start + COOLDOWN_MS / 2);
         const cooldown = { ok: false, code: "AUTO_SYNC_COOLDOWN", retryAt: start + COOLDOWN_MS };
         await expect(send(autoDetect, SECOND_TAB)).resolves.toMatchObject(cooldown);
-        expect(fetch).toHaveBeenCalledTimes(1);
+        expect(cookies.get).toHaveBeenCalledTimes(1);
 
         const restarted = await startWorker({ data });
+        restarted.permissions.contains.mockResolvedValue(true);
+        restarted.cookies.get.mockResolvedValue({ value: PLAYER_ID });
         await expect(restarted.send(autoDetect, SECOND_TAB)).resolves.toMatchObject(cooldown);
+        expect(restarted.cookies.get).not.toHaveBeenCalled();
         expect(restarted.fetch).not.toHaveBeenCalled();
         await expect(restarted.send({ ...PROFILE, trigger: "auto" }, SECOND_TAB)).resolves.toMatchObject({ ok: true });
-        restarted.fetch.mockResolvedValueOnce(Response.json({ user_id: PLAYER_ID }));
         await expect(restarted.send({ ...DETECT, trigger: "manual" }, SECOND_TAB)).resolves.toEqual(found);
         await expect(restarted.send(autoDetect, PAGE)).resolves.toMatchObject(cooldown);
-        expect(restarted.fetch).toHaveBeenCalledTimes(2);
+        expect(restarted.cookies.get).toHaveBeenCalledTimes(1);
+        expect(restarted.fetch).toHaveBeenCalledTimes(1);
 
         vi.setSystemTime(start + COOLDOWN_MS);
-        restarted.fetch.mockResolvedValueOnce(Response.json({ user_id: PLAYER_ID }));
         await expect(restarted.send(autoDetect, SECOND_TAB)).resolves.toEqual(found);
-        expect(restarted.fetch).toHaveBeenCalledTimes(3);
+        expect(restarted.cookies.get).toHaveBeenCalledTimes(2);
+        expect(restarted.fetch).toHaveBeenCalledTimes(1);
     });
 
     it("coalesces two tabs, persists failed auto attempts across worker restarts and never extends cooldown on manual sync", async () => {
@@ -372,12 +426,12 @@ describe("Tenno Hub official profile extension", () => {
         expect(restarted.fetch).toHaveBeenCalledTimes(2);
     });
 
-    it("stages a clean v1.2.0 release package without manifest.dev.json or loopback origins and rejects tampered artifacts", () => {
+    it("stages a clean release package without manifest.dev.json or loopback origins and rejects tampered artifacts", () => {
         const tmpDir = mkdtempSync(path.join(os.tmpdir(), "tenno-hub-ext-test-"));
         try {
             const staged = stageProfileSyncRelease(tmpDir);
             expect(staged.ok).toBe(true);
-            expect(staged.manifest.version).toBe("1.2.0");
+            expect(staged.manifest.version).toBe(productionManifest.version);
             expect(staged.files.map((f: { file: string }) => f.file).sort()).toEqual([...RELEASE_EXTENSION_FILES].sort());
 
             // Negative control 1: leaking manifest.dev.json into the release package must fail verification.

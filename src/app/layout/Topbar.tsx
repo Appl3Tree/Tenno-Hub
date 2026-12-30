@@ -20,6 +20,7 @@ import { formatSyncAge } from "../../utils/profileImportDiff";
 import { getStorageScope, getStorageScopeEpoch, subscribeStorageScope } from "../../store/scopedStorageCore";
 import { assertFileSizeWithinImportLimit, assertTextWithinImportLimit } from "../../lib/importBounds";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
+import { WarframeAccountIdHelp } from "../../components/WarframeAccountIdHelp";
 import { useBelowXlViewport } from "../../lib/useIsMobileViewport";
 import { getHandbookReturnPage, saveHandbookReturnPage } from "../../pages/handbook/handbookTypes";
 import { setAppTheme, useAppTheme } from "../../lib/settingsPreferences";
@@ -721,7 +722,7 @@ export default function Topbar() {
 
                             <InlineStat
                                 label="Account ID"
-                                display={accountId || "Set account ID"}
+                                display={accountId || "Set 24-character hex ID"}
                                 draft={accountDraft}
                                 isEditing={activeField === "accountId"}
                                 onActivate={() => activate("accountId")}
@@ -729,7 +730,7 @@ export default function Topbar() {
                                 onCommit={() => commit("accountId")}
                                 onCancel={cancel}
                                 inputType="text"
-                                placeholder="Enter your Warframe Account ID"
+                                placeholder="24-character hex ID (not username)"
                             />
 
                             <label className="flex items-center justify-between gap-3 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
@@ -770,7 +771,7 @@ export default function Topbar() {
                                     <p className="text-xs text-[color:var(--wf-text-muted)]">
                                         {extensionInstalled
                                             ? `Profile Sync extension${extensionVersion ? ` v${extensionVersion}` : ""} detected.`
-                                            : "Install the optional extension for 1-click official profile sync."}
+                                            : "Install the optional extension to fetch your official profile in Tenno Hub."}
                                     </p>
                                 </div>
                             </div>
@@ -784,7 +785,7 @@ export default function Topbar() {
                                         className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                     >
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
-                                        {extensionImporting ? "Syncing official profile…" : "Sync Official Profile (Extension)"}
+                                        {extensionImporting ? "Syncing official profile…" : accountId.trim() ? "Sync Official Profile (Extension)" : "Detect Account ID & Sync (Extension)"}
                                     </button>
                                     {extensionOutdated && (
                                         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text)]">
@@ -965,17 +966,9 @@ export default function Topbar() {
                                     <li><strong className="font-medium text-[color:var(--wf-text)]">WarframeStatus API:</strong> Quick PC-only public snapshot (no Mod counts or console/mobile support).</li>
                                     <li><strong className="font-medium text-[color:var(--wf-text)]">AlecaFrame (<code className="font-mono">lastData.dat</code>):</strong> Full inventory, Foundry, mod/arcane ranks, Rivens, Credits &amp; Platinum on <button type="button" className="rounded-sm text-[color:var(--wf-accent-text)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]" onClick={() => { setActivePage("imports"); setOpen(false); }}>Imports &amp; Backups</button>.</li>
                                 </ul>
-                                <p className="flex flex-wrap items-center gap-1">
-                                    Need your Account ID?
-                                    <button
-                                        type="button"
-                                        className="rounded-sm text-[color:var(--wf-accent-text)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                        onClick={() => { setActivePage("diagnostics"); setOpen(false); }}
-                                    >
-                                        Open Settings → Troubleshooting
-                                    </button>
-                                    for the <code className="font-mono text-[color:var(--wf-text)]">gid</code> cookie guide.
-                                </p>
+                                <div className="border-t border-[color:var(--wf-border-subtle)] pt-2.5">
+                                    <WarframeAccountIdHelp />
+                                </div>
                                 <div className="flex flex-wrap gap-2">
                                     <a
                                         href={extensionZipUrl}
@@ -984,8 +977,6 @@ export default function Topbar() {
                                     >
                                         Download extension v{PROFILE_EXTENSION_VERSION} (.zip)
                                     </a>
-                                    <a href="https://www.warframe.com/api/user-data" target="_blank" rel="noopener noreferrer"
-                                        className="inline-flex min-h-11 sm:min-h-9 items-center rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Find Account ID (warframe.com) ↗</a>
                                     <button type="button" onClick={() => profileViewingDataUrl && window.open(profileViewingDataUrl, "_blank", "noopener,noreferrer")} disabled={!profileViewingDataUrl}
                                         className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Official profile JSON ↗</button>
                                     <button type="button" onClick={handleOpenWarframeStatProfilePage} disabled={!isPcPlatform || !getWarframeStatProfileUrl(accountId)}

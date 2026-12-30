@@ -63,15 +63,13 @@ Optional Firebase Authentication (Email/Password & Google) with chunked Firestor
 
 ## Profile Import
 
-The profile pop-out (top-right corner) lets you import your live Warframe account data directly from the official Warframe API — no login required.
+The profile pop-out (top-right corner) and **Imports & Backups → Profile JSON** let you import your Warframe gameplay profile from the official public Warframe API — no Tenno Hub sign-in required.
 
-1. Open the profile pop-out and enter your **Account ID** (24-character hex string found in your Warframe profile URL on warframe.com)
-2. Click **Open Profile Link** — your profile JSON opens in a new tab
-3. Select all (Ctrl+A), copy (Ctrl+C), return to Tenno Hub, click **Paste JSON**, and import
+1. Find your **Account ID** (a 24-character hex string, not your username): sign in at `https://www.warframe.com/`, open DevTools (`F12`), go to **Application → Storage → Cookies → https://www.warframe.com** (Firefox: **Storage → Cookies → https://www.warframe.com**), and copy the `gid` cookie value.
+2. Enter your Account ID and platform in Tenno Hub, then open **Official profile JSON** (or use the optional **Tenno Hub Profile Sync** browser extension available as a direct `.zip` download in the app).
+3. Copy/paste the JSON or upload the saved `.json`/`.html` file, review the diff, and apply.
 
-Alternatively save the page as an HTML file and use **Import File**. The API is public and read-only — no credentials are ever sent to this app.
-
-**What gets imported:** display name, Mastery Rank, credits, platinum, syndicate ranks and standing, inventory item counts, completed missions.
+Official profile JSON imports public gameplay data such as Mastery, equipment XP, Star Chart progress, Syndicates, and stats where provided. For full inventory, Foundry state, Rivens, Credits, and Platinum, use **AlecaFrame (`lastData.dat`)** on **Imports & Backups**.
 
 ---
 

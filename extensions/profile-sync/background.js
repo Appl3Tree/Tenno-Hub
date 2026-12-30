@@ -8,7 +8,7 @@ const OFFICIAL_HOSTS = Object.freeze({
 });
 
 const PLAYER_ID_PATTERN = /^[a-zA-Z0-9_-]{4,64}$/;
-const WARFRAME_USER_DATA_URL = "https://www.warframe.com/api/user-data";
+const WARFRAME_GID_COOKIE_PATTERN = /^[0-9a-fA-F]{24}$/;
 const WARFRAME_COOKIE_URLS = ["https://www.warframe.com/", "https://warframe.com/"];
 const COOKIE_PERMISSION = { permissions: ["cookies"] };
 const CONSENT_KEY = "profileSyncConsent";
@@ -57,6 +57,12 @@ function accountId(raw) {
     if (typeof raw !== "string") return null;
     const id = raw.trim();
     return PLAYER_ID_PATTERN.test(id) ? id : null;
+}
+
+function gidCookieAccountId(raw) {
+    if (typeof raw !== "string") return null;
+    const id = raw.trim();
+    return WARFRAME_GID_COOKIE_PATTERN.test(id) ? id : null;
 }
 
 function isAllowedSite(sender, allowedOrigins) {
@@ -226,27 +232,18 @@ function projectProfile(payload) {
 }
 
 async function lookupAccount(extension, signal) {
-    try {
-        const res = await fetch(WARFRAME_USER_DATA_URL, { ...FETCH_OPTIONS, credentials: "include", signal });
-        if (signal.aborted) return CONSENT_REQUIRED;
-        if (res.ok) {
-            const payload = await res.json();
-            const id = accountId(payload?.user_id) ?? accountId(payload?.gid);
-            if (id) return { ok: true, playerId: id, source: "warframe-user-data" };
-        }
-    } catch {
-        // A failed website lookup may use the separately authorized fallback.
-    }
-
     if (signal.aborted) return CONSENT_REQUIRED;
     if (!await extension.permissions.contains(COOKIE_PERMISSION)) {
-        return failure("COOKIE_PERMISSION_REQUIRED", "Enter your Warframe Account ID manually, or enable the cookie fallback in the extension.");
+        return failure(
+            "COOKIE_PERMISSION_REQUIRED",
+            "Enter your Warframe Account ID manually, or open the extension and select Enable Account ID detection.",
+        );
     }
     for (const url of WARFRAME_COOKIE_URLS) {
         if (signal.aborted) return CONSENT_REQUIRED;
         try {
             const cookie = await extension.cookies.get({ url, name: "gid" });
-            const id = accountId(cookie?.value);
+            const id = gidCookieAccountId(cookie?.value);
             if (id) return { ok: true, playerId: id, source: "warframe-gid-cookie" };
         } catch {
             // The browser may deny access to a host where the user didn't grant site access.

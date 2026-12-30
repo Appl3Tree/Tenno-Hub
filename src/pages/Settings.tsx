@@ -20,6 +20,7 @@ import {
 import { InfoHint } from "../ui/components/InfoHint";
 import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
 import { assertTextWithinImportLimit } from "../lib/importBounds";
+import { WarframeAccountIdHelp } from "../components/WarframeAccountIdHelp";
 
 const Diagnostics = lazy(() => import("./Diagnostics"));
 const EMPTY_HIDDEN_CATEGORIES: readonly string[] = [];
@@ -268,12 +269,10 @@ function TroubleshootingTab({ initialView = "support" }: { initialView?: "suppor
                 <>
                     <SupportDiagnostics openDiagnostics={() => setView("diagnostics")} />
 
-                    <SettingsSection title="Account ID help" description="If support asks for your Warframe Account ID, copy the gid cookie from warframe.com.">
-                        <ol className="ml-5 list-decimal space-y-1 text-sm text-[color:var(--wf-text-muted)]">
-                            <li>Sign in at <a className="text-[color:var(--wf-accent-text)] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]" href="https://www.warframe.com/" target="_blank" rel="noreferrer">warframe.com</a>.</li>
-                            <li>Open browser DevTools → Application/Storage → Cookies → warframe.com.</li>
-                            <li>Copy the <code className="font-mono text-[color:var(--wf-text)]">gid</code> value into Account ID in the profile menu.</li>
-                        </ol>
+                    <SettingsSection title="Account ID help">
+                        <div className="text-sm">
+                            <WarframeAccountIdHelp />
+                        </div>
                     </SettingsSection>
                 </>
             ) : (
