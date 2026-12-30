@@ -3,13 +3,20 @@ import { useTrackerStore } from "../../store/store";
 import { CloudAccountControl } from "../../cloud/CloudAccount";
 import { getWarframeStatProfileUrl } from "../../lib/warframeStatProfile";
 import {
-    PROFILE_EXTENSION_DOCS_URL,
+    PROFILE_EXTENSION_VERSION,
+    PROFILE_EXTENSION_ZIP_FILENAME,
     detectAccountIdViaExtension,
+    formatProfileExtensionError,
+    getProfileExtensionZipUrl,
     setExtensionAutoSyncEnabled,
     startExtensionAutoSyncScheduler,
     useExtensionAutoSyncEnabled,
     useProfileExtensionInstalled,
+    useProfileExtensionOutdated,
+    useProfileExtensionVersion,
 } from "../../lib/profileExtension";
+import { formatMasteryRankLabel } from "../../domain/logic/masteryEngine";
+import { formatSyncAge } from "../../utils/profileImportDiff";
 import { getStorageScope, getStorageScopeEpoch, subscribeStorageScope } from "../../store/scopedStorageCore";
 import { assertFileSizeWithinImportLimit, assertTextWithinImportLimit } from "../../lib/importBounds";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
@@ -43,9 +50,10 @@ function clampInt(value: unknown, fallback: number): number {
     return Math.max(0, Math.floor(n));
 }
 
-function formatInt(n: number | null): string {
-    if (n === null) return "—";
-    return Number(n).toLocaleString();
+function formatProfileSyncSource(source: string | undefined): string {
+    if (source === "warframe-profile") return "Official API";
+    if (source === "warframestat") return "WarframeStatus";
+    return "Imported";
 }
 
 function normalizePlatformKey(raw: unknown): PlatformKey {
@@ -215,6 +223,8 @@ export default function Topbar() {
     const platform      = normalizePlatformKey(platformRaw);
     const credits       = useTrackerStore((s) => s.state.inventory.credits);
     const platinum      = useTrackerStore((s) => s.state.inventory.platinum);
+    const profileImportedAt = useTrackerStore((s) => s.state.accountObservations?.importedAt ?? null);
+    const profileImportSource = useTrackerStore((s) => s.state.accountObservations?.source);
 
     const setActivePage                = useTrackerStore((s) => s.setActivePage);
     const setMasteryRank               = useTrackerStore((s) => s.setMasteryRank);
@@ -231,17 +241,20 @@ export default function Topbar() {
     const [creditsDraft, setCreditsDraft] = useState("");
     const [platDraft,    setPlatDraft]    = useState("");
     const [accountDraft, setAccountDraft] = useState("");
-    const [profileStatus, setProfileStatus] = useState("");
+    const [profileStatus, setProfileStatus] = useState<{ text: string; tone: "neutral" | "error"; suggestReload?: boolean } | null>(null);
     const [showPastePanel, setShowPastePanel] = useState(false);
     const [pasteText, setPasteText] = useState("");
     const [apiImporting, setApiImporting] = useState(false);
     const [extensionImporting, setExtensionImporting] = useState(false);
     const extensionInstalled = useProfileExtensionInstalled();
+    const extensionVersion = useProfileExtensionVersion();
+    const extensionOutdated = useProfileExtensionOutdated();
     const extensionAutoSyncEnabled = useExtensionAutoSyncEnabled();
-    const [lastImportedAt, setLastImportedAt] = useState<string | null>(
-        () => localStorage.getItem("wft_last_profile_import") ?? null
-    );
+    const extensionZipUrl = useMemo(() => getProfileExtensionZipUrl(), []);
     const [pendingImport, setPendingImport] = useState<{ label: string; execute: () => Promise<void> } | null>(null);
+    const isPcPlatform = platform === "pc";
+    const masteryLabel = masteryRank !== null ? formatMasteryRankLabel(masteryRank) : "MR —";
+    const hasSavedBalances = (credits ?? 0) > 0 || (platinum ?? 0) > 0;
     const selectedPlatformOption = useMemo(
         () => PLATFORM_OPTIONS.find((opt) => opt.key === platform) ?? PLATFORM_OPTIONS[0],
         [platform]
@@ -266,7 +279,7 @@ export default function Topbar() {
         const unsubscribe = subscribeStorageScope(() => {
             setPendingImport(null);
             setPasteText("");
-            setProfileStatus("");
+            setProfileStatus(null);
         });
         return () => {
             mountedRef.current = false;
@@ -346,23 +359,18 @@ export default function Topbar() {
             case "credits":   setCredits(clampInt(creditsDraft, 0)); break;
             case "platinum":  setPlatinum(clampInt(platDraft, 0)); break;
             case "accountId":
-                if (!setAccountId(accountDraft.trim())) setProfileStatus("Use a separate profile or replace the full backup to change accounts.");
+                if (!setAccountId(accountDraft.trim())) {
+                    setProfileStatus({
+                        text: "Use a separate profile or replace the full backup to change accounts.",
+                        tone: "error",
+                    });
+                }
                 break;
         }
         setActiveField(null);
     }
 
     function cancel() { setActiveField(null); }
-
-    useEffect(() => {
-        function onStorage(event: StorageEvent) {
-            if (event.key === "wft_last_profile_import" && event.newValue) {
-                setLastImportedAt(event.newValue);
-            }
-        }
-        window.addEventListener("storage", onStorage);
-        return () => window.removeEventListener("storage", onStorage);
-    }, []);
 
     useEffect(() => {
         if (!extensionInstalled || !extensionAutoSyncEnabled || !accountId.trim()) return;
@@ -378,12 +386,13 @@ export default function Topbar() {
             importProfile: importProfileViewingDataJson,
             onSynced: (ts) => {
                 if (!mountedRef.current) return;
-                setLastImportedAt(ts);
-                setProfileStatus(`Auto-synced official profile via extension at ${ts}`);
+                setProfileStatus({ text: `Auto-synced official profile at ${ts}.`, tone: "neutral" });
             },
             onError: (message) => {
                 if (!mountedRef.current) return;
-                setProfileStatus(`Extension auto-sync failed (next attempt in 15 min): ${message}`);
+                const formatted = formatProfileExtensionError(message);
+                const suggestReload = /refresh this tenno hub tab|refresh this page/i.test(formatted);
+                setProfileStatus({ text: `${formatted} Next auto-sync attempt in 15 min.`, tone: "error", suggestReload });
             },
         }));
     }, [accountId, extensionAutoSyncEnabled, extensionInstalled, importProfileViewingDataJson, platform]);
@@ -395,55 +404,76 @@ export default function Topbar() {
         try {
             let id = accountId.trim();
             if (!id) {
-                setProfileStatus("Detecting Warframe Account ID via extension...");
+                setProfileStatus({ text: "Detecting Warframe Account ID via extension…", tone: "neutral" });
                 const detectedId = await detectAccountIdViaExtension();
                 if (!isCurrent()) return;
                 if (!detectedId.ok) {
-                    setProfileStatus(detectedId.error);
+                    const formatted = formatProfileExtensionError(detectedId.error);
+                    setProfileStatus({
+                        text: formatted,
+                        tone: "error",
+                        suggestReload: /refresh this tenno hub tab|refresh this page/i.test(formatted),
+                    });
                     return;
                 }
                 id = detectedId.playerId;
             }
-            setProfileStatus(`Fetching official ${selectedPlatformOption.label} profile via extension...`);
+            setProfileStatus({ text: `Fetching official ${selectedPlatformOption.label} profile via extension…`, tone: "neutral" });
             // Lazy-loaded so profileImport and catalog data stay off the initial Topbar bundle.
             const { fetchOfficialProfileViaExtension } = await import("../../lib/profileApi");
             if (!isCurrent()) return;
             const official = await fetchOfficialProfileViaExtension(platform, id, { trigger: "manual" });
             if (!isCurrent()) return;
-            setProfileStatus("");
+            setProfileStatus(null);
             setPendingImport({
-                label: `Official Warframe profile (${selectedPlatformOption.label}) - ${official.displayName} (MR ${official.masteryRank})`,
+                label: `Official Warframe profile (${selectedPlatformOption.label}) — ${official.displayName} (${formatMasteryRankLabel(official.masteryRank)})`,
                 execute: () => handleImportResult(importProfileViewingDataJson(official.raw, { expectedAccountId: id, isCurrent })),
             });
         } catch (e: unknown) {
             if (!isCurrent()) return;
-            const message = e instanceof Error ? e.message : String(e);
-            setProfileStatus(`Extension fetch failed: ${message}. Check the extension’s permission or paste official JSON instead.`);
+            const formatted = formatProfileExtensionError(e);
+            setProfileStatus({
+                text: formatted,
+                tone: "error",
+                suggestReload: /refresh this tenno hub tab|refresh this page/i.test(formatted),
+            });
         } finally {
             if (mountedRef.current) setExtensionImporting(false);
         }
     }
 
     async function handleApiImport() {
+        if (!isPcPlatform) {
+            setProfileStatus({
+                text: `WarframeStatus only supports PC accounts. Use the extension or Official Profile JSON for ${selectedPlatformOption.label}.`,
+                tone: "error",
+            });
+            return;
+        }
         const id = accountId.trim();
-        if (!id) { setProfileStatus("Set Account ID first."); return; }
+        if (!id) { setProfileStatus({ text: "Enter your Account ID first.", tone: "error" }); return; }
         const epoch = getStorageScopeEpoch();
         const isCurrent = () => mountedRef.current && getStorageScopeEpoch() === epoch;
         setApiImporting(true);
-        setProfileStatus("Fetching profile from warframestat.us...");
+        setProfileStatus({ text: "Fetching PC profile from warframestat.us…", tone: "neutral" });
         try {
             const { fetchWarframeStatProfile } = await import("../../lib/warframeStatProfile");
             if (!isCurrent()) return;
             const profile = await fetchWarframeStatProfile(id);
             if (!isCurrent()) return;
-            setProfileStatus("");
+            setProfileStatus(null);
             setPendingImport({
-                label: `WarframeStatus profile - ${profile.displayName}`,
+                label: `WarframeStatus PC profile — ${profile.displayName}`,
                 execute: () => handleImportResult(importProfileFromWarframeStatApi(profile, { expectedAccountId: id, isCurrent })),
             });
         } catch (e: unknown) {
-            const message = e instanceof Error ? e.message : String(e);
-            if (isCurrent()) setProfileStatus(`WarframeStatus fetch failed: ${message}. Try opening the official profile page and pasting its JSON.`);
+            const message = (e instanceof Error ? e.message : String(e)).trim().replace(/\.+$/, "");
+            if (isCurrent()) {
+                setProfileStatus({
+                    text: `WarframeStatus fetch failed: ${message}. Try the extension or Official Profile JSON instead.`,
+                    tone: "error",
+                });
+            }
         } finally {
             setApiImporting(false);
         }
@@ -455,12 +485,9 @@ export default function Topbar() {
         const res = await result;
         if (!mountedRef.current || startingScope !== getStorageScope()) return;
         if (!res.ok) {
-            setProfileStatus(res.error ?? "Import failed.");
+            setProfileStatus({ text: res.error ?? "Import failed.", tone: "error" });
         } else {
-            const ts = new Date().toLocaleString();
-            localStorage.setItem("wft_last_profile_import", ts);
-            setLastImportedAt(ts);
-            setProfileStatus(`Profile imported at ${ts}`);
+            setProfileStatus({ text: `Profile imported at ${new Date().toLocaleTimeString()}.`, tone: "neutral" });
             setShowPastePanel(false);
             setPasteText("");
         }
@@ -468,17 +495,21 @@ export default function Topbar() {
 
     function choosePlatform(next: PlatformKey) {
         setPlatform(platformLabel(next));
-        setProfileStatus("");
+        setProfileStatus(null);
     }
 
     function handleOpenWarframeStatProfilePage() {
+        if (!isPcPlatform) {
+            setProfileStatus({ text: "WarframeStatus profile endpoints only support PC accounts.", tone: "error" });
+            return;
+        }
         if (!getWarframeStatProfileUrl(accountId)) {
-            setProfileStatus("Enter your Account ID above before opening the profile data page.");
+            setProfileStatus({ text: "Enter your Account ID above before opening the profile data page.", tone: "error" });
             activate("accountId");
             return;
         }
         window.open(getWarframeStatProfileUrl(accountId), "_blank", "noopener,noreferrer");
-        setProfileStatus("");
+        setProfileStatus(null);
     }
 
     return (
@@ -570,19 +601,23 @@ export default function Topbar() {
                             aria-label={`Open profile settings${displayName ? ` for ${displayName}` : ""}`}
                         >
                             <PlatformIcon platform={platform} className="h-3.5 w-3.5 text-[color:var(--wf-text-muted)]" />
-                            <span className="text-xs font-mono">
-                                MR <span className="text-[color:var(--wf-text-strong)] font-semibold">{masteryRank ?? "—"}</span>
+                            <span className="text-xs font-mono text-[color:var(--wf-text-strong)] font-semibold">
+                                {masteryLabel}
                             </span>
-                            <span className="hidden 2xl:inline text-[color:var(--wf-text-dim)]">·</span>
-                            <span className="hidden 2xl:inline text-xs font-mono">
-                                <span className="text-yellow-400">₢</span>{" "}
-                                <span className="text-[color:var(--wf-text)]">{Number(credits ?? 0).toLocaleString()}</span>
-                            </span>
-                            <span className="hidden 2xl:inline text-[color:var(--wf-text-dim)]">·</span>
-                            <span className="hidden 2xl:inline text-xs font-mono">
-                                <span className="text-cyan-400">◈</span>{" "}
-                                <span className="text-[color:var(--wf-text)]">{Number(platinum ?? 0).toLocaleString()}</span>
-                            </span>
+                            {hasSavedBalances && (
+                                <>
+                                    <span className="hidden 2xl:inline text-[color:var(--wf-text-dim)]">·</span>
+                                    <span className="hidden 2xl:inline text-xs font-mono" title="Saved Credits (AlecaFrame or manual)">
+                                        <span className="text-yellow-400">₢</span>{" "}
+                                        <span className="text-[color:var(--wf-text)]">{Number(credits ?? 0).toLocaleString()}</span>
+                                    </span>
+                                    <span className="hidden 2xl:inline text-[color:var(--wf-text-dim)]">·</span>
+                                    <span className="hidden 2xl:inline text-xs font-mono" title="Saved Platinum (AlecaFrame or manual)">
+                                        <span className="text-cyan-400">◈</span>{" "}
+                                        <span className="text-[color:var(--wf-text)]">{Number(platinum ?? 0).toLocaleString()}</span>
+                                    </span>
+                                </>
+                            )}
                             {displayName && (
                                 <>
                                     <span className="hidden xl:inline text-[color:var(--wf-text-dim)]">·</span>
@@ -617,7 +652,7 @@ export default function Topbar() {
                     aria-label="Profile settings"
                     className="wf-popover absolute right-4 top-full z-50 mt-1 max-h-[calc(100dvh-8rem)] w-[440px] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl border lg:max-h-[calc(100dvh-5rem)]"
                 >
-                    <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)] px-5 py-4">
+                    <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)] px-4 py-3">
                         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
                                 <circle cx="12" cy="8" r="3.2" />
@@ -625,9 +660,23 @@ export default function Topbar() {
                             </svg>
                         </div>
                         <div className="min-w-0 flex-1">
-                            <div className="text-xs font-medium text-[color:var(--wf-text-muted)]">Warframe profile</div>
+                            <div className="flex items-center gap-2 text-xs font-medium text-[color:var(--wf-text-muted)]">
+                                <span>Warframe profile</span>
+                                <span aria-hidden="true">·</span>
+                                <button
+                                    type="button"
+                                    onClick={() => { setActivePage("account_profile"); setOpen(false); }}
+                                    className="rounded-sm text-[color:var(--wf-accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    Full profile →
+                                </button>
+                            </div>
                             <div className="truncate text-lg font-semibold leading-tight text-[color:var(--wf-text-strong)]">{displayName || "Unnamed profile"}</div>
-                            {clanName && <div className="mt-0.5 truncate text-xs text-[color:var(--wf-text-muted)]" title={clanName}>{clanName}</div>}
+                            {clanName && (
+                                <div className="mt-0.5 truncate text-xs text-[color:var(--wf-text-muted)]" title={`Clan: ${clanName}`}>
+                                    Clan: {clanName}
+                                </div>
+                            )}
                         </div>
                         <button
                             ref={popoverCloseRef}
@@ -640,59 +689,117 @@ export default function Topbar() {
                         </button>
                     </div>
 
-                    <div className="space-y-5 px-5 py-4">
-                        <section aria-label="Profile details" className="space-y-3">
-                            <div className="grid grid-cols-3 gap-2">
-                                <InlineStat label="MR" display={formatInt(masteryRank)} draft={mrDraft}
-                                    isEditing={activeField === "mr"} onActivate={() => activate("mr")}
-                                    onChange={setMrDraft} onCommit={() => commit("mr")} onCancel={cancel} />
-                                <InlineStat label="Credits" display={Number(credits ?? 0).toLocaleString()} draft={creditsDraft}
-                                    isEditing={activeField === "credits"} onActivate={() => activate("credits")}
-                                    onChange={setCreditsDraft} onCommit={() => commit("credits")} onCancel={cancel} />
-                                <InlineStat label="Platinum" display={Number(platinum ?? 0).toLocaleString()} draft={platDraft}
-                                    isEditing={activeField === "platinum"} onActivate={() => activate("platinum")}
-                                    onChange={setPlatDraft} onCommit={() => commit("platinum")} onCancel={cancel} />
+                    <div className="space-y-3 px-4 py-3">
+                        <section aria-label="Profile details" className="space-y-2">
+                            <div className="grid grid-cols-2 gap-2">
+                                <InlineStat
+                                    label="Mastery Rank"
+                                    display={masteryRank !== null ? formatMasteryRankLabel(masteryRank) : "—"}
+                                    draft={mrDraft}
+                                    isEditing={activeField === "mr"}
+                                    onActivate={() => activate("mr")}
+                                    onChange={setMrDraft}
+                                    onCommit={() => commit("mr")}
+                                    onCancel={cancel}
+                                    placeholder="0–35 (31+ = LR)"
+                                />
+                                <div
+                                    className="min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2"
+                                    title={profileImportedAt ? new Date(profileImportedAt).toLocaleString() : "No profile synced for this profile yet"}
+                                >
+                                    <div className="text-xs text-[color:var(--wf-text-muted)]">Last profile sync</div>
+                                    <div className="mt-0.5 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                                        {profileImportedAt ? formatSyncAge(profileImportedAt) : "Not synced"}
+                                    </div>
+                                    {profileImportedAt && (
+                                        <div className="truncate text-[11px] text-[color:var(--wf-text-dim)]">
+                                            {formatProfileSyncSource(profileImportSource)}
+                                        </div>
+                                    )}
+                                </div>
                             </div>
-                            <div className="space-y-2">
-                                <InlineStat label="Account ID" display={accountId || "Set account ID"} draft={accountDraft}
-                                    isEditing={activeField === "accountId"} onActivate={() => activate("accountId")}
-                                    onChange={setAccountDraft} onCommit={() => commit("accountId")} onCancel={cancel}
-                                    inputType="text" placeholder="Enter your Warframe Account ID" />
-                                <label className="flex items-center justify-between gap-3 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
-                                    <span className="text-sm text-[color:var(--wf-text-muted)]">Platform</span>
-                                    <span className="flex items-center gap-2 text-[color:var(--wf-text-strong)]">
-                                        <PlatformIcon platform={platform} className="h-4 w-4" />
-                                        <select
-                                            aria-label="Warframe platform"
-                                            value={platform}
-                                            onChange={event => choosePlatform(normalizePlatformKey(event.target.value))}
-                                            className="rounded bg-[color:var(--wf-surface-dialog)] px-1 py-1 text-sm text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                        >
-                                            {PLATFORM_OPTIONS.map(option => <option key={option.key} value={option.key}>{option.label}</option>)}
-                                        </select>
-                                    </span>
-                                </label>
+
+                            <InlineStat
+                                label="Account ID"
+                                display={accountId || "Set account ID"}
+                                draft={accountDraft}
+                                isEditing={activeField === "accountId"}
+                                onActivate={() => activate("accountId")}
+                                onChange={setAccountDraft}
+                                onCommit={() => commit("accountId")}
+                                onCancel={cancel}
+                                inputType="text"
+                                placeholder="Enter your Warframe Account ID"
+                            />
+
+                            <label className="flex items-center justify-between gap-3 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
+                                <span className="text-sm text-[color:var(--wf-text-muted)]">Platform</span>
+                                <span className="flex items-center gap-2 text-[color:var(--wf-text-strong)]">
+                                    <PlatformIcon platform={platform} className="h-4 w-4" />
+                                    <select
+                                        aria-label="Warframe platform"
+                                        value={platform}
+                                        onChange={event => choosePlatform(normalizePlatformKey(event.target.value))}
+                                        className="rounded bg-[color:var(--wf-surface-dialog)] px-1 py-1 text-sm text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        {PLATFORM_OPTIONS.map(option => <option key={option.key} value={option.key}>{option.label}</option>)}
+                                    </select>
+                                </span>
+                            </label>
+
+                            <div className="space-y-1.5 pt-1">
+                                <div className="flex items-baseline justify-between gap-2">
+                                    <span className="text-xs font-medium text-[color:var(--wf-text-muted)]">Saved balances</span>
+                                    <span className="text-[11px] text-[color:var(--wf-text-dim)]">AlecaFrame or manual</span>
+                                </div>
+                                <div className="grid grid-cols-2 gap-2">
+                                    <InlineStat label="Credits" display={Number(credits ?? 0).toLocaleString()} draft={creditsDraft}
+                                        isEditing={activeField === "credits"} onActivate={() => activate("credits")}
+                                        onChange={setCreditsDraft} onCommit={() => commit("credits")} onCancel={cancel} />
+                                    <InlineStat label="Platinum" display={Number(platinum ?? 0).toLocaleString()} draft={platDraft}
+                                        isEditing={activeField === "platinum"} onActivate={() => activate("platinum")}
+                                        onChange={setPlatDraft} onCommit={() => commit("platinum")} onCancel={cancel} />
+                                </div>
                             </div>
                         </section>
 
-                        <section aria-label="Import profile" className="space-y-3 border-t border-[color:var(--wf-border-subtle)] pt-4">
-                            <div>
-                                <h2 className="text-base font-semibold text-[color:var(--wf-text-strong)]">Import profile</h2>
-                                <p className="mt-0.5 text-sm text-[color:var(--wf-text-muted)]">Update your progress from Warframe.</p>
+                        <section aria-label="Import profile" className="space-y-2 border-t border-[color:var(--wf-border-subtle)] pt-3">
+                            <div className="flex items-center justify-between gap-2">
+                                <div>
+                                    <h2 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Sync &amp; import</h2>
+                                    <p className="text-xs text-[color:var(--wf-text-muted)]">
+                                        {extensionInstalled
+                                            ? `Profile Sync extension${extensionVersion ? ` v${extensionVersion}` : ""} detected.`
+                                            : "Install the optional extension for 1-click official profile sync."}
+                                    </p>
+                                </div>
                             </div>
-                            {extensionInstalled && (
+
+                            {extensionInstalled ? (
                                 <div className="space-y-2">
                                     <button
                                         type="button"
                                         onClick={handleExtensionOfficialImport}
                                         disabled={extensionImporting || apiImporting}
-                                        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                        className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                     >
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
                                         {extensionImporting ? "Syncing official profile…" : "Sync Official Profile (Extension)"}
                                     </button>
-                                    <label className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">
-                                        <span>{accountId.trim() ? "Auto-sync this profile via extension (every 15 min)" : "Import or set an Account ID before enabling auto-sync"}</span>
+                                    {extensionOutdated && (
+                                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text)]">
+                                            <span>Extension update available (v{PROFILE_EXTENSION_VERSION}).</span>
+                                            <a
+                                                href={extensionZipUrl}
+                                                download={PROFILE_EXTENSION_ZIP_FILENAME}
+                                                className="font-semibold text-[color:var(--wf-accent-text)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                            >
+                                                Download .zip
+                                            </a>
+                                        </div>
+                                    )}
+                                    <label className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text-muted)]">
+                                        <span>{accountId.trim() ? "Auto-sync while Tenno Hub is open (15 min cooldown)" : "Set an Account ID to enable auto-sync"}</span>
                                         <input
                                             type="checkbox"
                                             disabled={!accountId.trim()}
@@ -702,26 +809,44 @@ export default function Topbar() {
                                         />
                                     </label>
                                 </div>
+                            ) : (
+                                <div className="space-y-2 rounded-lg border border-[color:var(--wf-accent-border)]/60 bg-[color:var(--wf-accent-soft)] p-2.5">
+                                    <a
+                                        href={extensionZipUrl}
+                                        download={PROFILE_EXTENSION_ZIP_FILENAME}
+                                        className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
+                                        <span>Download Profile Sync Extension (v{PROFILE_EXTENSION_VERSION} .zip)</span>
+                                    </a>
+                                    <p className="text-[11px] leading-snug text-[color:var(--wf-text-muted)]">
+                                        Unzip, load unpacked in Chrome/Edge/Brave (or Load Temporary Add-on in Firefox), reload Tenno Hub, then click <strong className="font-medium text-[color:var(--wf-text-strong)]">Allow profile sync</strong> in the extension popup.
+                                    </p>
+                                </div>
                             )}
+
                             <button
                                 type="button"
                                 onClick={handleApiImport}
-                                disabled={!String(accountId ?? "").trim() || apiImporting || extensionImporting}
-                                className={extensionInstalled
-                                    ? "flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[color:var(--wf-border-strong)] px-4 py-2.5 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                    : "flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"}
+                                disabled={!String(accountId ?? "").trim() || !isPcPlatform || apiImporting || extensionImporting}
+                                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-2)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             >
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
-                                {apiImporting ? "Syncing…" : "Sync via WarframeStatus"}
+                                {apiImporting ? "Syncing…" : isPcPlatform ? "Sync via WarframeStatus (PC only)" : "WarframeStatus (PC only)"}
                             </button>
-                            <div className="grid grid-cols-2 gap-2">
+
+                            <div className="grid grid-cols-3 gap-1.5">
                                 <button type="button" onClick={() => setShowPastePanel(v => !v)} aria-expanded={showPastePanel}
-                                    className="min-h-11 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
+                                    className="min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-2)] px-2 py-1.5 text-xs font-medium text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
                                     {showPastePanel ? "Hide paste" : "Paste JSON"}
                                 </button>
                                 <button type="button" onClick={() => fileRef.current?.click()}
-                                    className="min-h-11 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
+                                    className="min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-2)] px-2 py-1.5 text-xs font-medium text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
                                     Import file
+                                </button>
+                                <button type="button" onClick={() => { setActivePage("imports"); setOpen(false); }}
+                                    className="min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-2)] px-2 py-1.5 text-xs font-medium text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
+                                    All imports →
                                 </button>
                             </div>
                             <input
@@ -745,7 +870,10 @@ export default function Topbar() {
                                             });
                                         }
                                     } catch (err: unknown) {
-                                        setProfileStatus(err instanceof Error ? err.message : "Import file exceeds the size limit.");
+                                        setProfileStatus({
+                                            text: err instanceof Error ? err.message : "Import file exceeds the size limit.",
+                                            tone: "error",
+                                        });
                                     }
                                     input.value = "";
                                 }}
@@ -767,7 +895,10 @@ export default function Topbar() {
                                                         execute: () => handleImportResult(importProfileViewingDataJson(pasteText, { isCurrent: () => getStorageScopeEpoch() === epoch })),
                                                     });
                                                 } catch (err: unknown) {
-                                                    setProfileStatus(err instanceof Error ? err.message : "Pasted JSON exceeds the size limit.");
+                                                    setProfileStatus({
+                                                        text: err instanceof Error ? err.message : "Pasted JSON exceeds the size limit.",
+                                                        tone: "error",
+                                                    });
                                                 }
                                             }}
                                             className="min-h-11 sm:min-h-9 rounded-lg bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-accent-text)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
@@ -790,32 +921,75 @@ export default function Topbar() {
                                     </div>
                                 </div>
                             )}
-                            {(profileStatus || lastImportedAt) && (
-                                <p role="status" className="text-xs leading-relaxed text-[color:var(--wf-text-muted)]">
-                                    {profileStatus || "Last imported: " + lastImportedAt}
-                                </p>
+                            {profileStatus && (
+                                <div
+                                    role={profileStatus.tone === "error" ? "alert" : "status"}
+                                    className={[
+                                        "rounded-lg border px-3 py-2 text-xs leading-relaxed",
+                                        profileStatus.tone === "error"
+                                            ? "border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]"
+                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]",
+                                    ].join(" ")}
+                                >
+                                    <p>{profileStatus.text}</p>
+                                    {profileStatus.suggestReload && (
+                                        <div className="mt-2 flex flex-wrap gap-2">
+                                            <button
+                                                type="button"
+                                                onClick={() => window.location.reload()}
+                                                className="min-h-9 rounded-md border border-current/40 px-2.5 py-1 text-xs font-semibold hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                            >
+                                                Reload page
+                                            </button>
+                                            <a
+                                                href={extensionZipUrl}
+                                                download={PROFILE_EXTENSION_ZIP_FILENAME}
+                                                className="inline-flex min-h-9 items-center rounded-md border border-current/40 px-2.5 py-1 text-xs font-semibold hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                            >
+                                                Download v{PROFILE_EXTENSION_VERSION} .zip
+                                            </a>
+                                        </div>
+                                    )}
+                                </div>
                             )}
                         </section>
 
                         <details className="group border-t border-[color:var(--wf-border-subtle)] pt-3">
                             <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg py-1 text-sm font-medium text-[color:var(--wf-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] [&::-webkit-details-marker]:hidden">
-                                <span>Import help and Account ID</span>
+                                <span>Import help, extension &amp; Account ID</span>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 text-[color:var(--wf-text-muted)] transition-transform group-open:rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                             </summary>
-                            <div className="space-y-3 pt-3 text-sm leading-relaxed text-[color:var(--wf-text-muted)]">
-                                <p>Sync via WarframeStatus for a quick update, or paste official profile data for the fullest import.</p>
-                                <p className="flex flex-wrap items-center gap-1">Need your Account ID? <button type="button" className="rounded-sm text-[color:var(--wf-accent-text)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]" onClick={() => { setActivePage("diagnostics"); setOpen(false); }}>Open Settings → Troubleshooting</button> for the short DevTools cookie guide.</p>
+                            <div className="space-y-3 pt-3 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">
+                                <ul className="space-y-1">
+                                    <li><strong className="font-medium text-[color:var(--wf-text)]">Official Profile (Extension or JSON):</strong> Mastery, Star Chart, Syndicates, Mods, and Stats across all platforms.</li>
+                                    <li><strong className="font-medium text-[color:var(--wf-text)]">WarframeStatus API:</strong> Quick PC-only public snapshot (no Mod counts or console/mobile support).</li>
+                                    <li><strong className="font-medium text-[color:var(--wf-text)]">AlecaFrame (<code className="font-mono">lastData.dat</code>):</strong> Full inventory, Foundry, mod/arcane ranks, Rivens, Credits &amp; Platinum on <button type="button" className="rounded-sm text-[color:var(--wf-accent-text)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]" onClick={() => { setActivePage("imports"); setOpen(false); }}>Imports &amp; Backups</button>.</li>
+                                </ul>
+                                <p className="flex flex-wrap items-center gap-1">
+                                    Need your Account ID?
+                                    <button
+                                        type="button"
+                                        className="rounded-sm text-[color:var(--wf-accent-text)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                        onClick={() => { setActivePage("diagnostics"); setOpen(false); }}
+                                    >
+                                        Open Settings → Troubleshooting
+                                    </button>
+                                    for the <code className="font-mono text-[color:var(--wf-text)]">gid</code> cookie guide.
+                                </p>
                                 <div className="flex flex-wrap gap-2">
+                                    <a
+                                        href={extensionZipUrl}
+                                        download={PROFILE_EXTENSION_ZIP_FILENAME}
+                                        className="inline-flex min-h-11 sm:min-h-9 items-center rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-xs font-medium text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        Download extension v{PROFILE_EXTENSION_VERSION} (.zip)
+                                    </a>
                                     <a href="https://www.warframe.com/api/user-data" target="_blank" rel="noopener noreferrer"
                                         className="inline-flex min-h-11 sm:min-h-9 items-center rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Find Account ID (warframe.com) ↗</a>
-                                    <button type="button" onClick={handleOpenWarframeStatProfilePage} disabled={!getWarframeStatProfileUrl(accountId)}
-                                        className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">WarframeStatus data ↗</button>
                                     <button type="button" onClick={() => profileViewingDataUrl && window.open(profileViewingDataUrl, "_blank", "noopener,noreferrer")} disabled={!profileViewingDataUrl}
                                         className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Official profile JSON ↗</button>
-                                    {!extensionInstalled && (
-                                        <a href={PROFILE_EXTENSION_DOCS_URL} target="_blank" rel="noopener noreferrer"
-                                            className="inline-flex min-h-11 sm:min-h-9 items-center rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Optional 1-click extension ↗</a>
-                                    )}
+                                    <button type="button" onClick={handleOpenWarframeStatProfilePage} disabled={!isPcPlatform || !getWarframeStatProfileUrl(accountId)}
+                                        className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">WarframeStatus data (PC) ↗</button>
                                 </div>
                             </div>
                         </details>

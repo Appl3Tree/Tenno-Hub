@@ -7,6 +7,8 @@ import type { UserStateV2 } from "../../domain/models/userState";
 import { makeDefaultState } from "../../store/progressPack";
 import { setStorageScope, storageKey } from "../../store/scopedStorageCore";
 import { useTrackerStore } from "../../store/store";
+import Topbar from "../../app/layout/Topbar";
+import { _resetProfileExtensionDetectionForTests } from "../../lib/profileExtension";
 import Diagnostics from "../Diagnostics";
 import Imports from "../Imports";
 import Settings from "../Settings";
@@ -121,6 +123,9 @@ afterEach(async () => {
     container.remove();
     localStorage.clear();
     setStorageScope(null);
+    _resetProfileExtensionDetectionForTests();
+    delete document.documentElement.dataset.tennoHubProfileExtension;
+    delete document.documentElement.dataset.tennoHubProfileExtensionVersion;
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     vi.useRealTimers();
@@ -170,6 +175,7 @@ describe("Imports & Backups", () => {
         vi.setSystemTime(new Date("2026-02-01T00:00:00Z"));
         await render(createElement(Imports));
         const initialState = useTrackerStore.getState().state;
+        await act(async () => button("Profile JSON").click());
         await act(async () => {
             useTrackerStore.getState().setAccountId(ACCOUNT);
             useTrackerStore.getState().setCredits(123);
@@ -180,7 +186,6 @@ describe("Imports & Backups", () => {
         expect(useTrackerStore.getState().state).not.toBe(initialState);
         expect(useTrackerStore.getState().state.player).toMatchObject({ accountId: ACCOUNT, platform: "Xbox" });
         expect(container.querySelector(receiptSelector)).toBeNull();
-        await act(async () => button("Profile JSON").click());
         const before = useTrackerStore.getState().state;
         await act(async () => changeText(container.querySelector("textarea")!, officialProfile()));
         await act(async () => button("Review & Preview Changes").click());
@@ -427,6 +432,99 @@ describe("Imports & Backups", () => {
         expect(container.querySelector(receiptSelector)?.textContent).toContain("Applied import diff: Progress Pack (replace) · -700 Credits");
         const restored = JSON.parse(useTrackerStore.getState().exportProgressPackJson()) as UserStateV2;
         expect(restored).toEqual({ ...baseline, meta: { ...baseline.meta, updatedAtIso: restored.meta.updatedAtIso } });
+    });
+
+    it("serves a direct website .zip download instead of GitHub links and cleans up Topbar profile data & stale extension errors", async () => {
+        const seeded = fixture(0, ACCOUNT);
+        seeded.inventory.platinum = 0;
+        seeded.player = {
+            ...seeded.player,
+            accountId: ACCOUNT,
+            platform: "Xbox",
+            displayName: "Skyrish",
+            clanName: "Starborn Legion#195",
+            masteryRank: 34,
+        };
+        seeded.accountObservations = {
+            source: "warframe-profile",
+            importedAt: "2026-12-30T12:00:00.000Z",
+            accountId: ACCOUNT,
+        };
+        // Legacy unscoped timestamp from another profile must never leak into the drawer
+        localStorage.setItem("wft_last_profile_import", "LEAKED_UNSCOPED_TIMESTAMP");
+        useTrackerStore.setState({ state: seeded });
+
+        await render(createElement(Topbar));
+        const toggle = button(/Open profile settings for Skyrish/);
+        // MR 34 renders as LR 4, and 0/0 unimported currencies are hidden on the topbar pill
+        expect(toggle.textContent).toContain("LR 4");
+        expect(toggle.textContent).not.toContain("MR 34");
+        expect(toggle.textContent).not.toContain("₢");
+
+        await act(async () => toggle.click());
+        const popover = container.querySelector("#profile-popover")!;
+        expect(popover.textContent).toContain("Clan: Starborn Legion#195");
+        expect(popover.textContent).toContain("LR 4");
+        expect(popover.textContent).toContain("Official API");
+        expect(popover.textContent).toContain("Saved balances");
+        expect(popover.textContent).toContain("AlecaFrame or manual");
+        expect(popover.textContent).not.toContain("LEAKED_UNSCOPED_TIMESTAMP");
+
+        // Non-PC platform disables PC-only WarframeStatus sync
+        const wsBtn = button(/WarframeStatus \(PC only\)/, popover) as HTMLButtonElement;
+        expect(wsBtn.disabled).toBe(true);
+
+        // No GitHub links anywhere in the profile popover; direct .zip download is exposed
+        const anchors = Array.from(popover.querySelectorAll("a"));
+        expect(anchors.some((a) => a.href.includes("github.com"))).toBe(false);
+        const zipLinks = anchors.filter((a) => a.getAttribute("download") === "tenno-hub-profile-sync-v1.2.0.zip");
+        expect(zipLinks.length).toBeGreaterThanOrEqual(1);
+        expect(zipLinks[0].getAttribute("href")).toMatch(/downloads\/tenno-hub-profile-sync-v1\.2\.0\.zip$/);
+
+        // Simulate an outdated v1.1.0 extension responding and throwing Extension context invalidated.
+        await act(async () => {
+            window.dispatchEvent(
+                new MessageEvent("message", {
+                    source: window,
+                    origin: window.location.origin,
+                    data: { type: "tenno-hub:profile-extension-pong", version: "1.1.0" },
+                }),
+            );
+        });
+        expect(popover.textContent).toContain("Extension update available (v1.2.0).");
+
+        const origPostMessage = window.postMessage.bind(window);
+        vi.spyOn(window, "postMessage").mockImplementation((message: unknown, targetOrigin: unknown) => {
+            const payload = message as { type?: string; requestId?: string };
+            if (payload?.type === "tenno-hub:profile-extension-fetch" && payload.requestId) {
+                queueMicrotask(() => {
+                    window.dispatchEvent(
+                        new MessageEvent("message", {
+                            source: window,
+                            origin: window.location.origin,
+                            data: {
+                                type: "tenno-hub:profile-extension-result",
+                                requestId: payload.requestId,
+                                ok: false,
+                                error: "Extension context invalidated.",
+                            },
+                        }),
+                    );
+                });
+                return;
+            }
+            origPostMessage(message, targetOrigin as string);
+        });
+
+        await act(async () => {
+            button("Sync Official Profile (Extension)", popover).click();
+            await vi.dynamicImportSettled();
+            await Promise.resolve();
+        });
+        const alertBox = popover.querySelector('[role="alert"]')!;
+        expect(alertBox.textContent).toContain("The extension was reloaded or updated. Refresh this Tenno Hub tab and try again.");
+        expect(alertBox.textContent).not.toContain("..");
+        expect(button("Reload page", alertBox)).toBeDefined();
     });
 });
 

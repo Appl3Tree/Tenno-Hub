@@ -14,9 +14,13 @@ import {
 import { fetchWarframeStatProfile, getWarframeStatProfileUrl, type WarframeStatProfile } from "../lib/warframeStatProfile";
 import { fetchOfficialProfileViaExtension } from "../lib/profileApi";
 import {
-    PROFILE_EXTENSION_DOCS_URL,
+    PROFILE_EXTENSION_VERSION,
+    PROFILE_EXTENSION_ZIP_FILENAME,
     detectAccountIdViaExtension,
+    formatProfileExtensionError,
+    getProfileExtensionZipUrl,
     useProfileExtensionInstalled,
+    useProfileExtensionOutdated,
 } from "../lib/profileExtension";
 import { getStorageScope, getStorageScopeEpoch, subscribeStorageScope } from "../store/scopedStorageCore";
 import { assertFileSizeWithinImportLimit, assertTextWithinImportLimit } from "../lib/importBounds";
@@ -58,20 +62,20 @@ const SOURCE_CARDS: Array<{
     {
         id: "warframestat",
         label: "WarframeStatus API",
-        badge: "Quick Import",
-        summary: "Import public mastery, star chart nodes, syndicates, and stats by Account ID.",
+        badge: "PC Quick Import",
+        summary: "PC-only public mastery, Star Chart nodes, syndicates, and stats by Account ID (omits Mods).",
     },
     {
         id: "profile-json",
         label: "Profile JSON",
-        badge: "Official Data",
-        summary: "Upload or paste official Warframe getProfileViewingData JSON (includes Mods).",
+        badge: "All Platforms",
+        summary: "1-click via extension, or upload/paste official getProfileViewingData JSON (includes Mods).",
     },
     {
         id: "alecaframe",
         label: "AlecaFrame",
         badge: "Full Inventory",
-        summary: "Decrypt local lastData.dat in-browser for full inventory, ranks, and Rivens.",
+        summary: "Decrypt local lastData.dat in-browser for full inventory, Foundry, ranks, Rivens, Credits & Platinum.",
     },
     {
         id: "backup",
@@ -167,6 +171,8 @@ export default function Imports() {
 
     // Profile JSON state
     const extensionInstalled = useProfileExtensionInstalled();
+    const extensionOutdated = useProfileExtensionOutdated();
+    const extensionZipUrl = useMemo(() => getProfileExtensionZipUrl(), []);
     const jsonFileRef = useRef<HTMLInputElement | null>(null);
     const [jsonText, setJsonText] = useState("");
     const [jsonBusy, setJsonBusy] = useState(false);
@@ -273,11 +279,6 @@ export default function Imports() {
             const snapshots = operation.snapshots;
             if (snapshots?.generation !== previewGeneration.current || snapshots.epoch !== getStorageScopeEpoch()) return;
             setImportReceipt(createImportReceipt(source, snapshots.before, snapshots.after));
-            try {
-                localStorage.setItem("wft_last_profile_import", new Date().toLocaleString());
-            } catch {
-                // The import has already completed; an unavailable freshness marker must not change its result.
-            }
             return result;
         } finally {
             operation.unsubscribe?.();
@@ -350,7 +351,7 @@ export default function Imports() {
                 const detectedId = await detectAccountIdViaExtension();
                 if (!isCurrent()) return;
                 if (!detectedId.ok) {
-                    setJsonError(detectedId.error);
+                    setJsonError(formatProfileExtensionError(detectedId.error));
                     return;
                 }
                 id = detectedId.playerId;
@@ -366,7 +367,7 @@ export default function Imports() {
                 isCurrent,
             });
         } catch (err: unknown) {
-            if (isCurrent()) setJsonError(err instanceof Error ? err.message : "Could not fetch official profile via extension.");
+            if (isCurrent()) setJsonError(formatProfileExtensionError(err));
         } finally {
             if (isCurrent()) setJsonBusy(false);
         }
@@ -525,13 +526,13 @@ export default function Imports() {
                 <div key={id} id={`${sourceTabId}-panel-${id}`} role="tabpanel" aria-labelledby={`${sourceTabId}-tab-${id}`} hidden={activeSource !== id}>
                 {id === "warframestat" && activeSource === id && (
                     <WorkspaceSection
-                        title="WarframeStatus API Import"
-                        subtitle="Step 1: Confirm your Account ID. Step 2: Fetch & review before/after changes. Step 3: Apply."
+                        title="WarframeStatus API Import (PC Only)"
+                        subtitle="Step 1: Confirm your PC Account ID. Step 2: Fetch & review before/after changes. Step 3: Apply."
                     >
                         <div className="space-y-4 [&_button]:min-h-11 [&_input[type=text]]:min-h-11 [&_select]:min-h-11">
                             <div className="grid gap-3 sm:grid-cols-2">
                                 <label className="block text-xs font-medium text-[color:var(--wf-text-muted)]">
-                                    Warframe Account ID
+                                    Warframe Account ID (PC)
                                     <input
                                         type="text"
                                         value={accountIdDraft}
@@ -540,18 +541,20 @@ export default function Imports() {
                                         className="mt-1.5 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none"
                                     />
                                 </label>
-                                <label className="block text-xs font-medium text-[color:var(--wf-text-muted)]">
-                                    Platform
-                                    <select
-                                        value={storedPlatform}
-                                        onChange={(e) => setPlatform(e.target.value as PlatformOptionValue)}
-                                        className="mt-1.5 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus:outline-none"
-                                    >
-                                        {PLATFORM_ENDPOINTS.map((p) => (
-                                            <option key={p.value} value={p.value}>{p.label}</option>
-                                        ))}
-                                    </select>
-                                </label>
+                                <div className="flex flex-col justify-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">
+                                    <span className="font-medium text-[color:var(--wf-text-strong)]">PC endpoint only (omits Mods)</span>
+                                    <span className="mt-0.5">
+                                        Playing on console/mobile or want Mod counts?{" "}
+                                        <button
+                                            type="button"
+                                            onClick={() => changeSource("profile-json")}
+                                            className="inline min-h-0 text-[color:var(--wf-accent-text)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                        >
+                                            Use Profile JSON / Extension
+                                        </button>
+                                        .
+                                    </span>
+                                </div>
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2">
@@ -707,16 +710,20 @@ export default function Imports() {
                                 <WorkspaceAction onClick={() => jsonFileRef.current?.click()} disabled={jsonBusy}>
                                     Upload Profile File (.json / .html)
                                 </WorkspaceAction>
-                                {!extensionInstalled ? (
-                                    <a
-                                        href={PROFILE_EXTENSION_DOCS_URL}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="rounded-xl border border-[color:var(--wf-border-subtle)] px-3 py-2 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
-                                    >
-                                        Optional 1-click browser extension ↗
-                                    </a>
-                                ) : null}
+                                <a
+                                    href={extensionZipUrl}
+                                    download={PROFILE_EXTENSION_ZIP_FILENAME}
+                                    className={[
+                                        "inline-flex min-h-11 items-center rounded-xl border px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                        !extensionInstalled || extensionOutdated
+                                            ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]"
+                                            : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
+                                    ].join(" ")}
+                                >
+                                    {extensionOutdated
+                                        ? `Update Extension to v${PROFILE_EXTENSION_VERSION} (.zip)`
+                                        : `Download Extension v${PROFILE_EXTENSION_VERSION} (.zip)`}
+                                </a>
                                 <input
                                     ref={jsonFileRef}
                                     type="file"

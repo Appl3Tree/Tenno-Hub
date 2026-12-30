@@ -111,6 +111,17 @@ function clampInt(n: unknown, fallback: number): number {
     return Math.max(0, Math.floor(v));
 }
 
+function sanitizeImportedDisplayText(raw: unknown): string {
+    if (typeof raw !== "string") return "";
+    return raw
+        .slice(0, MAX_PROFILE_STRING_LENGTH)
+        // eslint-disable-next-line no-control-regex -- Remove control characters from imported names.
+        .replace(/[\x00-\x1F\x7F\x80-\x9F\u200B-\u200F\u2028-\u202F\uFEFF\uFFFD\uFFFE]/g, "")
+        .replace(/[\uE000-\uF8FF]/g, "")
+        .replace(/[^\p{L}\p{N}\p{M}\p{P}\p{S}\p{Zs}]/gu, "")
+        .trim();
+}
+
 function getResultRoot(payload: unknown): Record<string, unknown> {
     // Most responses are { Results: [ { ... } ] }
     if (isObject(payload) && Array.isArray(payload.Results) && payload.Results.length > 0) {
@@ -480,22 +491,12 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
     // BOM, replacement chars, and private-use area characters, then keep only
     // characters with a visible rendering (letters, numbers, marks, punctuation,
     // symbols, and separators per Unicode categories).
-    const displayName = typeof displayNameRaw === "string"
-        ? displayNameRaw
-            .slice(0, MAX_PROFILE_STRING_LENGTH)
-            // First pass: explicit known problem chars
-            // eslint-disable-next-line no-control-regex -- Remove control characters from imported names.
-            .replace(/[\x00-\x1F\x7F\x80-\x9F\u200B-\u200F\u2028-\u202F\uFEFF\uFFFD\uFFFE]/g, "")
-            // Second pass: private-use area (E000-F8FF, F0000-FFFFF, 100000-10FFFF)
-            .replace(/[\uE000-\uF8FF]/g, "")
-            // Third pass: keep only printable Unicode (letters, numbers, marks, punctuation, symbols, spaces)
-            .replace(/[^\p{L}\p{N}\p{M}\p{P}\p{S}\p{Zs}]/gu, "")
-            .trim()
-        : "";
+    const displayName = sanitizeImportedDisplayText(displayNameRaw);
     const masteryRank = typeof playerLevelRaw === "number" && Number.isFinite(playerLevelRaw) ? clampInt(playerLevelRaw, 0) : null;
 
+    const sanitizedClanName = sanitizeImportedDisplayText(root?.GuildName);
     const clan = {
-        name: typeof root?.GuildName === "string" && root.GuildName.length <= MAX_PROFILE_STRING_LENGTH ? root.GuildName : undefined,
+        name: sanitizedClanName || undefined,
         tier: typeof root?.GuildTier === "number" && Number.isFinite(root.GuildTier) ? clampInt(root.GuildTier, 0) : undefined,
         clanClass: typeof root?.GuildClass === "number" && Number.isFinite(root.GuildClass) ? clampInt(root.GuildClass, 0) : undefined,
         xp: typeof root?.GuildXp === "number" && Number.isFinite(root.GuildXp) ? clampInt(root.GuildXp, 0) : undefined
@@ -692,13 +693,7 @@ export function parseWarframeStatApiProfile(json: unknown): ProfileImportResult 
     }
 
     // ── Basic player info ───────────────────────────────────────────────────
-    const rawName = typeof json.displayName === "string" ? json.displayName.slice(0, MAX_PROFILE_STRING_LENGTH) : "";
-    const displayName = rawName
-        // eslint-disable-next-line no-control-regex -- Remove control characters from imported names.
-        .replace(/[\x00-\x1F\x7F\x80-\x9F\u200B-\u200F\u2028-\u202F\uFEFF\uFFFD\uFFFE]/g, "")
-        .replace(/[\uE000-\uF8FF]/g, "")
-        .replace(/[^\p{L}\p{N}\p{M}\p{P}\p{S}\p{Zs}]/gu, "")
-        .trim();
+    const displayName = sanitizeImportedDisplayText(json.displayName);
 
     const masteryRank = typeof json.masteryRank === "number" && Number.isFinite(json.masteryRank)
         ? clampInt(json.masteryRank, 0)
@@ -706,8 +701,9 @@ export function parseWarframeStatApiProfile(json: unknown): ProfileImportResult 
 
     // ── Clan ────────────────────────────────────────────────────────────────
     const clan: ProfileImportResult["clan"] = {};
-    if (typeof json.guildName === "string" && json.guildName && json.guildName.length <= MAX_PROFILE_STRING_LENGTH) {
-        clan.name = json.guildName;
+    const sanitizedGuildName = sanitizeImportedDisplayText(json.guildName);
+    if (sanitizedGuildName) {
+        clan.name = sanitizedGuildName;
     }
     if (typeof json.guildTier === "number" && Number.isFinite(json.guildTier)) {
         clan.tier = clampInt(json.guildTier, 0);

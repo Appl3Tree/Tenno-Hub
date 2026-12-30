@@ -2,8 +2,14 @@ import { useSyncExternalStore } from "react";
 import { getStorageScope, getStorageScopeEpoch, subscribeStorageScope } from "../store/scopedStorageCore";
 import { assertTextWithinImportLimit } from "./importBounds";
 
-export const PROFILE_EXTENSION_DOCS_URL =
-    "https://github.com/Appl3Tree/Tenno-Hub/tree/main/extensions/profile-sync";
+export const PROFILE_EXTENSION_VERSION = "1.2.0";
+export const PROFILE_EXTENSION_ZIP_FILENAME = `tenno-hub-profile-sync-v${PROFILE_EXTENSION_VERSION}.zip`;
+
+export function getProfileExtensionZipUrl(): string {
+    const raw = typeof import.meta !== "undefined" && import.meta.env?.BASE_URL ? import.meta.env.BASE_URL : "/";
+    const baseUrl = raw.endsWith("/") ? raw : `${raw}/`;
+    return `${baseUrl}downloads/${PROFILE_EXTENSION_ZIP_FILENAME}`;
+}
 
 export const EXT_AUTOSYNC_ENABLED_KEY = "wft_ext_autosync_enabled_v2";
 export const EXT_AUTOSYNC_LAST_AT_KEY = "wft_ext_autosync_last_at_v2";
@@ -27,6 +33,8 @@ type ExtensionListener = () => void;
 const listeners = new Set<ExtensionListener>();
 const autoSyncListeners = new Set<ExtensionListener>();
 let detected = false;
+let detectedVersion: string | null = null;
+let detectedLegacyWithoutVersion = false;
 let windowListenersAttached = false;
 let autoSyncStorageAttached = false;
 let autoSyncInFlight = false;
@@ -40,23 +48,65 @@ function autoSyncLastAtKey(uid: string | null = getStorageScope()): string {
     return uid ? `${EXT_AUTOSYNC_LAST_AT_KEY}_user_${encodeURIComponent(uid)}` : EXT_AUTOSYNC_LAST_AT_KEY;
 }
 
+function readDatasetVersion(): string | null {
+    if (typeof document === "undefined") return null;
+    const raw = document.documentElement?.dataset?.tennoHubProfileExtensionVersion;
+    return typeof raw === "string" && raw.trim() ? raw.trim() : null;
+}
+
+function compareSemver(a: string, b: string): number {
+    const pa = a.split(".").map((n) => Number.parseInt(n, 10) || 0);
+    const pb = b.split(".").map((n) => Number.parseInt(n, 10) || 0);
+    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+        const diff = (pa[i] ?? 0) - (pb[i] ?? 0);
+        if (diff !== 0) return diff;
+    }
+    return 0;
+}
+
 export function isProfileExtensionInstalled(): boolean {
     if (detected) return true;
     if (typeof document !== "undefined" && document.documentElement?.dataset?.tennoHubProfileExtension === "1") {
         detected = true;
+        detectedVersion ??= readDatasetVersion();
         return true;
     }
     return false;
 }
 
-function notifyInstalled(): void {
-    if (detected) return;
+export function getProfileExtensionVersion(): string | null {
+    return detectedVersion ?? readDatasetVersion();
+}
+
+export function isProfileExtensionOutdated(): boolean {
+    if (!isProfileExtensionInstalled()) return false;
+    const version = getProfileExtensionVersion();
+    if (version) return compareSemver(version, PROFILE_EXTENSION_VERSION) < 0;
+    return detectedLegacyWithoutVersion;
+}
+
+function notifyExtensionState(version?: string | null, fromPong = false): void {
+    const prevDetected = detected;
+    const prevVersion = detectedVersion;
+    const prevLegacy = detectedLegacyWithoutVersion;
     detected = true;
-    for (const listener of listeners) listener();
+    const resolvedVersion = (typeof version === "string" && version.trim()) ? version.trim() : readDatasetVersion();
+    if (resolvedVersion) {
+        detectedVersion = resolvedVersion;
+        detectedLegacyWithoutVersion = false;
+    } else if (fromPong) {
+        detectedLegacyWithoutVersion = true;
+    }
+    if (detected !== prevDetected || detectedVersion !== prevVersion || detectedLegacyWithoutVersion !== prevLegacy) {
+        for (const listener of listeners) listener();
+    }
 }
 
 function onReadyEvent(): void {
-    notifyInstalled();
+    notifyExtensionState(readDatasetVersion());
+    if (!detectedVersion && typeof window !== "undefined") {
+        window.postMessage({ type: EXTENSION_PING_TYPE }, window.location.origin);
+    }
 }
 
 function onWindowMessage(event: MessageEvent): void {
@@ -65,7 +115,8 @@ function onWindowMessage(event: MessageEvent): void {
     const data: unknown = event.data;
     if (!data || typeof data !== "object" || !("type" in data)) return;
     if (data.type === EXTENSION_PONG_TYPE) {
-        notifyInstalled();
+        const version = "version" in data && typeof data.version === "string" ? data.version : null;
+        notifyExtensionState(version, true);
     }
 }
 
@@ -75,7 +126,8 @@ export function subscribeProfileExtensionInstalled(listener: ExtensionListener):
         window.addEventListener(EXTENSION_READY_EVENT, onReadyEvent);
         window.addEventListener("message", onWindowMessage);
         windowListenersAttached = true;
-        if (!isProfileExtensionInstalled()) {
+        // Always ping when version is unknown so we can detect older installed versions.
+        if (!isProfileExtensionInstalled() || !getProfileExtensionVersion()) {
             window.postMessage({ type: EXTENSION_PING_TYPE }, window.location.origin);
         }
     }
@@ -95,6 +147,41 @@ export function useProfileExtensionInstalled(): boolean {
         isProfileExtensionInstalled,
         () => false,
     );
+}
+
+export function useProfileExtensionVersion(): string | null {
+    return useSyncExternalStore(
+        subscribeProfileExtensionInstalled,
+        getProfileExtensionVersion,
+        () => null,
+    );
+}
+
+export function useProfileExtensionOutdated(): boolean {
+    return useSyncExternalStore(
+        subscribeProfileExtensionInstalled,
+        isProfileExtensionOutdated,
+        () => false,
+    );
+}
+
+/** Normalize raw extension bridge failures into single-sentence, actionable guidance. */
+export function formatProfileExtensionError(error: unknown): string {
+    const raw = (error instanceof Error ? error.message : String(error ?? "")).trim();
+    const cleaned = raw.replace(/\.+$/, "");
+    if (!cleaned) {
+        return "Extension sync failed. Reload this page or use Imports → Profile JSON.";
+    }
+    if (/context invalidated/i.test(cleaned) || /could not reach the tenno hub profile sync extension/i.test(cleaned)) {
+        return "The extension was reloaded or updated. Refresh this Tenno Hub tab and try again.";
+    }
+    if (/allow profile sync|consent/i.test(cleaned)) {
+        return `${cleaned}.`;
+    }
+    if (/timed out waiting/i.test(cleaned)) {
+        return "The extension did not respond. Refresh this page if you just installed or updated it, or import JSON manually.";
+    }
+    return `Extension sync failed: ${cleaned}.`;
 }
 
 /**
@@ -198,6 +285,8 @@ export function recordExtensionAutoSyncAttempt(nowMs = Date.now(), uid: string |
 /** Test-only reset helper for deterministic unit tests. */
 export function _resetProfileExtensionDetectionForTests(): void {
     detected = false;
+    detectedVersion = null;
+    detectedLegacyWithoutVersion = false;
     autoSyncInFlight = false;
     autoSyncConsentEpoch++;
 }
@@ -244,13 +333,6 @@ export async function runExtensionAutoSync(params: ExtensionAutoSyncParams): Pro
         }
 
         const ts = new Date(nowMs).toLocaleString();
-        if (typeof localStorage !== "undefined") {
-            try {
-                localStorage.setItem("wft_last_profile_import", ts);
-            } catch {
-                // Ignore storage write failure.
-            }
-        }
         params.onSynced?.(ts);
         return { status: "synced", timestamp: ts, playerId: targetId };
     } catch (err: unknown) {

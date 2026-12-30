@@ -1,6 +1,12 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import {
+    buildVerifiedProfileSyncZip,
+    listZipEntryNames,
+    RELEASE_EXTENSION_FILES,
+} from "./packageProfileSyncExtension.mjs";
 
 const DIST_DIR = path.resolve(process.cwd(), "dist");
 
@@ -61,10 +67,28 @@ for (const file of files) {
     }
 }
 
+// Verify the website-hosted Profile Sync extension ZIP is present, deterministic, and strictly allowlisted.
+const expectedExtPkg = buildVerifiedProfileSyncZip();
+const distExtZipPath = path.join(DIST_DIR, ...expectedExtPkg.publicPath.split("/"));
+if (!fs.existsSync(distExtZipPath)) {
+    violations.push(`${expectedExtPkg.publicPath}: missing production extension ZIP download in dist/`);
+} else {
+    const actualZipBytes = fs.readFileSync(distExtZipPath);
+    const actualSha = createHash("sha256").update(actualZipBytes).digest("hex");
+    const actualEntries = listZipEntryNames(actualZipBytes);
+    const expectedEntries = [...RELEASE_EXTENSION_FILES].sort();
+    if (JSON.stringify(actualEntries) !== JSON.stringify(expectedEntries)) {
+        violations.push(`${expectedExtPkg.publicPath}: unexpected archive entries (${actualEntries.join(", ")})`);
+    }
+    if (actualSha !== expectedExtPkg.zipSha256) {
+        violations.push(`${expectedExtPkg.publicPath}: SHA-256 mismatch against canonical release package`);
+    }
+}
+
 if (violations.length > 0) {
-    console.error("FAIL: Development dashboard / QA tracker leaked into production build:");
+    console.error("FAIL: Production build verification failed:");
     for (const v of violations) console.error(`  - ${v}`);
     process.exit(1);
 }
 
-console.log(`PASS: Verified ${files.length} production build files in dist/ — zero dev dashboard or QA tracker artifacts present.`);
+console.log(`PASS: Verified ${files.length} production build files + ${expectedExtPkg.publicPath} (${expectedExtPkg.zipBytes.byteLength} bytes) in dist/ — zero dev artifacts present.`);

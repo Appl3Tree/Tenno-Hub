@@ -6,8 +6,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import productionManifest from "../../../extensions/profile-sync/manifest.json";
 import developmentManifest from "../../../extensions/profile-sync/manifest.dev.json";
-// @ts-expect-error Packaging script is plain ESM JavaScript.
-import { RELEASE_EXTENSION_FILES, stageProfileSyncRelease, verifyProfileSyncReleaseDir } from "../../../scripts/packageProfileSyncExtension.mjs";
+import { buildVerifiedProfileSyncZip, listZipEntryNames, RELEASE_EXTENSION_FILES, stageProfileSyncRelease, verifyProfileSyncReleaseDir } from "../../../scripts/packageProfileSyncExtension.mjs";
 
 const PLAYER_ID = "51c925bd1a4d80502e000046";
 const OTHER_PLAYER_ID = "51c925bd1a4d80502e000047";
@@ -409,6 +408,14 @@ describe("Tenno Hub official profile extension", () => {
 
             // Negative control 4: refusing to overwrite an existing directory outside dist-extension/ or tmpdir.
             expect(() => stageProfileSyncRelease(path.resolve(process.cwd(), "extensions/profile-sync"))).toThrow(/Refusing to overwrite/i);
+
+            // Website-hosted deterministic ZIP verification
+            const zipA = buildVerifiedProfileSyncZip();
+            const zipB = buildVerifiedProfileSyncZip();
+            expect(zipA.zipFile).toBe(`tenno-hub-profile-sync-v${productionManifest.version}.zip`);
+            expect(zipA.publicPath).toBe(`downloads/tenno-hub-profile-sync-v${productionManifest.version}.zip`);
+            expect(zipA.zipSha256).toBe(zipB.zipSha256);
+            expect(listZipEntryNames(zipA.zipBytes)).toEqual([...RELEASE_EXTENSION_FILES].sort());
         } finally {
             rmSync(tmpDir, { recursive: true, force: true });
         }

@@ -11,8 +11,10 @@ Run `npm run package:extension` from the repository root to stage a verified pro
 
 ## Install the production extension
 
-- **Chrome / Edge / Brave:** Open your browser’s Extensions page, enable **Developer mode**, select **Load unpacked**, and select `dist-extension/tenno-hub-profile-sync-v1.2.0` (or `extensions/profile-sync`).
-- **Firefox (121+):** Open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on…**, and select `dist-extension/tenno-hub-profile-sync-v1.2.0/manifest.json`.
+Download `tenno-hub-profile-sync-v1.2.0.zip` directly from Tenno Hub (Profile menu or **Imports → Profile JSON**) and extract it to a folder, or build locally with `npm run package:extension`:
+
+- **Chrome / Edge / Brave:** Open your browser’s Extensions page, enable **Developer mode**, select **Load unpacked**, and select the extracted `tenno-hub-profile-sync-v1.2.0` folder.
+- **Firefox (121+):** Open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on…**, and select `manifest.json` inside the extracted folder.
 
 Reload [Tenno Hub](https://appl3tree.github.io/Tenno-Hub/), then open the extension’s toolbar popup and select **Allow profile sync**. Use **Sync Official Profile (Extension)** in Tenno Hub, or separately opt in to automatic sync for your active profile. Across all tabs, the extension limits automatic Account ID discovery to one attempt every 15 minutes. Automatic profile fetches have a separate 15-minute cooldown per Warframe platform and Account ID. Manual discovery and sync can retry without waiting. Fetching a profile does not count as importing it.
 

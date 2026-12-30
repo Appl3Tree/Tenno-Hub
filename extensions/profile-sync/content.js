@@ -12,6 +12,7 @@
     ]);
 
     document.documentElement.dataset.tennoHubProfileExtension = "1";
+    document.documentElement.dataset.tennoHubProfileExtensionVersion = version;
     window.dispatchEvent(new CustomEvent("tenno-hub:profile-extension-ready"));
 
     window.addEventListener("message", async (event) => {
@@ -37,8 +38,16 @@
         let result;
         try {
             result = await api.runtime.sendMessage(payload);
-        } catch {
-            result = { ok: false, error: "Could not reach the Tenno Hub Profile Sync extension." };
+        } catch (err) {
+            const msg = typeof err?.message === "string" ? err.message : "";
+            const invalidated = /context invalidated/i.test(msg);
+            result = {
+                ok: false,
+                code: invalidated ? "EXTENSION_CONTEXT_INVALIDATED" : "EXTENSION_UNREACHABLE",
+                error: invalidated
+                    ? "The extension was reloaded or updated. Refresh this Tenno Hub tab and try again."
+                    : "Could not reach the Tenno Hub Profile Sync extension.",
+            };
         }
         window.postMessage({
             type: `${prefix}${route.reply}`,

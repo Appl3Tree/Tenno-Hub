@@ -10,6 +10,11 @@ import { deflateRawSync } from "node:zlib";
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const DEFAULT_STAGE_PARENT = path.join(ROOT, "dist-extension");
 export const EXTENSION_SOURCE_DIR = path.join(ROOT, "extensions/profile-sync");
+export const EXTENSION_VERSION = JSON.parse(
+    readFileSync(path.join(EXTENSION_SOURCE_DIR, "manifest.json"), "utf8"),
+).version;
+export const EXTENSION_ZIP_FILENAME = `tenno-hub-profile-sync-v${EXTENSION_VERSION}.zip`;
+export const EXTENSION_ZIP_PUBLIC_PATH = `downloads/${EXTENSION_ZIP_FILENAME}`;
 export const RELEASE_EXTENSION_FILES = [
     "manifest.json",
     "background.js",
@@ -143,6 +148,38 @@ export function buildDeterministicZip(dir, relFiles) {
     return Buffer.concat([...localParts, centralDir, eocd]);
 }
 
+/** Read entry filenames from a PKZIP central directory for archive verification. */
+export function listZipEntryNames(zipBuf) {
+    const names = [];
+    for (let i = 0; i <= zipBuf.length - 46; ) {
+        if (zipBuf.readUInt32LE(i) === 0x02014b50) {
+            const nameLen = zipBuf.readUInt16LE(i + 28);
+            const extraLen = zipBuf.readUInt16LE(i + 30);
+            const commentLen = zipBuf.readUInt16LE(i + 32);
+            names.push(zipBuf.subarray(i + 46, i + 46 + nameLen).toString("utf8"));
+            i += 46 + nameLen + extraLen + commentLen;
+        } else {
+            i += 1;
+        }
+    }
+    return names.sort();
+}
+
+/** Stage, verify, and build the deterministic production extension ZIP in memory. */
+export function buildVerifiedProfileSyncZip(sourceDir = EXTENSION_SOURCE_DIR) {
+    const tmpDir = mkdtempSync(path.join(os.tmpdir(), "tenno-hub-ext-zip-"));
+    try {
+        const result = stageProfileSyncRelease(tmpDir, sourceDir);
+        const zipBytes = buildDeterministicZip(tmpDir, RELEASE_EXTENSION_FILES);
+        const zipSha256 = createHash("sha256").update(zipBytes).digest("hex");
+        const version = result.manifest?.version ?? EXTENSION_VERSION;
+        const zipFile = `tenno-hub-profile-sync-v${version}.zip`;
+        return { ...result, zipBytes, zipSha256, zipFile, publicPath: `downloads/${zipFile}` };
+    } finally {
+        rmSync(tmpDir, { recursive: true, force: true });
+    }
+}
+
 export function verifyProfileSyncReleaseDir(dir, sourceDir = null) {
     const errors = [];
     if (!existsSync(dir) || !lstatSync(dir).isDirectory()) {
@@ -273,7 +310,7 @@ if (isMain) {
     const outArg = process.argv.find((arg) => arg.startsWith("--out="))?.slice("--out=".length);
     const targetDir = checkOnly
         ? mkdtempSync(path.join(os.tmpdir(), "tenno-hub-ext-release-"))
-        : path.resolve(ROOT, outArg || "dist-extension/tenno-hub-profile-sync-v1.2.0");
+        : path.resolve(ROOT, outArg || `dist-extension/tenno-hub-profile-sync-v${EXTENSION_VERSION}`);
     try {
         const result = stageProfileSyncRelease(targetDir);
         if (!checkOnly) {

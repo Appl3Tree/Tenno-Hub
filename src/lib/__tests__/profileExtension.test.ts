@@ -1,11 +1,18 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fetchOfficialProfileViaExtension } from "../profileApi";
+import productionManifest from "../../../extensions/profile-sync/manifest.json";
 import {
     EXT_AUTOSYNC_COOLDOWN_MS,
+    PROFILE_EXTENSION_VERSION,
+    PROFILE_EXTENSION_ZIP_FILENAME,
     _resetProfileExtensionDetectionForTests,
     detectAccountIdViaExtension,
+    formatProfileExtensionError,
     getExtensionAutoSyncEnabled,
+    getProfileExtensionVersion,
+    getProfileExtensionZipUrl,
     isProfileExtensionInstalled,
+    isProfileExtensionOutdated,
     recordExtensionAutoSyncAttempt,
     runExtensionAutoSync,
     setExtensionAutoSyncEnabled,
@@ -97,10 +104,33 @@ describe("profileExtension browser bridge", () => {
         fakeWindow.dispatchMessage({ type: "tenno-hub:profile-extension-pong" }, { origin: "https://evil.example.com" });
         expect(isProfileExtensionInstalled()).toBe(false);
 
-        fakeWindow.dispatchMessage({ type: "tenno-hub:profile-extension-pong", version: "1.0.0" });
+        fakeWindow.dispatchMessage({ type: "tenno-hub:profile-extension-pong", version: "1.1.0" });
         expect(isProfileExtensionInstalled()).toBe(true);
+        expect(getProfileExtensionVersion()).toBe("1.1.0");
+        expect(isProfileExtensionOutdated()).toBe(true);
         expect(onChange).toHaveBeenCalledTimes(1);
+
+        fakeWindow.dispatchMessage({ type: "tenno-hub:profile-extension-pong", version: PROFILE_EXTENSION_VERSION });
+        expect(getProfileExtensionVersion()).toBe(PROFILE_EXTENSION_VERSION);
+        expect(isProfileExtensionOutdated()).toBe(false);
+        expect(onChange).toHaveBeenCalledTimes(2);
         unsubscribe();
+    });
+
+    it("keeps extension ZIP version aligned with manifest.json and formats bridge errors cleanly", () => {
+        expect(PROFILE_EXTENSION_VERSION).toBe(productionManifest.version);
+        expect(PROFILE_EXTENSION_ZIP_FILENAME).toBe(`tenno-hub-profile-sync-v${productionManifest.version}.zip`);
+        expect(getProfileExtensionZipUrl()).toMatch(/\/downloads\/tenno-hub-profile-sync-v1\.2\.0\.zip$/);
+
+        expect(formatProfileExtensionError(new Error("Extension context invalidated."))).toBe(
+            "The extension was reloaded or updated. Refresh this Tenno Hub tab and try again.",
+        );
+        expect(formatProfileExtensionError("Open the Tenno Hub Profile Sync extension and select Allow profile sync.")).toBe(
+            "Open the Tenno Hub Profile Sync extension and select Allow profile sync.",
+        );
+        expect(formatProfileExtensionError(new Error("HTTP 503 Service Unavailable."))).toBe(
+            "Extension sync failed: HTTP 503 Service Unavailable.",
+        );
     });
 
     it("correlates requestId and validates official profile JSON returned by extension", async () => {
@@ -280,7 +310,7 @@ describe("profileExtension browser bridge", () => {
         expect(secondTabAllowedMidFetch).toBe(false);
         expect(errors).toEqual(["HTTP 429 Too Many Requests"]);
         expect(synced).toHaveLength(0);
-        // "Last imported" stays untouched on failed sync
+        // Unscoped localStorage timestamp must never be written across profiles
         expect(storage.getItem("wft_last_profile_import")).toBeNull();
 
         // Must NOT retry early at 1 minute or 14 minutes after a 429
@@ -292,7 +322,7 @@ describe("profileExtension browser bridge", () => {
         expect(fetchOfficialProfile).toHaveBeenCalledTimes(2);
         expect(importProfile).toHaveBeenCalledTimes(1);
         expect(synced).toHaveLength(1);
-        expect(storage.getItem("wft_last_profile_import")).toBe(synced[0]);
+        expect(storage.getItem("wft_last_profile_import")).toBeNull();
 
         // Fires automatically again 15 minutes later while the tab stays open
         await vi.advanceTimersByTimeAsync(EXT_AUTOSYNC_COOLDOWN_MS);

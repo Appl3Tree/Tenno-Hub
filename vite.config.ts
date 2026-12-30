@@ -15,6 +15,7 @@ import {
     parseAcquisitionManifest, parseDossierProjectionManifest, readVerifiedAcquisitionAsset, type AcquisitionAssetDescriptor, type AcquisitionAssetDescriptors,
 } from "./scripts/build/acquisitionPublicAssets.ts";
 import { ACQUISITION_BUCKET_COUNT } from "./src/domain/items/acquisitionRouteBuckets.ts";
+import { buildVerifiedProfileSyncZip, EXTENSION_ZIP_PUBLIC_PATH } from "./scripts/packageProfileSyncExtension.mjs";
 
 const PREBUILT_FULL_CATALOG_TARGET = normalizePath(resolve("src/domain/catalog/loadFullCatalog.ts"));
 const PREBUILT_DOSSIER_PROJECTION_TARGET = normalizePath(resolve("src/components/dossier/dossierPrebuiltProjection.ts"));
@@ -439,6 +440,39 @@ function productionContentSecurityPolicy(): Plugin {
     };
 }
 
+function publishProfileSyncExtensionZip(): Plugin {
+    let basePath = "/Tenno-Hub/";
+    return {
+        name: "publish-profile-sync-extension-zip",
+        configResolved(config) {
+            basePath = config.base.endsWith("/") ? config.base : `${config.base}/`;
+        },
+        configureServer(server) {
+            const devRoutes = new Set([`${basePath}${EXTENSION_ZIP_PUBLIC_PATH}`, `/${EXTENSION_ZIP_PUBLIC_PATH}`]);
+            server.middlewares.use((req, res, next) => {
+                const reqPath = (req.url ?? "").split("?")[0];
+                if (!devRoutes.has(reqPath)) return next();
+                try {
+                    const pkg = buildVerifiedProfileSyncZip();
+                    res.statusCode = 200;
+                    res.setHeader("Content-Type", "application/zip");
+                    res.setHeader("Content-Disposition", `attachment; filename="${pkg.zipFile}"`);
+                    res.setHeader("Cache-Control", "no-store");
+                    res.end(pkg.zipBytes);
+                } catch (err) {
+                    res.statusCode = 500;
+                    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+                    res.end(err instanceof Error ? err.message : "Failed to build extension archive.");
+                }
+            });
+        },
+        generateBundle() {
+            const pkg = buildVerifiedProfileSyncZip();
+            this.emitFile({ type: "asset", fileName: pkg.publicPath, source: pkg.zipBytes });
+        },
+    };
+}
+
 function devCatalogMediaProvenanceEndpoint(): Plugin {
     return {
         name: "dev-catalog-media-provenance",
@@ -584,6 +618,7 @@ export default defineConfig({
     },
     plugins: [
         publishAcquisitionAssets(),
+        publishProfileSyncExtensionZip(),
         prebuildFullCatalog(),
         largeJsonFastParse(),
         injectBuildId(buildId),
