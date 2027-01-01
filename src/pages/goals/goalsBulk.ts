@@ -1,5 +1,6 @@
 import { isRecordGoalEligible } from "../../domain/catalog/acquisitionEligibility";
-import type { UserGoalV1 } from "../../domain/models/userState";
+import { getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
+import type { UserGoalV1, UserStateV2 } from "../../domain/models/userState";
 import { getStorageScopeEpoch } from "../../store/scopedStorageCore";
 import { useTrackerStore } from "../../store/store";
 import { nowIso } from "../../store/storeUtils";
@@ -25,6 +26,10 @@ export interface GoalsBulkSelection {
     filteredIds: readonly string[];
     /** Currently checked goal IDs. */
     selectedIds: ReadonlySet<string>;
+    /** Inventory snapshot from which row completion (`isDone`) and completion filters were derived. */
+    snapshotInventory?: UserStateV2["inventory"];
+    /** True when `filteredIds` depends on inventory completion state (e.g. Done / In Progress filter). */
+    inventoryDependentFilter?: boolean;
     scopeEpoch: number;
 }
 
@@ -39,6 +44,9 @@ export interface GoalBulkChange {
 
 export interface GoalsBulkPreview {
     snapshotGoals: readonly UserGoalV1[];
+    snapshotInventory: UserStateV2["inventory"] | null;
+    inventoryDependentScope: boolean;
+    allRowIds: string[];
     scopeEpoch: number;
     scope: GoalBulkScope;
     operation: GoalBulkOperation;
@@ -176,9 +184,12 @@ export function buildGoalsBulkPreview(
         if (goal) goalsById.set(goal.id, goal);
     }
 
+    const visibleRows = selection.allRows.filter((row) => goalsById.has(row.id));
+    const allRowIds = visibleRows.map((row) => row.id);
     const scopedRows = selectScopedRows(selection, scope).filter((row) => goalsById.has(row.id));
     const scopedIds = scopedRows.map((row) => row.id);
-    const visibleGoalCount = selection.allRows.reduce((sum, row) => sum + (goalsById.has(row.id) ? 1 : 0), 0);
+    const visibleGoalCount = visibleRows.length;
+    const inventoryDependentScope = scope === "completed" || (scope === "filtered" && Boolean(selection.inventoryDependentFilter));
     const changes: GoalBulkChange[] = [];
     let activeAffectedCount = 0;
     let completedAffectedCount = 0;
@@ -251,6 +262,9 @@ export function buildGoalsBulkPreview(
 
     return {
         snapshotGoals,
+        snapshotInventory: selection.snapshotInventory ?? null,
+        inventoryDependentScope,
+        allRowIds,
         scopeEpoch: selection.scopeEpoch,
         scope,
         operation,
@@ -287,8 +301,42 @@ function describeAppliedBulkChange(preview: GoalsBulkPreview): string {
     }
 }
 
+function hasLiveCompletedSetChanged(
+    goals: readonly UserGoalV1[],
+    inventory: UserStateV2["inventory"],
+    allRowIds: readonly string[],
+    reviewedScopedIds: readonly string[],
+): boolean {
+    const goalsById = new Map<string, UserGoalV1>();
+    for (const goal of goals) {
+        if (goal) goalsById.set(goal.id, goal);
+    }
+    const reviewed = new Set(reviewedScopedIds);
+    let liveCompletedCount = 0;
+    for (const id of allRowIds) {
+        const goal = goalsById.get(id);
+        if (!goal) continue;
+        const qty = Math.max(1, Math.floor(Number(goal.qty) || 1));
+        const isDoneNow = getOwnedCountForGoal(goal, inventory) >= qty;
+        if (isDoneNow !== reviewed.has(id)) return true;
+        if (isDoneNow) liveCompletedCount += 1;
+    }
+    return liveCompletedCount !== reviewed.size;
+}
+
 export function applyGoalsBulkPreview(preview: GoalsBulkPreview): GoalsBulkUndo | null {
-    const { snapshotGoals, scopeEpoch, operation, scopedIds, changes, nextQty } = preview;
+    const {
+        snapshotGoals,
+        snapshotInventory,
+        inventoryDependentScope,
+        allRowIds,
+        scopeEpoch,
+        scope,
+        operation,
+        scopedIds,
+        changes,
+        nextQty,
+    } = preview;
     const before = useTrackerStore.getState().state;
     if (
         changes.length === 0
@@ -296,6 +344,13 @@ export function applyGoalsBulkPreview(preview: GoalsBulkPreview): GoalsBulkUndo 
         || before.goals !== snapshotGoals
     ) {
         return null;
+    }
+    if (inventoryDependentScope) {
+        if (snapshotInventory !== null) {
+            if (before.inventory !== snapshotInventory) return null;
+        } else if (scope === "completed" && hasLiveCompletedSetChanged(before.goals, before.inventory, allRowIds, scopedIds)) {
+            return null;
+        }
     }
 
     const targetIds = new Set(changes.map((change) => change.id));

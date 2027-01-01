@@ -224,7 +224,7 @@ export function GoalsBulkDialog({
 
                 {stale && (
                     <p role="alert" className="text-xs font-medium text-[color:var(--wf-warning)]">
-                        Goals changed while this preview was open. Cancel and reopen to review fresh state.
+                        Goals or inventory changed while this preview was open. Cancel and reopen to review fresh state.
                     </p>
                 )}
 

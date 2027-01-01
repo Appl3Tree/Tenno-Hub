@@ -520,8 +520,10 @@ export default function Goals() {
         allRows: bulkRows,
         filteredIds: sortedGoalIds,
         selectedIds: new Set(selectedGoalIds),
+        snapshotInventory: inventory,
+        inventoryDependentFilter: filterDone !== "all",
         scopeEpoch: getStorageScopeEpoch(),
-    }), [bulkRows, sortedGoalIds, selectedGoalIds]);
+    }), [bulkRows, sortedGoalIds, selectedGoalIds, inventory, filterDone]);
 
     const executeGoalsBulk = useCallback((preview: GoalsBulkPreview): GoalsBulkUndo | null => {
         bulkMutatingRef.current = true;

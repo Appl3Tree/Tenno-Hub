@@ -31,12 +31,14 @@ function makeGoal(partial: Partial<UserGoalV1> & Pick<UserGoalV1, "id" | "catalo
 
 function makeSelection(
     rows: GoalBulkRow[],
-    opts?: { filteredIds?: string[]; selectedIds?: string[] },
+    opts?: { filteredIds?: string[]; selectedIds?: string[]; inventoryDependentFilter?: boolean },
 ): GoalsBulkSelection {
     return {
         allRows: rows,
         filteredIds: opts?.filteredIds ?? rows.map((r) => r.id),
         selectedIds: new Set(opts?.selectedIds ?? []),
+        snapshotInventory: useTrackerStore.getState().state.inventory,
+        inventoryDependentFilter: opts?.inventoryDependentFilter,
         scopeEpoch: getStorageScopeEpoch(),
     };
 }
@@ -54,6 +56,10 @@ beforeEach(() => {
     useTrackerStore.setState({
         state: {
             ...seed,
+            inventory: {
+                ...seed.inventory,
+                counts: { [LAVOS]: 1, [LEX_PRIME]: 1 },
+            },
             goals: [
                 makeGoal({ id: "g1", catalogId: LAVOS, qty: 1, isActive: true, priority: 5 }),
                 makeGoal({ id: "g2", catalogId: NOVA, qty: 2, isActive: true, priority: 4, note: "keep note" }),
@@ -289,5 +295,108 @@ describe("goalsBulk preview, apply, and exact undo", () => {
         expect(undo).not.toBeNull();
         useTrackerStore.getState().setGoalQty("g2", 6);
         expect(undo?.restore()).toBe(false);
+    });
+
+    it("rejects Remove completed and Done-filtered previews after an inventory-only update changes goal completion", () => {
+        const beforeGoals = useTrackerStore.getState().state.goals;
+
+        // Review "Remove completed" while Lavos (g1) and Lex Prime (g4) are owned/Done.
+        const completedPreview = buildGoalsBulkPreview(
+            makeSelection(VISIBLE_ROWS),
+            beforeGoals,
+            "completed",
+            "remove",
+            null,
+        );
+        expect(completedPreview.changes.map((c) => c.id)).toEqual(["g1", "g4"]);
+
+        // An inventory-only sync drops Lavos count from 1 -> 0 while the dialog is open (goals array untouched).
+        useTrackerStore.getState().setCount(LAVOS, 0);
+        expect(useTrackerStore.getState().state.goals).toBe(beforeGoals);
+        expect(applyGoalsBulkPreview(completedPreview)).toBeNull();
+        expect(useTrackerStore.getState().state.goals.map((g) => g.id)).toContain("g1");
+
+        // Restore Lavos count, take a fresh preview, then have another visible goal (Nova) become Done via inventory-only sync.
+        useTrackerStore.getState().setCount(LAVOS, 1);
+        const completedPreview2 = buildGoalsBulkPreview(
+            makeSelection(VISIBLE_ROWS),
+            useTrackerStore.getState().state.goals,
+            "completed",
+            "remove",
+            null,
+        );
+        useTrackerStore.getState().setCount(NOVA, 2);
+        expect(applyGoalsBulkPreview(completedPreview2)).toBeNull();
+
+        // A filtered preview derived from Done/In Progress filter also rejects inventory-only updates.
+        useTrackerStore.getState().setCount(NOVA, 0);
+        const filteredDonePreview = buildGoalsBulkPreview(
+            makeSelection(VISIBLE_ROWS, { filteredIds: ["g1", "g4"], inventoryDependentFilter: true }),
+            useTrackerStore.getState().state.goals,
+            "filtered",
+            "remove",
+            null,
+        );
+        useTrackerStore.getState().setCount(LAVOS, 0);
+        expect(applyGoalsBulkPreview(filteredDonePreview)).toBeNull();
+
+        // Unchanged inventory succeeds even when shared-plan allocation marks only one duplicate-item goal Done.
+        useTrackerStore.getState().setCount(LAVOS, 1);
+        const sharedAllocRows: GoalBulkRow[] = [
+            { id: "g1", catalogId: LAVOS, name: "Lavos", qty: 1, isActive: true, isDone: true, have: 1, remaining: 0 },
+            { id: "g5", catalogId: LAVOS, name: "Lavos", qty: 1, isActive: true, isDone: false, have: 0, remaining: 1 },
+        ];
+        useTrackerStore.setState(({ state }) => {
+            state.goals = [
+                makeGoal({ id: "g1", catalogId: LAVOS, qty: 1, isActive: true, priority: 2 }),
+                makeGoal({ id: "g5", catalogId: LAVOS, qty: 1, isActive: true, priority: 1 }),
+            ];
+        });
+        const sharedAllocPreview = buildGoalsBulkPreview(
+            makeSelection(sharedAllocRows),
+            useTrackerStore.getState().state.goals,
+            "completed",
+            "remove",
+            null,
+        );
+        expect(sharedAllocPreview.changes.map((c) => c.id)).toEqual(["g1"]);
+        const sharedUndo = applyGoalsBulkPreview(sharedAllocPreview);
+        expect(sharedUndo).not.toBeNull();
+        expect(useTrackerStore.getState().state.goals.map((g) => g.id)).toEqual(["g5"]);
+        expect(sharedUndo?.restore()).toBe(true);
+
+        // Restore fixture goals for the manual-selection check below.
+        useTrackerStore.setState(({ state }) => {
+            state.goals = [
+                makeGoal({ id: "g1", catalogId: LAVOS, qty: 1, isActive: true, priority: 5 }),
+                makeGoal({ id: "g2", catalogId: NOVA, qty: 2, isActive: true, priority: 4, note: "keep note" }),
+                makeGoal({ id: "g3", catalogId: BRATON_PRIME, qty: 1, isActive: false, priority: 3 }),
+                makeGoal({ id: "g4", catalogId: LEX_PRIME, qty: 1, isActive: false, priority: 2 }),
+                makeGoal({ id: HIDDEN_GOAL_ID, catalogId: "items:/Lotus/Powersuits/Hidden/SpoilerFrame", qty: 1, isActive: true, priority: 1 }),
+            ];
+        });
+
+        // Explicit manual selection ("selected" scope) is unaffected by an unrelated inventory-only update.
+        const selectedPreview = buildGoalsBulkPreview(
+            makeSelection(VISIBLE_ROWS, { selectedIds: ["g3"] }),
+            useTrackerStore.getState().state.goals,
+            "selected",
+            "deactivate",
+            null,
+        );
+        // Activate g3 first so deactivate has a real change.
+        useTrackerStore.getState().toggleGoalActive("g3");
+        const activeSelectedPreview = buildGoalsBulkPreview(
+            makeSelection(VISIBLE_ROWS, { selectedIds: ["g3"] }),
+            useTrackerStore.getState().state.goals,
+            "selected",
+            "deactivate",
+            null,
+        );
+        useTrackerStore.getState().setCount(BRATON_PRIME, 1);
+        const undo = applyGoalsBulkPreview(activeSelectedPreview);
+        expect(selectedPreview.changes).toHaveLength(0);
+        expect(undo).not.toBeNull();
+        expect(useTrackerStore.getState().state.goals.find((g) => g.id === "g3")?.isActive).toBe(false);
     });
 });
