@@ -19,6 +19,18 @@ import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog"
 import { isRecordGoalEligible } from "../domain/catalog/acquisitionEligibility";
 import { CARD_STYLE, EMPTY_OBJ, EMPTY_ARR, type GoalsTab, safeInt } from "./goals/goalsUtils";
 import { GoalCard } from "./goals/GoalCard";
+import { GoalsBulkDialog } from "./goals/GoalsBulkDialog";
+import {
+    applyGoalsBulkPreview,
+    buildGoalsBulkPreview,
+    type GoalBulkOperation,
+    type GoalBulkRow,
+    type GoalBulkScope,
+    type GoalsBulkPreview,
+    type GoalsBulkSelection,
+    type GoalsBulkUndo,
+} from "./goals/goalsBulk";
+import { getStorageScopeEpoch } from "../store/scopedStorageCore";
 import { WorkspaceAction, WorkspaceCommandBar, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { openSearchDetailFromWorkspace } from "../domain/search/searchDetailNavigation";
 import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
@@ -280,6 +292,17 @@ export default function Goals() {
     const [goalPickerSearch, setGoalPickerSearch] = useState("");
     const [goalPickerShowAll, setGoalPickerShowAll] = useState(false);
     const [removedGoalUndo, setRemovedGoalUndo] = useState<RemovedGoalUndoState | null>(null);
+    const [selectedGoalIds, setSelectedGoalIds] = useState<Set<string>>(() => new Set());
+    const lastSelectedGoalIdRef = useRef<string | null>(null);
+    const bulkMutatingRef = useRef(false);
+    const bulkButtonRef = useRef<HTMLButtonElement | null>(null);
+    const [bulkDialogState, setBulkDialogState] = useState<{
+        selection: GoalsBulkSelection;
+        initialScope: GoalBulkScope;
+        initialOperation: GoalBulkOperation;
+    } | null>(null);
+    const [bulkUndo, setBulkUndo] = useState<GoalsBulkUndo | null>(null);
+    const [bulkNotice, setBulkNotice] = useState<string | null>(null);
 
     const closeGoalPicker = useCallback((restoreFocus: boolean) => {
         setGoalPickerOpen(false);
@@ -320,6 +343,7 @@ export default function Goals() {
 
     useEffect(() => {
         return useTrackerStore.subscribe((next, prev) => {
+            if (bulkMutatingRef.current) return;
             const prevGoals = Array.isArray(prev.state.goals) ? prev.state.goals : EMPTY_GOALS;
             const nextGoals = Array.isArray(next.state.goals) ? next.state.goals : EMPTY_GOALS;
             if (nextGoals.length === prevGoals.length - 1) {
@@ -330,6 +354,8 @@ export default function Goals() {
                     if (removed) {
                         const cid = String(removed.catalogId) as CatalogId;
                         const itemName = FULL_CATALOG.recordsById[cid]?.displayName ?? String(removed.catalogId);
+                        setBulkUndo(null);
+                        setBulkNotice(null);
                         setRemovedGoalUndo({
                             goal: structuredClone(removed),
                             index: removedIndex,
@@ -369,7 +395,7 @@ export default function Goals() {
             if (goal.isActive) activeGoalCount += 1;
             if (remaining === 0) completedGoalCount += 1;
             goalNamesById.set(goal.id, name);
-            personalRows.push({ id: goal.id, orderIndex: personalRows.length, explicitPriority: goal.priority ?? 0, isActive: goal.isActive, remaining, remainingToGet, have, qty, name });
+            personalRows.push({ id: goal.id, catalogId: goal.catalogId, orderIndex: personalRows.length, explicitPriority: goal.priority ?? 0, isActive: goal.isActive, isDone: remaining === 0, remaining, remainingToGet, have, qty, name });
         }
         return { personalRows, goalNamesById, activeGoalCount, completedGoalCount };
     }, [visiblePlanGoals, goalRoots, inventory]);
@@ -412,6 +438,162 @@ export default function Goals() {
 
         return filtered.map((row) => row.id);
     }, [personalRows, search, filterStatus, filterDone, sortBy]);
+
+    const displayedGoalIdSet = useMemo(
+        () => (selectedGoalIds.size === 0 ? null : new Set(sortedGoalIds)),
+        [sortedGoalIds, selectedGoalIds.size],
+    );
+
+    // Keep selection scoped strictly to currently displayed goals so hidden/filtered goals are never acted on unintentionally.
+    useEffect(() => {
+        if (!displayedGoalIdSet) return;
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setSelectedGoalIds((current) => {
+            if (current.size === 0) return current;
+            const next = new Set<string>();
+            for (const id of current) {
+                if (displayedGoalIdSet.has(id)) next.add(id);
+            }
+            return next.size === current.size ? current : next;
+        });
+    }, [displayedGoalIdSet]);
+
+    const selectedDisplayedCount = useMemo(() => {
+        if (!displayedGoalIdSet || selectedGoalIds.size === 0) return 0;
+        let count = 0;
+        for (const id of selectedGoalIds) {
+            if (displayedGoalIdSet.has(id)) count += 1;
+        }
+        return count;
+    }, [selectedGoalIds, displayedGoalIdSet]);
+
+    const allDisplayedSelected =
+        sortedGoalIds.length > 0 && selectedDisplayedCount === sortedGoalIds.length;
+    const someDisplayedSelected =
+        selectedDisplayedCount > 0 && !allDisplayedSelected;
+
+    const toggleAllDisplayedGoals = useCallback((checked: boolean) => {
+        setSelectedGoalIds(() => (checked ? new Set(sortedGoalIds) : new Set()));
+        lastSelectedGoalIdRef.current = null;
+    }, [sortedGoalIds]);
+
+    const toggleGoalSelected = useCallback((goalId: string, checked: boolean, shiftKey: boolean) => {
+        setSelectedGoalIds((current) => {
+            const next = new Set(current);
+            const anchorId = lastSelectedGoalIdRef.current;
+            if (shiftKey && anchorId && anchorId !== goalId) {
+                const start = sortedGoalIds.indexOf(anchorId);
+                const end = sortedGoalIds.indexOf(goalId);
+                if (start >= 0 && end >= 0) {
+                    const [lo, hi] = start < end ? [start, end] : [end, start];
+                    for (let i = lo; i <= hi; i += 1) {
+                        const id = sortedGoalIds[i];
+                        if (!id) continue;
+                        if (checked) next.add(id);
+                        else next.delete(id);
+                    }
+                    return next;
+                }
+            }
+            if (checked) next.add(goalId);
+            else next.delete(goalId);
+            return next;
+        });
+        lastSelectedGoalIdRef.current = goalId;
+    }, [sortedGoalIds]);
+
+    const bulkRows = useMemo<GoalBulkRow[]>(
+        () => personalRows.map((row) => ({
+            id: row.id,
+            catalogId: row.catalogId,
+            name: row.name,
+            qty: row.qty,
+            isActive: row.isActive,
+            isDone: row.isDone,
+            have: row.have,
+            remaining: row.remaining,
+        })),
+        [personalRows],
+    );
+
+    const buildCurrentBulkSelection = useCallback((): GoalsBulkSelection => ({
+        allRows: bulkRows,
+        filteredIds: sortedGoalIds,
+        selectedIds: new Set(selectedGoalIds),
+        scopeEpoch: getStorageScopeEpoch(),
+    }), [bulkRows, sortedGoalIds, selectedGoalIds]);
+
+    const executeGoalsBulk = useCallback((preview: GoalsBulkPreview): GoalsBulkUndo | null => {
+        bulkMutatingRef.current = true;
+        try {
+            return applyGoalsBulkPreview(preview);
+        } finally {
+            bulkMutatingRef.current = false;
+        }
+    }, []);
+
+    const finishBulkApply = useCallback((undo: GoalsBulkUndo) => {
+        setRemovedGoalUndo(null);
+        setBulkUndo(undo);
+        setBulkNotice(undo.summary);
+        setSelectedGoalIds(new Set());
+        lastSelectedGoalIdRef.current = null;
+        setBulkDialogState(null);
+    }, []);
+
+    const openBulkDialog = useCallback((initialScope?: GoalBulkScope, initialOperation: GoalBulkOperation = "remove") => {
+        const selection = buildCurrentBulkSelection();
+        const scope = initialScope ?? (selection.selectedIds.size > 0 ? "selected" : "filtered");
+        setBulkDialogState({ selection, initialScope: scope, initialOperation });
+    }, [buildCurrentBulkSelection]);
+
+    const runQuickSelectedBulk = useCallback((operation: "activate" | "deactivate") => {
+        const selection = buildCurrentBulkSelection();
+        if (selection.selectedIds.size === 0) return;
+        const snapshot = useTrackerStore.getState().state.goals;
+        const preview = buildGoalsBulkPreview(selection, snapshot, "selected", operation, null);
+        if (preview.changes.length === 0) {
+            setRemovedGoalUndo(null);
+            setBulkUndo(null);
+            setBulkNotice(
+                operation === "activate"
+                    ? "All selected eligible goals are already active."
+                    : "All selected goals are already inactive.",
+            );
+            return;
+        }
+        const undo = executeGoalsBulk(preview);
+        if (undo) finishBulkApply(undo);
+    }, [buildCurrentBulkSelection, executeGoalsBulk, finishBulkApply]);
+
+    const handleUndoBulkGoals = useCallback(() => {
+        if (!bulkUndo) return;
+        bulkMutatingRef.current = true;
+        let restored = false;
+        try {
+            restored = bulkUndo.restore();
+        } finally {
+            bulkMutatingRef.current = false;
+        }
+        setBulkUndo(null);
+        setBulkNotice(
+            restored
+                ? "Restored the previous goals snapshot."
+                : "Cannot undo: goals have changed since that bulk action.",
+        );
+    }, [bulkUndo]);
+
+    const selectedStatusCounts = useMemo(() => {
+        let active = 0;
+        let inactive = 0;
+        if (selectedDisplayedCount === 0) return { active, inactive };
+        for (const row of personalRows) {
+            if (!selectedGoalIds.has(row.id)) continue;
+            if (row.isActive) active += 1;
+            else inactive += 1;
+        }
+        return { active, inactive };
+    }, [personalRows, selectedGoalIds, selectedDisplayedCount]);
 
     const moveGoalPriority = useCallback((goalId: string, direction: -1 | 1) => {
         if (sortBy !== "default") return;
@@ -471,6 +653,17 @@ export default function Goals() {
 
     return (
         <div className="mx-auto flex w-full max-w-[1760px] min-w-0 flex-col gap-3">
+            {bulkDialogState && (
+                <GoalsBulkDialog
+                    selection={bulkDialogState.selection}
+                    initialScope={bulkDialogState.initialScope}
+                    initialOperation={bulkDialogState.initialOperation}
+                    returnFocusRef={bulkButtonRef}
+                    onCancel={() => setBulkDialogState(null)}
+                    onExecute={executeGoalsBulk}
+                    onApply={finishBulkApply}
+                />
+            )}
 
             <WorkspaceHero
                 eyebrow="Progression Workspace"
@@ -595,6 +788,38 @@ export default function Goals() {
                             </div>
                         </WorkspaceCommandBar>
 
+            {bulkNotice ? (
+                <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-1)] px-4 py-2.5 text-sm text-[color:var(--wf-text-strong)] shadow-[var(--wf-shadow-panel)]"
+                >
+                    <span>{bulkNotice}</span>
+                    <div className="flex items-center gap-2">
+                        {bulkUndo ? (
+                            <button
+                                type="button"
+                                onClick={handleUndoBulkGoals}
+                                className="min-h-11 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                Undo bulk change
+                            </button>
+                        ) : null}
+                        <button
+                            type="button"
+                            aria-label="Dismiss bulk goal notification"
+                            onClick={() => {
+                                setBulkNotice(null);
+                                setBulkUndo(null);
+                            }}
+                            className="min-h-11 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            Dismiss
+                        </button>
+                    </div>
+                </div>
+            ) : null}
+
             {removedGoalUndo ? (
                 <div
                     role="status"
@@ -694,6 +919,92 @@ export default function Goals() {
                         </WorkspaceFilterGroup>
                     </WorkspaceFilterBar>
 
+                    {totalGoalCount > 0 && (
+                        <div
+                            aria-label="Bulk goal actions"
+                            className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2"
+                        >
+                            <div className="flex flex-wrap items-center gap-2">
+                                <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-1.5 text-xs font-medium text-[color:var(--wf-text-strong)] sm:min-h-8">
+                                    <input
+                                        type="checkbox"
+                                        aria-label="Select all matching goals"
+                                        checked={allDisplayedSelected}
+                                        disabled={sortedGoalIds.length === 0}
+                                        ref={(element) => {
+                                            if (element) element.indeterminate = someDisplayedSelected;
+                                        }}
+                                        onChange={(event) => toggleAllDisplayedGoals(event.target.checked)}
+                                        className="h-4 w-4 cursor-pointer accent-[color:var(--wf-accent-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+                                    />
+                                    <span className="tabular-nums">
+                                        {selectedDisplayedCount.toLocaleString()} of {sortedGoalIds.length.toLocaleString()} selected
+                                    </span>
+                                </label>
+                                {selectedDisplayedCount > 0 && (
+                                    <button
+                                        type="button"
+                                        onClick={() => toggleAllDisplayedGoals(false)}
+                                        className="min-h-11 rounded-lg px-2 text-xs text-[color:var(--wf-text-muted)] underline hover:text-[color:var(--wf-text-strong)] sm:min-h-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        Clear
+                                    </button>
+                                )}
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5">
+                                {selectedDisplayedCount > 0 ? (
+                                    <>
+                                        {selectedStatusCounts.inactive > 0 && (
+                                            <button
+                                                type="button"
+                                                onClick={() => runQuickSelectedBulk("activate")}
+                                                className="min-h-11 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] sm:min-h-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                            >
+                                                Set Active
+                                            </button>
+                                        )}
+                                        {selectedStatusCounts.active > 0 && (
+                                            <button
+                                                type="button"
+                                                onClick={() => runQuickSelectedBulk("deactivate")}
+                                                className="min-h-11 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] sm:min-h-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                            >
+                                                Set Inactive
+                                            </button>
+                                        )}
+                                        <button
+                                            type="button"
+                                            aria-haspopup="dialog"
+                                            onClick={() => openBulkDialog("selected", "remove")}
+                                            className="min-h-11 rounded-lg border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] px-2.5 text-xs font-semibold text-[color:var(--wf-danger)] hover:brightness-110 sm:min-h-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                        >
+                                            Remove ({selectedDisplayedCount.toLocaleString()})
+                                        </button>
+                                    </>
+                                ) : completedGoalCount > 0 ? (
+                                    <button
+                                        type="button"
+                                        aria-haspopup="dialog"
+                                        onClick={() => openBulkDialog("completed", "remove")}
+                                        className="min-h-11 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] sm:min-h-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        Remove completed ({completedGoalCount.toLocaleString()})
+                                    </button>
+                                ) : null}
+                                <button
+                                    ref={bulkButtonRef}
+                                    type="button"
+                                    aria-haspopup="dialog"
+                                    onClick={() => openBulkDialog()}
+                                    className="min-h-11 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] sm:min-h-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    {selectedDisplayedCount > 0 ? "More bulk actions…" : "Bulk actions"}
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
                     {totalGoalCount === 0 ? (
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
                             No personal goals yet. Add them from Inventory.
@@ -748,6 +1059,8 @@ export default function Goals() {
                                             goalId={goalId}
                                             planRoot={goalRoots.get(goalId)}
                                             previewInactiveGoal={previewInactiveGoal}
+                                            selected={selectedGoalIds.has(goalId)}
+                                            onToggleSelected={toggleGoalSelected}
                                         />
                                     </div>
                                 );

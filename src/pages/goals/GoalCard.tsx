@@ -41,10 +41,18 @@ function getGoalStatusBadge(root: RequirementPlanNode): { label: string; classNa
     return { label: "Needs materials", className: "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]" };
 }
 
-export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInactiveGoal }: {
+export const GoalCard = memo(function GoalCard({
+    goalId,
+    planRoot,
+    previewInactiveGoal,
+    selected = false,
+    onToggleSelected,
+}: {
     goalId: string;
     planRoot?: RequirementPlanNode;
     previewInactiveGoal: (goalId: string) => RequirementPlanNode | undefined;
+    selected?: boolean;
+    onToggleSelected?: (goalId: string, checked: boolean, shiftKey: boolean) => void;
 }) {
     const d = useTrackerStore(useShallow((s) => {
         const goals = s.state.goals;
@@ -101,8 +109,10 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
 
     return (
         <div
+            data-goal-card-id={goalId}
             className={[
                 "flex flex-col justify-between rounded-2xl border p-3.5 transition-colors",
+                selected ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]" :
                 done ? "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)]" :
                 coveredByFoundry ? "border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)]" :
                 nearlyDone ? "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)]" :
@@ -114,6 +124,22 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
             {/* Row 1: name + active badge + have/need */}
             <div className="flex flex-wrap items-start gap-x-3 gap-y-1">
                 <div className="flex-1 min-w-0 flex items-start gap-2">
+                    {onToggleSelected && (
+                        <label className="-ml-1.5 -mt-1.5 inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg sm:min-h-8 sm:min-w-8 sm:-ml-1 sm:-mt-0.5">
+                            <input
+                                type="checkbox"
+                                checked={selected}
+                                aria-label={`Select goal ${name}`}
+                                onClick={(event) => {
+                                    onToggleSelected(goalId, event.currentTarget.checked, event.shiftKey);
+                                }}
+                                onChange={() => {
+                                    // Handled in onClick so shiftKey is available for range selection.
+                                }}
+                                className="h-4 w-4 cursor-pointer accent-[color:var(--wf-accent-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+                            />
+                        </label>
+                    )}
                     <CatalogThumb
                         catalogId={String(catalogId)}
                         entityKind={goalKind}

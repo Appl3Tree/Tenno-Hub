@@ -21,7 +21,7 @@ Open a craftable item's Dossier to **Track in Foundry** after starting a build i
 Open **Ducats vs Plat** to compare owned Prime parts using estimated Warframe.Market prices. Set your Ducats-per-Platinum cutoff: above it, convert to Ducats; at or below it, sell for Platinum. Reserved parts stay protected, and missing or stale prices are marked for review. The cutoff is saved on this device; the view never sells or exchanges anything.
 
 ### Goals
-Add items as progression goals and Tenno Hub expands them into their full dependency trees — components, blueprints, and sub-requirements — merging shared dependencies across multiple goals so you know exactly what to farm and in what order.
+Add items as progression goals and Tenno Hub expands them into their full dependency trees — components, blueprints, and sub-requirements — merging shared dependencies across multiple goals so you know exactly what to farm and in what order. Select multiple personal goals (including Shift-click range selection) or use **Bulk actions** to remove, activate/deactivate, update target quantities, clear completed goals, or reprioritize in batches with one-click Undo.
 
 ### Farming (Requirements)
 Two-mode farming view driven by your active goals and upcoming syndicate rank-ups:
