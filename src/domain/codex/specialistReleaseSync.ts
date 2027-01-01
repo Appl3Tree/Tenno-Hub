@@ -119,17 +119,26 @@ export const SPECIALIST_MOD_SUBTYPES = {
 const standardOwnership = choice("own", "all", "owned", "unowned");
 const sharedSorts = ["za", "release-newest", "release-oldest"] as const;
 const rankSorts = ["rarity-asc", "rarity-desc", "rank-asc", "rank-desc", "owned-rank-asc", "owned-rank-desc"] as const;
+const INVENTORY_DUCAT_SORTS: ReadonlySet<string> = new Set([
+    "az",
+    "za",
+    "count-asc",
+    "count-desc",
+    "ducats-desc",
+    "ducats-asc",
+]);
 const specialistSchemas = {
     inventory: {
         query,
-        primaryTab: choice("tab", "all", "warframesVehicles", "weapons", "companions", "safeToSell", "components", "resources", "railjack", "special"),
+        primaryTab: choice("tab", "all", "warframesVehicles", "weapons", "companions", "safeToSell", "ducats", "components", "resources", "railjack", "special"),
         inventorySubtab: choice("sub", "all", ...Object.values(INVENTORY_SUBTABS).flat()),
         ownershipFilter: choice("own", "all", "owned", "unowned", "mastered", "foundry"),
-        sortKey: choice("sort", "az", ...sharedSorts, "type-asc", "type-desc", "mr-asc", "mr-desc", "count-asc", "count-desc", "owned-first", "unowned-first", "mastered-last"),
+        sortKey: choice("sort", "az", ...sharedSorts, "type-asc", "type-desc", "mr-asc", "mr-desc", "count-asc", "count-desc", "owned-first", "unowned-first", "mastered-last", "ducats-desc", "ducats-asc"),
         variantFilters: tags("variant", "prime", "vaulted"),
         tableMasteredFilter: choice("mastery", "all", "mastered", "unmastered", "na"),
         tableAccessFilter: choice("access", "all", "available", "partial", "blocked", "vaulted", "limited", "market", "retired", "unknown"),
         safeToSellViewMode: choice("sell", "all", "safe", "protected"),
+        ducatViewMode: choice("ducatView", "all", "ducats", "sell", "keep", "review"),
         releaseFilter,
     },
     mods: {
@@ -185,6 +194,18 @@ export function parseSpecialistBrowseParams<Page extends SpecialistCatalogPageKe
         if (!tabs[inventory.primaryTab]?.includes(inventory.inventorySubtab)) inventory.inventorySubtab = "all";
         if (inventory.primaryTab !== "safeToSell") inventory.safeToSellViewMode = "all";
         else if (inventory.ownershipFilter !== "owned") inventory.ownershipFilter = "all";
+        if (inventory.primaryTab === "ducats") {
+            inventory.ownershipFilter = "all";
+            const rawSort = params.get("sort");
+            if (!rawSort || !INVENTORY_DUCAT_SORTS.has(rawSort)) {
+                inventory.sortKey = "ducats-desc";
+            }
+        } else {
+            inventory.ducatViewMode = "all";
+            if (inventory.sortKey === "ducats-desc" || inventory.sortKey === "ducats-asc") {
+                inventory.sortKey = "az";
+            }
+        }
     } else if (page === "mods") {
         const mods = result as SpecialistBrowseState<"mods">;
         if (mods.modGroup === "rivens") mods.query = "";
@@ -209,6 +230,17 @@ export function serializeSpecialistBrowseParams<Page extends SpecialistCatalogPa
         if (!tabs[inventory.primaryTab]?.includes(inventory.inventorySubtab)) params.delete("sub");
         if (inventory.primaryTab !== "safeToSell") params.delete("sell");
         else if (inventory.ownershipFilter !== "owned") params.delete("own");
+        if (inventory.primaryTab === "ducats") {
+            params.delete("own");
+            if (!INVENTORY_DUCAT_SORTS.has(inventory.sortKey) || inventory.sortKey === "ducats-desc") {
+                params.delete("sort");
+            } else if (inventory.sortKey === "az") {
+                params.set("sort", "az");
+            }
+        } else {
+            params.delete("ducatView");
+            if (inventory.sortKey === "ducats-desc" || inventory.sortKey === "ducats-asc") params.delete("sort");
+        }
     } else if (page === "mods") {
         const mods = state as SpecialistBrowseState<"mods">;
         if (mods.modGroup === "rivens") params.delete("q");

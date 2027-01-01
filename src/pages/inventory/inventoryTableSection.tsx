@@ -5,8 +5,12 @@ import {
   formatMarketPriceTooltip,
   formatPlatPrice,
   lookupMarketPrice,
-  useMarketPrices,
+  type MarketPriceIndex,
 } from "../../lib/warframeMarket";
+import {
+  formatDucatsPerPlat,
+  type InventoryDucatEvaluation,
+} from "../../domain/logic/ducatValue";
 import { type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { isRecordGoalEligible, isRecordOwnable } from "../../domain/catalog/acquisitionEligibility";
 import { getCanonicalCatalogId, getCatalogIdentityIds, getRecordedOwnedStock } from "../../domain/catalog/catalogIdentity";
@@ -370,13 +374,14 @@ export interface InventorySearchAndBulkBarProps {
   visibleTableColumns: InventoryColumnKey[];
   toggleColumn: (column: InventoryColumnKey) => void;
   columnMeta: Record<InventoryColumnKey, { label: string; width: string }>;
+  ducatMode?: boolean;
 }
 
 export function InventorySearchAndBulkBar({
   query, setQuery, activeFilterCount, filtersExpanded, onToggleFilters,
   allMatchingSelected, toggleMatchingSelection, selectedCount, matchingCount,
   bulkButtonRef, onOpenBulk, sortKey, setSortKey, columnMenuOpen, onToggleColumns,
-  visibleTableColumns, toggleColumn, columnMeta,
+  visibleTableColumns, toggleColumn, columnMeta, ducatMode = false,
 }: InventorySearchAndBulkBarProps) {
   const mixed = selectedCount > 0 && !allMatchingSelected;
   return (
@@ -397,52 +402,69 @@ export function InventorySearchAndBulkBar({
         value={sortKey}
         onChange={(event) => setSortKey(event.target.value as SortKey)}
       >
-        <option value="az">Item A→Z</option>
-        <option value="za">Item Z→A</option>
-        <option value="type-asc">Type A→Z</option>
-        <option value="type-desc">Type Z→A</option>
-        <option value="release-newest">Release newest</option>
-        <option value="release-oldest">Release oldest</option>
-        <option value="mr-asc">Mastery rank low to high</option>
-        <option value="mr-desc">Mastery rank high to low</option>
-        <option value="count-desc">Count high to low</option>
-        <option value="count-asc">Count low to high</option>
-        <option value="owned-first">Owned first</option>
-        <option value="unowned-first">Unowned first</option>
-        <option value="mastered-last">Unmastered first</option>
-      </select>
-      <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-2.5 text-xs sm:min-h-10">
-        <input
-          type="checkbox"
-          className={`h-4 w-4 cursor-pointer ${FOCUS_RING}`}
-          checked={allMatchingSelected}
-          ref={(element) => { if (element) element.indeterminate = mixed; }}
-          disabled={matchingCount === 0}
-          onChange={(event) => toggleMatchingSelection(event.target.checked)}
-          aria-label="Select all matching items"
-        />
-        <span>{selectedCount.toLocaleString()} selected</span>
-      </label>
-      <button ref={bulkButtonRef} type="button" aria-haspopup="dialog" onClick={onOpenBulk} disabled={matchingCount === 0}
-        className={`min-h-11 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 text-xs font-semibold text-[color:var(--wf-accent-text)] disabled:opacity-50 sm:min-h-10 ${FOCUS_RING}`}>
-        Bulk actions
-      </button>
-      <div className="relative">
-        <button type="button" onClick={onToggleColumns} aria-expanded={columnMenuOpen} aria-controls="inventory-column-options"
-          className={`min-h-11 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-2.5 text-xs sm:min-h-10 ${FOCUS_RING}`}>
-          Columns
-        </button>
-        {columnMenuOpen && (
-          <div id="inventory-column-options" className="wf-popover absolute right-0 top-full z-40 mt-1 w-40 rounded-xl border p-2 backdrop-blur">
-            {DEFAULT_INVENTORY_COLUMNS.map((column) => (
-              <label key={column} className="flex min-h-11 cursor-pointer items-center gap-2 px-1 text-sm text-[color:var(--wf-text)] sm:min-h-7">
-                <input type="checkbox" className={`h-4 w-4 cursor-pointer ${FOCUS_RING}`} checked={visibleTableColumns.includes(column)} disabled={column === "item"} onChange={() => toggleColumn(column)} />
-                {columnMeta[column].label}
-              </label>
-            ))}
-          </div>
+        {ducatMode ? (
+          <>
+            <option value="ducats-desc">Ducats / Plat high to low</option>
+            <option value="ducats-asc">Ducats / Plat low to high</option>
+            <option value="az">Item A→Z</option>
+            <option value="za">Item Z→A</option>
+            <option value="count-desc">Count high to low</option>
+            <option value="count-asc">Count low to high</option>
+          </>
+        ) : (
+          <>
+            <option value="az">Item A→Z</option>
+            <option value="za">Item Z→A</option>
+            <option value="type-asc">Type A→Z</option>
+            <option value="type-desc">Type Z→A</option>
+            <option value="release-newest">Release newest</option>
+            <option value="release-oldest">Release oldest</option>
+            <option value="mr-asc">Mastery rank low to high</option>
+            <option value="mr-desc">Mastery rank high to low</option>
+            <option value="count-desc">Count high to low</option>
+            <option value="count-asc">Count low to high</option>
+            <option value="owned-first">Owned first</option>
+            <option value="unowned-first">Unowned first</option>
+            <option value="mastered-last">Unmastered first</option>
+          </>
         )}
-      </div>
+      </select>
+      {!ducatMode && (
+        <>
+          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-2.5 text-xs sm:min-h-10">
+            <input
+              type="checkbox"
+              className={`h-4 w-4 cursor-pointer ${FOCUS_RING}`}
+              checked={allMatchingSelected}
+              ref={(element) => { if (element) element.indeterminate = mixed; }}
+              disabled={matchingCount === 0}
+              onChange={(event) => toggleMatchingSelection(event.target.checked)}
+              aria-label="Select all matching items"
+            />
+            <span>{selectedCount.toLocaleString()} selected</span>
+          </label>
+          <button ref={bulkButtonRef} type="button" aria-haspopup="dialog" onClick={onOpenBulk} disabled={matchingCount === 0}
+            className={`min-h-11 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 text-xs font-semibold text-[color:var(--wf-accent-text)] disabled:opacity-50 sm:min-h-10 ${FOCUS_RING}`}>
+            Bulk actions
+          </button>
+          <div className="relative">
+            <button type="button" onClick={onToggleColumns} aria-expanded={columnMenuOpen} aria-controls="inventory-column-options"
+              className={`min-h-11 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-2.5 text-xs sm:min-h-10 ${FOCUS_RING}`}>
+              Columns
+            </button>
+            {columnMenuOpen && (
+              <div id="inventory-column-options" className="wf-popover absolute right-0 top-full z-40 mt-1 w-40 rounded-xl border p-2 backdrop-blur">
+                {DEFAULT_INVENTORY_COLUMNS.map((column) => (
+                  <label key={column} className="flex min-h-11 cursor-pointer items-center gap-2 px-1 text-sm text-[color:var(--wf-text)] sm:min-h-7">
+                    <input type="checkbox" className={`h-4 w-4 cursor-pointer ${FOCUS_RING}`} checked={visibleTableColumns.includes(column)} disabled={column === "item"} onChange={() => toggleColumn(column)} />
+                    {columnMeta[column].label}
+                  </label>
+                ))}
+              </div>
+            )}
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -499,6 +521,9 @@ export interface InventoryTableSectionProps {
   removeGoal: (id: string) => void;
   addGoalItem: (catalogId: string, qty: number) => void;
   setGoalQty: (id: string, qty: number) => void;
+  marketIndex: MarketPriceIndex | null;
+  ducatEvaluations?: ReadonlyMap<string, InventoryDucatEvaluation>;
+  ducatEmptyMessage?: string;
 }
 
 const INVENTORY_COLUMN_SORT: Partial<Record<InventoryColumnKey, {
@@ -509,7 +534,81 @@ const INVENTORY_COLUMN_SORT: Partial<Record<InventoryColumnKey, {
   release: { asc: "release-oldest", desc: "release-newest", ascLabel: "Oldest first", descLabel: "Newest first", defaultDirection: "descending" },
   mr: { asc: "mr-asc", desc: "mr-desc", ascLabel: "Low to high", descLabel: "High to low" },
   count: { asc: "count-asc", desc: "count-desc", ascLabel: "Low to high", descLabel: "High to low", defaultDirection: "descending" },
+  ducatsPerPlat: { asc: "ducats-asc", desc: "ducats-desc", ascLabel: "Low to high", descLabel: "High to low", defaultDirection: "descending" },
 };
+
+function getDucatVerdictMeta(evaluation: InventoryDucatEvaluation): {
+  label: string;
+  title: string;
+  tone: string;
+} {
+  if (evaluation.verdict === "ducats") {
+    return {
+      label: "Convert to Ducats",
+      title: "Above your Ducats per Platinum cutoff — consider converting to Ducats",
+      tone: "border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]",
+    };
+  }
+  if (evaluation.verdict === "sell") {
+    return {
+      label: "Sell for Plat",
+      title: "At or below your Ducats per Platinum cutoff — consider selling to players",
+      tone: "border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]",
+    };
+  }
+  if (evaluation.verdict === "keep") {
+    return {
+      label: "Keep · Reserved",
+      title: "Reserved by active goals or syndicate rank-ups",
+      tone: "border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]",
+    };
+  }
+  if (evaluation.verdict === "checking") {
+    return {
+      label: "Checking…",
+      title: "Verifying active goal and syndicate reservations",
+      tone: "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]",
+    };
+  }
+  if (evaluation.quoteStatus === "stale") {
+    return {
+      label: "Review · Stale",
+      title: "Price estimate is stale — refresh prices before deciding",
+      tone: "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)]",
+    };
+  }
+  return {
+    label: "Review · Missing",
+    title: "No Warframe.Market price estimate available",
+    tone: "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]",
+  };
+}
+
+function formatDucatPriceTooltip(
+  evaluation: InventoryDucatEvaluation,
+  fallbackIso?: string,
+): string {
+  if (evaluation.quoteStatus === "missing" && evaluation.avgPrice === null) {
+    return "No Warframe.Market price estimate available";
+  }
+  const timestampIso = evaluation.observedAtIso ?? fallbackIso;
+  const parts = [formatMarketPriceTooltip(evaluation.price, timestampIso)];
+  if (evaluation.observedAtIso && evaluation.price.source === "wfinfo-live") {
+    const parsed = Date.parse(evaluation.observedAtIso);
+    if (Number.isFinite(parsed)) {
+      parts.push(`Observed: ${new Date(parsed).toLocaleString()}`);
+    }
+  }
+  if (evaluation.quoteStatus === "stale") {
+    parts.push("Stale estimate (held for review)");
+  }
+  return parts.join(" · ");
+}
+
+function formatDucatRatioDisplay(ratio: number | null): string {
+  const formatted = formatDucatsPerPlat(ratio);
+  return formatted === "—" ? formatted : `${formatted} D/p`;
+}
 
 export function InventoryTableSection({
   primaryTab,
@@ -547,6 +646,9 @@ export function InventoryTableSection({
   removeGoal,
   addGoalItem,
   setGoalQty,
+  marketIndex,
+  ducatEvaluations,
+  ducatEmptyMessage,
 }: InventoryTableSectionProps) {
   const [mobilePaging, setMobilePaging] = useState<{ rows: Row[]; limit: number }>({
     rows: allRows,
@@ -574,7 +676,7 @@ export function InventoryTableSection({
   }, [allRows, mobileLimit]);
 
   const isCompactViewport = useBelowLgViewport();
-  const marketIndex = useMarketPrices();
+  const isDucatMode = Boolean(ducatEvaluations);
   const mobileRows = isCompactViewport ? allRows.slice(0, mobileLimit) : [];
   const desktopWindow = useCollectionRowWindow(allRows, windowStart, windowEnd, inventoryRowId);
 
@@ -590,7 +692,9 @@ export function InventoryTableSection({
               className="mx-3 mt-2 mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-700/50 bg-rose-950/30 px-3 py-2 text-xs text-rose-200"
             >
               <span>
-                Unable to load full progression and goal dependency rules ({heavyCatalogLoadError}). Unverified items are withheld from Available and Safe-to-Sell filters.
+                {isDucatMode
+                  ? `Unable to load full progression and goal dependency rules (${heavyCatalogLoadError}). Unverified items are withheld from Available and Safe-to-Sell filters, and Ducat recommendations wait for verified reservations.`
+                  : `Unable to load full progression and goal dependency rules (${heavyCatalogLoadError}). Unverified items are withheld from Available and Safe-to-Sell filters.`}
               </span>
               {onRetryHeavyCatalog && (
                 <button
@@ -621,6 +725,84 @@ export function InventoryTableSection({
           {isCompactViewport ? (
           <div className="space-y-2 p-2.5 lg:hidden">
             {mobileRows.map((r) => {
+              const ducatEval = ducatEvaluations?.get(String(r.id));
+              if (ducatEval) {
+                const verdictMeta = getDucatVerdictMeta(ducatEval);
+                const priceTooltip = formatDucatPriceTooltip(ducatEval, marketIndex?.generatedAtIso);
+                return (
+                  <article
+                    key={String(r.id)}
+                    data-collection-row-id={String(r.id)}
+                    className="w-full min-w-0 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3"
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <CatalogThumb catalogId={String(r.id)} name={r.label} size="md" />
+                      <div className="min-w-0 flex-1">
+                        <button
+                          type="button"
+                          onClick={() => onOpenItem(r.id)}
+                          className={`min-h-11 max-w-full text-left text-sm font-semibold leading-snug text-[color:var(--wf-text-strong)] hover:text-[color:var(--wf-accent-text)] ${FOCUS_RING}`}
+                        >
+                          {r.label}
+                        </button>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                          <span
+                            title={verdictMeta.title}
+                            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold leading-tight ${verdictMeta.tone}`}
+                          >
+                            {verdictMeta.label}
+                          </span>
+                          <span className="inline-flex items-center rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[color:var(--wf-text)]">
+                            Owned ×{ducatEval.ownedCount.toLocaleString()}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <dl className="mt-2.5 grid grid-cols-3 gap-2 border-t border-[color:var(--wf-border-subtle)] pt-2.5 text-xs">
+                      <div className="min-w-0">
+                        <dt className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Ducats / copy</dt>
+                        <dd className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                          {ducatEval.ducats.toLocaleString()}D
+                        </dd>
+                        {ducatEval.ownedCount > 1 && (
+                          <dd className="font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                            {ducatEval.totalDucats.toLocaleString()}D total
+                          </dd>
+                        )}
+                      </div>
+                      <div className="min-w-0" title={priceTooltip}>
+                        <dt className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Plat / copy</dt>
+                        <dd className="mt-0.5 flex flex-wrap items-center gap-1 font-mono text-sm font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                          {ducatEval.avgPrice !== null ? (
+                            <>
+                              <span>~{formatPlatPrice(ducatEval.avgPrice)}</span>
+                              {ducatEval.quoteStatus === "stale" && (
+                                <span className="rounded border border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)] px-1 py-0.5 font-sans text-[10px] font-semibold text-[color:var(--wf-warning)]">
+                                  Stale
+                                </span>
+                              )}
+                            </>
+                          ) : (
+                            <span className="font-sans text-xs font-medium text-[color:var(--wf-text-muted)]">Missing</span>
+                          )}
+                        </dd>
+                        {ducatEval.ownedCount > 1 && ducatEval.totalPlat !== null && (
+                          <dd className="font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                            ~{formatPlatPrice(ducatEval.totalPlat)} total
+                          </dd>
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <dt className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Ducats / Plat</dt>
+                        <dd className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                          {formatDucatRatioDisplay(ducatEval.ducatsPerPlat)}
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                );
+              }
               const goal = goalByCatalogId.get(getCanonicalCatalogId(String(r.id)));
               const foundryCount = getFoundryCount(r);
               const sellSafety = sellSafetyById.get(String(r.id));
@@ -830,11 +1012,11 @@ export function InventoryTableSection({
 
           ) : (
           /* Desktop virtualized grid table (lg+) */
-          <div role="table" aria-label="Inventory results" aria-rowcount={allRows.length + 1} className="hidden min-w-max lg:block" onFocusCapture={desktopWindow.onFocusCapture} onBlurCapture={desktopWindow.onBlurCapture}>
+          <div role="table" aria-label={isDucatMode ? "Ducats vs Platinum results" : "Inventory results"} aria-rowcount={allRows.length + 1} className="hidden min-w-max lg:block" onFocusCapture={desktopWindow.onFocusCapture} onBlurCapture={desktopWindow.onBlurCapture}>
             <div role="row" aria-rowindex={1} data-inventory-sticky-header
               className="sticky top-0 z-20 grid items-center border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-0 py-2 text-sm backdrop-blur"
               style={{ gridTemplateColumns: inventoryGridTemplate }}>
-              <div role="columnheader" aria-label="Selection" />
+              {!isDucatMode && <div role="columnheader" aria-label="Selection" />}
               {visibleTableColumns.map((column) => {
                 const label = columnMeta[column].label;
                 const sort = INVENTORY_COLUMN_SORT[column];
@@ -845,13 +1027,111 @@ export function InventoryTableSection({
                 return (
                   <CollectionSortHeader key={column} label={label} active={sortKey === sort.asc || sortKey === sort.desc} direction={direction}
                     initialDirection={sort.defaultDirection} ascendingLabel={sort.ascLabel} descendingLabel={sort.descLabel}
-                    otherSortLabel={column === "count" ? sortKey === "owned-first" ? "Owned first" : sortKey === "unowned-first" ? "Unowned first" : undefined : undefined}
+                    otherSortLabel={!isDucatMode && column === "count" ? sortKey === "owned-first" ? "Owned first" : sortKey === "unowned-first" ? "Unowned first" : undefined : undefined}
                     onClick={() => sort.defaultDirection === "descending" ? cycleSort(sort.desc, sort.asc) : cycleSort(sort.asc, sort.desc)} />
                 );
               })}
             </div>
             <div ref={rowsAnchorRef} role="rowgroup" className="relative" style={{ height: allRows.length * rowHeight }}>
                 {desktopWindow.rows.map(({ row: r, index }) => {
+                  const ducatEval = ducatEvaluations?.get(String(r.id));
+                  if (ducatEval) {
+                    const verdictMeta = getDucatVerdictMeta(ducatEval);
+                    const priceTooltip = formatDucatPriceTooltip(ducatEval, marketIndex?.generatedAtIso);
+                    return (
+                      <div
+                        key={String(r.id)}
+                        role="row"
+                        aria-rowindex={index + 2}
+                        data-collection-row-id={String(r.id)}
+                        className="absolute inset-x-0 grid items-center border-b border-[color:var(--wf-border-subtle)]"
+                        style={{ gridTemplateColumns: inventoryGridTemplate, height: rowHeight, top: index * rowHeight }}
+                      >
+                        {visibleTableColumns.map((column) => {
+                          if (column === "item") {
+                            return (
+                              <div key={column} role="cell" className="flex min-w-0 items-center gap-2 px-3 py-2">
+                                <CatalogThumb catalogId={String(r.id)} name={r.label} size="sm" />
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenItem(r.id)}
+                                  title="Click for details"
+                                  className={`min-w-0 truncate rounded text-left text-sm font-medium text-[color:var(--wf-text-strong)] transition-colors hover:text-[color:var(--wf-accent-text)] ${FOCUS_RING}`}
+                                >
+                                  {r.label}
+                                </button>
+                              </div>
+                            );
+                          }
+                          if (column === "ducatValue") {
+                            return (
+                              <div key={column} role="cell" className="px-3 py-1.5 leading-tight">
+                                <div className="font-mono text-sm font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                                  {ducatEval.ducats.toLocaleString()}D
+                                </div>
+                                {ducatEval.ownedCount > 1 && (
+                                  <div className="font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                    {ducatEval.totalDucats.toLocaleString()}D total
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          }
+                          if (column === "platPrice") {
+                            return (
+                              <div key={column} role="cell" title={priceTooltip} className="px-3 py-1.5 leading-tight">
+                                {ducatEval.avgPrice !== null ? (
+                                  <>
+                                    <div className="flex items-center gap-1.5">
+                                      <span className="font-mono text-sm font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                                        ~{formatPlatPrice(ducatEval.avgPrice)}
+                                      </span>
+                                      {ducatEval.quoteStatus === "stale" && (
+                                        <span className="rounded border border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)] px-1 py-0.5 text-[10px] font-semibold text-[color:var(--wf-warning)]">
+                                          Stale
+                                        </span>
+                                      )}
+                                    </div>
+                                    {ducatEval.ownedCount > 1 && ducatEval.totalPlat !== null && (
+                                      <div className="font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                        ~{formatPlatPrice(ducatEval.totalPlat)} total
+                                      </div>
+                                    )}
+                                  </>
+                                ) : (
+                                  <span className="text-xs font-medium text-[color:var(--wf-text-muted)]">Missing</span>
+                                )}
+                              </div>
+                            );
+                          }
+                          if (column === "ducatsPerPlat") {
+                            return (
+                              <div key={column} role="cell" className="px-3 py-2 font-mono text-sm font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                                {formatDucatRatioDisplay(ducatEval.ducatsPerPlat)}
+                              </div>
+                            );
+                          }
+                          if (column === "ducatVerdict") {
+                            return (
+                              <div key={column} role="cell" className="px-3 py-1.5">
+                                <span
+                                  title={verdictMeta.title}
+                                  className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold leading-tight ${verdictMeta.tone}`}
+                                >
+                                  {verdictMeta.label}
+                                </span>
+                              </div>
+                            );
+                          }
+                          return (
+                            <div key={column} role="cell" className="px-3 py-2 font-mono text-sm font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                              ×{ducatEval.ownedCount.toLocaleString()}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  }
                   const goal = goalByCatalogId.get(getCanonicalCatalogId(String(r.id)));
                   const foundryCount = getFoundryCount(r);
                   const hasFoundryCount = foundryCount > 0;
@@ -1185,7 +1465,7 @@ export function InventoryTableSection({
 
           {allRows.length === 0 && (
             <div className="px-3 py-3 text-sm text-[color:var(--wf-text-muted)]">
-              No matches.
+              {isDucatMode && ducatEmptyMessage ? ducatEmptyMessage : "No matches."}
             </div>
           )}
     </div>

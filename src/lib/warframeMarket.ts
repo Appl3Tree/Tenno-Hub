@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from "react";
 
+export const DUCAT_QUOTE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+
 export interface WarframeMarketPriceSummary {
     slug: string;
     name: string;
@@ -18,6 +20,7 @@ export interface WarframeMarketPriceSummary {
     gameRef?: string;
     marketUrl: string;
     source?: "wfm-snapshot" | "wfinfo-live";
+    observedAtIso?: string | null;
 }
 
 export interface InvasionMarketPriceSnapshot {
@@ -460,7 +463,14 @@ export function lookupExactDucats(
 
 // ── Index builder & multi-source reactive store ──────────────────────────────
 
-function expandCompactEntry(entry: CompactMarketCatalogEntry): WarframeMarketPriceSummary {
+function normalizeObservedAtIso(raw: string | null | undefined): string | null {
+    return typeof raw === "string" && raw.trim().length > 0 ? raw : null;
+}
+
+function expandCompactEntry(
+    entry: CompactMarketCatalogEntry,
+    observedAtIso: string | null = null,
+): WarframeMarketPriceSummary {
     const priceWindow: WarframeMarketPriceSummary["priceWindow"] =
         entry.w === "48h"
             ? "48h"
@@ -493,6 +503,7 @@ function expandCompactEntry(entry: CompactMarketCatalogEntry): WarframeMarketPri
         gameRef: entry.g,
         marketUrl: `https://warframe.market/items/${entry.s}`,
         source: entry.w === "wfinfo" ? "wfinfo-live" : "wfm-snapshot",
+        observedAtIso,
     };
 }
 
@@ -521,11 +532,16 @@ export function buildMarketPriceIndex(args: {
         if (ref) byGameRef.set(ref, summary);
     };
 
+    const fullObservedAtIso = normalizeObservedAtIso(args.fullSnapshot?.generatedAtIso);
+    const invasionObservedAtIso = normalizeObservedAtIso(args.invasionSnapshot?.generatedAtIso);
+    const snapshotObservedAtIso = fullObservedAtIso ?? invasionObservedAtIso;
+    const liveObservedAtIso = normalizeObservedAtIso(args.livePrimeUpdatedAtIso);
+
     // 1. Base: full catalog snapshot (exact gameRefs, ducats, mods, arcanes, invasion parts, relics)
     if (args.fullSnapshot?.items) {
         for (const entry of Object.values(args.fullSnapshot.items)) {
             if (!entry || typeof entry.s !== "string" || typeof entry.n !== "string") continue;
-            register(expandCompactEntry(entry));
+            register(expandCompactEntry(entry, snapshotObservedAtIso));
         }
     }
 
@@ -540,6 +556,7 @@ export function buildMarketPriceIndex(args: {
                     gameRef: existing?.gameRef ?? summary.gameRef,
                     ducats: existing?.ducats ?? summary.ducats ?? null,
                     source: "wfm-snapshot",
+                    observedAtIso: invasionObservedAtIso ?? snapshotObservedAtIso,
                 });
             }
         }
@@ -589,6 +606,7 @@ export function buildMarketPriceIndex(args: {
                 gameRef: existing?.gameRef,
                 marketUrl: `https://warframe.market/items/${slug}`,
                 source: "wfinfo-live",
+                observedAtIso: liveObservedAtIso,
             };
             register(merged);
             // Also register the WFInfo exact name if it differs (e.g. with/without "Blueprint")

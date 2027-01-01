@@ -64,6 +64,23 @@ it("keeps globally applicable Mod flags but redacts a subtype from the wrong tab
 });
 
 it("redacts mismatched tabs, unsupported sorts, unknown release IDs and local Inventory state", () => {
-    const state = parseSpecialistBrowseParams("inventory", new URLSearchParams("tab=weapons&sub=kavat&sort=rarity-desc&own=missing&op=exact&patch=u999.0&sell=protected&goals=1&selected=private"));
+    const state = parseSpecialistBrowseParams("inventory", new URLSearchParams("tab=weapons&sub=kavat&sort=rarity-desc&own=missing&op=exact&patch=u999.0&sell=protected&ducatView=ducats&goals=1&selected=private"));
     expect(serializeSpecialistBrowseParams("inventory", state).toString()).toBe("tab=weapons");
+    expect(parseSpecialistBrowseParams("inventory", new URLSearchParams("tab=weapons&sort=ducats-desc")).sortKey).toBe("az");
+});
+
+it("defaults Ducats vs Plat tab to Ducats/Plat descending and round-trips ducatView and explicit A-Z sort", () => {
+    const initial = parseSpecialistBrowseParams("inventory", new URLSearchParams("tab=ducats"));
+    expect(initial).toMatchObject({ primaryTab: "ducats", sortKey: "ducats-desc", ducatViewMode: "all", ownershipFilter: "all" });
+    expect(serializeSpecialistBrowseParams("inventory", initial).toString()).toBe("tab=ducats");
+
+    const filtered = parseSpecialistBrowseParams("inventory", new URLSearchParams("tab=ducats&ducatView=sell&sort=az&own=unowned"));
+    expect(filtered).toMatchObject({ primaryTab: "ducats", ducatViewMode: "sell", sortKey: "az", ownershipFilter: "all" });
+    const serialized = serializeSpecialistBrowseParams("inventory", filtered);
+    expect(Object.fromEntries(serialized)).toEqual({ tab: "ducats", ducatView: "sell", sort: "az" });
+    expect(parseSpecialistBrowseParams("inventory", serialized)).toEqual(filtered);
+
+    const unsupportedSort = parseSpecialistBrowseParams("inventory", new URLSearchParams("tab=ducats&sort=mr-desc"));
+    expect(unsupportedSort.sortKey).toBe("ducats-desc");
+    expect(serializeSpecialistBrowseParams("inventory", unsupportedSort).toString()).toBe("tab=ducats");
 });

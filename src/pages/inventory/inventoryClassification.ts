@@ -47,7 +47,9 @@ export type SortKey =
   | "release-newest"
   | "release-oldest"
   | "mr-asc"
-  | "mr-desc";
+  | "mr-desc"
+  | "ducats-desc"
+  | "ducats-asc";
 
 export type InventoryColumnKey =
   | "item"
@@ -57,7 +59,11 @@ export type InventoryColumnKey =
   | "available"
   | "count"
   | "mastered"
-  | "goal";
+  | "goal"
+  | "ducatValue"
+  | "platPrice"
+  | "ducatsPerPlat"
+  | "ducatVerdict";
 
 export const INVENTORY_COLUMN_STORAGE_KEY = "tnh.inventory.visibleColumns";
 export const DEFAULT_INVENTORY_COLUMNS: InventoryColumnKey[] = [
@@ -69,6 +75,14 @@ export const DEFAULT_INVENTORY_COLUMNS: InventoryColumnKey[] = [
   "count",
   "mastered",
   "goal",
+];
+export const DUCAT_INVENTORY_COLUMNS: InventoryColumnKey[] = [
+  "item",
+  "ducatValue",
+  "platPrice",
+  "ducatsPerPlat",
+  "ducatVerdict",
+  "count",
 ];
 
 export const VANILLA_DATE = "2012-10-25";
@@ -92,6 +106,7 @@ export type PrimaryTab =
   | "weapons"
   | "companions"
   | "safeToSell"
+  | "ducats"
   | "components"
   | "resources"
   | "railjack"

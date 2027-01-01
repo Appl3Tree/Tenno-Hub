@@ -18,6 +18,8 @@ Full item catalog with ownership tracking across Warframes, weapons, companions,
 
 Open a craftable item's Dossier to **Track in Foundry** after starting a build in Warframe. Use the **In Foundry** Inventory filter to find queued copies. Goals and Farming Planner account for them without treating them as owned. After collecting them in-game, use **Claim** to move them to Owned. Neither action changes tracked ingredients or Credits.
 
+Open **Ducats vs Plat** to compare owned Prime parts using estimated Warframe.Market prices. Set your Ducats-per-Platinum cutoff: above it, convert to Ducats; at or below it, sell for Platinum. Reserved parts stay protected, and missing or stale prices are marked for review. The cutoff is saved on this device; the view never sells or exchanges anything.
+
 ### Goals
 Add items as progression goals and Tenno Hub expands them into their full dependency trees — components, blueprints, and sub-requirements — merging shared dependencies across multiple goals so you know exactly what to farm and in what order.
 

@@ -36,6 +36,18 @@ import {
   getFastWeaponIngredientIndex,
 } from "../domain/catalog/inventoryFastIndex";
 import { useWorldStateData } from "../lib/useWorldStateData";
+import { DUCAT_QUOTE_MAX_AGE_MS, loadMarketPrices, useMarketPrices } from "../lib/warframeMarket";
+import {
+  compareDucatEvaluations,
+  evaluateInventoryDucatRow,
+  hasDucatCatalogQuotes,
+  loadDucatThreshold,
+  saveDucatThreshold,
+  summarizeInventoryDucatPlan,
+  type DucatViewMode,
+  type InventoryDucatEvaluation,
+} from "../domain/logic/ducatValue";
+import { DUCAT_VIEW_LABELS, InventoryDucatControls } from "./inventory/InventoryDucatControls";
 import {
   SAFE_TO_SELL_PROTECTION_META,
   collectSafeToSellReservations,
@@ -71,6 +83,7 @@ import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../domain/it
 import { getLoadedInventoryMeta } from "../domain/catalog/inventoryMetaLoader";
 import {
   DEFAULT_INVENTORY_COLUMNS,
+  DUCAT_INVENTORY_COLUMNS,
   EXCLUDED_INVENTORY_PATHS,
   INVENTORY_COLUMN_STORAGE_KEY,
   classifyFromRecord,
@@ -140,6 +153,7 @@ import {
 } from "../domain/codex/specialistReleaseSync";
 
 const INVENTORY_LABEL_COLLATOR = new Intl.Collator();
+const EMPTY_SELL_SAFETY = new Map<string, InventorySellSafetyInfo>();
 const OPTIONAL_SELL_PROTECTIONS = Object.keys(DEFAULT_SAFE_TO_SELL_PROTECTIONS) as SafeToSellProtectionKey[];
 const RESERVED_SELL_PROTECTION = SAFE_TO_SELL_PROTECTION_META.reservedByGoalsOrSyndicates;
 const OWNERSHIP_LABELS = {
@@ -525,10 +539,49 @@ export default function Inventory() {
 
   const codexRelease = useSpecialistCodexReleaseFilter("inventory");
   const { updateBrowse } = codexRelease;
-  const { query, sortKey, primaryTab, inventorySubtab, ownershipFilter, variantFilters, tableAccessFilter, tableMasteredFilter, safeToSellViewMode } = codexRelease.browse;
-  const safeToSellOwnedOnly = primaryTab === "safeToSell" && ownershipFilter === "owned";
+  const { query, sortKey, primaryTab, inventorySubtab, ownershipFilter, variantFilters, tableAccessFilter, tableMasteredFilter, safeToSellViewMode, ducatViewMode } = codexRelease.browse;
+  const ducatMode = primaryTab === "ducats";
+  const safeToSellMode = primaryTab === "safeToSell";
+  const safeToSellOwnedOnly = safeToSellMode && ownershipFilter === "owned";
   const setOwnershipFilter = (next: typeof ownershipFilter) => updateBrowse({ ownershipFilter: next });
   const setSafeToSellViewMode = (next: SafeToSellViewMode) => updateBrowse({ safeToSellViewMode: next });
+  const setDucatViewMode = (next: DucatViewMode) => updateBrowse({ ducatViewMode: next });
+
+  const marketIndex = useMarketPrices();
+  const [ducatThreshold, setDucatThreshold] = useState(loadDucatThreshold);
+  const [ducatNowMs, setDucatNowMs] = useState(Date.now);
+  const [ducatPricesSettled, setDucatPricesSettled] = useState(false);
+  const [refreshingDucatPrices, setRefreshingDucatPrices] = useState(false);
+  const ducatCatalogReady = useMemo(() => ducatMode && hasDucatCatalogQuotes(marketIndex), [ducatMode, marketIndex]);
+
+  useEffect(() => {
+    if (!ducatMode) return;
+    let cancelled = false;
+    void loadMarketPrices().then(() => {
+      if (cancelled) return;
+      setDucatPricesSettled(true);
+      setDucatNowMs(Date.now());
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [ducatMode]);
+
+  function updateDucatThreshold(value: number) {
+    setDucatThreshold(value);
+    saveDucatThreshold(value);
+  }
+
+  async function refreshDucatPrices() {
+    setRefreshingDucatPrices(true);
+    try {
+      await loadMarketPrices(true);
+    } finally {
+      setDucatPricesSettled(true);
+      setDucatNowMs(Date.now());
+      setRefreshingDucatPrices(false);
+    }
+  }
   const {
     releaseFilter: codexReleaseFilter,
     resolvedRange: codexResolvedRange,
@@ -580,7 +633,7 @@ export default function Inventory() {
   }, []);
 
   const requiresImmediateHeavyCatalog =
-    heavyCatalogRetryTick > 0 || primaryTab === "safeToSell" || needsFullDispositions;
+    heavyCatalogRetryTick > 0 || safeToSellMode || (ducatMode && hasActiveGoals) || needsFullDispositions;
 
   useEffect(() => {
     if (heavyCatalogMods || !needsDynamicCatalogModules) return;
@@ -729,7 +782,9 @@ export default function Inventory() {
       primaryTab: next,
       inventorySubtab: "all",
       safeToSellViewMode: "all",
-      ownershipFilter: next === "safeToSell" && current.ownershipFilter !== "owned" ? "all" : current.ownershipFilter,
+      ducatViewMode: "all",
+      sortKey: next === "ducats" ? "ducats-desc" : current.primaryTab === "ducats" ? "az" : current.sortKey,
+      ownershipFilter: next === "ducats" || (next === "safeToSell" && current.ownershipFilter !== "owned") ? "all" : current.ownershipFilter,
     }));
     setWeaponTypeScope(null);
   }
@@ -748,6 +803,10 @@ export default function Inventory() {
     count: { label: "Count", width: "146px" },
     mastered: { label: "Mastered", width: "88px" },
     goal: { label: "Goal Target", width: "126px" },
+    ducatValue: { label: "Ducats each", width: "minmax(94px,0.55fr)" },
+    platPrice: { label: "Est. Plat each", width: "minmax(106px,0.65fr)" },
+    ducatsPerPlat: { label: "Ducats / Plat", width: "minmax(116px,0.65fr)" },
+    ducatVerdict: { label: "Recommendation", width: "minmax(150px,1fr)" },
   }), []);
 
   function toggleColumn(column: InventoryColumnKey) {
@@ -778,11 +837,71 @@ export default function Inventory() {
     });
   }, [canonicalCounts, inventoryMeta, worldState]);
 
+  const checksReservations = safeToSellMode || ducatMode;
+  const reservedIds = useMemo(() => checksReservations ? collectSafeToSellReservations({
+    goals: activeGoals,
+    goalRequirements: activeGoalNeedsByCatalogId.keys(),
+    syndicates,
+    rankCosts: SYNDICATE_VENDOR_CATALOG,
+    lookupItemIds: (name) => FULL_CATALOG.nameIndex[normalize(name)],
+    canonicalizeId: getCanonicalCatalogId,
+  }) : null, [checksReservations, activeGoals, activeGoalNeedsByCatalogId, syndicates]);
+  const reservationsUnverified = hasActiveGoals && !heavyCatalogMods;
+  const ducatPlan = useMemo(() => {
+    if (!ducatMode) return undefined;
+    const evaluations = new Map<string, InventoryDucatEvaluation>();
+    const rows: Row[] = [];
+    if (!ducatCatalogReady) return { evaluations, rows };
+    const seenStockIds = new Set<string>();
+    for (const row of baseRows) {
+      if (row.value <= 0) continue;
+      const stockId = getCanonicalCatalogId(row.id);
+      if (seenStockIds.has(stockId)) continue;
+      const evaluation = evaluateInventoryDucatRow({
+        id: row.id,
+        label: row.label,
+        path: row.path,
+        ownedCount: row.value,
+        marketIndex,
+        threshold: ducatThreshold,
+        nowMs: ducatNowMs,
+        reserved: reservedIds?.has(stockId),
+        protectionPending: reservationsUnverified,
+      });
+      if (!evaluation) continue;
+      seenStockIds.add(stockId);
+      evaluations.set(row.id, evaluation);
+      rows.push(row);
+    }
+    return { evaluations, rows };
+  }, [ducatMode, ducatCatalogReady, baseRows, marketIndex, ducatThreshold, ducatNowMs, reservedIds, reservationsUnverified]);
+  const browsableRows = ducatPlan?.rows ?? baseRows;
+  const ducatEvaluations = ducatPlan?.evaluations;
+
+  // Re-evaluate freshness only when the earliest current quote actually crosses the 7-day threshold.
+  useEffect(() => {
+    if (!ducatEvaluations || ducatEvaluations.size === 0) return;
+    let nextExpiryMs = Number.POSITIVE_INFINITY;
+    for (const evaluation of ducatEvaluations.values()) {
+      if (evaluation.quoteStatus !== "current" || !evaluation.observedAtIso) continue;
+      const observedMs = Date.parse(evaluation.observedAtIso);
+      if (!Number.isFinite(observedMs)) continue;
+      const expiresAt = observedMs + DUCAT_QUOTE_MAX_AGE_MS + 1;
+      if (expiresAt > ducatNowMs && expiresAt < nextExpiryMs) {
+        nextExpiryMs = expiresAt;
+      }
+    }
+    if (!Number.isFinite(nextExpiryMs)) return;
+    const delayMs = Math.max(1, Math.min(nextExpiryMs - Date.now(), 2_147_483_647));
+    const timer = window.setTimeout(() => setDucatNowMs(Date.now()), delayMs);
+    return () => window.clearTimeout(timer);
+  }, [ducatEvaluations, ducatNowMs]);
+
   const rows = useMemo<Row[]>(() => {
     const q = normalize(query);
     let list = !q
-      ? baseRows
-      : baseRows.filter((r) => {
+      ? browsableRows
+      : browsableRows.filter((r) => {
           if (r.id === PLEXUS_ID) {
             return "plexus".includes(q) || "railjack".includes(q);
           }
@@ -791,12 +910,15 @@ export default function Inventory() {
 
     if (sortKey === "az") return list;
 
-    list = [...list];
+    if (list === browsableRows) list = list.slice();
     list.sort((a, b) => {
       const aCount = a.value;
       const bCount = b.value;
 
       switch (sortKey) {
+        case "ducats-desc":
+        case "ducats-asc":
+          return compareDucatEvaluations(ducatEvaluations?.get(a.id), ducatEvaluations?.get(b.id), sortKey === "ducats-desc" ? "desc" : "asc", a.label, b.label);
         case "za":
           return INVENTORY_LABEL_COLLATOR.compare(b.label, a.label);
         case "type-asc":
@@ -860,19 +982,11 @@ export default function Inventory() {
     });
 
     return list;
-  }, [baseRows, mastered, overLevelMastered, query, sortKey]);
+  }, [browsableRows, ducatEvaluations, mastered, overLevelMastered, query, sortKey]);
 
-  const reservedIds = useMemo(() => primaryTab !== "safeToSell" ? null : collectSafeToSellReservations({
-    goals: activeGoals,
-    goalRequirements: activeGoalNeedsByCatalogId.keys(),
-    syndicates,
-    rankCosts: SYNDICATE_VENDOR_CATALOG,
-    lookupItemIds: (name) => FULL_CATALOG.nameIndex[normalize(name)],
-    canonicalizeId: getCanonicalCatalogId,
-  }), [primaryTab, activeGoals, activeGoalNeedsByCatalogId, syndicates]);
-
-  const isSafeToSellVerificationBlocked = primaryTab === "safeToSell" && hasActiveGoals && !heavyCatalogMods;
+  const isSafeToSellVerificationBlocked = safeToSellMode && reservationsUnverified;
   const sellSafetyById = useMemo(() => {
+    if (ducatMode) return EMPTY_SELL_SAFETY;
     const index = getFastWeaponIngredientIndex();
     if (!reservedIds && activeGoalNeedsByCatalogId.size === 0) {
       return getStaticSellSafetyById(index);
@@ -897,7 +1011,7 @@ export default function Inventory() {
       });
     }
     return map;
-  }, [reservedIds, rows, safeToSellProtections, activeGoalNeedsByCatalogId]);
+  }, [ducatMode, reservedIds, rows, safeToSellProtections, activeGoalNeedsByCatalogId]);
 
   const activeSafeToSellProtectionCount = OPTIONAL_SELL_PROTECTIONS.filter((key) => safeToSellProtections[key]).length + 1;
 
@@ -930,8 +1044,8 @@ export default function Inventory() {
       return rows.filter((row) => isSafeToSellSlotBearingRow(row) && (!safeToSellOwnedOnly || row.value > 0));
     }
 
-    // All includes every displayable inventory category.
-    if (primaryTab === "all") return rows;
+    // The Ducat view has already been restricted to owned, priced-catalog parts.
+    if (primaryTab === "all" || primaryTab === "ducats") return rows;
 
     if (primaryTab === "warframesVehicles") {
       return rows.filter((r) => {
@@ -1144,8 +1258,25 @@ export default function Inventory() {
     matchesCodexCid,
   ]);
 
+  const ducatSummary = useMemo(() => {
+    if (!ducatEvaluations) return null;
+    function* evaluationsForMatches() {
+      for (const row of matchingRows) {
+        const evaluation = ducatEvaluations?.get(row.id);
+        if (evaluation) yield evaluation;
+      }
+    }
+    return summarizeInventoryDucatPlan(evaluationsForMatches());
+  }, [ducatEvaluations, matchingRows]);
+
   const { finalFiltered, safeToSellSafeCount, safeToSellProtectedCount } = useMemo(() => {
-    if (primaryTab !== "safeToSell") return { finalFiltered: matchingRows, safeToSellSafeCount: 0, safeToSellProtectedCount: 0 };
+    if (!safeToSellMode) {
+      const finalFiltered = ducatEvaluations && ducatViewMode !== "all" ? matchingRows.filter((row) => {
+        const verdict = ducatEvaluations.get(row.id)?.verdict;
+        return verdict === ducatViewMode || (ducatViewMode === "keep" && verdict === "checking");
+      }) : matchingRows;
+      return { finalFiltered, safeToSellSafeCount: 0, safeToSellProtectedCount: 0 };
+    }
     const scopedRows: Row[] = [];
     let safeToSellSafeCount = 0;
     let safeToSellProtectedCount = 0;
@@ -1158,19 +1289,20 @@ export default function Inventory() {
       if ((safeToSellViewMode === "safe" && safe) || (safeToSellViewMode === "protected" && protectedItem)) scopedRows.push(row);
     }
     return { finalFiltered: safeToSellViewMode === "all" ? matchingRows : scopedRows, safeToSellSafeCount, safeToSellProtectedCount };
-  }, [primaryTab, matchingRows, sellSafetyById, isSafeToSellVerificationBlocked, safeToSellViewMode]);
+  }, [safeToSellMode, matchingRows, ducatEvaluations, ducatViewMode, sellSafetyById, isSafeToSellVerificationBlocked, safeToSellViewMode]);
 
   const visibleTableColumns = useMemo(() => {
+    if (ducatMode) return DUCAT_INVENTORY_COLUMNS;
     const ensured = visibleColumns.includes("item")
       ? visibleColumns
       : (["item", ...visibleColumns] as InventoryColumnKey[]);
     return DEFAULT_INVENTORY_COLUMNS.filter((column) => ensured.includes(column));
-  }, [visibleColumns]);
+  }, [ducatMode, visibleColumns]);
 
-  const inventoryGridTemplate = useMemo(
-    () => ["40px", ...visibleTableColumns.map((column) => columnMeta[column].width)].join(" "),
-    [columnMeta, visibleTableColumns],
-  );
+  const inventoryGridTemplate = useMemo(() => {
+    const widths = visibleTableColumns.map((column) => columnMeta[column].width).join(" ");
+    return ducatMode ? widths : `40px ${widths}`;
+  }, [columnMeta, ducatMode, visibleTableColumns]);
 
   const tableTypeOptions = useMemo(() => {
     const set = new Set<string>();
@@ -1214,7 +1346,7 @@ export default function Inventory() {
   }
 
   function clearAllFilters() {
-    updateBrowse({ query: "", primaryTab: "all", inventorySubtab: "all", ownershipFilter: "all", variantFilters: {}, tableAccessFilter: "all", tableMasteredFilter: "all", safeToSellViewMode: "all", releaseFilter: { mode: "any" } });
+    updateBrowse({ query: "", primaryTab: "all", inventorySubtab: "all", ownershipFilter: "all", variantFilters: {}, tableAccessFilter: "all", tableMasteredFilter: "all", safeToSellViewMode: "all", ducatViewMode: "all", releaseFilter: { mode: "any" } });
     setGoalsOnly(false);
     setShowAvailableNow(false);
     setShowAvailableOnly(false);
@@ -1302,6 +1434,7 @@ export default function Inventory() {
     safeToSellProtections,
     safeToSellViewMode,
     safeToSellOwnedOnly,
+    ducatViewMode,
     query,
     ownershipFilter,
     goalsOnly,
@@ -1360,9 +1493,12 @@ export default function Inventory() {
               : primaryTab === "resources"
                 ? "Resources"
                 : "Railjack";
-    activeFilters.push({ id: "primary-category", label: `Category: ${label}`, onRemove: () => selectPrimaryTab("all") });
+    activeFilters.push({ id: "primary-category", label: `Category: ${ducatMode ? "Ducats vs Plat" : label}`, onRemove: () => selectPrimaryTab("all") });
   }
-  if (primaryTab !== "safeToSell" && ownershipFilter !== "all") {
+  if (ducatMode && ducatViewMode !== "all") {
+    activeFilters.push({ id: "ducat-view", label: DUCAT_VIEW_LABELS[ducatViewMode], onRemove: () => setDucatViewMode("all") });
+  }
+  if (!safeToSellMode && !ducatMode && ownershipFilter !== "all") {
     activeFilters.push({ id: "ownership", label: OWNERSHIP_LABELS[ownershipFilter], onRemove: () => setOwnershipFilter("all") });
   }
   if (goalsOnly) {
@@ -1426,6 +1562,7 @@ export default function Inventory() {
   }
 
   const ownedShownCount = useMemo(() => {
+    if (ducatMode) return finalFiltered.length;
     let hasOwned = false;
     for (const key in canonicalCounts) {
       if ((canonicalCounts[key] ?? 0) > 0) {
@@ -1435,7 +1572,18 @@ export default function Inventory() {
     }
     if (!hasOwned) return 0;
     return finalFiltered.reduce((sum, row) => sum + (row.value > 0 ? 1 : 0), 0);
-  }, [canonicalCounts, finalFiltered]);
+  }, [ducatMode, canonicalCounts, finalFiltered]);
+
+  const ducatPriceStatus = refreshingDucatPrices
+    ? "Refreshing market prices…"
+    : ducatCatalogReady
+      ? "Warframe.Market estimates. Prices older than 7 days need review."
+      : ducatPricesSettled ? "Prime part market data unavailable." : "Loading Prime part market data…";
+  const ducatEmptyMessage = !ducatCatalogReady
+    ? "No Prime part data to compare yet."
+    : browsableRows.length === 0
+      ? "No owned Prime parts with a known Ducat value. Import your inventory or record copies in Inventory."
+      : "No owned Prime parts match these filters.";
 
   return (
     <section aria-labelledby="inventory-page-title" className="flex min-h-0 flex-1 flex-col gap-2 lg:h-full">
@@ -1467,10 +1615,11 @@ export default function Inventory() {
               {codexRelease.handoffContext ? "← Back to Codex" : "← Full Codex"}
             </button>
           </div>
-          <CollectionResultCount matching={finalFiltered.length} total={baseRows.length} owned={ownedShownCount} />
+          <CollectionResultCount matching={finalFiltered.length} total={browsableRows.length} owned={ownedShownCount} scope={ducatMode ? "eligible Prime parts" : undefined} />
         </div>
 
         <InventorySearchAndBulkBar
+          ducatMode={ducatMode}
           query={query}
           setQuery={(value) => updateBrowse({ query: value }, "replace")}
           activeFilterCount={activeFilters.length}
@@ -1509,6 +1658,11 @@ export default function Inventory() {
             label="All"
             active={primaryTab === "all"}
             onClick={() => selectPrimaryTab("all")}
+          />
+          <TabButton
+            label="Ducats vs Plat"
+            active={ducatMode}
+            onClick={() => { if (!ducatMode) selectPrimaryTab("ducats"); }}
           />
           <TabButton
             label="Warframes & Vehicles"
@@ -1571,13 +1725,17 @@ export default function Inventory() {
               Update index error · Retry
             </button>
           ) : null}
-          {primaryTab !== "safeToSell" && (
+          {!safeToSellMode && (
             <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Quick</span>
-              {(["foundry", "owned", "unowned"] as const).map((filter) => (
-                <PillButton key={filter} label={OWNERSHIP_LABELS[filter]} active={ownershipFilter === filter} onClick={() => setOwnershipFilter(ownershipFilter === filter ? "all" : filter)} />
-              ))}
-              <PillButton label="Unmastered" active={tableMasteredFilter === "unmastered"} onClick={() => setTableMasteredFilter(tableMasteredFilter === "unmastered" ? "all" : "unmastered")} />
+              {!ducatMode && (
+                <>
+                  {(["foundry", "owned", "unowned"] as const).map((filter) => (
+                    <PillButton key={filter} label={OWNERSHIP_LABELS[filter]} active={ownershipFilter === filter} onClick={() => setOwnershipFilter(ownershipFilter === filter ? "all" : filter)} />
+                  ))}
+                  <PillButton label="Unmastered" active={tableMasteredFilter === "unmastered"} onClick={() => setTableMasteredFilter(tableMasteredFilter === "unmastered" ? "all" : "unmastered")} />
+                </>
+              )}
               <PillButton label="In Goals" active={goalsOnly} onClick={() => setGoalsOnly((v) => !v)} />
               <CollectionTagChip label="Prime" state={variantFilters.prime} onClick={() => toggleVariantFilter("prime")} />
               <CollectionTagChip label="Vaulted" state={variantFilters.vaulted} onClick={() => toggleVariantFilter("vaulted")} />
@@ -1606,18 +1764,20 @@ export default function Inventory() {
 
           <CollectionFilterDisclosure id="inventory-advanced-filters" expanded={filtersExpanded}>
             <CollectionUtilityPanel className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {primaryTab !== "safeToSell" ? (
+              {!safeToSellMode ? (
                 <div className="space-y-3">
-                  <CollectionRefineGroup label="Ownership">
-                    <div className="flex flex-wrap gap-2">
-                      {(["all", "owned", "unowned", "foundry"] as const).map((filter) => (
-                        <PillButton key={filter} label={OWNERSHIP_LABELS[filter]} active={ownershipFilter === filter} onClick={() => setOwnershipFilter(filter)} />
-                      ))}
-                    </div>
-                  </CollectionRefineGroup>
+                  {!ducatMode && (
+                    <CollectionRefineGroup label="Ownership">
+                      <div className="flex flex-wrap gap-2">
+                        {(["all", "owned", "unowned", "foundry"] as const).map((filter) => (
+                          <PillButton key={filter} label={OWNERSHIP_LABELS[filter]} active={ownershipFilter === filter} onClick={() => setOwnershipFilter(filter)} />
+                        ))}
+                      </div>
+                    </CollectionRefineGroup>
+                  )}
                   <CollectionRefineGroup label="Status & availability">
                     <div className="flex flex-wrap gap-2">
-                      <PillButton label="Mastered" active={ownershipFilter === "mastered"} onClick={() => setOwnershipFilter(ownershipFilter === "mastered" ? "all" : "mastered")} />
+                      {!ducatMode && <PillButton label="Mastered" active={ownershipFilter === "mastered"} onClick={() => setOwnershipFilter(ownershipFilter === "mastered" ? "all" : "mastered")} />}
                       <PillButton label={masteryRank === null ? "Within current MR" : `Within current MR (${masteryRank})`} active={showAvailableNow} onClick={() => { if (masteryRank !== null) setShowAvailableNow(!showAvailableNow); }} />
                       <PillButton label="Available sources" active={showAvailableOnly} onClick={() => setShowAvailableOnly(!showAvailableOnly)} />
                     </div>
@@ -1900,8 +2060,24 @@ export default function Inventory() {
           ) : null}
           </CollectionFilterDisclosure>
 
+          {ducatSummary && (
+            <InventoryDucatControls
+              threshold={ducatThreshold}
+              onThresholdChange={updateDucatThreshold}
+              viewMode={ducatViewMode}
+              onViewModeChange={setDucatViewMode}
+              summary={ducatSummary}
+              refreshing={refreshingDucatPrices}
+              onRefresh={() => { void refreshDucatPrices(); }}
+              priceStatus={ducatPriceStatus}
+            />
+          )}
+
           <InventoryTableSection
             primaryTab={primaryTab}
+            marketIndex={marketIndex}
+            ducatEvaluations={ducatEvaluations}
+            ducatEmptyMessage={ducatEmptyMessage}
             safeToSellSafeCount={safeToSellSafeCount}
             safeToSellProtectedCount={safeToSellProtectedCount}
             inventoryGridTemplate={inventoryGridTemplate}

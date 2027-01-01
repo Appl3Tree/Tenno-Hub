@@ -360,4 +360,51 @@ describe("unified Warframe.market economy index", () => {
         expect(lookupMarketPrice(first, { name: "Frost Prime Chassis Blueprint" })?.ducats).toBe(25);
         expect(fetchMock).toHaveBeenCalledTimes(2);
     });
+
+    it("populates observedAtIso per quote from snapshot generation time and live WFInfo timestamp", () => {
+        const invasionSnapshot: InvasionMarketPriceSnapshot = {
+            schemaVersion: 1,
+            source: "warframe.market",
+            platform: "pc",
+            generatedAtIso: "2026-12-25T10:00:00.000Z",
+            itemCount: 1,
+            items: {
+                dera_vandal_barrel: {
+                    slug: "dera_vandal_barrel",
+                    name: "Dera Vandal Barrel",
+                    avgPrice: 18.2,
+                    priceWindow: "48h",
+                    avgPrice48h: 18.2,
+                    median48h: 18,
+                    volume48h: 9,
+                    avgPrice90d: 17,
+                    median90d: 17,
+                    volume90d: 80,
+                    marketUrl: "https://warframe.market/items/dera_vandal_barrel",
+                },
+            },
+        };
+
+        const index = buildMarketPriceIndex({
+            fullSnapshot: sampleFullSnapshot,
+            invasionSnapshot,
+            wfInfoRows: [
+                { name: "Frost Prime Chassis Blueprint", custom_avg: "18.4", today_vol: "12", yesterday_vol: "20" },
+            ],
+            livePrimeUpdatedAtIso: "2026-12-26T12:30:00.000Z",
+        });
+
+        expect(lookupMarketPrice(index, { name: "Primed Flow" })?.observedAtIso).toBe("2026-12-24T20:00:00.000Z");
+        expect(lookupMarketPrice(index, { name: "Dera Vandal Barrel" })?.observedAtIso).toBe("2026-12-25T10:00:00.000Z");
+        expect(lookupMarketPrice(index, { name: "Frost Prime Chassis Blueprint" })?.observedAtIso).toBe("2026-12-26T12:30:00.000Z");
+
+        const emptyTsIndex = buildMarketPriceIndex({
+            fullSnapshot: { ...sampleFullSnapshot, generatedAtIso: "   " },
+            wfInfoRows: [
+                { name: "Frost Prime Chassis Blueprint", custom_avg: "18.4" },
+            ],
+        });
+        expect(lookupMarketPrice(emptyTsIndex, { name: "Primed Flow" })?.observedAtIso).toBeNull();
+        expect(lookupMarketPrice(emptyTsIndex, { name: "Frost Prime Chassis Blueprint" })?.observedAtIso).toBeNull();
+    });
 });
