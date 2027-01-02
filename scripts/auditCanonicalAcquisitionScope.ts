@@ -250,7 +250,20 @@ const EXPORT_SYNDICATE_TAG_TO_CANONICAL_ID: Readonly<Record<string, string>> = {
 };
 
 const CURATED_SYNDICATE_OFFERING_FALLBACKS: Readonly<Record<string, string>> = {
-    "syndicate_cleaving_glaive::catulast::Entomologist Honoria": "items:/Lotus/Types/Items/Titles/GlaiveBugsTitle",
+    "syndicate_fornax_alliance::garvon::Trade-in: Fornax Alliance Joker Card": "currency:standing",
+    "syndicate_fornax_alliance::garvon::Trade-in: Fornax Alliance Jack Card": "currency:standing",
+    "syndicate_fornax_alliance::garvon::Trade-in: Fornax Alliance Queen Card": "currency:standing",
+    "syndicate_fornax_alliance::garvon::Trade-in: Fornax Alliance King Card": "currency:standing",
+    "syndicate_fornax_alliance::garvon::Trade-in: Fornax Alliance Ace Card": "currency:standing",
+    "syndicate_fornax_alliance::natahgasa::3 Day Affinity Booster": "items:/Lotus/Types/Boosters/AffinityBooster",
+    "syndicate_fornax_alliance::natahgasa::3 Day Credit Booster": "items:/Lotus/Types/Boosters/CreditBooster",
+    "syndicate_fornax_alliance::natahgasa::3 Day Mod Drop Chance Booster": "items:/Lotus/Types/Boosters/ModDropChanceBooster",
+    "syndicate_cleaving_glaive::catulast::Trade-in: Coleoptera Lashalus": "currency:standing",
+    "syndicate_cleaving_glaive::catulast::Trade-in: Coprophage Feaster": "currency:standing",
+    "syndicate_cleaving_glaive::catulast::Trade-in: Blattodea Skitter": "currency:standing",
+    "syndicate_cleaving_glaive::catulast::Trade-in: Mantodea Imperatrix": "currency:standing",
+    "syndicate_cleaving_glaive::catulast::Trade-in: Apexis Gouger": "currency:standing",
+    "syndicate_cleaving_glaive::catulast::Trade-in: Vespidae Lashalus": "currency:standing",
     "syndicate_steel_meridian::main::Syndicate Relic Pack (3 X Random Void Relics)": "items:/Lotus/Types/BoosterPacks/RandomSyndicateProjectionPack",
     "syndicate_steel_meridian::main::Meridian Armor Set": "items:/Lotus/Types/StoreItems/Packages/SyndicateArmorPackSM",
     "syndicate_arbiters_of_hexis::main::Syndicate Relic Pack (3 x Random Void Relics)": "items:/Lotus/Types/BoosterPacks/RandomSyndicateProjectionPack",

@@ -26,15 +26,29 @@ describe("Wiki-backed account reference data", () => {
         expect(vendor(FORNAX_ENTRY, "vyathan").find(o => o.name === "Rain & Shine Right Gauntlet Blueprint"))
             .toMatchObject({ rankRequired: 3, costs: [{ kind: "standing", amount: 5_000 }] });
         const queenOfSuns = vendor(FORNAX_ENTRY, "helamek").find(o => o.name === "Queen Of Suns Decoration");
-        expect(queenOfSuns).toMatchObject({ detailsUnverified: true, costs: [{ kind: "currency", name: "Chips", amount: 2_000 }] });
-        expect(queenOfSuns?.rankRequired).toBeUndefined();
+        expect(queenOfSuns).toMatchObject({ rankRequired: 0, costs: [{ kind: "currency", name: "Chips", amount: 2_000 }] });
+        expect(queenOfSuns?.detailsUnverified).toBeUndefined();
         expect(vendor(FORNAX_ENTRY, "helamek").find(o => o.name === "Plat Flip Emote"))
-            .toMatchObject({ detailsUnverified: true, costs: [{ kind: "currency", name: "Chips", amount: 1_000_000 }] });
-        expect(vendor(FORNAX_ENTRY, "natahgasa")).toHaveLength(0);
-        const catulastRelics = vendor(CLEAVING_GLAIVE_ENTRY, "catulast").filter(o => o.name.endsWith("Relic"));
+            .toMatchObject({ rankRequired: 0, costs: [{ kind: "currency", name: "Chips", amount: 1_000_000 }] });
+        const garvon = vendor(FORNAX_ENTRY, "garvon");
+        expect(garvon.filter(o => o.name.startsWith("Trade-in:"))).toHaveLength(5);
+        expect(garvon.find(o => o.name === "Fornax Alliance Ace Card"))
+            .toMatchObject({ rankRequired: 0, repeatable: true, costs: [{ kind: "currency", name: "Chips", amount: 5_000 }] });
+        const natahgasa = vendor(FORNAX_ENTRY, "natahgasa");
+        expect(natahgasa).toHaveLength(24);
+        expect(natahgasa.every(o => o.rankRequired === 5 && o.repeatable === true)).toBe(true);
+        expect(natahgasa.map(o => o.name)).toEqual(expect.arrayContaining([
+            "Veiled Riven Cipher", "Vosfor Cache", "20,000 Kuva", "Riven Splicer", "Omni Forma", "Umbra Forma",
+            "3 Day Credit Booster", "Tauforged Crimson Archon Shard", "Emerald Archon Shard"
+        ]));
+        const catulast = vendor(CLEAVING_GLAIVE_ENTRY, "catulast");
+        expect(catulast.filter(o => o.name.startsWith("Trade-in:"))).toHaveLength(6);
+        expect(catulast.find(o => o.name === "Perita's Entomologist Honoria"))
+            .toMatchObject({ rankRequired: 5, costs: [{ kind: "standing", amount: 5_000 }] });
+        const catulastRelics = catulast.filter(o => o.name.endsWith("Relic"));
         expect(catulastRelics).toHaveLength(22);
         expect(catulastRelics.map(o => o.name)).toEqual(expect.arrayContaining(["Lith N27 Relic", "Lith O8 Relic", "Neo D11 Relic"]));
-        expect(vendor(CLEAVING_GLAIVE_ENTRY, "catulast").find(o => o.quantityGranted === 15))
-            .toMatchObject({ repeatable: true, costs: [{ kind: "item", name: "Distilled Lashali", qty: 225 }] });
+        expect(catulast.find(o => o.quantityGranted === 15))
+            .toMatchObject({ rankRequired: 0, repeatable: true, costs: [{ kind: "item", name: "Distilled Lashali", qty: 225 }] });
     });
 });

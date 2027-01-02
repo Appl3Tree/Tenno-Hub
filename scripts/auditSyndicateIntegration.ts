@@ -21,7 +21,7 @@ for (const syndicate of SYNDICATE_VENDOR_CATALOG) {
         if (ownership.catalogId) { ids.add(ownership.catalogId); counts.canonical++; counts.automatic++; row.automatic++; }
         else if (ownership.wallet) counts.wallet++;
         else if (/^Trade-in:/i.test(offering.name) || /\b(bundle|cache|pack|armor set)\b|^\d+x\s|^Arcane Collection:|^Peely Pak$/i.test(offering.name)
-            || isConsumableOfferingName(offering.name) || ["Conclave Loadout Slot", "Sanctum Simulacrum", "Entomologist Honoria"].includes(offering.name)) {
+            || isConsumableOfferingName(offering.name) || ["Conclave Loadout Slot", "Sanctum Simulacrum"].includes(offering.name)) {
             counts.excludedFromInventory++;
         } else { counts.unresolved++; row.manual++; }
         if (ownership.repeatable) { counts.repeatable++; row.repeatable++; }

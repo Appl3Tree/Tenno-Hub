@@ -817,24 +817,18 @@ async function main() {
                 [SY.KAHLS_GARRISON]: "src/assets/syndicates/120px-GarrisonIcon.png",
                 [SY.OPERATIONAL_SUPPLY]: "src/assets/syndicates/120px-OperationSyndicateSigil.png",
                 [SY.NIGHTWAVE]: "src/assets/syndicates/120px-NightwaveSyndicate.png",
+                [SY.FORNAX_ALLIANCE]: "src/assets/syndicates/120px-FornaxAllianceIcon.png",
+                [SY.CLEAVING_GLAIVE]: "src/assets/syndicates/120px-CleavingGlaiveIcon.png",
             };
             let asset: EncodedAssetRecord | null = syndMap[p] ? encodedState.localAssets[syndMap[p]] ?? null : null;
             let origin = syndMap[p] ?? "";
             let classification: ProvenanceClassification = "local_bundled_official_art";
-            if (!asset && p === SY.FORNAX_ALLIANCE) {
-                asset = getWfcdAsset("FactionFornaxLevel5.png");
-                origin = "wfcd:FactionFornaxLevel5.png";
-                classification = "dedicated_official_art";
-            } else if (!asset && p === SY.NIGHTCAP) {
+            if (!asset && p === SY.NIGHTCAP) {
                 asset =
                     getPeAsset("/Lotus/Interface/Icons/Syndicates/FactionNightcap.png") ??
                     getPeAsset("/Lotus/Interface/Icons/Syndicates/FactionNightcapLevel5.png");
                 origin = "public_export:/Lotus/Interface/Icons/Syndicates/FactionNightcap.png";
                 classification = "dedicated_official_art";
-            } else if (!asset && p === SY.CLEAVING_GLAIVE) {
-                asset = getWfcdAsset("EpochOperation.png");
-                origin = "wfcd:EpochOperation.png";
-                classification = "documented_shared_game_art";
             }
             if (asset) {
                 const syndSpoilerMap: Record<string, string> = {

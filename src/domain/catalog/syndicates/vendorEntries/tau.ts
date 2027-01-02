@@ -20,7 +20,6 @@ const fornaxSteps: SyndicateCostLine[][] = [
 ];
 const thresholds = [5_000, 22_000, 44_000, 70_000, 99_000];
 
-// Helamek's gallery gives prices but does not specify individual rank gates.
 const helamekChips: Array<[number, string[]]> = [
     [1_000_000, ["Plat Flip Emote"]],
     [5_000, ["Curiosity Sigil", "Feature Sigil", "Headliner Sigil", "Celebrity Sigil", "Blockbuster Sigil"]],
@@ -40,13 +39,89 @@ const helamekChips: Array<[number, string[]]> = [
 ];
 const helamekOffers: SyndicateOffering[] = [
     ...helamekChips.flatMap(([price, names]) => names.map(name => ({
-        name, costs: [currency("Chips", price)], detailsUnverified: true, sourceUrl: wiki("Helamek"),
-        notes: "Price listed in the Wiki gallery. Individual rank requirement is not listed."
+        name, rankRequired: 0, costs: [currency("Chips", price)], sourceUrl: wiki("Helamek")
     }))),
     ...["Secondary Dauntless", "Shotgun Chipflip", "Melee Scourge", "Arcane Transposition"].map(name => ({
-        name, costs: [standingCost(5_000)], detailsUnverified: true, sourceUrl: wiki("Helamek"),
-        notes: "Price listed in the Wiki gallery. Individual rank requirement is not listed."
+        name, rankRequired: 0, costs: [standingCost(5_000)], sourceUrl: wiki("Helamek")
     }))
+];
+
+const garvonCardTradeIns: Array<[name: string, standing: number]> = [
+    ["Fornax Alliance Joker Card", 500],
+    ["Fornax Alliance Jack Card", 1_000],
+    ["Fornax Alliance Queen Card", 1_500],
+    ["Fornax Alliance King Card", 2_000],
+    ["Fornax Alliance Ace Card", 3_000]
+];
+
+const garvonOffers: SyndicateOffering[] = [
+    ...garvonCardTradeIns.map(([name, standing]) => ({
+        name: `Trade-in: ${name}`,
+        rankRequired: 0,
+        repeatable: true,
+        costs: [item(name, 1)],
+        sourceUrl: wiki("Fornax_Alliance_Cards"),
+        notes: `Trade-in (+${standing.toLocaleString()} Standing)`
+    })),
+    ...garvonCardTradeIns.map(([name]) => ({
+        name,
+        rankRequired: 0,
+        repeatable: true,
+        costs: [currency("Chips", 5_000)],
+        sourceUrl: wiki("Garvon"),
+        notes: "Daily limit: 1 per card rank. Also offered for Lastbloom Signets, Chimeric Distillate, or Distilled Lashali."
+    }))
+];
+
+const natahgasaRandomizedCost: SyndicateCostLine[] = [
+    { kind: "other", label: "Randomized Tau resources (weekly)" }
+];
+
+const natahgasaOffer = (name: string, notes: string): SyndicateOffering => ({
+    name,
+    rankRequired: 5,
+    repeatable: true,
+    costs: natahgasaRandomizedCost,
+    sourceUrl: wiki("Natahgasa"),
+    notes
+});
+
+const natahgasaOffers: SyndicateOffering[] = [
+    natahgasaOffer("Veiled Riven Cipher", "Weekly evergreen — resets Monday 0:00 UTC"),
+    natahgasaOffer("Vosfor Cache", "Weekly evergreen (up to 5/week) — resets Monday 0:00 UTC"),
+    natahgasaOffer("20,000 Kuva", "Weekly evergreen (up to 5/week) — resets Monday 0:00 UTC"),
+    ...[
+        "Riven Splicer",
+        "Omni Forma",
+        "Umbra Forma",
+        "3 Day Affinity Booster",
+        "3 Day Credit Booster",
+        "3 Day Mod Drop Chance Booster",
+        "Archgun Arcane Adapter",
+        "Exilus Warframe Adapter",
+        "Exilus Weapon Adapter",
+        "Amber Archon Shard",
+        "Azure Archon Shard",
+        "Crimson Archon Shard",
+        "Emerald Archon Shard",
+        "Topaz Archon Shard",
+        "Violet Archon Shard",
+        "Tauforged Amber Archon Shard",
+        "Tauforged Azure Archon Shard",
+        "Tauforged Crimson Archon Shard",
+        "Tauforged Emerald Archon Shard",
+        "Tauforged Topaz Archon Shard",
+        "Tauforged Violet Archon Shard"
+    ].map(name => natahgasaOffer(name, "Weekly rotating (up to 9 total wares/week) — resets Monday 0:00 UTC"))
+];
+
+const catulastSpecimenTradeIns: Array<[name: string, standing: number]> = [
+    ["Coleoptera Lashalus", 500],
+    ["Coprophage Feaster", 1_000],
+    ["Blattodea Skitter", 2_000],
+    ["Mantodea Imperatrix", 2_500],
+    ["Apexis Gouger", 2_500],
+    ["Vespidae Lashalus", 5_000]
 ];
 
 export const FORNAX_ENTRY: SyndicateVendorEntry = {
@@ -55,9 +130,9 @@ export const FORNAX_ENTRY: SyndicateVendorEntry = {
     rankUps: fornaxSteps.map((costs, i) => ({
         rank: i + 1, minimumStanding: thresholds[i], costs: [standingCost(thresholds[i]), ...costs]
     })),
-    rankInfo: "The Fornax Informer unlocks at rank 3. Natahgasa unlocks at rank 5. Garvon exchanges cards and Fornax resources.",
+    rankInfo: "Rank-up caps at Rank 3 (Headliner) until the Tau quest is completed. The Fornax Informer unlocks at Rank 3; Natahgasa unlocks at Rank 5. Garvon trades Portau Cards for Standing and sells daily cards for Fornax and Perita resources.",
     vendors: [
-        { id: "garvon", name: "Garvon", offerings: [] },
+        { id: "garvon", name: "Garvon", offerings: garvonOffers },
         { id: "takkatamma", name: "Takkatamma", offerings: standingOffers("Takkatamma", [
             ["Brysko Chassis Blueprint", 20_000, 0], ["Brysko Neuroptics Blueprint", 20_000, 0],
             ["Brysko Systems Blueprint", 20_000, 0], ["Brysko Blueprint", 50_000, 4],
@@ -71,7 +146,7 @@ export const FORNAX_ENTRY: SyndicateVendorEntry = {
             ["Clocked In Honoria", 50_000, 5]
         ]) },
         { id: "helamek", name: "Helamek", offerings: helamekOffers },
-        { id: "natahgasa", name: "Natahgasa", rankRequired: 5, offerings: [] }
+        { id: "natahgasa", name: "Natahgasa", rankRequired: 5, offerings: natahgasaOffers }
     ]
 };
 
@@ -85,7 +160,7 @@ export const CLEAVING_GLAIVE_ENTRY: SyndicateVendorEntry = {
         { rank: 4, minimumStanding: 70_000, costs: [standingCost(70_000), item("Mantodea Imperatrix", 2), item("Apexis Gouger", 2), item("Vespidae Lashalus", 1), item("Distilled Lashali", 50), currency("Bits", 100_000)] },
         { rank: 5, minimumStanding: 99_000, costs: [standingCost(99_000), item("Coleoptera Lashalus", 1), item("Coprophage Feaster", 1), item("Blattodea Skitter", 1), item("Mantodea Imperatrix", 1), item("Apexis Gouger", 1), item("Vespidae Lashalus", 1), item("Distilled Lashali", 75), currency("Bits", 200_000)] }
     ],
-    rankInfo: "Chief Neressh handles ranks and Clan Treasures. Catulast exchanges Rare Specimens and offers relics and Arcanes.",
+    rankInfo: "Chief Neressh handles ranks and Clan Treasures. Catulast exchanges Rare Specimens for Standing and offers relics, Arcanes, and weekly Aya bundles. Reaching Rank 5 (Glaive-Friend) unlocks the World Seeder Ephemera hidden challenge in the World-Seeder Oasis.",
     vendors: [
         { id: "chief_neressh", name: "Chief Neressh", offerings: standingOffers("Chief_Neressh", [
             ["Catulast Operator Sylket", 7_500, 1], ["Dazannah Lever Rifle Skin", 10_000, 1], ["Dazannah Nikana Skin", 7_500, 1], ["Dazannah Staff Skin", 7_500, 1],
@@ -100,8 +175,16 @@ export const CLEAVING_GLAIVE_ENTRY: SyndicateVendorEntry = {
             ["Sclera Tint Eyedrops", 100_000, 5], ["Skaut Prime Skin", 100_000, 5], ["Verdant Ephemera", 75_000, 5]
         ]) },
         { id: "catulast", name: "Catulast", offerings: [
+            ...catulastSpecimenTradeIns.map(([name, standing]) => ({
+                name: `Trade-in: ${name}`,
+                rankRequired: 0,
+                repeatable: true,
+                costs: [item(name, 1)],
+                sourceUrl: wiki("Cleaving_Glaive"),
+                notes: `Trade-in (+${standing.toLocaleString()} Standing)`
+            })),
             ...standingOffers("Catulast", [
-                ["Arcane Excision", 7_500, 5], ["Arcane Glacier", 7_500, 5], ["Arcane Rapport", 7_500, 5], ["Primary Darkshot", 5_500, 4], ["Entomologist Honoria", 5_000, 5]
+                ["Arcane Excision", 7_500, 5], ["Arcane Glacier", 7_500, 5], ["Arcane Rapport", 7_500, 5], ["Primary Darkshot", 5_500, 4], ["Perita's Entomologist Honoria", 5_000, 5]
             ]),
             ...standingOffers("Catulast", [
                 ["Axi A27 Relic", 7_500, 2], ["Axi B13 Relic", 7_500, 3], ["Axi F6 Relic", 7_500, 4], ["Axi N26 Relic", 7_500, 2], ["Axi S22 Relic", 7_500, 3],
@@ -110,9 +193,9 @@ export const CLEAVING_GLAIVE_ENTRY: SyndicateVendorEntry = {
                 ["Neo A26 Relic", 7_500, 3], ["Neo D11 Relic", 7_500, 4], ["Neo L9 Relic", 7_500, 3], ["Neo R7 Relic", 7_500, 2], ["Neo R8 Relic", 7_500, 2]
             ]).map(offer => ({ ...offer, repeatable: true })),
             ...[5, 10, 15].map(quantity => ({
-                name: quantity + " Aya bundle", quantityGranted: quantity, repeatable: true,
-                detailsUnverified: true, sourceUrl: wiki("Catulast"),
-                notes: "Weekly exchange. Up to 30 Aya total per week across bundles. Individual rank requirement is not listed.",
+                name: quantity + " Aya bundle", rankRequired: 0, quantityGranted: quantity, repeatable: true,
+                sourceUrl: wiki("Catulast"),
+                notes: "Weekly exchange. Up to 30 Aya total per week across bundles.",
                 costs: [item("Distilled Lashali", quantity * 15)]
             }))
         ] }

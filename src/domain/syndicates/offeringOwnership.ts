@@ -7,7 +7,7 @@ import offeringIdentities from "../../data/_generated/syndicate-offering-identit
 
 /** Currency and consumable bundles are acquisition options, not collection goals. */
 export function isConsumableOfferingName(name: string): boolean {
-    return /^(?:[\d,]+ (?:Credits|Kuva|Nitain Extract)|\d+ Aya bundle|\d+x .+ Specter|Kuva(?: \([\d,]+\))?|Vosfor Cache \([\d,]+x?\))$/i.test(name.trim());
+    return /^(?:[\d,]+ (?:Credits|Kuva|Nitain Extract)|\d+ Aya bundle|\d+x .+ Specter|Kuva(?: \([\d,]+\))?|Vosfor Cache(?: \([\d,]+x?\))?|\d+ Day .+ Booster)$/i.test(name.trim());
 }
 
 /** Vendor ownership requires an explicit or source-linked identity. */

@@ -301,10 +301,13 @@ function resolveReviewedBlueprint(vendor: string, name: string): string | undefi
 }
 // These vendor tables were checked during the Tau catalog research.
 const reviewedTauTables = new Map([
+    ["Garvon", "https://wiki.warframe.com/w/Garvon"],
     ["Takkatamma", "https://wiki.warframe.com/w/Takkatamma"],
     ["Vyathan", "https://wiki.warframe.com/w/Vyathan"],
     ["Helamek", "https://wiki.warframe.com/w/Helamek"],
+    ["Natahgasa", "https://wiki.warframe.com/w/Natahgasa"],
     ["Chief Neressh", "https://wiki.warframe.com/w/Chief_Neressh"],
+    ["Catulast", "https://wiki.warframe.com/w/Catulast"],
 ]);
 let unresolved = 0;
 for (const syndicate of SYNDICATE_VENDOR_CATALOG) {
@@ -385,7 +388,7 @@ for (const syndicate of SYNDICATE_VENDOR_CATALOG) {
         if (reviewedWiki && !FULL_CATALOG.recordsById[reviewedWiki.id as keyof typeof FULL_CATALOG.recordsById])
             throw new Error(`Missing reviewed wiki identity: ${key}`);
         if (reviewedWiki?.id.startsWith("items:")) inventoryPaths.add(FULL_CATALOG.recordsById[reviewedWiki.id as keyof typeof FULL_CATALOG.recordsById].path);
-        const resourceBundle = /^(?:Vosfor Cache \(200x?\)|5 Nitain Extract|[\d,]+ Kuva|\d+ Aya bundle|Kuva(?: \([\d,]+\))?)$/i.test(offering.name)
+        const resourceBundle = /^(?:Vosfor Cache(?: \(200x?\))?|5 Nitain Extract|[\d,]+ Kuva|\d+ Aya bundle|Kuva(?: \([\d,]+\))?)$/i.test(offering.name)
             ? offering.name.startsWith("Vosfor") ? ["DistillPoints", "Vosfor"]
                 : offering.name.includes("Nitain") ? ["Alertium", "Nitain_Extract"]
                     : offering.name.includes("Kuva") ? ["Kuva", "Kuva"] : ["SchismKey", "Aya"]

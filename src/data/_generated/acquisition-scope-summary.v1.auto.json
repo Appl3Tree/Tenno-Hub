@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "inventorySha256": "7395487762b7e86f264b270999c345867c9c3c0f2cad39a795cf5ed757cf89fb",
+  "inventorySha256": "373f56bb15be6926d93e9515fc6111e9bbb343ea105881ce0cda7d66db2502f2",
   "upstreamCommits": {
     "warframeItems": "4d46e71468a7cfe91509d440ea385f4c455c7587",
     "publicExportPlus": "8ca032d0c3379476c8623d7361ad057a569d0ecc"
@@ -31,7 +31,7 @@
     "public-export:ExportWarframes": 422,
     "public-export:ExportWeapons": 846,
     "relics-catalog": 5048,
-    "syndicate-vendor-catalog": 2241
+    "syndicate-vendor-catalog": 2263
   },
   "accounting": {
     "canonicalEntries": 25280,
@@ -143,16 +143,16 @@
   },
   "byUiSurface": {
     "codex": 19324,
-    "inventory": 5870,
+    "inventory": 5871,
     "mods": 1628,
     "arcanes": 201,
     "relics": 5751,
     "search": 20027,
     "dossier": 20234,
-    "goals": 12106,
-    "requirements": 8965,
+    "goals": 12107,
+    "requirements": 8966,
     "mastery": 879,
-    "syndicates": 2308,
+    "syndicates": 2329,
     "prereqs": 241,
     "starchart": 52,
     "challenges": 219,

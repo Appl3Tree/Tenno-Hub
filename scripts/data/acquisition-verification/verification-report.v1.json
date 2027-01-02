@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2027-01-01T16:54:01.566Z",
+  "generatedAtUtc": "2027-01-02T04:21:50.043Z",
   "generator": "scripts/buildAcquisitionVerificationLedgers.ts",
   "fingerprints": {
-    "canonicalInventorySha256": "325b64f0db45121c1645a9c99a306000c5060fd4b6400daf4dfd96bcbcfad953",
+    "canonicalInventorySha256": "5d7ac91cd09c5197d2960840e7294e2ec63c019156c2e0a6fc4fd1c8dc2d13d3",
     "independentInventorySha256": "33b9bdf379bb9a54570376c89b6ec75c1dcc41328cd69bb002f6c4b828a15d14",
     "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
     "deDropTablesPublishedDate": "16 December, 2026",

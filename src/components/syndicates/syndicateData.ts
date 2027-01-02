@@ -68,9 +68,9 @@ export const TABS: Array<{ key: TabKey; label: string }> = [
 
 export const CANONICAL_SYNDICATES: CanonicalSyndicate[] = [
     { id: SY.FORNAX_ALLIANCE, name: "Fornax Alliance", tab: "tau", model: "standing",
-      detail: "Earn Standing through Fornax Bounties and Portau Cards.", bg: "#33364c", fg: "#e4dfef" },
+      detail: "Earn Standing through Fornax Bounties and Portau Cards.", iconFile: "120px-FornaxAllianceIcon.png", bg: "#33364c", fg: "#e4dfef" },
     { id: SY.CLEAVING_GLAIVE, name: "Cleaving Glaive", tab: "tau", model: "standing",
-      detail: "Exchange Rare Specimens with Catulast in the World-Seeder Oasis.", bg: "#424032", fg: "#ede1bd" },
+      detail: "Exchange Rare Specimens with Catulast in the World-Seeder Oasis.", iconFile: "120px-CleavingGlaiveIcon.png", bg: "#424032", fg: "#ede1bd" },
     // Primary (Relay faction syndicates)
     {
         id: SY.STEEL_MERIDIAN,

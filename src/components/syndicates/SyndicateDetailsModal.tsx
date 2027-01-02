@@ -130,6 +130,18 @@ function resolveOfferingThumbProps(
     }
 
     const trimmed = offering.name.trim();
+    if (/^Trade-in:\s*/i.test(trimmed)) {
+        return { name: trimmed.replace(/^Trade-in:\s*/i, "").trim() };
+    }
+    if (/^3 Day Affinity Booster$/i.test(trimmed)) {
+        return { catalogId: "items:/Lotus/Types/Boosters/AffinityBooster", name: offering.name };
+    }
+    if (/^3 Day Credit Booster$/i.test(trimmed)) {
+        return { catalogId: "items:/Lotus/Types/Boosters/CreditBooster", name: offering.name };
+    }
+    if (/^3 Day Mod Drop Chance Booster$/i.test(trimmed)) {
+        return { catalogId: "items:/Lotus/Types/Boosters/ModDropChanceBooster", name: offering.name };
+    }
     if (/^\d+\s+Aya\s+bundle$/i.test(trimmed)) {
         return { name: "Aya" };
     }
