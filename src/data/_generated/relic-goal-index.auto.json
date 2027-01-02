@@ -39415,6 +39415,10 @@
     "displayName": "Perita Manifestation Scene",
     "edges": []
   },
+  "items:/Lotus/Types/Items/Titles/GlaiveBugsTitle": {
+    "displayName": "Perita's Entomologist Honoria",
+    "edges": []
+  },
   "items:/Lotus/Types/Challenges/Seasons/Weekly/SeasonWeeklyPerplexed": {
     "displayName": "Perplexed",
     "edges": []

@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "methodology": "Displayable catalog IDs; direct means a normalized noncrafting route, including paid and unknown availability routes. Exalted weapons are inherent to their Warframe. Craftable only is indirect. Legacy hints are unverified and are not equivalent to direct routes. Categories may overlap; source counts are distinct items per kind.",
   "totals": {
-    "displayable": 6867,
+    "displayable": 6868,
     "legacyItemsWithHints": 4964,
     "direct": 4419,
     "craftableOnly": 1002,
     "internal": 950,
     "inherent": 42,
     "explicitlyUnavailable": 83,
-    "unresolved": 371
+    "unresolved": 372
   },
   "byCategory": {
     "Arch-Gun": {
@@ -130,10 +130,10 @@
       "unavailable": 0
     },
     "Honoria": {
-      "total": 4,
+      "total": 5,
       "direct": 4,
       "craftableOnly": 0,
-      "unresolved": 0,
+      "unresolved": 1,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -768,7 +768,7 @@
   },
   "unresolvedByCause": {
     "legacy-source-without-exact-route": 195,
-    "no-source-evidence": 150,
+    "no-source-evidence": 151,
     "unclassified-blueprint": 26
   },
   "gaps": [
@@ -11686,6 +11686,18 @@
         "data:nightwave/general",
         "data:nightwave/standing"
       ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Titles/GlaiveBugsTitle",
+      "name": "Perita's Entomologist Honoria",
+      "categories": [
+        "Honoria"
+      ],
+      "cause": "unresolved",
+      "rootCause": "no-source-evidence",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": []
     },
     {
       "id": "items:/Lotus/Types/Items/UnlockArbitrationKeyItem",

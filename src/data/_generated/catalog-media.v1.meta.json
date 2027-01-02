@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "manifestSha256": "0373f3411a721b26cc64b25639255aa212f53d1f0b827ba7016cc0057a568eac",
+  "manifestSha256": "531d6b2ce6e9814d2c800354b5126f7f38de323f6ddc9916c055953bd42f923b",
   "manifestGzipBytes": 626658,
   "totalBaselineEntries": 27685,
   "totalResolvedPlayerEntries": 25551,
@@ -11,7 +11,7 @@
   "referencedMediaFiles": 18960,
   "referencedMediaBytes": 169049278,
   "referencedMediaMB": 161.22,
-  "prunedOrphanedFiles": 0,
+  "prunedOrphanedFiles": 868,
   "totalAliases": 311,
   "totalUnambiguousNameKeys": 23736,
   "ambiguousScopedNamesSkipped": 353,

@@ -421,16 +421,16 @@
     "routeCount": 57526,
     "routeRewardCatalogIds": 13870,
     "routeRewardCatalogIdsOutsideDisplayable": 9402,
-    "displayableCatalogItems": 6867,
+    "displayableCatalogItems": 6868,
     "catalogItemsWithRoutes": 4468,
-    "catalogItemsWithoutRoutes": 2399,
+    "catalogItemsWithoutRoutes": 2400,
     "explicitlyUnavailableCatalogItems": 61,
     "catalogItemsWithRetiredRoutes": 59,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 4,
       "explicitlyUnavailable": 13,
-      "unclassifiedGap": 2382
+      "unclassifiedGap": 2383
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -499,9 +499,9 @@
         "withoutRoutes": 2
       },
       "Honoria": {
-        "total": 4,
+        "total": 5,
         "withRoutes": 4,
-        "withoutRoutes": 0
+        "withoutRoutes": 1
       },
       "kitgun": {
         "total": 6,
